@@ -1,69 +1,77 @@
+<img src="docs/media/logo.png" width="110" alt="Geomatics Toolkit survey prism logo">
+
 # Geomatics Toolkit
 
-**Practical GIS, CAD and surveying automation for students and geospatial professionals.**
+Import field points, check repeat surveys and prepare GIS or CAD deliverables. The **Survey Tools** plugin puts seven workflows inside QGIS, with an Arabic or English interface. The toolkit also includes Python, ArcPy and AutoLISP tools for survey records and drawing layouts.
 
-[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/) [![Tests](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml)
+[![Tests](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml) · [MIT license](LICENSE) · [English and Arabic usage guide](USAGE.md)
 
-Turn survey CSVs into GIS layers and CAD point files, check repeat surveys, calculate planar measurements, and automate map delivery. Start with synthetic data before using real survey records.
+## Install in QGIS
 
-## Quick start
+1. In QGIS 3.40 or a later 3.x release, enable the built-in **Processing** plugin.
+2. Download **survey_tools-1.0.0.zip** from the [v1.0.0 release](https://github.com/mhnd7-ai/Geomatics-Toolkit/releases/tag/v1.0.0). Keep the plugin ZIP compressed.
+3. Open **Plugins → Manage and Install Plugins → Install from ZIP**. Choose the downloaded file and click **Install Plugin**.
+4. Open **Plugins → Survey Tools | أدوات المساحة** and choose your interface language.
 
-1. [Download the toolkit](https://github.com/mhnd7-ai/Geomatics-Toolkit/archive/refs/heads/main.zip) and extract it.
-2. Install Python 3.10+ and run these commands from the extracted directory:
+## Try a point check
+
+Download the [three-point example](examples/plugin_points.csv) using GitHub's **Download raw file** control. In the plugin, choose **Import CSV points**, click **Run**, open the CSV and choose **EPSG:4326 — WGS 84**. Select **Check survey data**, choose the imported layer and click **Run**. Points BM-01 and BM-03 share the same coordinates. The report shows their QGIS feature IDs.
+
+| Find coincident points | Count survey features |
+| --- | --- |
+| [![Coincident-point report](docs/media/check.png)](docs/media/check.mp4) | [![Feature count for the sample](docs/media/inventory.png)](docs/media/inventory.mp4) |
+| [Watch the check (9 seconds)](docs/media/check.mp4) | [Watch the count (9 seconds)](docs/media/inventory.mp4) |
+
+## QGIS tools
+
+| Tool | Input and result |
+| --- | --- |
+| Import CSV points | UTF-8 comma-separated file with exactly the headers `id,x,y`. Specify the source CRS. For geographic coordinates, x is longitude and y is latitude. |
+| Export XY points to CSV | Writes horizontal coordinates in the layer CRS for each single-point feature. Uses the `id` attribute if available, otherwise the QGIS feature ID. Record the CRS alongside the CSV. |
+| Transform layer coordinates | Creates a copy in the chosen target CRS. |
+| Measure length or area | Reports each line length in metres or each polygon area in square metres, plus the layer total, using the WGS84 ellipsoid. |
+| Count features by layer | Lists the feature count for every vector layer in the project. |
+| Export current map to PDF | Writes the visible layers at the current map view to one PDF. |
+| Check survey data | Reports missing CRS, empty or invalid geometries and exact XY duplicates among single points. |
+
+Imported and reprojected layers are temporary. To keep one, right-click the layer and choose **Export → Save Features As…**.
+
+## Python, GIS and CAD workflows
+
+Install Python 3.10+ for the command-line tools. From the project directory, run:
 
 ```sh
 python -m pip install -r requirements.txt
-python -m unittest discover
 python survey_points.py civil3d examples/survey_points.csv survey_pnezd.csv
-````
-
-3. Follow the [English and Arabic usage guide](USAGE.md) for your application.
-
-**Status:** Early development. Desktop GIS/CAD integrations require testing in the corresponding applications. Verify coordinate systems, units and tolerances independently before professional use.
-
-## Available tools
-
-| Application | Tool | Result |
-| --- | --- | --- |
-| QGIS | [PyQGIS importer](qgis/import_survey_points.py) | 3D point layer with point numbers, elevations and descriptions |
-| ArcGIS Pro | [ArcPy importer](arcgis_pro/import_survey_points.py) | 3D point feature class in a file geodatabase |
-| AutoCAD | [AutoLISP importer](autocad/geom-import-xyz.lsp) | WCS point objects from an XYZ file |
-| Civil 3D | [Python exporter](survey_points.py) | PNEZD file for importing COGO points |
-
-Start with the [Arabic and English setup guide](USAGE.md) and the [synthetic survey CSV](examples/survey_points.csv). The toolkit also includes [planar surveying calculations](surveying.py), [coordinate conversion](coordinate_transform.py), [point counts by polygon in QGIS](qgis/count_points.py), and the [AutoCAD distance command](autocad/geom-distance.lsp).
-
-## تجهيز اللوحات وتصدير الخرائط
-
-- **AutoCAD وCivil 3D** — نزّل المشروع وفك الضغط، وافتح الـLayout اللي فيه إطار اللوحة والـviewports وإعداد الطباعة المطلوب. حمّل [geom-sheets.lsp](autocad/geom-sheets.lsp) بأمر `APPLOAD`، وبعدها شغّل `GEOMSHEETS`. لو اخترت البداية 7 وعدد النسخ 3، هتلاقي تبويبات `S-007` و`S-008` و`S-009`. لو أي اسم مستخدم، الأمر بيوقف قبل أول نسخة. بعد النسخ اضبط منظر كل viewport وحدّث بيانات الكارتوش لكل لوحة. الترقيم بيخص اسم التبويب.
-- **QGIS وArcGIS Pro** — افتح مشروع فيه Print Layouts أو Layouts جاهزة. الكود التالي بيصدّر كل لوحة عادية كملف PDF مستقل ويحط الملفات في مجلد جديد عند كل تشغيل. الأطالس وMap Series المفعّلة بيتخطّاها مع طباعة أسمائها. لو تصدير لوحة فشل، الرسالة بتحدد اللوحة والمجلد، والملفات المكتملة بتفضل موجودة.
-
-شغّل السطور دي من Python Console في QGIS أو Python Window في ArcGIS Pro. عدّل مسار المشروع ومجلد التسليم، واختار اسم البرنامج في السطر المشار إليه.
-
-```python
-from pathlib import Path
-import runpy, sys
-repo = Path(r"C:\GIS\Geomatics-Toolkit")
-app = "qgis"  # Use "arcgis_pro" in ArcGIS Pro
-sys.path.insert(0, str(repo))
-tool = runpy.run_path(str(repo / app / "export_layouts.py"))
-print(tool["export_layouts"](r"C:\GIS\Deliverables"))
 ```
 
-استخدم Python 3.8 أو أحدث لأدوات التصدير. رقم الملف بيعكس ترتيب أسماء اللوحات أبجديًا.
+This creates a PNEZD file for Civil 3D. The field-survey scripts use the [survey CSV with elevations](examples/survey_points.csv). The plugin uses the [XY CSV](examples/plugin_points.csv).
 
-## Repeat-survey check
+| Workflow | Entry point |
+| --- | --- |
+| Import survey points with elevations | [QGIS](qgis/import_survey_points.py) · [ArcGIS Pro](arcgis_pro/import_survey_points.py) · [AutoCAD XYZ](autocad/geom-import-xyz.lsp) |
+| Calculate planar measurements or transform coordinates | [Survey calculations](surveying.py) · [EPSG conversion](coordinate_transform.py) |
+| Count points inside polygons | [QGIS script](qgis/count_points.py) |
+| Prepare drawings and map sheets | [AutoCAD distance](autocad/geom-distance.lsp) · [Numbered layout copies](autocad/geom-sheets.lsp) · [QGIS layout PDFs](qgis/export_layouts.py) · [ArcGIS Pro layout PDFs](arcgis_pro/export_layouts.py) |
 
-Compare two survey CSVs by point number before handing over GIS or CAD data.
-Use the [survey CSV format](USAGE.md) and the same projected CRS, vertical datum and metre units for both visits.
+### Compare repeat surveys
+
+Use the same point IDs, projected CRS, vertical datum and metre units for both visits. For example:
 
 ```sh
 python compare_surveys.py baseline.csv revisit.csv changes.csv --horizontal 0.03 --vertical 0.02
 ```
 
-The new report lists signed easting, northing and elevation differences (revisit minus baseline) and horizontal displacement. A matched point is marked `review` if either tolerance is exceeded. Unmatched IDs appear as `new` or `missing`. An existing report is preserved. The example tolerances are illustrative. Open the output in a spreadsheet or join it to a GIS layer using `point_number`.
+The report lists signed coordinate differences and horizontal displacement. It flags matched points exceeding either tolerance and identifies new and missing IDs. Choose tolerances from the survey specification.
 
-بالعربي: قارن رفعتين بنفس أرقام النقط ونظام الإحداثيات ومرجع المناسيب. حدّد السماحية الأفقية والرأسية بالمتر حسب مواصفات المشروع، وراجع النقط المتغيّرة أو الجديدة أو الناقصة في جدول الناتج.
+## Tests and compatibility
 
-## Contributing
+Run the Python tests with `python -m unittest discover -v`. On Debian with QGIS 3.40, Processing and PyQGIS installed, run the dialog integration tests with:
 
-Found a bug or have a workflow idea? Read [CONTRIBUTING.md](CONTRIBUTING.md) and [open an issue](https://github.com/mhnd7-ai/Geomatics-Toolkit/issues/new). If the toolkit helps you, consider starring the repository.
+```sh
+QT_QPA_PLATFORM=offscreen /usr/bin/python3 tests/qgis_workflows.py
+```
+
+The integration tests exercise CSV exchange, reprojection, measurements, counts, PDF creation, validation and both interface languages. ArcGIS Pro, AutoCAD and Civil 3D require their respective desktop environments for end-to-end verification.
+
+See the [usage guide](USAGE.md) for application-specific examples and [contributing guide](CONTRIBUTING.md) to report a bug or propose a workflow.

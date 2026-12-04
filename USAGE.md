@@ -86,3 +86,22 @@ Verify the correct datum and CRS for your project.
 5. في **Civil 3D** جهّز ملف PNEZD بأمر Python، وبعدها استخدم Import Points واختار **PNEZD (comma delimited)**. راجع ترتيب الأعمدة والوحدات ونظام الإحداثيات قبل الاستيراد.
 
 رقم EPSG في خطوات QGIS وArcGIS Pro يعرّف نظام إحداثيات الملف. لو بياناتك Longitude وLatitude، حوّلها للنظام المسقط المناسب قبل تجهيز جدول النقاط. راجع الإحداثيات والمناسيب قبل الاستخدام المهني.
+
+## تجهيز اللوحات وتصدير الخرائط
+
+- **AutoCAD وCivil 3D** — نزّل المشروع وفك الضغط، وافتح الـLayout اللي فيه إطار اللوحة والـviewports وإعداد الطباعة المطلوب. حمّل [geom-sheets.lsp](autocad/geom-sheets.lsp) بأمر `APPLOAD`، وبعدها شغّل `GEOMSHEETS`. لو اخترت البداية 7 وعدد النسخ 3، هتلاقي تبويبات `S-007` و`S-008` و`S-009`. لو أي اسم مستخدم، الأمر بيوقف قبل أول نسخة. بعد النسخ اضبط منظر كل viewport وحدّث بيانات الكارتوش لكل لوحة. الترقيم بيخص اسم التبويب.
+- **QGIS وArcGIS Pro** — افتح مشروع فيه Print Layouts أو Layouts جاهزة. الكود التالي بيصدّر كل لوحة عادية كملف PDF مستقل ويحط الملفات في مجلد جديد عند كل تشغيل. الأطالس وMap Series المفعّلة بيتخطّاها مع طباعة أسمائها. لو تصدير لوحة فشل، الرسالة بتحدد اللوحة والمجلد، والملفات المكتملة بتفضل موجودة.
+
+شغّل السطور دي من Python Console في QGIS أو Python Window في ArcGIS Pro. عدّل مسار المشروع ومجلد التسليم، واختار اسم البرنامج في السطر المشار إليه.
+
+```python
+from pathlib import Path
+import runpy, sys
+repo = Path(r"C:\GIS\Geomatics-Toolkit")
+app = "qgis"  # Use "arcgis_pro" in ArcGIS Pro
+sys.path.insert(0, str(repo))
+tool = runpy.run_path(str(repo / app / "export_layouts.py"))
+print(tool["export_layouts"](r"C:\GIS\Deliverables"))
+```
+
+استخدم Python 3.8 أو أحدث لأدوات التصدير. رقم الملف بيعكس ترتيب أسماء اللوحات أبجديًا.

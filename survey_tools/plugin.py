@@ -1,0 +1,173 @@
+from pathlib import Path
+
+import processing
+from qgis.PyQt.QtCore import Qt, QSettings
+from qgis.PyQt.QtWidgets import (
+    QAction, QComboBox, QDialog, QFileDialog, QFormLayout, QLabel,
+    QPlainTextEdit, QPushButton, QVBoxLayout,
+)
+from qgis.core import QgsMapLayerProxyModel, QgsProject, QgsVectorLayer
+from qgis.gui import QgsMapLayerComboBox, QgsProjectionSelectionDialog
+
+from .operations import export_pdf, export_points, import_points, inspect, measure
+
+
+class SurveyTools:
+    menu = "Survey Tools | أدوات المساحة"
+
+    def __init__(self, iface):
+        self.iface = iface
+
+    def initGui(self):
+        self.action = QAction(self.menu, self.iface.mainWindow())
+        self.action.triggered.connect(self.open)
+        self.iface.addPluginToMenu(self.menu, self.action)
+
+    def unload(self):
+        self.iface.removePluginMenu(self.menu, self.action)
+        self.action.deleteLater()
+
+    def open(self):
+        dialog = SurveyDialog(self.iface)
+        dialog.exec_()
+
+
+class SurveyDialog(QDialog):
+    actions = [
+        ("Import CSV points", "استيراد نقاط CSV"),
+        ("Export XY points to CSV", "تصدير إحداثيات النقاط إلى CSV"),
+        ("Transform layer coordinates", "تحويل إحداثيات الطبقة"),
+        ("Measure length or area", "حساب الأطوال أو المساحات"),
+        ("Count features by layer", "حصر المعالم حسب الطبقة"),
+        ("Export current map to PDF", "تصدير الخريطة الحالية إلى PDF"),
+        ("Check survey data", "فحص البيانات المساحية"),
+    ]
+
+    def __init__(self, iface):
+        super().__init__(iface.mainWindow())
+        self.iface = iface
+        self.setWindowTitle(SurveyTools.menu)
+        self.resize(520, 390)
+        layout = QVBoxLayout(self)
+        form = QFormLayout()
+        layout.addLayout(form)
+        self.language = QComboBox()
+        self.language.addItems(["العربية", "English"])
+        self.language.setCurrentIndex(int(QSettings().value("SurveyTools/language", 0)))
+        form.addRow("اللغة / Language", self.language)
+        self.task = QComboBox()
+        self.task_label = QLabel()
+        form.addRow(self.task_label, self.task)
+        self.layer = QgsMapLayerComboBox()
+        self.layer.setFilters(QgsMapLayerProxyModel.VectorLayer)
+        if isinstance(iface.activeLayer(), QgsVectorLayer):
+            self.layer.setLayer(iface.activeLayer())
+        self.layer_label = QLabel()
+        form.addRow(self.layer_label, self.layer)
+        self.hint = QLabel()
+        self.hint.setWordWrap(True)
+        layout.addWidget(self.hint)
+        self.button = QPushButton()
+        layout.addWidget(self.button)
+        self.report = QPlainTextEdit()
+        self.report.setReadOnly(True)
+        layout.addWidget(self.report)
+        self.language.currentIndexChanged.connect(self.translate)
+        self.task.currentIndexChanged.connect(self.update_controls)
+        self.button.clicked.connect(self.run)
+        self.translate()
+
+    def t(self, english, arabic):
+        return arabic if self.language.currentIndex() == 0 else english
+
+    def translate(self):
+        QSettings().setValue("SurveyTools/language", self.language.currentIndex())
+        self.setLayoutDirection(self.t(Qt.LeftToRight, Qt.RightToLeft))
+        index = max(self.task.currentIndex(), 0)
+        self.task.blockSignals(True)
+        self.task.clear()
+        self.task.addItems([self.t(*pair) for pair in self.actions])
+        self.task.setCurrentIndex(index)
+        self.task.blockSignals(False)
+        self.task_label.setText(self.t("Tool", "الأداة"))
+        self.layer_label.setText(self.t("Layer", "الطبقة"))
+        self.button.setText(self.t("Run", "تنفيذ"))
+        self.update_controls()
+
+    def update_controls(self):
+        index = self.task.currentIndex()
+        self.layer.setEnabled(index in (1, 2, 3, 6))
+        hints = [
+            ("UTF-8 CSV with id,x,y. Choose the source CRS. Imported points form a temporary layer.", "ملف CSV بترميز UTF-8 وأعمدة id,x,y. اختر نظام إحداثيات المصدر. تُضاف النقاط إلى طبقة مؤقتة."),
+            ("Writes id,x,y in the layer CRS. Only XY coordinates are exported.", "يكتب الأعمدة id,x,y بنظام الطبقة ويصدّر الإحداثيات الأفقية فقط."),
+            ("Creates a temporary layer in the target CRS.", "ينشئ طبقة مؤقتة بنظام الإحداثيات المستهدف."),
+            ("WGS84 ellipsoidal length in metres or area in square metres for every feature.", "قياسات إهليلجية على WGS84 لكل معلم، بالمتر للأطوال وبالمتر المربع للمساحات."),
+            ("Counts all features in each vector layer in the project.", "يحسب عدد المعالم في كل طبقة متجهة بالمشروع."),
+            ("Exports visible map layers at the current view.", "يصدّر الطبقات الظاهرة ضمن نطاق العرض الحالي."),
+            ("Checks the CRS, empty or invalid geometries, and coincident XY points.", "يفحص نظام الإحداثيات والهندسات الفارغة وغير الصالحة والنقاط المتطابقة أفقيًا."),
+        ]
+        self.hint.setText(self.t(*hints[index]))
+        self.report.clear()
+
+    def choose_crs(self, initial):
+        picker = QgsProjectionSelectionDialog(self)
+        picker.setCrs(initial)
+        if picker.exec_():
+            crs = picker.crs()
+            if not crs.isValid():
+                raise ValueError(self.t("Choose a valid CRS", "اختر نظام إحداثيات صالحًا"))
+            return crs
+
+    def run(self):
+        self.report.clear()
+        try:
+            lines = self.execute()
+            if lines:
+                self.report.setPlainText("\n".join(lines))
+        except Exception as error:
+            self.report.setPlainText(self.t("Error", "خطأ") + " — " + str(error))
+
+    def execute(self):
+        index = self.task.currentIndex()
+        project = QgsProject.instance()
+        layer = self.layer.currentLayer()
+        if self.layer.isEnabled() and layer is None:
+            raise ValueError(self.t("Choose a vector layer", "اختر طبقة متجهة"))
+        if index == 0:
+            path, _ = QFileDialog.getOpenFileName(self, self.task.currentText(), "", "CSV (*.csv)")
+            if path:
+                crs = self.choose_crs(project.crs())
+                if crs:
+                    result = import_points(path, crs, self.t)
+                    project.addMapLayer(result)
+                    return [self.t("Imported points", "النقاط المستوردة") + f"   {result.featureCount()}"]
+        elif index in (1, 5):
+            suffix = "csv" if index == 1 else "pdf"
+            path, _ = QFileDialog.getSaveFileName(self, self.task.currentText(), "", f"{suffix.upper()} (*.{suffix})")
+            if path:
+                if Path(path).suffix.lower() != "." + suffix:
+                    raise ValueError(self.t("Include the filename extension", "أضف امتداد الملف") + " ." + suffix)
+                if index == 1:
+                    export_points(layer, path, self.t)
+                else:
+                    export_pdf(self.iface.mapCanvas(), path, self.t)
+                return [self.t("Saved", "تم الحفظ"), path]
+        elif index == 2:
+            if not layer.crs().isValid():
+                raise ValueError(self.t("Missing source CRS", "نظام إحداثيات المصدر غير محدد"))
+            target = self.choose_crs(layer.crs())
+            if target:
+                result = processing.run("native:reprojectlayer", {
+                    "INPUT": layer, "TARGET_CRS": target, "OUTPUT": "memory:"
+                })["OUTPUT"]
+                result.setName(f"{layer.name()} ({target.authid() or target.description()})")
+                project.addMapLayer(result)
+                return [result.name()]
+        elif index == 3:
+            return measure(layer, self.t)
+        elif index == 4:
+            return [f"{item.name()}   {sum(1 for _ in item.getFeatures())}"
+                    for item in project.mapLayers().values() if isinstance(item, QgsVectorLayer)
+                    ] or [self.t("No vector layers", "لا توجد طبقات متجهة")]
+        elif index == 6:
+            return inspect(layer, self.t)
