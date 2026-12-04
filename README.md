@@ -1,6 +1,27 @@
-# Geomatics-Toolkit
+# Geomatics Toolkit
 
-Open-source toolkit for Geomatics, GIS, spatial analysis, surveying, and geospatial automation using Python, QGIS, ArcGIS Pro, Civil 3D, and AutoCAD.
+**Practical GIS, CAD and surveying automation for students and geospatial professionals.**
+
+[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/) [![Tests](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml)
+
+Turn survey CSVs into GIS layers and CAD point files, check repeat surveys, calculate planar measurements, and automate map delivery. Start with synthetic data before using real survey records.
+
+## Quick start
+
+1. [Download the toolkit](https://github.com/mhnd7-ai/Geomatics-Toolkit/archive/refs/heads/main.zip) and extract it.
+2. Install Python 3.10+ and run these commands from the extracted directory:
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover
+python survey_points.py civil3d examples/survey_points.csv survey_pnezd.csv
+````
+
+3. Follow the [English and Arabic usage guide](USAGE.md) for your application.
+
+**Status:** Early development. Desktop GIS/CAD integrations require testing in the corresponding applications. Verify coordinate systems, units and tolerances independently before professional use.
+
+## Available tools
 
 | Application | Tool | Result |
 | --- | --- | --- |
@@ -42,3 +63,7 @@ python compare_surveys.py baseline.csv revisit.csv changes.csv --horizontal 0.03
 The new report lists signed easting, northing and elevation differences (revisit minus baseline) and horizontal displacement. A matched point is marked `review` if either tolerance is exceeded. Unmatched IDs appear as `new` or `missing`. An existing report is preserved. The example tolerances are illustrative. Open the output in a spreadsheet or join it to a GIS layer using `point_number`.
 
 بالعربي: قارن رفعتين بنفس أرقام النقط ونظام الإحداثيات ومرجع المناسيب. حدّد السماحية الأفقية والرأسية بالمتر حسب مواصفات المشروع، وراجع النقط المتغيّرة أو الجديدة أو الناقصة في جدول الناتج.
+
+## Contributing
+
+Found a bug or have a workflow idea? Read [CONTRIBUTING.md](CONTRIBUTING.md) and [open an issue](https://github.com/mhnd7-ai/Geomatics-Toolkit/issues/new). If the toolkit helps you, consider starring the repository.
