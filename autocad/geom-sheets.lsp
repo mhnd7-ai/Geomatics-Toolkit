@@ -1,0 +1,30 @@
+;; Copy the current paper layout into a numbered sheet series.
+(defun c:GEOMSHEETS (/ source count start n name names existing collision)
+  (setq source (getvar "CTAB"))
+  (if (= 1 (getvar "TILEMODE"))
+    (prompt "\nOpen the paper layout to use as a template first.")
+    (progn
+      (initget 7)
+      (setq start (getint "\nFirst sheet number: "))
+      (initget 7)
+      (setq count (getint "\nNumber of copies: "))
+      (if (> (+ count (length (layoutlist))) 255)
+        (prompt "\nThis batch exceeds the drawing's paper layout limit.")
+        (progn
+          (setq n start existing (mapcar 'strcase (layoutlist)))
+          (repeat count
+            (setq name (itoa n))
+            (while (< (strlen name) 3) (setq name (strcat "0" name)))
+            (setq name (strcat "S-" name))
+            (if (member name existing) (setq collision name))
+            (setq names (cons name names) n (1+ n)))
+          (if collision
+            (prompt (strcat "\nExisting layout: " collision ". Choose another start number."))
+            (foreach name (reverse names)
+              (command-s "_.-LAYOUT" "_Copy" source name)
+              (if (member (strcase name) (mapcar 'strcase (layoutlist)))
+                (prompt (strcat "\nCreated " name))
+                (progn (prompt (strcat "\nCopy failed at " name)) (exit)))))))))
+  (princ))
+(princ "\nGEOMSHEETS loaded.")
+(princ)
