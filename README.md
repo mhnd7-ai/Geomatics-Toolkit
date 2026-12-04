@@ -29,3 +29,16 @@ print(tool["export_layouts"](r"C:\GIS\Deliverables"))
 ```
 
 استخدم Python 3.8 أو أحدث لأدوات التصدير. رقم الملف بيعكس ترتيب أسماء اللوحات أبجديًا.
+
+## Repeat-survey check
+
+Compare two survey CSVs by point number before handing over GIS or CAD data.
+Use the [survey CSV format](USAGE.md) and the same projected CRS, vertical datum and metre units for both visits.
+
+```sh
+python compare_surveys.py baseline.csv revisit.csv changes.csv --horizontal 0.03 --vertical 0.02
+```
+
+The new report lists signed easting, northing and elevation differences (revisit minus baseline) and horizontal displacement. A matched point is marked `review` if either tolerance is exceeded. Unmatched IDs appear as `new` or `missing`. An existing report is preserved. The example tolerances are illustrative. Open the output in a spreadsheet or join it to a GIS layer using `point_number`.
+
+بالعربي: قارن رفعتين بنفس أرقام النقط ونظام الإحداثيات ومرجع المناسيب. حدّد السماحية الأفقية والرأسية بالمتر حسب مواصفات المشروع، وراجع النقط المتغيّرة أو الجديدة أو الناقصة في جدول الناتج.

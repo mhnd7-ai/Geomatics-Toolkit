@@ -21,7 +21,7 @@
           (if collision
             (prompt (strcat "\nExisting layout: " collision ". Choose another start number."))
             (foreach name (reverse names)
-              (command-s "_.-LAYOUT" "_Copy" source name)
+              (command-s "_.LAYOUT" "_Copy" source name)
               (if (member (strcase name) (mapcar 'strcase (layoutlist)))
                 (prompt (strcat "\nCreated " name))
                 (progn (prompt (strcat "\nCopy failed at " name)) (exit)))))))))
