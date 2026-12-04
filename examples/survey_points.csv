@@ -1,0 +1,4 @@
+point_number,easting,northing,elevation,description
+101,777000.125,3456000.5,12.75,Control A
+102,777020.125,3456010.5,13.15,Control B
+103,777045.625,3456032.25,-0.25,Check C
