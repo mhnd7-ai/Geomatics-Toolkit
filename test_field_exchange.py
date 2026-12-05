@@ -45,6 +45,15 @@ class FieldExchangeTests(unittest.TestCase):
         self.assertEqual(list(map(float, records[0][5:8])), [30.044, 31.2357, 15.25])
         self.assertEqual(records[-1][5:8], ["", "", ""])
 
+    def test_gga_continues_after_non_ascii_input(self):
+        source = self.output.with_suffix(".nmea")
+        sample = (EXAMPLES / "gnss_quality.nmea").read_bytes()
+        source.write_bytes(b"$GNRMC,\xff\r\n$GNGGA,\xff\r\n" + sample)
+        self.assertEqual(audit_gga(source, self.output), 4)
+        rows = self.records()[1:]
+        self.assertEqual(rows[0], ["2"] + [""] * 7 + ["decode_error"])
+        self.assertEqual([row[-1] for row in rows[1:]], ["rtk_fixed", "rtk_float", "no_fix"])
+
     def test_invalid_source_and_existing_destination(self):
         sample = self.output.with_suffix(".txt")
         sample.write_text("no observations\n")

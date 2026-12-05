@@ -5,7 +5,7 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog, ttk
 
-from field_exchange import audit_gga, export_control, reduce_shots
+from field_exchange import audit_gga_statuses, export_control, reduce_shots
 
 EXAMPLES = Path(__file__).resolve().parent / "examples"
 TOOLS = {
@@ -20,7 +20,7 @@ TOOLS = {
         reduce_shots),
     "GNSS  ·  Audit NMEA GGA log": (
         "gnss_quality.nmea", "Report each GGA observation, RTK status, DOP, height and checksum issues.",
-        audit_gga),
+        audit_gga_statuses),
 }
 
 
@@ -74,10 +74,20 @@ def main():
         if not target:
             return
         try:
-            count = TOOLS[tool.get()][2](source.get(), target)
+            export = TOOLS[tool.get()][2]
+            if export is audit_gga_statuses:
+                statuses = export(source.get(), target)
+                total = sum(statuses.values())
+                fixes = sum(statuses[key] for key in ("rtk_fixed", "rtk_float", "other_fix"))
+                no_fix = statuses["no_fix"]
+                summary = (f"Saved {total} audit rows (with coordinates: {fixes}, "
+                           f"no fix: {no_fix}, errors: {total - fixes - no_fix})")
+            else:
+                count = export(source.get(), target)
+                summary = f"Saved {count} records"
             with open(target, encoding="utf-8") as stream:
                 show("".join(islice(stream, 6)))
-            result.set(f"Saved {count} records to {target}")
+            result.set(f"{summary} to {target}")
         except (OSError, ValueError, csv.Error) as error:
             result.set(str(error))
     ttk.Button(panel, text="Export CSV…", command=run).grid(row=5, column=1, sticky="e", pady=8)

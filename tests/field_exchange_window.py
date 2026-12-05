@@ -1,4 +1,4 @@
-"""Exercise the PIX4D export buttons in a real Tk window on the Windows runner."""
+"""Exercise all four export tools through a real Tk window."""
 import csv
 from pathlib import Path
 import runpy
@@ -29,15 +29,40 @@ class FieldWindowTests(unittest.TestCase):
                 selector = next(w for w in widgets if isinstance(w, ttk.Combobox))
                 self.assertIn("PIX4Dmapper", selector.get())
                 buttons = {w.cget("text"): w for w in widgets if isinstance(w, ttk.Button)}
-                buttons["Use example"].invoke()
-                buttons["Export CSV…"].invoke()
-                root.update()
-                with target.open(encoding="ascii", newline="") as stream:
-                    records = list(csv.reader(stream))
-                self.assertEqual(len(records), 3)
-                self.assertEqual(records[-1], ["103", "777045.625", "3456032.25", "-0.25"])
                 preview = next(w for w in widgets if isinstance(w, tk.Text))
-                self.assertIn(",".join(records[-1]), preview.get("1.0", "end"))
+                entry = next(w for w in widgets if isinstance(w, ttk.Entry)
+                             and not isinstance(w, ttk.Combobox))
+                status = next(w for w in widgets if isinstance(w, ttk.Label)
+                              and w.cget("textvariable"))
+                cases = [
+                    ("PIX4Dmapper", 3, "103,777045.625,3456032.25,-0.25", "Saved 3 records"),
+                    ("Metashape", 4, "label,easting,northing,elevation", "Saved 3 records"),
+                    ("Total Station", 3, "201,1050.000000,2000.000000,9.500000", "Saved 2 records"),
+                    ("GNSS", 5, "2,,,,,,,,decode_error",
+                     "Saved 4 audit rows (with coordinates: 2, no fix: 1, errors: 1)"),
+                ]
+                for index, (name, rows, expected, message) in enumerate(cases):
+                    with self.subTest(tool=name):
+                        selector.current(index)
+                        selector.event_generate("<<ComboboxSelected>>")
+                        self.assertIn(name, selector.get())
+                        buttons["Use example"].invoke()
+                        if name == "GNSS":
+                            lines = Path(entry.get()).read_bytes().splitlines()
+                            lines.insert(1, b"$GNGGA,\xff")
+                            source = Path(folder) / "mixed.nmea"
+                            source.write_bytes(b"\n".join(lines))
+                            entry.delete(0, "end")
+                            entry.insert(0, str(source))
+                        buttons["Export CSV…"].invoke()
+                        root.update()
+                        self.assertEqual(status.cget("text"), f"{message} to {target}")
+                        with target.open(encoding="ascii", newline="") as stream:
+                            records = list(csv.reader(stream))
+                        self.assertEqual(len(records), rows)
+                        self.assertIn(expected.split(","), records)
+                        self.assertIn(expected, preview.get("1.0", "end"))
+                        target.unlink()
 
 
 if __name__ == "__main__":

@@ -2,6 +2,7 @@
 import csv
 import math
 import re
+from collections import Counter
 from decimal import Decimal
 from functools import reduce
 from operator import xor
@@ -88,19 +89,25 @@ def degrees_minutes(field, hemisphere, latitude):
 
 
 def audit_gga(source, destination):
+    """Write the audit CSV and return its number of data rows."""
+    return sum(audit_gga_statuses(source, destination).values())
+
+
+def audit_gga_statuses(source, destination):
+    """Write the audit CSV and return the frequencies of its status values."""
     header = ("line", "utc", "fix_quality", "satellites", "hdop", "latitude_deg",
               "longitude_deg", "msl_height_m", "status")
-    count = 0
+    statuses = Counter()
 
     def observations():
-        nonlocal count
-        yield header
-        with Path(source).open(encoding="ascii", newline="") as stream:
+        with Path(source).open(encoding="ascii", errors="surrogateescape", newline="") as stream:
             for line_no, raw in enumerate(stream, 1):
                 line = raw.strip()
                 if not re.match(r"^\$[A-Z]{2}GGA,", line):
                     continue
-                count += 1
+                if not line.isascii():
+                    yield (line_no, "", "", "", "", "", "", "", "decode_error")
+                    continue
                 body, _, check = line[1:].partition("*")
                 if not re.fullmatch("[0-9a-fA-F]{2}", check) or reduce(xor, body.encode(), 0) != int(check, 16):
                     yield (line_no, "", "", "", "", "", "", "", "checksum_error")
@@ -124,8 +131,14 @@ def audit_gga(source, destination):
                     yield (line_no, fields[1], fix, sats, hdop, lat, lon, height, status)
                 except (ValueError, IndexError):
                     yield (line_no, "", "", "", "", "", "", "", "invalid_record")
-        if not count:
+
+    def report():
+        yield header
+        for row in observations():
+            statuses[row[-1]] += 1
+            yield row
+        if not statuses:
             raise ValueError("No NMEA GGA sentences found")
 
-    export_rows(destination, observations())
-    return count
+    export_rows(destination, report())
+    return statuses
