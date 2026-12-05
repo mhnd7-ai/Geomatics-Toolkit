@@ -6,6 +6,19 @@ Import field points, check repeat surveys and prepare GIS or CAD deliverables. T
 
 [![Tests](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml) · [MIT license](LICENSE) · [English and Arabic usage guide](USAGE.md)
 
+## PIX4Dmapper, Metashape, Total Station and GNSS
+
+Extract the [toolkit ZIP](https://github.com/mhnd7-ai/Geomatics-Toolkit/archive/refs/heads/main.zip) and open `field_tools_gui.pyw` with Python 3.10+ and Tk. Choose a workflow, select **Use example** or browse for your input, then click **Export CSV**.
+
+| Workflow | Output |
+| --- | --- |
+| PIX4Dmapper | Headerless, comma-separated projected control points for the GCP/MTP Manager. |
+| Metashape Professional | Labelled marker coordinates for Reference Import. Verified with three markers in the Metashape Pro 2.3.2 desktop demo. |
+| Total station | Local E, N and Z from oriented azimuth, zenith angle, slope distance, instrument height and prism height. |
+| GNSS | GGA observation report with RTK status, satellite count, HDOP, coordinates, MSL height and checksum failures. |
+
+[Arabic field guide, sample files and Metashape screenshot](docs/field-exchange.md)
+
 ## AutoCAD, Civil 3D and ArcGIS Pro
 
 Download and extract the [toolkit ZIP](https://github.com/mhnd7-ai/Geomatics-Toolkit/archive/refs/heads/main.zip). These tools run inside their respective applications.
