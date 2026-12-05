@@ -1,0 +1,81 @@
+"""Run via qgis --code in a fresh test profile containing the release ZIP."""
+import os
+import sys
+import traceback
+import runpy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from qgis import utils
+from qgis.core import QgsProject, QgsPrintLayout, QgsVectorLayer, QgsFeature, QgsGeometry
+from qgis.PyQt.QtCore import QTimer
+from qgis.PyQt.QtWidgets import QApplication, QDialog
+from qgis.utils import iface
+
+def probe():
+    root = Path(os.environ["QA_ROOT"])
+    evidence = Path(os.environ["QA_EVIDENCE"])
+    sys.path.append(str(root))
+    with (evidence / "desktop.txt").open("w") as log:
+        try:
+            utils.updateAvailablePlugins()
+            assert utils.loadPlugin("survey_tools") and utils.startPlugin("survey_tools")
+            plugin = utils.plugins["survey_tools"]
+            print("Loaded package from", sys.modules["survey_tools"].__file__, file=log)
+            def close_dialog():
+                dialog = QApplication.activeModalWidget()
+                if isinstance(dialog, QDialog):
+                    dialog.grab().save(str(evidence / "survey-dialog.png"))
+                    dialog.accept()
+            QTimer.singleShot(300, close_dialog)
+            plugin.action.trigger()
+            assert (evidence / "survey-dialog.png").is_file(), "Missing plugin dialog capture"
+            print("Plugin menu action opened modal dialog", file=log)
+            project = QgsProject.instance()
+            load = runpy.run_path(str(root / "qgis/import_survey_points.py"))["load_survey_points"]
+            layer = load(root / "examples/survey_points.csv", 32636)
+            geometry = next(layer.getFeatures()).geometry()
+            point = geometry.constGet()
+            assert layer.featureCount() == 3 and (point.x(), point.y(), point.z()) == (777000.125, 3456000.5, 12.75)
+            for crs in (4326, 2263):
+                try:
+                    load(root / "examples/survey_points.csv", crs)
+                except ValueError:
+                    continue
+                raise AssertionError(crs)
+            print("Imported 3 PointZ features; rejected geographic and foot-based CRS", file=log)
+            polygons = QgsVectorLayer("Polygon?crs=EPSG:32636", "boundary", "memory")
+            f = QgsFeature()
+            f.setGeometry(QgsGeometry.fromWkt("POLYGON((777000 3456000,777001 3456000,777001 3456001,777000 3456001,777000 3456000))"))
+            assert polygons.dataProvider().addFeatures([f])[0]
+            count = runpy.run_path(str(root / "qgis/count_points.py"))["count_points"]
+            assert next(count(polygons, layer).getFeatures())["point_count"] == 1
+            print("Native countpointsinpolygon: 1 of 3 inside", file=log)
+            from qgis.core import QgsCoordinateReferenceSystem
+            for crs in (QgsCoordinateReferenceSystem("EPSG:3857"), QgsCoordinateReferenceSystem()):
+                polygons.setCrs(crs)
+                if not crs.isValid():
+                    layer.setCrs(crs)
+                try:
+                    count(polygons, layer)
+                except ValueError:
+                    continue
+                raise AssertionError("Count accepted mismatched or undefined CRS")
+            print("Rejected mismatched CRS and two undefined CRS", file=log)
+            layout = QgsPrintLayout(project)
+            layout.initializeDefaults()
+            layout.setName("Survey sheet")
+            project.layoutManager().addLayout(layout)
+            with TemporaryDirectory() as tmp:
+                export = runpy.run_path(str(root / "qgis/export_layouts.py"))["export_layouts"]
+                pdf, = export(tmp).glob("*.pdf")
+                assert pdf.read_bytes().startswith(b"%PDF")
+                print("Exported layout", pdf.name, pdf.stat().st_size, "bytes", file=log)
+            assert utils.unloadPlugin("survey_tools")
+            print("Unloaded plugin. PASSED", file=log)
+        except BaseException:
+            traceback.print_exc(file=log)
+            log.flush()
+            os._exit(1)
+    os._exit(0)
+
+QTimer.singleShot(300, probe)

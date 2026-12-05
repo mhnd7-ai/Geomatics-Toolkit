@@ -1,0 +1,7 @@
+Loaded package from /tmp/geom-profile/profiles/default/python/plugins/survey_tools/__init__.py
+Plugin menu action opened modal dialog
+Imported 3 PointZ features; rejected geographic and foot-based CRS
+Native countpointsinpolygon: 1 of 3 inside
+Rejected mismatched CRS and two undefined CRS
+Exported layout 001-Survey sheet.pdf 2998 bytes
+Unloaded plugin. PASSED

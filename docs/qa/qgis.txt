@@ -1,0 +1,60 @@
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Could not create AF_NETLINK socket (Operation not permitted)
+Could not create AF_NETLINK socket (Operation not permitted)
+Could not create AF_NETLINK socket (Operation not permitted)
+Could not create AF_NETLINK socket (Operation not permitted)
+Could not create AF_NETLINK socket (Operation not permitted)
+test_dem_comparison (__main__.DialogTests.test_dem_comparison) ... /workspace/toolkit/survey_tools/operations.py:32: DeprecationWarning: QgsField constructor is deprecated
+  provider.addAttributes([QgsField("id", QVariant.String)])
+/workspace/toolkit/survey_tools/field_tools.py:87: DeprecationWarning: QgsField constructor is deprecated
+  provider.addAttributes([QgsField("dem_a", QVariant.String), QgsField("dem_b", QVariant.String),
+/workspace/toolkit/survey_tools/field_tools.py:88: DeprecationWarning: QgsField constructor is deprecated
+  QgsField("z_a_m", QVariant.Double), QgsField("z_b_m", QVariant.Double),
+/workspace/toolkit/survey_tools/field_tools.py:89: DeprecationWarning: QgsField constructor is deprecated
+  QgsField("delta_m", QVariant.Double)])
+This plugin does not support propagateSizeHints()
+ok
+test_duplicate_check_in_both_languages (__main__.DialogTests.test_duplicate_check_in_both_languages) ... ok
+test_export_points (__main__.DialogTests.test_export_points) ... ok
+test_invalid_csv (__main__.DialogTests.test_invalid_csv) ... ok
+test_inventory (__main__.DialogTests.test_inventory) ... ok
+test_map_pdf (__main__.DialogTests.test_map_pdf) ... ok
+test_measurements (__main__.DialogTests.test_measurements) ... ok
+test_reprojection (__main__.DialogTests.test_reprojection) ... ok
+test_worked_resection (__main__.DialogTests.test_worked_resection) ... This plugin does not support propagateSizeHints()
+ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.759s
+
+OK
