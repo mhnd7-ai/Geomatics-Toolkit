@@ -6,6 +6,18 @@ Import field points, check repeat surveys and prepare GIS or CAD deliverables. T
 
 [![Tests](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml) · [MIT license](LICENSE) · [English and Arabic usage guide](USAGE.md)
 
+## AutoCAD, Civil 3D and ArcGIS Pro
+
+Download and extract the [toolkit ZIP](https://github.com/mhnd7-ai/Geomatics-Toolkit/archive/refs/heads/main.zip). These tools run inside their respective applications.
+
+| Application | Tool | Result |
+| --- | --- | --- |
+| AutoCAD for Windows | Load [geom-layer-lengths.lsp](autocad/geom-layer-lengths.lsp) with `APPLOAD` and run `GEOMLAYERLENGTHS`. | Counts selected curves and totals their lengths by drawing layer. |
+| Civil 3D for Windows | Load [geom-cogo-grade.lsp](civil3d/geom-cogo-grade.lsp) with `APPLOAD` and run `GEOMCOGOGRADE`. | Pick two COGO points to read horizontal distance, signed elevation change and grade. |
+| ArcGIS Pro | In Catalog, add [Geomatics.pyt](arcgis_pro/Geomatics.pyt) as a toolbox. | Import survey CSV files as PointZ features or compare geometry Z with a recorded elevation field and export the differences. |
+
+[Arabic instructions and worked checks for all three applications](docs/desktop-survey-tools.md)
+
 ## Install in QGIS
 
 1. In QGIS 3.40 or a later 3.x release, enable the built-in **Processing** plugin.
