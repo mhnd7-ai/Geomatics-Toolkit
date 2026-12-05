@@ -1,0 +1,27 @@
+test_command_line_exports_on_paths_with_spaces (test_cad_exchange.CadExchangeTests.test_command_line_exports_on_paths_with_spaces) ... ok
+test_invalid_coordinates_and_crs (test_coordinate_transform.CoordinateTransformTests.test_invalid_coordinates_and_crs) ... ok
+test_utm_central_meridian (test_coordinate_transform.CoordinateTransformTests.test_utm_central_meridian) ... ok
+test_cursor_failure_removes_partial_report (test_elevation_audit.ElevationAuditTests.test_cursor_failure_removes_partial_report) ... ok
+test_invalid_tolerance_and_existing_report (test_elevation_audit.ElevationAuditTests.test_invalid_tolerance_and_existing_report) ... ok
+test_signed_difference_boundary_and_missing_elevations (test_elevation_audit.ElevationAuditTests.test_signed_difference_boundary_and_missing_elevations) ... ok
+test_gcp_formats (test_field_exchange.FieldExchangeTests.test_gcp_formats) ... ok
+test_gga_continues_after_non_ascii_input (test_field_exchange.FieldExchangeTests.test_gga_continues_after_non_ascii_input) ... ok
+test_gga_quality_and_bad_checksum (test_field_exchange.FieldExchangeTests.test_gga_quality_and_bad_checksum) ... ok
+test_invalid_source_and_existing_destination (test_field_exchange.FieldExchangeTests.test_invalid_source_and_existing_destination) ... ok
+test_shot_reduction (test_field_exchange.FieldExchangeTests.test_shot_reduction) ... ok
+test_danger_circle (test_resection.ResectionTests.test_danger_circle) ... ok
+test_invalid_inputs (test_resection.ResectionTests.test_invalid_inputs) ... ok
+test_station_and_orientation_all_orders (test_resection.ResectionTests.test_station_and_orientation_all_orders) ... ok
+test_invalid_records (test_survey_input.SurveyInputTests.test_invalid_records) ... ok
+test_repeat_survey (test_survey_review.SurveyReviewTests.test_repeat_survey) ... ok
+test_same_horizontal_position (test_survey_review.SurveyReviewTests.test_same_horizontal_position) ... ok
+test_small_projected_parcel (test_survey_review.SurveyReviewTests.test_small_projected_parcel) ... ok
+test_area (test_surveying.SurveyTests.test_area) ... ok
+test_azimuth (test_surveying.SurveyTests.test_azimuth) ... ok
+test_distance (test_surveying.SurveyTests.test_distance) ... ok
+test_forward (test_surveying.SurveyTests.test_forward) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.795s
+
+OK

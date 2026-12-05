@@ -1,0 +1,16 @@
+Linux x86_64
+/usr/bin/qgis
+QGIS 3.40.6-Bratislava 'Bratislava' (exported)
+3.40.6-Bratislava 3.7.1 9.6.0
+/usr/bin/Xorg
+ls: cannot access '/tmp/.X11-unix': No such file or directory
+3.13.5 Tk 8.6 Qt 5.15.15 PyQt 5.15.11 GDAL 3.10.3, released 2025/04/01
+ArcGISPro None
+acad None
+Civil3D None
+pix4dmapper None
+metashape None
+arcpy None
+dist/survey_tools-1.0.0.zip 6 members, CRC OK
+dist/survey_tools-1.1.0.zip 8 members, CRC OK
+Current ZIP member contents match checkout

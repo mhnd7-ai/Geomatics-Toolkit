@@ -1,0 +1,6 @@
+test_export_from_window (__main__.FieldWindowTests.test_export_from_window) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.378s
+
+OK
