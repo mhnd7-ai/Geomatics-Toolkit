@@ -1,4 +1,5 @@
 """Integration tests for the plugin dialog and native QGIS processing provider."""
+import struct
 import sys
 import tempfile
 import unittest
@@ -9,13 +10,19 @@ from qgis.core import (
     QgsApplication, QgsCoordinateReferenceSystem, QgsFeature, QgsGeometry,
     QgsProject, QgsRectangle, QgsVectorLayer,
 )
-from qgis.gui import QgsMapCanvas
+from osgeo import gdal, osr
+from qgis.core import QgsRasterLayer, QgsPointXY
+from qgis.PyQt.QtCore import QTimer, Qt
+from qgis.PyQt.QtTest import QTest
+from qgis.PyQt.QtWidgets import QApplication, QCheckBox, QPushButton, QDialogButtonBox
+from qgis.gui import QgsMapCanvas, QgsMapLayerComboBox
 from qgis.PyQt.QtWidgets import QMainWindow
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), "/usr/share/qgis/python/plugins"]
 
 from processing.core.Processing import Processing
+from survey_tools.field_tools import compare_at_point
 from survey_tools.plugin import SurveyDialog
 from survey_tools.operations import import_points
 
@@ -117,6 +124,58 @@ class DialogTests(unittest.TestCase):
         self.assertIn("Same XY", self.dialog.execute()[0])
         self.dialog.language.setCurrentIndex(0)
         self.assertIn("تطابق", self.dialog.execute()[0])
+
+    def test_worked_resection(self):
+        self.dialog.task.setCurrentIndex(7)
+        def enter_example():
+            dialog = QApplication.activeModalWidget()
+            next(button for button in dialog.findChildren(QPushButton)
+                 if button.text() == "Load worked example").click()
+            dialog.findChild(QDialogButtonBox).button(QDialogButtonBox.Ok).click()
+        QTimer.singleShot(0, enter_example)
+        self.assertIn("E = 1000.0000     N = 1000.0000", self.dialog.execute())
+
+    def test_dem_comparison(self):
+        layers = []
+        for epsg, pixel_size, values in [(4326, 1, (35, -9999)), (3857, 111320, (42, 18))]:
+            path = self.directory / f"{epsg}.tif"
+            dataset = gdal.GetDriverByName("GTiff").Create(str(path), 2, 1, 1, gdal.GDT_Int16)
+            dataset.SetGeoTransform((0, pixel_size, 0, pixel_size, 0, -pixel_size))
+            spatial = osr.SpatialReference()
+            spatial.ImportFromEPSG(epsg)
+            dataset.SetProjection(spatial.ExportToWkt())
+            band = dataset.GetRasterBand(1)
+            band.SetNoDataValue(-9999)
+            band.WriteRaster(0, 0, 2, 1, struct.pack("=2h", *values))
+            band = dataset = None
+            layers.append(QgsRasterLayer(str(path), str(epsg)))
+        point = QgsPointXY(.5, .5)
+        layer, values, delta = compare_at_point(*layers, point, self.crs, self.dialog.t)
+        self.assertEqual((values, delta), ([35, 42], 7))
+        feature = next(layer.getFeatures())
+        self.assertEqual(feature["delta_m"], 7)
+        self.assertEqual(feature.geometry().asPoint(), point)
+        self.assertTrue(layer.labelsEnabled())
+        for x in (1.5, 15):
+            with self.assertRaisesRegex(ValueError, "No elevation"):
+                compare_at_point(*layers, QgsPointXY(x, .5), self.crs, self.dialog.t)
+
+        self.project.addMapLayers(layers)
+        self.iface.canvas.setDestinationCrs(self.crs)
+        self.iface.canvas.setExtent(QgsRectangle(.45, .45, .55, .55))
+        self.dialog.task.setCurrentIndex(8)
+        def click_location():
+            dialog = QApplication.activeModalWidget()
+            for selector, raster in zip(dialog.findChildren(QgsMapLayerComboBox), layers):
+                selector.setLayer(raster)
+            preview = dialog.findChild(QgsMapCanvas)
+            QTest.mouseClick(preview.viewport(), Qt.LeftButton, pos=preview.viewport().rect().center())
+            dialog.findChild(QCheckBox).setChecked(True)
+            dialog.accept()
+        QTimer.singleShot(0, click_location)
+        self.assertIn("B − A = +7.000 m", self.dialog.execute())
+        self.assertTrue(any(l.labelsEnabled() for l in self.project.mapLayers().values()
+                            if isinstance(l, QgsVectorLayer)))
 
     def test_invalid_csv(self):
         source = self.directory / "broken.csv"

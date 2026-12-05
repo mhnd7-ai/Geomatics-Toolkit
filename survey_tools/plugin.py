@@ -9,6 +9,7 @@ from qgis.PyQt.QtWidgets import (
 from qgis.core import QgsMapLayerProxyModel, QgsProject, QgsVectorLayer
 from qgis.gui import QgsMapLayerComboBox, QgsProjectionSelectionDialog
 
+from .field_tools import dem_dialog, resection_dialog
 from .operations import export_pdf, export_points, import_points, inspect, measure
 
 
@@ -41,6 +42,8 @@ class SurveyDialog(QDialog):
         ("Count features by layer", "حصر المعالم حسب الطبقة"),
         ("Export current map to PDF", "تصدير الخريطة الحالية إلى PDF"),
         ("Check survey data", "فحص البيانات المساحية"),
+        ("Three-point resection", "التقاطع العكسي بثلاث نقاط"),
+        ("Compare two DEMs", "مقارنة نموذجي ارتفاعات"),
     ]
 
     def __init__(self, iface):
@@ -105,6 +108,8 @@ class SurveyDialog(QDialog):
             ("Counts all features in each vector layer in the project.", "يحسب عدد المعالم في كل طبقة متجهة بالمشروع."),
             ("Exports visible map layers at the current view.", "يصدّر الطبقات الظاهرة ضمن نطاق العرض الحالي."),
             ("Checks the CRS, empty or invalid geometries, and coincident XY points.", "يفحص نظام الإحداثيات والهندسات الفارغة وغير الصالحة والنقاط المتطابقة أفقيًا."),
+            ("Enter three controls and horizontal circle readings.", "أدخل إحداثيات ثلاث نقاط ضبط وقراءات الدائرة الأفقية."),
+            ("Load two elevation rasters and zoom to your study area before comparing.", "أضف نموذجي ارتفاعات إلى المشروع وكبّر منطقة الدراسة قبل المقارنة."),
         ]
         self.hint.setText(self.t(*hints[index]))
         self.report.clear()
@@ -171,3 +176,7 @@ class SurveyDialog(QDialog):
                     ] or [self.t("No vector layers", "لا توجد طبقات متجهة")]
         elif index == 6:
             return inspect(layer, self.t)
+        elif index == 7:
+            return resection_dialog(self, self.t)
+        elif index == 8:
+            return dem_dialog(self, self.iface.mapCanvas(), self.t)

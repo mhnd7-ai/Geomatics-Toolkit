@@ -105,3 +105,24 @@ print(tool["export_layouts"](r"C:\GIS\Deliverables"))
 ```
 
 استخدم Python 3.8 أو أحدث لأدوات التصدير. رقم الملف بيعكس ترتيب أسماء اللوحات أبجديًا.
+
+## Three-point resection
+
+Open **Three-point resection → Run → Load worked example**. Each row pairs one known point with its horizontal circle reading at the unknown station. Use the same instrument zero for all three sights and one planar coordinate system. Readings increase clockwise and are entered in decimal degrees.
+
+| Control | Easting | Northing | Direction |
+| --- | ---: | ---: | ---: |
+| A | 1000 | 1100 | 330° |
+| B | 1100 | 1000 | 60° |
+| C | 900 | 900 | 195° |
+
+Click OK. The station is **E 1000, N 1000**, in the input coordinate units. Adding its **30° orientation** to each reading gives grid azimuths of 0°, 90° and 225°. The report shows how the two observed angle differences locate the station. Three controls give an exact angle-only solution. An independent sight is needed to assess field accuracy. The calculator flags coincident or collinear controls and poorly intersecting angle circles, including the danger-circle configuration.
+
+## Compare elevations at a map point
+
+1. Obtain overlapping elevation tiles for your study area. Two free products are [SRTMGL1](https://doi.org/10.5067/MEaSUREs/SRTM/SRTMGL1.003) and [NASADEM HGT](https://doi.org/10.5067/MEaSUREs/NASADEM/NASADEM_HGT.001). Use the elevation band and check the vertical reference in the product metadata.
+2. Load both rasters into QGIS and zoom the main map to the study area. Open **Compare two DEMs**, choose the A and B layers and click the location in the preview of A.
+3. Confirm that both elevation bands use metres and the same vertical datum. The tool transforms the horizontal sampling position into each raster's CRS. It samples each raster at its native resolution. It does not convert vertical datums.
+4. Click OK. For A = 35 m and B = 42 m the displayed difference is **+7 m**. Inspect the new map point for both source names and elevations. Save the temporary layer to keep it. A void or a point outside either raster produces a message instead of a difference.
+
+**بالعربي** — لحساب المحطة اختر **التقاطع العكسي بثلاث نقاط**، وأدخل إحداثيات نقاط الضبط وقراءات الدائرة الأفقية بنفس الصفر، ثم اضغط موافق لعرض الخطوات. لمقارنة الارتفاعات افتح النموذجين في QGIS وكبّر منطقة الدراسة، ثم اختر **مقارنة نموذجي ارتفاعات** وحدّد موقعًا بالنقر. الفرق الموجب يعني أن النموذج B أعلى من A عند النقطة المختارة.

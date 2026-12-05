@@ -2,14 +2,14 @@
 
 # Geomatics Toolkit
 
-Import field points, check repeat surveys and prepare GIS or CAD deliverables. The **Survey Tools** plugin puts seven workflows inside QGIS, with an Arabic or English interface. The toolkit also includes Python, ArcPy and AutoLISP tools for survey records and drawing layouts.
+Import field points, check repeat surveys and prepare GIS or CAD deliverables. The **Survey Tools** plugin puts nine workflows inside QGIS, with an Arabic or English interface. The toolkit also includes Python, ArcPy and AutoLISP tools for survey records and drawing layouts.
 
 [![Tests](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml) · [MIT license](LICENSE) · [English and Arabic usage guide](USAGE.md)
 
 ## Install in QGIS
 
 1. In QGIS 3.40 or a later 3.x release, enable the built-in **Processing** plugin.
-2. Download **survey_tools-1.0.0.zip** from the [v1.0.0 release](https://github.com/mhnd7-ai/Geomatics-Toolkit/releases/tag/v1.0.0). Keep the plugin ZIP compressed.
+2. Download **survey_tools-1.1.0.zip** from the [v1.1.0 release](https://github.com/mhnd7-ai/Geomatics-Toolkit/releases/tag/v1.1.0). Keep the plugin ZIP compressed.
 3. Open **Plugins → Manage and Install Plugins → Install from ZIP**. Choose the downloaded file and click **Install Plugin**.
 4. Open **Plugins → Survey Tools | أدوات المساحة** and choose your interface language.
 
@@ -33,6 +33,10 @@ Download the [three-point example](examples/plugin_points.csv) using GitHub's **
 | Count features by layer | Lists the feature count for every vector layer in the project. |
 | Export current map to PDF | Writes the visible layers at the current map view to one PDF. |
 | Check survey data | Reports missing CRS, empty or invalid geometries and exact XY duplicates among single points. |
+| Three-point resection | Enter planar eastings, northings and three clockwise horizontal circle readings in decimal degrees. Shows the station, orientation and worked steps. |
+| Compare two DEMs | Click a location to sample band 1 in two loaded elevation rasters. Adds a temporary point labelled with the signed elevation difference in metres. |
+
+See the [worked resection and DEM walkthroughs](USAGE.md#three-point-resection).
 
 Imported and reprojected layers are temporary. To keep one, right-click the layer and choose **Export → Save Features As…**.
 
