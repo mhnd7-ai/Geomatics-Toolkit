@@ -24,3 +24,31 @@ jobs:
       - uses: actions/checkout@v6
       - run: apt-get update && apt-get install -y --no-install-recommends qgis python3-qgis
       - run: /usr/bin/python3 tests/qgis_workflows.py
+  windows:
+    name: Windows file exchange and toolkit window
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Report desktop product availability
+        shell: pwsh
+        run: |
+          $uninstall = @(
+            'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*'
+            'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
+            'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*'
+          )
+          $names = (Get-ItemProperty $uninstall -ErrorAction SilentlyContinue).DisplayName
+          foreach ($product in 'AutoCAD', 'Civil 3D', 'ArcGIS Pro', 'PIX4Dmapper') {
+            $matchesFound = @($names | Where-Object { $_ -like "*$product*" })
+            if ($matchesFound.Count) {
+              $matchesFound | ForEach-Object { Write-Output "Installed product entry: $_" }
+            } else {
+              Write-Output "No installed product entry for $product"
+            }
+          }
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -v
+      - run: python tests/field_exchange_window.py
