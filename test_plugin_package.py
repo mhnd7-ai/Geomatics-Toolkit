@@ -17,7 +17,8 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(first.read_bytes(), second.read_bytes())
             with ZipFile(first) as package:
                 expected = {f"survey_tools/{p.name}" for p in PLUGIN.iterdir() if p.is_file()}
-                self.assertEqual(set(package.namelist()), expected)
+                self.assertEqual(set(package.namelist()), expected | {"survey_tools/"})
+                self.assertTrue(package.getinfo("survey_tools/").is_dir())
                 for name in expected:
                     self.assertEqual(package.read(name), (PLUGIN.parent / name).read_bytes())
 
@@ -29,7 +30,10 @@ class PackageTests(unittest.TestCase):
                 self.assertIsNone(package.testzip())
                 names = package.namelist()
                 self.assertEqual(len(names), len(set(names)))
+                self.assertTrue(package.getinfo("survey_tools/").is_dir())
                 for name in names:
+                    if name == "survey_tools/":
+                        continue
                     path = PurePosixPath(name)
                     self.assertEqual(len(path.parts), 2)
                     self.assertEqual(path.parts[0], "survey_tools")
