@@ -5,9 +5,9 @@ import tempfile
 from contextlib import contextmanager
 from pathlib import Path
 
-from qgis.PyQt.QtCore import QVariant
+from qgis.PyQt.QtCore import QMetaType
 from qgis.core import (
-    QgsDistanceArea, QgsFeature, QgsField, QgsGeometry, QgsLayoutExporter,
+    Qgis, QgsVariantUtils, QgsDistanceArea, QgsFeature, QgsField, QgsGeometry, QgsLayoutExporter,
     QgsLayoutItemMap, QgsLayoutPoint, QgsLayoutSize, QgsPointXY, QgsPrintLayout,
     QgsProject, QgsVectorLayer, QgsWkbTypes,
 )
@@ -29,7 +29,7 @@ def import_points(path, crs, tr):
     layer = QgsVectorLayer("Point", Path(path).stem, "memory")
     layer.setCrs(crs)
     provider = layer.dataProvider()
-    provider.addAttributes([QgsField("id", QVariant.String)])
+    provider.addAttributes([QgsField("id", QMetaType.Type.QString)])
     layer.updateFields()
     with open(path, encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream, strict=True)
@@ -55,29 +55,33 @@ def import_points(path, crs, tr):
 
 
 def export_points(layer, path, tr):
-    if QgsWkbTypes.flatType(layer.wkbType()) != QgsWkbTypes.Point:
+    if QgsWkbTypes.flatType(layer.wkbType()) != Qgis.WkbType.Point:
         raise ValueError(tr("Choose a single-point layer", "اختر طبقة من نوع نقطة مفردة"))
     with output_file(path) as temp, open(temp, "w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(["id", "x", "y"])
+        id_index = layer.fields().indexFromName("id")
         for feature in layer.getFeatures():
             geom = feature.geometry()
             if geom.isEmpty():
                 raise ValueError(tr("Empty geometry", "هندسة فارغة") + f" #{feature.id()}")
             point = geom.asPoint()
-            writer.writerow([feature["id"] if "id" in layer.fields().names() else feature.id(), point.x(), point.y()])
+            identifier = feature[id_index] if id_index >= 0 else None
+            if QgsVariantUtils.isNull(identifier):
+                identifier = feature.id()
+            writer.writerow([identifier, point.x(), point.y()])
 
 
 def measure(layer, tr):
     kind = layer.geometryType()
-    if kind not in (QgsWkbTypes.LineGeometry, QgsWkbTypes.PolygonGeometry):
+    if kind not in (Qgis.GeometryType.Line, Qgis.GeometryType.Polygon):
         raise ValueError(tr("Choose lines or polygons", "اختر طبقة خطوط أو مضلعات"))
     if not layer.crs().isValid():
         raise ValueError(tr("Missing layer CRS", "نظام إحداثيات الطبقة غير محدد"))
     distance = QgsDistanceArea()
     distance.setSourceCrs(layer.crs(), QgsProject.instance().transformContext())
     distance.setEllipsoid("WGS84")
-    polygon = kind == QgsWkbTypes.PolygonGeometry
+    polygon = kind == Qgis.GeometryType.Polygon
     rows = []
     total = 0.0
     for feature in layer.getFeatures():
@@ -102,7 +106,7 @@ def inspect(layer, tr):
             issue = tr("Empty geometry", "هندسة فارغة")
         elif not geometry.isGeosValid():
             issue = tr("Invalid geometry", "هندسة غير صالحة")
-        elif QgsWkbTypes.flatType(geometry.wkbType()) == QgsWkbTypes.Point:
+        elif QgsWkbTypes.flatType(geometry.wkbType()) == Qgis.WkbType.Point:
             point = geometry.asPoint()
             key = (point.x(), point.y())
             if key not in seen:

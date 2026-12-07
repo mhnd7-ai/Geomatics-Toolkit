@@ -18,21 +18,26 @@ jobs:
       - run: python tests/large_exchange.py
   qgis:
     runs-on: ubuntu-latest
-    container: debian:trixie
+    container: qgis/qgis:3.44.16-noble
     env:
       QT_QPA_PLATFORM: offscreen
     steps:
       - uses: actions/checkout@v6
-      - run: apt-get update && apt-get install -y --no-install-recommends qgis python3-qgis xvfb xauth unzip
+      - name: Verify QGIS version and prepare display
+        run: |
+          /usr/bin/python3 -c 'from qgis.core import Qgis; print(Qgis.QGIS_VERSION); assert Qgis.QGIS_VERSION_INT == 34416'
+          apt-get update && apt-get install -y --no-install-recommends xvfb xauth unzip
+      - run: /usr/bin/python3 scripts/build_plugin.py /tmp/qa-package
       - run: /usr/bin/python3 tests/qgis_workflows.py
       - name: Exercise packaged plugin inside QGIS Desktop
         env:
           QT_QPA_PLATFORM: xcb
+          QA_PLUGIN: /tmp/qa-profile/profiles/default/python/plugins/survey_tools
           QA_ROOT: ${{ github.workspace }}
           QA_EVIDENCE: /tmp/qa-evidence
         run: |
           mkdir -p "$QA_EVIDENCE" /tmp/qa-profile/profiles/default/python/plugins
-          unzip -q dist/survey_tools-1.1.0.zip -d /tmp/qa-profile/profiles/default/python/plugins
+          unzip -q /tmp/qa-package/survey_tools-*.zip -d /tmp/qa-profile/profiles/default/python/plugins
           timeout 90 xvfb-run -a qgis --nologo --noversioncheck --profiles-path /tmp/qa-profile --code "$QA_ROOT/tests/qgis_desktop.py"
           cat "$QA_EVIDENCE/desktop.txt"
           grep -F "Unloaded plugin. PASSED" "$QA_EVIDENCE/desktop.txt"
@@ -41,6 +46,11 @@ jobs:
         with:
           name: qgis-desktop-evidence
           path: /tmp/qa-evidence/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: survey-tools-plugin
+          path: /tmp/qa-package/*.zip
+          if-no-files-found: error
   windows:
     name: Windows file exchange and toolkit window
     runs-on: windows-latest

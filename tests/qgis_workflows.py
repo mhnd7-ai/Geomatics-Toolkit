@@ -1,4 +1,5 @@
 """Integration tests for the plugin dialog and native QGIS processing provider."""
+import csv
 import struct
 import sys
 import tempfile
@@ -45,6 +46,8 @@ class Interface:
 class DialogTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if QgsApplication.instance() is not None:
+            return
         cls.app = QgsApplication([], False)
         cls.app.setPrefixPath("/usr", True)
         cls.app.initQgis()
@@ -78,6 +81,16 @@ class DialogTests(unittest.TestCase):
             self.dialog.execute()
         self.assertEqual(path.read_text(encoding="utf-8-sig").splitlines(),
                          (ROOT / "examples/plugin_points.csv").read_text().splitlines())
+
+    def test_null_id_export(self):
+        feature = next(self.layer.getFeatures())
+        self.assertTrue(self.layer.dataProvider().changeAttributeValues({feature.id(): {0: None}}))
+        self.dialog.task.setCurrentIndex(1)
+        path = self.directory / "null-id.csv"
+        with patch("survey_tools.plugin.QFileDialog.getSaveFileName", return_value=(str(path), "")):
+            self.dialog.execute()
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            self.assertEqual(next(csv.DictReader(stream))["id"], str(feature.id()))
 
     def test_reprojection(self):
         self.dialog.task.setCurrentIndex(2)
