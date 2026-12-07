@@ -34,7 +34,7 @@ Download and extract the [toolkit ZIP](https://github.com/mhnd7-ai/Geomatics-Too
 ## Install in QGIS
 
 1. In QGIS 3.40 or a later 3.x release, enable the built-in **Processing** plugin.
-2. Download **survey_tools-1.1.0.zip** from the [v1.1.0 release](https://github.com/mhnd7-ai/Geomatics-Toolkit/releases/tag/v1.1.0). Keep the plugin ZIP compressed.
+2. Download [survey_tools-1.1.0.zip](https://github.com/mhnd7-ai/Geomatics-Toolkit/raw/refs/tags/v1.1.1/dist/survey_tools-1.1.0.zip), the plugin package shipped with toolkit release [v1.1.1](https://github.com/mhnd7-ai/Geomatics-Toolkit/releases/tag/v1.1.1). The plugin keeps its own version number, 1.1.0. Keep the plugin ZIP compressed.
 3. Open **Plugins → Manage and Install Plugins → Install from ZIP**. Choose the downloaded file and click **Install Plugin**.
 4. Open **Plugins → Survey Tools | أدوات المساحة** and choose your interface language.
 
