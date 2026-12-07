@@ -6,11 +6,16 @@ from qgis.PyQt.QtWidgets import (
     QAction, QComboBox, QDialog, QFileDialog, QFormLayout, QLabel,
     QPlainTextEdit, QPushButton, QVBoxLayout,
 )
-from qgis.core import QgsMapLayerProxyModel, QgsProject, QgsVectorLayer
+from qgis.core import Qgis, QgsProject, QgsVectorLayer
 from qgis.gui import QgsMapLayerComboBox, QgsProjectionSelectionDialog
 
 from .field_tools import dem_dialog, resection_dialog
 from .operations import export_pdf, export_points, import_points, inspect, measure
+
+
+def feature_count(layer):
+    count = layer.featureCount()
+    return count if count >= 0 else sum(1 for _ in layer.getFeatures())
 
 
 class SurveyTools:
@@ -62,7 +67,7 @@ class SurveyDialog(QDialog):
         self.task_label = QLabel()
         form.addRow(self.task_label, self.task)
         self.layer = QgsMapLayerComboBox()
-        self.layer.setFilters(QgsMapLayerProxyModel.VectorLayer)
+        self.layer.setFilters(Qgis.LayerFilter.VectorLayer)
         if isinstance(iface.activeLayer(), QgsVectorLayer):
             self.layer.setLayer(iface.activeLayer())
         self.layer_label = QLabel()
@@ -171,7 +176,7 @@ class SurveyDialog(QDialog):
         elif index == 3:
             return measure(layer, self.t)
         elif index == 4:
-            return [f"{item.name()}   {sum(1 for _ in item.getFeatures())}"
+            return [f"{item.name()}   {feature_count(item)}"
                     for item in project.mapLayers().values() if isinstance(item, QgsVectorLayer)
                     ] or [self.t("No vector layers", "لا توجد طبقات متجهة")]
         elif index == 6:

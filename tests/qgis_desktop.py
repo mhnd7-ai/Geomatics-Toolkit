@@ -3,6 +3,7 @@ import os
 import sys
 import traceback
 import runpy
+import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from qgis import utils
@@ -20,6 +21,7 @@ def probe():
             utils.updateAvailablePlugins()
             assert utils.loadPlugin("survey_tools") and utils.startPlugin("survey_tools")
             plugin = utils.plugins["survey_tools"]
+            assert Path(sys.modules["survey_tools"].__file__).resolve().parent == Path(os.environ["QA_PLUGIN"]).resolve()
             print("Loaded package from", sys.modules["survey_tools"].__file__, file=log)
             def close_dialog():
                 dialog = QApplication.activeModalWidget()
@@ -70,6 +72,12 @@ def probe():
                 pdf, = export(tmp).glob("*.pdf")
                 assert pdf.read_bytes().startswith(b"%PDF")
                 print("Exported layout", pdf.name, pdf.stat().st_size, "bytes", file=log)
+            project.removeAllMapLayers()
+            suite_class = runpy.run_path(str(root / "tests/qgis_workflows.py"))["DialogTests"]
+            result = unittest.TextTestRunner(stream=log, verbosity=2).run(
+                unittest.defaultTestLoader.loadTestsFromTestCase(suite_class)
+            )
+            assert result.wasSuccessful()
             assert utils.unloadPlugin("survey_tools")
             print("Unloaded plugin. PASSED", file=log)
         except BaseException:

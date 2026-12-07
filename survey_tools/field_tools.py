@@ -1,12 +1,12 @@
 import math
 
-from qgis.PyQt.QtCore import Qt, QVariant
+from qgis.PyQt.QtCore import Qt, QMetaType
 from qgis.PyQt.QtWidgets import (
     QCheckBox, QDialog, QDialogButtonBox, QFormLayout, QLabel, QMessageBox,
     QPushButton, QTableWidget, QTableWidgetItem, QVBoxLayout,
 )
 from qgis.core import (
-    QgsCoordinateTransform, QgsFeature, QgsField, QgsGeometry, QgsMapLayerProxyModel,
+    QgsCoordinateTransform, QgsFeature, QgsField, QgsGeometry, Qgis,
     QgsPalLayerSettings, QgsPointXY, QgsProject, QgsVectorLayer, QgsVectorLayerSimpleLabeling,
 )
 from qgis.gui import QgsMapCanvas, QgsMapLayerComboBox, QgsMapToolEmitPoint, QgsVertexMarker
@@ -84,9 +84,9 @@ def compare_at_point(first, second, point, crs, tr):
     layer = QgsVectorLayer("Point", tr("Elevation difference", "فرق الارتفاع") + f" ({second.name()} − {first.name()})", "memory")
     layer.setCrs(crs)
     provider = layer.dataProvider()
-    provider.addAttributes([QgsField("dem_a", QVariant.String), QgsField("dem_b", QVariant.String),
-                            QgsField("z_a_m", QVariant.Double), QgsField("z_b_m", QVariant.Double),
-                            QgsField("delta_m", QVariant.Double)])
+    provider.addAttributes([QgsField("dem_a", QMetaType.Type.QString), QgsField("dem_b", QMetaType.Type.QString),
+                            QgsField("z_a_m", QMetaType.Type.Double), QgsField("z_b_m", QMetaType.Type.Double),
+                            QgsField("delta_m", QMetaType.Type.Double)])
     layer.updateFields()
     feature = QgsFeature(layer.fields())
     feature.setGeometry(QgsGeometry.fromPointXY(point))
@@ -111,7 +111,7 @@ def dem_dialog(parent, canvas, tr):
     selectors = []
     for name in ("A", "B"):
         selector = QgsMapLayerComboBox()
-        selector.setFilters(QgsMapLayerProxyModel.RasterLayer)
+        selector.setFilters(Qgis.LayerFilter.RasterLayer)
         form.addRow("DEM " + name, selector)
         selectors.append(selector)
     if selectors[1].count() > 1:

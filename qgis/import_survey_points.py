@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from qgis.PyQt.QtCore import QVariant
+from qgis.PyQt.QtCore import QMetaType
 from qgis.core import (
     Qgis,
     QgsCoordinateReferenceSystem,
@@ -34,9 +34,9 @@ def load_survey_points(csv_path, epsg, project=None):
     layer.setCrs(crs)
     provider = layer.dataProvider()
     if not provider.addAttributes([
-        QgsField("point_number", QVariant.Int),
-        QgsField("elevation", QVariant.Double),
-        QgsField("description", QVariant.String, len=254),
+        QgsField("point_number", QMetaType.Type.Int),
+        QgsField("elevation", QMetaType.Type.Double),
+        QgsField("description", QMetaType.Type.QString, len=254),
     ]):
         raise RuntimeError("Could not create the survey fields")
     layer.updateFields()
