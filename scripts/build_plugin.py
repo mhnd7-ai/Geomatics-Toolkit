@@ -15,6 +15,10 @@ def build(output):
     archive = output / f"survey_tools-{version}.zip"
     files = [*PLUGIN.glob("*.py"), *(PLUGIN / name for name in ("metadata.txt", "icon.png", "LICENSE"))]
     with ZipFile(archive, "w") as package:
+        directory = ZipInfo("survey_tools/")
+        directory.create_system = 3
+        directory.external_attr = (0o40755 << 16) | 0x10
+        package.writestr(directory, b"")
         for source in sorted(files):
             entry = ZipInfo(f"survey_tools/{source.name}")
             entry.create_system = 3
