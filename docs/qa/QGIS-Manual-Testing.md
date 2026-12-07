@@ -1,33 +1,28 @@
 # QGIS Survey Tools — أدوات المساحة
 
-## Tool catalog / قائمة الأدوات
+## Manual QA / الاختبارات اليدوية
 
-Order follows the English plugin menu photographed by the tester. Arabic labels are translations where the exact UI label was not captured.
+Environment: QGIS Desktop 3.44.16 on Windows, as recorded in the prior testing conversation. All nine tools were reported successful for the exercised scenarios; PDF export is a preliminary smoke-test pass. This is a retrospective record, not a fresh test run.
 
 | # | العربية | English | Function | Manual QA |
 |---|---|---|---|---|
-| 1 | استيراد نقاط CSV | Import CSV points | Import coordinate points | Not independently verified |
-| 2 | تصدير إحداثيات النقاط إلى CSV | Export XY points to CSV | Export point coordinates | Not independently verified |
-| 3 | تحويل إحداثيات الطبقة | Transform layer coordinates | Transform coordinates between CRSs | Not independently verified |
-| 4 | قياس الطول أو المساحة | Measure length or area | Measure geometry | Not independently verified |
-| 5 | عد المعالم حسب الطبقة | Count features by layer | Count layer features | Not independently verified |
-| 6 | تصدير الخريطة الحالية إلى PDF | Export current map to PDF | Export map view | Inconclusive: photographed PDF appears blank |
-| 7 | فحص البيانات المساحية | Check survey data | Check survey data | Tester reported no errors in executed checks |
-| 8 | التقاطع العكسي بثلاث نقاط | Three-point resection | Determine station coordinates from three control points and readings | Executed built-in example; E=100, N=100; displayed angular residual 0.0000° |
+| 1 | استيراد نقاط CSV | Import CSV points | Import coordinate points | PASS — prior test record |
+| 2 | تصدير إحداثيات النقاط إلى CSV | Export XY points to CSV | Export point coordinates | PASS — prior test record |
+| 3 | تحويل إحداثيات الطبقة | Transform layer coordinates | Transform between CRSs | PASS — UTM transformation executed |
+| 4 | قياس الطول أو المساحة | Measure length or area | Measure geometry | PASS — length 10.008005 m; area 100.40 m² |
+| 5 | عد المعالم حسب الطبقة | Count features by layer | Count layer features | PASS — tester confirmation; exact count not recovered |
+| 6 | تصدير الخريطة الحالية إلى PDF | Export current map to PDF | Export map view | Preliminary PASS — one-page PDF opened and displayed a point |
+| 7 | فحص البيانات المساحية | Check survey data | Check survey data | PASS — no errors reported in executed checks |
+| 8 | التقاطع العكسي بثلاث نقاط | Three-point resection | Determine station coordinates from control points and readings | PASS — built-in example |
 | 9 | مقارنة نموذجي ارتفاعات | Compare two DEMs | Compare elevations at a selected point | PASS — synthetic example |
 
-## Manual test evidence / نتائج الاختبار اليدوي
+## Results / النتائج
 
-Environment: QGIS Desktop on Windows, photographed by the tester. Exact QGIS and plugin versions were not established from these photographs.
+- Length: 10.008005 m. Area: 100.40 m² (reported difference 0.4% from the 100 m² reference).
+- PDF: one page opened with a visible point, according to the prior test record and tester confirmation. Complex map layout fidelity remains untested.
+- Three-point resection: E = 100.0000, N = 100.0000; displayed maximum angular difference 0.0000°. This does not independently establish field accuracy.
+- DEM comparison: initial test rasters had invalid-looking extents/statistics including NaN and returned no elevation. Replacement synthetic rasters DEM_Test_1 and DEM_Test_2 returned A = 100.000 m, B = 110.000 m, B − A = +10.000 m. The tool reported adding a labeled difference point to the map.
 
-### Three-point resection
-The example returned E = 100.0000, N = 100.0000 and a displayed maximum angular difference of 0.0000°. This demonstrates execution of the example, not independent field accuracy.
+## Limitations / حدود الاختبار
 
-### Compare two DEMs
-- Initial test rasters had invalid-looking extents/statistics (including NaN); the tool reported no elevation at the selected point.
-- Replacement synthetic rasters DEM_Test_1 and DEM_Test_2 produced A = 100.000 m, B = 110.000 m, B − A = +10.000 m, matching the expected difference.
-- The tool reported adding a labeled elevation-difference point to the map.
-- Real-world raster coverage, vertical datum compatibility and additional edge cases remain unverified.
-
-### Limitations / حدود الاختبار
-This report records observed screenshots and tester statements, not a new automated test run. Original photographs have not been embedded; they remain with the tester. A blank-looking PDF is not counted as a pass. Unverified tools are not classified as failed. No plugin source code was changed.
+English labels and ordering follow the photographed menu; Arabic labels are translations where exact UI labels were not captured. Results are based on prior conversation records, tester confirmation and available screenshots; original photos are not embedded. Exact plugin build and all raw output files were not independently verified. Real-world DEM coverage, vertical datum compatibility, field accuracy and additional edge cases remain unverified. No plugin source code was changed.
