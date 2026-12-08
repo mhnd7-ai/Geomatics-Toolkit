@@ -35,7 +35,7 @@ class SurveyTools:
 
     def open(self):
         dialog = SurveyDialog(self.iface)
-        dialog.exec_()
+        dialog.exec()
 
 
 class SurveyDialog(QDialog):
@@ -90,7 +90,7 @@ class SurveyDialog(QDialog):
 
     def translate(self):
         QSettings().setValue("SurveyTools/language", self.language.currentIndex())
-        self.setLayoutDirection(self.t(Qt.LeftToRight, Qt.RightToLeft))
+        self.setLayoutDirection(self.t(Qt.LayoutDirection.LeftToRight, Qt.LayoutDirection.RightToLeft))
         index = max(self.task.currentIndex(), 0)
         self.task.blockSignals(True)
         self.task.clear()
@@ -122,7 +122,7 @@ class SurveyDialog(QDialog):
     def choose_crs(self, initial):
         picker = QgsProjectionSelectionDialog(self)
         picker.setCrs(initial)
-        if picker.exec_():
+        if picker.exec():
             crs = picker.crs()
             if not crs.isValid():
                 raise ValueError(self.t("Choose a valid CRS", "اختر نظام إحداثيات صالحًا"))
