@@ -10,6 +10,8 @@ from qgis.core import Qgis, QgsProject, QgsVectorLayer
 from qgis.gui import QgsMapLayerComboBox, QgsProjectionSelectionDialog
 
 from .field_tools import dem_dialog, resection_dialog
+from .field_geometry import TOOLS, run_field_tool
+from .survey_dialogs import compare_dialog, traverse_dialog
 from .operations import export_pdf, export_points, import_points, inspect, measure
 
 
@@ -49,7 +51,9 @@ class SurveyDialog(QDialog):
         ("Check survey data", "فحص البيانات المساحية"),
         ("Three-point resection", "التقاطع العكسي بثلاث نقاط"),
         ("Compare two DEMs", "مقارنة نموذجي ارتفاعات"),
-    ]
+        ("Compare repeat surveys", "مقارنة رفعتين مساحيتين"),
+        ("Adjust closed traverse", "ضبط الترافيرس المغلق"),
+    ] + [tool[0] for tool in TOOLS]
 
     def __init__(self, iface):
         super().__init__(iface.mainWindow())
@@ -104,7 +108,7 @@ class SurveyDialog(QDialog):
 
     def update_controls(self):
         index = self.task.currentIndex()
-        self.layer.setEnabled(index in (1, 2, 3, 6))
+        self.layer.setEnabled(index in (1, 2, 3, 6) or index >= 11)
         hints = [
             ("UTF-8 CSV with id,x,y. Choose the source CRS. Imported points form a temporary layer.", "ملف CSV بترميز UTF-8 وأعمدة id,x,y. اختر نظام إحداثيات المصدر. تُضاف النقاط إلى طبقة مؤقتة."),
             ("Writes id,x,y in the layer CRS. Only XY coordinates are exported.", "يكتب الأعمدة id,x,y بنظام الطبقة ويصدّر الإحداثيات الأفقية فقط."),
@@ -115,8 +119,16 @@ class SurveyDialog(QDialog):
             ("Checks the CRS, empty or invalid geometries, and coincident XY points.", "يفحص نظام الإحداثيات والهندسات الفارغة وغير الصالحة والنقاط المتطابقة أفقيًا."),
             ("Enter three controls and horizontal circle readings.", "أدخل إحداثيات ثلاث نقاط ضبط وقراءات الدائرة الأفقية."),
             ("Load two elevation rasters and zoom to your study area before comparing.", "أضف نموذجي ارتفاعات إلى المشروع وكبّر منطقة الدراسة قبل المقارنة."),
+            ("Match two survey CSVs by point number and map differences.", "طابق نقاط ملفي الرفع برقم النقطة واعرض الفروق على الخريطة."),
+            ("Balance interior angles and adjust horizontal legs by Bowditch.", "اضبط الزوايا الداخلية ووزّع خطأ القفل الخطي بطريقة بوديتش."),
         ]
-        self.hint.setText(self.t(*hints[index]))
+        if index >= 11:
+            instruction = self.t(*TOOLS[index - 11][1])
+            self.hint.setText(instruction + " " + self.t(
+                "Uses selected features, or the whole layer. Choose a projected metre CRS.",
+                "تُستخدم المعالم المحددة أو الطبقة كلها. اختر طبقة بنظام مسقط بالمتر."))
+        else:
+            self.hint.setText(self.t(*hints[index]))
         self.report.clear()
 
     def choose_crs(self, initial):
@@ -185,3 +197,9 @@ class SurveyDialog(QDialog):
             return resection_dialog(self, self.t)
         elif index == 8:
             return dem_dialog(self, self.iface.mapCanvas(), self.t)
+        elif index == 9:
+            return compare_dialog(self, self.t)
+        elif index == 10:
+            return traverse_dialog(self, self.t)
+        elif index >= 11:
+            return run_field_tool(self, index - 11, layer)

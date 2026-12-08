@@ -1,0 +1,4 @@
+point_number,easting,northing,elevation,description
+101,777000.125,3456000.5,12.77,At vertical tolerance
+102,777020.125,3456010.5,13.19,Check height
+104,777060,3456050,12.0,New point

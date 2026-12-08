@@ -16,8 +16,8 @@ from qgis.core import QgsRasterLayer, QgsPointXY
 from qgis.PyQt.QtCore import QTimer, Qt
 from qgis.PyQt.QtTest import QTest
 from qgis.PyQt.QtWidgets import QApplication, QCheckBox, QPushButton, QDialogButtonBox
-from qgis.gui import QgsMapCanvas, QgsMapLayerComboBox
-from qgis.PyQt.QtWidgets import QMainWindow
+from qgis.gui import QgsMapCanvas, QgsMapLayerComboBox, QgsFileWidget
+from qgis.PyQt.QtWidgets import QMainWindow, QLineEdit, QPlainTextEdit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), "/usr/share/qgis/python/plugins"]
@@ -189,6 +189,108 @@ class DialogTests(unittest.TestCase):
         self.assertIn("B − A = +7.000 m", self.dialog.execute())
         self.assertTrue(any(l.labelsEnabled() for l in self.project.mapLayers().values()
                             if isinstance(l, QgsVectorLayer)))
+
+    def test_repeat_survey_dialog(self):
+        self.project.setCrs(QgsCoordinateReferenceSystem("EPSG:32636"))
+        self.dialog.task.setCurrentIndex(9)
+
+        def enter_files():
+            dialog = QApplication.activeModalWidget()
+            for picker, name in zip(dialog.findChildren(QgsFileWidget), ("survey_points", "revisit_points")):
+                picker.setFilePath(str(ROOT / "examples" / (name + ".csv")))
+            dialog.accept()
+
+        QTimer.singleShot(0, enter_files)
+        self.assertIn("Exceeds tolerance: 1", self.dialog.execute())
+        layer, = self.project.mapLayersByName("Compare repeat surveys")
+        statuses = {f["point_number"]: f["status"] for f in layer.getFeatures()}
+        self.assertEqual(statuses, {101: "within", 102: "review", 103: "missing", 104: "new"})
+        self.assertEqual(len(layer.renderer().categories()), 4)
+
+    def test_traverse_dialog(self):
+        self.project.setCrs(QgsCoordinateReferenceSystem("EPSG:32636"))
+        self.dialog.task.setCurrentIndex(10)
+
+        def enter_legs():
+            dialog = QApplication.activeModalWidget()
+            for edit, value in zip(dialog.findChildren(QLineEdit, options=Qt.FindDirectChildrenOnly),
+                                   ("500000", "3000000", "0")):
+                edit.setText(value)
+            dialog.findChild(QPlainTextEdit).setPlainText("A,90,100\nB,90,101\nC,90,100\nD,90,100")
+            dialog.accept()
+
+        QTimer.singleShot(0, enter_legs)
+        self.assertIn("Perimeter (m) = 401", self.dialog.execute())
+        layer, = self.project.mapLayersByName("Adjust closed traverse")
+        legs = {f["from_id"]: f for f in layer.getFeatures()}
+        self.assertAlmostEqual(legs["A"]["corr_e"], -100 / 401)
+        self.assertAlmostEqual(legs["D"]["raw_end_e"], 500001)
+        self.assertEqual(legs["D"].geometry().asPolyline()[-1], QgsPointXY(500000, 3000000))
+
+    def sample_layer(self, kind, wkts):
+        layer = QgsVectorLayer(kind + "?crs=EPSG:32636", "fixture", "memory")
+        for wkt in wkts:
+            f = QgsFeature()
+            f.setGeometry(QgsGeometry.fromWkt(wkt))
+            self.assertTrue(layer.dataProvider().addFeatures([f])[0])
+        self.project.addMapLayer(layer)
+        self.dialog.layer.setLayer(layer)
+        return layer
+
+    def field_result(self, index, *values):
+        self.dialog.task.setCurrentIndex(index)
+        with patch("survey_tools.field_geometry.QInputDialog.getDouble",
+                   side_effect=[(v, True) for v in values]):
+            self.dialog.run()
+        layers = self.project.mapLayersByName(self.dialog.task.currentText())
+        self.assertEqual(len(layers), 1, self.dialog.report.toPlainText())
+        return list(layers[0].getFeatures())
+
+    def test_alignment_stations(self):
+        layer = self.sample_layer("LineString", ["LINESTRING(0 0,0 10,10 10)",
+                                                  "LINESTRING(0 0,0 3)"])
+        first = next(layer.getFeatures())
+        layer.selectByIds([first.id()])
+        points = self.field_result(11, 10)
+        self.assertEqual([p["chain_m"] for p in points], [0, 10, 20])
+        self.assertEqual(points[1].geometry().asPoint(), QgsPointXY(0, 10))
+
+    def test_segment_azimuths(self):
+        self.sample_layer("MultiLineString", ["MULTILINESTRING((0 0,3 4),(2 2,1 2))"])
+        rows = self.field_result(12)
+        self.assertEqual([r["part_no"] for r in rows], [1, 2])
+        self.assertEqual(rows[0]["length_m"], 5)
+        self.assertAlmostEqual(rows[0]["azimuth_deg"], 36.86989765)
+        self.assertEqual(rows[1]["azimuth_deg"], 270)
+
+    def test_corner_schedule(self):
+        self.sample_layer("Polygon", ["POLYGON((0 0,10 0,10 10,0 10,0 0),(1 1,1 2,2 1,1 1))"])
+        rows = self.field_result(13)
+        self.assertEqual([r["ring_no"] for r in rows], [1]*4 + [2]*3)
+        self.assertEqual(rows[-1]["easting"], 2)
+
+    def test_stakeout(self):
+        self.sample_layer("Point", ["POINT(10 20)"])
+        row, = self.field_result(14, 90, 25)
+        self.assertEqual(row.geometry().asPoint(), QgsPointXY(35, 20))
+
+    def test_chainage_and_offset(self):
+        self.sample_layer("LineString", ["LINESTRING(0 0,10 0,10 10)"])
+        row, = self.field_result(15, 12, 4)
+        self.assertEqual((row["chain_m"], row["offset_m"]), (14, 2))
+        self.assertEqual(row.geometry().asPoint(), QgsPointXY(10, 4))
+
+    def test_signed_grades(self):
+        self.sample_layer("LineStringZ", ["LINESTRING Z(0 0 15,3 4 14)"])
+        row, = self.field_result(16)
+        self.assertEqual((row["run_m"], row["rise_m"], row["grade_pct"]), (5, -1, -20))
+
+    def test_grade_rejects_missing_z(self):
+        self.sample_layer("LineString", ["LINESTRING(0 0,3 4)"])
+        self.dialog.task.setCurrentIndex(16)
+        self.dialog.run()
+        self.assertIn("finite Z", self.dialog.report.toPlainText())
+        self.assertFalse(self.project.mapLayersByName(self.dialog.task.currentText()))
 
     def test_invalid_csv(self):
         source = self.directory / "broken.csv"
