@@ -126,3 +126,22 @@ Click OK. The station is **E 1000, N 1000**, in the input coordinate units. Addi
 4. Click OK. For A = 35 m and B = 42 m the displayed difference is **+7 m**. Inspect the new map point for both source names and elevations. Save the temporary layer to keep it. A void or a point outside either raster produces a message instead of a difference.
 
 **بالعربي** — لحساب المحطة اختر **التقاطع العكسي بثلاث نقاط**، وأدخل إحداثيات نقاط الضبط وقراءات الدائرة الأفقية بنفس الصفر، ثم اضغط موافق لعرض الخطوات. لمقارنة الارتفاعات افتح النموذجين في QGIS وكبّر منطقة الدراسة، ثم اختر **مقارنة نموذجي ارتفاعات** وحدّد موقعًا بالنقر. الفرق الموجب يعني أن النموذج B أعلى من A عند النقطة المختارة.
+
+## Repeat surveys and closed traverses
+
+**مقارنة رفعتين مساحيتين** — اختَر ملف الرفع القديم ثم الجديد وحدّد نظام الإحداثيات المسقط بالمتر. لازم يكون مرجع المناسيب واحدًا في الملفين. حدود السماح الأفقية والرأسية قابلة للتغيير. افتح جدول صفات طبقة النقط لقراءة الفروق (الجديد ناقص القديم).
+
+Try [the earlier survey](examples/survey_points.csv) and [the revisit](examples/revisit_points.csv) with EPSG:32636, horizontal tolerance 0.03 m and vertical tolerance 0.02 m. Point 101 is exactly at the vertical limit and stays green. Point 102 is red (+0.04 m), 103 is missing (grey, earlier location), and 104 is new (blue). Matched points appear at their later positions.
+
+**ضبط الترافيرس المغلق** — أدخل إحداثيات البداية وسمت أول ضلع مقاسًا من الشمال الشبكي مع عقارب الساعة. اختَر اتجاه دوران المسار. اكتب كل محطة مرة واحدة، ومعها زاويتها الداخلية بالدرجات العشرية والمسافة الأفقية بالمتر إلى المحطة التالية. آخر ضلع يرجع تلقائيًا إلى البداية.
+
+For a clockwise loop, start at E 500000, N 3000000 with first azimuth 0°. Paste these rows:
+
+```csv
+A,90,100
+B,90,101
+C,90,100
+D,90,100
+```
+
+The perimeter is 401 m. Angular misclosure is 0° and the unbalanced endpoint is 1 m east of A. The tool distributes angular misclosure equally, then uses Bowditch corrections proportional to horizontal leg lengths. Review the reported errors against the job tolerances before using adjusted coordinates. The output line table includes observed-length legs, adjusted angles and azimuths, Bowditch E/N corrections, and each endpoint's coordinates before either adjustment and after both. Both tools create temporary layers. Use **Export → Save Features As…** to keep them.

@@ -10,6 +10,7 @@ from qgis.core import Qgis, QgsProject, QgsVectorLayer
 from qgis.gui import QgsMapLayerComboBox, QgsProjectionSelectionDialog
 
 from .field_tools import dem_dialog, resection_dialog
+from .survey_dialogs import compare_dialog, traverse_dialog
 from .operations import export_pdf, export_points, import_points, inspect, measure
 
 
@@ -49,6 +50,8 @@ class SurveyDialog(QDialog):
         ("Check survey data", "فحص البيانات المساحية"),
         ("Three-point resection", "التقاطع العكسي بثلاث نقاط"),
         ("Compare two DEMs", "مقارنة نموذجي ارتفاعات"),
+        ("Compare repeat surveys", "مقارنة رفعتين مساحيتين"),
+        ("Adjust closed traverse", "ضبط الترافيرس المغلق"),
     ]
 
     def __init__(self, iface):
@@ -115,6 +118,8 @@ class SurveyDialog(QDialog):
             ("Checks the CRS, empty or invalid geometries, and coincident XY points.", "يفحص نظام الإحداثيات والهندسات الفارغة وغير الصالحة والنقاط المتطابقة أفقيًا."),
             ("Enter three controls and horizontal circle readings.", "أدخل إحداثيات ثلاث نقاط ضبط وقراءات الدائرة الأفقية."),
             ("Load two elevation rasters and zoom to your study area before comparing.", "أضف نموذجي ارتفاعات إلى المشروع وكبّر منطقة الدراسة قبل المقارنة."),
+            ("Match two survey CSVs by point number and map differences.", "طابق نقاط ملفي الرفع برقم النقطة واعرض الفروق على الخريطة."),
+            ("Balance interior angles and adjust horizontal legs by Bowditch.", "اضبط الزوايا الداخلية ووزّع خطأ القفل الخطي بطريقة بوديتش."),
         ]
         self.hint.setText(self.t(*hints[index]))
         self.report.clear()
@@ -185,3 +190,7 @@ class SurveyDialog(QDialog):
             return resection_dialog(self, self.t)
         elif index == 8:
             return dem_dialog(self, self.iface.mapCanvas(), self.t)
+        elif index == 9:
+            return compare_dialog(self, self.t)
+        elif index == 10:
+            return traverse_dialog(self, self.t)

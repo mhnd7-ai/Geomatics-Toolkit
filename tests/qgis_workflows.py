@@ -16,8 +16,8 @@ from qgis.core import QgsRasterLayer, QgsPointXY
 from qgis.PyQt.QtCore import QTimer, Qt
 from qgis.PyQt.QtTest import QTest
 from qgis.PyQt.QtWidgets import QApplication, QCheckBox, QPushButton, QDialogButtonBox
-from qgis.gui import QgsMapCanvas, QgsMapLayerComboBox
-from qgis.PyQt.QtWidgets import QMainWindow
+from qgis.gui import QgsMapCanvas, QgsMapLayerComboBox, QgsFileWidget
+from qgis.PyQt.QtWidgets import QMainWindow, QLineEdit, QPlainTextEdit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), "/usr/share/qgis/python/plugins"]
@@ -189,6 +189,43 @@ class DialogTests(unittest.TestCase):
         self.assertIn("B − A = +7.000 m", self.dialog.execute())
         self.assertTrue(any(l.labelsEnabled() for l in self.project.mapLayers().values()
                             if isinstance(l, QgsVectorLayer)))
+
+    def test_repeat_survey_dialog(self):
+        self.project.setCrs(QgsCoordinateReferenceSystem("EPSG:32636"))
+        self.dialog.task.setCurrentIndex(9)
+
+        def enter_files():
+            dialog = QApplication.activeModalWidget()
+            for picker, name in zip(dialog.findChildren(QgsFileWidget), ("survey_points", "revisit_points")):
+                picker.setFilePath(str(ROOT / "examples" / (name + ".csv")))
+            dialog.accept()
+
+        QTimer.singleShot(0, enter_files)
+        self.assertIn("Exceeds tolerance: 1", self.dialog.execute())
+        layer, = self.project.mapLayersByName("Compare repeat surveys")
+        statuses = {f["point_number"]: f["status"] for f in layer.getFeatures()}
+        self.assertEqual(statuses, {101: "within", 102: "review", 103: "missing", 104: "new"})
+        self.assertEqual(len(layer.renderer().categories()), 4)
+
+    def test_traverse_dialog(self):
+        self.project.setCrs(QgsCoordinateReferenceSystem("EPSG:32636"))
+        self.dialog.task.setCurrentIndex(10)
+
+        def enter_legs():
+            dialog = QApplication.activeModalWidget()
+            for edit, value in zip(dialog.findChildren(QLineEdit, options=Qt.FindDirectChildrenOnly),
+                                   ("500000", "3000000", "0")):
+                edit.setText(value)
+            dialog.findChild(QPlainTextEdit).setPlainText("A,90,100\nB,90,101\nC,90,100\nD,90,100")
+            dialog.accept()
+
+        QTimer.singleShot(0, enter_legs)
+        self.assertIn("Perimeter (m) = 401", self.dialog.execute())
+        layer, = self.project.mapLayersByName("Adjust closed traverse")
+        legs = {f["from_id"]: f for f in layer.getFeatures()}
+        self.assertAlmostEqual(legs["A"]["corr_e"], -100 / 401)
+        self.assertAlmostEqual(legs["D"]["raw_end_e"], 500001)
+        self.assertEqual(legs["D"].geometry().asPolyline()[-1], QgsPointXY(500000, 3000000))
 
     def test_invalid_csv(self):
         source = self.directory / "broken.csv"

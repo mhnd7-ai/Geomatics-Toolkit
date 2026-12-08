@@ -2,7 +2,7 @@
 
 # Geomatics Toolkit
 
-Import field points, check repeat surveys and prepare GIS or CAD deliverables. The **Survey Tools** plugin puts nine workflows inside QGIS, with an Arabic or English interface. The toolkit also includes Python, ArcPy and AutoLISP tools for survey records and drawing layouts.
+Import field points, check repeat surveys and prepare GIS or CAD deliverables. The **Survey Tools** plugin puts eleven workflows inside QGIS, with an Arabic or English interface. The toolkit also includes Python, ArcPy and AutoLISP tools for survey records and drawing layouts.
 
 [![Tests](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml) · [MIT license](LICENSE) · [English and Arabic usage guide](USAGE.md)
 
@@ -34,7 +34,7 @@ Download and extract the [toolkit ZIP](https://github.com/mhnd7-ai/Geomatics-Too
 ## Install in QGIS
 
 1. In QGIS 3.40 or a later 3.x release, enable the built-in **Processing** plugin.
-2. Download [survey_tools-1.1.0.zip](https://github.com/mhnd7-ai/Geomatics-Toolkit/raw/refs/tags/v1.1.1/dist/survey_tools-1.1.0.zip), the plugin package shipped with toolkit release [v1.1.1](https://github.com/mhnd7-ai/Geomatics-Toolkit/releases/tag/v1.1.1). The plugin keeps its own version number, 1.1.0. Keep the plugin ZIP compressed.
+2. Download [survey_tools-1.2.0.zip](dist/survey_tools-1.2.0.zip) using **Download raw file**. Keep the ZIP compressed.
 3. Open **Plugins → Manage and Install Plugins → Install from ZIP**. Choose the downloaded file and click **Install Plugin**.
 4. Open **Plugins → Survey Tools | أدوات المساحة** and choose your interface language.
 
@@ -60,6 +60,10 @@ Download the [three-point example](examples/plugin_points.csv) using GitHub's **
 | Check survey data | Reports missing CRS, empty or invalid geometries and exact XY duplicates among single points. |
 | Three-point resection | Enter planar eastings, northings and three clockwise horizontal circle readings in decimal degrees. Shows the station, orientation and worked steps. |
 | Compare two DEMs | Click a location to sample band 1 in two loaded elevation rasters. Adds a temporary point labelled with the signed elevation difference in metres. |
+| Compare repeat surveys | Compare two point-number CSVs on a common metre grid and vertical datum. The temporary point layer shows horizontal and vertical changes, new and missing points. |
+| Adjust closed traverse | Enter start coordinates, first grid azimuth and one interior angle and outgoing horizontal distance per station. Draws adjusted legs with raw and adjusted endpoints in the attribute table. |
+
+[Worked examples for both tools](USAGE.md#repeat-surveys-and-closed-traverses)
 
 See the [worked resection and DEM walkthroughs](USAGE.md#three-point-resection).
 
