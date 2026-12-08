@@ -52,15 +52,20 @@ def numeric_inputs(parent, tool):
 
 def stations(line, interval):
     # Walk each segment once, even for a long alignment with many stations.
+    if not math.isfinite(interval) or interval <= 0:
+        raise ValueError("Station interval must be finite and positive.")
     travelled = 0.0
     station = 1
     yield line[0], 0.0
     for a, b in zip(line, line[1:]):
         length = a.distance(b)
         end = travelled + length
-        while station * interval < end:
+        if not math.isfinite(end):
+            raise ValueError("Line length must be finite.")
+        # Treat a grid station within one rounding step of a vertex as that vertex.
+        while station * interval < math.nextafter(end, -math.inf):
             chain = station * interval
-            ratio = (chain - travelled) / length
+            ratio = max(0.0, chain - travelled) / length
             yield QgsPointXY(a.x() + ratio * (b.x() - a.x()), a.y() + ratio * (b.y() - a.y())), chain
             station += 1
         travelled = end
