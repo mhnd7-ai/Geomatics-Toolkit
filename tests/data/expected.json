@@ -1,0 +1,96 @@
+{
+  "dems": {
+    "cross_crs_geographic_cell_5_4": {
+      "a": 106.0,
+      "b": 224,
+      "crs": "EPSG:4326",
+      "delta_b_a": 118.0,
+      "delta_geo_a": -53.0,
+      "geo": 53.0,
+      "margin_m": 17.762,
+      "point": [
+        31.235500000000002,
+        30.0455
+      ],
+      "utm_cell": [
+        8,
+        8
+      ],
+      "utm_point": [
+        329882.2379824837,
+        3325138.9524472025
+      ]
+    },
+    "nan_cell": {
+      "crs": "EPSG:32636",
+      "point": [
+        329250.0,
+        3325750.0
+      ]
+    },
+    "nodata_in_a": {
+      "crs": "EPSG:32636",
+      "point": [
+        329350.0,
+        3325650.0
+      ]
+    },
+    "nodata_in_b": {
+      "crs": "EPSG:32636",
+      "point": [
+        329550.0,
+        3325450.0
+      ]
+    },
+    "outside_extent": {
+      "crs": "EPSG:32636",
+      "point": [
+        328950.0,
+        3325950.0
+      ]
+    },
+    "same_crs_cell_4_6": {
+      "a": 103.5,
+      "b": 214,
+      "crs": "EPSG:32636",
+      "delta": 110.5,
+      "point": [
+        329450.0,
+        3325350.0
+      ]
+    }
+  },
+  "generator": "pyproj.Geod WGS84 (GeographicLib); see scripts/make_test_data.py",
+  "lines": {
+    "lines_utm36.csv:zigzag_cairo": 1225.4977887217551,
+    "lines_wgs84.csv:equator_1deg": 111319.49079327357,
+    "lines_wgs84.csv:meridian_1deg": 110860.92556607969,
+    "lines_wgs84.csv:zigzag_cairo": 1225.4976677586883
+  },
+  "points_reprojected": {
+    "BM-01": [
+      329899.643042503,
+      3325016.736225272
+    ],
+    "BM-02": [
+      330323.8313975535,
+      3325631.0263392553
+    ],
+    "BM-03": [
+      329342.46006051876,
+      3324537.5507810335
+    ],
+    "نقطة-4": [
+      489815.56015036925,
+      2664072.6974171014
+    ]
+  },
+  "polygons": {
+    "polygons_utm36.csv:block_cairo": 10691.469800078545,
+    "polygons_utm36.csv:block_with_hole": 1026334.2600170329,
+    "polygons_wgs84.csv:block_cairo": 10691.459987998009,
+    "polygons_wgs84.csv:block_with_hole": 1026334.4748464823,
+    "polygons_wgs84.csv:square_1deg_equator": 12308778361.469452
+  },
+  "utm_epsg": 32636
+}

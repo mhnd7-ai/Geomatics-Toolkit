@@ -1,0 +1,4 @@
+id,wkt
+equator_1deg,"LINESTRING(31 0,32 0)"
+meridian_1deg,"LINESTRING(31 30,31 31)"
+zigzag_cairo,"LINESTRING(31.23 30.04,31.232 30.043,31.231 30.046,31.236 30.047)"
