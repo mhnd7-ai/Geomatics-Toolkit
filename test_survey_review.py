@@ -18,6 +18,18 @@ class SurveyReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             azimuth([1, 2], (1, 2))
 
+    def test_inclusive_horizontal_tolerance(self):
+        header = "point_number,easting,northing,elevation\n"
+        with tempfile.TemporaryDirectory() as directory:
+            old, new, report = (Path(directory) / name for name in ("old", "new", "report"))
+            old.write_text(header + "1,0,0,0\n2,0,0,0\n")
+            new.write_text(header + "1,0.09,0.4,0\n2,0.090000000000001,0.4,0\n")
+            compare_surveys(old, new, report, .41, 0)
+            with report.open() as stream:
+                rows = list(csv.DictReader(stream))
+            self.assertEqual([r["status"] for r in rows], ["within", "review"])
+            self.assertEqual(float(rows[0]["horizontal_m"]), .41)
+
     def test_repeat_survey(self):
         header = 'point_number,easting,northing,elevation\n'
         with tempfile.TemporaryDirectory() as tmp:

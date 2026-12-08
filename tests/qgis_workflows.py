@@ -255,6 +255,12 @@ class DialogTests(unittest.TestCase):
         self.assertEqual([p["chain_m"] for p in points], [0, 10, 20])
         self.assertEqual(points[1].geometry().asPoint(), QgsPointXY(0, 10))
 
+    def test_station_interval_at_decimal_endpoint(self):
+        self.sample_layer("LineString", ["LINESTRING(0 0,0.9 0,0.9 0)"])
+        rows = self.field_result(11, .3)
+        self.assertEqual([r["chain_m"] for r in rows], [0, .3, .6, .9])
+        self.assertEqual(rows[-1].geometry().asPoint(), QgsPointXY(.9, 0))
+
     def test_segment_azimuths(self):
         self.sample_layer("MultiLineString", ["MULTILINESTRING((0 0,3 4),(2 2,1 2))"])
         rows = self.field_result(12)
