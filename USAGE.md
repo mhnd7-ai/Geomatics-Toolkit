@@ -145,3 +145,18 @@ D,90,100
 ```
 
 The perimeter is 401 m. Angular misclosure is 0° and the unbalanced endpoint is 1 m east of A. The tool distributes angular misclosure equally, then uses Bowditch corrections proportional to horizontal leg lengths. Review the reported errors against the job tolerances before using adjusted coordinates. The output line table includes observed-length legs, adjusted angles and azimuths, Bowditch E/N corrections, and each endpoint's coordinates before either adjustment and after both. Both tools create temporary layers. Use **Export → Save Features As…** to keep them.
+
+## تجربة الأدوات الميدانية الست داخل QGIS
+
+اسحب [ملف التدريب](examples/qgis_field_practice.gpkg) إلى نافذة QGIS واختَر الطبقات الثلاث. افتح **Survey Tools | أدوات المساحة** وحدّد الأداة والطبقة من القائمتين. كل نتيجة طبقة مؤقتة، وتقدر تراجع القيم من جدول صفاتها. لو حدّدت معالم قبل التنفيذ، الحساب يقتصر عليها. الحسابات أفقية على الشبكة المسقطة بالمتر، والسمت يبدأ من الشمال مع عقارب الساعة.
+
+| الأداة | الطبقة والتجربة | النتيجة المتوقعة |
+| --- | --- | --- |
+| توزيع محطات على خط | alignment، فاصل 20 م | خمس نقاط عند 0، 20، 40، 60، 70 م. يبدأ الترقيم من جديد لكل جزء. |
+| أطوال الأضلاع وسموتها | alignment | الضلع الأول 30 م وسمته 90°، والثاني 40 م وسمته 0°. |
+| جدول إحداثيات أركان القطع | parcel | أربع نقاط مرقّمة وإحداثياتها، من غير تكرار ركن البداية. الحلقات الداخلية لها أرقام مستقلة. |
+| توقيع نقطة بالسمت والمسافة | station، سمت 90° ومسافة 25 م | شرقيات 500025 وشماليات 3000000. |
+| حساب المحطة وبُعد النقطة عن المحور | alignment، شرقيات 500032 وشماليات 3000010 | أقرب نقطة تقع عند المحطة 40 م وتبعد عن النقطة المدخلة 2 م. البعد غير موقّع. |
+| ميول أضلاع الخطوط ثلاثية الأبعاد | alignment | ميل +2% للضلع الأول و−1% للثاني حسب اتجاه رسم الخط. يشترط وجود Z بالمتر لكل رأس. |
+
+للتجربة على لابتوب محدود الموارد، ابدأ بالملف المرفق. تقليل فاصل المحطات بيزوّد عدد النقاط الناتجة. الأدوات تستخدم خطوطًا بأضلاع مستقيمة، وتحسب لكل جزء مستقل في المعالم متعددة الأجزاء.

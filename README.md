@@ -2,7 +2,7 @@
 
 # Geomatics Toolkit
 
-Import field points, check repeat surveys and prepare GIS or CAD deliverables. The **Survey Tools** plugin puts eleven workflows inside QGIS, with an Arabic or English interface. The toolkit also includes Python, ArcPy and AutoLISP tools for survey records and drawing layouts.
+Import field points, check repeat surveys and prepare GIS or CAD deliverables. The **Survey Tools** plugin puts seventeen workflows inside QGIS, with an Arabic or English interface. The toolkit also includes Python, ArcPy and AutoLISP tools for survey records and drawing layouts.
 
 [![Tests](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml) · [MIT license](LICENSE) · [English and Arabic usage guide](USAGE.md)
 
@@ -34,7 +34,7 @@ Download and extract the [toolkit ZIP](https://github.com/mhnd7-ai/Geomatics-Too
 ## Install in QGIS
 
 1. In QGIS 3.40 or a later 3.x release, enable the built-in **Processing** plugin.
-2. Download [survey_tools-1.2.0.zip](dist/survey_tools-1.2.0.zip) using **Download raw file**. Keep the ZIP compressed.
+2. Download [survey_tools-1.3.0.zip](dist/survey_tools-1.3.0.zip) using **Download raw file**. Keep the ZIP compressed.
 3. Open **Plugins → Manage and Install Plugins → Install from ZIP**. Choose the downloaded file and click **Install Plugin**.
 4. Open **Plugins → Survey Tools | أدوات المساحة** and choose your interface language.
 
@@ -63,7 +63,18 @@ Download the [three-point example](examples/plugin_points.csv) using GitHub's **
 | Compare repeat surveys | Compare two point-number CSVs on a common metre grid and vertical datum. The temporary point layer shows horizontal and vertical changes, new and missing points. |
 | Adjust closed traverse | Enter start coordinates, first grid azimuth and one interior angle and outgoing horizontal distance per station. Draws adjusted legs with raw and adjusted endpoints in the attribute table. |
 
-[Worked examples for both tools](USAGE.md#repeat-surveys-and-closed-traverses)
+The six field geometry tools create temporary vector layers on a projected metre grid. Use selected features or a whole layer. Try the [three-layer practice GeoPackage](examples/qgis_field_practice.gpkg) and the [Arabic walkthrough with expected values](USAGE.md#تجربة-الأدوات-الميدانية-الست-داخل-qgis).
+
+| Tool | Output |
+| --- | --- |
+| Station points along lines | Regular chainages plus the endpoint of each line part. |
+| Segment distances and azimuths | Horizontal length and grid azimuth for each straight segment. |
+| Parcel corner schedule | Numbered points with coordinates and parcel, part and ring identifiers. |
+| Stake out by azimuth and distance | Target coordinates from each origin point. |
+| Locate a point along a line | Nearest position per line part with chainage and unsigned offset. |
+| Segment grades from 3D lines | Horizontal run, signed rise and grade percentage per segment. |
+
+[Worked examples for repeat surveys and traverse adjustment](USAGE.md#repeat-surveys-and-closed-traverses)
 
 See the [worked resection and DEM walkthroughs](USAGE.md#three-point-resection).
 
