@@ -23,7 +23,7 @@ def resection_dialog(parent, tr):
     table = QTableWidget(3, 3)
     table.setVerticalHeaderLabels(list("ABC"))
     table.setHorizontalHeaderLabels([tr("Easting", "شرق"), tr("Northing", "شمال"), tr("Direction °", "القراءة °")])
-    table.setLayoutDirection(Qt.LeftToRight)
+    table.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
     layout.addWidget(table)
     example = QPushButton(tr("Load worked example", "تحميل مثال محلول"))
     def load_example():
@@ -32,11 +32,11 @@ def resection_dialog(parent, tr):
                 table.setItem(row, col, QTableWidgetItem(str(value)))
     example.clicked.connect(load_example)
     layout.addWidget(example)
-    buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+    buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
     buttons.accepted.connect(dialog.accept)
     buttons.rejected.connect(dialog.reject)
     layout.addWidget(buttons)
-    while dialog.exec_():
+    while dialog.exec():
         try:
             rows = [[float(table.item(r, c).text()) for c in range(3)] for r in range(3)]
         except (ValueError, AttributeError):
@@ -49,15 +49,15 @@ def resection_dialog(parent, tr):
             continue
         a, b, c = ["ABC"[i] for i in order]
         return [
-            tr("1. Subtract the reading to", "١. اطرح قراءة النقطة") + f" {a}   →   {b}: {angles[0]:.6f}°   {c}: {angles[1]:.6f}°",
+            tr("1. Subtract the reading to", "1. اطرح قراءة النقطة") + f" {a}   →   {b}: {angles[0]:.6f}°   {c}: {angles[1]:.6f}°",
             tr("2. For each offset (x,y) from the reference, compute K at observed angle θ.",
-               "٢. لكل إزاحة (x,y) من النقطة المرجعية احسب K باستخدام الزاوية المرصودة θ."),
+               "2. لكل إزاحة (x,y) من النقطة المرجعية احسب K باستخدام الزاوية المرصودة θ."),
             "K = (x + y cot θ, y − x cot θ)",
             *(f"K{label} = ({x:.4f}, {y:.4f})" for label, (x, y) in zip((b, c), vectors)),
             tr("3. Take unit n perpendicular to K₁ − K₂. Station = reference + (K₁ · n)n.",
-               "٣. خذ متجه وحدة n عموديًا على فرق متجهي K. المحطة = المرجع + (K₁ · n)n."),
+               "3. خذ متجه وحدة n عموديًا على فرق متجهي K. المحطة = المرجع + (K₁ · n)n."),
             f"E = {station[0]:.4f}     N = {station[1]:.4f}",
-            tr("4. Add this orientation to each reading for grid azimuth", "٤. أضف ثابت التوجيه لكل قراءة لتحصل على السمت الشبكي") + f"   {orientation:.6f}°",
+            tr("4. Add this orientation to each reading for grid azimuth", "4. أضف ثابت التوجيه لكل قراءة لتحصل على السمت الشبكي") + f"   {orientation:.6f}°",
             tr("Largest angular closure", "أكبر فرق عند إعادة حساب الاتجاهات") + f"   {max(map(abs, checks))*3600:.4f}″",
             tr("Three sights provide no independent accuracy check. Verify with a fourth control.",
                "ثلاث رصدات تكفي للحل. للتحقق المستقل من الدقة ارصد نقطة ضبط رابعة."),
@@ -71,7 +71,7 @@ def compare_at_point(first, second, point, crs, tr):
     for raster in (first, second):
         if not crs.isValid() or not raster.crs().isValid():
             raise ValueError(tr("Missing horizontal CRS.", "نظام الإحداثيات الأفقي غير محدد."))
-        location = QgsCoordinateTransform(crs, raster.crs(), QgsProject.instance()).transform(point)
+        location = QgsCoordinateTransform(crs, raster.crs(), QgsProject.instance().transformContext()).transform(point)
         provider = raster.dataProvider()
         value, ok = provider.sample(location, 1)
         if not ok or not math.isfinite(value) or (
@@ -117,7 +117,7 @@ def dem_dialog(parent, canvas, tr):
     if selectors[1].count() > 1:
         selectors[1].setCurrentIndex(1)
     note = QLabel(tr("Click a location in the current map area. The preview displays DEM A.",
-                     "اختر موقعًا داخل نطاق الخريطة الحالي بالنقر عليه. تعرض المعاينة النموذج A."))
+                     "اختر موقعًا داخل نطاق الخريطة الحالي بالنقر عليه. تعرض المعاينة نموذج الارتفاع A."))
     layout.addWidget(note)
     preview = QgsMapCanvas(dialog)
     preview.setMinimumSize(480, 280)
@@ -140,7 +140,7 @@ def dem_dialog(parent, canvas, tr):
     point = None
     def select(position, button):
         nonlocal point
-        if button == Qt.LeftButton:
+        if button == Qt.MouseButton.LeftButton:
             point = QgsPointXY(position)
             marker.setCenter(point)
             marker.show()
@@ -149,15 +149,15 @@ def dem_dialog(parent, canvas, tr):
     units = QCheckBox(tr("Both elevation bands (band 1) use metres and the same vertical datum.",
                          "ارتفاعات الحزمة الأولى في النموذجين بالمتر وبنفس المرجع الرأسي."))
     layout.addWidget(units)
-    buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+    buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
     buttons.accepted.connect(dialog.accept)
     buttons.rejected.connect(dialog.reject)
     layout.addWidget(buttons)
-    while dialog.exec_():
+    while dialog.exec():
         try:
             if point is None or not units.isChecked():
                 raise ValueError(tr("Pick a point and confirm the elevation units and datum.",
-                                    "حدد نقطة وتأكد من الوحدة والمرجع الرأسي."))
+                                    "حدد نقطة وتأكد من وحدة الارتفاع والمرجع الرأسي."))
             layer, samples, delta = compare_at_point(*(s.currentLayer() for s in selectors), point, crs, tr)
         except ValueError as exc:
             QMessageBox.warning(dialog, dialog.windowTitle(), str(exc))
