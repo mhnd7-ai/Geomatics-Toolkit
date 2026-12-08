@@ -31,6 +31,8 @@ def import_points(path, crs, tr):
     provider = layer.dataProvider()
     provider.addAttributes([QgsField("id", QMetaType.Type.QString)])
     layer.updateFields()
+    geographic = crs.isGeographic()
+    features = []
     with open(path, encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream, strict=True)
         headers = reader.fieldnames or []
@@ -43,13 +45,18 @@ def import_points(path, crs, tr):
                     raise ValueError()
             except (ValueError, AttributeError, TypeError):
                 raise ValueError(tr("Invalid record at line", "سجل غير صالح في السطر") + f" {reader.line_num}")
+            if geographic and abs(y) > 90:
+                raise ValueError(tr("Latitude must be between -90 and 90 at line",
+                                    "يجب أن يكون خط العرض بين -90 و90 في السطر") + f" {reader.line_num}")
             feature = QgsFeature(layer.fields())
             feature.setAttributes([row["id"]])
             feature.setGeometry(QgsGeometry.fromPointXY(QgsPointXY(x, y)))
-            if not provider.addFeatures([feature])[0]:
-                raise ValueError(tr("Cannot add point", "تعذرت إضافة النقطة"))
-    if not layer.featureCount():
+            features.append(feature)
+    if not features:
         raise ValueError(tr("Empty file", "الملف فارغ"))
+    # One provider call for the whole file; adding point by point is far slower on large files.
+    if not provider.addFeatures(features)[0]:
+        raise ValueError(tr("Cannot add point", "تعذرت إضافة النقطة"))
     layer.updateExtents()
     return layer
 
