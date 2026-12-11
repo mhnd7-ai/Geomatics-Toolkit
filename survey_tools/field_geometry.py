@@ -33,7 +33,7 @@ TOOLS = [
 
 def numeric_inputs(parent, tool):
     t = parent.t
-    requests = {
+    fields_by_tool = {
         0: [(t("Interval (m)", "الفاصل (م)"), 10, .000001, 1e9)],
         3: [(t("Grid azimuth (°)", "السمت الشبكي (°)"), 0, 0, 359.999999),
             (t("Horizontal distance (m)", "المسافة الأفقية (م)"), 10, .000001, 1e9)],
@@ -41,7 +41,7 @@ def numeric_inputs(parent, tool):
             (t("Point northing (m)", "شماليات النقطة (م)"), 0, -1e9, 1e9)],
     }
     values = []
-    for label, default, minimum, maximum in requests.get(tool, []):
+    for label, default, minimum, maximum in fields_by_tool.get(tool, []):
         value, ok = QInputDialog.getDouble(parent, parent.task.currentText(), label,
                                             default, minimum, maximum, 6)
         if not ok:
