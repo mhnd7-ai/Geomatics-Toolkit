@@ -2,7 +2,7 @@
 
 # Geomatics Toolkit
 
-Import field points, check repeat surveys and prepare GIS or CAD deliverables. The **Survey Tools** plugin puts seventeen workflows inside QGIS, with an Arabic or English interface. The toolkit also includes Python, ArcPy and AutoLISP tools for survey records and drawing layouts.
+Import field points, check repeat surveys and prepare GIS or CAD deliverables. The **Survey Tools** plugin puts nineteen workflows inside QGIS, with an Arabic or English interface. The toolkit also includes Python, ArcPy and AutoLISP tools for survey records and drawing layouts.
 
 [![Tests](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml) · [MIT license](LICENSE) · [English and Arabic usage guide](USAGE.md)
 
@@ -38,9 +38,21 @@ Download and extract the [toolkit ZIP](https://github.com/mhnd7-ai/Geomatics-Too
 ## Install in QGIS
 
 1. In QGIS 3.40 or a later 3.x release, enable the built-in **Processing** plugin.
-2. Download [survey_tools-1.3.1.zip](dist/survey_tools-1.3.1.zip) using **Download raw file**. Keep the ZIP compressed.
+2. Download [survey_tools-1.4.0.zip](dist/survey_tools-1.4.0.zip) using **Download raw file**. Keep the ZIP compressed.
 3. Open **Plugins → Manage and Install Plugins → Install from ZIP**. Choose the downloaded file and click **Install Plugin**.
 4. Open **Plugins → Survey Tools | أدوات المساحة** and choose your interface language.
+
+## Try neighborhood service analysis
+
+Load both layers from the [synthetic four-neighborhood example](examples/neighborhood_services.gpkg).
+Choose **Service distribution by neighborhood**, select `neighborhoods` and `schools`, and run.
+Use one point per facility and non-overlapping neighborhood polygons. Review facilities
+on shared boundaries separately. The output retains neighborhoods with no facilities.
+Choose **Population and service indicators** on the resulting layer, select `population`
+and `service_count`, and run. The temporary output includes ellipsoidal area in km²
+(`area_km2`), residents per km² (`pop_km2`) and facilities per 10,000 residents
+(`svc_10k`). Missing population leaves both indicators NULL. Zero population leaves
+the per-capita rate NULL. Use graduated symbology on `svc_10k` to compare districts.
 
 ## Try a point check
 

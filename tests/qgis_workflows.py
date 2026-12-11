@@ -74,6 +74,42 @@ class DialogTests(unittest.TestCase):
         self.iface.canvas.setLayers([])
         self.project.removeAllMapLayers()
 
+    def test_neighborhood_services(self):
+        from qgis.core import NULL
+        path = ROOT / "examples/neighborhood_services.gpkg"
+        def load(name):
+            layer = QgsVectorLayer(f"{path}|layername={name}", name, "ogr")
+            self.assertTrue(layer.isValid())
+            return self.project.addMapLayer(layer)
+
+        areas, schools = load("neighborhoods"), load("schools")
+        for language in (0, 1):
+            self.dialog.language.setCurrentIndex(language)
+            self.dialog.task.setCurrentIndex(17)
+            self.dialog.layer.setLayer(areas)
+            self.dialog.services.setLayer(schools)
+            self.dialog.button.click()
+            counted = self.dialog.layer.currentLayer()
+            self.assertNotEqual(counted, areas, self.dialog.report.toPlainText())
+            self.dialog.task.setCurrentIndex(18)
+            self.dialog.button.click()
+            result = self.dialog.layer.currentLayer()
+            self.assertNotEqual(result, counted, self.dialog.report.toPlainText())
+            rows = {f["district"]: f for f in result.getFeatures()}
+            expected = {"A": (2, 10000, 2), "B": (0, 5000, 0),
+                        "C": (1, NULL, NULL), "D": (1, 0, NULL)}
+            self.assertEqual(set(rows), set(expected))
+            for key, (count, density, rate) in expected.items():
+                row = rows[key]
+                self.assertEqual(row["service_count"], count)
+                self.assertAlmostEqual(row["area_km2"], 1, places=6)
+                if density == NULL:
+                    self.assertEqual(row["pop_km2"], NULL)
+                else:
+                    self.assertAlmostEqual(row["pop_km2"], density, delta=0.01)
+                self.assertEqual(row["svc_10k"], rate)
+        self.assertNotIn("service_count", areas.fields().names())
+
     def test_export_points(self):
         self.dialog.task.setCurrentIndex(1)
         path = self.directory / "points.csv"

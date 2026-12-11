@@ -9,6 +9,10 @@ from qgis.PyQt.QtWidgets import (
 from qgis.core import Qgis, QgsProject, QgsVectorLayer
 from qgis.gui import QgsMapLayerComboBox, QgsProjectionSelectionDialog
 
+from qgis.core import QgsFieldProxyModel
+from qgis.gui import QgsFieldComboBox
+
+from .community import ACTIONS, count_services, indicators
 from .field_tools import dem_dialog, resection_dialog
 from .field_geometry import TOOLS, run_field_tool
 from .survey_dialogs import compare_dialog, traverse_dialog
@@ -53,7 +57,7 @@ class SurveyDialog(QDialog):
         ("Compare two DEMs", "مقارنة نموذجي ارتفاعات"),
         ("Compare repeat surveys", "مقارنة رفعتين مساحيتين"),
         ("Adjust closed traverse", "ضبط الترافيرس المغلق"),
-    ] + [tool[0] for tool in TOOLS]
+    ] + [tool[0] for tool in TOOLS] + ACTIONS
 
     def __init__(self, iface):
         super().__init__(iface.mainWindow())
@@ -76,6 +80,19 @@ class SurveyDialog(QDialog):
             self.layer.setLayer(iface.activeLayer())
         self.layer_label = QLabel()
         form.addRow(self.layer_label, self.layer)
+        self.services = QgsMapLayerComboBox()
+        self.services.setFilters(Qgis.LayerFilter.PointLayer)
+        self.population = QgsFieldComboBox()
+        self.count = QgsFieldComboBox()
+        for picker in (self.population, self.count):
+            picker.setFilters(QgsFieldProxyModel.Numeric)
+        self.extra_rows = []
+        for picker in (self.services, self.population, self.count):
+            label = QLabel()
+            form.addRow(label, picker)
+            self.extra_rows.append((label, picker))
+        self.layer.layerChanged.connect(self.update_fields)
+        self.update_fields(self.layer.currentLayer())
         self.hint = QLabel()
         self.hint.setWordWrap(True)
         layout.addWidget(self.hint)
@@ -106,9 +123,18 @@ class SurveyDialog(QDialog):
         self.button.setText(self.t("Run", "تنفيذ"))
         self.update_controls()
 
+    def update_fields(self, layer):
+        for picker in (self.population, self.count):
+            picker.setLayer(layer)
+        if layer and layer.fields().indexFromName("service_count") >= 0:
+            self.count.setField("service_count")
+        if layer and layer.fields().indexFromName("population") >= 0:
+            self.population.setField("population")
+
     def update_controls(self):
         index = self.task.currentIndex()
         self.layer.setEnabled(index in (1, 2, 3, 6) or index >= 11)
+        self.layer_label.setText(self.t("Layer", "الطبقة"))
         hints = [
             ("UTF-8 CSV with id,x,y. Choose the source CRS. Imported points form a temporary layer.", "ملف CSV بترميز UTF-8 وأعمدة id,x,y. اختر نظام إحداثيات المصدر. تُضاف النقاط إلى طبقة مؤقتة."),
             ("Writes id,x,y in the layer CRS. Only XY coordinates are exported.", "يكتب الأعمدة id,x,y بنظام الطبقة ويصدّر الإحداثيات الأفقية فقط."),
@@ -122,7 +148,22 @@ class SurveyDialog(QDialog):
             ("Match two survey CSVs by point number and map differences.", "طابق نقاط ملفي الرفع برقم النقطة واعرض الفروق على الخريطة."),
             ("Balance interior angles and adjust horizontal legs by Bowditch.", "اضبط الزوايا الداخلية ووزّع خطأ القفل الخطي بطريقة بوديتش."),
         ]
-        if index >= 11:
+        community_index = index - (len(self.actions) - len(ACTIONS))
+        labels = [("Service points", "نقاط الخدمات"), ("Population field", "حقل السكان"),
+                  ("Service count field", "حقل عدد الخدمات")]
+        for i, (label, picker) in enumerate(self.extra_rows):
+            visible = community_index == (0 if i == 0 else 1)
+            label.setText(self.t(*labels[i]))
+            label.setVisible(visible)
+            picker.setVisible(visible)
+        if community_index >= 0:
+            self.layer_label.setText(self.t("Neighborhood polygons", "مضلعات الأحياء"))
+            self.hint.setText(self.t("Choose neighborhoods and service points; one point per facility.",
+                                     "اختر الأحياء ونقاط الخدمات، بنقطة واحدة لكل منشأة.")
+                              if community_index == 0 else
+                              self.t("Use the counted neighborhoods. Rates are per 10,000 residents.",
+                                     "اختر طبقة الأحياء الناتجة عن العدّ. المعدل لكل ١٠ آلاف نسمة."))
+        elif index >= 11:
             instruction = self.t(*TOOLS[index - 11][1])
             self.hint.setText(instruction + " " + self.t(
                 "Uses selected features, or the whole layer. Choose a projected metre CRS.",
@@ -201,5 +242,13 @@ class SurveyDialog(QDialog):
             return compare_dialog(self, self.t)
         elif index == 10:
             return traverse_dialog(self, self.t)
+        elif index >= len(self.actions) - len(ACTIONS):
+            if index == len(self.actions) - 2:
+                result = count_services(layer, self.services.currentLayer(), self.t)
+            else:
+                result = indicators(layer, self.population.currentField(), self.count.currentField(), self.t)
+            project.addMapLayer(result)
+            self.layer.setLayer(result)
+            return [result.name(), self.t("Neighborhoods", "عدد الأحياء") + f"   {result.featureCount()}"]
         elif index >= 11:
             return run_field_tool(self, index - 11, layer)
