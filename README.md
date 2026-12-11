@@ -6,6 +6,10 @@ Import field points, check repeat surveys and prepare GIS or CAD deliverables. T
 
 [![Tests](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml) · [MIT license](LICENSE) · [English and Arabic usage guide](USAGE.md)
 
+## Survey Tools video demo
+
+Import five CSV points, check the layer and export a PDF map in QGIS 3.40.6 with Survey Tools 1.1.1. Choose a 30-second walkthrough: [English](docs/media/survey-tools-1.1.1-en.mp4) · [العربية](docs/media/survey-tools-1.1.1-ar.mp4)
+
 ## PIX4Dmapper, Metashape, Total Station and GNSS
 
 Extract the [toolkit ZIP](https://github.com/mhnd7-ai/Geomatics-Toolkit/archive/refs/heads/main.zip) and open `field_tools_gui.pyw` with Python 3.10+ and Tk. Choose a workflow, select **Use example** or browse for your input, then click **Export CSV**.
