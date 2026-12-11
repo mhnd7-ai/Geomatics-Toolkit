@@ -174,6 +174,7 @@ class SurveyDialog(QDialog):
 
     def choose_crs(self, initial):
         picker = QgsProjectionSelectionDialog(self)
+        picker.setLayoutDirection(self.layoutDirection())
         picker.setCrs(initial)
         if picker.exec_():
             crs = picker.crs()
