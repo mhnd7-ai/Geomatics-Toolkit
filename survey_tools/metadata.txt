@@ -1,7 +1,7 @@
 [general]
 name=Survey Tools | أدوات المساحة
 qgisMinimumVersion=3.40
-version=1.4.1
+version=1.4.2
 description=Bilingual surveying tools for QGIS: coordinates, measurements, quality checks and elevation comparison.
 about=Import and export survey CSV points, transform coordinate reference systems, measure lengths and areas, count features, export maps to PDF, check survey data, perform three-point resection compare two DEMs, map repeat surveys and balance closed traverses, station alignments, schedule parcel corners, stake out points and measure segment azimuths, offsets and grades. Count neighborhood services and calculate population density and services per 10,000 residents. Includes Arabic and English interfaces.
 author=Survey Tools Project
