@@ -16,6 +16,7 @@ from .resection import solve
 
 def resection_dialog(parent, tr):
     dialog = QDialog(parent)
+    dialog.setLayoutDirection(parent.layoutDirection())
     dialog.setWindowTitle(tr("Three-point resection", "التقاطع العكسي بثلاث نقاط"))
     layout = QVBoxLayout(dialog)
     layout.addWidget(QLabel(tr("Enter planar coordinates and clockwise circle readings in decimal degrees.",
@@ -104,6 +105,7 @@ def compare_at_point(first, second, point, crs, tr):
 
 def dem_dialog(parent, canvas, tr):
     dialog = QDialog(parent)
+    dialog.setLayoutDirection(parent.layoutDirection())
     dialog.setWindowTitle(tr("Compare two DEMs", "مقارنة نموذجي ارتفاعات"))
     layout = QVBoxLayout(dialog)
     form = QFormLayout()

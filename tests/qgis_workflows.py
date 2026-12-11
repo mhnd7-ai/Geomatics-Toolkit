@@ -1,5 +1,7 @@
 """Integration tests for the plugin dialog and native QGIS processing provider."""
+import os
 import csv
+import subprocess
 import struct
 import sys
 import tempfile
@@ -17,7 +19,7 @@ from qgis.PyQt.QtCore import QTimer, Qt
 from qgis.PyQt.QtTest import QTest
 from qgis.PyQt.QtWidgets import QApplication, QCheckBox, QPushButton, QDialogButtonBox
 from qgis.gui import QgsMapCanvas, QgsMapLayerComboBox, QgsFileWidget
-from qgis.PyQt.QtWidgets import QMainWindow, QLineEdit, QPlainTextEdit
+from qgis.PyQt.QtWidgets import QMainWindow, QLineEdit, QPlainTextEdit, QTableWidget
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), "/usr/share/qgis/python/plugins"]
@@ -166,7 +168,33 @@ class DialogTests(unittest.TestCase):
         path = self.directory / "map.pdf"
         with patch("survey_tools.plugin.QFileDialog.getSaveFileName", return_value=(str(path), "")):
             self.dialog.execute()
-        self.assertTrue(path.read_bytes().startswith(b"%PDF"))
+        info = subprocess.check_output(["pdfinfo", str(path)], env={**os.environ, "LC_ALL": "C"}, text=True)
+        self.assertRegex(info, r"(?m)^Pages:\s+1$")
+        prefix = self.directory / "rendered-map"
+        subprocess.run(["pdftoppm", "-singlefile", "-scale-to", "900", "-png",
+                        str(path), str(prefix)], check=True)
+        from qgis.PyQt.QtGui import QImage
+        image = QImage(str(prefix.with_suffix(".png")))
+        self.assertFalse(image.isNull())
+        self.assertTrue(any(image.pixelColor(x, y).lightness() < 245
+                            for y in range(image.height()) for x in range(image.width())),
+                        "Exported map is blank")
+
+    def test_resection_dialog_direction(self):
+        for language, direction in ((0, Qt.RightToLeft), (1, Qt.LeftToRight)):
+            with self.subTest(language=language):
+                self.dialog.language.setCurrentIndex(language)
+                self.assertEqual(self.dialog.layoutDirection(), direction)
+                seen = []
+                def inspect_dialog():
+                    dialog = QApplication.activeModalWidget()
+                    table = dialog.findChild(QTableWidget)
+                    seen.append((dialog.layoutDirection(), table.layoutDirection()))
+                    dialog.reject()
+                self.dialog.task.setCurrentIndex(7)
+                QTimer.singleShot(0, inspect_dialog)
+                self.dialog.button.click()
+                self.assertEqual(seen, [(direction, Qt.LeftToRight)])
 
     def test_duplicate_check_in_both_languages(self):
         self.dialog.task.setCurrentIndex(6)

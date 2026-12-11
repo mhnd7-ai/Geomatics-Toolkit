@@ -20,6 +20,7 @@ from .traverse import adjust_traverse
 
 def survey_form(parent, hint):
     dialog = QDialog(parent)
+    dialog.setLayoutDirection(parent.layoutDirection())
     dialog.setWindowTitle(parent.task.currentText())
     form = QFormLayout(dialog)
     label = QLabel(hint)
