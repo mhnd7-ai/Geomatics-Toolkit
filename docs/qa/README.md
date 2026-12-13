@@ -64,10 +64,10 @@ No licensed host was accessible for these runs. A file-format pass or a helper r
 
 | Tool and status | Manual procedure and expected result |
 |---|---|
-| AutoCAD GEOMDIST — BLOCKED | APPLOAD geom-distance.lsp. Pick (0,0,0) and (3,4,0) in WCS. Expect 5 drawing units. Repeat with cancellation. |
-| AutoCAD GEOMIMPORTXYZ — BLOCKED | Import the exported XYZ example into a clean metre drawing. Inspect all three POINT entities, including Z = −0.25. A malformed middle row should create none. |
-| AutoCAD GEOMLAYERLENGTHS — BLOCKED | Select two same-layer lines of lengths 5 and 2. Expect count 2 and length 7. Repeat with arcs, 3D polyline and excluded mesh. |
-| AutoCAD GEOMSHEETS — BLOCKED | Copy a disposable paper layout to S-001 and S-002, verify viewports. Retry with an existing target and from model space. Check no extra layouts. |
+| AutoCAD GEOMDIST — PASSED (operator-reported) | APPLOAD geom-distance.lsp. Pick (0,0,0) and (3,4,0) in WCS. Expect 5 drawing units. Repeat with cancellation. |
+| AutoCAD GEOMIMPORTXYZ — PASSED (operator-reported; individual cases not verified) | Import the exported XYZ example into a clean metre drawing. Inspect all three POINT entities, including Z = −0.25. A malformed middle row should create none. |
+| AutoCAD GEOMLAYERLENGTHS — PASSED (manual cases observed) | Select two same-layer lines of lengths 5 and 2. Expect count 2 and length 7. Repeat with arcs, 3D polyline and excluded mesh. |
+| AutoCAD GEOMSHEETS — PASSED (six manual cases observed) | Copy a disposable paper layout to S-001 and S-002, verify viewports. Retry with an existing target and from model space. Check no extra layouts. |
 | Civil 3D PNEZD import / GEOMCOGOGRADE — BLOCKED | Import the example using comma-delimited PNEZD. Inspect number, N/E/Z and description. Use two COGO points with 30/40 horizontal offsets and +1 m rise. Expect 50 m and +2%, reversed −2%, same XY undefined. |
 | ArcGIS Pro Geomatics.pyt / ImportSurveyCSV / import_survey_points.py — BLOCKED | Add toolbox, import to a fresh file geodatabase with a metre projected CRS. Verify three PointZ features and attributes. Repeat with existing name and feet CRS. |
 | ArcGIS Pro AuditPointElevations / elevation_audit.py — BLOCKED host, PASSED Python helper | SIMULATED cursor input covered inclusive boundary, signed differences, missing values and interrupted iteration cleanup. Run on a PointZ class with null attributes and check report and geoprocessing counts. |
@@ -83,3 +83,7 @@ No licensed host was accessible for these runs. A file-format pass or a helper r
 - Remaining manual QGIS work includes installing through the ZIP picker on another supported version, comparing a rendered map with a reference sheet, keyboard/RTL layout, a production-size project, and field controls with documented uncertainty. Physical receivers, total stations, independently surveyed coordinates and licensed target applications were unavailable.
 
 Reproduce the portable checks with `python -m unittest discover -v` and `python tests/large_exchange.py`. Run `python tests/field_exchange_window.py` with Tk and a display. The workflow contains the commands for both the PyQGIS fixture and the separate QGIS Desktop process.
+
+## Manual AutoCAD follow-up — 2026-12-13
+
+The operator ran AutoCAD on a physical Windows laptop. The original audit above describes the earlier environment. GEOMDIST and GEOMIMPORTXYZ completion was confirmed by the operator; their detailed transcripts are not reproduced here. GEOMLAYERLENGTHS screenshots show single-object lengths 62.8319, 15.708, 30 and 17 drawing units, and grouping by layer: TEST_ROADS (1 object, 100 units), layer 0 (8 objects, 175.5398 units). LIST independently shows the TEST_ROADS line length of 100 and a polyline length of 17. GEOMSHEETS screenshots show S-001 through S-003 created, existing-name rejection, zero and negative copy-count rejection, model-space rejection, and rejection of a 300-copy request exceeding the paper layout limit. Screenshots remain in the operator's chat; image files have not been committed. Exact AutoCAD build, drawing units, viewport equivalence, and unobserved edge cases remain unverified. Civil 3D and other commercial host tests remain open.
