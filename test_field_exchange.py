@@ -45,6 +45,16 @@ class FieldExchangeTests(unittest.TestCase):
         self.assertEqual(list(map(float, records[0][5:8])), [30.044, 31.2357, 15.25])
         self.assertEqual(records[-1][5:8], ["", "", ""])
 
+    def test_gga_rejects_invalid_time_with_valid_checksum(self):
+        from functools import reduce
+        from operator import xor
+        source = self.output.with_suffix(".nmea")
+        sample = (EXAMPLES / "gnss_quality.nmea").read_text()
+        body = sample.split("*")[0][1:].replace("120001.00", "256199")
+        source.write_text(f"${body}*{reduce(xor, body.encode()):02X}\n" + sample)
+        self.assertEqual(audit_gga(source, self.output), 4)
+        self.assertEqual(self.records()[1][-1], "invalid_record")
+
     def test_gga_continues_after_non_ascii_input(self):
         source = self.output.with_suffix(".nmea")
         sample = (EXAMPLES / "gnss_quality.nmea").read_bytes()

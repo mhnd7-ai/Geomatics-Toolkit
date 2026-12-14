@@ -255,7 +255,7 @@ class DialogTests(unittest.TestCase):
                             if isinstance(l, QgsVectorLayer)))
 
     def test_repeat_survey_dialog(self):
-        self.project.setCrs(QgsCoordinateReferenceSystem("EPSG:32636"))
+        self.project.setCrs(QgsCoordinateReferenceSystem("EPSG:32635"))
         self.dialog.task.setCurrentIndex(9)
 
         def enter_files():
@@ -361,6 +361,48 @@ class DialogTests(unittest.TestCase):
         self.dialog.run()
         self.assertIn("finite Z", self.dialog.report.toPlainText())
         self.assertFalse(self.project.mapLayersByName(self.dialog.task.currentText()))
+
+    def test_geographic_csv_bounds(self):
+        path = self.directory / "latitude.csv"
+        path.write_text("id,x,y\nA,31,91")
+        with self.assertRaisesRegex(ValueError, "line 2"):
+            import_points(path, self.crs, self.dialog.t)
+        projected = QgsCoordinateReferenceSystem("EPSG:32635")
+        self.assertEqual(import_points(path, projected, self.dialog.t).featureCount(), 1)
+
+    def test_population_reference_and_invalid_counts(self):
+        from survey_tools.community import indicators
+        layer = QgsVectorLayer("Polygon?crs=EPSG:4326&field=pop:double&field=n:double", "area", "memory")
+        feature = QgsFeature(layer.fields())
+        feature.setGeometry(QgsGeometry.fromWkt("POLYGON((0 0,1 0,1 1,0 1,0 0))"))
+        feature.setAttributes([25000, 3])
+        self.assertTrue(layer.dataProvider().addFeatures([feature])[0])
+        result = indicators(layer, "pop", "n", self.dialog.t)
+        row = next(result.getFeatures())
+        self.assertAlmostEqual(row["pop_km2"], 25000 / 12308.77836147, places=8)
+        self.assertAlmostEqual(row["svc_10k"], 1.2)
+        fid = next(layer.getFeatures()).id()
+        for invalid in (-1, 1.5):
+            self.assertTrue(layer.dataProvider().changeAttributeValues({fid: {1: invalid}}))
+            with self.assertRaises(ValueError):
+                indicators(layer, "pop", "n", self.dialog.t)
+
+    def test_invalid_parcel(self):
+        self.sample_layer("Polygon", ["POLYGON((0 0,10 10,0 10,10 0,0 0))"])
+        self.dialog.task.setCurrentIndex(13)
+        self.dialog.run()
+        self.assertFalse(self.project.mapLayersByName(self.dialog.task.currentText()))
+        self.assertIn("Invalid", self.dialog.report.toPlainText())
+
+    def test_all_labels_and_direction(self):
+        for language, direction in ((0, Qt.RightToLeft), (1, Qt.LeftToRight)):
+            self.dialog.language.setCurrentIndex(language)
+            self.assertEqual(self.dialog.layoutDirection(), direction)
+            self.assertEqual(self.dialog.task.count(), 19)
+            for index in range(19):
+                self.dialog.task.setCurrentIndex(index)
+                self.assertTrue(self.dialog.hint.text().strip())
+                self.assertEqual(any("ء" <= c <= "ي" for c in self.dialog.task.currentText()), language == 0)
 
     def test_invalid_csv(self):
         source = self.directory / "broken.csv"

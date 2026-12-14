@@ -119,6 +119,8 @@ def field_layer(tool, source, values, t):
         geom = feature.geometry()
         if geom.isEmpty() or QgsWkbTypes.isCurvedType(geom.wkbType()):
             raise ValueError(t("Empty or curved geometry", "هندسة فارغة أو منحنية") + f" #{feature.id()}")
+        if tool == 2 and not geom.isGeosValid():
+            raise ValueError(t("Invalid parcel geometry", "حدود القطعة غير صالحة") + f" #{feature.id()}")
         for part_no, part in enumerate(geom.constParts(), 1):
             prefix = (feature.id(), part_no)
             if tool == 2:
