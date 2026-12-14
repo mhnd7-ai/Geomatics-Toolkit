@@ -1,5 +1,7 @@
 name: Compile AutoCAD help
 on:
+  pull_request:
+    paths: ['autocad/help/**']
   push:
     branches: [qa/autocad-2027-f1]
     paths: ['autocad/help/**']
