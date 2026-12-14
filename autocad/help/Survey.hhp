@@ -1,0 +1,33 @@
+[OPTIONS]
+Compatibility=1.1 or later
+Compiled file=Survey.chm
+Default topic=geomhelp.htm
+Language=0x409 English (United States)
+Title=Geomatics Toolkit Survey
+[FILES]
+geomarea.htm
+geomcoord.htm
+geomexport.htm
+geomtable.htm
+geomnumber.htm
+geombearing.htm
+geomdemo.htm
+geomhelp.htm
+[ALIAS]
+IDH_area=geomarea.htm
+IDH_coord=geomcoord.htm
+IDH_export=geomexport.htm
+IDH_table=geomtable.htm
+IDH_number=geomnumber.htm
+IDH_bearing=geombearing.htm
+IDH_demo=geomdemo.htm
+IDH_help=geomhelp.htm
+[MAP]
+#define IDH_area 1000
+#define IDH_coord 1001
+#define IDH_export 1002
+#define IDH_table 1003
+#define IDH_number 1004
+#define IDH_bearing 1005
+#define IDH_demo 1006
+#define IDH_help 1007

@@ -1,0 +1,29 @@
+name: Compile AutoCAD help
+on:
+  push:
+    branches: [qa/autocad-2027-f1]
+    paths: ['autocad/help/**']
+permissions:
+  contents: read
+jobs:
+  help:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and verify public help topics
+        working-directory: autocad/help
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fp-utils-3.2.2
+          chmcmd Survey.hhp
+          7z t Survey.chm
+          7z x -overify Survey.chm
+          for page in geom*.htm; do cmp "$page" "verify/$page"; done
+          sha256sum Survey.chm
+          base64 Survey.chm | sed 's/^/PublicHelp: /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SurveyHelp
+          path: autocad/help/Survey.chm
