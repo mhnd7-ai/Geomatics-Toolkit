@@ -1,0 +1,6 @@
+(90.0, -90.0, 111319.49079327357) (12308778361.469452, 443770.91724830196)
+1000 deterministic planar cases OK
+Bowditch unequal legs 1.2124003311558797e-14 0.9999999999999939 299.0 -0.334448160535115
+Corrupt UTF-8 rejected
+Partial PDF cleanup OK
+Truncated ZIP rejected

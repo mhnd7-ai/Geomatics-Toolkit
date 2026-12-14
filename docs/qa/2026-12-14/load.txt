@@ -1,0 +1,12 @@
+xyz: 100000 rows, 0.840 s, 2088895 bytes
+control: 100000 rows, 0.815 s, 2677790 bytes
+GGA: 150000 rows, 1.043 s, {'rtk_fixed': 50000, 'rtk_float': 50000, 'no_fix': 50000}
+Cumulative child peak RSS KiB 64076
+xyz: 100000 rows, 0.663 s, 2088895 bytes
+control: 100000 rows, 0.724 s, 2677790 bytes
+GGA: 150000 rows, 1.081 s, {'rtk_fixed': 50000, 'rtk_float': 50000, 'no_fix': 50000}
+Cumulative child peak RSS KiB 64076
+xyz: 100000 rows, 0.665 s, 2088895 bytes
+control: 100000 rows, 0.751 s, 2677790 bytes
+GGA: 150000 rows, 1.009 s, {'rtk_fixed': 50000, 'rtk_float': 50000, 'no_fix': 50000}
+Cumulative child peak RSS KiB 64076
