@@ -6,6 +6,10 @@ Import field points, check repeat surveys and prepare GIS or CAD deliverables. T
 
 [![Tests](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml) · [MIT license](LICENSE) · [English and Arabic usage guide](USAGE.md)
 
+## New on 14 December 2026 · AutoCAD Survey 1.0.0
+
+[Six survey commands for Windows · إعلان الأدوات الستة](autocad/RELEASE.md) — [Download ZIP](autocad/Geomatics-Survey-1.0.0.zip?raw=true) · [دليل الاستخدام](autocad/SURVEY-AR.md)
+
 ## Survey Tools video demo
 
 Import five CSV points, check the layer and export a PDF map in QGIS 3.40.6 with Survey Tools 1.1.1. Choose a 30-second walkthrough: [English](docs/media/survey-tools-1.1.1-en.mp4) · [العربية](docs/media/survey-tools-1.1.1-ar.mp4)
