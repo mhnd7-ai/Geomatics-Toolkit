@@ -1,0 +1,4 @@
+# Keep packaged plugin sources identical on Windows and Unix checkouts.
+survey_tools/*.py text eol=lf
+survey_tools/metadata.txt text eol=lf
+survey_tools/LICENSE text eol=lf
