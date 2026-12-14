@@ -114,6 +114,10 @@ def audit_gga_statuses(source, destination):
                     continue
                 fields = body.split(",")
                 try:
+                    utc = fields[1]
+                    # Allow an unavailable time and the UTC leap second at day end.
+                    if utc and not re.fullmatch(r"(?:(?:[01][0-9]|2[0-3])[0-5][0-9][0-5][0-9]|235960)(?:\.[0-9]+)?", utc):
+                        raise ValueError("Invalid UTC time")
                     fix = int(fields[6])
                     if fix == 0:
                         yield (line_no, fields[1], 0, "", "", "", "", "", "no_fix")

@@ -10,7 +10,6 @@ from qgis import utils
 from qgis.core import QgsProject, QgsPrintLayout, QgsVectorLayer, QgsFeature, QgsGeometry
 from qgis.PyQt.QtCore import QTimer
 from qgis.PyQt.QtWidgets import QApplication, QDialog
-from qgis.utils import iface
 
 def probe():
     root = Path(os.environ["QA_ROOT"])
@@ -34,7 +33,7 @@ def probe():
             print("Plugin menu action opened modal dialog", file=log)
             project = QgsProject.instance()
             load = runpy.run_path(str(root / "qgis/import_survey_points.py"))["load_survey_points"]
-            layer = load(root / "examples/survey_points.csv", 32636)
+            layer = load(root / "examples/survey_points.csv", 32635)
             geometry = next(layer.getFeatures()).geometry()
             point = geometry.constGet()
             assert layer.featureCount() == 3 and (point.x(), point.y(), point.z()) == (777000.125, 3456000.5, 12.75)
@@ -45,7 +44,7 @@ def probe():
                     continue
                 raise AssertionError(crs)
             print("Imported 3 PointZ features; rejected geographic and foot-based CRS", file=log)
-            polygons = QgsVectorLayer("Polygon?crs=EPSG:32636", "boundary", "memory")
+            polygons = QgsVectorLayer("Polygon?crs=EPSG:32635", "boundary", "memory")
             f = QgsFeature()
             f.setGeometry(QgsGeometry.fromWkt("POLYGON((777000 3456000,777001 3456000,777001 3456001,777000 3456001,777000 3456000))"))
             assert polygons.dataProvider().addFeatures([f])[0]

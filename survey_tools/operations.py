@@ -26,6 +26,9 @@ def output_file(destination):
 
 
 def import_points(path, crs, tr):
+    if not crs.isValid():
+        raise ValueError(tr("Choose a valid CRS", "اختر نظام إحداثيات صالحًا"))
+    geographic = crs.isGeographic()
     layer = QgsVectorLayer("Point", Path(path).stem, "memory")
     layer.setCrs(crs)
     provider = layer.dataProvider()
@@ -39,6 +42,8 @@ def import_points(path, crs, tr):
         for row in reader:
             try:
                 x, y = float(row["x"]), float(row["y"])
+                if geographic and abs(y) > 90:
+                    raise ValueError()
                 if None in row or not row["id"].strip() or not all(map(math.isfinite, (x, y))):
                     raise ValueError()
             except (ValueError, AttributeError, TypeError):

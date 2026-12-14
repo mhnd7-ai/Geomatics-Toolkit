@@ -131,7 +131,7 @@ Click OK. The station is **E 1000, N 1000**, in the input coordinate units. Addi
 
 **مقارنة رفعتين مساحيتين** — اختَر ملف الرفع القديم ثم الجديد وحدّد نظام الإحداثيات المسقط بالمتر. لازم يكون مرجع المناسيب واحدًا في الملفين. حدود السماح الأفقية والرأسية قابلة للتغيير. افتح جدول صفات طبقة النقط لقراءة الفروق (الجديد ناقص القديم).
 
-Try [the earlier survey](examples/survey_points.csv) and [the revisit](examples/revisit_points.csv) with EPSG:32636, horizontal tolerance 0.03 m and vertical tolerance 0.02 m. Point 101 is exactly at the vertical limit and stays green. Point 102 is red (+0.04 m), 103 is missing (grey, earlier location), and 104 is new (blue). Matched points appear at their later positions.
+Try [the earlier survey](examples/survey_points.csv) and [the revisit](examples/revisit_points.csv) with EPSG:32635, horizontal tolerance 0.03 m and vertical tolerance 0.02 m. Point 101 is exactly at the vertical limit and stays green. Point 102 is red (+0.04 m), 103 is missing (grey, earlier location), and 104 is new (blue). Matched points appear at their later positions.
 
 **ضبط الترافيرس المغلق** — أدخل إحداثيات البداية وسمت أول ضلع مقاسًا من الشمال الشبكي مع عقارب الساعة. اختَر اتجاه دوران المسار. اكتب كل محطة مرة واحدة، ومعها زاويتها الداخلية بالدرجات العشرية والمسافة الأفقية بالمتر إلى المحطة التالية. آخر ضلع يرجع تلقائيًا إلى البداية.
 

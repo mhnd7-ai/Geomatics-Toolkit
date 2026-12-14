@@ -9,6 +9,14 @@ from scripts.build_plugin import PLUGIN, build
 
 
 class PackageTests(unittest.TestCase):
+    def test_download_matches_sources(self):
+        with tempfile.TemporaryDirectory() as directory:
+            built = build(Path(directory))
+            with ZipFile(PLUGIN.parent / "dist" / built.name) as actual, ZipFile(built) as expected:
+                self.assertEqual(sorted(actual.namelist()), sorted(expected.namelist()))
+                for name in expected.namelist():
+                    self.assertEqual(actual.read(name), expected.read(name), name)
+
     def test_installable_and_reproducible(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

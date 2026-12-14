@@ -5,7 +5,7 @@ from decimal import Decimal
 from pathlib import Path
 
 
-from survey_tools.survey_records import SurveyPoint, read_points
+from survey_tools.survey_records import SurveyPoint as SurveyPoint, read_points
 
 
 def write_cad_points(source, destination, target):

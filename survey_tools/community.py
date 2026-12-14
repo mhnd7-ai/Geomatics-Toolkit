@@ -60,11 +60,16 @@ def indicators(layer, population, count, t):
             if geom.isEmpty() or not geom.isGeosValid():
                 raise ValueError(t("Invalid neighborhood geometry", "حدود الحي غير صالحة") + f" (FID {feature.id()})")
             area = measure.measureArea(geom) / 1_000_000
+            if not math.isfinite(area) or area <= 0:
+                raise ValueError(t("Invalid neighborhood area", "مساحة الحي غير صالحة") + f" (FID {feature.id()})")
             pop, services = feature[population], feature[count]
             for value in (pop, services):
                 if value != NULL and (not math.isfinite(value) or value < 0):
                     raise ValueError(t("Invalid negative or non-finite value", "قيمة سالبة أو غير منتهية") + f" (FID {feature.id()})")
-            values = (area, pop / area if pop != NULL and area > 0 else NULL,
+            if services != NULL and services % 1:
+                raise ValueError(t("Service counts must be integers", "عدد الخدمات لازم يكون عددًا صحيحًا") +
+                                 f" (FID {feature.id()})")
+            values = (area, pop / area if pop != NULL else NULL,
                       services * 10000 / pop if services != NULL and pop != NULL and pop > 0 else NULL)
             for name, value in zip(names, values):
                 if not result.changeAttributeValue(feature.id(), result.fields().indexFromName(name), value):
