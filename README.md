@@ -29,11 +29,27 @@ Download and extract the [toolkit ZIP](https://github.com/mhnd7-ai/Geomatics-Too
 
 | Application | Tool | Result |
 | --- | --- | --- |
+| AutoCAD for Windows | Load [geom-survey.lsp](autocad/geom-survey.lsp) with `APPLOAD`. | Six survey commands for coordinates, CSV export, tables, numbering, areas and azimuths. |
 | AutoCAD for Windows | Load [geom-layer-lengths.lsp](autocad/geom-layer-lengths.lsp) with `APPLOAD` and run `GEOMLAYERLENGTHS`. | Counts selected curves and totals their lengths by drawing layer. |
 | Civil 3D for Windows | Load [geom-cogo-grade.lsp](civil3d/geom-cogo-grade.lsp) with `APPLOAD` and run `GEOMCOGOGRADE`. | Pick two COGO points to read horizontal distance, signed elevation change and grade. |
 | ArcGIS Pro | In Catalog, add [Geomatics.pyt](arcgis_pro/Geomatics.pyt) as a toolbox. | Import survey CSV files as PointZ features or compare geometry Z with a recorded elevation field and export the differences. |
 
 [Arabic instructions and worked checks for all three applications](docs/desktop-survey-tools.md)
+
+### Try the six AutoCAD survey commands
+
+Use AutoCAD for Windows with AutoLISP and ActiveX. In a blank drawing, open the Model tab, load [geom-survey.lsp](autocad/geom-survey.lsp) with `APPLOAD` and run `GEOMDEMO`. Select both rectangles with `GEOMAREA` to check the totals of 7,200 square drawing units and 460 drawing units of perimeter.
+
+| Command | What it does |
+| --- | --- |
+| `GEOMAREA` | Reports individual and summed areas and perimeters of simple closed lightweight polylines. Overlapping areas count separately. |
+| `GEOMCOORD` | Labels points and lightweight polyline vertices with WCS X, Y and Z. |
+| `GEOMEXPORT` | Writes the selected coordinates to CSV with a sequential ID. |
+| `GEOMTABLE` | Places a coordinate table in model space. |
+| `GEOMNUMBER` | Numbers points and closed lightweight polylines with an optional prefix and starting number. |
+| `GEOMBEARING` | Labels straight segments with horizontal length and clockwise azimuth from WCS +Y. Skips arcs. |
+
+[دليل التجربة بالعربي](autocad/SURVEY-AR.md) · [Manual test photos and observations (PDF, 11 pages)](autocad/Geomatics_Toolkit_AutoCAD_Test_Evidence.pdf)
 
 ## Install in QGIS
 
