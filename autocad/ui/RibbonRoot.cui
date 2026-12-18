@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RibbonRoot>
+  <RibbonPanelSourceCollection>
+    <RibbonPanelSource UID="EB_PANEL" Text="Geomatics Survey" HiddenInEditor="false">
+      <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+      <Name xlate="true" UID="EB_NAME">Geomatics Survey</Name>
+      <RibbonRow UID="EB_ROW">
+        <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+        <RibbonSplitButton UID="EB_MENU" Id="AcRibbonSplitButton" Text="Survey" Behavior="DropDownFollow" ListStyle="IconText" ButtonStyle="LargeWithText" Grouping="false">
+          <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+          <RibbonCommandButton UID="BT_AREA" Id="AcRibbonCommandButton" Text="Area and perimeter" ButtonStyle="LargeWithText" MenuMacroID="ME_AREA">
+            <TooltipTitle xlate="true" UID="TT_AREA">GEOMAREA</TooltipTitle>
+            <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="BT_COORD" Id="AcRibbonCommandButton" Text="Label XYZ" ButtonStyle="LargeWithText" MenuMacroID="ME_COORD">
+            <TooltipTitle xlate="true" UID="TT_COORD">GEOMCOORD</TooltipTitle>
+            <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="BT_EXPORT" Id="AcRibbonCommandButton" Text="Export CSV" ButtonStyle="LargeWithText" MenuMacroID="ME_EXPORT">
+            <TooltipTitle xlate="true" UID="TT_EXPORT">GEOMEXPORT</TooltipTitle>
+            <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="BT_TABLE" Id="AcRibbonCommandButton" Text="Coordinate table" ButtonStyle="LargeWithText" MenuMacroID="ME_TABLE">
+            <TooltipTitle xlate="true" UID="TT_TABLE">GEOMTABLE</TooltipTitle>
+            <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="BT_NUMBER" Id="AcRibbonCommandButton" Text="Number parcels" ButtonStyle="LargeWithText" MenuMacroID="ME_NUMBER">
+            <TooltipTitle xlate="true" UID="TT_NUMBER">GEOMNUMBER</TooltipTitle>
+            <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="BT_BEARING" Id="AcRibbonCommandButton" Text="Length and azimuth" ButtonStyle="LargeWithText" MenuMacroID="ME_BEARING">
+            <TooltipTitle xlate="true" UID="TT_BEARING">GEOMBEARING</TooltipTitle>
+            <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="BT_DEMO" Id="AcRibbonCommandButton" Text="Practice drawing" ButtonStyle="LargeWithText" MenuMacroID="ME_DEMO">
+            <TooltipTitle xlate="true" UID="TT_DEMO">GEOMDEMO</TooltipTitle>
+            <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+          </RibbonCommandButton>
+          <RibbonCommandButton UID="BT_HELP" Id="AcRibbonCommandButton" Text="Help and privacy" ButtonStyle="LargeWithText" MenuMacroID="ME_HELP">
+            <TooltipTitle xlate="true" UID="TT_HELP">GEOMHELP</TooltipTitle>
+            <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+          </RibbonCommandButton>
+        </RibbonSplitButton>
+      </RibbonRow>
+      <RibbonPanelBreak UID="EB_BR" Id="AcRibbonPanelBreak">
+        <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+      </RibbonPanelBreak>
+    </RibbonPanelSource>
+  </RibbonPanelSourceCollection>
+  <RibbonTabSourceCollection>
+    <RibbonTabSource Text="Plug-ins" UID="EB_TAB">
+      <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+      <Name xlate="true" UID="EB_TNAME">Plug-ins</Name>
+      <Alias>ID_ADDINSTAB</Alias>
+      <RibbonPanelSourceReference UID="EB_REF" PanelId="EB_PANEL" ResizeStyle="Default">
+        <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+      </RibbonPanelSourceReference>
+    </RibbonTabSource>
+  </RibbonTabSourceCollection>
+</RibbonRoot>
