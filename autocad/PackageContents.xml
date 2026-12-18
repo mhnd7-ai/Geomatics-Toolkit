@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage SchemaVersion="1.0" AutodeskProduct="AutoCAD" ProductType="Application" Name="Geomatics Toolkit Survey" AppVersion="1.0.0" Description="Parcel measurements, annotations and coordinate exports" Author="Mohanad Reda Ebead" Icon="./Contents/logo.png" HelpFile="./Contents/Survey.chm" ProductCode="{AFDC8A8B-0988-49B1-B434-CEC6045D2551}" UpgradeCode="{37AE5CF4-5F0A-430C-BA2B-AEAA0D858B18}">
+  <CompanyDetails Name="Mohanad Reda Ebead" Url="https://github.com/mhnd7-ai/Geomatics-Toolkit"/>
+  <Components>
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD" SeriesMin="R26.0" SeriesMax="R26.0"/>
+    <ComponentEntry AppName="GeomaticsSurvey" ModuleName="./Contents/geom-survey.lsp" PerDocument="True" LoadOnCommandInvocation="True">
+      <Commands GroupName="EBEAD_SURVEY">
+        <Command Global="GEOMAREA" Local="GEOMAREA" HelpTopic="geomarea"/>
+        <Command Global="GEOMCOORD" Local="GEOMCOORD" HelpTopic="geomcoord"/>
+        <Command Global="GEOMEXPORT" Local="GEOMEXPORT" HelpTopic="geomexport"/>
+        <Command Global="GEOMTABLE" Local="GEOMTABLE" HelpTopic="geomtable"/>
+        <Command Global="GEOMNUMBER" Local="GEOMNUMBER" HelpTopic="geomnumber"/>
+        <Command Global="GEOMBEARING" Local="GEOMBEARING" HelpTopic="geombearing"/>
+        <Command Global="GEOMDEMO" Local="GEOMDEMO" HelpTopic="geomdemo"/>
+        <Command Global="GEOMHELP" Local="GEOMHELP" HelpTopic="geomhelp"/>
+      </Commands>
+    </ComponentEntry>
+    <ComponentEntry AppName="GeomaticsSurveyUI" ModuleName="./Contents/GeomaticsSurvey.cuix" LoadOnAutoCADStartup="True"/>
+  </Components>
+</ApplicationPackage>

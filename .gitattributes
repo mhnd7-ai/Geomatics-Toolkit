@@ -2,3 +2,14 @@
 survey_tools/*.py text eol=lf
 survey_tools/metadata.txt text eol=lf
 survey_tools/LICENSE text eol=lf
+
+# AutoCAD RC3 copies these source bytes into the bundle and nested CUIX.
+LICENSE text eol=lf
+autocad/PackageContents.xml text eol=lf
+autocad/geom-survey.lsp text eol=lf
+autocad/f1.lsp text eol=lf
+autocad/PRIVACY.md text eol=lf
+autocad/help/Help.html text eol=lf
+autocad/ui/*.cui text eol=lf
+autocad/ui/*.xml text eol=lf
+autocad/ui/_rels/.rels text eol=lf

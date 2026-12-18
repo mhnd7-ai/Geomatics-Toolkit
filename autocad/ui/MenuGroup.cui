@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MenuGroup Name="EBEADSURVEY" DisplayName="Geomatics Survey">
+  <MacroGroup Name="User">
+    <MenuMacro UID="ME_AREA">
+      <Macro type="Any">
+        <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+        <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+        <Name xlate="true" UID="NM_AREA">Area and perimeter</Name>
+        <Command>^C^CGEOMAREA;</Command>
+        <HelpString xlate="true" UID="HS_AREA">Area and perimeter</HelpString>
+        <SmallImage Name="Survey16.ico"/>
+        <LargeImage Name="Survey32.ico"/>
+        <CLICommand xlate="true" UID="CL_AREA">GEOMAREA</CLICommand>
+        <ToolTip HelpTopic="geomarea" HelpSource="C:\Program Files\Autodesk\ApplicationPlugins\GeomaticsSurvey.bundle\Contents\Survey.chm">
+          <ExtendedContent UriSource="GeomaticsSurvey.xaml" SourceKey="BT_AREA"/>
+        </ToolTip>
+      </Macro>
+    </MenuMacro>
+    <MenuMacro UID="ME_COORD">
+      <Macro type="Any">
+        <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+        <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+        <Name xlate="true" UID="NM_COORD">Label XYZ</Name>
+        <Command>^C^CGEOMCOORD;</Command>
+        <HelpString xlate="true" UID="HS_COORD">Label XYZ</HelpString>
+        <SmallImage Name="Survey16.ico"/>
+        <LargeImage Name="Survey32.ico"/>
+        <CLICommand xlate="true" UID="CL_COORD">GEOMCOORD</CLICommand>
+        <ToolTip HelpTopic="geomcoord" HelpSource="C:\Program Files\Autodesk\ApplicationPlugins\GeomaticsSurvey.bundle\Contents\Survey.chm">
+          <ExtendedContent UriSource="GeomaticsSurvey.xaml" SourceKey="BT_COORD"/>
+        </ToolTip>
+      </Macro>
+    </MenuMacro>
+    <MenuMacro UID="ME_EXPORT">
+      <Macro type="Any">
+        <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+        <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+        <Name xlate="true" UID="NM_EXPORT">Export CSV</Name>
+        <Command>^C^CGEOMEXPORT;</Command>
+        <HelpString xlate="true" UID="HS_EXPORT">Export CSV</HelpString>
+        <SmallImage Name="Survey16.ico"/>
+        <LargeImage Name="Survey32.ico"/>
+        <CLICommand xlate="true" UID="CL_EXPORT">GEOMEXPORT</CLICommand>
+        <ToolTip HelpTopic="geomexport" HelpSource="C:\Program Files\Autodesk\ApplicationPlugins\GeomaticsSurvey.bundle\Contents\Survey.chm">
+          <ExtendedContent UriSource="GeomaticsSurvey.xaml" SourceKey="BT_EXPORT"/>
+        </ToolTip>
+      </Macro>
+    </MenuMacro>
+    <MenuMacro UID="ME_TABLE">
+      <Macro type="Any">
+        <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+        <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+        <Name xlate="true" UID="NM_TABLE">Coordinate table</Name>
+        <Command>^C^CGEOMTABLE;</Command>
+        <HelpString xlate="true" UID="HS_TABLE">Coordinate table</HelpString>
+        <SmallImage Name="Survey16.ico"/>
+        <LargeImage Name="Survey32.ico"/>
+        <CLICommand xlate="true" UID="CL_TABLE">GEOMTABLE</CLICommand>
+        <ToolTip HelpTopic="geomtable" HelpSource="C:\Program Files\Autodesk\ApplicationPlugins\GeomaticsSurvey.bundle\Contents\Survey.chm">
+          <ExtendedContent UriSource="GeomaticsSurvey.xaml" SourceKey="BT_TABLE"/>
+        </ToolTip>
+      </Macro>
+    </MenuMacro>
+    <MenuMacro UID="ME_NUMBER">
+      <Macro type="Any">
+        <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+        <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+        <Name xlate="true" UID="NM_NUMBER">Number parcels</Name>
+        <Command>^C^CGEOMNUMBER;</Command>
+        <HelpString xlate="true" UID="HS_NUMBER">Number parcels</HelpString>
+        <SmallImage Name="Survey16.ico"/>
+        <LargeImage Name="Survey32.ico"/>
+        <CLICommand xlate="true" UID="CL_NUMBER">GEOMNUMBER</CLICommand>
+        <ToolTip HelpTopic="geomnumber" HelpSource="C:\Program Files\Autodesk\ApplicationPlugins\GeomaticsSurvey.bundle\Contents\Survey.chm">
+          <ExtendedContent UriSource="GeomaticsSurvey.xaml" SourceKey="BT_NUMBER"/>
+        </ToolTip>
+      </Macro>
+    </MenuMacro>
+    <MenuMacro UID="ME_BEARING">
+      <Macro type="Any">
+        <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+        <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+        <Name xlate="true" UID="NM_BEARING">Length and azimuth</Name>
+        <Command>^C^CGEOMBEARING;</Command>
+        <HelpString xlate="true" UID="HS_BEARING">Length and azimuth</HelpString>
+        <SmallImage Name="Survey16.ico"/>
+        <LargeImage Name="Survey32.ico"/>
+        <CLICommand xlate="true" UID="CL_BEARING">GEOMBEARING</CLICommand>
+        <ToolTip HelpTopic="geombearing" HelpSource="C:\Program Files\Autodesk\ApplicationPlugins\GeomaticsSurvey.bundle\Contents\Survey.chm">
+          <ExtendedContent UriSource="GeomaticsSurvey.xaml" SourceKey="BT_BEARING"/>
+        </ToolTip>
+      </Macro>
+    </MenuMacro>
+    <MenuMacro UID="ME_DEMO">
+      <Macro type="Any">
+        <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+        <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+        <Name xlate="true" UID="NM_DEMO">Practice drawing</Name>
+        <Command>^C^CGEOMDEMO;</Command>
+        <HelpString xlate="true" UID="HS_DEMO">Practice drawing</HelpString>
+        <SmallImage Name="Survey16.ico"/>
+        <LargeImage Name="Survey32.ico"/>
+        <CLICommand xlate="true" UID="CL_DEMO">GEOMDEMO</CLICommand>
+        <ToolTip HelpTopic="geomdemo" HelpSource="C:\Program Files\Autodesk\ApplicationPlugins\GeomaticsSurvey.bundle\Contents\Survey.chm">
+          <ExtendedContent UriSource="GeomaticsSurvey.xaml" SourceKey="BT_DEMO"/>
+        </ToolTip>
+      </Macro>
+    </MenuMacro>
+    <MenuMacro UID="ME_HELP">
+      <Macro type="Any">
+        <Revision MajorVersion="16" MinorVersion="2" UserVersion="1"/>
+        <ModifiedRev MajorVersion="26" MinorVersion="0" UserVersion="1"/>
+        <Name xlate="true" UID="NM_HELP">Help and privacy</Name>
+        <Command>^C^CGEOMHELP;</Command>
+        <HelpString xlate="true" UID="HS_HELP">Help and privacy</HelpString>
+        <SmallImage Name="Survey16.ico"/>
+        <LargeImage Name="Survey32.ico"/>
+        <CLICommand xlate="true" UID="CL_HELP">GEOMHELP</CLICommand>
+        <ToolTip HelpTopic="geomhelp" HelpSource="C:\Program Files\Autodesk\ApplicationPlugins\GeomaticsSurvey.bundle\Contents\Survey.chm">
+          <ExtendedContent UriSource="GeomaticsSurvey.xaml" SourceKey="BT_HELP"/>
+        </ToolTip>
+      </Macro>
+    </MenuMacro>
+  </MacroGroup>
+</MenuGroup>
