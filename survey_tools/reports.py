@@ -11,6 +11,7 @@ from . import operations
 from .pages import INK, ACCENT, PAPER, collection, pdf, paint, text
 from .traverse import adjust_traverse
 from .workflow import Operation
+from .excel import workbook
 
 TITLES = {
     "issues": ("Data review", "مراجعة البيانات"),
@@ -74,6 +75,7 @@ def document(kind, records, destination, options, check, *, finish=None, **conte
     buffer = []
     with (
         collection(destination, check) as folder,
+        workbook(folder / "report.xlsx", fields, meta, rtl) as append,
         pdf(folder / "report.pdf") as (writer, painter),
         (folder / "report.csv").open("w", newline="", encoding="utf-8-sig") as stream,
         (folder / "report.json").open("w", encoding="utf8") as data,
@@ -223,6 +225,7 @@ def document(kind, records, destination, options, check, *, finish=None, **conte
                 raise ValueError("Non-finite report value")
             total += 1
             if not options.get("summary"):
+                append(row)
                 csvout.writerow(map(safe_cell, row))
                 data.write(
                     ("," if total > 1 else "")
