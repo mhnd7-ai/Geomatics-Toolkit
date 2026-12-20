@@ -105,8 +105,9 @@ class DialogTests(unittest.TestCase):
         host=Host(QgsProcessingContext(),QgsProcessingFeedback())
         for mode in ("preview","safe","advanced"):
             folder=self.directory/mode
-            output,c=review(host,layer,folder,dict(mode=mode,near=1,approved=True,precision=1,transform="upper"),lambda:None)
+            output,c=review(host,layer,folder,dict(mode=mode,maps=True,near=1,approved=True,precision=1,transform="upper"),lambda:None)
             self.assertEqual(c["input"],3)
+            self.assertEqual(c["pages"],3 if mode=="preview" else 4)
             self.assertEqual(c["Error"],2)
             self.assertEqual((folder/"cleaned.gpkg").exists(),mode!="preview")
             items=list(output["layer"].getFeatures())

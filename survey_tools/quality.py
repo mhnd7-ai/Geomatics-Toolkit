@@ -384,7 +384,7 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
         return stats
 
     _, counts = document(
-        "issues", rows(), destination, o, check, finish=finish, crs=layer.crs().authid()
+        "issues", rows(), destination, o, check, finish=finish, inserts=[(layer,"Before / قبل",markers)]+([(cleaned,"After / بعد",None)] if applying else []), crs=layer.crs().authid()
     )
     if gate and (stats["Critical"] or o.get("stop") == "errors" and stats["Error"]):
         raise UnsafeData("Validation blocked")

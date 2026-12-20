@@ -238,7 +238,7 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
             <= {
                 "type",
                 "language",
-                "summary",
+                "summary", "maps","label","grid","scale","north","legend","title","theme","dpi","highlight",
                 "project",
                 "organization",
                 "surveyor",
@@ -252,7 +252,9 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
         for k, v in value.items():
             _check(
                 type(v) is bool
-                if k == "summary"
+                if k in ("summary","maps","grid","north","scale","legend")
+                else type(v) is int and 72<=v<=300 if k=="dpi"
+                else isinstance(v,list) and all(type(i) is int for i in v) if k=="highlight"
                 else isinstance(v, str) and len(v) <= 256,
                 "Invalid report parameter",
             )

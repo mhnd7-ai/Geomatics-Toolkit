@@ -204,7 +204,7 @@ class Host:
 
     def registry(self):
         from .atlas import atlas
-        from .reports import REPORTS
+        from .reports import REPORTS, spatial
         from .quality import review
         from functools import partial
 
@@ -212,6 +212,7 @@ class Host:
         return {
             **OPERATIONS,
             **REPORTS,
+            "service_report": Operation(spatial,dict(layer="layer",services="layer",destination="directory",options="layer_report_options"),()),
             "inspect_data": Operation(partial(review,self,gate=True),dict(layer="layer",destination="directory",options="quality_options"),layer),
             "inspect_coverage": Operation(partial(review,self,gate=True),dict(layer="layer",areas="layer",destination="directory",options="quality_options"),layer),
             "clean": Operation(partial(review,self),dict(layer="layer",destination="directory",options="quality_options"),layer),
