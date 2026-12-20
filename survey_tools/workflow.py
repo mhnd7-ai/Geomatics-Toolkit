@@ -184,6 +184,7 @@ class Paths:
     root: Path
     output: Path
     dataset: Path | None = None
+    recovery: bool = False
 
 
 def _parameter(kind, value, paths, earlier, destinations, crs_check):
@@ -341,7 +342,7 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
         if output:
             if paths:
                 _check(
-                    path.parent.is_dir() and not os.path.lexists(path),
+                    path.parent.is_dir() and (paths.recovery or not os.path.lexists(path)),
                     "Expected a new file",
                 )
             key = str(path.resolve() if paths else path).casefold()

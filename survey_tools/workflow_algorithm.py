@@ -116,6 +116,7 @@ class WorkflowAlgorithm(QgsProcessingAlgorithm):
                 continue_on_error=keep_going,
                 cancelled=feedback.isCanceled,
                 progress=progress,
+                recovery=getattr(feedback,"recovery",None),
                 observer=feedback.events.emit if hasattr(feedback,"events") else lambda entry: None,
                 **options,
             )
@@ -147,4 +148,4 @@ class WorkflowAlgorithm(QgsProcessingAlgorithm):
                 )
             )
         feedback.setProgress(100)
-        return {"OUTPUT": str(output), "REPORT": str(output / "workflow-report.json")}
+        return {"OUTPUT": str(output), "REPORT": str(output / results.get("report","workflow-report.json"))}

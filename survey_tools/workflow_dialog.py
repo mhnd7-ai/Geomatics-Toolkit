@@ -98,6 +98,12 @@ class WorkflowDialog(QDialog):
         self.keep = QCheckBox()
         self.keep.setChecked(True)
         form.addWidget(self.keep)
+        recovery_button=QPushButton("Review checkpoint / مراجعة نقطة الاستعادة")
+        recovery_button.clicked.connect(self.checkpoint)
+        form.addWidget(recovery_button)
+        self.recovery=QComboBox()
+        self.recovery.addItems(["No checkpoints / بدون حفظ","New checkpoint / حفظ جديد","Resume or retry / استكمال أو إعادة المحاولة"])
+        form.addWidget(self.recovery)
         self.run = QPushButton()
         self.run.clicked.connect(self.start)
         form.addWidget(self.run)
@@ -241,6 +247,7 @@ class WorkflowDialog(QDialog):
         )
         self.context = QgsProcessingContext()
         self.feedback = TaskFeedback(False)
+        self.feedback.recovery=(None,"new","resume")[self.recovery.currentIndex()]
         self.monitor.start(self.feedback)
         params = {
             "WORKFLOW": self.path,
@@ -322,7 +329,7 @@ class WorkflowDialog(QDialog):
                         + f" — {failure['id']} — {failure['error']}"
                     )
                     break
-            message += " — workflow-report.json"
+            message += " — " + outcome.get("report","workflow-report.json")
         elif not self.feedback.isCanceled() and self.feedback.last_text:
             message = self.feedback.last_text
         self.builder.redraw()
@@ -330,3 +337,16 @@ class WorkflowDialog(QDialog):
         self.cancel.setEnabled(False)
         self.settings.setEnabled(True)
         self.task = self.context = self.feedback = None
+
+    def checkpoint(self):
+        from pathlib import Path
+        from .recovery import read
+        path=Path(self.output)/"survey-checkpoint.json"
+        try:
+            if not self.output or self.task:return
+            state=read(path)
+            msg=self.t("Completed steps","خطوات مكتملة")+f" {len(state['done'])}\n"+self.t("Resume with identical inputs. Restart in a fresh directory. Discard checkpoint only?","استكمل بنفس البيانات أو ابدأ في مجلد جديد. حذف نقطة الاستعادة فقط؟")
+            if QMessageBox.question(self,"Recovery / الاستعادة",msg,QMessageBox.Yes|QMessageBox.No,QMessageBox.No)==QMessageBox.Yes and read(path)==state:
+                path.unlink()
+        except (ValueError,OSError):
+            self.status.setText(self.t("Missing or invalid checkpoint","نقطة الاستعادة غير موجودة أو تالفة"))

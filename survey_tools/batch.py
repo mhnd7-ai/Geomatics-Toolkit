@@ -61,6 +61,7 @@ def run_batch(
     continue_on_error=True,
     cancelled=lambda: False,
     progress=lambda *args: None,
+    recovery=None,
     observer=lambda entry: None,
     **options,
 ):
@@ -72,20 +73,37 @@ def run_batch(
         document = load_workflow(source, **options)
         datasets = _inputs(document, files, folder)
         output = Path(output).resolve()
-        report = output / "workflow-report.json"
+        journal = None
+        if recovery:
+            from .recovery import Journal
+
+            journal = Journal(source, document, datasets, output, recovery)
+        report = output / (
+            "workflow-report.json"
+            if recovery != "resume"
+            else f"workflow-report-{journal.state['attempt']}.json"
+        )
         if not output.is_dir() or os.path.lexists(report):
             raise ValueError("Choose an output folder without a report")
         destinations = {str(report).casefold()}
-        for dataset in datasets:
+        destinations.update(
+            str(output / n).casefold()
+            for n in ("survey-checkpoint.json", "workflow-report.json")
+        )
+        for idx, dataset in enumerate(datasets):
             if cancelled():
                 break
-            plan(
+            ready = plan(
                 document,
-                Paths(source.parent, output, dataset),
+                Paths(source.parent, output, dataset, bool(journal)),
                 destinations=destinations,
                 **options,
             )
 
+            if journal:
+                journal.prepare(idx, ready)
+        if journal and not cancelled():
+            journal.begin()
         records = []
         stopped = False
         size = len(document["steps"])
@@ -106,9 +124,21 @@ def run_batch(
             else:
                 try:
                     prepared = plan(
-                        document, Paths(source.parent, output, dataset), **options
+                        document,
+                        Paths(source.parent, output, dataset, bool(journal)),
+                        **options,
                     )
-                    steps = execute(prepared, cancelled, notify, poll=cancelled,completed=lambda i,r:observer(asdict(r)))
+                    if journal:
+                        journal.prepare(index, prepared)
+
+                    def completed(i, r):
+                        observer(asdict(r))
+                        if journal:
+                            journal.complete(index, prepared[i], r)
+
+                    steps = execute(
+                        prepared, cancelled, notify, poll=cancelled, completed=completed
+                    )
                 except (OSError, ValueError):
                     # A file can disappear or be claimed after batch preflight.
                     steps = [
@@ -133,6 +163,8 @@ def run_batch(
         with _new_file(report) as stream:
             json.dump(result, stream, ensure_ascii=False, allow_nan=False, indent=2)
         progress(total, total, "", "")
+        if journal:
+            result["report"] = report.name
         return result
     finally:
         _RUNNING.release()

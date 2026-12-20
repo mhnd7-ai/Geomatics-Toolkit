@@ -19,6 +19,26 @@ EXAMPLES = Path(__file__).parent / "examples"
 
 
 class BatchTests(unittest.TestCase):
+    def test_recovery(self):
+        def interrupt(index,*args):
+            if index==2:raise KeyboardInterrupt()
+        with self.assertRaises(KeyboardInterrupt):
+            self.batch(files=[self.good,self.bad],recovery="new",progress=interrupt)
+        export=self.output/"رفع_repeat_report.csv"
+        before=export.stat().st_mtime_ns
+        data=self.good.read_bytes()
+        self.good.write_bytes(data+b" ")
+        with self.assertRaises(ValueError):self.batch(files=[self.good,self.bad],recovery="resume")
+        self.good.write_bytes(data)
+        result=self.batch(files=[self.good,self.bad],recovery="resume")
+        self.assertEqual(result["summary"]["success"],1)
+        self.assertEqual(before,export.stat().st_mtime_ns)
+        export.write_bytes(b"changed")
+        with self.assertRaises(ValueError):self.batch(files=[self.good,self.bad],recovery="resume")
+        checkpoint=self.output/"survey-checkpoint.json"
+        checkpoint.write_text("{}")
+        with self.assertRaises(ValueError):self.batch(files=[self.good,self.bad],recovery="resume")
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

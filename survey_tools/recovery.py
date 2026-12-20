@@ -1,0 +1,181 @@
+"""Local, single-writer checkpoints. Never resolve filenames from checkpoint data."""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from .workflow import Operation, OutputRef, _new_file
+
+
+def digest(path):
+    if path.is_symlink():
+        raise ValueError("Linked checkpoint files are unsupported")
+    h = hashlib.sha256()
+    if path.is_dir():
+        for child in sorted(path.iterdir()):
+            h.update(json.dumps([child.name, digest(child)]).encode())
+    else:
+        if not path.is_file():
+            raise ValueError("Missing checkpoint input or output")
+        with path.open("rb") as stream:
+            while part := stream.read(1024 * 1024):
+                h.update(part)
+    return h.hexdigest()
+
+
+def checksum(data):
+    return hashlib.sha256(
+        json.dumps(data, sort_keys=True, allow_nan=False).encode()
+    ).hexdigest()
+
+
+def read(path):
+    if path.is_symlink() or path.stat().st_size > 16 * 1024**2:
+        raise ValueError("Unsafe checkpoint")
+    wrapper = json.loads(path.read_text(encoding="utf8"))
+    if (
+        not isinstance(wrapper, dict)
+        or not isinstance(wrapper.get("data"), dict)
+        or wrapper.get("digest") != checksum(wrapper["data"])
+    ):
+        raise ValueError("Corrupt checkpoint")
+    state = wrapper["data"]
+    if (
+        state.get("schema") != 1
+        or state.get("engine") != "1.8.0"
+        or not isinstance(state.get("done"), dict)
+    ):
+        raise ValueError("Unsupported checkpoint")
+    return state
+
+
+class Journal:
+    def __init__(self, source, document, datasets, output, mode):
+        self.path = output / "survey-checkpoint.json"
+        self.output = output
+        self.source = source
+        self.document = document
+        self.datasets = datasets
+        self.inputs = self.fingerprint()
+        self.state = dict(
+            schema=1, engine="1.8.0", inputs=self.inputs, done={}, attempt=1
+        )
+        if mode == "resume":
+            self.state = read(self.path)
+            if self.state.get("inputs") != self.inputs:
+                raise ValueError("Inputs changed / تغيرت المدخلات")
+            self.state["attempt"] += 1
+        elif mode != "new" or os.path.lexists(self.path):
+            raise ValueError(
+                "Choose a fresh folder or Resume / اختر مجلد جديد أو استكمل"
+            )
+        self.previous = set(self.state["done"])
+        self.valid = set()
+
+    def fingerprint(self):
+        files = {self.source, *filter(None, self.datasets)}
+        for step in self.document["steps"]:
+            p = step["params"]
+            for v in [p.get(k) for k in ("source", "reference", "observed")] + [
+                p.get("options", {}).get("logo")
+            ]:
+                if v and v != "$input":
+                    if not (self.source.parent/v).resolve().is_relative_to(self.source.parent):raise ValueError("Invalid input path")
+                    files.add(self.source.parent / v)
+        return checksum(
+            [
+                str(self.output),
+                self.document,
+                [str(d) for d in self.datasets],
+                [(str(p), digest(p)) for p in sorted(files)],
+            ]
+        )
+
+    def write(self):
+        wrapper = dict(data=self.state, digest=checksum(self.state))
+        if not hasattr(self, "identity") and self.state["attempt"] == 1:
+            with _new_file(self.path) as stream:
+                json.dump(wrapper, stream)
+        else:
+            if self.path.is_symlink() or digest(self.path) != self.identity:
+                raise ValueError("Checkpoint changed")
+            with NamedTemporaryFile(dir=self.output, delete=False) as tmp:
+                name = Path(tmp.name)
+                try:
+                    tmp.write(json.dumps(wrapper).encode())
+                    tmp.flush()
+                    os.fsync(tmp.fileno())
+                except BaseException:
+                    tmp.close()
+                    name.unlink(missing_ok=True)
+                    raise
+            try:
+                os.replace(name, self.path)
+            finally:
+                name.unlink(missing_ok=True)
+        self.identity = digest(self.path)
+
+    def begin(self):
+        if self.previous - self.valid:
+            raise ValueError("Unknown checkpoint steps")
+        if self.state["attempt"] > 1:
+            self.identity = digest(self.path)
+        self.write()
+
+    def prepare(self, index, steps):
+        for pos, (name, op, args) in enumerate(steps):
+            key = f"{index}.{name}"
+            item = self.state["done"].get(key)
+            dest = args.get("destination")
+            if item is None:
+                if dest and os.path.lexists(dest):
+                    raise ValueError("Unverified output. Restart in new folder")
+                continue
+            deps = [v.step for v in args.values() if isinstance(v, OutputRef)]
+            if (
+                not isinstance(item, dict)
+                or item.get("deps") != deps
+                or any(f"{index}.{dep}" not in self.valid for dep in deps)
+                or item.get("hash") != (digest(dest) if dest else None)
+            ):
+                raise ValueError("Stale output or dependency / نتائج غير صالحة")
+            self.valid.add(key)
+            if dest:
+
+                def reuse(
+                    check,
+                    layer=None,
+                    destination=None,
+                    options=None,
+                    _op=op,
+                    _item=item,
+                    **kwargs,
+                ):
+                    check()
+                    if _op.outputs:
+                        if options.get("mode", "preview") != "preview":
+                            from .automation import load_layer
+
+                            layer = load_layer(
+                                destination / "cleaned.gpkg", "result", check
+                            )[0]["layer"]
+                        return {"layer": layer}, _item["counts"]
+                    return {}, _item["counts"]
+
+                steps[pos] = (name, Operation(reuse, op.parameters, op.outputs), args)
+
+    def complete(self, index, step, result):
+        if result.status != "success":
+            return
+        name, _, args = step
+        key = f"{index}.{name}"
+        if key in self.previous:
+            return
+        dest = args.get("destination")
+        self.state["done"][key] = dict(
+            deps=[v.step for v in args.values() if isinstance(v, OutputRef)],
+            hash=digest(dest) if dest else None,
+            counts=result.counts,
+        )
+        self.write()
