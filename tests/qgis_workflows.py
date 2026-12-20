@@ -581,6 +581,16 @@ class DialogTests(unittest.TestCase):
                         (tmp/case).write_bytes(b"synthetic")
             self.assertFalse(out.exists())
 
+    def test_large_review_selection(self):
+        from survey_tools.reports import document
+        from zipfile import ZipFile
+        dest=self.directory/"large"
+        ids=list(range(10000))
+        document("issues",[],dest,dict(highlight=ids),lambda:None)
+        self.assertEqual(json.loads((dest/"report.json").read_text())["metadata"]["highlight"],ids)
+        with ZipFile(dest/"report.xlsx") as z:
+            self.assertEqual(z.read("xl/worksheets/sheet3.xml").count(b"<row>"),10001)
+
     def automation_provider(self):
         from survey_tools.service_workflow import SurveyProvider
         registry = QgsApplication.processingRegistry()

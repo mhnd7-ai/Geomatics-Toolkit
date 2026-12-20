@@ -1,0 +1,10 @@
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+A 1000 0.656 1333678
+D 1000 0.357 467510
+A 10000 4.328 9015495
+Traceback (most recent call last):
+  File "/workspace/e/qa/v181/stress.py", line 46, in <module>
+    assert result["summary"]["success"] == 1, result
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'summary': {'success': 0, 'failed': 1, 'skipped': 0, 'cancelled': 0}, 'files': [{'file': 'D.json', 'status': 'failed', 'steps': [{'id': 'full_D', 'status': 'success', 'duration_s': 0.13271496699962881, 'counts': {'features': 10000}, 'error': ''}, {'id': 'survey', 'status': 'success', 'duration_s': 0.15353907200187678, 'counts': {'records': 1, 'pages': 2, 'input': 10000, 'proposed': 0, 'applied': 0, 'Information': 1, 'output': 10000, 'crs': 'EPSG:32635'}, 'error': ''}, {'id': 'second', 'status': 'success', 'duration_s': 0.11873120200107223, 'counts': {'features': 10000}, 'error': ''}, {'id': 'revisit', 'status': 'success', 'duration_s': 0.1277782280012616, 'counts': {'records': 1, 'pages': 2, 'input': 10000, 'proposed': 0, 'applied': 0, 'Information': 1, 'output': 10000, 'crs': 'EPSG:32635'}, 'error': ''}, {'id': 'delta', 'status': 'success', 'duration_s': 0.20706425400203443, 'counts': {'review': 10000}, 'error': ''}, {'id': 'comparison', 'status': 'failed', 'duration_s': 0.0244034349998401, 'counts': {}, 'error': 'Invalid survey data'}, {'id': 'changes', 'status': 'skipped', 'duration_s': 0.0, 'counts': {}, 'error': ''}]}], 'report': '09_Logs/workflow-report.json'}

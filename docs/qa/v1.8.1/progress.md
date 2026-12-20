@@ -11,3 +11,5 @@ Base 31b303a after merged #38, #39 and #40. Both main push checks passed. Read t
 - 8. Three host tests passed including 10/50/100-node draft, undo, reconnect, v1 export and template checks. Parent ca1a19f. Changed survey_tools/builder.py tests/qgis_workflows.py.
 - 9. A-D organized projects passed and retained B missing-population warning. Legacy runs and wizard passed. Parent f37dddd. Changed survey_tools/batch.py survey_tools/presets.py survey_tools/wizard.py survey_tools/workflow.py tests/qgis_workflows.py.
 - 10. Profile localized DictReader and feature cost. XY permutations, actual mouse canvas selection and publication rollback passed. Sweep running. Next run installed candidate and complete evidence.
+- 10. Finished matched 3× sweeps. 2M 31.502 to 26.811 s with effectively flat RSS. Alternating 500k retest after a slower initial sweep. See performance.md.
+- 11. First package at 62edcf5 passed 20 startup cycles but 10k all-flagged D failed in stress. Moved feature lists to a separate sheet, kept JSON intact, added a 10k regression and reran A/D 1k and 10k successfully. Superseded before handoff. Repeat desktop cycles and verify final archive.
