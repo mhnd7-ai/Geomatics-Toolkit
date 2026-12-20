@@ -1,0 +1,14 @@
+No broken requirements found.
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+[json]	INFO	JSON output written to file: docs/qa/v1.8.1/bandit.json
+No known vulnerabilities found
+All checks passed!
+stage/GeomaticsSurvey-2027-RC3.zip
+stage/survey_tools-1.8.1.zip
+GeomaticsSurvey-2027-RC3.zip: OK
+survey_tools-1.8.1.zip: OK
+No errors detected in compressed data of dist/survey_tools-1.8.1.zip.

@@ -36,23 +36,29 @@ def import_points(path, crs, tr, check=lambda: None):
     provider.addAttributes([QgsField("id", QMetaType.Type.QString)])
     layer.updateFields()
     with open(path, encoding="utf-8-sig", newline="") as stream:
-        reader = csv.DictReader(stream, strict=True)
-        headers = reader.fieldnames or []
+        reader = csv.reader(stream, strict=True)
+        headers = next(reader, [])
         if set(headers) != {"id", "x", "y"} or len(headers) != 3:
             raise ValueError(tr("Use the CSV header id,x,y", "استخدم عناوين الأعمدة id,x,y"))
+        fields = layer.fields()
+        identifier, east, north = map(headers.index, ("id","x","y"))
         batch = []
         for row in reader:
+            if not row:
+                continue
             check()
             try:
-                x, y = float(row["x"]), float(row["y"])
+                if len(row)!=3:
+                    raise ValueError()
+                x, y = float(row[east]), float(row[north])
                 if geographic and (abs(y) > 90 or abs(x) > 180):
                     raise ValueError()
-                if None in row or not row["id"].strip() or not all(map(math.isfinite, (x, y))):
+                if not row[identifier].strip() or not math.isfinite(x) or not math.isfinite(y):
                     raise ValueError()
             except (ValueError, AttributeError, TypeError):
                 raise ValueError(tr("Invalid record at line", "سجل غير صالح في السطر") + f" {reader.line_num}")
-            feature = QgsFeature(layer.fields())
-            feature.setAttributes([row["id"]])
+            feature = QgsFeature(fields)
+            feature.setAttributes([row[identifier]])
             feature.setGeometry(QgsGeometry.fromPointXY(QgsPointXY(x, y)))
             batch.append(feature)
             if len(batch) < 1024:

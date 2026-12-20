@@ -206,12 +206,14 @@ class Host:
         from .atlas import atlas
         from .reports import REPORTS, spatial, corners, mapped_comparison
         from .quality import review
+        from .diagnostic import diagnose
         from functools import partial
 
         layer = ("layer",)
         return {
             **OPERATIONS,
             **REPORTS,
+            "diagnose": Operation(diagnose, dict(source="csv", destination="directory", mode="diagnostic"), ()),
             "export_xlsx": Operation(
                 excel_table,
                 dict(layer="layer", destination="directory", options="excel_options"),
@@ -333,7 +335,7 @@ def excel_table(layer, destination, options, check):
     with (
         collection(destination, check) as folder,
         workbook(
-            folder / "results.xlsx", headers, metadata, options.get("language") == "ar"
+            folder / "results.xlsx", headers, metadata, options.get("language") == "ar",sheet=options.get("sheet","Results")
         ) as append,
     ):
         count = 0

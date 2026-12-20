@@ -62,12 +62,14 @@ def run_batch(
     cancelled=lambda: False,
     progress=lambda *args: None,
     recovery=None,
+    started=lambda count: None,
     observer=lambda entry: None,
     **options,
 ):
     """Report file and step outcomes. Never replace an existing output."""
     if not _RUNNING.acquire(blocking=False):
         raise RuntimeError("Workflow already running")
+    lock = None
     try:
         from time import monotonic
 
@@ -79,10 +81,18 @@ def run_batch(
         output = Path(output).resolve()
         journal = None
         if recovery:
-            from .recovery import Journal
+            from .recovery import Journal, acquire
+
+            lock = acquire(output)
 
             journal = Journal(source, document, datasets, output, recovery)
-        report = output / (
+        from .presets import FOLDERS, structured
+
+        full = document["steps"][0]["id"] in ("full_A", "full_B", "full_C", "full_D")
+        organized = full and structured(document)
+        logroot = output / FOLDERS["09"] if organized else output
+        summaries = output / FOLDERS["10"] if organized else output
+        report = logroot / (
             "workflow-report.json"
             if recovery != "resume"
             else f"workflow-report-{journal.state['attempt']}.json"
@@ -94,10 +104,13 @@ def run_batch(
             str(output / n).casefold()
             for n in ("survey-checkpoint.json", "workflow-report.json")
         )
-        full = document["steps"][0]["id"] in ("full_A", "full_B", "full_C", "full_D")
         if full:
-            for suffix in (".txt", ".xlsx", ".json"):
-                path = output / (
+            for suffix in (
+                (".txt", ".xlsx", ".json", ".pdf")
+                if organized
+                else (".txt", ".xlsx", ".json")
+            ):
+                path = summaries / (
                     "10_summary" + report.stem.removeprefix("workflow-report") + suffix
                 )
                 if os.path.lexists(path):
@@ -118,11 +131,17 @@ def run_batch(
             assets.extend(
                 args["destination"] for _, _, args in ready if "destination" in args
             )
+        for parent in {logroot, summaries, *(p.parent for p in assets)}:
+            if parent.parent == output and parent.name in FOLDERS.values():
+                if parent.is_symlink():
+                    raise ValueError("Linked project directory")
+                parent.mkdir(exist_ok=True)
         if journal and not cancelled():
             journal.begin()
         records = []
         stopped = False
         size = len(document["steps"])
+        started(size)
         total = len(datasets) * size
         for index, dataset in enumerate(datasets):
             filename = (dataset or source).name
@@ -138,6 +157,7 @@ def run_batch(
                     StepResult(item["id"], "skipped") for item in document["steps"]
                 ]
             else:
+                receipts = []
                 try:
                     prepared = plan(
                         document,
@@ -148,6 +168,7 @@ def run_batch(
                         journal.prepare(index, prepared)
 
                     def completed(i, r):
+                        receipts.append(r)
                         observer(asdict(r))
                         if journal:
                             journal.complete(index, prepared[i], r)
@@ -160,9 +181,17 @@ def run_batch(
                     steps = [
                         StepResult(item["id"], "skipped") for item in document["steps"]
                     ]
-                    steps[0] = StepResult(
-                        steps[0].id, "failed", error="Files changed after validation"
-                    )
+                    if receipts:
+                        steps[: len(receipts)] = receipts
+                        last = steps[len(receipts) - 1]
+                        last.status = "failed"
+                        last.error = "Checkpoint not confirmed. Preserve exports and restart in a fresh folder"
+                    else:
+                        steps[0] = StepResult(
+                            steps[0].id,
+                            "failed",
+                            error="Files changed after validation",
+                        )
             status = _status(steps)
             records.append(
                 dict(file=filename, status=status, steps=[asdict(s) for s in steps])
@@ -185,8 +214,10 @@ def run_batch(
                 document, records, source, monotonic() - start, output, report, assets
             )
         progress(total, total, "", "")
-        if journal:
-            result["report"] = report.name
+        if journal or organized:
+            result["report"] = str(report.relative_to(output))
         return result
     finally:
         _RUNNING.release()
+        if lock:
+            lock.close()

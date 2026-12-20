@@ -64,3 +64,7 @@ See [Phase 3B](phase3b.md) for the visual editor, reporting options, atlas and f
 ## Optional recovery
 
 In 1.8.0, choose New checkpoint before a long job. Use the identical workflow, file order and output folder for Resume or retry. Leave batch selection empty for the four packaged projects. The [recovery instructions](phase3d.md#recovery) describe refusal cases, cleanup and privacy.
+
+## 1.8.1 recovery
+
+On a trusted local profile, enable Remember local paths for recovery and New checkpoint before running. Reopen Automation → Restore last session, verify the paths and Resume or retry. The editor remembers only one session. Disable path storage to remove the pointer. Review checkpoint can discard the receipt after confirmation. Keep successful files. Use a fresh directory for a restart, incompatible engine versions, expired checkpoints (90 days), changed inputs or an unverified export. Reports from resumed runs carry a numbered suffix. Do not move a live checkpoint. ETA is conditional on comparable completed datasets. Native commands can delay cancellation until the next safe boundary.

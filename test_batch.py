@@ -19,6 +19,19 @@ EXAMPLES = Path(__file__).parent / "examples"
 
 
 class BatchTests(unittest.TestCase):
+    def test_failed_receipt(self):
+        from unittest.mock import patch
+        from survey_tools.recovery import Journal
+        original=Journal.write
+        def write(j):
+            if len(j.state["done"])>1:
+                raise OSError(28,"simulated")
+            original(j)
+        with patch.object(Journal,"write",write):
+            result=self.batch(files=[self.good],recovery="new")
+        self.assertEqual([r["status"] for r in result["files"][0]["steps"]],["success","failed"])
+        with self.assertRaises(ValueError):self.batch(files=[self.good],recovery="resume")
+
     def test_recovery(self):
         def interrupt(index,*args):
             if index==2:raise KeyboardInterrupt()

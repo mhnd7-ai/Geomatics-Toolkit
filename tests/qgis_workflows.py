@@ -349,6 +349,248 @@ class DialogTests(unittest.TestCase):
             two.write_text(data.replace("0001",other))
             with self.assertRaises(ValueError):project_compare(**args)
 
+    def test_decisions_and_diagnostics(self):
+        from survey_tools.workflow_dialog import WorkflowDialog
+        from survey_tools.review_table import Decisions
+        from survey_tools.quality import review
+        from survey_tools.automation import Host
+        from survey_tools.diagnostic import diagnose
+        from qgis.core import QgsProcessingContext,QgsProcessingFeedback
+        host=Host(QgsProcessingContext(),QgsProcessingFeedback())
+        check=lambda:None
+        src=self.directory/"فحص.csv"
+        src.write_text("point_number,easting,northing,elevation\n001,1,2,0\n002,3,4,NaN\n001,4,5,6\n")
+        for mode in ("preview","quarantine"):
+            folder=self.directory/mode
+            self.assertEqual(diagnose(src,folder,mode,check)[1],dict(valid=1,rejected=2))
+            self.assertEqual(json.loads((folder/"diagnostics.jsonl").read_text().splitlines()[0])["line"],3)
+            self.assertEqual((folder/"valid.csv").exists(),mode=="quarantine")
+        self.assertIn("001,1,2,0",(folder/"valid.csv").read_text())
+        layer=QgsVectorLayer("Point?crs=EPSG:32635&field=town:string","qa","memory")
+        for i in range(2):
+            f=QgsFeature(layer.fields())
+            f.setGeometry(QgsGeometry.fromWkt(f"POINT ({i} 0)"))
+            f.setAttributes([" Cairo "])
+            layer.dataProvider().addFeature(f)
+        review(host,layer,self.directory/"show",{},check)
+        d=WorkflowDialog(self.iface.window)
+        view=Decisions(d,self.directory/"show/report.json")
+        view.zoom(0)
+        from survey_tools.presets import preset
+        from survey_tools.review_table import open_review
+        d.builder.commit(preset("A"))
+        with patch("qgis.PyQt.QtWidgets.QInputDialog.getItem",return_value=("clean",True)),patch("qgis.PyQt.QtWidgets.QFileDialog.getOpenFileName",return_value=(str(self.directory/"show/report.json"),"")),patch.object(Decisions,"exec_",lambda dialog: (dialog.select_safe() or 1)):
+            open_review(d)
+        self.assertEqual(len(next(s["params"]["options"]["accepted"] for s in d.builder.read()["steps"] if s["id"]=="clean")),2)
+        view.filters["severity"].setCurrentIndex(1)
+        view.select_safe()
+        self.assertEqual(len(view.tokens()),2)
+        view.table.item(1,0).setCheckState(Qt.Unchecked)
+        opts=dict(accepted=view.tokens(),mode="advanced",approved=True)
+        output,c=review(host,layer,self.directory/"yes",opts,check)
+        self.assertEqual([f[0] for f in output["layer"].getFeatures()],["Cairo"," Cairo "])
+        self.assertEqual(c["applied"],1)
+        layer.dataProvider().changeAttributeValues({1:{0:" new "}})
+        with self.assertRaises(ValueError):review(host,layer,self.directory/"stale",opts,check)
+        d.deleteLater()
+
+    def test_metric_and_topology(self):
+        from survey_tools.quality import review
+        from survey_tools.automation import Host
+        from qgis.core import QgsProcessingContext,QgsProcessingFeedback
+        host=Host(QgsProcessingContext(),QgsProcessingFeedback())
+        for i,(kind,a,b,options,category) in enumerate([
+            ("Point","(179.99999 0)","(-179.99999 0)",dict(near_m=3),"near"),
+            ("Point","(179.99999 0)","(-179.99999 0)",dict(near_m=2),"checked"),
+            ("LineString","(0 0,1 1)","(1 1,0 0)",{},"duplicate_geometry"),
+            ("Polygon","((0 0,0 1,1 1,0 0))","((1 1,0 1,0 0,1 1))",dict(overlaps=True,sliver_area=0.51),"duplicate_geometry"),
+        ]):
+            layer=QgsVectorLayer(kind+"?crs=EPSG:4326","test","memory")
+            for wkt in (a,b):
+                f=QgsFeature()
+                f.setGeometry(QgsGeometry.fromWkt(kind+a if wkt==a else kind+b))
+                layer.dataProvider().addFeature(f)
+            folder=self.directory/str(i)
+            review(host,layer,folder,options,lambda:None)
+            self.assertEqual([r["category"] for r in json.loads((folder/"report.json").read_text())["rows"]],[category])
+
+    def test_estimate(self):
+        from survey_tools.monitor import estimate
+        rows=[dict(status="success",duration_s=2)]*3
+        self.assertIn("Estimating",estimate(rows[:2],(2,5,1)))
+        self.assertEqual(estimate(rows,(3,5,1)),"≈ 4 s")
+        rows[2]=dict(status="success",duration_s=10)
+        self.assertIn("Unavailable",estimate(rows,(3,5,1)))
+
+    def test_selected_maps(self):
+        from survey_tools.reports import document
+        fid=next(self.layer.getFeatures()).id()
+        for layout in ("table","statistics"):
+            dest=self.directory/layout
+            _,counts=document("issues",[(1,"Warning","near","x","0","1","review","review","",1)],dest,dict(language="ar",maps=True,layout=layout,selected=[fid],overview=True,label="id"),lambda:None,inserts=[(self.layer,"اختبار",None)])
+            self.assertEqual(counts["pages"],3)
+        with self.assertRaises(ValueError):
+            document("issues",[],self.directory/"invalid",dict(maps=True,selected=[999999]),lambda:None,inserts=[(self.layer,"Map",None)])
+
+    def test_draft_graphs(self):
+        from survey_tools.workflow_dialog import WorkflowDialog
+        d=WorkflowDialog(self.iface.window)
+        b=d.builder
+        for n in (10,50,100):
+            steps=[dict(id="read",operation="import_xy",params=dict(source="data.csv",epsg=32635))]
+            for i in range(1,n):
+                steps.append(dict(id=f"s{i}",operation="validate",params=dict(layer=dict(step=steps[-1]["id"],output="layer"))))
+            self.assertTrue(b.commit(dict(steps=steps,version=1)))
+            b.fit()
+            b.disconnect_port(1,"layer")
+            with self.assertRaises(ValueError):b.read()
+            QTest.keyClick(b.canvas,Qt.Key_Z,Qt.ControlModifier)
+            self.assertEqual(b.read()["steps"],steps)
+            b.disconnect_port(1,"layer")
+            self.assertTrue(b.connect_ports((0,">layer"),(1,"layer")))
+            self.assertEqual(b.read()["steps"],steps)
+            b.arrange("manual")
+            path=self.directory/f"{n}.json"
+            with patch("qgis.PyQt.QtWidgets.QFileDialog.getSaveFileName",return_value=(str(path),"")):
+                b.legacy()
+            self.assertEqual(json.loads(path.read_text()),dict(version=1,steps=steps))
+        d.deleteLater()
+
+    def test_organized_projects(self):
+        from survey_tools.presets import preset
+        import processing,shutil
+        self.automation_provider()
+        for name in ("survey_points.csv","revisit_points.csv","neighborhood_services.gpkg","qgis_field_practice.gpkg"):
+            shutil.copy(ROOT/"examples"/name,self.directory)
+        for k in "ABCD":
+            source=self.directory/(k+".json")
+            source.write_text(json.dumps(preset(k,organized=True,spreadsheet=True,layout="table")))
+            out=self.directory/k
+            out.mkdir()
+            result=processing.run("surveytools:workflow",dict(WORKFLOW=str(source),OUTPUT=str(out)))
+            self.assertTrue(Path(result["REPORT"]).is_file())
+            stem=out/"10_Final_Summary/10_summary"
+            self.assertTrue(stem.with_suffix(".pdf").read_bytes().startswith(b"%PDF"))
+            data=json.loads(stem.with_suffix(".json").read_text())
+            self.assertEqual(data["status"],"success")
+            self.assertEqual(data["unresolved"],int(k=="B"))  # deliberately missing population
+            for path in data["files"]:self.assertTrue((out/path).is_file())
+
+    def test_canvas_interaction(self):
+        from survey_tools.workflow_dialog import WorkflowDialog
+        from survey_tools.builder import MIME
+        from qgis.PyQt.QtCore import QMimeData,QPoint
+        from unittest.mock import Mock
+        d=WorkflowDialog(self.iface.window)
+        b=d.builder
+        canvas=b.canvas
+        d.show()
+        QApplication.processEvents()
+        b.template(1)
+        b.fit()
+        QTest.keyClick(canvas,Qt.Key_F)
+        def point(i,key):
+            item=next(x for x in canvas.scene().items() if x.data(0)==i and x.data(1)==key)
+            return canvas.mapFromScene(item.sceneBoundingRect().center())
+        pos=point(1,"layer")
+        QTest.mouseClick(canvas.viewport(),Qt.RightButton,pos=pos)
+        with self.assertRaises(ValueError):b.read()
+        QTest.mousePress(canvas.viewport(),Qt.LeftButton,pos=point(0,">layer"))
+        QTest.mouseRelease(canvas.viewport(),Qt.LeftButton,pos=point(1,"layer"))
+        self.assertEqual(b.read()["steps"][1]["params"]["layer"]["step"],"read")
+        b.arrange("manual")
+        QTest.mouseClick(canvas.viewport(),Qt.LeftButton,pos=point(0,None))
+        QTest.keyClick(canvas,Qt.Key_C,Qt.ControlModifier)
+        n=len(b.read()["steps"])
+        QTest.keyClick(canvas,Qt.Key_V,Qt.ControlModifier)
+        self.assertEqual(len(b.read()["steps"]),n+1)
+        QTest.keyClick(canvas,Qt.Key_Z,Qt.ControlModifier)
+        QTest.keyClick(canvas,Qt.Key_Z,Qt.ControlModifier|Qt.ShiftModifier)
+        event=Mock()
+        event.modifiers.return_value=Qt.ControlModifier
+        event.angleDelta.return_value=QPoint(0,-120)
+        canvas.wheelEvent(event)
+        data=QMimeData()
+        data.setData(MIME,b"clean")
+        event.mimeData.return_value=data
+        event.pos.return_value=point(0,None)
+        with patch.object(b,"configure") as edit:
+            canvas.dragEnterEvent(event)
+            canvas.dropEvent(event)
+            canvas.mouseDoubleClickEvent(event)
+            self.assertEqual(edit.call_count,2)
+        with patch("survey_tools.builder.QDrag") as drag:
+            b.library.setCurrentRow(0)
+            b.library.startDrag(Qt.CopyAction)
+            drag.return_value.exec_.assert_called_once()
+        d.hide()
+        d.deleteLater()
+
+    def test_session_discovery(self):
+        from survey_tools.workflow_dialog import WorkflowDialog,TaskFeedback
+        from survey_tools.home import KEY
+        from qgis.PyQt.QtCore import QSettings
+        doc=ROOT/"examples/points.json"
+        d=WorkflowDialog(self.iface.window)
+        d.path=str(doc)
+        d.output=str(self.directory)
+        d.feedback=TaskFeedback(False)
+        d.feedback.recovery="new"
+        d.discovery.setChecked(True)
+        d.remember_session()
+        (self.directory/"survey-checkpoint.json").write_text("{}")
+        try:
+            second=WorkflowDialog(self.iface.window)
+            self.assertTrue(second.restore.isEnabled())
+            second.restore_session()
+            self.assertEqual(second.path,d.path)
+            self.assertEqual(second.recovery.currentIndex(),2)
+            second.remember_session(True)
+            self.assertFalse(QSettings().contains(KEY+"unfinished"))
+            second.deleteLater()
+        finally:
+            QSettings().remove(KEY+"unfinished")
+            d.deleteLater()
+
+    def test_xy_permutations(self):
+        from survey_tools.operations import import_points
+        for i,row in enumerate(("2,001,1","2,001","2,001,1,3","NaN,001,1","2,,1")):
+            source=self.directory/"نقط.csv"
+            source.write_text("y,id,x\n\n"+row+"\n")
+            args=(source,QgsCoordinateReferenceSystem("EPSG:4326"),lambda en,ar:en)
+            if i:
+                with self.assertRaises(ValueError):import_points(*args)
+            else:
+                f=next(import_points(*args).getFeatures())
+                self.assertEqual((f["id"],f.geometry().asPoint()),("001",QgsPointXY(1,2)))
+
+    def test_publication_interrupted(self):
+        from survey_tools.pages import collection
+        from survey_tools.publication import publish
+        for case in ("file.csv","points.gpkg","sheet.xlsx","map.pdf","atlas.pdf"):
+            out=self.directory/case
+            with self.assertRaises(OSError):
+                with patch("survey_tools.pages.publish") as mocked:
+                    def interrupted(src,dest,check):
+                        if src.name==case:
+                            raise OSError(28,"injected")
+                        return publish(src,dest,check)
+                    mocked.side_effect=interrupted
+                    with collection(out,lambda:None) as tmp:
+                        (tmp/"000.csv").write_bytes(b"complete")
+                        (tmp/case).write_bytes(b"synthetic")
+            self.assertFalse(out.exists())
+
+    def test_large_review_selection(self):
+        from survey_tools.reports import document
+        from zipfile import ZipFile
+        dest=self.directory/"large"
+        ids=list(range(10000))
+        document("issues",[],dest,dict(highlight=ids),lambda:None)
+        self.assertEqual(json.loads((dest/"report.json").read_text())["metadata"]["highlight"],ids)
+        with ZipFile(dest/"report.xlsx") as z:
+            self.assertEqual(z.read("xl/worksheets/sheet3.xml").count(b"<row>"),10001)
+
     def automation_provider(self):
         from survey_tools.service_workflow import SurveyProvider
         registry = QgsApplication.processingRegistry()

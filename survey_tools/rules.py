@@ -5,9 +5,16 @@ import math
 
 def policy(o):
     if not isinstance(o, dict) or o.keys() - set(
-        "mode approved repair precision numeric required id transform replacements near language ranges formats population count bounds vertical z_range geometry single overlaps expected_crs units stop vertical_tolerance maps".split()
+        "near_m sliver_area accepted mode approved repair precision numeric required id transform replacements near language ranges formats population count bounds vertical z_range geometry single overlaps expected_crs units stop vertical_tolerance maps".split()
     ):
         raise ValueError("Unknown quality option")
+    tokens = o.get("accepted", [])
+    if (
+        not isinstance(tokens, list)
+        or not all(isinstance(t, str) and len(t) == 64 for t in tokens)
+        or len(set(tokens)) != len(tokens)
+    ):
+        raise ValueError("Invalid review tokens")
     if o.get("mode", "preview") not in ("preview", "safe", "advanced") or o.get(
         "language", "en"
     ) not in ("en", "ar"):
@@ -34,6 +41,11 @@ def policy(o):
     n = o.get("near", 0)
     if type(n) not in (float, int) or not 0 <= n < math.inf:
         raise ValueError("Invalid native XY tolerance")
+    if "near_m" in o and n:
+        raise ValueError("Specify only one proximity unit")
+    for k in ("near_m", "sliver_area"):
+        if type(o.get(k, 0)) not in (int, float) or not 0 <= o.get(k, 0) < math.inf:
+            raise ValueError("Invalid tolerance")
     repl = o.get("replacements", {})
     if not isinstance(repl, dict) or not all(
         isinstance(d, dict)

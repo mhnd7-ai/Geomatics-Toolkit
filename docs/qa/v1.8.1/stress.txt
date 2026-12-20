@@ -1,0 +1,7 @@
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+A 1000 0.653 1334695
+D 1000 0.392 469907
+A 10000 4.181 9013160
+D 10000 2.817 3559300
+ETA microseconds per refresh 4.191992699998082

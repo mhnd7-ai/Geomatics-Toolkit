@@ -36,28 +36,48 @@ def cell(v, header=False):
         if type(v) is float or abs(v) < 10**15:
             return f'<c s="{2 if type(v) is float else 0}"><v>{v}</v></c>'
     s = str(v)
-    if len(s) > 32767 or re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]", s):
+    if (
+        len(s.encode("utf-16-le")) > 65534
+        or s.count("\n") > 253
+        or re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]", s)
+    ):
         raise ValueError("Text outside Excel limits")
     return f'<c t="inlineStr" s="{int(header)}"><is><t xml:space="preserve">{escape(s)}</t></is></c>'
 
 
 @contextmanager
-def workbook(path, headers, metadata=None, rtl=False, limit=1048576):
+def workbook(
+    path, headers, metadata=None, rtl=False, limit=1048576, *, sheet="Results"
+):
     if not 1 <= len(headers) <= 16384 or not 2 <= limit <= 1048576:
         raise ValueError("Worksheet limits")
     with ZipFile(path, "x", compression=ZIP_DEFLATED) as book:
         names = []
         stream = None
 
+        base = ""
+        part = 0
+        current = []
+
         def start(name, fields):
             nonlocal stream, count, last
+            if (
+                not 1 <= len(fields) <= 16384
+                or not re.fullmatch(r"[\w -]{1,31}", name)
+                or name.casefold() in {n.casefold() for n in names}
+            ):
+                raise ValueError("Invalid or duplicate worksheet")
             names.append(name)
+            widths = "".join(
+                f'<col min="{i}" max="{i}" width="{max(16, min(64, len(str(h)) * 1.5 + 8), 32 if str(h).lower() in ("original", "proposed", "description", "value", "error", "reason", "point_number", "id") else 20)}" customWidth="1"/>'
+                for i, h in enumerate(fields, 1)
+            )
             last = col(len(fields))
             stream = book.open(
                 f"xl/worksheets/sheet{len(names)}.xml", "w", force_zip64=True
             )
             stream.write(
-                f'<worksheet xmlns="{S}"><sheetViews><sheetView workbookViewId="0" rightToLeft="{int(rtl)}"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="{len(fields)}" width="24" customWidth="1"/></cols><sheetData>'.encode()
+                f'<worksheet xmlns="{S}"><sheetViews><sheetView workbookViewId="0" rightToLeft="{int(rtl)}"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews><cols>{widths}</cols><sheetData>'.encode()
             )
             count = 0
             row(fields)
@@ -69,10 +89,14 @@ def workbook(path, headers, metadata=None, rtl=False, limit=1048576):
             stream.close()
 
         def row(values):
-            nonlocal count
+            nonlocal count, part
+            if len(values) != len(current):
+                raise ValueError("Worksheet row width")
             if count == limit:
                 end()
-                start("Results " + str(len(names)), headers)
+                part += 1
+                suffix = f" {part}"
+                start(base[: 31 - len(suffix)] + suffix, current)
             stream.write(
                 (
                     "<row>" + "".join(cell(v, count == 0) for v in values) + "</row>"
@@ -83,11 +107,19 @@ def workbook(path, headers, metadata=None, rtl=False, limit=1048576):
         count = 0
         last = ""
         try:
-            start("Summary", ["Item", "Value"])
+
+            def switch(name, fields):
+                nonlocal base, current, part
+                if stream:
+                    end()
+                base, current, part = name, fields, 1
+                start(name, fields)
+
+            row.sheet = switch
+            switch("Summary", ["Item", "Value"])
             for k, v in (metadata or {}).items():
                 row([k, v])
-            end()
-            start("Results", headers)
+            switch(sheet, headers)
             yield row
             end()
         finally:

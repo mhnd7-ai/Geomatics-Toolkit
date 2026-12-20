@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.1 experimental candidate — unpublished
+
+- Added selective review, diagnostic XYZ quarantine, unit-aware point proximity and topology checks. Fixed repeated issue counting and stale UI selection.
+- Added local session restoration, checkpoint locking, structured projects, map inserts, draft disconnection and legacy export.
+- Fixed Excel metadata overflow for large review sets and optimized strict XY import.
+- [Compatibility, limitations and acceptance](docs/qa/v1.8.1/README.md). No change to AutoCAD versioning.
+
 ## 1.8.0 experimental candidate — unpublished
 
 - Configure four projects from Automation → Run Full Workflow or reuse standard JSON.

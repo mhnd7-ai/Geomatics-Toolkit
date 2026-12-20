@@ -81,3 +81,25 @@ class WindowsKit(unittest.TestCase):
                         self.assertIsNone(z.testzip())
                 if n.endswith(".pdf"):
                     self.assertIn(b"%%EOF", kit.read(n)[-50:])
+
+    def test_final_181(self):
+        with ZipFile(DIST / "Geomatics-QGIS-v1.8.1-Final-Testing-Kit.zip") as kit:
+            names=kit.namelist()
+            self.assertIsNone(kit.testzip())
+            self.assertEqual(len(names),len(set(n.casefold() for n in names)))
+            self.assertEqual(len({n.split("/")[0] for n in names if "/" in n}),13)
+            inventory=set()
+            for line in kit.read("SHA256SUMS.txt").decode().splitlines():
+                checksum,path=line.split("  ",1)
+                self.assertFalse(PureWindowsPath(path).anchor)
+                self.assertNotIn("..",PureWindowsPath(path).parts)
+                self.assertEqual(hashlib.sha256(kit.read(path)).hexdigest(),checksum)
+                inventory.add(path)
+            self.assertEqual(inventory|{"SHA256SUMS.txt"},set(names))
+            self.assertEqual(kit.read("01-Installable-Plugin/survey_tools-1.8.1.zip"),(DIST/"survey_tools-1.8.1.zip").read_bytes())
+            for path in names:
+                if path.endswith(".xlsx"):
+                    with ZipFile(io.BytesIO(kit.read(path))) as book:
+                        self.assertIsNone(book.testzip())
+                if path.endswith(".pdf"):
+                    self.assertIn(b"%%EOF",kit.read(path)[-50:])

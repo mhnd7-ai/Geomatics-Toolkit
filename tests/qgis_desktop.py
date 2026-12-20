@@ -118,6 +118,7 @@ def probe():
             assert result.wasSuccessful()
             runpy.run_path(str(root / "tests/qgis_kit.py"))["verify"](root, log)
             runpy.run_path(str(root / "tests/qgis_kit.py"))["verify_3d"](root,log)
+            runpy.run_path(str(root / "tests/qgis_kit.py"))["verify_181"](root,log)
             assert utils.unloadPlugin("survey_tools")
             assert not registry.algorithmById(algorithm_id)
             assert not registry.algorithmById("surveytools:workflow")

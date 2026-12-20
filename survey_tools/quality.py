@@ -1,6 +1,7 @@
 """Inspect worker-owned layers. Nearness is a warning, never a merge rule."""
 
 import math
+import hashlib
 from collections import Counter
 from decimal import Decimal, InvalidOperation
 from qgis.core import (
@@ -22,6 +23,8 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
         raise ValueError("Validation cannot modify")
     advanced = mode == "advanced"
     applying = mode != "preview"
+    selected = set(o.get("accepted", []))
+    remaining = selected.copy()
     fields = layer.fields()
     names = fields.names()
     key = o.get("id") or next(
@@ -52,6 +55,40 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
     ids = set()
     positions = {}
     tolerance = o.get("near", 0)
+    from qgis.core import (
+        QgsDistanceArea,
+        QgsCoordinateTransformContext,
+        QgsUnitTypes,
+        QgsPointXY,
+        Qgis,
+    )
+
+    geodesic = None
+    if o.get("near_m"):
+        crs = layer.crs()
+        if (
+            not crs.isValid()
+            or layer.geometryType() != 0
+            or QgsWkbTypes.isMultiType(layer.wkbType())
+        ):
+            raise ValueError("Metric proximity requires referenced single points")
+        tolerance = o["near_m"]
+        if crs.isGeographic():
+            geodesic = QgsDistanceArea()
+            geodesic.setSourceCrs(crs, QgsCoordinateTransformContext())
+            if not geodesic.setEllipsoid(crs.ellipsoidAcronym()):
+                raise ValueError("Missing ellipsoid")
+            # Minimum meridional radius bounds angular separation from above.
+            radius = geodesic.ellipsoidSemiMinor() ** 2 / geodesic.ellipsoidSemiMajor()
+        else:
+            if crs.mapUnits() == Qgis.DistanceUnit.Unknown:
+                raise ValueError("Unknown linear units")
+            tolerance *= QgsUnitTypes.fromUnitToUnitFactor(
+                Qgis.DistanceUnit.Meters, crs.mapUnits()
+            )
+    sliver = o.get("sliver_area", 0)
+    equivalent = QgsSpatialIndex(QgsSpatialIndex.FlagStoreFeatureGeometries)
+    ordinals = {}
     spatial = (
         QgsSpatialIndex(QgsSpatialIndex.FlagStoreFeatureGeometries)
         if tolerance
@@ -68,6 +105,8 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
         "memory",
     )
     markers.setCrs(layer.crs())
+
+    reference = layer.crs().toWkt()
 
     def rows():
         if (
@@ -102,7 +141,11 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
             stats["input"] += 1
             fid = f.id()
             g = f.geometry()
+            if spatial or o.get("overlaps"):
+                ordinals[fid] = stats["input"]
             changes = {}
+            snapshot = None
+            allowed = False
 
             def issue(
                 code,
@@ -113,12 +156,38 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                 severity="Warning",
                 correct=False,
             ):
+                nonlocal allowed, snapshot
+                token = ""
+                action = "review"
+                allowed = False
+                if correct:
+                    if snapshot is None:
+                        snapshot = (
+                            fid,
+                            reference,
+                            tuple(names),
+                            bytes(f.geometry().asWkb()),
+                            f.attributes(),
+                        )
+                    token = hashlib.sha256(
+                        repr((snapshot, code, field, old, new)).encode()
+                    ).hexdigest()
+                    allowed = applying and ("accepted" not in o or token in selected)
+                    remaining.discard(token)
+                    safe = code == "normalize" and str(old).strip() == new
+                    action = (
+                        ("manual" if "accepted" in o or advanced else "auto")
+                        if allowed
+                        else (
+                            "rejected" if applying else "safe" if safe else "approval"
+                        )
+                    )
                 stats[severity] += 1
                 if correct:
                     stats["proposed"] += 1
-                    if applying:
+                    if allowed:
                         stats["applied"] += 1
-                if gate and not g.isEmpty():
+                if not g.isEmpty():
                     point = g.pointOnSurface()
                     if not point.isEmpty():
                         marker = QgsFeature(markers.fields())
@@ -126,7 +195,18 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                         marker.setAttributes([str(fid), severity, code])
                         if not markers.dataProvider().addFeature(marker):
                             raise ValueError("Marker failed")
-                return (fid, severity, code, field, str(old), str(new), reason)
+                return (
+                    fid,
+                    severity,
+                    code,
+                    field,
+                    str(old),
+                    str(new),
+                    reason,
+                    action,
+                    token,
+                    stats["input"],
+                )
 
             if g.isEmpty():
                 yield issue("empty_geometry", severity="Critical")
@@ -154,8 +234,10 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                             "GEOS makeValid",
                             correct=True,
                         )
-                        if advanced:
+                        if allowed:
                             g = fixed
+                        elif applying:
+                            raise UnsafeData("Repair not approved")
                     else:
                         yield issue(
                             "invalid_geometry",
@@ -179,7 +261,18 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                         if len(vertices) == 1
                         else bytes(g.asWkb())
                     )
-                    if location in positions:
+                    if g.type() != 0 and g.isGeosValid():
+                        for previous in equivalent.intersects(g.boundingBox()):
+                            check()
+                            peer = equivalent.geometry(previous)
+                            if (
+                                peer.boundingBox() == g.boundingBox()
+                                and peer.isGeosEqual(g)
+                            ):
+                                yield issue("duplicate_geometry", severity="Error")
+                                break
+                        equivalent.addFeature(f)
+                    elif location in positions:
                         yield issue("duplicate_geometry", severity="Error")
                         if (
                             "vertical_tolerance" in o
@@ -188,15 +281,47 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                             > o["vertical_tolerance"]
                         ):
                             yield issue("vertical_difference", severity="Error")
-                    positions.setdefault(
-                        location, vertices[0].z() if len(vertices) == 1 else None
-                    )
+                    if g.type() == 0:
+                        positions.setdefault(
+                            location, vertices[0].z() if len(vertices) == 1 else None
+                        )
                     if spatial is not None:
-                        for other in spatial.intersects(
-                            g.boundingBox().buffered(tolerance)
-                        ):
+                        if geodesic:
+                            from qgis.core import QgsRectangle
+
+                            p = vertices[0]
+                            arc = math.degrees(tolerance / radius)
+                            edge = abs(p.y()) + arc
+                            dx = (
+                                180
+                                if edge >= 90
+                                else min(180, arc / math.cos(math.radians(edge)))
+                            )
+                            candidates = set()
+                            for shift in (0, 360, -360):
+                                x = p.x() + shift
+                                candidates.update(
+                                    spatial.intersects(
+                                        QgsRectangle(
+                                            x - dx, p.y() - arc, x + dx, p.y() + arc
+                                        )
+                                    )
+                                )
+                        else:
+                            candidates = spatial.intersects(
+                                g.boundingBox().buffered(tolerance)
+                            )
+                        for other in candidates:
                             check()
-                            distance = g.distance(spatial.geometry(other))
+                            distance = (
+                                geodesic.measureLine(
+                                    QgsPointXY(p), spatial.geometry(other).asPoint()
+                                )
+                                if geodesic
+                                else g.distance(spatial.geometry(other))
+                            )
+                            if not math.isfinite(distance) or distance < 0:
+                                raise ValueError("Distance failed")
                             if (
                                 distance <= tolerance
                                 and "vertical_tolerance" in o
@@ -213,8 +338,10 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                                 yield issue(
                                     "near",
                                     "geometry",
-                                    other,
-                                    reason="XY in layer units",
+                                    ordinals[other],
+                                    reason="Metre threshold"
+                                    if o.get("near_m")
+                                    else "XY in layer units",
                                 )
                         spatial.addFeature(f)
                     if "precision" in o and (advanced or not applying):
@@ -234,7 +361,7 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                                 "Round XY" if valid else "Unsafe rounding",
                                 correct=valid,
                             )
-                            if advanced and valid:
+                            if allowed and valid:
                                 g = fixed
             if not g.isEmpty():
                 if o.get("single") and g.isMultipart():
@@ -259,7 +386,7 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                             "possible_axis_swap" if swapped else "outside_bounds",
                             severity="Error",
                         )
-                if "z_range" in o or "vertical" in o:
+                if "z_range" in o or "vertical" in o or "vertical_tolerance" in o:
                     if not o.get("vertical"):
                         yield issue("vertical_reference", severity="Error")
                     for p in vertices:
@@ -275,8 +402,13 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                 if o.get("overlaps") and g.isGeosValid() and g.type() == 2:
                     for other in polygons.intersects(g.boundingBox()):
                         check()
-                        if g.intersection(polygons.geometry(other)).area() > 0:
-                            yield issue("overlap", "geometry", other, severity="Error")
+                        overlap = g.intersection(polygons.geometry(other))
+                        if overlap.lastError():
+                            raise ValueError("Intersection failed")
+                        if overlap.area() > sliver:
+                            yield issue(
+                                "overlap", "geometry", ordinals[other], severity="Error"
+                            )
                     polygons.addFeature(f)
                 if areas is not None and g.isGeosValid():
                     if g.type() == 2:
@@ -366,6 +498,8 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                     yield issue(
                         "normalize", name, v, changes[name], "Text policy", correct=True
                     )
+                    if not allowed:
+                        changes.pop(name)
             if applying:
                 copy = QgsFeature(f)
                 copy.setGeometry(g)
@@ -378,7 +512,11 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                     pending.clear()
         if pending and not cleaned.dataProvider().addFeatures(pending)[0]:
             raise ValueError("Copy failed")
-        if areas is not None and layer.geometryType() == 2 and coverage_left.area() > 0:
+        if (
+            areas is not None
+            and layer.geometryType() == 2
+            and coverage_left.area() > sliver
+        ):
             stats["Error"] += 1
             yield (
                 None,
@@ -407,6 +545,8 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
             yield (None, "Critical", "empty_layer", "", "", "", "No records")
 
     def finish(folder):
+        if remaining:
+            raise ValueError("Review expired. Preview again")
         stats["output"] = cleaned.featureCount()
         if stats["input"] != stats["output"]:
             raise ValueError("Feature count changed")
@@ -419,7 +559,7 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
 
     _, counts = document(
         "issues",
-        rows(),
+        (row if len(row) == 10 else (*row, "review", "", 0) for row in rows()),
         destination,
         o,
         check,

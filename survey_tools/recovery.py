@@ -1,6 +1,7 @@
 """Local, single-writer checkpoints. Never resolve filenames from checkpoint data."""
 
 import hashlib
+import time
 import json
 import os
 from pathlib import Path
@@ -45,8 +46,14 @@ def read(path):
         state.get("schema") != 1
         or type(state.get("attempt")) is not int
         or not 1 <= state["attempt"] < 1000000
-        or state.get("engine") != "1.8.0"
+        or state.get("engine") != "1.8.1"
         or not isinstance(state.get("done"), dict)
+        or type(state.get("created")) is not int
+        or not 0 <= time.time() - state["created"] <= 90 * 86400
+        or any(
+            not isinstance(v, dict) or set(v) != {"deps", "counts", "hash"}
+            for v in state["done"].values()
+        )
     ):
         raise ValueError("Unsupported checkpoint")
     return state
@@ -61,9 +68,15 @@ class Journal:
         self.datasets = datasets
         self.inputs = self.fingerprint()
         self.state = dict(
-            schema=1, engine="1.8.0", inputs=self.inputs, done={}, attempt=1
+            schema=1,
+            created=int(time.time()),
+            engine="1.8.1",
+            inputs=self.inputs,
+            done={},
+            attempt=1,
         )
         if mode == "resume":
+            self.identity = digest(self.path)
             self.state = read(self.path)
             if self.state.get("inputs") != self.inputs:
                 raise ValueError("Inputs changed / تغيرت المدخلات")
@@ -126,8 +139,8 @@ class Journal:
     def begin(self):
         if self.previous - self.valid:
             raise ValueError("Unknown checkpoint steps")
-        if self.state["attempt"] > 1:
-            self.identity = digest(self.path)
+        if self.inputs != self.fingerprint():
+            raise ValueError("Input changed during preflight")
         self.write()
 
     def prepare(self, index, steps):
@@ -187,3 +200,25 @@ class Journal:
             counts=result.counts,
         )
         self.write()
+
+
+def acquire(output):
+    """Advisory lock released on process exit, including unexpected shutdown."""
+    path = output / ".survey-session.lock"
+    if path.is_symlink():
+        raise ValueError("Linked session lock")
+    stream = path.open("a+b")
+    try:
+        if os.name == "nt":
+            import msvcrt
+
+            stream.seek(0)
+            msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError as exc:
+        stream.close()
+        raise ValueError("Recovery already active / استعادة جارية") from exc
+    return stream

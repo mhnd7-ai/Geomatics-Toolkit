@@ -1,0 +1,33 @@
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+A 1000 0.641 1335536
+B 1000 0.477 659484
+C 1000 1.167 2295582
+D 1000 0.361 469847
+A 10000 4.249 9016447
+B 10000 2.033 2005943
+C 10000 10.938 19909321
+D 10000 2.694 3557858
+ETA microseconds per refresh 4.442307199860807
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+A 1000 0.596 1334229
+B 1000 0.465 659322
+C 1000 1.186 2294258
+D 1000 0.302 469905
+A 10000 4.407 9012932
+B 10000 1.982 2006071
+C 10000 11.613 19897012
+D 10000 3.272 3561131
+ETA microseconds per refresh 4.799764600102208
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+A 1000 0.618 1334934
+B 1000 0.498 659339
+C 1000 1.208 2296949
+D 1000 0.383 469917
+A 10000 4.414 9014505
+B 10000 2.007 2006081
+C 10000 10.329 19912651
+D 10000 2.835 3558021
+ETA microseconds per refresh 4.122276300040539

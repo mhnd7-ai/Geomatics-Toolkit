@@ -28,7 +28,7 @@ TITLES = {
 }
 HEADERS = {
     "corners": "fid part ring vertex x y z",
-    "issues": "fid severity category field original proposed reason",
+    "issues": "fid severity category field original proposed reason action token record",
     "quality": "warning",
     "coordinates": "id x y z",
     "comparison": "id status dE_m dN_m dZ_m shift_m",
@@ -63,6 +63,11 @@ def document(
     meta.update(
         context, generated=datetime.now().astimezone().isoformat(timespec="seconds")
     )
+    # Keep complete machine-readable lists in JSON. In the workbook each
+    # selected feature gets a row instead of overflowing one metadata cell.
+    detail = {k: v for k, v in meta.items() if isinstance(v, list)}
+    summary_meta = {k: v for k, v in meta.items() if k not in detail}
+    summary_meta.update({k + " count": len(v) for k, v in detail.items()})
     logo = None
     if "logo" in options:
         reader = QImageReader(str(options["logo"]), "png".encode())
@@ -77,9 +82,10 @@ def document(
     counts = Counter()
     page = total = 0
     buffer = []
+    sample = []
     with (
         collection(destination, check) as folder,
-        workbook(folder / "report.xlsx", fields, meta, rtl) as append,
+        workbook(folder / "report.xlsx", fields, summary_meta, rtl) as append,
         pdf(folder / "report.pdf", options.get("dpi", 150)) as (writer, painter),
         (folder / "report.csv").open("w", newline="", encoding="utf-8-sig") as stream,
         (folder / "report.json").open("w", encoding="utf8") as data,
@@ -155,13 +161,14 @@ def document(
                         rtl,
                     )
             else:
-                w = 1920 // len(fields)
-                for i, row in enumerate([fields] + buffer):
+                display = fields[:8] if kind == "issues" else fields
+                w = 1920 // len(display)
+                for i, row in enumerate([display] + buffer):
                     y = 385 + 90 * i
                     if i % 2 == 0:
                         p.fillRect(90, y, 1920, 90, QColor(PAPER))
                     for j, v in enumerate(row):
-                        x = 90 + (len(fields) - 1 - j if rtl else j) * w
+                        x = 90 + (len(display) - 1 - j if rtl else j) * w
                         val = (
                             AR.get(v, v)
                             if rtl and not i
@@ -229,15 +236,23 @@ def document(
                 raise ValueError("Non-finite report value")
             total += 1
             if not options.get("summary"):
+                if len(sample) < 3:
+                    sample.append(row)
                 append(row)
                 csvout.writerow(map(safe_cell, row))
                 data.write(
                     ("," if total > 1 else "")
                     + dump(dict(zip(fields, row, strict=True)))
                 )
-                buffer.append(row)
+                buffer.append(row[:8] if kind == "issues" else row)
                 if len(buffer) == 25:
                     flush()
+        if any(detail.values()):
+            append.sheet("Map features", ["Role", "Feature ID"])
+            for k, ids in detail.items():
+                for fid in ids:
+                    check()
+                    append([k, fid])
         if finish:
             counts.update(finish(folder))
         if buffer:
@@ -255,7 +270,16 @@ def document(
                 page += 1
                 paint(
                     painter,
-                    lambda p: draw(p, layer, caption, options, page, check, overlay),
+                    lambda p: draw(
+                        p,
+                        layer,
+                        caption,
+                        options,
+                        page,
+                        check,
+                        overlay,
+                        (total, fields, sample),
+                    ),
                     2100,
                     2970,
                 )

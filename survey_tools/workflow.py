@@ -187,6 +187,11 @@ class Paths:
     recovery: bool = False
 
 
+def project_folder(path,root):
+    from .presets import FOLDERS
+    return path.parent.parent==root and path.parent.name in FOLDERS.values() and not path.parent.is_symlink()
+
+
 def _parameter(kind, value, paths, earlier, destinations, crs_check):
     if kind in ("rows", "layer"):
         _keys(value, ("step", "output"))
@@ -217,11 +222,14 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
     elif kind == "excel_options":
         _check(
             isinstance(value, dict)
-            and set(value) <= {"language", "project", "units"}
+            and set(value) <= {"language", "project", "units","sheet"}
+            and value.get("sheet","Results") in ("Results","Original Data","Cleaned Data","Coordinates","Measurements","Validation","Corrections","Statistics","Errors","Workflow Execution","Project Metadata")
             and all(isinstance(v, str) for v in value.values())
             and value.get("language", "en") in ("en", "ar"),
             "Invalid worksheet metadata",
         )
+    elif kind == "diagnostic":
+        _check(value in ("preview", "quarantine"), "Choose preview or quarantine")
     elif kind == "quality_options":
         from .rules import policy
 
@@ -259,6 +267,8 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
                 "theme",
                 "dpi",
                 "highlight",
+                "layout",
+                "selected",
                 "project",
                 "organization",
                 "surveyor",
@@ -277,7 +287,8 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
                 else type(v) is int and 72 <= v <= 300
                 if k == "dpi"
                 else isinstance(v, list) and all(type(i) is int for i in v)
-                if k == "highlight"
+                if k in ("highlight","selected")
+                else v in ("map","statistics","table") if k=="layout"
                 else isinstance(v, str) and len(v) <= 256,
                 "Invalid report parameter",
             )
@@ -367,7 +378,7 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
         if output:
             if paths:
                 _check(
-                    path.parent.is_dir()
+                    (path.parent.is_dir() or project_folder(path, paths.output))
                     and (paths.recovery or not os.path.lexists(path)),
                     "Expected a new file",
                 )

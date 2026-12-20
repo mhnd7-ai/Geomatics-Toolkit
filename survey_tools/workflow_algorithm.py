@@ -94,6 +94,12 @@ class WorkflowAlgorithm(QgsProcessingAlgorithm):
         folder = self.parameterAsFile(parameters, "FOLDER", context)
         keep_going = self.parameterAsBool(parameters, "CONTINUE", context)
 
+        size = 0
+
+        def started(count):
+            nonlocal size
+            size = count
+
         def progress(done, total, filename, step):
             if filename and hasattr(feedback, "pause"):
                 while feedback.pause.is_set() and not feedback.isCanceled():
@@ -104,8 +110,13 @@ class WorkflowAlgorithm(QgsProcessingAlgorithm):
                 feedback.waiting.clear()
             feedback.setProgress(min(99, 100 * done / total))
             if filename:
+                prefix = ""
+                if size:
+                    prefix = f"{done // size + 1}/{total // size} datasets · {done % size + 1}/{size} steps | "
+                    if hasattr(feedback, "pause"):
+                        feedback.position = (done, total, size)
                 feedback.setProgressText(
-                    f"{done}/{total} — {total - done} remaining | متبقي — {filename} — {step}"
+                    f"{prefix}{done}/{total} — {total - done} remaining | متبقي — {filename} — {step}"
                 )
 
         try:
@@ -117,6 +128,7 @@ class WorkflowAlgorithm(QgsProcessingAlgorithm):
                 continue_on_error=keep_going,
                 cancelled=feedback.isCanceled,
                 progress=progress,
+                started=started,
                 recovery=getattr(feedback, "recovery", None),
                 observer=feedback.events.emit
                 if hasattr(feedback, "events")
@@ -147,7 +159,7 @@ class WorkflowAlgorithm(QgsProcessingAlgorithm):
                 str(stats[k]) for k in ("success", "failed", "skipped", "cancelled")
             )
         )
-        if results["summary"]["failed"] or results["summary"]["cancelled"]:
+        if any(stats[k] for k in ("failed", "cancelled", "skipped")):
             raise QgsProcessingException(
                 label(
                     "Incomplete. Check "

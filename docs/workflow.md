@@ -54,3 +54,11 @@ See [Phase 3B](phase3b.md) for the visual editor, reporting options, atlas and f
 ## Phase 3D extension
 
 [Host operations and layout metadata](phase3d.md) preserve the ordered v1 step format. Standalone Python can still run the original registry without QGIS. Remove the optional top-level visual key before sharing a layout with older versions. They may reject unknown fields or operations.
+
+## Experimental 1.8.1 additions
+
+The version 1 registry adds diagnose with source (numbered XYZ CSV), destination (new directory) and mode (preview or quarantine). Diagnostics are local JSON Lines. Quarantine also writes valid.csv for separate strict import. Never infer completeness from a valid subset. Preview and safe trim do not round coordinates. Approved advanced policies can include accepted tokens from the issue JSON. An empty token list rejects every proposal. Review tokens bind field names, ID, CRS, geometry, attribute snapshot and proposed value.
+
+Quality options near (native XY) and near_m (metres for single points, referenced ellipsoid on geographic inputs) are alternatives. sliver_area defaults to zero and ignores overlap or gap areas at or below that threshold in squared native units. Use an appropriate projected CRS. Vertical tolerance uses declared Z units with a required datum declaration. GIS equality is XY topology. Report layout accepts map, statistics or table. selected is an integer feature ID array for single-layer maps. It changes the map only. export_xlsx supports a sheet role from the allowlist in workflow.py. See [identity rules, limits and status](qa/v1.8.1/limitations.md).
+
+For development run qa/v181/stress.py and qa/v181/restart.py from the root under system PyQGIS. For packaging run scripts/build_plugin.py dist, preserve the runtime commit and digest, then build the kit with qa/v181/build.py and a new output ZIP path. The kit uses the tracked synthetic lab and current QA evidence. Regenerate the acceptance evidence after a runtime change.

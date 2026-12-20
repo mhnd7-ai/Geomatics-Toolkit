@@ -1,6 +1,6 @@
 # Geomatics Toolkit
 
-[QGIS 1.8.0 experimental guide | تشغيل الباني والأطلس والتقارير](docs/phase3d.md) · [اختبار لابتوب ويندوز](docs/qa/phase3d/laptop-ar.md)
+[QGIS 1.8.1 experimental guide | تشغيل الباني والأطلس والتقارير](docs/phase3d.md) · [اختبار لابتوب ويندوز](docs/qa/v1.8.1/final-acceptance-ar.md)
 
 AI-assisted educational tools for geomatics students.
 

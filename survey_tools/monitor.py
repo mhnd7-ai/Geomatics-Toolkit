@@ -24,6 +24,28 @@ from .home import KEY
 from .workflow import _new_file
 
 
+def estimate(rows, position):
+    from statistics import median
+
+    done, total, size = position
+    if done < size * 3 or len(rows) != done or done >= total:
+        return "Estimating / جاري التقدير"
+    start = (done // size - 3) * size
+    samples = rows[start : start + 3 * size]
+    durations = [
+        sum(r["duration_s"] for r in samples[i : i + size])
+        for i in range(0, 3 * size, size)
+    ]
+    if (
+        any(r["status"] != "success" for r in samples)
+        or min(durations) < 0.1
+        or max(durations) > 1.25 * min(durations)
+    ):
+        return "Unavailable / غير متاح"
+    rest = sum(r["duration_s"] for r in rows[start + 3 * size :])
+    return f"≈ {max(0, round(median(durations) * ((total - done + done % size) // size) - rest))} s"
+
+
 class Monitor(QDialog):
     def __init__(self, editor):
         super().__init__(editor)
@@ -93,6 +115,10 @@ class Monitor(QDialog):
         self.timer.start(500)
 
     def event_row(self, entry):
+        if self.sender() is not None and (
+            self.sender() is not self.editor.feedback or not self.timer.isActive()
+        ):
+            return
         self.rows.append(entry)
         self.state = "Running"
 
@@ -124,6 +150,8 @@ class Monitor(QDialog):
             )
         except (IndexError, OSError):
             pass
+        if hasattr(feedback, "position") and state == "Running":
+            resources += " · ETA " + estimate(self.rows, feedback.position)
         self.display(
             state,
             f"{resources} · {dt:.1f}s · {self.editor.bar.value()}%\n{feedback.last_text}",
@@ -156,6 +184,8 @@ class Monitor(QDialog):
         )
         if outcome:
             self.rows = [s for f in outcome["files"] for s in f["steps"]]
+        if state == "Failed" and any(r["status"] == "success" for r in self.rows):
+            state = "Partial / فشل جزئي"
         self.display(state, f"{monotonic() - self.started:.1f}s")
         self.record = dict(
             workflow=self.code,

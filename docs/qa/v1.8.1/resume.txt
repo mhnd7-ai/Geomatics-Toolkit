@@ -1,0 +1,5 @@
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+resume,atlas,population report (s) 0.23956 0.16289 0.01874
+resume,atlas,population report (s) 0.24461 0.1626 0.01413
+resume,atlas,population report (s) 0.27898 0.17858 0.01951

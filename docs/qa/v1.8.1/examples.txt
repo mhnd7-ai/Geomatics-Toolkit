@@ -1,0 +1,10 @@
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+A 0.188
+B 0.295
+C 0.166
+D 0.051
+preview 0.04
+safe 0.04
+inspect 0.034
+diagnose 0.003

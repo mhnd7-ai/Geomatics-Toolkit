@@ -115,6 +115,17 @@ class ProjectWizard(QWizard):
             )
         )
         self.rules.addRow(self.repair)
+        self.sliver = QLineEdit("0")
+        self.rules.addRow("Ignore overlap ≤ m² / تجاهل تداخل حتى متر مربع", self.sliver)
+        self.normalize = QComboBox()
+        self.normalize.addItems(
+            [
+                "Trim / مسافات",
+                "Approve uppercase / موافقة أحرف كبيرة",
+                "Approve lowercase / موافقة أحرف صغيرة",
+            ]
+        )
+        self.rules.addRow("Text / النصوص", self.normalize)
         self.kind.currentIndexChanged.connect(self.update_fields)
         self.update_fields()
         form = page("3 · Deliverables", "٣ · المخرجات")
@@ -137,6 +148,21 @@ class ProjectWizard(QWizard):
             form.addRow(item)
         self.dpi = QLineEdit("96")
         form.addRow("DPI (72–300)", self.dpi)
+        self.organized = QCheckBox(
+            t("Numbered folders and summary PDF", "مجلدات مرقمة وملخص PDF")
+        )
+        self.xlsx = QCheckBox(
+            t("Additional feature workbook (A–C)", "ملف إكسل إضافي للمعالم A–C")
+        )
+        self.checkpoint = QCheckBox(t("Enable checkpoints", "حفظ نقاط استعادة"))
+        self.checkpoint.setChecked(True)
+        for option in (self.organized, self.xlsx, self.checkpoint):
+            form.addRow(option)
+        self.layout_type = QComboBox()
+        self.layout_type.addItems(
+            ["Map / خريطة", "Statistics / إحصاء", "Sample rows / عينة"]
+        )
+        form.addRow("Map layout / تصميم", self.layout_type)
         self.description = QLabel(
             t(
                 "Mandatory checks block errors. Reports include PDF, CSV, JSON and XLSX. Restart in a fresh folder. Use Open JSON for recovery.",
@@ -158,6 +184,8 @@ class ProjectWizard(QWizard):
                     D="epsg datum horizontal vertical near",
                 )[kind].split()
             )
+        self.normalize.setEnabled(kind == "A")
+        self.sliver.setEnabled(kind == "C")
         self.repair.setEnabled(kind == "C")
         self.second.setEnabled(kind in "BD")
 
@@ -207,6 +235,11 @@ class ProjectWizard(QWizard):
             grid=self.grid.isChecked(),
             dpi=int(self.dpi.text()),
             extras=self.extras.isChecked(),
+            organized=self.organized.isChecked(),
+            layout=("map", "statistics", "table")[self.layout_type.currentIndex()],
+            transform=("trim", "upper", "lower")[self.normalize.currentIndex()],
+            sliver_area=float(self.sliver.text()) if kind == "C" else 0,
+            spreadsheet=self.xlsx.isChecked(),
             repair=kind == "C" and self.repair.isChecked(),
         )
         plan(doc, Paths(source.parent, target), **self.editor.options)
@@ -233,7 +266,7 @@ class ProjectWizard(QWizard):
         e.path = str(path)
         e.output = str(output)
         e.clear()
-        e.recovery.setCurrentIndex(1)
+        e.recovery.setCurrentIndex(int(self.checkpoint.isChecked()))
         e.builder.fit()
         super().accept()
         e.start()
