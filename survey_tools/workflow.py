@@ -262,6 +262,8 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
                 "theme",
                 "dpi",
                 "highlight",
+                "layout",
+                "selected",
                 "project",
                 "organization",
                 "surveyor",
@@ -280,7 +282,8 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
                 else type(v) is int and 72 <= v <= 300
                 if k == "dpi"
                 else isinstance(v, list) and all(type(i) is int for i in v)
-                if k == "highlight"
+                if k in ("highlight","selected")
+                else v in ("map","statistics","table") if k=="layout"
                 else isinstance(v, str) and len(v) <= 256,
                 "Invalid report parameter",
             )

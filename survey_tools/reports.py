@@ -77,6 +77,7 @@ def document(
     counts = Counter()
     page = total = 0
     buffer = []
+    sample = []
     with (
         collection(destination, check) as folder,
         workbook(folder / "report.xlsx", fields, meta, rtl) as append,
@@ -155,7 +156,7 @@ def document(
                         rtl,
                     )
             else:
-                display = fields[:8] if kind=="issues" else fields
+                display = fields[:8] if kind == "issues" else fields
                 w = 1920 // len(display)
                 for i, row in enumerate([display] + buffer):
                     y = 385 + 90 * i
@@ -230,6 +231,8 @@ def document(
                 raise ValueError("Non-finite report value")
             total += 1
             if not options.get("summary"):
+                if len(sample) < 3:
+                    sample.append(row)
                 append(row)
                 csvout.writerow(map(safe_cell, row))
                 data.write(
@@ -256,7 +259,16 @@ def document(
                 page += 1
                 paint(
                     painter,
-                    lambda p: draw(p, layer, caption, options, page, check, overlay),
+                    lambda p: draw(
+                        p,
+                        layer,
+                        caption,
+                        options,
+                        page,
+                        check,
+                        overlay,
+                        (total, fields, sample),
+                    ),
                     2100,
                     2970,
                 )

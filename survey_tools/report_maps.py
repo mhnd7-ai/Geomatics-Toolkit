@@ -7,11 +7,21 @@ from .atlas import frame, extent_for
 from .pages import text, INK, ACCENT, PAPER
 
 
-def draw(p, layer, caption, options, page, check, overlay=None):
+def draw(p, layer, caption, options, page, check, overlay=None, details=None):
     ar = options.get("language") == "ar"
     crs = layer.crs()
     if not crs.isValid() or overlay is not None and overlay.crs() != crs:
         raise ValueError("Inconsistent map CRS")
+    context = layer
+    if "selected" in options:
+        from qgis.core import QgsFeatureRequest
+
+        ids = set(options["selected"])
+        if overlay is not None or not ids:
+            raise ValueError("Select main features without overlays")
+        layer = layer.materialize(QgsFeatureRequest().setFilterFids(list(ids)))
+        if layer.featureCount() != len(ids):
+            raise ValueError("Missing selected feature")
     bounds = QgsRectangle(layer.extent())
     if overlay is not None and overlay.featureCount():
         bounds.combineExtentWith(overlay.extent())
@@ -107,11 +117,32 @@ def draw(p, layer, caption, options, page, check, overlay=None):
                     continue
                 loc = project(anchor.asPoint())
                 rect = QRectF(loc.x() + 21, loc.y() - 28, 230, 65)
-                if rect.right() > box.right():
-                    rect.translate(-275, 0)
-                if box.contains(rect) and not any(rect.intersects(r) for r in labels):
-                    labels.append(rect)
-                    text(p, rect.x(), rect.y(), 230, 65, f[key], 32, INK, True, ar)
+                for dx, dy in (
+                    (0, 0),
+                    (-275, 0),
+                    (0, -72),
+                    (-275, 72),
+                    (0, 72),
+                    (-275, -72),
+                ):
+                    candidate = rect.translated(dx, dy)
+                    if box.contains(candidate) and not any(
+                        candidate.intersects(r) for r in labels
+                    ):
+                        labels.append(candidate)
+                        text(
+                            p,
+                            candidate.x(),
+                            candidate.y(),
+                            230,
+                            65,
+                            f[key],
+                            32,
+                            INK,
+                            True,
+                            ar,
+                        )
+                        break
     p.setBrush(Qt.NoBrush)
     p.setPen(QPen(QColor(INK), 4))
     p.drawRect(box)
@@ -123,8 +154,10 @@ def draw(p, layer, caption, options, page, check, overlay=None):
     if options.get("overview"):
         inset = QRectF(1570, 2020, 360, 260)
         p.fillRect(inset, QColor(PAPER))
-        mini, locate = frame(p, extent, inset)
-        for feature in layer.getFeatures():
+        surroundings = QgsRectangle(context.extent())
+        surroundings.combineExtentWith(extent)
+        mini, locate = frame(p, extent_for(surroundings, 8, None), inset)
+        for feature in context.getFeatures():
             check()
             shape = feature.geometry()
             if shape.isEmpty():
@@ -135,6 +168,50 @@ def draw(p, layer, caption, options, page, check, overlay=None):
                 p.setPen(QPen(QColor(INK), 2))
                 for vertex in shape.vertices():
                     p.drawEllipse(locate(vertex), 3, 3)
+        from qgis.core import QgsPointXY
+
+        p.setBrush(Qt.NoBrush)
+        p.setPen(QPen(QColor("#bc4028"), 5))
+        p.drawRect(
+            QRectF(
+                locate(QgsPointXY(extent.xMinimum(), extent.yMaximum())),
+                locate(QgsPointXY(extent.xMaximum(), extent.yMinimum())),
+            )
+        )
+    if details:
+        total, fields, sample = details
+        if options.get("layout") == "table":
+            for i, row in enumerate([fields] + sample):
+                for j, v in enumerate(row[:4]):
+                    text(
+                        p,
+                        150 + (3 - j if ar else j) * 450,
+                        2510 + 52 * i,
+                        440,
+                        50,
+                        v,
+                        27,
+                        INK,
+                        i == 0,
+                        ar,
+                    )
+        elif options.get("layout") == "statistics":
+            text(
+                p,
+                150,
+                2530,
+                1800,
+                110,
+                (
+                    f"إجمالي صفوف التقرير {total}  •  معالم الخريطة {layer.featureCount()}"
+                    if ar
+                    else f"Report rows {total}  •  Mapped features {layer.featureCount()}"
+                ),
+                42,
+                INK,
+                True,
+                ar,
+            )
     if options.get("legend", True):
         text(
             p,

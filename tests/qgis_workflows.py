@@ -416,6 +416,16 @@ class DialogTests(unittest.TestCase):
         rows[2]=dict(status="success",duration_s=10)
         self.assertIn("Unavailable",estimate(rows,(3,5,1)))
 
+    def test_selected_maps(self):
+        from survey_tools.reports import document
+        fid=next(self.layer.getFeatures()).id()
+        for layout in ("table","statistics"):
+            dest=self.directory/layout
+            _,counts=document("issues",[(1,"Warning","near","x","0","1","review","review","",1)],dest,dict(language="ar",maps=True,layout=layout,selected=[fid],overview=True,label="id"),lambda:None,inserts=[(self.layer,"اختبار",None)])
+            self.assertEqual(counts["pages"],3)
+        with self.assertRaises(ValueError):
+            document("issues",[],self.directory/"invalid",dict(maps=True,selected=[999999]),lambda:None,inserts=[(self.layer,"Map",None)])
+
     def automation_provider(self):
         from survey_tools.service_workflow import SurveyProvider
         registry = QgsApplication.processingRegistry()
