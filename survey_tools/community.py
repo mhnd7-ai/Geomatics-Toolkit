@@ -2,7 +2,7 @@
 import math
 
 import processing
-from qgis.PyQt.QtCore import QVariant
+from qgis.PyQt.QtCore import QMetaType
 from qgis.core import (
     NULL, Qgis, QgsDistanceArea, QgsFeatureRequest, QgsField, QgsProject, edit,
 )
@@ -53,7 +53,7 @@ def indicators(layer, population, count, t, context=None, check=lambda: None):
     result.setName(layer.name() + " — " + t("Indicators", "المؤشرات"))
     with edit(result):
         for name in names:
-            if not result.addAttribute(QgsField(name, QVariant.Double)):
+            if not result.addAttribute(QgsField(name, QMetaType.Type.Double)):
                 raise RuntimeError(name)
         for feature in result.getFeatures():
             check()

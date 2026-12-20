@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.6.0 candidate — under review
+## 1.7.0 experimental candidate — unpublished
+
+- Edit v1 workflows visually or in JSON. Use five starter workflows, Home and optional local history.
+- Generate service atlases and nine report types with [bilingual instructions](docs/phase3b.md).
+- Improve cancellation and progress handling, output protection and memory use on sorted comparisons.
+- [Test evidence, limitations and release gates](docs/qa/phase3b/README.md). AutoCAD remains independent.
+
+## 1.6.0 candidate — Phase 3A merged
 
 - Run saved JSON workflows in QGIS Processing and a bilingual background task editor.
 - Process selected files or one folder with per-step results and no replacement of existing outputs.

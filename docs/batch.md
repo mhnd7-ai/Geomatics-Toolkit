@@ -2,7 +2,7 @@
 
 ## Install and run
 
-1. Install [Survey Tools 1.6.0 candidate](../dist/survey_tools-1.6.0.zip) using **Plugins → Manage and Install Plugins → Install from ZIP** in a fresh QGIS 3.40+ profile with Processing enabled. Keep the ZIP compressed. Download the [examples](../examples) folder separately with its original layout.
+1. Install [Survey Tools 1.7.0 candidate](../dist/survey_tools-1.7.0.zip) using **Plugins → Manage and Install Plugins → Install from ZIP** in a fresh QGIS 3.40+ profile with Processing enabled. Keep the ZIP compressed. Download the [examples](../examples) folder separately with its original layout.
 2. Open **Plugins → Survey Tools → Automation**. Select English or Arabic. Open a JSON file, edit it if needed, then **Save as** a new JSON file beside its fixed inputs. The editor uses plain JSON. Run reads the saved file again.
 3. Select an existing empty output folder. For a fixed workflow leave the batch selection empty. For a template select either multiple files or one input folder. **Clear batch** returns to fixed mode. Folder scans include matching regular files directly inside the folder and skip symlinks.
 4. Choose whether to continue after a failed file. Run, check the current basename and step, or cancel. Inspect `workflow-report.json` and open outputs manually. Use a new output directory for another run.
@@ -55,6 +55,8 @@ Create empty_output first. The portable registry supports compare and write_csv.
 
 ### Limitations and safety
 
-Use trusted local files and a writable filesystem supporting hard links. The engine checks the full plan, paths and case-insensitive output collisions before running. Dataset contents are validated during their step. Complete outputs are published independently. Already completed outputs remain after failure or cancellation. Check the report before using a partially successful batch. Invalid preflight creates no report. A disk failure can prevent report creation. The report includes filenames, step IDs, statuses, counts, duration and sanitized errors. Treat it as private. Import untrusted CSV values as text in spreadsheets.
+Use trusted local files and a writable local filesystem. Windows uses no-replace rename. Other platforms prefer hard links with exclusive creation and copying as a fallback. Readers may see a copy in progress. The engine checks the full plan, paths and case-insensitive output collisions before running. Dataset contents are validated during their step. Complete outputs are published independently. Already completed outputs remain after failure or cancellation. Check the report before using a partially successful batch. Invalid preflight creates no report. A disk failure can prevent report creation. The report includes filenames, step IDs, statuses, counts, duration and sanitized errors. Treat it as private. Import untrusted CSV values as text in spreadsheets.
 
 One batch runs at a time per process. Native calls can delay cancellation. Progress is step-based. Jobs are serial and one dataset, its indexes and live layers must fit memory. Split large jobs on constrained laptops. Restarting QGIS during a job, shared network drives and simultaneous writers in other processes have no transactional guarantees.
+
+See [Phase 3B](phase3b.md) for the visual editor, reporting options, atlas and filesystem limitations.

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "id": "areas",
+      "operation": "load_layer",
+      "params": {
+        "source": "neighborhood_services.gpkg",
+        "name": "neighborhoods"
+      }
+    },
+    {
+      "id": "points",
+      "operation": "load_layer",
+      "params": {
+        "source": "neighborhood_services.gpkg",
+        "name": "schools"
+      }
+    },
+    {
+      "id": "school_atlas",
+      "operation": "atlas",
+      "params": {
+        "areas": {
+          "step": "areas",
+          "output": "layer"
+        },
+        "services": {
+          "step": "points",
+          "output": "layer"
+        },
+        "name": "district",
+        "population": "population",
+        "destination": "schools",
+        "options": {
+          "title": "الحي",
+          "language": "ar",
+          "dpi": 96,
+          "filter": true
+        }
+      }
+    }
+  ]
+}

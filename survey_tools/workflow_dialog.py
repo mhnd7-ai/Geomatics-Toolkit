@@ -21,6 +21,8 @@ from qgis.PyQt.QtWidgets import (
     QPushButton,
     QVBoxLayout,
     QWidget,
+    QTabWidget,
+    QMessageBox,
 )
 
 from .automation import Host, crs_check
@@ -29,8 +31,11 @@ from .workflow import load_workflow, parse_workflow, save_workflow
 
 class TaskFeedback(QgsProcessingFeedback):
     detail = pyqtSignal(str)
+    outcome = None
+    last_text = ""
 
     def setProgressText(self, text):
+        self.last_text = text
         self.detail.emit(text)
 
 
@@ -39,7 +44,7 @@ class WorkflowDialog(QDialog):
 
     def __init__(self, parent):
         super().__init__(parent)
-        self.resize(640, 540)
+        self.resize(1000, 760)
         self.options = dict(registry=Host(None, None).registry(), crs_check=crs_check)
         self.files = []
         self.folder = self.output = self.path = ""
@@ -76,7 +81,14 @@ class WorkflowDialog(QDialog):
         form.addWidget(self.selection)
         self.editor = QPlainTextEdit()
         self.editor.setLayoutDirection(Qt.LeftToRight)
-        form.addWidget(self.editor)
+        from .builder import Builder
+
+        self.tabs = QTabWidget()
+        self.builder = Builder(self)
+        self.tabs.addTab(self.builder, "Builder")
+        self.tabs.addTab(self.editor, "JSON")
+        self.editor.textChanged.connect(self.edited)
+        form.addWidget(self.tabs, 1)
         self.keep = QCheckBox()
         self.keep.setChecked(True)
         form.addWidget(self.keep)
@@ -98,6 +110,24 @@ class WorkflowDialog(QDialog):
     def t(self, en, ar):
         return ar if self.language.currentIndex() else en
 
+    def edited(self):
+        self.builder.states.clear()
+        self.builder.redraw()
+
+    def may_replace(self):
+        if not self.editor.document().isModified():
+            return True
+        return (
+            QMessageBox.question(
+                self,
+                self.windowTitle(),
+                self.t("Discard unsaved changes?", "تجاهل التغييرات غير المحفوظة؟"),
+                QMessageBox.Yes | QMessageBox.No,
+                QMessageBox.No,
+            )
+            == QMessageBox.Yes
+        )
+
     def translate(self):
         self.setLayoutDirection(self.t(Qt.LeftToRight, Qt.RightToLeft))
         self.setWindowTitle(self.t("Automation workflows", "أتمتة سير العمل"))
@@ -106,6 +136,9 @@ class WorkflowDialog(QDialog):
         self.keep.setText(self.t("Continue after a file fails", "متابعة بعد فشل ملف"))
         self.run.setText(self.t("Run saved workflow", "تشغيل الملف المحفوظ"))
         self.cancel.setText(self.t("Cancel", "إلغاء"))
+        self.builder.translate()
+        self.tabs.setTabText(0, self.t("Visual builder", "الباني المرئي"))
+        self.tabs.setTabText(1, self.t("Advanced JSON", "تحرير JSON"))
         self.refresh()
 
     def refresh(self):
@@ -115,6 +148,8 @@ class WorkflowDialog(QDialog):
         self.selection.setText(f"{self.path}\n{inputs} → {self.output}")
 
     def open_file(self):
+        if not self.may_replace():
+            return
         path, _ = QFileDialog.getOpenFileName(
             self, self.windowTitle(), "", "JSON (*.json)"
         )
@@ -126,6 +161,7 @@ class WorkflowDialog(QDialog):
                 return
             self.editor.setPlainText(json.dumps(document, ensure_ascii=False, indent=2))
             self.path = path
+            self.builder.fit()
             self.refresh()
 
     def save(self):
@@ -145,6 +181,7 @@ class WorkflowDialog(QDialog):
                 return
             self.editor.document().setModified(False)
             self.path = path
+            self.builder.fit()
             self.refresh()
 
     def choose_files(self):
@@ -192,6 +229,7 @@ class WorkflowDialog(QDialog):
             "FILES": self.files,
             "FOLDER": self.folder,
         }
+        self.builder.states.clear()
         self.task = QgsProcessingAlgRunnerTask(
             algorithm, params, self.context, self.feedback
         )
@@ -207,10 +245,13 @@ class WorkflowDialog(QDialog):
     def detail(self, text):
         if self.task:
             self.status.setText(text)
+            if " — " in text:
+                self.builder.states = {text.split(" — ")[-1].split(" ")[0]: "running"}
+                self.builder.redraw()
 
     def progress(self, percent):
         if self.task:
-            self.bar.setValue(int(percent))
+            self.bar.setValue(min(99, int(percent)))
 
     def stop(self):
         if self.task:
@@ -220,7 +261,7 @@ class WorkflowDialog(QDialog):
     def reject(self):
         if self.task:
             self.stop()
-        else:
+        elif self.may_replace():
             super().reject()
 
     def finished_run(self, ok, results):
@@ -234,7 +275,31 @@ class WorkflowDialog(QDialog):
                 "Failed. Check inputs, unused names and output folder.",
                 "فشل التشغيل. راجع المدخلات والأسماء ومجلد النتائج.",
             )
-        self.status.setText(message + " — workflow-report.json")
+        from .home import remember
+        remember(20 if self.files or self.folder else 19, "cancelled" if self.feedback.isCanceled() else "success" if ok else "failed")
+        outcome = self.feedback.outcome
+        self.builder.states.clear()
+        if outcome:
+            for record in outcome["files"]:
+                for step in record["steps"]:
+                    if self.builder.states.get(step["id"]) != "failed":
+                        self.builder.states[step["id"]] = step["status"]
+            for record in outcome["files"]:
+                failure = next(
+                    (step for step in record["steps"] if step["status"] == "failed"),
+                    None,
+                )
+                if failure:
+                    message = (
+                        self.t("Failed", "فشل")
+                        + f" — {failure['id']} — {failure['error']}"
+                    )
+                    break
+            message += " — workflow-report.json"
+        elif not self.feedback.isCanceled() and self.feedback.last_text:
+            message = self.feedback.last_text
+        self.builder.redraw()
+        self.status.setText(message)
         self.cancel.setEnabled(False)
         self.settings.setEnabled(True)
         self.task = self.context = self.feedback = None

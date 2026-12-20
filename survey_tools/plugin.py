@@ -45,6 +45,18 @@ class SurveyTools:
         self.automation.triggered.connect(self.open_workflow)
         self.iface.addPluginToMenu(self.menu, self.automation)
 
+        self.navigator = QAction("Home | الرئيسية", self.iface.mainWindow())
+        self.navigator.triggered.connect(self.home)
+        self.iface.addPluginToMenu(self.menu, self.navigator)
+
+    def home(self):
+        from .home import Home
+        if not hasattr(self, "hub"):
+            self.hub = Home(self)
+        self.hub.refresh()
+        self.hub.show()
+        self.hub.raise_()
+
     def open_workflow(self):
         from .workflow_dialog import WorkflowDialog
         if not hasattr(self, "editor"):
@@ -53,6 +65,10 @@ class SurveyTools:
         self.editor.raise_()
 
     def unload(self):
+        if hasattr(self, "hub"):
+            self.hub.hide()
+            self.hub.deleteLater()
+            del self.hub
         if hasattr(self, "editor"):
             self.editor.hide()
             if self.editor.task:
@@ -60,11 +76,14 @@ class SurveyTools:
                 self.editor.stop()
             else:
                 self.editor.deleteLater()
+            del self.editor
         if hasattr(self, "provider"):
             QgsApplication.processingRegistry().removeProvider(self.provider)
             del self.provider
         if hasattr(self, "action"):
             self.iface.removePluginMenu(self.menu, self.action)
+            self.iface.removePluginMenu(self.menu, self.navigator)
+            self.navigator.deleteLater()
             self.action.deleteLater()
             self.iface.removePluginMenu(self.menu, self.automation)
             self.automation.deleteLater()
@@ -72,6 +91,7 @@ class SurveyTools:
     def open(self):
         dialog = SurveyDialog(self.iface)
         dialog.exec_()
+        dialog.deleteLater()
 
 
 class SurveyDialog(QDialog):
@@ -213,12 +233,15 @@ class SurveyDialog(QDialog):
             return crs
 
     def run(self):
+        from .home import remember
         self.report.clear()
         try:
             lines = self.execute()
             if lines:
                 self.report.setPlainText("\n".join(lines))
+                remember(self.task.currentIndex(), "success")
         except Exception as error:
+            remember(self.task.currentIndex(), "failed")
             self.report.setPlainText(self.t("Error", "خطأ") + " — " + str(error))
 
     def execute(self):

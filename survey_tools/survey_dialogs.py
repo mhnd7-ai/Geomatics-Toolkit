@@ -2,7 +2,7 @@
 import csv
 import math
 
-from qgis.PyQt.QtCore import QVariant
+from qgis.PyQt.QtCore import QMetaType
 from qgis.PyQt.QtGui import QColor
 from qgis.PyQt.QtWidgets import (
     QComboBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout,
@@ -86,8 +86,8 @@ def compare_dialog(parent, t):
     if not accepted(dialog, form):
         return
     layer = output_layer("Point", parent.task.currentText(), picker.crs(), [
-        ("point_number", QVariant.Int), ("status", QVariant.String),
-        *((key, QVariant.Double) for key in ("delta_e_m", "delta_n_m", "delta_z_m", "horizontal_m"))
+        ("point_number", QMetaType.Type.Int), ("status", QMetaType.Type.QString),
+        *((key, QMetaType.Type.Double) for key in ("delta_e_m", "delta_n_m", "delta_z_m", "horizontal_m"))
     ], t)
     counts = dict.fromkeys(("within", "review", "new", "missing"), 0)
     for point, status, changes in compare_points(*(p.filePath() for p in paths), *(s.value() for s in tolerances)):
@@ -140,8 +140,8 @@ def traverse_dialog(parent, t):
             raise ValueError(t("Invalid station row", "سطر محطة غير صالح") + f" {i}") from None
     rows, error, fe, fn, perimeter = adjust_traverse(*(float(w.text()) for w in start), legs,
                                                      clockwise=direction.currentIndex() == 0)
-    fields = [("from_id", QVariant.String), ("to_id", QVariant.String)]
-    fields.extend((key, QVariant.Double) for key in (
+    fields = [("from_id", QMetaType.Type.QString), ("to_id", QMetaType.Type.QString)]
+    fields.extend((key, QMetaType.Type.Double) for key in (
         "angle_adj", "azimuth", "length_m", "corr_e", "corr_n", "raw_end_e", "raw_end_n", "adj_end_e", "adj_end_n"))
     layer = output_layer("LineString", parent.task.currentText(), picker.crs(), fields, t)
     for begin, end, attrs in rows:

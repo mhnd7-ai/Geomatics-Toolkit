@@ -1,7 +1,8 @@
 """File-only operations for a worker-owned QGIS Processing context."""
 
 import csv
-import os
+import math
+from .publication import publish
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -73,12 +74,12 @@ def import_survey(source, epsg, check):
 
 
 def validate(layer, check):
-    issues = operations.inspection_issues(layer, label, check)
-    return result(layer, issues=len(issues))
+    issues = operations.iter_issues(layer, label, check, count_only=True)
+    return result(layer, issues=sum(1 for _ in issues))
 
 
 def attributes(layer, destination, check):
-    with _new_file(destination) as stream:
+    with _new_file(destination, check) as stream:
         writer = csv.writer(stream)
         coordinates = []
         if QgsWkbTypes.flatType(layer.wkbType()) == Qgis.WkbType.Point:
@@ -179,6 +180,8 @@ class Host:
                     if polygon
                     else calculator.measureLength(geometry)
                 )
+                if not math.isfinite(amount) or amount <= 0:
+                    raise ValueError("Invalid measurement")
                 if not copy.changeAttributeValue(feature.id(), column, amount):
                     raise ValueError("Cannot record measurement")
         return result(copy)
@@ -186,6 +189,7 @@ class Host:
     def export(self, layer, destination, check):
         options = QgsVectorFileWriter.SaveVectorOptions()
         options.driverName = "GPKG"
+        options.feedback = self.feedback
         options.layerName = "result"
         with TemporaryDirectory(dir=destination.parent) as folder:
             temp = Path(folder) / "result.gpkg"
@@ -195,13 +199,29 @@ class Host:
             check()
             if code != QgsVectorFileWriter.NoError:
                 raise ValueError("GeoPackage export failed")
-            os.link(temp, destination)
+            publish(temp, destination, check)
         return {}, {"written": layer.featureCount()}
 
     def registry(self):
+        from .atlas import atlas
+        from .reports import REPORTS
+
         layer = ("layer",)
         return {
             **OPERATIONS,
+            **REPORTS,
+            "atlas": Operation(
+                atlas,
+                dict(
+                    areas="layer",
+                    services="layer",
+                    name="field",
+                    population="field",
+                    destination="directory",
+                    options="atlas_options",
+                ),
+                (),
+            ),
             "import_xy": Operation(import_xy, {"source": "csv", "epsg": "crs"}, layer),
             "import_survey": Operation(
                 import_survey, {"source": "csv", "epsg": "grid"}, layer

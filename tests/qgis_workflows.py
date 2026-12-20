@@ -51,10 +51,22 @@ class DialogTests(unittest.TestCase):
     def setUpClass(cls):
         if QgsApplication.instance() is not None:
             return
-        cls.app = QgsApplication([], False)
-        cls.app.setPrefixPath("/usr", True)
+        import atexit
+        QApplication.setAttribute(Qt.AA_ShareOpenGLContexts, True)
+        QgsApplication.setPrefixPath("/usr", True)
+        cls.app = QgsApplication([b"survey-tools-tests"], True)
+        atexit.register(cls.app.exitQgis)
         cls.app.initQgis()
         Processing.initialize()
+
+    @classmethod
+    def tearDownClass(cls):
+        from qgis.PyQt.QtCore import QEvent
+        import gc
+        # Destroy test canvases and Python reference cycles before the registry.
+        if hasattr(cls, "app"):
+            gc.collect()
+            QApplication.sendPostedEvents(None, QEvent.DeferredDelete)
 
     def setUp(self):
         self.project = QgsProject.instance()
@@ -124,6 +136,275 @@ class DialogTests(unittest.TestCase):
         self.assertAlmostEqual(float(row["y"]), 31.205325519, places=7)
         self.assertEqual(float(row["z"]), 12.75)
 
+    def test_builder_templates(self):
+        import processing
+        import shutil
+        from survey_tools.workflow_dialog import WorkflowDialog
+        from survey_tools.templates import TEMPLATES
+        self.automation_provider()
+        dialog = WorkflowDialog(None)
+        self.addCleanup(dialog.deleteLater)
+        for fixture in ("survey_points.csv","revisit_points.csv","neighborhood_services.gpkg","qgis_field_practice.gpkg"):
+            shutil.copy(ROOT / "examples" / fixture, self.directory)
+        b = dialog.builder
+        for i, template in enumerate(TEMPLATES,1):
+            b.template(i)
+            path = self.directory / f"test{i}.json"
+            with patch("survey_tools.workflow_dialog.QFileDialog.getSaveFileName", return_value=(str(path),"")):
+                dialog.save()
+            self.assertEqual(json.loads(path.read_text(encoding="utf8")),template)
+            output=self.directory/str(i)
+            output.mkdir()
+            result=processing.run("surveytools:workflow",dict(WORKFLOW=str(path),OUTPUT=str(output)))
+            self.assertEqual(json.loads(Path(result["REPORT"]).read_text())["summary"]["success"],1)
+        self.assertFalse(b.connect_ports((1,">layer"),(1,"layer")))
+        self.assertFalse(b.connect_ports((4,">layer"),(1,"layer")))
+        self.assertTrue(b.connect_ports((0,">layer"),(4,"layer")))
+        dialog.editor.undo()
+        self.assertEqual(b.read(),TEMPLATES[-1])
+        dialog.editor.redo()
+        self.assertNotEqual(b.read(),TEMPLATES[-1])
+        with patch("survey_tools.workflow_dialog.QMessageBox.question",return_value=0):
+            b.reset()
+        self.assertTrue(b.read()["steps"])
+        b.filter("measure")
+        b.zoom(1.2)
+        b.fit()
+
+    def test_menu_lifecycle(self):
+        from survey_tools import classFactory
+        from unittest.mock import Mock
+        self.iface.addPluginToMenu=Mock()
+        self.iface.removePluginMenu=Mock()
+        plugin=classFactory(self.iface)
+        registry=QgsApplication.processingRegistry()
+        existing=registry.providerById("surveytools")
+        if existing:
+            # The packaged Desktop run already owns the live provider.
+            plugin.initProcessing=lambda:None
+        plugin.initGui()
+        self.assertEqual(self.iface.addPluginToMenu.call_count,3)
+        plugin.navigator.trigger()
+        plugin.automation.trigger()
+        self.assertTrue(plugin.hub.isVisible())
+        self.assertTrue(plugin.editor.isVisible())
+        with patch("survey_tools.plugin.SurveyDialog.exec_",return_value=0):
+            plugin.action.trigger()
+        plugin.unload()
+        self.assertEqual(self.iface.removePluginMenu.call_count,3)
+        self.assertEqual(bool(registry.providerById("surveytools")),bool(existing))
+
+    def test_document_recovery(self):
+        from survey_tools.pages import collection
+        from survey_tools.reports import spatial,safe_cell
+        from survey_tools.atlas import extent_for
+        from survey_tools.publication import publish
+        self.assertEqual(safe_cell(" =SUM(A1)"),"' =SUM(A1)")
+        extent=QgsRectangle(0,0,1000,1000)
+        with self.assertRaises(ValueError):
+            extent_for(extent,10,100)
+        self.assertAlmostEqual(extent_for(extent,10,10000).width(),1800)
+        target=self.directory/"نتائج"
+        def interrupted(source,path,check):
+            if path.name=="b":
+                raise PermissionError()
+            publish(source,path,check)
+        with patch("survey_tools.pages.publish",interrupted), self.assertRaises(PermissionError):
+            with collection(target,lambda:None) as folder:
+                for name in ("a","b"):
+                    (folder/name).write_text("test")
+        self.assertFalse(target.exists())
+        with self.assertRaises(ValueError):
+            spatial(self.layer,target,dict(type="distance"),lambda:None)
+        with self.assertRaises(ValueError):
+            spatial(self.layer,target,dict(type="coordinates",logo=target),lambda:None)
+        self.assertFalse(target.exists())
+        logo=Path(sys.modules["survey_tools"].__file__).parent/"icon.png"
+        spatial(self.layer,target,dict(type="coordinates",logo=logo),lambda:None)
+        self.assertTrue((target/"report.pdf").exists())
+
+    def test_home(self):
+        from survey_tools.home import KEY,Home,load,remember
+        from survey_tools.plugin import SurveyTools
+        from qgis.PyQt.QtCore import QSettings
+        settings=QSettings()
+        old={k:settings.value(k) for k in settings.allKeys() if k.startswith(KEY)}
+        def restore():
+            settings.remove(KEY.rstrip("/"))
+            for k,v in old.items():settings.setValue(k,v)
+        self.addCleanup(restore)
+        settings.remove(KEY.rstrip("/"))
+        plugin=SurveyTools(self.iface)
+        hub=Home(plugin)
+        self.addCleanup(hub.deleteLater)
+        self.assertEqual(hub.list.count(),23)
+        hub.lang.setCurrentIndex(0)
+        self.assertEqual(hub.layoutDirection(),Qt.RightToLeft)
+        hub.query.setText("CSV")
+        self.assertEqual(hub.list.count(),2)
+        hub.toggle()
+        hub.nav.setCurrentRow(6)
+        self.assertEqual(hub.list.count(),1)
+        hub.toggle()
+        self.assertFalse(load("stars"))
+        hub.query.clear()
+        remember(5,"success")
+        self.assertFalse(load("history"))
+        hub.nav.setCurrentRow(9)
+        hub.opt.setChecked(True)
+        remember(2,"success")
+        hub.nav.setCurrentRow(8)
+        self.assertEqual(hub.index(),2)
+        with patch.object(hub.tools,"exec_") as launch:
+            hub.launch()
+            launch.assert_called_once()
+        hub.erase()
+        self.assertFalse(load("recent"))
+        hub.nav.setCurrentRow(10)
+        self.assertIn("USAGE",hub.detail.text())
+        hub.nav.setCurrentRow(5)
+        hub.list.setCurrentRow(3)
+        hub.launch()
+        self.addCleanup(plugin.editor.deleteLater)
+        self.assertEqual(plugin.editor.builder.search.text(),"report")
+
+    def test_large_point_loader(self):
+        from survey_tools.point_import import survey_layer
+        source=self.directory/"نقاط.csv"
+        source.write_text("point_number,easting,northing,elevation\n"+"".join(f"{i},1,2,0\n" for i in range(1,2050)))
+        with self.assertRaises(ValueError):
+            survey_layer(source,4326)
+        layer=survey_layer(source,32635)
+        self.assertEqual(layer.featureCount(),2049)
+        from survey_tools.automation import validate
+        self.assertEqual(validate(layer,lambda:None)[1]["issues"],2048)
+
+    def test_builder_edit(self):
+        from survey_tools.workflow_dialog import WorkflowDialog
+        from survey_tools.templates import TEMPLATES
+        from qgis.PyQt.QtWidgets import QDialog
+        self.automation_provider()
+        d=WorkflowDialog(None)
+        self.addCleanup(d.deleteLater)
+        b=d.builder
+        d.start()
+        with patch("survey_tools.workflow_dialog.QFileDialog") as files:
+            files.getExistingDirectory.return_value=str(self.directory)
+            files.getOpenFileNames.return_value=(["test.csv"],"")
+            d.choose_files()
+            self.assertTrue(d.files)
+            d.choose_folder()
+            d.choose_output()
+            d.clear()
+            self.assertFalse(d.folder)
+            files.getOpenFileName.return_value=(str(ROOT/"examples/reports.json"),"")
+            d.open_file()
+            doc=b.read()
+            with patch.object(QDialog,"exec_",return_value=1):
+                for i in range(len(doc["steps"])):
+                    b.configure(index=i)
+                    self.assertEqual(b.read(),doc)
+                b.configure(name="validate")
+                self.assertEqual(len(b.read()["steps"]),len(doc["steps"])+1)
+            self.assertIsNone(b.selected())
+            b.edit()
+            b.library.setCurrentRow(0)
+            with patch.object(b,"configure") as configure:
+                b.add()
+                configure.assert_called_once()
+                with patch.object(b,"selected",return_value=0):
+                    b.edit()
+                    self.assertEqual(configure.call_count,2)
+            with patch("survey_tools.builder.QMessageBox.information") as preview:
+                b.preview()
+                preview.assert_called_once()
+            with patch.object(b,"selected",return_value=0):
+                b.change("up")
+                b.change("down")
+                b.change("copy")
+                b.change("remove")
+            self.assertFalse(b.commit(dict(version=1,steps=[])))
+            with patch.object(d,"may_replace",return_value=True):
+                b.reset()
+                self.assertFalse(b.read()["steps"])
+                b.template(3)
+                self.assertEqual(b.read(),TEMPLATES[2])
+            files.getSaveFileName.return_value=(str(self.directory/"saved.json"),"")
+            d.save()
+            d.save()
+            self.assertTrue(d.status.text())
+            d.editor.setPlainText("{")
+            b.configure(name="validate")
+            b.preview()
+
+    def test_reports(self):
+        from survey_tools.reports import spatial,external
+        root,_ = self.workflow("reports")
+        def read(kind):
+            folder = root/kind
+            self.assertIn(b"%%EOF",(folder/"report.pdf").read_bytes()[-50:])
+            result = json.loads((folder/"report.json").read_text(encoding="utf8"))
+            with (folder/"report.csv").open(encoding="utf-8-sig") as stream:
+                self.assertEqual(len(list(csv.DictReader(stream))),len(result["rows"]))
+            return result
+        self.assertEqual(read("comparison")["summary"]["counts"]["review"],1)
+        self.assertEqual(read("quality")["rows"],[])
+        self.assertEqual(read("coordinates")["summary"]["records"],3)
+        self.assertEqual(read("traverse")["metadata"]["perimeter_m"],400)
+        self.assertAlmostEqual(read("area")["rows"][0]["area_m2"],1000000,places=1)
+        self.assertIsNone(read("population")["rows"][2]["population"])
+        for kind in ("batch","workflow"):
+            external(root/"workflow-report.json",root/kind,dict(type=kind),lambda:None)
+            self.assertEqual(read(kind)["rows"][0]["status"],"success")
+        lines=self.sample_layer("LineString",["LINESTRING(0 0,3 4)"]*51)
+        _,counts=spatial(lines,root/"distance",dict(type="distance"),lambda:None)
+        self.assertEqual(counts["pages"],4)
+        row=read("distance")["rows"][0]
+        self.assertEqual(row["length_m"],5)
+        self.assertAlmostEqual(row["azimuth_deg"],36.86989765)
+        spatial(lines,root/"short",dict(type="distance",summary=True),lambda:None)
+        self.assertFalse(read("short")["rows"])
+
+    def test_atlas(self):
+        import processing
+        from qgis.core import QgsPrintLayout, QgsLayoutItemMap, QgsLayoutSize
+        from survey_tools.atlas import atlas
+        from survey_tools.workflow import Cancelled
+        target, _ = self.workflow("atlas")
+        folder = target / "schools"
+        self.assertEqual(len(list(folder.glob("*.pdf"))), 5)
+        self.assertEqual(len(list(folder.glob("*.png"))), 4)
+        with (folder/"pages.csv").open(encoding="utf-8-sig") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual([r["services"] for r in rows], ["2","0","1","1"])
+        self.assertAlmostEqual(float(rows[0]["area_km2"]), 1)
+        self.assertEqual(rows[3]["svc_10k"], "")
+        self.assertEqual(rows[2]["pop_km2"], "")
+        self.assertAlmostEqual(float(rows[0]["ymax"])-float(rows[0]["ymin"]),1200)
+        source = ROOT / "examples/neighborhood_services.gpkg"
+        a,b = [QgsVectorLayer(f"{source}|layername={n}",n,"ogr") for n in ("neighborhoods","schools")]
+        self.project.addMapLayers([a,b],False)
+        def stop():
+            raise Cancelled()
+        with self.assertRaises(Cancelled):
+            atlas(a,b,"district","population",target/"cancel",{},stop)
+        self.assertFalse((target/"cancel").exists())
+        layout = QgsPrintLayout(self.project)
+        layout.initializeDefaults()
+        layout.setName("QA template")
+        item = QgsLayoutItemMap(layout)
+        item.attemptResize(QgsLayoutSize(150,110))
+        layout.addLayoutItem(item)
+        manager = self.project.layoutManager()
+        self.assertTrue(manager.addLayout(layout))
+        self.addCleanup(manager.removeLayout,layout)
+        extent = item.extent().toString()
+        processing.run("surveytools:atlas",dict(AREAS=a,SERVICES=b,NAME="district",POPULATION="population",
+                         OUTPUT=str(target/"native"),LAYOUT=layout.name()))
+        self.assertEqual(extent,item.extent().toString())
+        self.assertFalse(item.layers())
+        self.assertTrue((target/"native/atlas.pdf").read_bytes().startswith(b"%PDF"))
+
     def test_json_services(self):
         target, report = self.workflow("services")
         layer = QgsVectorLayer(str(target / "districts.gpkg"), "districts", "ogr")
@@ -177,14 +458,22 @@ class DialogTests(unittest.TestCase):
         dialog.start()
         loop = QEventLoop()
         dialog.task.executed.connect(loop.quit)
-        dialog.feedback.detail.connect(dialog.stop, Qt.QueuedConnection)
+        import time
+        requested=[]
+        def stop():
+            if not requested:
+                requested.append(time.perf_counter())
+                dialog.stop()
+        dialog.feedback.detail.connect(stop, Qt.QueuedConnection)
         timer = QTimer()
         timer.timeout.connect(loop.quit)
         timer.start(20000)
         loop.exec_()
         timer.stop()
         self.assertIsNone(dialog.task)
+        print("Cancellation to event loop return (ms)",round((time.perf_counter()-requested[0])*1000,2))
         self.assertIn("Cancelled", dialog.status.text())
+        self.assertLess(dialog.bar.value(), 100)
         self.assertFalse((self.directory / "sample_checked.csv").exists())
         report = json.loads((self.directory / "workflow-report.json").read_text())
         self.assertEqual(report["summary"]["cancelled"], 1)
@@ -269,6 +558,7 @@ class DialogTests(unittest.TestCase):
         path = self.directory / "نتائج.gpkg"
         self.assertEqual(self.run_services(areas, points, path)["OUTPUT"], str(path))
         saved = QgsVectorLayer(str(path), "saved", "ogr")
+        self.project.addMapLayer(saved,False)
         self.assertTrue(saved.isValid())
         self.assertEqual(saved.crs(), areas.crs())
         expected = {f["district"]: f for f in manual.getFeatures()}
@@ -305,6 +595,7 @@ class DialogTests(unittest.TestCase):
             self.run_services(areas, points, path)
         self.assertEqual(path.read_bytes(), data)
         saved = QgsVectorLayer(str(path), "saved", "ogr")
+        self.project.addMapLayer(saved,False)
         self.assertEqual({f.geometry().boundingBox().xMinimum(): f["needs_review"]
                           for f in saved.getFeatures()}, {0: 1, 1: 1, 3: 0})
         self.assertNotIn("needs_review", areas.fields().names())
@@ -318,6 +609,7 @@ class DialogTests(unittest.TestCase):
         another = self.directory / "overlap.gpkg"
         self.run_services(areas, points, another)
         second = QgsVectorLayer(str(another), "second", "ogr")
+        self.project.addMapLayer(second,False)
         self.assertEqual({f.geometry().boundingBox().xMinimum(): f["needs_review"]
                           for f in second.getFeatures()}, {0: 1, 0.25: 1, 1: 0, 3: 0})
         points.setCrs(QgsCoordinateReferenceSystem())

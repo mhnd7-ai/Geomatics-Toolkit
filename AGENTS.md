@@ -44,3 +44,5 @@ Add regression cases for changed behavior. Select additional checks by scope.
 - Use a focused branch and the [PR template](.github/pull_request_template.md). Report commands, results, host versions, skipped checks and remaining manual steps. Check CI on the latest commit. Leave merge and publication to the maintainer unless explicitly authorized.
 
 For Phase 3, keep one executor in survey_tools/workflow.py and the scripts.workflow compatibility entry point. Pass a per-run registry to the planner. Workers must own their layers and contexts. Exercise the packaged editor, cancellation, duplicate destinations and both languages using the [batch guide](docs/batch.md).
+
+For Phase 3B use [the host guide](docs/phase3b.md). Keep builder edits on the same v1 document and task runner. Test output recovery, filtered atlas pages and layout preservation. Ensure test-owned OGR layers close before provider shutdown. Capture screenshots only with synthetic data. Update [the ledger](docs/qa/phase3b/progress.md).

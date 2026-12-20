@@ -30,6 +30,29 @@ class WorkflowTests(unittest.TestCase):
     def snapshot(self):
         return {p.name: p.read_bytes() for p in self.root.iterdir()}
 
+    def test_unordered_replay(self):
+        for source in (self.old,self.new):
+            header,*rows=source.read_text().splitlines()
+            source.write_text("\n".join([header,*reversed(rows)])+"\n")
+        second=deepcopy(self.export)
+        second["id"]="another"
+        second["params"]["destination"]="second.csv"
+        self.doc["steps"].append(second)
+        self.assertEqual(run_workflow(self.doc,self.root)[2].counts,{"written":4})
+        expected=self.root/"expected.csv"
+        compare_surveys(self.old,self.new,expected,.03,.02)
+        self.assertEqual(self.report.read_bytes(),expected.read_bytes())
+        self.assertEqual((self.root/"second.csv").read_bytes(),expected.read_bytes())
+
+    def test_cli_status(self):
+        from scripts.workflow import main
+        path=self.root/"job.json"
+        save_workflow(self.doc,path)
+        with patch("sys.argv",["workflow",str(path)]),patch("builtins.print"),patch("sys.stderr"):
+            self.assertEqual(main(),0)
+            with self.assertRaises(SystemExit):
+                main()
+
     def test_round_trip_and_cli(self):
         saved = self.root / "مقارنة.json"
         save_workflow(self.doc, saved)

@@ -1,8 +1,12 @@
 """Run version 1 survey workflows with python -m scripts.workflow FILE.json."""
 
 import argparse
+from struct import Struct
+from typing import NamedTuple
+from .survey_records import OutOfOrder
 import json
 import os
+from .publication import publish
 import re
 import sys
 from collections import Counter
@@ -26,7 +30,7 @@ def check_stop(cancelled):
 
 
 @contextmanager
-def _new_file(path):
+def _new_file(path, check=lambda: None):
     """Publish only closed, complete files. A concurrent creator wins."""
     stream = NamedTemporaryFile(
         mode="w", encoding="utf-8", newline="", dir=path.parent, delete=False
@@ -34,7 +38,7 @@ def _new_file(path):
     try:
         with stream:
             yield stream
-        os.link(stream.name, path)
+        publish(stream.name, path, check)
     finally:
         Path(stream.name).unlink(missing_ok=True)
 
@@ -43,10 +47,59 @@ def _compare(
     reference, observed, horizontal_m, vertical_m, epsg, vertical_datum, check
 ):
     # The two files share the validated declaration. CSV has no CRS metadata.
-    rows = list(
-        compare_points(reference, observed, horizontal_m, vertical_m, check=check)
-    )
-    return {"rows": rows}, dict(Counter(status for _, status, _ in rows))
+    for ordered in (True, False):
+        rows = ComparisonRows()
+        try:
+            for point, status, changes in compare_points(
+                reference,
+                observed,
+                horizontal_m,
+                vertical_m,
+                check=check,
+                ordered=ordered,
+            ):
+                rows.append(point.number, status, changes)
+        except OutOfOrder:
+            if ordered:
+                continue
+            raise
+        return {"rows": rows}, dict(rows.counts)
+
+
+class Identifier(NamedTuple):
+    number: int
+
+
+class ComparisonRows:
+    """Replayable, lossless output for multiple consumers without retaining descriptions."""
+
+    record = Struct("<IB4d")
+    codes = ("within", "review", "new", "missing")
+
+    def __init__(self):
+        self.data = bytearray()
+        self.counts = Counter()
+
+    def append(self, number, status, changes):
+        self.counts[status] += 1
+        self.data.extend(
+            self.record.pack(
+                number,
+                self.codes.index(status),
+                *(changes if changes[0] is not None else (0,) * 4),
+            )
+        )
+
+    def __iter__(self):
+        for number, code, e, n, z, d in self.record.iter_unpack(self.data):
+            yield (
+                Identifier(number),
+                self.codes[code],
+                (e, n, z, d) if code < 2 else (None,) * 4,
+            )
+
+    def __len__(self):
+        return len(self.data) // self.record.size
 
 
 def _write_csv(rows, destination, check):
@@ -55,7 +108,7 @@ def _write_csv(rows, destination, check):
             check()
             yield row
 
-    with _new_file(destination) as output:
+    with _new_file(destination, check) as output:
         write_report(output, checked())
         check()
     return {}, {"written": len(rows)}
@@ -156,14 +209,103 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
             and not set(value).intersection("|\0\r\n"),
             "Expected a field, layer or datum name",
         )
-    elif kind in ("input", "csv", "gpkg", "destination", "package"):
+    elif kind.endswith("_report_options"):
+        choices = {
+            "layer_report_options": (
+                "area",
+                "coordinates",
+                "population",
+                "distance",
+                "quality",
+            ),
+            "comparison_report_options": ("comparison",),
+            "file_report_options": ("traverse", "workflow", "batch"),
+        }
+        _check(
+            isinstance(value, dict) and value.get("type") in choices[kind],
+            "Invalid report type",
+        )
+        _check(
+            set(value)
+            <= {
+                "type",
+                "language",
+                "summary",
+                "project",
+                "organization",
+                "surveyor",
+                "logo",
+                "crs",
+                "units",
+            }
+            and value.get("language", "en") in ("ar", "en"),
+            "Invalid report setting",
+        )
+        for k, v in value.items():
+            _check(
+                type(v) is bool
+                if k == "summary"
+                else isinstance(v, str) and len(v) <= 256,
+                "Invalid report parameter",
+            )
+        if "logo" in value:
+            _check(value["logo"].lower().endswith(".png"), "Expected PNG logo")
+            return dict(
+                value,
+                logo=_parameter(
+                    "input", value["logo"], paths, earlier, destinations, crs_check
+                ),
+            )
+    elif kind == "atlas_options":
+        _check(
+            isinstance(value, dict)
+            and set(value)
+            <= {
+                "title",
+                "language",
+                "dpi",
+                "margin",
+                "scale",
+                "filter",
+                "labels",
+                "legend",
+                "overview",
+                "color",
+                "png",
+                "individual",
+            },
+            "Unknown atlas setting",
+        )
+        for option, setting in value.items():
+            if option in ("margin", "scale", "dpi"):
+                lo, hi = {
+                    "dpi": (72, 600),
+                    "margin": (0, 100),
+                    "scale": (0, 100000000),
+                }[option]
+                _check(
+                    type(setting) is int and lo <= setting <= hi, "Invalid atlas size"
+                )
+            elif option == "language":
+                _check(setting in ("ar", "en"), "Choose ar or en")
+            elif option == "title":
+                _check(isinstance(setting, str), "Expected a title")
+            elif option == "color":
+                _check(
+                    isinstance(setting, str)
+                    and re.fullmatch("#[0-9a-fA-F]{6}", setting),
+                    "Expected #RRGGBB",
+                )
+            else:
+                _check(type(setting) is bool, "Expected true or false")
+    elif kind in ("input", "csv", "gpkg", "destination", "package", "directory"):
         _check(
             isinstance(value, str)
             and value.strip()
             and not set(value).intersection("|\0\r\n:"),
             "Expected a local filename",
         )
-        output = kind in ("destination", "package")
+        output = kind in ("destination", "package", "directory")
         relative = Path(value)
         _check(
             not relative.anchor and ".." not in relative.parts,
@@ -184,7 +326,7 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
                 _check(
                     path.resolve().is_relative_to(root), "Path outside workflow folder"
                 )
-        if kind != "input" or value == "$input":
+        if kind != "directory" and (kind != "input" or value == "$input"):
             extension = ".gpkg" if kind in ("gpkg", "package") else ".csv"
             _check(path.suffix.lower() == extension, "Unexpected file format")
         if paths and not output:
@@ -333,7 +475,13 @@ def execute(steps, cancelled, progress=lambda index, name: None, poll=lambda: Fa
             # Host and parser exceptions may contain paths, IDs or coordinates.
             result.status = "failed"
             result.error = (
-                "File access or publication failed"
+                "Output already exists"
+                if isinstance(exc, FileExistsError)
+                else "Write permission denied"
+                if isinstance(exc, PermissionError)
+                else "Insufficient disk space"
+                if isinstance(exc, OSError) and exc.errno == 28
+                else "File access or publication failed"
                 if isinstance(exc, OSError)
                 else "Invalid survey data"
                 if isinstance(exc, ValueError)
