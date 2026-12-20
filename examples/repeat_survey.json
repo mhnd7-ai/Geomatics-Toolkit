@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "id": "revisit",
+      "operation": "compare",
+      "params": {
+        "reference": "survey_points.csv",
+        "observed": "revisit_points.csv",
+        "epsg": 32635,
+        "vertical_datum": "Shared synthetic benchmark",
+        "horizontal_m": 0.03,
+        "vertical_m": 0.02
+      }
+    },
+    {
+      "id": "report",
+      "operation": "write_csv",
+      "params": {
+        "rows": {"step": "revisit", "output": "rows"},
+        "destination": "repeat_report.csv"
+      }
+    }
+  ]
+}
