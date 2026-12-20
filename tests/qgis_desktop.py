@@ -110,6 +110,7 @@ def probe():
                 unittest.defaultTestLoader.loadTestsFromTestCase(suite_class)
             )
             assert result.wasSuccessful()
+            runpy.run_path(str(root / "tests/qgis_kit.py"))["verify"](root, log)
             assert utils.unloadPlugin("survey_tools")
             assert not registry.algorithmById(algorithm_id)
             assert not registry.algorithmById("surveytools:workflow")
