@@ -157,6 +157,53 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
             and not set(value).intersection("|\0\r\n"),
             "Expected a field, layer or datum name",
         )
+    elif kind.endswith("_report_options"):
+        choices = {
+            "layer_report_options": (
+                "area",
+                "coordinates",
+                "population",
+                "distance",
+                "quality",
+            ),
+            "comparison_report_options": ("comparison",),
+            "file_report_options": ("traverse", "workflow", "batch"),
+        }
+        _check(
+            isinstance(value, dict) and value.get("type") in choices[kind],
+            "Invalid report type",
+        )
+        _check(
+            set(value)
+            <= {
+                "type",
+                "language",
+                "summary",
+                "project",
+                "organization",
+                "surveyor",
+                "logo",
+                "crs",
+                "units",
+            }
+            and value.get("language", "en") in ("ar", "en"),
+            "Invalid report setting",
+        )
+        for k, v in value.items():
+            _check(
+                type(v) is bool
+                if k == "summary"
+                else isinstance(v, str) and len(v) <= 256,
+                "Invalid report parameter",
+            )
+        if "logo" in value:
+            _check(value["logo"].lower().endswith(".png"), "Expected PNG logo")
+            return dict(
+                value,
+                logo=_parameter(
+                    "input", value["logo"], paths, earlier, destinations, crs_check
+                ),
+            )
     elif kind == "atlas_options":
         _check(
             isinstance(value, dict)

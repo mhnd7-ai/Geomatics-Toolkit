@@ -5,3 +5,4 @@ Base b5de47a. Resume on feat/phase3b-stabilization-professional-features. Do not
 2. Dependabot reviewed read-only. See dependencies.md. No draft download or tag job run.
 3. Visual builder and advanced JSON share v1 validation. All five templates saved and executed. 36 PyQGIS cases passed. Node layout is automatic.
 4. Atlas workflow and Processing algorithm implemented. 37 PyQGIS tests passed including layout clone, cancellation, extents and statistics. Combined PDF inspected (four pages).
+5. Nine report types exercised (38 PyQGIS cases). Sample PDFs visually inspected. Intermittent native exit crash after OK, retest after deferred deletion drain. PDF maps are separate atlas output.

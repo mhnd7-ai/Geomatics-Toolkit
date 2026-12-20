@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "id": "areas",
+      "operation": "load_layer",
+      "params": {
+        "source": "neighborhood_services.gpkg",
+        "name": "neighborhoods"
+      }
+    },
+    {
+      "id": "points",
+      "operation": "load_layer",
+      "params": {
+        "source": "neighborhood_services.gpkg",
+        "name": "schools"
+      }
+    },
+    {
+      "id": "counts",
+      "operation": "count_services",
+      "params": {
+        "areas": {
+          "step": "areas",
+          "output": "layer"
+        },
+        "services": {
+          "step": "points",
+          "output": "layer"
+        }
+      }
+    },
+    {
+      "id": "stats",
+      "operation": "indicators",
+      "params": {
+        "layer": {
+          "step": "counts",
+          "output": "layer"
+        },
+        "population": "population",
+        "count": "service_count"
+      }
+    },
+    {
+      "id": "read",
+      "operation": "import_survey",
+      "params": {
+        "source": "survey_points.csv",
+        "epsg": 32635
+      }
+    },
+    {
+      "id": "revisit",
+      "operation": "compare",
+      "params": {
+        "reference": "survey_points.csv",
+        "observed": "revisit_points.csv",
+        "epsg": 32635,
+        "vertical_datum": "Shared synthetic benchmark",
+        "horizontal_m": 0.03,
+        "vertical_m": 0.02
+      }
+    },
+    {
+      "id": "population",
+      "operation": "layer_report",
+      "params": {
+        "layer": {
+          "step": "stats",
+          "output": "layer"
+        },
+        "destination": "population",
+        "options": {
+          "type": "population",
+          "project": "مشروع تعليمي",
+          "language": "ar"
+        }
+      }
+    },
+    {
+      "id": "coordinates",
+      "operation": "layer_report",
+      "params": {
+        "layer": {
+          "step": "read",
+          "output": "layer"
+        },
+        "destination": "coordinates",
+        "options": {
+          "type": "coordinates",
+          "project": "مشروع تعليمي",
+          "language": "ar"
+        }
+      }
+    },
+    {
+      "id": "quality",
+      "operation": "layer_report",
+      "params": {
+        "layer": {
+          "step": "read",
+          "output": "layer"
+        },
+        "destination": "quality",
+        "options": {
+          "type": "quality",
+          "project": "مشروع تعليمي",
+          "language": "ar"
+        }
+      }
+    },
+    {
+      "id": "area",
+      "operation": "layer_report",
+      "params": {
+        "layer": {
+          "step": "areas",
+          "output": "layer"
+        },
+        "destination": "area",
+        "options": {
+          "type": "area",
+          "project": "مشروع تعليمي",
+          "language": "ar"
+        }
+      }
+    },
+    {
+      "id": "comparison",
+      "operation": "comparison_report",
+      "params": {
+        "rows": {
+          "step": "revisit",
+          "output": "rows"
+        },
+        "destination": "comparison",
+        "options": {
+          "type": "comparison",
+          "project": "مشروع تعليمي",
+          "language": "ar"
+        }
+      }
+    },
+    {
+      "id": "traverse",
+      "operation": "file_report",
+      "params": {
+        "source": "loop.json",
+        "destination": "traverse",
+        "options": {
+          "type": "traverse",
+          "project": "مشروع تعليمي",
+          "language": "ar"
+        }
+      }
+    }
+  ]
+}

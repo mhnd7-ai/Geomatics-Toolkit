@@ -56,6 +56,11 @@ class DialogTests(unittest.TestCase):
         cls.app.initQgis()
         Processing.initialize()
 
+    @classmethod
+    def tearDownClass(cls):
+        from qgis.PyQt.QtCore import QEvent
+        QApplication.sendPostedEvents(None,QEvent.DeferredDelete)
+
     def setUp(self):
         self.project = QgsProject.instance()
         self.crs = QgsCoordinateReferenceSystem("EPSG:4326")
@@ -158,6 +163,34 @@ class DialogTests(unittest.TestCase):
         b.filter("measure")
         b.zoom(1.2)
         b.fit()
+
+    def test_reports(self):
+        from survey_tools.reports import spatial,external
+        root,_ = self.workflow("reports")
+        def read(kind):
+            folder = root/kind
+            self.assertIn(b"%%EOF",(folder/"report.pdf").read_bytes()[-50:])
+            result = json.loads((folder/"report.json").read_text(encoding="utf8"))
+            with (folder/"report.csv").open(encoding="utf-8-sig") as stream:
+                self.assertEqual(len(list(csv.DictReader(stream))),len(result["rows"]))
+            return result
+        self.assertEqual(read("comparison")["summary"]["counts"]["review"],1)
+        self.assertEqual(read("quality")["rows"],[])
+        self.assertEqual(read("coordinates")["summary"]["records"],3)
+        self.assertEqual(read("traverse")["metadata"]["perimeter_m"],400)
+        self.assertAlmostEqual(read("area")["rows"][0]["area_m2"],1000000,places=1)
+        self.assertIsNone(read("population")["rows"][2]["population"])
+        for kind in ("batch","workflow"):
+            external(root/"workflow-report.json",root/kind,dict(type=kind),lambda:None)
+            self.assertEqual(read(kind)["rows"][0]["status"],"success")
+        lines=self.sample_layer("LineString",["LINESTRING(0 0,3 4)"]*51)
+        _,counts=spatial(lines,root/"distance",dict(type="distance"),lambda:None)
+        self.assertEqual(counts["pages"],4)
+        row=read("distance")["rows"][0]
+        self.assertEqual(row["length_m"],5)
+        self.assertAlmostEqual(row["azimuth_deg"],36.86989765)
+        spatial(lines,root/"short",dict(type="distance",summary=True),lambda:None)
+        self.assertFalse(read("short")["rows"])
 
     def test_atlas(self):
         import processing

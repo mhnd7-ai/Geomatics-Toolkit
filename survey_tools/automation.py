@@ -204,10 +204,12 @@ class Host:
 
     def registry(self):
         from .atlas import atlas
+        from .reports import REPORTS
 
         layer = ("layer",)
         return {
             **OPERATIONS,
+            **REPORTS,
             "atlas": Operation(
                 atlas,
                 dict(
