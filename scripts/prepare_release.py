@@ -3,14 +3,27 @@
 import argparse
 from configparser import ConfigParser
 from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 import re
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
 
 from autocad.build_marketplace import OUTPUT, build as build_cad
 from scripts.build_plugin import PLUGIN, build as build_qgis
 
 ROOT = PLUGIN.parent
+
+
+def bundle_payload(data):
+    """Compare file contents, including nested CUIX, independent of ZIP host metadata."""
+    with ZipFile(BytesIO(data)) as archive:
+        names = archive.namelist()
+        if len(names) != len(set(names)) or archive.testzip():
+            raise ValueError("Invalid bundle archive")
+        return {
+            name: bundle_payload(archive.read(name)) if name.endswith(".cuix") else archive.read(name)
+            for name in names
+        }
 
 
 def prepare(output, tag):
@@ -40,9 +53,15 @@ def prepare(output, tag):
     # Keep the separately versioned, unsigned AutoCAD review package unchanged.
     # Its existing builder and static checks run in the reusable test workflow.
     cad = output / OUTPUT.name
-    cad_data = build_cad()
-    if cad_data != OUTPUT.read_bytes():
+    cad_data = OUTPUT.read_bytes()
+    try:
+        matches = bundle_payload(build_cad()) == bundle_payload(cad_data)
+    except (BadZipFile, ValueError) as exc:
+        raise ValueError("Tracked AutoCAD review ZIP does not match source") from exc
+    if not matches:
         raise ValueError("Tracked AutoCAD review ZIP does not match source")
+    # Stage the already-reviewed archive bytes; Windows and Linux can encode
+    # identical ZIP members using different host attributes or compression.
     cad.write_bytes(cad_data)
 
     assets = sorted((qgis, cad))

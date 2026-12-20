@@ -2,6 +2,7 @@
 
 from configparser import ConfigParser
 from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -34,6 +35,7 @@ class ReleaseTests(TestCase):
             self.assertIn(self.tag, notes)
             self.assertIn("unsigned AutoCAD review bundle", notes)
             self.assertTrue(all(p.is_file() for p in assets))
+            self.assertEqual((output / release.OUTPUT.name).read_bytes(), release.OUTPUT.read_bytes())
 
     def test_rejects_mismatched_and_malformed_tags(self):
         with TemporaryDirectory() as folder:
@@ -74,3 +76,20 @@ class ReleaseTests(TestCase):
                 with self.assertRaisesRegex(ValueError, "QGIS ZIP does not match"):
                     release.prepare(root / "assets", self.tag)
             self.assertFalse((root / "assets" / "SHA256SUMS.txt").exists())
+
+    def test_accepts_equivalent_zip_with_different_container_metadata(self):
+        def repack(data):
+            result = BytesIO()
+            with ZipFile(BytesIO(data)) as original, ZipFile(result, "w") as changed:
+                for name in reversed(original.namelist()):
+                    content = original.read(name)
+                    changed.writestr(name, repack(content) if name.endswith(".cuix") else content)
+            return result.getvalue()
+
+        tracked = release.OUTPUT.read_bytes()
+        alternative = repack(tracked)
+        self.assertNotEqual(alternative, tracked)
+        with TemporaryDirectory() as folder, patch.object(release, "build_cad", return_value=alternative):
+            output = Path(folder) / "assets"
+            release.prepare(output, self.tag)
+            self.assertEqual((output / release.OUTPUT.name).read_bytes(), tracked)

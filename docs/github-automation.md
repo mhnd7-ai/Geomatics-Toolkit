@@ -17,7 +17,7 @@ For every PR, the release workflow builds assets and verifies checksums without 
 3. The tag workflow rebuilds and checks both packages, runs the reusable full test and security workflows, then creates a draft GitHub Release with the ZIP assets, SHA256SUMS.txt and release notes from the metadata plus GitHub-generated changes. Failures block draft creation. Existing releases are not overwritten.
 4. Review the draft, checksums, release notes and desktop QA evidence manually before publishing it on GitHub.
 
-The AutoCAD ZIP is the separately versioned **unsigned review bundle**, not a signed installer or proof of AutoCAD 2027 runtime testing. QGIS plugin repository submission and Autodesk Marketplace publication remain manual; this workflow has no store credentials. Release tag creation and release publication are maintainer actions.
+AutoCAD packaging rebuilds and compares each member (including nested CUIX members) with the checked-in review package, then stages the exact checked-in ZIP bytes rather than depending on operating-system-specific ZIP metadata. The AutoCAD ZIP is the separately versioned **unsigned review bundle**, not a signed installer or proof of AutoCAD 2027 runtime testing. QGIS plugin repository submission and Autodesk Marketplace publication remain manual; this workflow has no store credentials. Release tag creation and release publication are maintainer actions.
 
 To rehearse packaging locally (without any publishing or credentials), run:
 
