@@ -1,0 +1,50 @@
+# Geomatics Automation Engine
+
+**نقطة البداية** دُمجت أتمتة GitHub في [طلب الدمج 25](https://github.com/mhnd7-ai/Geomatics-Toolkit/pull/25). الخطوة المقترحة التالية هي محرك Python يشغّل مقارنة رفعتين ويُنتج تقريرًا بنفس نتائج الأدوات الحالية. واجهة QGIS وربط AutoCAD مرحلتان لاحقتان.
+
+This plan covers workflow automation. See the [community roadmap](docs/community-roadmap.md) for broader project priorities and [AGENTS.md](AGENTS.md) for development and test instructions.
+
+## 1. GitHub automation — merged
+
+[PR #25](https://github.com/mhnd7-ai/Geomatics-Toolkit/pull/25) added scheduled tests, coverage, dependency updates, security reports, a runtime SBOM and release staging with checksums. A matching tag triggers checks before draft creation. See the [release procedure](docs/github-automation.md). Store submissions and final publication remain manual.
+
+## 2. Python workflow engine — next proposed milestone
+
+**First PR.** Build one end-to-end workflow using the existing repeat-survey example. Keep it runnable with ordinary Python 3.10 and 3.12. Defer host UI, background scheduling and drawing changes to later milestones.
+
+1. Define a versioned JSON document with ordered steps, unique IDs, registered operation names, typed parameters and explicit references to earlier outputs. Keep the registry independent of QGIS and AutoCAD. Reject unknown operations, duplicate IDs, unsupported versions, missing inputs and forward references before execution. Treat JSON as data and never evaluate supplied code.
+2. Implement a sequential runner with a cancellation check between steps. Record step ID, status, duration, counts and safe error messages. Mark dependent work skipped after failure. Preserve input files and remove incomplete output.
+3. Use `survey_tools/repeat_survey.py` for comparison and `compare_surveys.py` as the CSV compatibility reference. Match point numbers on a common metre grid with explicit horizontal and vertical tolerances. Retain the existing inclusive thresholds and four statuses.
+4. Save and reload a sample workflow plus a short bilingual walkthrough. Use root-level `test_*.py` files so ordinary unittest discovery runs the new tests.
+
+### Acceptance checks for the first PR
+
+- [ ] A clean Python environment can run the sample without QGIS, Qt or AutoCAD.
+- [ ] Saving and reloading preserves step order, parameters and output references.
+- [ ] A synthetic fixture exercises `within`, `review`, `new` and `missing`. Compare the report against the existing calculation, including equality at the tolerance boundary.
+- [ ] Invalid configuration creates no output. A failed or cancelled run leaves no partial report and preserves pre-existing files.
+- [ ] Tests exercise cancellation, a failing step and skipped dependents. Report the commands and CI results in the PR.
+
+## 3. QGIS integration — proposed
+
+Expose host operations through Processing and a bilingual workflow editor. Start with a single reusable service-analysis workflow.
+
+- Feed `count_services` into `indicators` in `survey_tools/community.py`. Run against `examples/neighborhood_services.gpkg` and persist the resulting layer to a new GeoPackage.
+- Compare each neighborhood with the two manual operations. Preserve neighborhoods without services and the existing NULL behavior for missing or zero population. Flag ambiguous boundary points for review.
+- Add folder processing, per-file results, progress and cancellation. Test repeated filenames, Arabic paths, invalid CRS and preservation of originals.
+- Add Atlas export explicitly. The existing [layout exporter](qgis/export_layouts.py) skips Atlas layouts. Verify page count, feature filtering and readable PDFs in the installed plugin.
+
+## 4. AutoCAD integration — proposed
+
+Separate selection prompts from reusable calculations in AutoLISP. Pilot a parcel workflow that measures selected boundaries and exports a report. Add multi-drawing processing after verifying cancellation and undo on disposable copies.
+
+- Validate the two demo rectangles against 7,200 square drawing units and 460 units of perimeter. Record skipped or invalid geometry.
+- Test the actual bundle in AutoCAD 2027 on Windows, including ribbon, F1 and restart. Retain static packaging tests and document manual evidence separately.
+
+## 5. Scheduling and interoperability — proposed
+
+Add local scheduling, monitored folders and a documented QGIS–CAD exchange format. Include CRS, units, axis order, point IDs and elevation metadata. Demonstrate a round trip with synthetic data, duplicate-event handling and recovery after an interrupted export.
+
+## Maintaining this plan
+
+Link merged PRs and test evidence when completing a milestone. Choose version numbers and release dates when scope is confirmed. The phases above describe proposed work beyond phase 1.
