@@ -22,6 +22,7 @@ def probe():
             registry = QgsApplication.processingRegistry()
             algorithm_id = "surveytools:neighborhood_services"
             assert registry.algorithmById(algorithm_id)
+            assert registry.algorithmById("surveytools:workflow")
             plugin = utils.plugins["survey_tools"]
             assert Path(sys.modules["survey_tools"].__file__).resolve().parent == Path(os.environ["QA_PLUGIN"]).resolve()
             print("Loaded package from", sys.modules["survey_tools"].__file__, file=log)
@@ -82,6 +83,7 @@ def probe():
             assert result.wasSuccessful()
             assert utils.unloadPlugin("survey_tools")
             assert not registry.algorithmById(algorithm_id)
+            assert not registry.algorithmById("surveytools:workflow")
             print("Unloaded plugin. PASSED", file=log)
         except BaseException:
             traceback.print_exc(file=log)

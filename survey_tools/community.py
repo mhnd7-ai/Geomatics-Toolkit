@@ -24,19 +24,19 @@ def check_new_fields(layer, names, t):
             raise ValueError(t("Output field already exists: ", "حقل النتيجة موجود بالفعل: ") + name)
 
 
-def count_services(layer, points, t):
+def count_services(layer, points, t, run=processing.run):
     check_neighborhoods(layer, t)
     if points is None or points.geometryType() != Qgis.GeometryType.Point or not points.crs().isValid():
         raise ValueError(t("Choose service points with a defined CRS.", "اختر نقاط الخدمات بنظام إحداثيات محدد."))
     check_new_fields(layer, ["service_count"], t)
-    result = processing.run("native:countpointsinpolygon", {
+    result = run("native:countpointsinpolygon", {
         "POLYGONS": layer, "POINTS": points, "FIELD": "service_count", "OUTPUT": "memory:"
     })["OUTPUT"]
     result.setName(layer.name() + " — " + t("Service counts", "عدد الخدمات"))
     return result
 
 
-def indicators(layer, population, count, t):
+def indicators(layer, population, count, t, context=None, check=lambda: None):
     check_neighborhoods(layer, t)
     names = ["area_km2", "pop_km2", "svc_10k"]
     check_new_fields(layer, names, t)
@@ -47,7 +47,7 @@ def indicators(layer, population, count, t):
     if population == count:
         raise ValueError(t("Choose two different fields.", "اختر حقلين مختلفين."))
     measure = QgsDistanceArea()
-    measure.setSourceCrs(layer.crs(), QgsProject.instance().transformContext())
+    measure.setSourceCrs(layer.crs(), context if context is not None else QgsProject.instance().transformContext())
     measure.setEllipsoid("WGS84")
     result = layer.materialize(QgsFeatureRequest())
     result.setName(layer.name() + " — " + t("Indicators", "المؤشرات"))
@@ -56,6 +56,7 @@ def indicators(layer, population, count, t):
             if not result.addAttribute(QgsField(name, QVariant.Double)):
                 raise RuntimeError(name)
         for feature in result.getFeatures():
+            check()
             geom = feature.geometry()
             if geom.isEmpty() or not geom.isGeosValid():
                 raise ValueError(t("Invalid neighborhood geometry", "حدود الحي غير صالحة") + f" (FID {feature.id()})")

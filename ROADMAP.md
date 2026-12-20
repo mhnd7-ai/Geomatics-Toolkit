@@ -1,6 +1,6 @@
 # Geomatics Automation Engine
 
-دُمج محرك المقارنة في [طلب الدمج 35](https://github.com/mhnd7-ai/Geomatics-Toolkit/pull/35). المرحلة التالية هي دمج أدوات QGIS، بدءًا بتحليل خدمات الأحياء.
+دُمج محرك المقارنة في [طلب الدمج 35](https://github.com/mhnd7-ai/Geomatics-Toolkit/pull/35). اتنشر تحليل خدمات الأحياء في 1.5.0. التكامل مع المحرك وتشغيل الدفعات قيد المراجعة.
 
 This plan covers workflow automation. See the [community roadmap](docs/community-roadmap.md) for broader project priorities and [AGENTS.md](AGENTS.md) for development and test instructions.
 
@@ -29,9 +29,13 @@ This plan covers workflow automation. See the [community roadmap](docs/community
 - [x] Invalid configuration creates no output. A failed or cancelled run leaves no partial report and preserves pre-existing files.
 - [x] Tests exercise cancellation, a failing step and skipped dependents. Report the commands and CI results in the PR.
 
-## 3. QGIS integration — proposed
+## 3. QGIS integration — in review
 
-Expose host operations through Processing and a bilingual workflow editor. Start with a single reusable service-analysis workflow.
+- Released in [#36](https://github.com/mhnd7-ai/Geomatics-Toolkit/pull/36): neighborhood analysis, boundary flags and GeoPackage output.
+- Candidate 1.6.0: shared registry, [bilingual JSON editor, batch workflows and background tasks](docs/batch.md). See [QA](docs/qa/phase3/README.md).
+- Open: laptop acceptance, Atlas and long-duration reliability checks.
+
+Original acceptance goals follow.
 
 - Feed `count_services` into `indicators` in `survey_tools/community.py`. Run against `examples/neighborhood_services.gpkg` and persist the resulting layer to a new GeoPackage.
 - Compare each neighborhood with the two manual operations. Preserve neighborhoods without services and the existing NULL behavior for missing or zero population. Flag ambiguous boundary points for review.

@@ -22,7 +22,7 @@ AutoCAD packaging rebuilds and compares each member (including nested CUIX membe
 To rehearse packaging locally (without any publishing or credentials), run:
 
 ```sh
-python -m scripts.prepare_release --tag v1.4.3 --output /tmp/geomatics-release
+python -m scripts.prepare_release --tag v1.6.0 --output /tmp/geomatics-release
 cd /tmp/geomatics-release
 sha256sum -c SHA256SUMS.txt
 ```

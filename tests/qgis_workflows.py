@@ -1,6 +1,7 @@
 """Integration tests for the plugin dialog and native QGIS processing provider."""
 import os
 import csv
+import json
 import subprocess
 import struct
 import sys
@@ -75,6 +76,174 @@ class DialogTests(unittest.TestCase):
     def tearDown(self):
         self.iface.canvas.setLayers([])
         self.project.removeAllMapLayers()
+        self.dialog.deleteLater()
+        self.iface.canvas.deleteLater()
+        self.iface.window.deleteLater()
+
+    def automation_provider(self):
+        from survey_tools.service_workflow import SurveyProvider
+        registry = QgsApplication.processingRegistry()
+        if not registry.providerById("surveytools"):
+            provider = SurveyProvider()
+            self.assertTrue(registry.addProvider(provider))
+            self.addCleanup(registry.removeProvider, provider)
+        return registry.algorithmById("surveytools:workflow")
+
+    def workflow(self, name, **params):
+        import processing
+        from qgis.core import QgsProcessingException
+        self.automation_provider()
+        target = self.directory / name
+        target.mkdir()
+        result = processing.run("surveytools:workflow", {
+            "WORKFLOW": str(ROOT / "examples" / (name + ".json")), "OUTPUT": str(target), **params})
+        report = json.loads(Path(result["REPORT"]).read_text(encoding="utf8"))
+        self.assertEqual(report["summary"]["failed"], 0)
+        with self.assertRaises(QgsProcessingException):
+            processing.run("surveytools:workflow", {
+                "WORKFLOW": str(ROOT / "examples" / (name + ".json")), "OUTPUT": str(target), **params})
+        return target, report
+
+    def test_projected_point_report(self):
+        import processing
+        self.automation_provider()
+        target, report = self.workflow("points")
+        self.assertEqual(report["summary"]["success"], 1)
+        document = json.loads((ROOT / "examples/points.json").read_text())
+        document["steps"][-1]["operation"] = "export_csv"
+        document["steps"][-1]["params"]["destination"] = "xyz.csv"
+        path = self.directory / "xyz.json"
+        path.write_text(json.dumps(document))
+        source = self.directory / "survey_points.csv"
+        source.write_bytes((ROOT / "examples/survey_points.csv").read_bytes())
+        processing.run("surveytools:workflow", {"WORKFLOW": str(path), "OUTPUT": str(self.directory)})
+        with (self.directory / "xyz.csv").open() as stream:
+            row = next(csv.DictReader(stream))
+        self.assertEqual(row["point_number"], "101")
+        self.assertAlmostEqual(float(row["x"]), 29.907222957, places=7)
+        self.assertAlmostEqual(float(row["y"]), 31.205325519, places=7)
+        self.assertEqual(float(row["z"]), 12.75)
+
+    def test_json_services(self):
+        target, report = self.workflow("services")
+        layer = QgsVectorLayer(str(target / "districts.gpkg"), "districts", "ogr")
+        self.project.addMapLayer(layer)
+        self.assertEqual(layer.featureCount(), 4)
+        with (target / "districts.csv").open(encoding="utf8") as stream:
+            rows = {r["district"]: r for r in csv.DictReader(stream)}
+        self.assertEqual(rows["C"]["population"], "")
+        self.assertEqual(float(rows["D"]["population"]), 0)
+        for feature in layer.getFeatures():
+            row = rows[feature["district"]]
+            self.assertEqual(float(row["service_count"]), feature["service_count"])
+            self.assertAlmostEqual(feature["area_m2"], feature["area_km2"] * 1e6, places=5)
+        self.assertNotIn("area_m2", rows["A"])
+
+    def test_json_repeat(self):
+        target, report = self.workflow("repeat_survey")
+        self.assertEqual(report["files"][0]["steps"][0]["counts"],
+                         dict(within=1, review=1, new=1, missing=1))
+        with (target / "repeat_report.csv").open() as stream:
+            self.assertEqual([r["status"] for r in csv.DictReader(stream)], ["within", "review", "missing", "new"])
+
+    def test_json_batches(self):
+        target, report = self.workflow("batch_xy", FOLDER=str(ROOT / "examples/batch"))
+        self.assertEqual(report["summary"]["success"], 2)
+        self.assertEqual(report["files"][1]["steps"][1]["counts"]["issues"], 1)
+        with (target / "غرب_checked.csv").open() as stream:
+            self.assertEqual(next(csv.DictReader(stream)), dict(id="01", x="30.1", y="30.1"))
+        target, report = self.workflow("batch_lengths", FILES=[str(ROOT / "examples/qgis_field_practice.gpkg")])
+        with (target / "qgis_field_practice_lengths.csv").open() as stream:
+            self.assertGreater(float(next(csv.DictReader(stream))["length_m"]), 0)
+
+    def test_editor_cancellation(self):
+        from survey_tools.workflow_dialog import WorkflowDialog
+        from qgis.PyQt.QtCore import QEventLoop
+        self.automation_provider()
+        dialog = WorkflowDialog(None)
+        self.addCleanup(dialog.deleteLater)
+        with patch("survey_tools.workflow_dialog.QFileDialog.getOpenFileName",
+                   return_value=(str(ROOT / "examples/batch_xy.json"), "")):
+            dialog.open_file()
+        copy = self.directory / "تجربة.json"
+        with patch("survey_tools.workflow_dialog.QFileDialog.getSaveFileName",
+                   return_value=(str(copy), "")):
+            dialog.save()
+        self.assertTrue(copy.is_file())
+        dialog.output = str(self.directory)
+        source = self.directory / "sample.csv"
+        source.write_text("id,x,y\n" + "a,1,2\n" * 50000)
+        dialog.files = [str(source)]
+        dialog.start()
+        loop = QEventLoop()
+        dialog.task.executed.connect(loop.quit)
+        dialog.feedback.detail.connect(dialog.stop, Qt.QueuedConnection)
+        timer = QTimer()
+        timer.timeout.connect(loop.quit)
+        timer.start(20000)
+        loop.exec_()
+        timer.stop()
+        self.assertIsNone(dialog.task)
+        self.assertIn("Cancelled", dialog.status.text())
+        self.assertFalse((self.directory / "sample_checked.csv").exists())
+        report = json.loads((self.directory / "workflow-report.json").read_text())
+        self.assertEqual(report["summary"]["cancelled"], 1)
+        self.assertTrue(dialog.settings.isEnabled())
+
+    def test_json_bad_crs_and_package(self):
+        import processing
+        from qgis.core import QgsProcessingException
+        self.automation_provider()
+        path = self.directory / "bad.json"
+        document = json.loads((ROOT / "examples/points.json").read_text())
+        document["steps"][0]["params"]["epsg"] = 4326
+        path.write_text(json.dumps(document))
+        args = dict(WORKFLOW=str(path), OUTPUT=str(self.directory))
+        with self.assertRaises(QgsProcessingException):
+            processing.run("surveytools:workflow", args)
+        self.assertEqual([path], list(self.directory.iterdir()))
+        damaged = self.directory / "invalid.gpkg"
+        damaged.write_bytes(b"not a database")
+        args.update(WORKFLOW=str(ROOT / "examples/batch_lengths.json"), FILES=[str(damaged)])
+        with self.assertRaises(QgsProcessingException):
+            processing.run("surveytools:workflow", args)
+        report = json.loads((self.directory / "workflow-report.json").read_text())
+        self.assertEqual([s["status"] for s in report["files"][0]["steps"]],
+                         ["failed", "skipped", "skipped"])
+        self.assertFalse((self.directory / "invalid_lengths.csv").exists())
+
+    def test_background_editor(self):
+        from survey_tools.workflow_dialog import WorkflowDialog
+        from qgis.PyQt.QtCore import QEventLoop
+        self.assertTrue(self.automation_provider())
+        dialog = WorkflowDialog(None)
+        self.addCleanup(dialog.deleteLater)
+        for language, direction in ((1, Qt.RightToLeft), (0, Qt.LeftToRight)):
+            dialog.language.setCurrentIndex(language)
+            self.assertEqual(dialog.layoutDirection(), direction)
+        path = str(ROOT / "examples/points.json")
+        with patch("survey_tools.workflow_dialog.QFileDialog.getOpenFileName", return_value=(path, "")):
+            dialog.open_file()
+        self.assertEqual(dialog.path, path)
+        dialog.output = str(self.directory)
+        dialog.start()
+        task = dialog.task
+        dialog.start()
+        self.assertIs(dialog.task, task)
+        loop = QEventLoop()
+        task.executed.connect(loop.quit)
+        timer = QTimer()
+        timer.timeout.connect(loop.quit)
+        timer.start(20000)
+        loop.exec_()
+        timer.stop()
+        self.assertIsNone(dialog.task)
+        self.assertIn("Completed", dialog.status.text())
+        self.assertEqual(dialog.bar.value(), 100)
+        layer = self.project.addMapLayer(QgsVectorLayer(str(self.directory / "points.gpkg"), "points", "ogr"))
+        self.assertEqual(layer.crs().authid(), "EPSG:4326")
+        self.assertEqual({f["point_number"]: f.geometry().constGet().z() for f in layer.getFeatures()},
+                         {101: 12.75, 102: 13.15, 103: -0.25})
 
     def run_services(self, areas, points, path, feedback=None):
         import processing

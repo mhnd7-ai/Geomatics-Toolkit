@@ -1,0 +1,362 @@
+"""Run version 1 survey workflows with python -m scripts.workflow FILE.json."""
+
+import argparse
+import json
+import os
+import re
+import sys
+from collections import Counter
+from collections.abc import Callable
+from contextlib import contextmanager
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from time import perf_counter
+
+from .repeat_survey import compare_points, write_report
+
+
+class Cancelled(Exception):
+    """Cooperative stop requested before publishing an output."""
+
+
+def check_stop(cancelled):
+    if cancelled():
+        raise Cancelled()
+
+
+@contextmanager
+def _new_file(path):
+    """Publish only closed, complete files. A concurrent creator wins."""
+    stream = NamedTemporaryFile(
+        mode="w", encoding="utf-8", newline="", dir=path.parent, delete=False
+    )
+    try:
+        with stream:
+            yield stream
+        os.link(stream.name, path)
+    finally:
+        Path(stream.name).unlink(missing_ok=True)
+
+
+def _compare(
+    reference, observed, horizontal_m, vertical_m, epsg, vertical_datum, check
+):
+    # The two files share the validated declaration. CSV has no CRS metadata.
+    rows = list(
+        compare_points(reference, observed, horizontal_m, vertical_m, check=check)
+    )
+    return {"rows": rows}, dict(Counter(status for _, status, _ in rows))
+
+
+def _write_csv(rows, destination, check):
+    def checked():
+        for row in rows:
+            check()
+            yield row
+
+    with _new_file(destination) as output:
+        write_report(output, checked())
+        check()
+    return {}, {"written": len(rows)}
+
+
+@dataclass(frozen=True)
+class Operation:
+    execute: Callable
+    parameters: dict[str, str]
+    outputs: tuple[str, ...]
+
+
+OPERATIONS = {
+    "compare": Operation(
+        _compare,
+        {
+            "reference": "input",
+            "observed": "input",
+            "horizontal_m": "tolerance",
+            "vertical_m": "tolerance",
+            "epsg": "grid",
+            "vertical_datum": "datum",
+        },
+        ("rows",),
+    ),
+    "write_csv": Operation(
+        _write_csv, {"rows": "rows", "destination": "destination"}, ()
+    ),
+}
+
+
+def _check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def _keys(value, expected):
+    _check(
+        isinstance(value, dict) and set(value) == set(expected),
+        "Invalid or missing fields",
+    )
+
+
+@dataclass(frozen=True)
+class OutputRef:
+    step: str
+    output: str
+
+
+def validate_crs(code, grid):
+    from pyproj import CRS
+    from pyproj.exceptions import CRSError
+
+    try:
+        crs = CRS.from_epsg(code)
+    except CRSError:
+        raise ValueError("Unknown EPSG code") from None
+    if grid:
+        _check(
+            crs.is_projected
+            and len(crs.axis_info) >= 2
+            and all(axis.unit_name == "metre" for axis in crs.axis_info[:2]),
+            "Expected a projected metre grid",
+        )
+
+
+@dataclass
+class Paths:
+    root: Path
+    output: Path
+    dataset: Path | None = None
+
+
+def _parameter(kind, value, paths, earlier, destinations, crs_check):
+    if kind in ("rows", "layer"):
+        _keys(value, ("step", "output"))
+        source = value["step"]
+        _check(
+            isinstance(source, str)
+            and source in earlier
+            and value["output"] == kind
+            and kind in earlier[source],
+            "Expected a compatible earlier output",
+        )
+        return OutputRef(source, kind)
+    if kind == "tolerance":
+        _check(
+            type(value) in (int, float) and 0 <= value <= sys.float_info.max,
+            "Expected a finite nonnegative tolerance in metres",
+        )
+    elif kind in ("grid", "crs"):
+        _check(type(value) is int and 0 < value <= 999999, "Expected an EPSG code")
+        crs_check(value, kind == "grid")
+    elif kind in ("datum", "field"):
+        _check(
+            isinstance(value, str)
+            and value.strip()
+            and not set(value).intersection("|\0\r\n"),
+            "Expected a field, layer or datum name",
+        )
+    elif kind in ("input", "csv", "gpkg", "destination", "package"):
+        _check(
+            isinstance(value, str)
+            and value.strip()
+            and not set(value).intersection("|\0\r\n:"),
+            "Expected a local filename",
+        )
+        output = kind in ("destination", "package")
+        relative = Path(value)
+        _check(
+            not relative.anchor and ".." not in relative.parts,
+            "Expected a relative path",
+        )
+        if value == "$input" and not output:
+            if paths is None:
+                return relative
+            _check(paths.dataset is not None, "Select an input dataset")
+            path = paths.dataset
+        else:
+            if paths and output and paths.dataset:
+                relative = relative.with_name(paths.dataset.stem + "_" + relative.name)
+            path = relative
+            if paths:
+                root = paths.output if output else paths.root
+                path = root / relative
+                _check(
+                    path.resolve().is_relative_to(root), "Path outside workflow folder"
+                )
+        if kind != "input" or value == "$input":
+            extension = ".gpkg" if kind in ("gpkg", "package") else ".csv"
+            _check(path.suffix.lower() == extension, "Unexpected file format")
+        if paths and not output:
+            _check(path.is_file(), "Missing input")
+        if output:
+            if paths:
+                _check(
+                    path.parent.is_dir() and not os.path.lexists(path),
+                    "Expected a new file",
+                )
+            key = str(path.resolve() if paths else path).casefold()
+            _check(key not in destinations, "Duplicate output")
+            destinations.add(key)
+        return path
+    else:
+        raise ValueError("Unknown parameter type")
+    return value
+
+
+def plan(
+    document, paths=None, registry=OPERATIONS, crs_check=validate_crs, destinations=None
+):
+    _keys(document, ("version", "steps"))
+    _check(
+        type(document["version"]) is int and document["version"] == 1,
+        "Unsupported version",
+    )
+    steps = document["steps"]
+    _check(
+        isinstance(steps, list) and 0 < len(steps) <= 256,
+        "Expected 1–256 ordered steps",
+    )
+    earlier, steps_to_run = {}, []
+    if destinations is None:
+        destinations = set()
+    for step in steps:
+        _keys(step, ("id", "operation", "params"))
+        name, key, params = step["id"], step["operation"], step["params"]
+        _check(
+            isinstance(name, str)
+            and re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,63}", name)
+            and name not in earlier,
+            "Invalid or duplicate step ID",
+        )
+        _check(isinstance(key, str) and key in registry, "Unknown operation")
+        operation = registry[key]
+        _keys(params, operation.parameters)
+        arguments = {
+            k: _parameter(kind, params[k], paths, earlier, destinations, crs_check)
+            for k, kind in operation.parameters.items()
+        }
+        steps_to_run.append((name, operation, arguments))
+        earlier[name] = operation.outputs
+    return steps_to_run
+
+
+def _unique_fields(pairs):
+    fields = dict(pairs)
+    _check(len(fields) == len(pairs), "Duplicate JSON field")
+    return fields
+
+
+def parse_workflow(text, **options):
+    _check(len(text) <= 1_048_576, "Workflow too large")
+    try:
+        document = json.loads(text, object_pairs_hook=_unique_fields)
+    except RecursionError:
+        raise ValueError("Workflow nesting too deep") from None
+    plan(document, **options)
+    return document
+
+
+def load_workflow(path, **options):
+    with Path(path).open(encoding="utf-8-sig") as stream:
+        return parse_workflow(stream.read(1_048_577), **options)
+
+
+def save_workflow(document, path, **options):
+    path = Path(path)
+    plan(document, **options)
+    with _new_file(path) as stream:
+        json.dump(document, stream, ensure_ascii=False, allow_nan=False, indent=2)
+
+
+@dataclass
+class StepResult:
+    id: str
+    status: str
+    duration_s: float = 0.0
+    counts: dict = field(default_factory=dict)
+    error: str = ""
+
+
+def run_workflow(document, directory, cancelled=lambda: False, **options):
+    """Preflight the entire document, then execute in order without logging point data."""
+    root = Path(directory).resolve()
+    return execute(plan(document, Paths(root, root), **options), cancelled)
+
+
+def execute(steps, cancelled, progress=lambda index, name: None, poll=lambda: False):
+    uses = Counter(
+        arg.step
+        for _, _, args in steps
+        for arg in args.values()
+        if isinstance(arg, OutputRef)
+    )
+    outputs, results = {}, []
+    stopped = False
+    for index, (name, operation, params) in enumerate(steps):
+        arguments = params.copy()
+        progress(index, name)
+        result = StepResult(name, "skipped")
+        results.append(result)
+        if stopped:
+            continue
+        if cancelled():
+            result.status = "cancelled"
+            stopped = True
+            continue
+        references = {k: v for k, v in arguments.items() if isinstance(v, OutputRef)}
+        if any(ref.step not in outputs for ref in references.values()):
+            result.error = "Required step failed"
+            continue
+        for key, ref in references.items():
+            arguments[key] = outputs[ref.step][ref.output]
+            uses[ref.step] -= 1
+            if not uses[ref.step]:
+                del outputs[ref.step]
+        started = perf_counter()
+        try:
+            values, result.counts = operation.execute(
+                **arguments, check=lambda: check_stop(poll)
+            )
+            if uses[name]:
+                outputs[name] = values
+            del values
+            result.status = "success"
+        except Cancelled:
+            result.status = "cancelled"
+            stopped = True
+        except Exception as exc:
+            if poll():
+                result.status = "cancelled"
+                stopped = True
+                continue
+            # Host and parser exceptions may contain paths, IDs or coordinates.
+            result.status = "failed"
+            result.error = (
+                "File access or publication failed"
+                if isinstance(exc, OSError)
+                else "Invalid survey data"
+                if isinstance(exc, ValueError)
+                else "Operation failed"
+            )
+        finally:
+            result.duration_s = perf_counter() - started
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("workflow", type=Path)
+    path = parser.parse_args().workflow
+    try:
+        results = run_workflow(load_workflow(path), path.parent)
+    except (OSError, ValueError, RuntimeError):
+        parser.exit(
+            2, "Check workflow JSON, inputs, metre grid and unused output paths.\n"
+        )
+    print(json.dumps([asdict(result) for result in results]))
+    return int(any(result.status != "success" for result in results))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

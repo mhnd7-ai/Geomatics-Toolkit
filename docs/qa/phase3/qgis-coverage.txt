@@ -1,0 +1,22 @@
+Name                                 Stmts   Miss  Cover   Missing
+------------------------------------------------------------------
+survey_tools/__init__.py                 3      2    33%   2-3
+survey_tools/automation.py             126     11    91%   35, 45, 51, 99, 123, 128, 144, 170, 176, 183, 197
+survey_tools/batch.py                   77     11    86%   17, 26, 30, 42, 44, 68, 80, 102, 111-116
+survey_tools/community.py               58      8    86%   18, 24, 46, 48, 57, 62, 65, 77
+survey_tools/field_geometry.py         100     10    90%   48, 56, 64, 80, 95, 109-111, 121, 140, 147
+survey_tools/field_tools.py            131     13    90%   43-45, 48-50, 70, 74, 96, 161, 164-166
+survey_tools/operations.py             130     14    89%   30, 41, 56, 58, 65, 73, 84, 86, 100, 112, 117, 119, 128, 153
+survey_tools/plugin.py                 220     44    80%   32, 35-37, 40-46, 49-53, 56-70, 73-74, 110, 206-213, 229, 243, 251
+survey_tools/point_import.py            32      7    78%   27, 32, 42, 56-58, 60
+survey_tools/repeat_survey.py           30      1    97%   12
+survey_tools/resection.py               39      6    85%   11, 22, 28, 36, 45, 51
+survey_tools/service_workflow.py       102      9    91%   35, 49, 54, 63, 66, 120, 123-124, 134
+survey_tools/survey_dialogs.py         111      8    93%   45, 49, 59, 87, 131, 135, 139-140
+survey_tools/survey_records.py          62     15    76%   20, 32, 34, 40, 43, 46, 48, 55, 57, 60-61, 63, 69, 72, 75
+survey_tools/traverse.py                41      4    90%   8, 11, 14, 25
+survey_tools/workflow.py               214     34    84%   25, 92, 109-117, 203, 254-255, 283-284, 302, 304-306, 326-327, 330-332, 348-358, 362
+survey_tools/workflow_algorithm.py      44      2    95%   31, 85
+survey_tools/workflow_dialog.py        155     25    84%   34, 124-126, 139-145, 151-156, 159-162, 165-166, 169-170, 176-182, 221-224, 233
+------------------------------------------------------------------
+TOTAL                                 1675    224    87%

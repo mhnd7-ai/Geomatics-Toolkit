@@ -1,24 +1,27 @@
 """Compare observations by point number on a common metre grid."""
 from decimal import Decimal
+import csv
 import math
 
-from .survey_records import read_points
+from .survey_records import iter_points
 
 
-def compare_points(reference, observed, horizontal, vertical):
+def compare_points(reference, observed, horizontal, vertical, *, check=None):
     for tolerance in (horizontal, vertical):
         if not math.isfinite(tolerance) or tolerance < 0:
             raise ValueError("Tolerances must be finite and nonnegative (metres)")
     horizontal_limit = Decimal(str(horizontal))
     vertical_limit = Decimal(str(vertical))
-    baseline = {p.number: p for p in read_points(reference)}
-    latest = {p.number: p for p in read_points(observed)}
+    baseline = {p.number: p for p in iter_points(reference, check=check)}
+    latest = {p.number: p for p in iter_points(observed, check=check)}
     for number in sorted(baseline.keys() | latest.keys()):
-        if number not in baseline or number not in latest:
-            status = "new" if number in latest else "missing"
-            yield latest.get(number, baseline.get(number)), status, (None,) * 4
+        if check:
+            check()
+        old, new = baseline.pop(number, None), latest.pop(number, None)
+        if old is None or new is None:
+            status = "new" if new is not None else "missing"
+            yield new or old, status, (None,) * 4
             continue
-        old, new = baseline[number], latest[number]
         # Decimal subtraction keeps inclusive decimal tolerances stable at large eastings.
         de, dn, dz = (Decimal(str(b)) - Decimal(str(a)) for a, b in (
             (old.easting, new.easting), (old.northing, new.northing),
@@ -28,3 +31,9 @@ def compare_points(reference, observed, horizontal, vertical):
         status = "review" if squared_shift > horizontal_limit * horizontal_limit or abs(dz) > vertical_limit else "within"
         yield new, status, tuple(map(float, (de, dn, dz, shift)))
 
+
+def write_report(output, rows):
+    writer = csv.writer(output)
+    writer.writerow(["point_number", "status", "delta_e_m", "delta_n_m", "delta_z_m", "horizontal_m"])
+    for point, status, changes in rows:
+        writer.writerow([point.number, status, *changes])

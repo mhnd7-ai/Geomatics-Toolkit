@@ -1,0 +1,240 @@
+"""Modeless workflow editor. Only queued signals cross the task/UI boundary."""
+
+import json
+
+from qgis.core import (
+    QgsApplication,
+    QgsProcessingAlgRunnerTask,
+    QgsProcessingContext,
+    QgsProcessingFeedback,
+)
+from qgis.PyQt.QtCore import Qt, pyqtSignal
+from qgis.PyQt.QtWidgets import (
+    QCheckBox,
+    QComboBox,
+    QDialog,
+    QFileDialog,
+    QHBoxLayout,
+    QLabel,
+    QPlainTextEdit,
+    QProgressBar,
+    QPushButton,
+    QVBoxLayout,
+    QWidget,
+)
+
+from .automation import Host, crs_check
+from .workflow import load_workflow, parse_workflow, save_workflow
+
+
+class TaskFeedback(QgsProcessingFeedback):
+    detail = pyqtSignal(str)
+
+    def setProgressText(self, text):
+        self.detail.emit(text)
+
+
+class WorkflowDialog(QDialog):
+    task = None
+
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.resize(640, 540)
+        self.options = dict(registry=Host(None, None).registry(), crs_check=crs_check)
+        self.files = []
+        self.folder = self.output = self.path = ""
+        self.buttons = []
+        layout = QVBoxLayout(self)
+        self.language = QComboBox()
+        self.language.addItems(["English", "العربية"])
+        layout.addWidget(self.language)
+        self.settings = QWidget()
+        layout.addWidget(self.settings)
+        form = QVBoxLayout(self.settings)
+        for group in (
+            [
+                ("Open JSON", "فتح ملف", self.open_file),
+                ("Save as", "حفظ باسم", self.save),
+            ],
+            [
+                ("Files", "ملفات", self.choose_files),
+                ("Folder", "مجلد", self.choose_folder),
+                ("Clear batch", "مسح الاختيار", self.clear),
+                ("Output folder", "مجلد النتائج", self.choose_output),
+            ],
+        ):
+            row = QHBoxLayout()
+            form.addLayout(row)
+            for en, ar, callback in group:
+                button = QPushButton()
+                button.clicked.connect(callback)
+                row.addWidget(button)
+                self.buttons.append((button, en, ar))
+        self.selection = QLabel()
+        self.selection.setTextFormat(Qt.PlainText)
+        self.selection.setWordWrap(True)
+        form.addWidget(self.selection)
+        self.editor = QPlainTextEdit()
+        self.editor.setLayoutDirection(Qt.LeftToRight)
+        form.addWidget(self.editor)
+        self.keep = QCheckBox()
+        self.keep.setChecked(True)
+        form.addWidget(self.keep)
+        self.run = QPushButton()
+        self.run.clicked.connect(self.start)
+        form.addWidget(self.run)
+        self.bar = QProgressBar()
+        self.status = QLabel()
+        self.status.setTextFormat(Qt.PlainText)
+        self.status.setWordWrap(True)
+        self.cancel = QPushButton()
+        self.cancel.setEnabled(False)
+        self.cancel.clicked.connect(self.stop)
+        for widget in (self.bar, self.status, self.cancel):
+            layout.addWidget(widget)
+        self.language.currentIndexChanged.connect(self.translate)
+        self.translate()
+
+    def t(self, en, ar):
+        return ar if self.language.currentIndex() else en
+
+    def translate(self):
+        self.setLayoutDirection(self.t(Qt.LeftToRight, Qt.RightToLeft))
+        self.setWindowTitle(self.t("Automation workflows", "أتمتة سير العمل"))
+        for button, en, ar in self.buttons:
+            button.setText(self.t(en, ar))
+        self.keep.setText(self.t("Continue after a file fails", "متابعة بعد فشل ملف"))
+        self.run.setText(self.t("Run saved workflow", "تشغيل الملف المحفوظ"))
+        self.cancel.setText(self.t("Cancel", "إلغاء"))
+        self.refresh()
+
+    def refresh(self):
+        inputs = self.folder or self.t(
+            f"{len(self.files)} files", f"{len(self.files)} ملفات"
+        )
+        self.selection.setText(f"{self.path}\n{inputs} → {self.output}")
+
+    def open_file(self):
+        path, _ = QFileDialog.getOpenFileName(
+            self, self.windowTitle(), "", "JSON (*.json)"
+        )
+        if path:
+            try:
+                document = load_workflow(path, **self.options)
+            except (ValueError, OSError):
+                self.status.setText(self.t("Invalid workflow", "ملف غير صالح"))
+                return
+            self.editor.setPlainText(json.dumps(document, ensure_ascii=False, indent=2))
+            self.path = path
+            self.refresh()
+
+    def save(self):
+        path, _ = QFileDialog.getSaveFileName(
+            self, self.windowTitle(), "", "JSON (*.json)"
+        )
+        if path:
+            try:
+                document = parse_workflow(self.editor.toPlainText(), **self.options)
+                save_workflow(document, path, **self.options)
+            except (ValueError, OSError):
+                self.status.setText(
+                    self.t(
+                        "Check JSON and choose a new name", "راجع JSON واختر اسمًا جديدًا"
+                    )
+                )
+                return
+            self.editor.document().setModified(False)
+            self.path = path
+            self.refresh()
+
+    def choose_files(self):
+        files, _ = QFileDialog.getOpenFileNames(
+            self, self.windowTitle(), "", "Data (*.csv *.gpkg)"
+        )
+        if files:
+            self.folder, self.files = "", files
+            self.refresh()
+
+    def choose_folder(self):
+        folder = QFileDialog.getExistingDirectory(self)
+        if folder:
+            self.files, self.folder = [], folder
+            self.refresh()
+
+    def choose_output(self):
+        self.output = QFileDialog.getExistingDirectory(self) or self.output
+        self.refresh()
+
+    def clear(self):
+        self.files, self.folder = [], ""
+        self.refresh()
+
+    def start(self):
+        if self.task:
+            return
+        if not self.path or self.editor.document().isModified() or not self.output:
+            self.status.setText(
+                self.t(
+                    "Save the workflow and choose an output folder",
+                    "احفظ سير العمل واختر مجلد النتائج",
+                )
+            )
+            return
+        algorithm = QgsApplication.processingRegistry().algorithmById(
+            "surveytools:workflow"
+        )
+        self.context = QgsProcessingContext()
+        self.feedback = TaskFeedback(False)
+        params = {
+            "WORKFLOW": self.path,
+            "OUTPUT": self.output,
+            "CONTINUE": self.keep.isChecked(),
+            "FILES": self.files,
+            "FOLDER": self.folder,
+        }
+        self.task = QgsProcessingAlgRunnerTask(
+            algorithm, params, self.context, self.feedback
+        )
+        self.task.executed.connect(self.finished_run)
+        self.feedback.detail.connect(self.detail, Qt.QueuedConnection)
+        self.feedback.progressChanged.connect(self.progress, Qt.QueuedConnection)
+        self.settings.setEnabled(False)
+        self.cancel.setEnabled(True)
+        self.bar.setValue(0)
+        self.status.setText(self.t("Checking inputs…", "جارٍ فحص المدخلات…"))
+        QgsApplication.taskManager().addTask(self.task)
+
+    def detail(self, text):
+        if self.task:
+            self.status.setText(text)
+
+    def progress(self, percent):
+        if self.task:
+            self.bar.setValue(int(percent))
+
+    def stop(self):
+        if self.task:
+            self.task.cancel()
+            self.cancel.setEnabled(False)
+
+    def reject(self):
+        if self.task:
+            self.stop()
+        else:
+            super().reject()
+
+    def finished_run(self, ok, results):
+        if self.feedback.isCanceled():
+            message = self.t("Cancelled", "تم الإلغاء")
+        elif ok:
+            self.bar.setValue(100)
+            message = self.t("Completed", "اكتمل التشغيل")
+        else:
+            message = self.t(
+                "Failed. Check inputs, unused names and output folder.",
+                "فشل التشغيل. راجع المدخلات والأسماء ومجلد النتائج.",
+            )
+        self.status.setText(message + " — workflow-report.json")
+        self.cancel.setEnabled(False)
+        self.settings.setEnabled(True)
+        self.task = self.context = self.feedback = None

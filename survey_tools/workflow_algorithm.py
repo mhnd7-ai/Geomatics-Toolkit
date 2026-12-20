@@ -1,0 +1,140 @@
+"""Processing provider bridge for file-based workflows."""
+
+from pathlib import Path
+
+from qgis.core import (
+    QgsProcessingAlgorithm,
+    QgsProcessingContext,
+    QgsProcessingException,
+    QgsProcessingParameterBoolean,
+    QgsProcessingParameterMultipleLayers,
+    QgsProcessing,
+    QgsProcessingOutputFile,
+    Qgis,
+    QgsProcessingParameterFile,
+    QgsProcessingParameterFolderDestination,
+)
+
+from .automation import Host, crs_check
+from .service_workflow import label
+from .batch import run_batch
+
+
+class WorkflowAlgorithm(QgsProcessingAlgorithm):
+    def name(self):
+        return "workflow"
+
+    def displayName(self):
+        return label("Run JSON workflow", "تشغيل سير عمل JSON")
+
+    def shortHelpString(self):
+        return label(
+            "Use a saved JSON workflow and a fresh output folder. For $input templates, "
+            "select files or a folder. Review workflow-report.json for each step.",
+            "اختر ملف JSON ومجلد نتائج جديد. لقوالب $input اختر ملفات أو مجلدًا. "
+            "راجع تفاصيل الخطوات في workflow-report.json.",
+        )
+
+    def createInstance(self):
+        return WorkflowAlgorithm()
+
+    def initAlgorithm(self, config=None):
+        self.addParameter(
+            QgsProcessingParameterFile(
+                "WORKFLOW", label("Workflow", "سير العمل"), extension="json"
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterMultipleLayers(
+                "FILES",
+                label("Batch files", "ملفات الدفعة"),
+                QgsProcessing.TypeFile,
+                optional=True,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterFile(
+                "FOLDER",
+                label("Or input folder", "أو مجلد المدخلات"),
+                behavior=Qgis.ProcessingFileParameterBehavior.Folder,
+                optional=True,
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterBoolean(
+                "CONTINUE",
+                label("Continue after errors", "متابعة بعد الخطأ"),
+                defaultValue=True,
+            )
+        )
+        self.addOutput(
+            QgsProcessingOutputFile(
+                "REPORT", label("Execution report", "تقرير التنفيذ")
+            )
+        )
+        self.addParameter(
+            QgsProcessingParameterFolderDestination(
+                "OUTPUT", label("Existing output folder", "مجلد النتائج الموجود")
+            )
+        )
+
+    def processAlgorithm(self, parameters, context, feedback):
+        path = Path(self.parameterAsFile(parameters, "WORKFLOW", context)).resolve()
+        destination = self.parameterAsString(parameters, "OUTPUT", context)
+        if not destination:
+            raise QgsProcessingException(
+                label("Select an output folder", "اختر مجلد النتائج")
+            )
+        output = Path(destination).resolve()
+        options = dict(
+            registry=Host(QgsProcessingContext(), feedback).registry(),
+            crs_check=crs_check,
+        )
+        files = [p for p in self.parameterAsFileList(parameters, "FILES", context) if p]
+        folder = self.parameterAsFile(parameters, "FOLDER", context)
+        keep_going = self.parameterAsBool(parameters, "CONTINUE", context)
+
+        def progress(done, total, filename, step):
+            feedback.setProgress(100 * done / total)
+            if filename:
+                feedback.setProgressText(
+                    f"{done}/{total} — {total - done} remaining | متبقي — {filename} — {step}"
+                )
+
+        try:
+            results = run_batch(
+                path,
+                output,
+                files=files,
+                folder=folder,
+                continue_on_error=keep_going,
+                cancelled=feedback.isCanceled,
+                progress=progress,
+                **options,
+            )
+        except (ValueError, OSError, RuntimeError) as exc:
+            raise QgsProcessingException(
+                label(
+                    "Check workflow, files and unused output names",
+                    "راجع سير العمل والملفات وأسماء النتائج",
+                )
+            ) from exc
+        stats = results["summary"]
+        feedback.pushInfo(
+            label(
+                "Files completed, failed, skipped, cancelled",
+                "ملفات مكتملة وفاشلة ومتخطاة وملغاة",
+            )
+            + " = "
+            + ", ".join(
+                str(stats[k]) for k in ("success", "failed", "skipped", "cancelled")
+            )
+        )
+        if results["summary"]["failed"] or results["summary"]["cancelled"]:
+            raise QgsProcessingException(
+                label(
+                    "Incomplete. Check workflow-report.json",
+                    "التشغيل غير مكتمل. راجع workflow-report.json",
+                )
+            )
+        return {"OUTPUT": str(output), "REPORT": str(output / "workflow-report.json")}

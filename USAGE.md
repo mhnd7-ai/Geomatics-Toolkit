@@ -172,3 +172,9 @@ Enable Processing and Survey Tools. Open **Processing Toolbox → Survey Tools �
 The algorithm ID is `surveytools:neighborhood_services`. It runs the existing count and indicator operations in order. The output retains their counts and NULL handling. Filter on `"needs_review" = 1` to check areas touching a service on their boundary or sharing a point with another area. The flag does not reassign services. A zero means no such case was found.
 
 راجع الأحياء اللي فيها `needs_review = 1`. العلامة بتنبهك لنقطة على الحد أو في أكتر من حي، ومش بتغيّر العد تلقائيًا. اختار مجلد محلي بيدعم الروابط الصلبة زي NTFS. الأداة مش بتستبدل ملف موجود.
+
+## Automation and batch execution | تشغيل الدفعات
+
+See the [English and Arabic walkthrough](docs/batch.md). Use **Plugins → Survey Tools → Automation** for a background task, or **surveytools:workflow** in Processing. Start with [points.json](examples/points.json). Keep a separate output folder per run.
+
+اختار الأتمتة من قائمة أدوات المساحة وشغّل [مثال الدفعات](examples/batch_xy.json) على مجلد [البيانات التجريبية](examples/batch). راجع تقرير التنفيذ قبل استخدام النتائج.

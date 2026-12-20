@@ -41,14 +41,33 @@ class SurveyTools:
         self.action = QAction(self.menu, self.iface.mainWindow())
         self.action.triggered.connect(self.open)
         self.iface.addPluginToMenu(self.menu, self.action)
+        self.automation = QAction("Automation | الأتمتة", self.iface.mainWindow())
+        self.automation.triggered.connect(self.open_workflow)
+        self.iface.addPluginToMenu(self.menu, self.automation)
+
+    def open_workflow(self):
+        from .workflow_dialog import WorkflowDialog
+        if not hasattr(self, "editor"):
+            self.editor = WorkflowDialog(self.iface.mainWindow())
+        self.editor.show()
+        self.editor.raise_()
 
     def unload(self):
+        if hasattr(self, "editor"):
+            self.editor.hide()
+            if self.editor.task:
+                self.editor.task.executed.connect(self.editor.deleteLater)
+                self.editor.stop()
+            else:
+                self.editor.deleteLater()
         if hasattr(self, "provider"):
             QgsApplication.processingRegistry().removeProvider(self.provider)
             del self.provider
         if hasattr(self, "action"):
             self.iface.removePluginMenu(self.menu, self.action)
             self.action.deleteLater()
+            self.iface.removePluginMenu(self.menu, self.automation)
+            self.automation.deleteLater()
 
     def open(self):
         dialog = SurveyDialog(self.iface)
