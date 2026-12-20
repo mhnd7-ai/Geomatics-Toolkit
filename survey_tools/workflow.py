@@ -359,7 +359,16 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
 def plan(
     document, paths=None, registry=OPERATIONS, crs_check=validate_crs, destinations=None
 ):
-    _keys(document, ("version", "steps"))
+    if isinstance(document,dict) and "visual" in document:
+        _keys(document, ("version","steps","visual"))
+        v=document["visual"]
+        _keys(v,("manual","snap","nodes"))
+        _check(type(v["manual"]) is bool and type(v["snap"]) is bool and isinstance(v["nodes"],dict) and len(v["nodes"])<=256,"Invalid layout")
+        for node in v["nodes"].values():
+            _keys(node,("x","y","group","note"))
+            _check(all(type(node[k]) is int and abs(node[k])<=1000000 for k in ("x","y")) and all(isinstance(node[k],str) and len(node[k])<=100 for k in ("group","note")),"Invalid node")
+    else:
+        _keys(document, ("version", "steps"))
     _check(
         type(document["version"]) is int and document["version"] == 1,
         "Unsupported version",

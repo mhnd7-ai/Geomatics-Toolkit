@@ -133,6 +133,32 @@ class DialogTests(unittest.TestCase):
         self.assertTrue({"unassigned","crs","missing_z"}<={r["category"] for r in report["rows"]})
         self.assertTrue((self.directory/"gate/issues.gpkg").exists())
 
+    def test_free_graph(self):
+        from survey_tools.workflow_dialog import WorkflowDialog
+        from survey_tools.workflow import save_workflow,load_workflow
+        d=WorkflowDialog(self.iface.window)
+        b=d.builder
+        b.template(1)
+        steps=b.read()["steps"]
+        b.arrange("manual")
+        b.arrange("snap")
+        b.redraw()
+        item=next(n for n in b.canvas.scene().items() if n.data(0)==0 and not n.data(1))
+        item.setSelected(True)
+        item.setPos(-119,83)
+        b.arrange("move")
+        doc=b.read()
+        self.assertEqual(doc["visual"]["nodes"]["read"]["x"],-120)
+        save_workflow(doc,self.directory/"view.json",**d.options)
+        self.assertEqual(load_workflow(self.directory/"view.json",**d.options),doc)
+        b.arrange("manual")
+        self.assertEqual(b.read()["steps"],steps)
+        d.editor.undo()
+        self.assertEqual(b.read(),doc)
+        d.editor.redo()
+        self.assertFalse(b.read()["visual"]["manual"])
+        d.deleteLater()
+
     def automation_provider(self):
         from survey_tools.service_workflow import SurveyProvider
         registry = QgsApplication.processingRegistry()
