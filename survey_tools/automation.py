@@ -74,8 +74,8 @@ def import_survey(source, epsg, check):
 
 
 def validate(layer, check):
-    issues = operations.inspection_issues(layer, label, check)
-    return result(layer, issues=len(issues))
+    issues = operations.iter_issues(layer, label, check, count_only=True)
+    return result(layer, issues=sum(1 for _ in issues))
 
 
 def attributes(layer, destination, check):

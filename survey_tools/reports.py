@@ -250,7 +250,7 @@ def spatial(layer, destination, options, check):
 
     def rows():
         if kind == "quality":
-            for issue in operations.inspection_issues(
+            for issue in operations.iter_issues(
                 layer,
                 lambda en, ar: ar if options.get("language") == "ar" else en,
                 check,

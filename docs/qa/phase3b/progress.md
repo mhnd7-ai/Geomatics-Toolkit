@@ -6,3 +6,4 @@ Base b5de47a. Resume on feat/phase3b-stabilization-professional-features. Do not
 3. Visual builder and advanced JSON share v1 validation. All five templates saved and executed. 36 PyQGIS cases passed. Node layout is automatic.
 4. Atlas workflow and Processing algorithm implemented. 37 PyQGIS tests passed including layout clone, cancellation, extents and statistics. Combined PDF inspected (four pages).
 5. Nine report types exercised (38 PyQGIS cases). Sample PDFs visually inspected. Intermittent native exit crash after OK, retest after deferred deletion drain. PDF maps are separate atlas output.
+6. Merge ordered surveys, restart on disorder, compact replay rows and XY keys, bulk insert and stream validation. 60 standalone cases including unsorted replay and 38 PyQGIS cases. Rebuilt experimental 1.7.0 after expected stale ZIP failures. Matched runs in progress.

@@ -1,6 +1,9 @@
 """Run version 1 survey workflows with python -m scripts.workflow FILE.json."""
 
 import argparse
+from struct import Struct
+from typing import NamedTuple
+from .survey_records import OutOfOrder
 import json
 import os
 from .publication import publish
@@ -44,10 +47,59 @@ def _compare(
     reference, observed, horizontal_m, vertical_m, epsg, vertical_datum, check
 ):
     # The two files share the validated declaration. CSV has no CRS metadata.
-    rows = list(
-        compare_points(reference, observed, horizontal_m, vertical_m, check=check)
-    )
-    return {"rows": rows}, dict(Counter(status for _, status, _ in rows))
+    for ordered in (True, False):
+        rows = ComparisonRows()
+        try:
+            for point, status, changes in compare_points(
+                reference,
+                observed,
+                horizontal_m,
+                vertical_m,
+                check=check,
+                ordered=ordered,
+            ):
+                rows.append(point.number, status, changes)
+        except OutOfOrder:
+            if ordered:
+                continue
+            raise
+        return {"rows": rows}, dict(rows.counts)
+
+
+class Identifier(NamedTuple):
+    number: int
+
+
+class ComparisonRows:
+    """Replayable, lossless output for multiple consumers without retaining descriptions."""
+
+    record = Struct("<IB4d")
+    codes = ("within", "review", "new", "missing")
+
+    def __init__(self):
+        self.data = bytearray()
+        self.counts = Counter()
+
+    def append(self, number, status, changes):
+        self.counts[status] += 1
+        self.data.extend(
+            self.record.pack(
+                number,
+                self.codes.index(status),
+                *(changes if changes[0] is not None else (0,) * 4),
+            )
+        )
+
+    def __iter__(self):
+        for number, code, e, n, z, d in self.record.iter_unpack(self.data):
+            yield (
+                Identifier(number),
+                self.codes[code],
+                (e, n, z, d) if code < 2 else (None,) * 4,
+            )
+
+    def __len__(self):
+        return len(self.data) // self.record.size
 
 
 def _write_csv(rows, destination, check):

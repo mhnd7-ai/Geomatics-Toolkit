@@ -20,8 +20,13 @@ def read_points(path, *, check=None):
     return list(iter_points(path, check=check))
 
 
-def iter_points(path, *, check=None):
+class OutOfOrder(ValueError):
+    """The bounded merge requires a restart with a general index."""
+
+
+def iter_points(path, *, check=None, ordered=False):
     """Validate incrementally. Only publish after consuming the entire iterator."""
+    previous = 0
     used_numbers = set()
     required = {"point_number", "easting", "northing", "elevation"}
     with Path(path).open(encoding="utf-8-sig", newline="") as source:
@@ -44,7 +49,9 @@ def iter_points(path, *, check=None):
                 number = int(raw_number)
                 if not 1 <= number <= 2147483647:
                     raise ValueError(f"CSV line {line}: point_number is out of range")
-                if number in used_numbers:
+                if ordered and number < previous:
+                    raise OutOfOrder()
+                if number == previous or number in used_numbers:
                     raise ValueError(f"CSV line {line}: duplicate point_number {number}")
                 coordinates = [
                     _coordinate(row[field], field, line)
@@ -56,10 +63,12 @@ def iter_points(path, *, check=None):
                 if len(description) > 254:
                     raise ValueError(f"CSV line {line}: description exceeds 254 characters")
                 yield SurveyPoint(number, *coordinates, description)
-                used_numbers.add(number)
+                previous = number
+                if not ordered:
+                    used_numbers.add(number)
         except csv.Error as exc:
             raise ValueError(f"CSV line {reader.line_num}: {exc}") from exc
-    if not used_numbers:
+    if not previous:
         raise ValueError("The CSV does not contain any points")
 
 

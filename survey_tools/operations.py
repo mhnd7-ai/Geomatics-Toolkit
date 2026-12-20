@@ -1,4 +1,5 @@
 import csv
+from struct import pack
 import math
 import os
 import tempfile
@@ -39,6 +40,7 @@ def import_points(path, crs, tr, check=lambda: None):
         headers = reader.fieldnames or []
         if set(headers) != {"id", "x", "y"} or len(headers) != 3:
             raise ValueError(tr("Use the CSV header id,x,y", "استخدم عناوين الأعمدة id,x,y"))
+        batch = []
         for row in reader:
             check()
             try:
@@ -52,8 +54,14 @@ def import_points(path, crs, tr, check=lambda: None):
             feature = QgsFeature(layer.fields())
             feature.setAttributes([row["id"]])
             feature.setGeometry(QgsGeometry.fromPointXY(QgsPointXY(x, y)))
-            if not provider.addFeatures([feature])[0]:
+            batch.append(feature)
+            if len(batch) < 1024:
+                continue
+            if not provider.addFeatures(batch)[0]:
                 raise ValueError(tr("Cannot add point", "تعذرت إضافة النقطة"))
+            batch.clear()
+        if batch and not provider.addFeatures(batch)[0]:
+            raise ValueError(tr("Cannot add point", "تعذرت إضافة النقطة"))
     if not layer.featureCount():
         raise ValueError(tr("Empty file", "الملف فارغ"))
     layer.updateExtents()
@@ -106,10 +114,13 @@ def measure(layer, tr):
 
 
 def inspection_issues(layer, tr, check=lambda: None):
-    issues = []
-    seen = {}
+    return list(iter_issues(layer, tr, check))
+
+
+def iter_issues(layer, tr, check=lambda: None, *, count_only=False):
+    seen = set() if count_only else {}
     if not layer.crs().isValid():
-        issues.append(tr("Missing layer CRS", "نظام إحداثيات الطبقة غير محدد"))
+        yield tr("Missing layer CRS", "نظام إحداثيات الطبقة غير محدد")
     for feature in layer.getFeatures():
         check()
         geometry = feature.geometry()
@@ -119,15 +130,20 @@ def inspection_issues(layer, tr, check=lambda: None):
             issue = tr("Invalid geometry", "هندسة غير صالحة")
         elif QgsWkbTypes.flatType(geometry.wkbType()) == Qgis.WkbType.Point:
             point = geometry.asPoint()
-            key = (point.x(), point.y())
+            key = pack("dd", point.x() or 0., point.y() or 0.)
+            if count_only:
+                if key in seen:
+                    yield None
+                else:
+                    seen.add(key)
+                continue
             if key not in seen:
                 seen[key] = feature.id()
                 continue
             issue = tr("Same XY as", "تطابق إحداثيات مع") + f" #{seen[key]}"
         else:
             continue
-        issues.append(f"#{feature.id()}   {issue}")
-    return issues
+        yield f"#{feature.id()}   {issue}"
 
 
 def inspect(layer, tr):
