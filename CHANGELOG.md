@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8.0 experimental candidate — unpublished
+
+- Configure four projects from Automation → Run Full Workflow or reuse standard JSON.
+- Review issues before editing a copy. Preserve padded survey numbers and reject ambiguous spellings in new project comparisons.
+- Pause between steps, retry from verified checkpoints and arrange nodes manually.
+- Generate inline-string XLSX, optional vector map pages and project summaries.
+- [Windows kit and actual test evidence](docs/qa/phase3d/README.md). Keep experimental status pending acceptance. No AutoCAD version change.
+
 ## 1.7.1 experimental candidate — unpublished
 
 - Protect workflow-report.json during planning and reject invalid geographic longitude.

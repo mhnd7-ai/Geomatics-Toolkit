@@ -45,4 +45,4 @@ Add regression cases for changed behavior. Select additional checks by scope.
 
 For Phase 3, keep one executor in survey_tools/workflow.py and the scripts.workflow compatibility entry point. Pass a per-run registry to the planner. Workers must own their layers and contexts. Exercise the packaged editor, cancellation, duplicate destinations and both languages using the [batch guide](docs/batch.md).
 
-For Phase 3C use [the host guide](docs/phase3b.md). Keep builder edits on the same v1 document and task runner. Test output recovery, filtered atlas pages and layout preservation. Ensure test-owned OGR layers close before provider shutdown. Capture screenshots only with synthetic data. Update [the ledger](docs/qa/phase3c/progress.md).
+For Phase 3D use [the host guide](docs/phase3d.md). Keep builder edits on the same v1 document and task runner. Test output recovery, filtered atlas pages and layout preservation. Ensure test-owned OGR layers close before provider shutdown. Capture screenshots only with synthetic data. Update [the ledger](docs/qa/phase3d/progress.md).
