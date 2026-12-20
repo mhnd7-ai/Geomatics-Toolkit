@@ -409,6 +409,43 @@ class DialogTests(unittest.TestCase):
         spatial(lines,root/"short",dict(type="distance",summary=True),lambda:None)
         self.assertFalse(read("short")["rows"])
 
+    def test_independent_grid_and_z(self):
+        from survey_tools.automation import Host
+        from qgis.core import QgsProcessingContext, QgsProcessingFeedback
+        # UTM 35N false easting and zero northing are the equator at 27° E.
+        layer = QgsVectorLayer("PointZ?crs=EPSG:32635", "origin", "memory")
+        point = QgsFeature()
+        point.setGeometry(QgsGeometry.fromWkt("POINT Z(500000 0 -4.125)"))
+        self.assertTrue(layer.dataProvider().addFeature(point))
+        host = Host(QgsProcessingContext(), QgsProcessingFeedback())
+        output, _ = host.transform(layer, 4326, lambda: None)
+        geom = next(output["layer"].getFeatures()).geometry()
+        pt = geom.constGet()
+        self.assertAlmostEqual(pt.x(), 27, places=9)
+        self.assertAlmostEqual(pt.y(), 0, places=9)
+        self.assertEqual(pt.z(), -4.125)
+
+    def test_atlas_against_independent_rectangles(self):
+        root, _ = self.workflow("atlas")
+        with (root/"schools/pages.csv").open(encoding="utf-8-sig") as stream:
+            rows = {r["name"]: r for r in csv.DictReader(stream)}
+        self.assertEqual(set(rows), set("ABCD"))
+        for i, pop in enumerate((10000, 5000, None, 0)):
+            r = rows["ABCD"[i]]
+            # The fixture is four adjacent 1 km squares on an equal-area grid.
+            count = sum(i*1000 < x < (i+1)*1000 for x in (200,600,2200,3200))
+            self.assertEqual(int(r["services"]), count)
+            self.assertAlmostEqual(float(r["area_km2"]), 1, places=6)
+            if pop is not None:
+                self.assertAlmostEqual(float(r["pop_km2"]), pop, delta=0.01)
+            else:
+                self.assertEqual(r["pop_km2"], "")
+            if pop:
+                self.assertAlmostEqual(float(r["svc_10k"]), count * 10000 / pop)
+            else:
+                self.assertEqual(r["svc_10k"], "")
+            self.assertAlmostEqual((float(r["xmin"])+float(r["xmax"]))/2, 2880500+i*1000)
+
     def test_atlas(self):
         import processing
         from qgis.core import QgsPrintLayout, QgsLayoutItemMap, QgsLayoutSize
@@ -418,6 +455,25 @@ class DialogTests(unittest.TestCase):
         folder = target / "schools"
         self.assertEqual(len(list(folder.glob("*.pdf"))), 5)
         self.assertEqual(len(list(folder.glob("*.png"))), 4)
+        from qgis.PyQt.QtGui import QImage
+        # Count red marker interiors on a scanline through each square centre.
+        # Exclude the legend, border and overview. Empty district B must be blank.
+        for page, expected in enumerate((2, 0, 1, 1), 1):
+            image = QImage(str(folder / f"{page:04}.png"))
+            self.assertFalse(image.isNull())
+            y = round(image.height()*1010/2100)
+            runs = 0
+            inside = False
+            for x in range(round(image.width()*100/2970), round(image.width()*1900/2970)):
+                pixel = image.pixelColor(x, y)
+                marker = pixel.red() > 160 and pixel.green() < 120 and pixel.blue() < 95
+                if marker and not inside:
+                    runs += 1
+                inside = marker
+            self.assertEqual(runs, expected)
+        info = subprocess.check_output(["pdfinfo", str(folder/"atlas.pdf")],
+                                       env={**os.environ, "LC_ALL":"C"}, text=True)
+        self.assertRegex(info, r"(?m)^Pages:\s+4$")
         with (folder/"pages.csv").open(encoding="utf-8-sig") as stream:
             rows = list(csv.DictReader(stream))
         self.assertEqual([r["services"] for r in rows], ["2","0","1","1"])

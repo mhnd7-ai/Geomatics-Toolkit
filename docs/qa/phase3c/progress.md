@@ -5,3 +5,5 @@ The ten original requirements were supplied during verification. Earlier baselin
 1. DONE. Verified #38 merged into c7a109e, identical tree to 1732ebc. All eight original worktrees clean, no 3C branch or stash. Main Actions passed. Baseline 65 standalone and 43 PyQGIS. See inventory.txt and audit.md.
 2. DONE for reproduced defects. Reserved the log destination, validated longitude, cleared stale success before rejected runs. Added regression tests and an active worker unload test. First normal QGIS desktop close exited 0. Experimental 1.7.1 keeps 1.7.0 immutable.
 3. DONE. Three matched rounds per size and three supplementary pre-3B 2M controls. See performance.md. Mixed results. No speedup claimed.
+4. DONE. Analytic controls for UTM 35N, negative Z, resection, Bowditch corrections, DEM and independent rectangle counts, rates, extents and density passed.
+5. DONE for automated cases. 48 PyQGIS checks including all 19 tools, five saved templates, batch, nine report types, page counts and rendered school-marker checks on four atlas maps.
