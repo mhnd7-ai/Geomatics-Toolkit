@@ -8,7 +8,9 @@ This plan covers workflow automation. See the [community roadmap](docs/community
 
 [PR #25](https://github.com/mhnd7-ai/Geomatics-Toolkit/pull/25) added scheduled tests, coverage, dependency updates, security reports, a runtime SBOM and release staging with checksums. A matching tag triggers checks before draft creation. See the [release procedure](docs/github-automation.md). Store submissions and final publication remain manual.
 
-## 2. Python workflow engine — next proposed milestone
+## 2. Python workflow engine — implementation for review
+
+[Run the sample workflow | تشغيل المثال](docs/workflow.md)
 
 **First PR.** Build one end-to-end workflow using the existing repeat-survey example. Keep it runnable with ordinary Python 3.10 and 3.12. Defer host UI, background scheduling and drawing changes to later milestones.
 

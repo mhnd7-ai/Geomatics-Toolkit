@@ -1,0 +1,46 @@
+# Repeat survey workflow | مقارنة رفعتين
+
+From the repository root in a clean Python 3.10 or 3.12 environment, run the following commands. No desktop host is required.
+
+من مجلد المشروع شغّل الأوامر دي في بيئة بايثون مستقلة. مش محتاج تفتح برنامج مساحة.
+
+```sh
+python -m pip install -r requirements.txt
+python -m scripts.workflow examples/repeat_survey.json
+```
+
+Open [the workflow](../examples/repeat_survey.json) and inspect the new `examples/repeat_report.csv`. The comparison uses the same CSV inputs, point numbers, field order and signed differences (observed minus reference) as [the existing tool](../compare_surveys.py). Horizontal and vertical tolerances are inclusive. Missing differences stay blank.
+
+افتح التقرير في مجلد الأمثلة. النقطة 101 عند حد السماح الرأسي بالضبط و102 محتاجة مراجعة. الفرق هو الجديد ناقص القديم. الخانة الفاضية معناها إن النقطة مش موجودة في واحدة من الرفعتين. غيّر اسم ملف الناتج قبل إعادة التشغيل عشان تحافظ على التقرير القديم.
+
+| Point / النقطة | Status / الحالة | ΔZ (m) |
+| --- | --- | --- |
+| 101 | within / داخل السماح | +0.02 |
+| 102 | review / راجع | +0.04 |
+| 103 | missing / غائبة | |
+| 104 | new / جديدة | |
+
+## Save a copy and run it | حفظ نسخة وتشغيلها
+
+Run this Python snippet from the repository root. Pick unused names for both files. Keep the inputs in the same folder as the saved workflow or in a subfolder.
+
+احفظ نسخة باسم جديد جنب ملفات الرفع. اتأكد إن الملفين على نفس الشبكة المسقطة بالمتر ونفس مرجع المناسيب، وعدّل رمز EPSG والمرجع والسماح حسب شغلك. المحرك ما بيحوّلش الإحداثيات، وملفات CSV ما بتثبتش المرجع الفعلي.
+
+```python
+from pathlib import Path
+from scripts.workflow import load_workflow, run_workflow, save_workflow
+
+path = Path("examples/check.json")
+job = load_workflow("examples/repeat_survey.json")
+job["steps"][1]["params"]["destination"] = "check.csv"
+save_workflow(job, path)
+print(run_workflow(load_workflow(path), path.parent))
+```
+
+## Version 1 contract
+
+- Use integer `version` 1 and a nonempty ordered `steps` array. Each step has exactly `id`, `operation` and `params`. Use unique, non-sensitive IDs starting with an ASCII letter, then letters, digits, hyphens or underscores (64 characters maximum). IDs appear in logs.
+- `compare` accepts two relative survey filenames (`reference`, `observed`), finite nonnegative numbers `horizontal_m` and `vertical_m`, one projected metre `epsg` integer and a shared nonempty `vertical_datum` label. Confirm both surveys use that grid and height reference. CSV cannot verify this declaration. Results stay in memory.
+- `write_csv` accepts `rows` as an explicit earlier output, e.g. `{"step":"revisit","output":"rows"}`, and a new `destination` ending in .csv. Paths are relative to the workflow directory. Use an existing directory on a filesystem supporting hard links (e.g. NTFS or ext4). Each report is published separately after closing the temporary file. Existing files are never replaced.
+- Pass a zero-argument callback such as `cancelled=event.is_set` to check cancellation before each step. The next step becomes `cancelled`, the rest `skipped`. A failure skips dependent steps and allows independent work to continue. Completed reports remain. There is no mid-step cancellation.
+- CLI exit codes are 0 for success, 1 for unsuccessful execution and 2 for configuration or preflight errors. The JSON log includes step IDs, statuses, elapsed seconds, counts and sanitized errors. The whole plan is validated before execution. CSV contents are parsed during comparison.
