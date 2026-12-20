@@ -209,6 +209,9 @@ class WorkflowDialog(QDialog):
     def start(self):
         if self.task:
             return
+        self.bar.setValue(0)
+        self.builder.states.clear()
+        self.builder.redraw()
         if not self.path or self.editor.document().isModified() or not self.output:
             self.status.setText(
                 self.t(
@@ -229,7 +232,6 @@ class WorkflowDialog(QDialog):
             "FILES": self.files,
             "FOLDER": self.folder,
         }
-        self.builder.states.clear()
         self.task = QgsProcessingAlgRunnerTask(
             algorithm, params, self.context, self.feedback
         )
@@ -238,7 +240,6 @@ class WorkflowDialog(QDialog):
         self.feedback.progressChanged.connect(self.progress, Qt.QueuedConnection)
         self.settings.setEnabled(False)
         self.cancel.setEnabled(True)
-        self.bar.setValue(0)
         self.status.setText(self.t("Checking inputs…", "جارٍ فحص المدخلات…"))
         QgsApplication.taskManager().addTask(self.task)
 

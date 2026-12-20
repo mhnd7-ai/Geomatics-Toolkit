@@ -194,6 +194,50 @@ class DialogTests(unittest.TestCase):
         self.assertEqual(self.iface.removePluginMenu.call_count,3)
         self.assertEqual(bool(registry.providerById("surveytools")),bool(existing))
 
+    def test_active_editor_unload(self):
+        from unittest.mock import Mock
+        from survey_tools.plugin import SurveyTools
+        from qgis.PyQt.QtCore import QEventLoop
+        from qgis.PyQt import sip
+        self.iface.addPluginToMenu = Mock()
+        self.iface.removePluginMenu = Mock()
+        plugin = SurveyTools(self.iface)
+        registry = QgsApplication.processingRegistry()
+        if registry.providerById("surveytools"):
+            plugin.initProcessing = lambda: None
+        plugin.initGui()
+        plugin.open_workflow()
+        editor = plugin.editor
+        path = ROOT / "examples/batch_xy.json"
+        editor.path = str(path)
+        editor.editor.setPlainText(path.read_text())
+        source = self.directory / "stop.csv"
+        source.write_text("id,x,y\n" + "a,1,2\n" * 50000)
+        editor.files = [str(source)]
+        editor.output = str(self.directory)
+        loop = QEventLoop()
+        editor.destroyed.connect(loop.quit)
+        editor.start()
+        timer = QTimer()
+        timer.timeout.connect(loop.quit)
+        timer.start(15000)
+        plugin.unload()
+        loop.exec_()
+        timer.stop()
+        self.assertTrue(sip.isdeleted(editor))
+        self.assertFalse((self.directory / "stop_checked.csv").exists())
+
+    def test_preflight_clears_previous_success(self):
+        from survey_tools.workflow_dialog import WorkflowDialog
+        dialog = WorkflowDialog(None)
+        self.addCleanup(dialog.deleteLater)
+        dialog.bar.setValue(100)
+        dialog.builder.states["read"] = "success"
+        dialog.start()
+        self.assertEqual(dialog.bar.value(), 0)
+        self.assertFalse(dialog.builder.states)
+        self.assertNotIn("workflow-report.json", dialog.status.text())
+
     def test_document_recovery(self):
         from survey_tools.pages import collection
         from survey_tools.reports import spatial,safe_cell

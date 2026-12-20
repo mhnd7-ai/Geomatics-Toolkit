@@ -1,8 +1,7 @@
 # Phase 3C execution log
 
-Scope reconstructed from the current request and open release gates. The earlier numbered 3C brief was not available. This is the working checklist, subject to reconciliation with that brief.
+The ten original requirements were supplied during verification. Earlier baseline and first desktop smoke runs are retained below. Worktree /workspace/c on feat/phase3c-final-stabilization. Never tag, merge or publish.
 
-1. Verified #38 merged into c7a109e. Same tree as 1732ebc. Eight clean local worktrees, no 3C branch, stash or matching GitHub issue/PR. Created feat/phase3c-final-stabilization.
-2. Baseline on the merge tree passed 65 standalone and 43 PyQGIS tests. Both main Actions runs successful.
-3. Reproduced and fixed two acceptance failures. Reserve workflow-report.json in preflight and check longitude ±180 for geographic XY. Keep projected metres unchanged. Request only geometry for duplicate inspection.
-4. Experimental 1.7.1 preserves the merged 1.7.0 artifact. QGIS 3.40.6 normal close after unload, reload and 44 cases returned exit 0 in Xvfb.
+1. DONE. Verified #38 merged into c7a109e, identical tree to 1732ebc. All eight original worktrees clean, no 3C branch or stash. Main Actions passed. Baseline 65 standalone and 43 PyQGIS. See inventory.txt and audit.md.
+2. DONE for reproduced defects. Reserved the log destination, validated longitude, cleared stale success before rejected runs. Added regression tests and an active worker unload test. First normal QGIS desktop close exited 0. Experimental 1.7.1 keeps 1.7.0 immutable.
+3. IN PROGRESS. Matched XY runs on both revisions in alternating order. Avoid requesting unused attributes. Finish remaining comparisons before assessing performance.
