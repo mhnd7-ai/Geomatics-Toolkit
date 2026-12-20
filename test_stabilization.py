@@ -56,3 +56,27 @@ class Stabilization(unittest.TestCase):
                     warnings=2,
                 ),
             )
+
+    def test_recovery_lock_and_expiration(self):
+        import json, time
+        from survey_tools.recovery import acquire, checksum, read
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with acquire(root):
+                with self.assertRaises(ValueError):
+                    acquire(root)
+            with acquire(root):
+                path = root / "state.json"
+                for created in (0, int(time.time())):
+                    state = dict(
+                        attempt=1, engine="1.8.1", schema=1, done={}, created=created
+                    )
+                    path.write_text(
+                        json.dumps(dict(data=state, digest=checksum(state)))
+                    )
+                    if created:
+                        self.assertEqual(read(path), state)
+                    else:
+                        with self.assertRaises(ValueError):
+                            read(path)

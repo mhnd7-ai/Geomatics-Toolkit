@@ -69,6 +69,7 @@ def run_batch(
     """Report file and step outcomes. Never replace an existing output."""
     if not _RUNNING.acquire(blocking=False):
         raise RuntimeError("Workflow already running")
+    lock = None
     try:
         from time import monotonic
 
@@ -80,7 +81,9 @@ def run_batch(
         output = Path(output).resolve()
         journal = None
         if recovery:
-            from .recovery import Journal
+            from .recovery import Journal, acquire
+
+            lock = acquire(output)
 
             journal = Journal(source, document, datasets, output, recovery)
         report = output / (
@@ -140,6 +143,7 @@ def run_batch(
                     StepResult(item["id"], "skipped") for item in document["steps"]
                 ]
             else:
+                receipts = []
                 try:
                     prepared = plan(
                         document,
@@ -150,6 +154,7 @@ def run_batch(
                         journal.prepare(index, prepared)
 
                     def completed(i, r):
+                        receipts.append(r)
                         observer(asdict(r))
                         if journal:
                             journal.complete(index, prepared[i], r)
@@ -162,9 +167,17 @@ def run_batch(
                     steps = [
                         StepResult(item["id"], "skipped") for item in document["steps"]
                     ]
-                    steps[0] = StepResult(
-                        steps[0].id, "failed", error="Files changed after validation"
-                    )
+                    if receipts:
+                        steps[: len(receipts)] = receipts
+                        last = steps[len(receipts) - 1]
+                        last.status = "failed"
+                        last.error = "Checkpoint not confirmed. Preserve exports and restart in a fresh folder"
+                    else:
+                        steps[0] = StepResult(
+                            steps[0].id,
+                            "failed",
+                            error="Files changed after validation",
+                        )
             status = _status(steps)
             records.append(
                 dict(file=filename, status=status, steps=[asdict(s) for s in steps])
@@ -192,3 +205,5 @@ def run_batch(
         return result
     finally:
         _RUNNING.release()
+        if lock:
+            lock.close()

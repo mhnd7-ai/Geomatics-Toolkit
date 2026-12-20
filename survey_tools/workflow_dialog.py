@@ -114,6 +114,13 @@ class WorkflowDialog(QDialog):
             ]
         )
         form.addWidget(self.recovery)
+        self.discovery = QCheckBox(
+            "Remember local paths for recovery / حفظ مسارات الاستعادة"
+        )
+        form.addWidget(self.discovery)
+        self.restore = QPushButton("Restore last session / استعادة آخر جلسة")
+        self.restore.clicked.connect(self.restore_session)
+        form.addWidget(self.restore)
         self.run = QPushButton()
         self.run.clicked.connect(self.start)
         form.addWidget(self.run)
@@ -134,6 +141,66 @@ class WorkflowDialog(QDialog):
         layout.addWidget(self.monitor_button)
         self.language.currentIndexChanged.connect(self.translate)
         self.translate()
+        self.discover()
+
+    def discover(self):
+        from qgis.PyQt.QtCore import QSettings
+        from pathlib import Path
+        from .home import KEY
+
+        try:
+            item = json.loads(QSettings().value(KEY + "unfinished", "null"))
+            if (
+                isinstance(item, list)
+                and len(item) == 4
+                and isinstance(item[1], str)
+                and (Path(item[1]) / "survey-checkpoint.json").is_file()
+            ):
+                self.session = item
+                self.discovery.setChecked(True)
+                self.restore.setEnabled(True)
+                self.status.setText(
+                    self.t(
+                        "Checkpoint found. Review before resuming",
+                        "في نقطة استعادة. راجعها قبل التشغيل",
+                    )
+                )
+                return
+        except (OSError, ValueError, TypeError):
+            pass
+        self.restore.setEnabled(False)
+
+    def restore_session(self):
+        if self.task or not self.may_replace():
+            return
+        try:
+            path, out, files, folder = self.session
+            document = load_workflow(path, **self.options)
+        except (OSError, ValueError, TypeError):
+            self.status.setText(
+                self.t("Reopen the original workflow", "افتح الملف الأصلي")
+            )
+            return
+        self.editor.setPlainText(json.dumps(document, ensure_ascii=False, indent=2))
+        self.path, self.output, self.files, self.folder = path, out, files, folder
+        self.recovery.setCurrentIndex(2)
+        self.refresh()
+        self.builder.fit()
+
+    def remember_session(self, finished=False):
+        from qgis.PyQt.QtCore import QSettings
+        from .home import KEY
+
+        settings = QSettings()
+        key = KEY + "unfinished"
+        if finished or not self.discovery.isChecked():
+            settings.remove(key)
+            self.restore.setEnabled(False)
+        elif self.feedback.recovery:
+            settings.setValue(
+                key, json.dumps([self.path, self.output, self.files, self.folder])
+            )
+            settings.sync()
 
     def t(self, en, ar):
         return ar if self.language.currentIndex() else en
@@ -260,6 +327,7 @@ class WorkflowDialog(QDialog):
         self.context = QgsProcessingContext()
         self.feedback = TaskFeedback(False)
         self.feedback.recovery = (None, "new", "resume")[self.recovery.currentIndex()]
+        self.remember_session()
         self.monitor.start(self.feedback)
         params = {
             "WORKFLOW": self.path,
@@ -332,6 +400,10 @@ class WorkflowDialog(QDialog):
             else "failed",
         )
         outcome = self.feedback.outcome
+        if ok and not self.feedback.isCanceled():
+            self.remember_session(True)
+        else:
+            self.discover()
         self.monitor.finish(
             "Interrupted"
             if (results or {}).get("interrupted") and not self.feedback.isCanceled()
@@ -396,7 +468,12 @@ class WorkflowDialog(QDialog):
                 == QMessageBox.Yes
                 and read(path) == state
             ):
-                path.unlink()
+                from .recovery import acquire
+
+                with acquire(path.parent):
+                    if read(path) == state:
+                        path.unlink()
+                        self.remember_session(True)
         except (ValueError, OSError):
             self.status.setText(
                 self.t(
