@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from qgis import utils
-from qgis.core import QgsProject, QgsPrintLayout, QgsVectorLayer, QgsFeature, QgsGeometry
+from qgis.core import QgsApplication, QgsProject, QgsPrintLayout, QgsVectorLayer, QgsFeature, QgsGeometry
 from qgis.PyQt.QtCore import QTimer
 from qgis.PyQt.QtWidgets import QApplication, QDialog
 
@@ -19,6 +19,9 @@ def probe():
         try:
             utils.updateAvailablePlugins()
             assert utils.loadPlugin("survey_tools") and utils.startPlugin("survey_tools")
+            registry = QgsApplication.processingRegistry()
+            algorithm_id = "surveytools:neighborhood_services"
+            assert registry.algorithmById(algorithm_id)
             plugin = utils.plugins["survey_tools"]
             assert Path(sys.modules["survey_tools"].__file__).resolve().parent == Path(os.environ["QA_PLUGIN"]).resolve()
             print("Loaded package from", sys.modules["survey_tools"].__file__, file=log)
@@ -78,6 +81,7 @@ def probe():
             )
             assert result.wasSuccessful()
             assert utils.unloadPlugin("survey_tools")
+            assert not registry.algorithmById(algorithm_id)
             print("Unloaded plugin. PASSED", file=log)
         except BaseException:
             traceback.print_exc(file=log)

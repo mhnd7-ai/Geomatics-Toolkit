@@ -76,6 +76,87 @@ class DialogTests(unittest.TestCase):
         self.iface.canvas.setLayers([])
         self.project.removeAllMapLayers()
 
+    def run_services(self, areas, points, path, feedback=None):
+        import processing
+        from survey_tools.service_workflow import SurveyProvider
+        registry = QgsApplication.processingRegistry()
+        if not registry.providerById("surveytools"):
+            provider = SurveyProvider()
+            self.assertTrue(registry.addProvider(provider))
+            self.addCleanup(registry.removeProvider, provider)
+        return processing.run("surveytools:neighborhood_services", {
+            "AREAS": areas, "SERVICES": points, "POPULATION": "population",
+            "OUTPUT": str(path),
+        }, feedback=feedback)
+
+    def test_service_workflow(self):
+        from survey_tools.community import count_services, indicators
+        source = ROOT / "examples/neighborhood_services.gpkg"
+        original = source.read_bytes()
+        areas, points = [QgsVectorLayer(f"{source}|layername={name}", name, "ogr")
+                         for name in ("neighborhoods", "schools")]
+        manual = indicators(count_services(areas, points, self.dialog.t),
+                            "population", "service_count", self.dialog.t)
+        path = self.directory / "نتائج.gpkg"
+        self.assertEqual(self.run_services(areas, points, path)["OUTPUT"], str(path))
+        saved = QgsVectorLayer(str(path), "saved", "ogr")
+        self.assertTrue(saved.isValid())
+        self.assertEqual(saved.crs(), areas.crs())
+        expected = {f["district"]: f for f in manual.getFeatures()}
+        self.assertEqual(saved.featureCount(), 4)
+        for row in saved.getFeatures():
+            reference = expected.pop(row["district"])
+            for field in ("population", "service_count", "area_km2", "pop_km2", "svc_10k"):
+                self.assertEqual(row[field], reference[field])
+            self.assertEqual(row["needs_review"], 0)
+        self.assertFalse(expected)
+        self.assertEqual(source.read_bytes(), original)
+
+    def test_service_boundaries_and_cancellation(self):
+        from qgis.core import QgsProcessingException, QgsProcessingFeedback
+        areas = QgsVectorLayer("Polygon?crs=EPSG:4326&field=population:integer", "areas", "memory")
+        points = QgsVectorLayer("Point?crs=EPSG:4326", "points", "memory")
+        for x in (0, 1, 3):
+            feature = QgsFeature(areas.fields())
+            feature.setGeometry(QgsGeometry.fromRect(QgsRectangle(x, 0, x+1, 1)))
+            feature["population"] = 100
+            self.assertTrue(areas.dataProvider().addFeature(feature))
+        point = QgsFeature()
+        point.setGeometry(QgsGeometry.fromWkt("POINT (1 0.5)"))
+        self.assertTrue(points.dataProvider().addFeature(point))
+        path = self.directory / "review.gpkg"
+        feedback = QgsProcessingFeedback()
+        feedback.progressChanged.connect(lambda value: feedback.cancel() if value >= 35 else None)
+        with self.assertRaises(QgsProcessingException):
+            self.run_services(areas, points, path, feedback)
+        self.assertFalse(path.exists())
+        self.run_services(areas, points, path)
+        data = path.read_bytes()
+        with self.assertRaises(QgsProcessingException):
+            self.run_services(areas, points, path)
+        self.assertEqual(path.read_bytes(), data)
+        saved = QgsVectorLayer(str(path), "saved", "ogr")
+        self.assertEqual({f.geometry().boundingBox().xMinimum(): f["needs_review"]
+                          for f in saved.getFeatures()}, {0: 1, 1: 1, 3: 0})
+        self.assertNotIn("needs_review", areas.fields().names())
+        # Move the service inside two overlapping interiors, away from all edges.
+        overlap = QgsFeature(areas.fields())
+        overlap.setGeometry(QgsGeometry.fromRect(QgsRectangle(0.25, 0, 1.25, 1)))
+        overlap["population"] = 100
+        self.assertTrue(areas.dataProvider().addFeature(overlap))
+        self.assertTrue(points.dataProvider().changeGeometryValues({
+            point.id(): QgsGeometry.fromWkt("POINT (0.5 0.5)")}))
+        another = self.directory / "overlap.gpkg"
+        self.run_services(areas, points, another)
+        second = QgsVectorLayer(str(another), "second", "ogr")
+        self.assertEqual({f.geometry().boundingBox().xMinimum(): f["needs_review"]
+                          for f in second.getFeatures()}, {0: 1, 0.25: 1, 1: 0, 3: 0})
+        points.setCrs(QgsCoordinateReferenceSystem())
+        invalid = self.directory / "invalid.gpkg"
+        with self.assertRaises(QgsProcessingException):
+            self.run_services(areas, points, invalid)
+        self.assertFalse(invalid.exists())
+
     def test_neighborhood_services(self):
         from qgis.core import NULL
         path = ROOT / "examples/neighborhood_services.gpkg"

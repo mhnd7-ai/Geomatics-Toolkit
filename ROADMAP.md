@@ -1,6 +1,6 @@
 # Geomatics Automation Engine
 
-**نقطة البداية** دُمجت أتمتة GitHub في [طلب الدمج 25](https://github.com/mhnd7-ai/Geomatics-Toolkit/pull/25). الخطوة المقترحة التالية هي محرك Python يشغّل مقارنة رفعتين ويُنتج تقريرًا بنفس نتائج الأدوات الحالية. واجهة QGIS وربط AutoCAD مرحلتان لاحقتان.
+دُمج محرك المقارنة في [طلب الدمج 35](https://github.com/mhnd7-ai/Geomatics-Toolkit/pull/35). المرحلة التالية هي دمج أدوات QGIS، بدءًا بتحليل خدمات الأحياء.
 
 This plan covers workflow automation. See the [community roadmap](docs/community-roadmap.md) for broader project priorities and [AGENTS.md](AGENTS.md) for development and test instructions.
 
@@ -8,7 +8,7 @@ This plan covers workflow automation. See the [community roadmap](docs/community
 
 [PR #25](https://github.com/mhnd7-ai/Geomatics-Toolkit/pull/25) added scheduled tests, coverage, dependency updates, security reports, a runtime SBOM and release staging with checksums. A matching tag triggers checks before draft creation. See the [release procedure](docs/github-automation.md). Store submissions and final publication remain manual.
 
-## 2. Python workflow engine — implementation for review
+## 2. Python workflow engine — merged
 
 [Run the sample workflow | تشغيل المثال](docs/workflow.md)
 
@@ -21,11 +21,13 @@ This plan covers workflow automation. See the [community roadmap](docs/community
 
 ### Acceptance checks for the first PR
 
-- [ ] A clean Python environment can run the sample without QGIS, Qt or AutoCAD.
-- [ ] Saving and reloading preserves step order, parameters and output references.
-- [ ] A synthetic fixture exercises `within`, `review`, `new` and `missing`. Compare the report against the existing calculation, including equality at the tolerance boundary.
-- [ ] Invalid configuration creates no output. A failed or cancelled run leaves no partial report and preserves pre-existing files.
-- [ ] Tests exercise cancellation, a failing step and skipped dependents. Report the commands and CI results in the PR.
+[PR #35](https://github.com/mhnd7-ai/Geomatics-Toolkit/pull/35) · [Post-merge tests](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/runs/50567714458) · [Security](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/runs/50567714425)
+
+- [x] A clean Python environment can run the sample without QGIS, Qt or AutoCAD.
+- [x] Saving and reloading preserves step order, parameters and output references.
+- [x] A synthetic fixture exercises `within`, `review`, `new` and `missing`. Compare the report against the existing calculation, including equality at the tolerance boundary.
+- [x] Invalid configuration creates no output. A failed or cancelled run leaves no partial report and preserves pre-existing files.
+- [x] Tests exercise cancellation, a failing step and skipped dependents. Report the commands and CI results in the PR.
 
 ## 3. QGIS integration — proposed
 

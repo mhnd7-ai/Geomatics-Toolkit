@@ -58,7 +58,7 @@ Use AutoCAD for Windows with AutoLISP and ActiveX. In a blank drawing, open the 
 ## Install in QGIS
 
 1. In QGIS 3.40 or a later 3.x release, enable the built-in **Processing** plugin.
-2. Download [survey_tools-1.4.3.zip](dist/survey_tools-1.4.3.zip) using **Download raw file**. Keep the ZIP compressed.
+2. Download [survey_tools-1.5.0.zip](dist/survey_tools-1.5.0.zip) using **Download raw file**. Keep the ZIP compressed.
 3. Open **Plugins → Manage and Install Plugins → Install from ZIP**. Choose the downloaded file and click **Install Plugin**.
 4. Open **Plugins → Survey Tools | أدوات المساحة** and choose your interface language.
 

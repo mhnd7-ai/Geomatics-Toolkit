@@ -6,12 +6,13 @@ from qgis.PyQt.QtWidgets import (
     QAction, QComboBox, QDialog, QFileDialog, QFormLayout, QLabel,
     QPlainTextEdit, QPushButton, QVBoxLayout,
 )
-from qgis.core import Qgis, QgsProject, QgsVectorLayer
+from qgis.core import Qgis, QgsApplication, QgsProject, QgsVectorLayer
 from qgis.gui import QgsMapLayerComboBox, QgsProjectionSelectionDialog
 
 from qgis.core import QgsFieldProxyModel
 from qgis.gui import QgsFieldComboBox
 
+from .service_workflow import SurveyProvider
 from .community import ACTIONS, count_services, indicators
 from .field_tools import dem_dialog, resection_dialog
 from .field_geometry import TOOLS, run_field_tool
@@ -30,14 +31,24 @@ class SurveyTools:
     def __init__(self, iface):
         self.iface = iface
 
+    def initProcessing(self):
+        if not hasattr(self, "provider"):
+            self.provider = SurveyProvider()
+            QgsApplication.processingRegistry().addProvider(self.provider)
+
     def initGui(self):
+        self.initProcessing()
         self.action = QAction(self.menu, self.iface.mainWindow())
         self.action.triggered.connect(self.open)
         self.iface.addPluginToMenu(self.menu, self.action)
 
     def unload(self):
-        self.iface.removePluginMenu(self.menu, self.action)
-        self.action.deleteLater()
+        if hasattr(self, "provider"):
+            QgsApplication.processingRegistry().removeProvider(self.provider)
+            del self.provider
+        if hasattr(self, "action"):
+            self.iface.removePluginMenu(self.menu, self.action)
+            self.action.deleteLater()
 
     def open(self):
         dialog = SurveyDialog(self.iface)

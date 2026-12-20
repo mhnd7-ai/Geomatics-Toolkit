@@ -162,3 +162,13 @@ The perimeter is 401 m. Angular misclosure is 0° and the unbalanced endpoint is
 | ميول أضلاع الخطوط ثلاثية الأبعاد | alignment | ميل +2% للضلع الأول و−1% للثاني حسب اتجاه رسم الخط. يشترط وجود Z بالمتر لكل رأس. |
 
 للتجربة على لابتوب محدود الموارد، ابدأ بالملف المرفق. تقليل فاصل المحطات بيزوّد عدد النقاط الناتجة. الأدوات تستخدم خطوطًا بأضلاع مستقيمة، وتحسب لكل جزء مستقل في المعالم متعددة الأجزاء.
+
+## Neighborhood service workflow | تحليل خدمات الأحياء
+
+Enable Processing and Survey Tools. Open **Processing Toolbox → Survey Tools → Neighborhood service indicators**. In [the sample GeoPackage](examples/neighborhood_services.gpkg), use `neighborhoods`, `schools` and the numeric `population` field. Choose a **new** .gpkg filename on a drive supporting hard links. Open the resulting `indicators` layer in QGIS.
+
+فعّل Processing وإضافة أدوات المساحة. افتح صندوق أدوات المعالجة واختار **أدوات المساحة ← مؤشرات خدمات الأحياء**. استخدم طبقة الأحياء `neighborhoods` ونقط المدارس `schools` وحقل السكان `population` من المثال. احفظ باسم جديد بامتداد .gpkg وافتح طبقة `indicators`. عدد الخدمات المتوقع للأحياء A وB وC وD بالترتيب هو 2 و0 و1 و1. المعدل لكل عشرة آلاف نسمة بيكون فارغ لو السكان صفر أو القيمة مفقودة.
+
+The algorithm ID is `surveytools:neighborhood_services`. It runs the existing count and indicator operations in order. The output retains their counts and NULL handling. Filter on `"needs_review" = 1` to check areas touching a service on their boundary or sharing a point with another area. The flag does not reassign services. A zero means no such case was found.
+
+راجع الأحياء اللي فيها `needs_review = 1`. العلامة بتنبهك لنقطة على الحد أو في أكتر من حي، ومش بتغيّر العد تلقائيًا. اختار مجلد محلي بيدعم الروابط الصلبة زي NTFS. الأداة مش بتستبدل ملف موجود.
