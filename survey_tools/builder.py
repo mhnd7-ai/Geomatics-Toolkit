@@ -58,6 +58,26 @@ class Canvas(QGraphicsView):
         self.setAcceptDrops(True)
         self.setMinimumHeight(220)
 
+    def keyPressEvent(self, event):
+        from qgis.PyQt.QtGui import QKeySequence
+
+        for shortcut, action in (
+            (QKeySequence.Copy, "copy"),
+            (QKeySequence.Paste, "paste"),
+            (QKeySequence.Delete, "delete"),
+        ):
+            if event.matches(shortcut):
+                self.owner.arrange(action)
+                return
+        if event.matches(QKeySequence.Undo):
+            self.owner.dialog.editor.undo()
+        elif event.matches(QKeySequence.Redo):
+            self.owner.dialog.editor.redo()
+        elif event.key() == Qt.Key_F:
+            self.owner.fit()
+        else:
+            super().keyPressEvent(event)
+
     def dragEnterEvent(self, event):
         if event.mimeData().hasFormat(MIME):
             event.acceptProposedAction()
@@ -79,6 +99,10 @@ class Canvas(QGraphicsView):
     def mousePressEvent(self, event):
         item = self.hit(event.pos())
         if item and item.data(1):
+            if event.button() == Qt.RightButton and not item.data(1).startswith(">"):
+                self.owner.disconnect_port(item.data(0), item.data(1))
+                event.accept()
+                return
             self.port = item.data(0), item.data(1)
             event.accept()
             return
@@ -139,6 +163,7 @@ class Builder(QWidget):
         left.addWidget(self.search)
         left.addWidget(self.library)
         self.canvas = Canvas(self)
+        self.canvas.setAccessibleName("Workflow graph / مخطط سير العمل")
         row.addWidget(self.canvas, 1)
         self.notice = QLabel()
         self.notice.setTextFormat(Qt.PlainText)
@@ -171,6 +196,7 @@ class Builder(QWidget):
                 ("Redo", "إعادة", dialog.editor.redo),
                 ("−", "−", lambda: self.zoom(0.8)),
                 ("+", "+", lambda: self.zoom(1.25)),
+                ("Export v1", "تصدير قديم", self.legacy),
                 ("Fit", "احتواء", self.fit),
                 ("Preview", "معاينة", self.preview),
             ],
@@ -388,8 +414,52 @@ class Builder(QWidget):
             if "step" + str(i) not in used
         )
 
+    def legacy(self):
+        from qgis.PyQt.QtWidgets import QFileDialog
+        from .workflow import save_workflow
+
+        try:
+            doc = self.read()
+            doc.pop("visual", None)
+            path, _ = QFileDialog.getSaveFileName(
+                self, "Export v1", "", "JSON (*.json)"
+            )
+            if path:
+                save_workflow(doc, path, **self.dialog.options)
+        except (ValueError, OSError) as exc:
+            self.error(str(exc))
+
+    def graph(self):
+        text = self.dialog.editor.toPlainText()
+        if '"disconnected"' not in text:
+            return self.read()
+        doc = json.loads(text)
+        try:
+            validated = deepcopy(doc)
+            for step in validated["steps"]:
+                for k, v in step["params"].items():
+                    if (
+                        self.registry[step["operation"]].parameters.get(k)
+                        in ("layer", "rows")
+                        and isinstance(v, dict)
+                        and v.get("disconnected") is True
+                    ):
+                        del v["disconnected"]
+            plan(validated, **self.dialog.options)
+        except (KeyError, AttributeError, TypeError) as exc:
+            raise ValueError("Invalid draft") from exc
+        return doc
+
+    def disconnect_port(self, index, key):
+        try:
+            doc = self.read()
+            doc["steps"][index]["params"][key]["disconnected"] = True
+            self.replace(json.dumps(doc, ensure_ascii=False, indent=2))
+        except ValueError as exc:
+            self.error(str(exc))
+
     def connect_ports(self, a, b):
-        doc = self.read()
+        doc = self.graph()
         steps = doc["steps"]
         if b[1].startswith(">"):
             a, b = b, a
@@ -494,7 +564,7 @@ class Builder(QWidget):
         scene = self.canvas.scene()
         scene.clear()
         try:
-            doc = self.read()
+            doc = self.graph()
             steps = doc["steps"]
         except ValueError as exc:
             self.error(str(exc))
@@ -502,8 +572,8 @@ class Builder(QWidget):
         self.notice.setStyleSheet("")
         self.notice.setText(
             self.dialog.t(
-                "Drag an operation here. Double-click to edit. Drag teal to gold to reconnect.",
-                "اسحب عملية هنا. انقر مرتين للتعديل. اسحب من الأخضر للذهبي للتوصيل.",
+                "Drag an operation here. Double-click to edit. Right-click gold to detach. Drag teal to reconnect.",
+                "اسحب عملية هنا. انقر مرتين للتعديل. يمين على الذهبي للفصل. اسحب من الأخضر للتوصيل.",
             )
         )
         ports = {}
@@ -558,6 +628,17 @@ class Builder(QWidget):
             offset = 56
             for key, value in step["params"].items():
                 if isinstance(value, dict) and "step" in value:
+                    if value.get("disconnected"):
+                        self.error(
+                            self.dialog.t(
+                                "Reconnect red port or Undo",
+                                "وصل المدخل الأحمر أو تراجع",
+                            )
+                        )
+                        port(key, 0, offset, "#dc4030")
+                        text(key, offset - 6)
+                        offset += 21
+                        continue
                     start = ports[value["step"]]
                     end = port(key, 0, offset, "#d19421")
                     text(key, offset - 6)

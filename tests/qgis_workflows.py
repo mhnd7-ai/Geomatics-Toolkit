@@ -426,6 +426,30 @@ class DialogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             document("issues",[],self.directory/"invalid",dict(maps=True,selected=[999999]),lambda:None,inserts=[(self.layer,"Map",None)])
 
+    def test_draft_graphs(self):
+        from survey_tools.workflow_dialog import WorkflowDialog
+        d=WorkflowDialog(self.iface.window)
+        b=d.builder
+        for n in (10,50,100):
+            steps=[dict(id="read",operation="import_xy",params=dict(source="data.csv",epsg=32635))]
+            for i in range(1,n):
+                steps.append(dict(id=f"s{i}",operation="validate",params=dict(layer=dict(step=steps[-1]["id"],output="layer"))))
+            self.assertTrue(b.commit(dict(steps=steps,version=1)))
+            b.fit()
+            b.disconnect_port(1,"layer")
+            with self.assertRaises(ValueError):b.read()
+            QTest.keyClick(b.canvas,Qt.Key_Z,Qt.ControlModifier)
+            self.assertEqual(b.read()["steps"],steps)
+            b.disconnect_port(1,"layer")
+            self.assertTrue(b.connect_ports((0,">layer"),(1,"layer")))
+            self.assertEqual(b.read()["steps"],steps)
+            b.arrange("manual")
+            path=self.directory/f"{n}.json"
+            with patch("qgis.PyQt.QtWidgets.QFileDialog.getSaveFileName",return_value=(str(path),"")):
+                b.legacy()
+            self.assertEqual(json.loads(path.read_text()),dict(version=1,steps=steps))
+        d.deleteLater()
+
     def automation_provider(self):
         from survey_tools.service_workflow import SurveyProvider
         registry = QgsApplication.processingRegistry()
