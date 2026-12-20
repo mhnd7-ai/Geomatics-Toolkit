@@ -1,4 +1,4 @@
-Loaded package from /tmp/phasec/finalprofile/profiles/default/python/plugins/survey_tools/__init__.py
+Loaded package from /tmp/tmp.unxmYMqlox/profile/profiles/default/python/plugins/survey_tools/__init__.py
 Plugin menu action opened modal dialog
 Applied Night Mapping
 home PyQt5.QtCore.QSize(735, 490) device ratio 1.5
@@ -18,6 +18,7 @@ test_builder_templates (<run_path>.DialogTests.test_builder_templates) ... ok
 test_chainage_and_offset (<run_path>.DialogTests.test_chainage_and_offset) ... ok
 test_corner_schedule (<run_path>.DialogTests.test_corner_schedule) ... ok
 test_dem_comparison (<run_path>.DialogTests.test_dem_comparison) ... ok
+test_disposed_runner_without_execution (<run_path>.DialogTests.test_disposed_runner_without_execution) ... ok
 test_document_recovery (<run_path>.DialogTests.test_document_recovery) ... ok
 test_duplicate_check_in_both_languages (<run_path>.DialogTests.test_duplicate_check_in_both_languages) ... ok
 test_editor_cancellation (<run_path>.DialogTests.test_editor_cancellation) ... ok
@@ -58,7 +59,7 @@ test_traverse_dialog (<run_path>.DialogTests.test_traverse_dialog) ... ok
 test_worked_resection (<run_path>.DialogTests.test_worked_resection) ... ok
 
 ----------------------------------------------------------------------
-Ran 49 tests in 3.450s
+Ran 50 tests in 3.600s
 
 OK
 Reloaded package and removed provider

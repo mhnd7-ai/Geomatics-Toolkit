@@ -222,10 +222,34 @@ class DialogTests(unittest.TestCase):
         timer.timeout.connect(loop.quit)
         timer.start(15000)
         plugin.unload()
-        loop.exec_()
+        # A synchronous cancellation can queue deleteLater at the outer
+        # event-loop level. Flush that request before entering a nested loop.
+        from qgis.PyQt.QtCore import QEvent
+        QApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+        if not sip.isdeleted(editor):
+            loop.exec_()
         timer.stop()
         self.assertTrue(sip.isdeleted(editor))
         self.assertFalse((self.directory / "stop_checked.csv").exists())
+
+    def test_disposed_runner_without_execution(self):
+        from survey_tools.workflow_dialog import WorkflowDialog, TaskFeedback
+        from qgis.PyQt import sip
+        from qgis.PyQt.QtCore import QObject
+        editor = WorkflowDialog(None)
+        self.addCleanup(editor.deleteLater)
+        editor.feedback = TaskFeedback(False)
+        editor.feedback.cancel()
+        editor.settings.setEnabled(False)
+        editor.task = QObject()
+        editor.task.destroyed.connect(editor.runner_disposed)
+        editor.runner_disposed()
+        self.assertIsNotNone(editor.task)
+        sip.delete(editor.task)
+        self.assertIsNone(editor.task)
+        self.assertIsNone(editor.feedback)
+        self.assertTrue(editor.settings.isEnabled())
+        self.assertIn("Cancelled", editor.status.text())
 
     def test_preflight_clears_previous_success(self):
         from survey_tools.workflow_dialog import WorkflowDialog

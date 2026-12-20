@@ -244,6 +244,7 @@ class WorkflowDialog(QDialog):
             algorithm, params, self.context, self.feedback
         )
         self.task.executed.connect(self.finished_run)
+        self.task.destroyed.connect(self.runner_disposed)
         self.feedback.detail.connect(self.detail, Qt.QueuedConnection)
         self.feedback.progressChanged.connect(self.progress, Qt.QueuedConnection)
         self.settings.setEnabled(False)
@@ -272,6 +273,13 @@ class WorkflowDialog(QDialog):
             self.stop()
         elif self.may_replace():
             super().reject()
+
+    def runner_disposed(self):
+        # Cancellation while queued can dispose the runner without executed.
+        # Ignore delayed disposal from a previous run.
+        from qgis.PyQt import sip
+        if self.task is not None and sip.isdeleted(self.task):
+            self.finished_run(False, {})
 
     def finished_run(self, ok, results):
         if self.feedback.isCanceled():

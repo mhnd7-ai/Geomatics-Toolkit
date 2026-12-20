@@ -1,0 +1,75 @@
+Loaded package from /tmp/phasec/finalprofile/profiles/default/python/plugins/survey_tools/__init__.py
+Plugin menu action opened modal dialog
+Applied Night Mapping
+home PyQt5.QtCore.QSize(735, 490) device ratio 1.0
+builder PyQt5.QtCore.QSize(860, 580) device ratio 1.0
+Imported 3 PointZ features; rejected geographic and foot-based CRS
+Native countpointsinpolygon: 1 of 3 inside
+Rejected mismatched CRS and two undefined CRS
+Exported layout 001-Survey sheet.pdf 2998 bytes
+test_active_editor_unload (<run_path>.DialogTests.test_active_editor_unload) ... FAIL
+test_alignment_stations (<run_path>.DialogTests.test_alignment_stations) ... ok
+test_all_labels_and_direction (<run_path>.DialogTests.test_all_labels_and_direction) ... ok
+test_atlas (<run_path>.DialogTests.test_atlas) ... ok
+test_atlas_against_independent_rectangles (<run_path>.DialogTests.test_atlas_against_independent_rectangles) ... ok
+test_background_editor (<run_path>.DialogTests.test_background_editor) ... ok
+test_builder_edit (<run_path>.DialogTests.test_builder_edit) ... ok
+test_builder_templates (<run_path>.DialogTests.test_builder_templates) ... ok
+test_chainage_and_offset (<run_path>.DialogTests.test_chainage_and_offset) ... ok
+test_corner_schedule (<run_path>.DialogTests.test_corner_schedule) ... ok
+test_dem_comparison (<run_path>.DialogTests.test_dem_comparison) ... ok
+test_document_recovery (<run_path>.DialogTests.test_document_recovery) ... ok
+test_duplicate_check_in_both_languages (<run_path>.DialogTests.test_duplicate_check_in_both_languages) ... ok
+test_editor_cancellation (<run_path>.DialogTests.test_editor_cancellation) ... ok
+test_export_points (<run_path>.DialogTests.test_export_points) ... ok
+test_geographic_csv_bounds (<run_path>.DialogTests.test_geographic_csv_bounds) ... ok
+test_grade_rejects_missing_z (<run_path>.DialogTests.test_grade_rejects_missing_z) ... ok
+test_home (<run_path>.DialogTests.test_home) ... ok
+test_independent_grid_and_z (<run_path>.DialogTests.test_independent_grid_and_z) ... ok
+test_invalid_csv (<run_path>.DialogTests.test_invalid_csv) ... ok
+test_invalid_parcel (<run_path>.DialogTests.test_invalid_parcel) ... ok
+test_inventory (<run_path>.DialogTests.test_inventory) ... ok
+test_json_bad_crs_and_package (<run_path>.DialogTests.test_json_bad_crs_and_package) ... ok
+test_json_batches (<run_path>.DialogTests.test_json_batches) ... ok
+test_json_repeat (<run_path>.DialogTests.test_json_repeat) ... ok
+test_json_services (<run_path>.DialogTests.test_json_services) ... ok
+test_keyboard_accessibility (<run_path>.DialogTests.test_keyboard_accessibility) ... ok
+test_large_point_loader (<run_path>.DialogTests.test_large_point_loader) ... ok
+test_longitude_bounds_and_projected_metres (<run_path>.DialogTests.test_longitude_bounds_and_projected_metres) ... ok
+test_map_pdf (<run_path>.DialogTests.test_map_pdf) ... ok
+test_measurements (<run_path>.DialogTests.test_measurements) ... ok
+test_menu_lifecycle (<run_path>.DialogTests.test_menu_lifecycle) ... ok
+test_neighborhood_services (<run_path>.DialogTests.test_neighborhood_services) ... ok
+test_null_id_export (<run_path>.DialogTests.test_null_id_export) ... ok
+test_population_reference_and_invalid_counts (<run_path>.DialogTests.test_population_reference_and_invalid_counts) ... ok
+test_preflight_clears_previous_success (<run_path>.DialogTests.test_preflight_clears_previous_success) ... ok
+test_projected_point_report (<run_path>.DialogTests.test_projected_point_report) ... ok
+test_repeat_survey_dialog (<run_path>.DialogTests.test_repeat_survey_dialog) ... ok
+test_reports (<run_path>.DialogTests.test_reports) ... ok
+test_reprojection (<run_path>.DialogTests.test_reprojection) ... ok
+test_resection_dialog_direction (<run_path>.DialogTests.test_resection_dialog_direction) ... ok
+test_segment_azimuths (<run_path>.DialogTests.test_segment_azimuths) ... ok
+test_service_boundaries_and_cancellation (<run_path>.DialogTests.test_service_boundaries_and_cancellation) ... ok
+test_service_workflow (<run_path>.DialogTests.test_service_workflow) ... ok
+test_signed_grades (<run_path>.DialogTests.test_signed_grades) ... ok
+test_stakeout (<run_path>.DialogTests.test_stakeout) ... ok
+test_station_interval_at_decimal_endpoint (<run_path>.DialogTests.test_station_interval_at_decimal_endpoint) ... ok
+test_traverse_dialog (<run_path>.DialogTests.test_traverse_dialog) ... ok
+test_worked_resection (<run_path>.DialogTests.test_worked_resection) ... ok
+
+======================================================================
+FAIL: test_active_editor_unload (<run_path>.DialogTests.test_active_editor_unload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/c/tests/qgis_workflows.py", line 227, in test_active_editor_unload
+    self.assertTrue(sip.isdeleted(editor))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 49 tests in 18.050s
+
+FAILED (failures=1)
+Traceback (most recent call last):
+  File "<string>", line 112, in probe
+AssertionError

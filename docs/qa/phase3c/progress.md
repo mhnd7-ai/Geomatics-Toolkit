@@ -8,3 +8,5 @@ The ten original requirements were supplied during verification. Earlier baselin
 4. DONE. Analytic controls for UTM 35N, negative Z, resection, Bowditch corrections, DEM and independent rectangle counts, rates, extents and density passed.
 5. DONE for automated cases. 48 PyQGIS checks including all 19 tools, five saved templates, batch, nine report types, page counts and rendered school-marker checks on four atlas maps.
 6. DONE for Qt/Linux scope. Native Night Mapping and light theme captured at 1.5 device ratio. Tested RTL/LTR, Ctrl+F, Tab, Enter and accessible labels. Scroll editor settings to keep cancel reachable at 860×580. Windows display and screen-reader testing pending.
+7. DONE. Reviewed #26–33, Python minima and existing checks. Isolated environment 68 tests. Bandit, pip-audit, pip check, Ruff F/E9, SBOM, release rehearsal and ZIP comparison passed.
+8. DONE on Linux. 68 standalone and 50 PyQGIS tests before kit additions. Initial cycle 5 failed editor teardown. After cleanup changes, ten worker stress processes and 20 consecutive Desktop install / startup / suite / reload / normal shutdown cycles passed. Check verification.md and cycles.txt.
