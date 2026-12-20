@@ -17,6 +17,7 @@ from qgis.PyQt.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QPlainTextEdit,
+    QScrollArea,
     QProgressBar,
     QPushButton,
     QVBoxLayout,
@@ -54,7 +55,11 @@ class WorkflowDialog(QDialog):
         self.language.addItems(["English", "العربية"])
         layout.addWidget(self.language)
         self.settings = QWidget()
-        layout.addWidget(self.settings)
+        self.scroll = QScrollArea()
+        self.scroll.setWidgetResizable(True)
+        self.scroll.setFrameShape(QScrollArea.NoFrame)
+        self.scroll.setWidget(self.settings)
+        layout.addWidget(self.scroll, 1)
         form = QVBoxLayout(self.settings)
         for group in (
             [
@@ -136,6 +141,9 @@ class WorkflowDialog(QDialog):
         self.keep.setText(self.t("Continue after a file fails", "متابعة بعد فشل ملف"))
         self.run.setText(self.t("Run saved workflow", "تشغيل الملف المحفوظ"))
         self.cancel.setText(self.t("Cancel", "إلغاء"))
+        self.language.setAccessibleName(self.t("Language", "اللغة"))
+        self.editor.setAccessibleName(self.t("Workflow JSON", "ملف سير العمل"))
+        self.bar.setAccessibleName(self.t("Workflow progress", "تقدم سير العمل"))
         self.builder.translate()
         self.tabs.setTabText(0, self.t("Visual builder", "الباني المرئي"))
         self.tabs.setTabText(1, self.t("Advanced JSON", "تحرير JSON"))
@@ -209,6 +217,9 @@ class WorkflowDialog(QDialog):
     def start(self):
         if self.task:
             return
+        self.bar.setValue(0)
+        self.builder.states.clear()
+        self.builder.redraw()
         if not self.path or self.editor.document().isModified() or not self.output:
             self.status.setText(
                 self.t(
@@ -229,16 +240,15 @@ class WorkflowDialog(QDialog):
             "FILES": self.files,
             "FOLDER": self.folder,
         }
-        self.builder.states.clear()
         self.task = QgsProcessingAlgRunnerTask(
             algorithm, params, self.context, self.feedback
         )
         self.task.executed.connect(self.finished_run)
+        self.task.destroyed.connect(self.runner_disposed)
         self.feedback.detail.connect(self.detail, Qt.QueuedConnection)
         self.feedback.progressChanged.connect(self.progress, Qt.QueuedConnection)
         self.settings.setEnabled(False)
         self.cancel.setEnabled(True)
-        self.bar.setValue(0)
         self.status.setText(self.t("Checking inputs…", "جارٍ فحص المدخلات…"))
         QgsApplication.taskManager().addTask(self.task)
 
@@ -263,6 +273,13 @@ class WorkflowDialog(QDialog):
             self.stop()
         elif self.may_replace():
             super().reject()
+
+    def runner_disposed(self):
+        # Cancellation while queued can dispose the runner without executed.
+        # Ignore delayed disposal from a previous run.
+        from qgis.PyQt import sip
+        if self.task is not None and sip.isdeleted(self.task):
+            self.finished_run(False, {})
 
     def finished_run(self, ok, results):
         if self.feedback.isCanceled():

@@ -29,6 +29,15 @@ MIME = "application/x-survey-operation"
 
 
 class Library(QListWidget):
+    def keyPressEvent(self, event):
+        if event.key() in (Qt.Key_Enter, Qt.Key_Return):
+            item = self.currentItem()
+            if item and not item.isHidden():
+                self.itemActivated.emit(item)
+            event.accept()
+            return
+        super().keyPressEvent(event)
+
     def startDrag(self, actions):
         drag = QDrag(self)
         data = QMimeData()
@@ -117,7 +126,7 @@ class Builder(QWidget):
         self.search.setMaximumWidth(175)
         self.library.addItems(sorted(self.registry))
         self.library.setDragEnabled(True)
-        self.library.itemDoubleClicked.connect(lambda item: self.configure(item.text()))
+        self.library.itemActivated.connect(lambda item: self.configure(item.text()))
         self.search.textChanged.connect(self.filter)
         left.addWidget(self.search)
         left.addWidget(self.library)
@@ -160,6 +169,20 @@ class Builder(QWidget):
         for button, en, ar in self.controls:
             button.setText(t(en, ar))
         self.search.setPlaceholderText(t("Search operations", "ابحث في العمليات"))
+        self.search.setAccessibleName(self.search.placeholderText())
+        self.templates.setAccessibleName(t("Workflow templates", "قوالب سير العمل"))
+        self.library.setAccessibleName(t("Operations", "العمليات"))
+        self.canvas.setAccessibleName(t("Workflow diagram", "مخطط سير العمل"))
+        for button, symbol, _ in self.controls:
+            name = {
+                "↑": t("Move step up", "نقل الخطوة لأعلى"),
+                "↓": t("Move step down", "نقل الخطوة لأسفل"),
+                "−": t("Zoom out", "تصغير"),
+                "+": t("Zoom in", "تكبير"),
+            }.get(symbol)
+            if name:
+                button.setAccessibleName(name)
+                button.setToolTip(name)
         self.templates.clear()
         self.templates.addItems(
             [

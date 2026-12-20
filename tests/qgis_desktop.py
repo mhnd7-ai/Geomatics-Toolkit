@@ -47,6 +47,21 @@ def probe():
                 QApplication.processEvents()
                 assert plugin.hub.grab().save(str(evidence / f"home-{lang}.png"))
                 assert plugin.editor.grab().save(str(evidence / f"builder-{lang}.png"))
+            if "Night Mapping" in QgsApplication.uiThemes():
+                QgsApplication.setUITheme("Night Mapping")
+                print("Applied Night Mapping", file=log)
+                for widget, name, size in ((plugin.hub, "home", (735, 490)),
+                                            (plugin.editor, "builder", (860, 580))):
+                    widget.resize(*size)
+                    QApplication.processEvents()
+                    plugin.editor.builder.fit()
+                    image = widget.grab()
+                    print(name, widget.size(), "device ratio", image.devicePixelRatio(), file=log)
+                    assert image.save(str(evidence / f"{name}-dark-ar.png"))
+                assert plugin.editor.height() <= 580
+                QgsApplication.setUITheme("default")
+            else:
+                print("Night Mapping unavailable", file=log)
             plugin.hub.hide()
             plugin.editor.hide()
             project = QgsProject.instance()
@@ -95,6 +110,7 @@ def probe():
                 unittest.defaultTestLoader.loadTestsFromTestCase(suite_class)
             )
             assert result.wasSuccessful()
+            runpy.run_path(str(root / "tests/qgis_kit.py"))["verify"](root, log)
             assert utils.unloadPlugin("survey_tools")
             assert not registry.algorithmById(algorithm_id)
             assert not registry.algorithmById("surveytools:workflow")
@@ -108,6 +124,8 @@ def probe():
             traceback.print_exc(file=log)
             log.flush()
             os._exit(1)
-    os._exit(0)
+    project.clear()
+    project.setDirty(False)
+    QTimer.singleShot(0, utils.iface.mainWindow().close)
 
 QTimer.singleShot(300, probe)

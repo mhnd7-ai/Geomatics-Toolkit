@@ -72,6 +72,9 @@ class SurveyTools:
         if hasattr(self, "editor"):
             self.editor.hide()
             if self.editor.task:
+                # A queued task cancelled before run() may never emit executed.
+                # Keep worker context alive through task destruction in that case.
+                self.editor.task.destroyed.connect(self.editor.deleteLater)
                 self.editor.task.executed.connect(self.editor.deleteLater)
                 self.editor.stop()
             else:

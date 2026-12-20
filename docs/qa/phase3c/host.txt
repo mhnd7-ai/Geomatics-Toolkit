@@ -1,0 +1,75 @@
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+test_active_editor_unload (__main__.DialogTests.test_active_editor_unload) ... This plugin does not support propagateSizeHints()
+This plugin does not support raise()
+ok
+test_alignment_stations (__main__.DialogTests.test_alignment_stations) ... ok
+test_all_labels_and_direction (__main__.DialogTests.test_all_labels_and_direction) ... ok
+test_atlas (__main__.DialogTests.test_atlas) ... ok
+test_atlas_against_independent_rectangles (__main__.DialogTests.test_atlas_against_independent_rectangles) ... ok
+test_background_editor (__main__.DialogTests.test_background_editor) ... ok
+test_builder_edit (__main__.DialogTests.test_builder_edit) ... ok
+test_builder_templates (__main__.DialogTests.test_builder_templates) ... ok
+test_chainage_and_offset (__main__.DialogTests.test_chainage_and_offset) ... ok
+test_corner_schedule (__main__.DialogTests.test_corner_schedule) ... ok
+test_dem_comparison (__main__.DialogTests.test_dem_comparison) ... This plugin does not support propagateSizeHints()
+ok
+test_disposed_runner_without_execution (__main__.DialogTests.test_disposed_runner_without_execution) ... ok
+test_document_recovery (__main__.DialogTests.test_document_recovery) ... ok
+test_duplicate_check_in_both_languages (__main__.DialogTests.test_duplicate_check_in_both_languages) ... ok
+test_editor_cancellation (__main__.DialogTests.test_editor_cancellation) ... ok
+test_export_points (__main__.DialogTests.test_export_points) ... ok
+test_geographic_csv_bounds (__main__.DialogTests.test_geographic_csv_bounds) ... ok
+test_grade_rejects_missing_z (__main__.DialogTests.test_grade_rejects_missing_z) ... ok
+test_home (__main__.DialogTests.test_home) ... This plugin does not support propagateSizeHints()
+This plugin does not support raise()
+ok
+test_independent_grid_and_z (__main__.DialogTests.test_independent_grid_and_z) ... ok
+test_invalid_csv (__main__.DialogTests.test_invalid_csv) ... ok
+test_invalid_parcel (__main__.DialogTests.test_invalid_parcel) ... ok
+test_inventory (__main__.DialogTests.test_inventory) ... ok
+test_json_bad_crs_and_package (__main__.DialogTests.test_json_bad_crs_and_package) ... ok
+test_json_batches (__main__.DialogTests.test_json_batches) ... ok
+test_json_repeat (__main__.DialogTests.test_json_repeat) ... ok
+test_json_services (__main__.DialogTests.test_json_services) ... ok
+test_keyboard_accessibility (__main__.DialogTests.test_keyboard_accessibility) ... This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+ok
+test_large_point_loader (__main__.DialogTests.test_large_point_loader) ... ok
+test_longitude_bounds_and_projected_metres (__main__.DialogTests.test_longitude_bounds_and_projected_metres) ... ok
+test_map_pdf (__main__.DialogTests.test_map_pdf) ... ok
+test_measurements (__main__.DialogTests.test_measurements) ... ok
+test_menu_lifecycle (__main__.DialogTests.test_menu_lifecycle) ... This plugin does not support propagateSizeHints()
+This plugin does not support raise()
+This plugin does not support propagateSizeHints()
+This plugin does not support raise()
+ok
+test_neighborhood_services (__main__.DialogTests.test_neighborhood_services) ... ok
+test_null_id_export (__main__.DialogTests.test_null_id_export) ... ok
+test_population_reference_and_invalid_counts (__main__.DialogTests.test_population_reference_and_invalid_counts) ... ok
+test_preflight_clears_previous_success (__main__.DialogTests.test_preflight_clears_previous_success) ... ok
+test_projected_point_report (__main__.DialogTests.test_projected_point_report) ... ok
+test_repeat_survey_dialog (__main__.DialogTests.test_repeat_survey_dialog) ... This plugin does not support propagateSizeHints()
+ok
+test_reports (__main__.DialogTests.test_reports) ... ok
+test_reprojection (__main__.DialogTests.test_reprojection) ... ok
+test_resection_dialog_direction (__main__.DialogTests.test_resection_dialog_direction) ... This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+ok
+test_segment_azimuths (__main__.DialogTests.test_segment_azimuths) ... ok
+test_service_boundaries_and_cancellation (__main__.DialogTests.test_service_boundaries_and_cancellation) ... ok
+test_service_workflow (__main__.DialogTests.test_service_workflow) ... ok
+test_signed_grades (__main__.DialogTests.test_signed_grades) ... ok
+test_stakeout (__main__.DialogTests.test_stakeout) ... ok
+test_station_interval_at_decimal_endpoint (__main__.DialogTests.test_station_interval_at_decimal_endpoint) ... ok
+test_traverse_dialog (__main__.DialogTests.test_traverse_dialog) ... This plugin does not support propagateSizeHints()
+ok
+test_worked_resection (__main__.DialogTests.test_worked_resection) ... This plugin does not support propagateSizeHints()
+ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 2.965s
+
+OK
+Cancellation to event loop return (ms) 3.34

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from qgis.PyQt.QtCore import QMetaType
 from qgis.core import (
-    Qgis, QgsVariantUtils, QgsDistanceArea, QgsFeature, QgsField, QgsGeometry, QgsLayoutExporter,
+    Qgis, QgsVariantUtils, QgsDistanceArea, QgsFeature, QgsFeatureRequest, QgsField, QgsGeometry, QgsLayoutExporter,
     QgsLayoutItemMap, QgsLayoutPoint, QgsLayoutSize, QgsPointXY, QgsPrintLayout,
     QgsProject, QgsVectorLayer, QgsWkbTypes,
 )
@@ -45,7 +45,7 @@ def import_points(path, crs, tr, check=lambda: None):
             check()
             try:
                 x, y = float(row["x"]), float(row["y"])
-                if geographic and abs(y) > 90:
+                if geographic and (abs(y) > 90 or abs(x) > 180):
                     raise ValueError()
                 if None in row or not row["id"].strip() or not all(map(math.isfinite, (x, y))):
                     raise ValueError()
@@ -121,7 +121,7 @@ def iter_issues(layer, tr, check=lambda: None, *, count_only=False):
     seen = set() if count_only else {}
     if not layer.crs().isValid():
         yield tr("Missing layer CRS", "نظام إحداثيات الطبقة غير محدد")
-    for feature in layer.getFeatures():
+    for feature in layer.getFeatures(QgsFeatureRequest().setNoAttributes()):
         check()
         geometry = feature.geometry()
         if geometry.isEmpty():

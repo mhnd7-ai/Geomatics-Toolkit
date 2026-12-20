@@ -55,16 +55,20 @@ Use AutoCAD for Windows with AutoLISP and ActiveX. In a blank drawing, open the 
 
 [دليل التجربة بالعربي](autocad/SURVEY-AR.md) · [Manual test photos and observations (PDF, 11 pages)](autocad/Geomatics_Toolkit_AutoCAD_Test_Evidence.pdf)
 
-## Phase 3B experimental candidate
+## Phase 3C experimental candidate
 
-[Visual builder, atlas and reports | الباني والأطلس والتقارير](docs/phase3b.md) · [اختبارات اللابتوب](docs/qa/phase3b/laptop-ar.md) · [Checksums](docs/qa/phase3b/SHA256SUMS.txt)
+[Windows QA kit](dist/Geomatics-Windows-QA-1.7.1.zip) · [Kit SHA-256](docs/qa/phase3c/kit.sha256) · [دليل الاختبار على ويندوز PDF](docs/qa/phase3c/Guide-AR.pdf) · [Checklist](docs/qa/phase3c/Checklist.csv)
 
-[Run workflows and batches | تشغيل الدفعات](docs/batch.md) in QGIS with the 1.7.0 review ZIP. The 19 original dialog actions remain. Use the separate **Automation** menu action or **surveytools:workflow** in Processing. [QA evidence](docs/qa/phase3b/README.md) · [Released 1.5.0](https://github.com/mhnd7-ai/Geomatics-Toolkit/releases/tag/v1.5.0)
+Extract the outer kit and install only the ZIP in Plugin. Use a disposable profile. Windows acceptance and maintainer approval are pending.
+
+[Visual builder, atlas and reports | الباني والأطلس والتقارير](docs/phase3b.md) · [اختبارات اللابتوب](docs/qa/phase3c/Guide-AR.md) · [Checksums](docs/qa/phase3c/SHA256SUMS.txt)
+
+[Run workflows and batches | تشغيل الدفعات](docs/batch.md) in QGIS with the 1.7.1 review ZIP. The 19 original dialog actions remain. Use the separate **Automation** menu action or **surveytools:workflow** in Processing. [QA evidence](docs/qa/phase3c/README.md) · [Released 1.5.0](https://github.com/mhnd7-ai/Geomatics-Toolkit/releases/tag/v1.5.0)
 
 ## Install in QGIS
 
 1. In QGIS 3.40 or a later 3.x release, enable the built-in **Processing** plugin.
-2. Download [survey_tools-1.7.0.zip](dist/survey_tools-1.7.0.zip) using **Download raw file**. Keep the ZIP compressed.
+2. Download [survey_tools-1.7.1.zip](dist/survey_tools-1.7.1.zip) using **Download raw file**. Keep the ZIP compressed.
 3. Open **Plugins → Manage and Install Plugins → Install from ZIP**. Choose the downloaded file and click **Install Plugin**.
 4. Open **Plugins → Survey Tools | أدوات المساحة** and choose your interface language.
 

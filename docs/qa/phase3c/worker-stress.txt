@@ -1,0 +1,10 @@
+1 exit 0 Cancellation to event loop return (ms) 2.56
+2 exit 0 Cancellation to event loop return (ms) 2.37
+3 exit 0 Cancellation to event loop return (ms) 3.46
+4 exit 0 Cancellation to event loop return (ms) 2.53
+5 exit 0 Cancellation to event loop return (ms) 2.57
+6 exit 0 Cancellation to event loop return (ms) 2.38
+7 exit 0 Cancellation to event loop return (ms) 2.45
+8 exit 0 Cancellation to event loop return (ms) 3.27
+9 exit 0 Cancellation to event loop return (ms) 2.65
+10 exit 0 Cancellation to event loop return (ms) 2.63

@@ -2,7 +2,7 @@
 
 ## Install and run
 
-1. Install [Survey Tools 1.7.0 candidate](../dist/survey_tools-1.7.0.zip) using **Plugins → Manage and Install Plugins → Install from ZIP** in a fresh QGIS 3.40+ profile with Processing enabled. Keep the ZIP compressed. Download the [examples](../examples) folder separately with its original layout.
+1. Install [Survey Tools 1.7.1 candidate](../dist/survey_tools-1.7.1.zip) using **Plugins → Manage and Install Plugins → Install from ZIP** in a fresh QGIS 3.40+ profile with Processing enabled. Keep the ZIP compressed. Download the [examples](../examples) folder separately with its original layout.
 2. Open **Plugins → Survey Tools → Automation**. Select English or Arabic. Open a JSON file, edit it if needed, then **Save as** a new JSON file beside its fixed inputs. The editor uses plain JSON. Run reads the saved file again.
 3. Select an existing empty output folder. For a fixed workflow leave the batch selection empty. For a template select either multiple files or one input folder. **Clear batch** returns to fixed mode. Folder scans include matching regular files directly inside the folder and skip symlinks.
 4. Choose whether to continue after a failed file. Run, check the current basename and step, or cancel. Inspect `workflow-report.json` and open outputs manually. Use a new output directory for another run.

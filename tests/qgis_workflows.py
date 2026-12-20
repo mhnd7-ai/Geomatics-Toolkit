@@ -194,6 +194,74 @@ class DialogTests(unittest.TestCase):
         self.assertEqual(self.iface.removePluginMenu.call_count,3)
         self.assertEqual(bool(registry.providerById("surveytools")),bool(existing))
 
+    def test_active_editor_unload(self):
+        from unittest.mock import Mock
+        from survey_tools.plugin import SurveyTools
+        from qgis.PyQt.QtCore import QEventLoop
+        from qgis.PyQt import sip
+        self.iface.addPluginToMenu = Mock()
+        self.iface.removePluginMenu = Mock()
+        plugin = SurveyTools(self.iface)
+        registry = QgsApplication.processingRegistry()
+        if registry.providerById("surveytools"):
+            plugin.initProcessing = lambda: None
+        plugin.initGui()
+        plugin.open_workflow()
+        editor = plugin.editor
+        path = ROOT / "examples/batch_xy.json"
+        editor.path = str(path)
+        editor.editor.setPlainText(path.read_text())
+        source = self.directory / "stop.csv"
+        source.write_text("id,x,y\n" + "a,1,2\n" * 50000)
+        editor.files = [str(source)]
+        editor.output = str(self.directory)
+        loop = QEventLoop()
+        editor.destroyed.connect(loop.quit)
+        editor.start()
+        timer = QTimer()
+        timer.timeout.connect(loop.quit)
+        timer.start(15000)
+        plugin.unload()
+        # A synchronous cancellation can queue deleteLater at the outer
+        # event-loop level. Flush that request before entering a nested loop.
+        from qgis.PyQt.QtCore import QEvent
+        QApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+        if not sip.isdeleted(editor):
+            loop.exec_()
+        timer.stop()
+        self.assertTrue(sip.isdeleted(editor))
+        self.assertFalse((self.directory / "stop_checked.csv").exists())
+
+    def test_disposed_runner_without_execution(self):
+        from survey_tools.workflow_dialog import WorkflowDialog, TaskFeedback
+        from qgis.PyQt import sip
+        from qgis.PyQt.QtCore import QObject
+        editor = WorkflowDialog(None)
+        self.addCleanup(editor.deleteLater)
+        editor.feedback = TaskFeedback(False)
+        editor.feedback.cancel()
+        editor.settings.setEnabled(False)
+        editor.task = QObject()
+        editor.task.destroyed.connect(editor.runner_disposed)
+        editor.runner_disposed()
+        self.assertIsNotNone(editor.task)
+        sip.delete(editor.task)
+        self.assertIsNone(editor.task)
+        self.assertIsNone(editor.feedback)
+        self.assertTrue(editor.settings.isEnabled())
+        self.assertIn("Cancelled", editor.status.text())
+
+    def test_preflight_clears_previous_success(self):
+        from survey_tools.workflow_dialog import WorkflowDialog
+        dialog = WorkflowDialog(None)
+        self.addCleanup(dialog.deleteLater)
+        dialog.bar.setValue(100)
+        dialog.builder.states["read"] = "success"
+        dialog.start()
+        self.assertEqual(dialog.bar.value(), 0)
+        self.assertFalse(dialog.builder.states)
+        self.assertNotIn("workflow-report.json", dialog.status.text())
+
     def test_document_recovery(self):
         from survey_tools.pages import collection
         from survey_tools.reports import spatial,safe_cell
@@ -222,6 +290,47 @@ class DialogTests(unittest.TestCase):
         logo=Path(sys.modules["survey_tools"].__file__).parent/"icon.png"
         spatial(self.layer,target,dict(type="coordinates",logo=logo),lambda:None)
         self.assertTrue((target/"report.pdf").exists())
+
+    def test_keyboard_accessibility(self):
+        from survey_tools.workflow_dialog import WorkflowDialog
+        from survey_tools.home import Home
+        from survey_tools.plugin import SurveyTools
+        hub = Home(SurveyTools(self.iface))
+        editor = WorkflowDialog(None)
+        for window in (hub, editor):
+            self.addCleanup(window.deleteLater)
+        hub.show()
+        hub.activateWindow()
+        QApplication.processEvents()
+        hub.nav.setFocus()
+        QTest.keyClick(hub.nav, Qt.Key_F, Qt.ControlModifier)
+        self.assertTrue(hub.query.hasFocus())
+        QTest.keyClicks(hub.query, "CSV")
+        self.assertEqual(hub.list.count(), 2)
+        QTest.keyClick(hub.query, Qt.Key_Tab)
+        self.assertTrue(hub.list.hasFocus())
+        editor.show()
+        editor.activateWindow()
+        QApplication.processEvents()
+        for n, direction in enumerate([Qt.LeftToRight, Qt.RightToLeft]):
+            hub.lang.setCurrentIndex(1 - n)
+            editor.language.setCurrentIndex(n)
+            self.assertEqual(editor.layoutDirection(), direction)
+            self.assertEqual(hub.layoutDirection(), direction)
+            builder = editor.builder
+            for widget in (hub.lang, hub.nav, hub.list, editor.bar, builder.canvas,
+                           builder.library, builder.search, editor.editor):
+                self.assertTrue(widget.accessibleName())
+            for button, label, _ in builder.controls:
+                if label in ("↑", "↓", "−", "+"):
+                    self.assertTrue(button.accessibleName())
+            builder.library.setFocus()
+            builder.library.setCurrentRow(0)
+            with patch.object(builder, "configure") as edit:
+                QTest.keyClick(builder.library, Qt.Key_Return)
+                edit.assert_called_once()
+        hub.hide()
+        editor.hide()
 
     def test_home(self):
         from survey_tools.home import KEY,Home,load,remember
@@ -365,6 +474,43 @@ class DialogTests(unittest.TestCase):
         spatial(lines,root/"short",dict(type="distance",summary=True),lambda:None)
         self.assertFalse(read("short")["rows"])
 
+    def test_independent_grid_and_z(self):
+        from survey_tools.automation import Host
+        from qgis.core import QgsProcessingContext, QgsProcessingFeedback
+        # UTM 35N false easting and zero northing are the equator at 27° E.
+        layer = QgsVectorLayer("PointZ?crs=EPSG:32635", "origin", "memory")
+        point = QgsFeature()
+        point.setGeometry(QgsGeometry.fromWkt("POINT Z(500000 0 -4.125)"))
+        self.assertTrue(layer.dataProvider().addFeature(point))
+        host = Host(QgsProcessingContext(), QgsProcessingFeedback())
+        output, _ = host.transform(layer, 4326, lambda: None)
+        geom = next(output["layer"].getFeatures()).geometry()
+        pt = geom.constGet()
+        self.assertAlmostEqual(pt.x(), 27, places=9)
+        self.assertAlmostEqual(pt.y(), 0, places=9)
+        self.assertEqual(pt.z(), -4.125)
+
+    def test_atlas_against_independent_rectangles(self):
+        root, _ = self.workflow("atlas")
+        with (root/"schools/pages.csv").open(encoding="utf-8-sig") as stream:
+            rows = {r["name"]: r for r in csv.DictReader(stream)}
+        self.assertEqual(set(rows), set("ABCD"))
+        for i, pop in enumerate((10000, 5000, None, 0)):
+            r = rows["ABCD"[i]]
+            # The fixture is four adjacent 1 km squares on an equal-area grid.
+            count = sum(i*1000 < x < (i+1)*1000 for x in (200,600,2200,3200))
+            self.assertEqual(int(r["services"]), count)
+            self.assertAlmostEqual(float(r["area_km2"]), 1, places=6)
+            if pop is not None:
+                self.assertAlmostEqual(float(r["pop_km2"]), pop, delta=0.01)
+            else:
+                self.assertEqual(r["pop_km2"], "")
+            if pop:
+                self.assertAlmostEqual(float(r["svc_10k"]), count * 10000 / pop)
+            else:
+                self.assertEqual(r["svc_10k"], "")
+            self.assertAlmostEqual((float(r["xmin"])+float(r["xmax"]))/2, 2880500+i*1000)
+
     def test_atlas(self):
         import processing
         from qgis.core import QgsPrintLayout, QgsLayoutItemMap, QgsLayoutSize
@@ -374,6 +520,25 @@ class DialogTests(unittest.TestCase):
         folder = target / "schools"
         self.assertEqual(len(list(folder.glob("*.pdf"))), 5)
         self.assertEqual(len(list(folder.glob("*.png"))), 4)
+        from qgis.PyQt.QtGui import QImage
+        # Count red marker interiors on a scanline through each square centre.
+        # Exclude the legend, border and overview. Empty district B must be blank.
+        for page, expected in enumerate((2, 0, 1, 1), 1):
+            image = QImage(str(folder / f"{page:04}.png"))
+            self.assertFalse(image.isNull())
+            y = round(image.height()*1010/2100)
+            runs = 0
+            inside = False
+            for x in range(round(image.width()*100/2970), round(image.width()*1900/2970)):
+                pixel = image.pixelColor(x, y)
+                marker = pixel.red() > 160 and pixel.green() < 120 and pixel.blue() < 95
+                if marker and not inside:
+                    runs += 1
+                inside = marker
+            self.assertEqual(runs, expected)
+        info = subprocess.check_output(["pdfinfo", str(folder/"atlas.pdf")],
+                                       env={**os.environ, "LC_ALL":"C"}, text=True)
+        self.assertRegex(info, r"(?m)^Pages:\s+4$")
         with (folder/"pages.csv").open(encoding="utf-8-sig") as stream:
             rows = list(csv.DictReader(stream))
         self.assertEqual([r["services"] for r in rows], ["2","0","1","1"])
@@ -903,6 +1068,17 @@ class DialogTests(unittest.TestCase):
         self.dialog.run()
         self.assertIn("finite Z", self.dialog.report.toPlainText())
         self.assertFalse(self.project.mapLayersByName(self.dialog.task.currentText()))
+
+    def test_longitude_bounds_and_projected_metres(self):
+        path = self.directory / "longitude.csv"
+        for x in (-180.001, 180.001):
+            path.write_text(f"id,x,y\nA,{x},30")
+            with self.assertRaisesRegex(ValueError, "line 2"):
+                import_points(path, self.crs, self.dialog.t)
+            grid = QgsCoordinateReferenceSystem("EPSG:32635")
+            self.assertEqual(import_points(path, grid, self.dialog.t).featureCount(), 1)
+        path.write_text("id,x,y\nA,180,90\nB,-180,-90")
+        self.assertEqual(import_points(path, self.crs, self.dialog.t).featureCount(), 2)
 
     def test_geographic_csv_bounds(self):
         path = self.directory / "latitude.csv"
