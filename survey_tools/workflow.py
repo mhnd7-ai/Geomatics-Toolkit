@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+from .publication import publish
 import re
 import sys
 from collections import Counter
@@ -26,7 +27,7 @@ def check_stop(cancelled):
 
 
 @contextmanager
-def _new_file(path):
+def _new_file(path, check=lambda: None):
     """Publish only closed, complete files. A concurrent creator wins."""
     stream = NamedTemporaryFile(
         mode="w", encoding="utf-8", newline="", dir=path.parent, delete=False
@@ -34,7 +35,7 @@ def _new_file(path):
     try:
         with stream:
             yield stream
-        os.link(stream.name, path)
+        publish(stream.name, path, check)
     finally:
         Path(stream.name).unlink(missing_ok=True)
 
@@ -55,7 +56,7 @@ def _write_csv(rows, destination, check):
             check()
             yield row
 
-    with _new_file(destination) as output:
+    with _new_file(destination, check) as output:
         write_report(output, checked())
         check()
     return {}, {"written": len(rows)}
@@ -333,6 +334,9 @@ def execute(steps, cancelled, progress=lambda index, name: None, poll=lambda: Fa
             # Host and parser exceptions may contain paths, IDs or coordinates.
             result.status = "failed"
             result.error = (
+                "Output already exists" if isinstance(exc, FileExistsError) else
+                "Write permission denied" if isinstance(exc, PermissionError) else
+                "Insufficient disk space" if isinstance(exc, OSError) and exc.errno == 28 else
                 "File access or publication failed"
                 if isinstance(exc, OSError)
                 else "Invalid survey data"

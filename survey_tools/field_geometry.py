@@ -1,7 +1,7 @@
 """Planar field-survey operations on selected features, or the whole layer."""
 import math
 
-from qgis.PyQt.QtCore import QVariant
+from qgis.PyQt.QtCore import QMetaType
 from qgis.PyQt.QtWidgets import QInputDialog
 from qgis.core import Qgis, QgsGeometry, QgsPointXY, QgsWkbTypes
 
@@ -110,10 +110,10 @@ def field_layer(tool, source, values, t):
                 Qgis.GeometryType.Polygon: t("polygons", "مضلعات")}[expected]
         raise ValueError(t("Required layer", "نوع الطبقة المطلوب") + ": " + kind)
     name, _, output_type, columns = TOOLS[tool]
-    fields = [("source_fid", QVariant.LongLong), ("part_no", QVariant.Int),
-              ("ring_no", QVariant.Int), ("item_no", QVariant.Int)]
+    fields = [("source_fid", QMetaType.Type.LongLong), ("part_no", QMetaType.Type.Int),
+              ("ring_no", QMetaType.Type.Int), ("item_no", QMetaType.Type.Int)]
     target = output_layer(output_type, t(*name), source.crs(),
-                          fields + [(key, QVariant.Double) for key in columns], t)
+                          fields + [(key, QMetaType.Type.Double) for key in columns], t)
     features = source.getSelectedFeatures() if source.selectedFeatureCount() else source.getFeatures()
     for feature in features:
         geom = feature.geometry()

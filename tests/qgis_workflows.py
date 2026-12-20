@@ -185,6 +185,7 @@ class DialogTests(unittest.TestCase):
         timer.stop()
         self.assertIsNone(dialog.task)
         self.assertIn("Cancelled", dialog.status.text())
+        self.assertLess(dialog.bar.value(), 100)
         self.assertFalse((self.directory / "sample_checked.csv").exists())
         report = json.loads((self.directory / "workflow-report.json").read_text())
         self.assertEqual(report["summary"]["cancelled"], 1)

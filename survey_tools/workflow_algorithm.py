@@ -95,7 +95,7 @@ class WorkflowAlgorithm(QgsProcessingAlgorithm):
         keep_going = self.parameterAsBool(parameters, "CONTINUE", context)
 
         def progress(done, total, filename, step):
-            feedback.setProgress(100 * done / total)
+            feedback.setProgress(min(99, 100 * done / total))
             if filename:
                 feedback.setProgressText(
                     f"{done}/{total} — {total - done} remaining | متبقي — {filename} — {step}"
@@ -113,12 +113,14 @@ class WorkflowAlgorithm(QgsProcessingAlgorithm):
                 **options,
             )
         except (ValueError, OSError, RuntimeError) as exc:
-            raise QgsProcessingException(
-                label(
-                    "Check workflow, files and unused output names",
-                    "راجع سير العمل والملفات وأسماء النتائج",
-                )
-            ) from exc
+            reason = str(exc) if isinstance(exc, (ValueError, RuntimeError)) else type(exc).__name__
+            if isinstance(exc, UnicodeError):
+                reason = "Invalid UTF-8"
+            message = label("Cannot run", "تعذر التشغيل") + " — " + reason
+            feedback.setProgressText(message)
+            raise QgsProcessingException(message) from exc
+        if hasattr(feedback, "outcome"):
+            feedback.outcome = results
         stats = results["summary"]
         feedback.pushInfo(
             label(
@@ -137,4 +139,5 @@ class WorkflowAlgorithm(QgsProcessingAlgorithm):
                     "التشغيل غير مكتمل. راجع workflow-report.json",
                 )
             )
+        feedback.setProgress(100)
         return {"OUTPUT": str(output), "REPORT": str(output / "workflow-report.json")}

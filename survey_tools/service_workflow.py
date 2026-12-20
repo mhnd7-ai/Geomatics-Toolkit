@@ -1,5 +1,6 @@
 """QGIS Processing entry point for the two existing neighborhood operations."""
 import os
+from .publication import publish
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -119,7 +120,7 @@ class ServiceAnalysis(QgsProcessingAlgorithm):
                 if code != QgsVectorFileWriter.NoError:
                     raise QgsProcessingException(label("GeoPackage export failed", "فشل تصدير الملف"))
                 check_cancelled(feedback)
-                os.link(staged, path)
+                publish(staged, path, lambda: check_cancelled(feedback))
         except OSError as exc:
             raise QgsProcessingException(label("Cannot create new GeoPackage", "تعذر إنشاء الملف الجديد")) from exc
         feedback.setProgress(100)

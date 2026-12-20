@@ -29,8 +29,11 @@ from .workflow import load_workflow, parse_workflow, save_workflow
 
 class TaskFeedback(QgsProcessingFeedback):
     detail = pyqtSignal(str)
+    outcome = None
+    last_text = ""
 
     def setProgressText(self, text):
+        self.last_text = text
         self.detail.emit(text)
 
 
@@ -210,7 +213,7 @@ class WorkflowDialog(QDialog):
 
     def progress(self, percent):
         if self.task:
-            self.bar.setValue(int(percent))
+            self.bar.setValue(min(99, int(percent)))
 
     def stop(self):
         if self.task:
@@ -234,7 +237,17 @@ class WorkflowDialog(QDialog):
                 "Failed. Check inputs, unused names and output folder.",
                 "فشل التشغيل. راجع المدخلات والأسماء ومجلد النتائج.",
             )
-        self.status.setText(message + " — workflow-report.json")
+        outcome = self.feedback.outcome
+        if outcome:
+            for record in outcome["files"]:
+                failure = next((step for step in record["steps"] if step["status"] == "failed"), None)
+                if failure:
+                    message = self.t("Failed", "فشل") + f" — {failure['id']} — {failure['error']}"
+                    break
+            message += " — workflow-report.json"
+        elif not self.feedback.isCanceled() and self.feedback.last_text:
+            message = self.feedback.last_text
+        self.status.setText(message)
         self.cancel.setEnabled(False)
         self.settings.setEnabled(True)
         self.task = self.context = self.feedback = None
