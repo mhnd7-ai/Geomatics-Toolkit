@@ -228,6 +228,7 @@ def summary(document, records, source, elapsed, output, report, paths):
     from tempfile import TemporaryDirectory
     import json
 
+    findings = issue_totals(document, records, paths)
     steps = [step for record in records for step in record["steps"]]
     counts = Counter()
     for step in steps:
@@ -240,9 +241,7 @@ def summary(document, records, source, elapsed, output, report, paths):
         datasets=len(records),
         operations=dict(totals),
         status="success" if totals["success"] == len(steps) else "incomplete",
-        issues=sum(counts[k] for k in ("Error", "Critical", "Warning")),
-        corrections=counts["applied"],
-        warnings=counts["Warning"],
+        **findings,
         references=sorted(
             {s["counts"]["crs"] for s in steps if s["counts"].get("crs")}
         ),
@@ -268,3 +267,70 @@ def summary(document, records, source, elapsed, output, report, paths):
             for s in steps:
                 append([s["id"], s["status"], s["duration_s"], s["error"]])
         publish(path, stem.with_suffix(".xlsx"))
+
+
+def issue_totals(document, records, paths):
+    """Trace stable record order through row-preserving project operations."""
+    import csv
+
+    folders = iter(paths)
+    seen = set()
+    unresolved = {}
+    auto = set()
+    manual = set()
+    introduced = set()
+    occurrences = 0
+    for index, record in enumerate(records):
+        origins = {}
+        cleaned = set()
+        for node, result in zip(document["steps"], record["steps"]):
+            params = node["params"]
+            root = origins.get(params.get("layer", {}).get("step"), node["id"])
+            origins[node["id"]] = root
+            if "destination" not in params:
+                continue
+            folder = next(folders, None)
+            if (
+                not folder
+                or result["status"] not in ("success", "failed")
+                or node["operation"]
+                not in ("clean", "inspect_data", "inspect_coverage")
+            ):
+                continue
+            report = folder / "report.csv"
+            if not report.is_file():
+                continue
+            with report.open(encoding="utf-8-sig", newline="") as stream:
+                for row in csv.DictReader(stream):
+                    code = row["category"]
+                    if code == "checked":
+                        continue
+                    occurrences += 1
+                    pair = row["original"] if code in ("near", "overlap") else ""
+                    key = (index, root, row["record"], code, row["field"], pair)
+                    if root in cleaned and key not in seen:
+                        introduced.add(key)
+                    seen.add(key)
+                    if (
+                        row["action"] in ("manual", "auto")
+                        and result["status"] == "success"
+                    ):
+                        (manual if row["action"] == "manual" else auto).add(key)
+                        unresolved.pop(key, None)
+                    else:
+                        unresolved[key] = row["severity"]
+            if (
+                node["operation"] == "clean"
+                and params["options"].get("mode", "preview") != "preview"
+            ):
+                cleaned.add(root)
+    return dict(
+        issues=len(seen),
+        occurrences=occurrences,
+        corrections=len(auto | manual),
+        automatic=len(auto),
+        manual=len(manual),
+        unresolved=len(unresolved),
+        introduced=len(introduced),
+        warnings=sum(v == "Warning" for v in unresolved.values()),
+    )

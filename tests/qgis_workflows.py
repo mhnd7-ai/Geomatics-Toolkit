@@ -388,6 +388,26 @@ class DialogTests(unittest.TestCase):
         with self.assertRaises(ValueError):review(host,layer,self.directory/"stale",opts,check)
         d.deleteLater()
 
+    def test_metric_and_topology(self):
+        from survey_tools.quality import review
+        from survey_tools.automation import Host
+        from qgis.core import QgsProcessingContext,QgsProcessingFeedback
+        host=Host(QgsProcessingContext(),QgsProcessingFeedback())
+        for i,(kind,a,b,options,category) in enumerate([
+            ("Point","(179.99999 0)","(-179.99999 0)",dict(near_m=3),"near"),
+            ("Point","(179.99999 0)","(-179.99999 0)",dict(near_m=2),"checked"),
+            ("LineString","(0 0,1 1)","(1 1,0 0)",{},"duplicate_geometry"),
+            ("Polygon","((0 0,0 1,1 1,0 0))","((1 1,0 1,0 0,1 1))",dict(overlaps=True,sliver_area=0.51),"duplicate_geometry"),
+        ]):
+            layer=QgsVectorLayer(kind+"?crs=EPSG:4326","test","memory")
+            for wkt in (a,b):
+                f=QgsFeature()
+                f.setGeometry(QgsGeometry.fromWkt(kind+a if wkt==a else kind+b))
+                layer.dataProvider().addFeature(f)
+            folder=self.directory/str(i)
+            review(host,layer,folder,options,lambda:None)
+            self.assertEqual([r["category"] for r in json.loads((folder/"report.json").read_text())["rows"]],[category])
+
     def automation_provider(self):
         from survey_tools.service_workflow import SurveyProvider
         registry = QgsApplication.processingRegistry()
