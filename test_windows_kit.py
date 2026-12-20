@@ -49,3 +49,35 @@ class WindowsKit(unittest.TestCase):
                 self.assertIn(row["ID"] + ".png", kit.read("Guide-AR.md").decode())
             self.assertTrue(kit.read("Guide-AR.pdf").startswith(b"%PDF"))
             self.assertEqual(sum(n.endswith("/report.pdf") for n in names), 9)
+
+    def test_phase3d(self):
+        from survey_tools.presets import preset
+
+        with ZipFile(DIST / "Geomatics-QGIS-Phase3D-Testing-Kit.zip") as kit:
+            self.assertIsNone(kit.testzip())
+            names = kit.namelist()
+            self.assertEqual(len(set(n.casefold() for n in names)), len(names))
+            self.assertEqual(len({n.split("/")[0] for n in names if "/" in n}), 15)
+            manifest = set()
+            for line in kit.read("SHA256SUMS.txt").decode().splitlines():
+                h, p = line.split("  ", 1)
+                manifest.add(p)
+                self.assertFalse(PureWindowsPath(p).anchor)
+                self.assertNotIn("..", PureWindowsPath(p).parts)
+                self.assertEqual(hashlib.sha256(kit.read(p)).hexdigest(), h)
+            self.assertEqual(manifest | {"SHA256SUMS.txt"}, set(names))
+            self.assertEqual(
+                kit.read("01-Plugin/survey_tools-1.8.0.zip"),
+                (DIST / "survey_tools-1.8.0.zip").read_bytes(),
+            )
+            for k in "ABCD":
+                self.assertEqual(
+                    json.loads(kit.read(f"05-Full-Workflow-Presets/{k}.json")),
+                    preset(k),
+                )
+            for n in names:
+                if n.endswith(".xlsx"):
+                    with ZipFile(io.BytesIO(kit.read(n))) as z:
+                        self.assertIsNone(z.testzip())
+                if n.endswith(".pdf"):
+                    self.assertIn(b"%%EOF", kit.read(n)[-50:])

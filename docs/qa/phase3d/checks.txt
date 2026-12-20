@@ -1,0 +1,26 @@
+dist/survey_tools-1.8.0.zip
+
+----------------------------------------------------------------------
+Ran 74 tests in 1.825s
+
+OK
+
+----------------------------------------------------------------------
+Ran 60 tests in 4.974s
+
+OK
+Cancellation to event loop return (ms) 8.03
+xyz: 100000 rows, 0.735 s, 2088895 bytes
+control: 100000 rows, 0.821 s, 2677790 bytes
+GGA: 150000 rows, 1.092 s, {'rtk_fixed': 50000, 'rtk_float': 50000, 'no_fix': 50000}
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: /tmp/phased/bandit.json
+No known vulnerabilities found
+stage/GeomaticsSurvey-2027-RC3.zip
+stage/survey_tools-1.8.0.zip
+GeomaticsSurvey-2027-RC3.zip: OK
+survey_tools-1.8.0.zip: OK
+All checks passed!

@@ -204,12 +204,68 @@ class Host:
 
     def registry(self):
         from .atlas import atlas
-        from .reports import REPORTS
+        from .reports import REPORTS, spatial, corners, mapped_comparison
+        from .quality import review
+        from functools import partial
 
         layer = ("layer",)
         return {
             **OPERATIONS,
             **REPORTS,
+            "export_xlsx": Operation(
+                excel_table,
+                dict(layer="layer", destination="directory", options="excel_options"),
+                (),
+            ),
+            "corners": Operation(
+                corners,
+                dict(
+                    layer="layer",
+                    destination="directory",
+                    options="layer_report_options",
+                ),
+                (),
+            ),
+            "mapped_comparison": Operation(
+                mapped_comparison,
+                dict(
+                    rows="rows",
+                    layer="layer",
+                    destination="directory",
+                    options="comparison_report_options",
+                ),
+                (),
+            ),
+            "service_report": Operation(
+                spatial,
+                dict(
+                    layer="layer",
+                    services="layer",
+                    destination="directory",
+                    options="layer_report_options",
+                ),
+                (),
+            ),
+            "inspect_data": Operation(
+                partial(review, self, gate=True),
+                dict(layer="layer", destination="directory", options="quality_options"),
+                layer,
+            ),
+            "inspect_coverage": Operation(
+                partial(review, self, gate=True),
+                dict(
+                    layer="layer",
+                    areas="layer",
+                    destination="directory",
+                    options="quality_options",
+                ),
+                layer,
+            ),
+            "clean": Operation(
+                partial(review, self),
+                dict(layer="layer", destination="directory", options="quality_options"),
+                layer,
+            ),
             "atlas": Operation(
                 atlas,
                 dict(
@@ -221,6 +277,12 @@ class Host:
                     options="atlas_options",
                 ),
                 (),
+            ),
+            "project_xyz": Operation(
+                project_xyz, dict(source="csv", epsg="grid"), layer
+            ),
+            "project_compare": Operation(
+                project_compare, OPERATIONS["compare"].parameters, ("rows",)
             ),
             "import_xy": Operation(import_xy, {"source": "csv", "epsg": "crs"}, layer),
             "import_survey": Operation(
@@ -249,3 +311,86 @@ class Host:
                 self.export, {"layer": "layer", "destination": "package"}, ()
             ),
         }
+
+
+def excel_table(layer, destination, options, check):
+    """Stream native values and optional point ordinates to a new workbook."""
+    from .excel import workbook
+    from .pages import collection
+
+    headers = layer.fields().names()
+    point = QgsWkbTypes.flatType(layer.wkbType()) == Qgis.WkbType.Point
+    z = QgsWkbTypes.hasZ(layer.wkbType())
+    if point:
+        coords = ["X", "Y"] + (["Z"] if z else [])
+        community.check_new_fields(layer, coords, label)
+        headers.extend(coords)
+    metadata = dict(
+        crs=layer.crs().authid(),
+        project=options.get("project", ""),
+        units=options.get("units", "layer units"),
+    )
+    with (
+        collection(destination, check) as folder,
+        workbook(
+            folder / "results.xlsx", headers, metadata, options.get("language") == "ar"
+        ) as append,
+    ):
+        count = 0
+        for feature in layer.getFeatures():
+            check()
+            row = [
+                None if QgsVariantUtils.isNull(v) else v for v in feature.attributes()
+            ]
+            if point:
+                geometry = feature.geometry()
+                if geometry.isEmpty():
+                    raise ValueError("Empty point")
+                vertex = geometry.constGet()
+                row.extend([vertex.x(), vertex.y()])
+                if z:
+                    row.append(vertex.z())
+            append(row)
+            count += 1
+    return {}, {"written": count}
+
+
+def project_xyz(source, epsg, check):
+    return result(survey_layer(source, epsg, check, preserve_text=True))
+
+
+def project_compare(check, **params):
+    """Reuse the decimal comparator. Reject different spellings of a shared ID."""
+    from .workflow import Identifier
+
+    values, counts = OPERATIONS["compare"].execute(check=check, **params)
+    padded = {}
+    for key in ("reference", "observed"):
+        with params[key].open(encoding="utf-8-sig", newline="") as stream:
+            for row in csv.DictReader(stream):
+                check()
+                raw = row["point_number"].strip()
+                if raw.startswith("0"):
+                    number = int(raw)
+                    if number in padded and padded[number] != raw:
+                        raise ValueError("Ambiguous leading zeros")
+                    padded[number] = raw
+    if not padded:
+        return values, counts
+    for key in ("reference", "observed"):
+        with params[key].open(encoding="utf-8-sig", newline="") as stream:
+            for row in csv.DictReader(stream):
+                check()
+                raw = row["point_number"].strip()
+                if padded.get(int(raw), raw) != raw:
+                    raise ValueError("Inconsistent point identifiers")
+
+    class DisplayRows:
+        def __iter__(self):
+            for p, status, delta in values["rows"]:
+                yield Identifier(padded.get(p.number, p.number)), status, delta
+
+        def __len__(self):
+            return len(values["rows"])
+
+    return {"rows": DisplayRows()}, counts

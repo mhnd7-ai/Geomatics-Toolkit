@@ -20,6 +20,10 @@ from time import perf_counter
 from .repeat_survey import compare_points, write_report
 
 
+class UnsafeData(ValueError):
+    """Stop even independent exports after a quality gate fails."""
+
+
 class Cancelled(Exception):
     """Cooperative stop requested before publishing an output."""
 
@@ -67,7 +71,7 @@ def _compare(
 
 
 class Identifier(NamedTuple):
-    number: int
+    number: int | str
 
 
 class ComparisonRows:
@@ -180,6 +184,7 @@ class Paths:
     root: Path
     output: Path
     dataset: Path | None = None
+    recovery: bool = False
 
 
 def _parameter(kind, value, paths, earlier, destinations, crs_check):
@@ -209,6 +214,18 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
             and not set(value).intersection("|\0\r\n"),
             "Expected a field, layer or datum name",
         )
+    elif kind == "excel_options":
+        _check(
+            isinstance(value, dict)
+            and set(value) <= {"language", "project", "units"}
+            and all(isinstance(v, str) for v in value.values())
+            and value.get("language", "en") in ("en", "ar"),
+            "Invalid worksheet metadata",
+        )
+    elif kind == "quality_options":
+        from .rules import policy
+
+        return policy(value)
     elif kind.endswith("_report_options"):
         choices = {
             "layer_report_options": (
@@ -231,6 +248,17 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
                 "type",
                 "language",
                 "summary",
+                "maps",
+                "overview",
+                "label",
+                "grid",
+                "scale",
+                "north",
+                "legend",
+                "title",
+                "theme",
+                "dpi",
+                "highlight",
                 "project",
                 "organization",
                 "surveyor",
@@ -244,7 +272,12 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
         for k, v in value.items():
             _check(
                 type(v) is bool
-                if k == "summary"
+                if k
+                in ("summary", "maps", "overview", "grid", "north", "scale", "legend")
+                else type(v) is int and 72 <= v <= 300
+                if k == "dpi"
+                else isinstance(v, list) and all(type(i) is int for i in v)
+                if k == "highlight"
                 else isinstance(v, str) and len(v) <= 256,
                 "Invalid report parameter",
             )
@@ -334,7 +367,8 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
         if output:
             if paths:
                 _check(
-                    path.parent.is_dir() and not os.path.lexists(path),
+                    path.parent.is_dir()
+                    and (paths.recovery or not os.path.lexists(path)),
                     "Expected a new file",
                 )
             key = str(path.resolve() if paths else path).casefold()
@@ -349,7 +383,31 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
 def plan(
     document, paths=None, registry=OPERATIONS, crs_check=validate_crs, destinations=None
 ):
-    _keys(document, ("version", "steps"))
+    if isinstance(document, dict) and "visual" in document:
+        _keys(document, ("version", "steps", "visual"))
+        v = document["visual"]
+        _keys(v, ("manual", "snap", "nodes"))
+        _check(
+            type(v["manual"]) is bool
+            and type(v["snap"]) is bool
+            and isinstance(v["nodes"], dict)
+            and len(v["nodes"]) <= 256,
+            "Invalid layout",
+        )
+        for node in v["nodes"].values():
+            _keys(node, ("x", "y", "group", "note"))
+            _check(
+                all(
+                    type(node[k]) is int and abs(node[k]) <= 1000000 for k in ("x", "y")
+                )
+                and all(
+                    isinstance(node[k], str) and len(node[k]) <= 100
+                    for k in ("group", "note")
+                ),
+                "Invalid node",
+            )
+    else:
+        _keys(document, ("version", "steps"))
     _check(
         type(document["version"]) is int and document["version"] == 1,
         "Unsupported version",
@@ -426,7 +484,13 @@ def run_workflow(document, directory, cancelled=lambda: False, **options):
     return execute(plan(document, Paths(root, root), **options), cancelled)
 
 
-def execute(steps, cancelled, progress=lambda index, name: None, poll=lambda: False):
+def execute(
+    steps,
+    cancelled,
+    progress=lambda index, name: None,
+    poll=lambda: False,
+    completed=lambda index, result: None,
+):
     uses = Counter(
         arg.step
         for _, _, args in steps
@@ -436,6 +500,8 @@ def execute(steps, cancelled, progress=lambda index, name: None, poll=lambda: Fa
     outputs, results = {}, []
     stopped = False
     for index, (name, operation, params) in enumerate(steps):
+        if index:
+            completed(index - 1, results[-1])
         arguments = params.copy()
         progress(index, name)
         result = StepResult(name, "skipped")
@@ -474,6 +540,13 @@ def execute(steps, cancelled, progress=lambda index, name: None, poll=lambda: Fa
                 continue
             # Host and parser exceptions may contain paths, IDs or coordinates.
             result.status = "failed"
+            if isinstance(exc, UnsafeData) or steps[0][0] in (
+                "full_A",
+                "full_B",
+                "full_C",
+                "full_D",
+            ):
+                stopped = True
             result.error = (
                 "Output already exists"
                 if isinstance(exc, FileExistsError)
@@ -489,6 +562,8 @@ def execute(steps, cancelled, progress=lambda index, name: None, poll=lambda: Fa
             )
         finally:
             result.duration_s = perf_counter() - started
+    if results:
+        completed(len(results) - 1, results[-1])
     return results
 
 

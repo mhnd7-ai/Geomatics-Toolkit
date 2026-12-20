@@ -30,6 +30,7 @@ from qgis.core import (
 from qgis.PyQt.QtCore import QPointF, QRectF, Qt
 from qgis.PyQt.QtGui import QColor, QPen, QPainterPath, QPolygonF
 
+from .excel import workbook
 from .pages import pdf, paint, collection, image, text, INK, ACCENT, PAPER
 from .service_workflow import label
 from .workflow import check_stop, Cancelled
@@ -267,14 +268,7 @@ def atlas(
     total = areas.featureCount()
     if total <= 0:
         raise ValueError("Empty or unknown feature count")
-    with (
-        collection(destination, check) as folder,
-        pdf(folder / "atlas.pdf", dpi, True) as (writer, painter),
-        (folder / "pages.csv").open("w", encoding="utf-8-sig", newline="") as stream,
-    ):
-        table = csv.writer(stream)
-        table.writerow(
-            [
+    fields=[
                 "page",
                 "fid",
                 "name",
@@ -288,7 +282,14 @@ def atlas(
                 "xmax",
                 "ymax",
             ]
-        )
+    with (
+        collection(destination, check) as folder,
+        workbook(folder/'pages.xlsx',fields,dict(crs=areas.crs().authid()),options.get('language')=='ar') as append,
+        pdf(folder / "atlas.pdf", dpi, True) as (writer, painter),
+        (folder / "pages.csv").open("w", encoding="utf-8-sig", newline="") as stream,
+    ):
+        table = csv.writer(stream)
+        table.writerow(fields)
         for number, feature in enumerate(areas.getFeatures(), 1):
             check()
             polygon = feature.geometry()
@@ -323,8 +324,7 @@ def atlas(
                 feature.id() if QgsVariantUtils.isNull(feature[name]) else feature[name]
             )
             title = f"{options.get('title', '')} {key}".strip()
-            table.writerow(
-                [
+            record = [
                     number,
                     feature.id(),
                     key,
@@ -334,7 +334,8 @@ def atlas(
                     extent.xMaximum(),
                     extent.yMaximum(),
                 ]
-            )
+            table.writerow(record)
+            append(record)
             if layout:
                 rendered = render_layout(
                     layout,

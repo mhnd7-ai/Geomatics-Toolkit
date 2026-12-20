@@ -8,7 +8,7 @@ from pathlib import Path
 
 @dataclass(frozen=True)
 class SurveyPoint:
-    number: int
+    number: int | str
     easting: float
     northing: float
     elevation: float
@@ -24,7 +24,7 @@ class OutOfOrder(ValueError):
     """The bounded merge requires a restart with a general index."""
 
 
-def iter_points(path, *, check=None, ordered=False):
+def iter_points(path, *, check=None, ordered=False, preserve_text=False):
     """Validate incrementally. Only publish after consuming the entire iterator."""
     previous = 0
     used_numbers = set()
@@ -57,12 +57,14 @@ def iter_points(path, *, check=None, ordered=False):
                     _coordinate(row[field], field, line)
                     for field in ("easting", "northing", "elevation")
                 ]
-                description = row.get("description", "").strip()
+                description = row.get("description") or ""
+                if not preserve_text:
+                    description = description.strip()
                 if any(ord(char) < 32 or ord(char) == 127 for char in description):
                     raise ValueError(f"CSV line {line}: control character in description")
                 if len(description) > 254:
                     raise ValueError(f"CSV line {line}: description exceeds 254 characters")
-                yield SurveyPoint(number, *coordinates, description)
+                yield SurveyPoint(raw_number if preserve_text else number, *coordinates, description)
                 previous = number
                 if not ordered:
                     used_numbers.add(number)

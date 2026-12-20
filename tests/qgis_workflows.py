@@ -92,6 +92,263 @@ class DialogTests(unittest.TestCase):
         self.iface.canvas.deleteLater()
         self.iface.window.deleteLater()
 
+    def test_clean_policy(self):
+        from survey_tools.quality import review
+        from survey_tools.automation import Host
+        from qgis.core import QgsProcessingContext, QgsProcessingFeedback
+        layer=QgsVectorLayer("PointZ?crs=EPSG:32635&field=id:string&field=value:string","qa","memory")
+        for x,k,v in [(0,"001","  Cairo "), (0,"001",""),(.123,"002","123.00")]:
+            f=QgsFeature(layer.fields())
+            f.setAttributes([k,v])
+            f.setGeometry(QgsGeometry.fromWkt(f"POINT Z ({x} 0 -2)"))
+            layer.dataProvider().addFeature(f)
+        host=Host(QgsProcessingContext(),QgsProcessingFeedback())
+        for mode in ("preview","safe","advanced"):
+            folder=self.directory/mode
+            output,c=review(host,layer,folder,dict(mode=mode,maps=True,near=1,vertical="local",vertical_tolerance=0.2,approved=True,precision=1,transform="upper"),lambda:None)
+            self.assertEqual(c["input"],3)
+            self.assertEqual(c["pages"],3 if mode=="preview" else 4)
+            self.assertEqual(c["Error"],2)
+            self.assertEqual((folder/"cleaned.gpkg").exists(),mode!="preview")
+            items=list(output["layer"].getFeatures())
+            self.assertEqual(items[0]["value"],dict(preview="  Cairo ",safe="Cairo",advanced="CAIRO")[mode])
+            self.assertEqual(items[2].geometry().constGet().z(),-2)
+            self.assertEqual(items[0]["id"],"001")
+        self.assertEqual(next(layer.getFeatures())["value"],"  Cairo ")
+        with self.assertRaises(ValueError):review(host,layer,folder,dict(mode="advanced"),lambda:None)
+
+    def test_inspection_gate(self):
+        from survey_tools.quality import review
+        from survey_tools.automation import Host
+        from survey_tools.workflow import UnsafeData
+        from qgis.core import QgsProcessingContext, QgsProcessingFeedback
+        host=Host(QgsProcessingContext(),QgsProcessingFeedback())
+        zones=QgsVectorLayer("Polygon?crs=EPSG:4326","zones","memory")
+        f=QgsFeature()
+        f.setGeometry(QgsGeometry.fromWkt("POLYGON((0 0,0 1,1 1,1 0,0 0))"))
+        zones.dataProvider().addFeature(f)
+        with self.assertRaises(UnsafeData):
+            review(host,self.layer,self.directory/"gate",dict(stop="errors",units="m",geometry="point",bounds=[0,0,1,1],vertical="local"),lambda:None,areas=zones,gate=True)
+        report=json.loads((self.directory/"gate/report.json").read_text())
+        self.assertTrue({"unassigned","crs","missing_z"}<={r["category"] for r in report["rows"]})
+        self.assertTrue((self.directory/"gate/issues.gpkg").exists())
+
+    def test_free_graph(self):
+        from survey_tools.workflow_dialog import WorkflowDialog
+        from survey_tools.workflow import save_workflow,load_workflow
+        d=WorkflowDialog(self.iface.window)
+        b=d.builder
+        b.template(1)
+        steps=b.read()["steps"]
+        b.arrange("manual")
+        b.arrange("snap")
+        b.redraw()
+        item=next(n for n in b.canvas.scene().items() if n.data(0)==0 and not n.data(1))
+        item.setSelected(True)
+        item.setPos(-119,83)
+        b.arrange("move")
+        doc=b.read()
+        self.assertEqual(doc["visual"]["nodes"]["read"]["x"],-120)
+        save_workflow(doc,self.directory/"view.json",**d.options)
+        self.assertEqual(load_workflow(self.directory/"view.json",**d.options),doc)
+        b.arrange("manual")
+        self.assertEqual(b.read()["steps"],steps)
+        d.editor.undo()
+        self.assertEqual(b.read(),doc)
+        d.editor.redo()
+        self.assertFalse(b.read()["visual"]["manual"])
+        d.deleteLater()
+
+    def test_full_projects(self):
+        from survey_tools.presets import preset
+        import processing,shutil
+        self.automation_provider()
+        for name in ("survey_points.csv","revisit_points.csv","neighborhood_services.gpkg","qgis_field_practice.gpkg"):
+            shutil.copy(ROOT/"examples"/name,self.directory)
+        for kind in "ABCD":
+            path=self.directory/(kind+".json")
+            path.write_text(json.dumps(preset(kind)))
+            output=self.directory/kind
+            output.mkdir()
+            try:processing.run("surveytools:workflow",dict(WORKFLOW=str(path),OUTPUT=str(output)))
+            except Exception:
+                if (output/"workflow-report.json").exists():print((output/"workflow-report.json").read_text()[-1600:])
+                raise
+            self.assertEqual(json.loads((output/"10_summary.json").read_text())["status"],"success")
+            self.assertTrue((output/"10_summary.xlsx").exists())
+
+    def test_project_wizard(self):
+        from survey_tools.workflow_dialog import WorkflowDialog,TaskFeedback
+        from survey_tools.wizard import ProjectWizard
+        d=WorkflowDialog(self.iface.window)
+        d.language.setCurrentIndex(1)
+        w=ProjectWizard(d)
+        w.source.setText(str(ROOT/"examples/survey_points.csv"))
+        w.output.setText(str(self.directory))
+        w.fields["datum"].setText("Lab")
+        self.assertEqual(w.prepare()[0]["steps"][0]["id"],"full_A")
+        w.kind.setCurrentIndex(3)
+        with self.assertRaises(ValueError):w.prepare()
+        w.second.setText(str(ROOT/"examples/revisit_points.csv"))
+        w.fields["horizontal"].setText("0.03")
+        w.fields["vertical"].setText("0.02")
+        self.assertEqual(w.prepare()[0]["steps"][0]["id"],"full_D")
+        d.path="test.json"
+        d.feedback=TaskFeedback(False)
+        d.task=True
+        d.monitor.start(d.feedback)
+        d.monitor.toggle()
+        self.assertTrue(d.feedback.pause.is_set())
+        d.monitor.toggle()
+        d.monitor.tick()
+        d.monitor.finish("Cancelled",None)
+        d.task=None
+        d.monitor.retry()
+        self.assertIn("اختر",d.monitor.info.toPlainText())
+        d.task=None
+        d.deleteLater()
+
+    def test_project_resume_and_monitor(self):
+        import shutil
+        from qgis.core import QgsProcessingContext,QgsProcessingFeedback
+        from survey_tools.automation import Host,crs_check
+        from survey_tools.batch import run_batch
+        from survey_tools.workflow_dialog import WorkflowDialog
+        from survey_tools.wizard import ProjectWizard
+        from qgis.PyQt.QtWidgets import QMessageBox
+        from survey_tools.home import KEY
+        from qgis.PyQt.QtCore import QSettings
+        source=Path(shutil.copy(ROOT/"examples/survey_points.csv",self.directory))
+        output=self.directory/"out"
+        output.mkdir()
+        d=WorkflowDialog(self.iface.window)
+        wizard=ProjectWizard(d)
+        wizard.source.setText(str(source))
+        wizard.output.setText(str(output))
+        wizard.fields["datum"].setText("Lab")
+        wizard.grid.setChecked(True)
+        with patch.object(d,"start") as start:
+            wizard.accept()
+            start.assert_called_once()
+        opts=dict(registry=Host(QgsProcessingContext(),QgsProcessingFeedback()).registry(),crs_check=crs_check)
+        def interrupt(i,*args):
+            if i==5:raise KeyboardInterrupt()
+        with self.assertRaises(KeyboardInterrupt):run_batch(d.path,output,progress=interrupt,recovery="new",**opts)
+        original=(output/"02_clean/cleaned.gpkg").read_bytes()
+        report=run_batch(d.path,output,recovery="resume",**opts)
+        self.assertEqual(report["summary"]["success"],1)
+        self.assertEqual((output/"02_clean/cleaned.gpkg").read_bytes(),original)
+        with patch("survey_tools.workflow_dialog.QMessageBox.question",return_value=QMessageBox.Yes):
+            d.checkpoint()
+        self.assertFalse((output/"survey-checkpoint.json").exists())
+        d.checkpoint()
+        with patch("survey_tools.monitor.QFileDialog.getSaveFileName",return_value=(str(self.directory/"events.json"),"")):
+            d.monitor.trim(4,[dict(state="Completed")])
+            d.monitor.export()
+            d.monitor.clear()
+            d.monitor.export()
+            self.assertEqual(d.monitor.saved(),[])
+        QSettings().remove(KEY+"limit")
+        d.deleteLater()
+
+    def test_field_rules(self):
+        from survey_tools.automation import Host
+        from survey_tools.quality import review
+        from qgis.core import QgsProcessingContext,QgsProcessingFeedback
+        host=Host(QgsProcessingContext(),QgsProcessingFeedback())
+        layer=QgsVectorLayer("Point?crs=EPSG:4326&field=id:string&field=n:string","qa","memory")
+        for i,v in enumerate(["-1","NaN","broken","22.0","003"]):
+            f=QgsFeature(layer.fields())
+            f.setAttributes([str(i),v])
+            f.setGeometry(QgsGeometry.fromWkt("POINT(32 10)" if i else "POINT(200 0)"))
+            layer.dataProvider().addFeature(f)
+        f=QgsFeature(layer.fields())
+        layer.dataProvider().addFeature(f)
+        review(host,layer,self.directory/"numbers",dict(formats={"n":"digits"},ranges={"n":[-1,20]},population="n",bounds=[5,25,20,40],z_range=[1,2]),lambda:None)
+        categories={r["category"] for r in json.loads((self.directory/"numbers/report.json").read_text())["rows"]}
+        self.assertTrue({"range","nonfinite","invalid_count","format","possible_axis_swap","type","empty_geometry","coordinate_bounds"}<=categories)
+        zone=QgsVectorLayer("Polygon?crs=EPSG:4326","qa","memory")
+        parcels=QgsVectorLayer("Polygon?crs=EPSG:4326","qa","memory")
+        for data,ring in [(zone,"0 0,0 4,4 4,4 0,0 0"),(parcels,"0 0,0 2,2 2,2 0,0 0"),(parcels,"1 1,1 3,3 3,3 1,1 1"),(parcels,"0 0,2 2,2 0,0 2,0 0")]:
+            f=QgsFeature()
+            f.setGeometry(QgsGeometry.fromWkt("POLYGON(("+ring+"))"))
+            data.dataProvider().addFeature(f)
+        review(host,parcels,self.directory/"overlay",dict(overlaps=True,repair=True),lambda:None,areas=zone)
+        findings={r["category"] for r in json.loads((self.directory/"overlay/report.json").read_text())["rows"]}
+        self.assertTrue({"overlap","gap","invalid_geometry"}<=findings)
+
+    def test_graph_groups(self):
+        from survey_tools.workflow_dialog import WorkflowDialog
+        d=WorkflowDialog(self.iface.window)
+        b=d.builder
+        b.template(1)
+        def select(*ids):
+            b.redraw()
+            for n in b.canvas.scene().items():
+                if n.data(0) in ids and not n.data(1):n.setSelected(True)
+        with patch("qgis.PyQt.QtWidgets.QInputDialog.getText",return_value=("lab",True)):
+            for action in ("group","note","align","copy"):
+                select(0,1)
+                b.arrange(action)
+        b.arrange("paste")
+        steps=b.read()["steps"]
+        self.assertEqual(steps[-1]["params"]["layer"]["step"],steps[-2]["id"])
+        select(3,4)
+        b.arrange("delete")
+        self.assertEqual(len(b.read()["steps"]),3)
+        select(0)
+        b.arrange("delete")
+        self.assertEqual(len(b.read()["steps"]),3)
+        d.deleteLater()
+
+    def test_empty_and_repaired(self):
+        from survey_tools.automation import Host, excel_table
+        from survey_tools.quality import review
+        from qgis.core import QgsProcessingContext,QgsProcessingFeedback
+        from survey_tools.workflow import UnsafeData
+        host=Host(QgsProcessingContext(),QgsProcessingFeedback())
+        data=QgsVectorLayer("Polygon?crs=EPSG:32635","grid","memory")
+        with self.assertRaises(UnsafeData):review(host,data,self.directory/"empty",{},lambda:None,gate=True)
+        with self.assertRaises(ValueError):review(host,data,self.directory/"missing",dict(required=["bad"]),lambda:None)
+        with self.assertRaises(ValueError):review(host,data,self.directory/"wrong",dict(mode="safe"),lambda:None,gate=True)
+        with self.assertRaises(UnsafeData):review(host,self.layer,self.directory/"wrongcrs",{},lambda:None,areas=data,gate=True)
+        f=QgsFeature()
+        f.setGeometry(QgsGeometry.fromWkt("POLYGON ((0 0,10 0,10 10,0 10,0 0),(20 20,21 20,21 21,20 20))"))
+        data.dataProvider().addFeature(f)
+        with self.assertRaises(UnsafeData):review(host,data,self.directory/"invalid",dict(mode="advanced",approved=True,repair=True),lambda:None)
+        self.assertFalse((self.directory/"invalid/cleaned.gpkg").exists())
+        out=self.directory/"table"
+        _,counts=excel_table(self.layer,out,{},lambda:None)
+        from survey_tools.reports import spatial
+        line=QgsVectorLayer("LineString?crs=EPSG:32635","trace","memory")
+        seg=QgsFeature()
+        seg.setGeometry(QgsGeometry.fromWkt("LINESTRING(0 0,3 4)"))
+        line.dataProvider().addFeature(seg)
+        line.updateExtents()
+        spatial(line,self.directory/"line",dict(type="distance",maps=True,overview=True),lambda:None)
+        self.assertEqual(json.loads((self.directory/"line/report.json").read_text())["rows"][0]["length_m"],5)
+        self.assertEqual(counts["written"],3)
+        self.assertTrue((out/"results.xlsx").is_file())
+
+    def test_project_identifiers(self):
+        from survey_tools.automation import project_xyz,project_compare
+        one=self.directory/"a.csv"
+        two=self.directory/"b.csv"
+        data="point_number,easting,northing,elevation,description\n0001,10,11,0,  Control  \n"
+        one.write_text(data)
+        two.write_text(data)
+        layer=project_xyz(one,32635,lambda:None)[0]["layer"]
+        point=next(layer.getFeatures())
+        self.assertEqual(point["point_number"],"0001")
+        self.assertEqual(point["description"],"  Control  ")
+        args=dict(reference=one,observed=two,horizontal_m=.03,vertical_m=.02,vertical_datum="test",epsg=32635,check=lambda:None)
+        values,_=project_compare(**args)
+        self.assertEqual(len(values["rows"]),1)
+        self.assertEqual(next(iter(values["rows"]))[0].number,"0001")
+        for other in ["1","001"]:
+            two.write_text(data.replace("0001",other))
+            with self.assertRaises(ValueError):project_compare(**args)
+
     def automation_provider(self):
         from survey_tools.service_workflow import SurveyProvider
         registry = QgsApplication.processingRegistry()

@@ -61,30 +61,65 @@ def run_batch(
     continue_on_error=True,
     cancelled=lambda: False,
     progress=lambda *args: None,
+    recovery=None,
+    observer=lambda entry: None,
     **options,
 ):
     """Report file and step outcomes. Never replace an existing output."""
     if not _RUNNING.acquire(blocking=False):
         raise RuntimeError("Workflow already running")
     try:
+        from time import monotonic
+
+        start = monotonic()
+        assets = []
         source = Path(workflow).resolve()
         document = load_workflow(source, **options)
         datasets = _inputs(document, files, folder)
         output = Path(output).resolve()
-        report = output / "workflow-report.json"
+        journal = None
+        if recovery:
+            from .recovery import Journal
+
+            journal = Journal(source, document, datasets, output, recovery)
+        report = output / (
+            "workflow-report.json"
+            if recovery != "resume"
+            else f"workflow-report-{journal.state['attempt']}.json"
+        )
         if not output.is_dir() or os.path.lexists(report):
             raise ValueError("Choose an output folder without a report")
         destinations = {str(report).casefold()}
-        for dataset in datasets:
+        destinations.update(
+            str(output / n).casefold()
+            for n in ("survey-checkpoint.json", "workflow-report.json")
+        )
+        full = document["steps"][0]["id"] in ("full_A", "full_B", "full_C", "full_D")
+        if full:
+            for suffix in (".txt", ".xlsx", ".json"):
+                path = output / (
+                    "10_summary" + report.stem.removeprefix("workflow-report") + suffix
+                )
+                if os.path.lexists(path):
+                    raise ValueError("Choose a fresh summary location")
+                destinations.add(str(path).casefold())
+        for idx, dataset in enumerate(datasets):
             if cancelled():
                 break
-            plan(
+            ready = plan(
                 document,
-                Paths(source.parent, output, dataset),
+                Paths(source.parent, output, dataset, bool(journal)),
                 destinations=destinations,
                 **options,
             )
 
+            if journal:
+                journal.prepare(idx, ready)
+            assets.extend(
+                args["destination"] for _, _, args in ready if "destination" in args
+            )
+        if journal and not cancelled():
+            journal.begin()
         records = []
         stopped = False
         size = len(document["steps"])
@@ -105,9 +140,21 @@ def run_batch(
             else:
                 try:
                     prepared = plan(
-                        document, Paths(source.parent, output, dataset), **options
+                        document,
+                        Paths(source.parent, output, dataset, bool(journal)),
+                        **options,
                     )
-                    steps = execute(prepared, cancelled, notify, poll=cancelled)
+                    if journal:
+                        journal.prepare(index, prepared)
+
+                    def completed(i, r):
+                        observer(asdict(r))
+                        if journal:
+                            journal.complete(index, prepared[i], r)
+
+                    steps = execute(
+                        prepared, cancelled, notify, poll=cancelled, completed=completed
+                    )
                 except (OSError, ValueError):
                     # A file can disappear or be claimed after batch preflight.
                     steps = [
@@ -131,7 +178,15 @@ def run_batch(
         result = dict(summary=dict(summary), files=records)
         with _new_file(report) as stream:
             json.dump(result, stream, ensure_ascii=False, allow_nan=False, indent=2)
+        if full:
+            from .presets import summary as write_summary
+
+            write_summary(
+                document, records, source, monotonic() - start, output, report, assets
+            )
         progress(total, total, "", "")
+        if journal:
+            result["report"] = report.name
         return result
     finally:
         _RUNNING.release()

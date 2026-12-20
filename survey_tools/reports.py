@@ -11,8 +11,11 @@ from . import operations
 from .pages import INK, ACCENT, PAPER, collection, pdf, paint, text
 from .traverse import adjust_traverse
 from .workflow import Operation
+from .excel import workbook
 
 TITLES = {
+    "corners": ("Parcel vertices", "إحداثيات الأركان"),
+    "issues": ("Data review", "مراجعة البيانات"),
     "quality": ("Survey data quality", "جودة بيانات المسح"),
     "coordinates": ("Point coordinates", "إحداثيات النقاط"),
     "comparison": ("Repeat survey comparison", "مقارنة الرصد المتكرر"),
@@ -24,6 +27,8 @@ TITLES = {
     "workflow": ("Workflow execution", "تنفيذ سير العمل"),
 }
 HEADERS = {
+    "corners": "fid part ring vertex x y z",
+    "issues": "fid severity category field original proposed reason",
     "quality": "warning",
     "coordinates": "id x y z",
     "comparison": "id status dE_m dN_m dZ_m shift_m",
@@ -48,7 +53,9 @@ def safe_cell(value):
     return value
 
 
-def document(kind, records, destination, options, check, **context):
+def document(
+    kind, records, destination, options, check, *, finish=None, inserts=(), **context
+):
     rtl = options.get("language") == "ar"
     title = TITLES[kind][rtl]
     fields = HEADERS[kind].split()
@@ -72,7 +79,8 @@ def document(kind, records, destination, options, check, **context):
     buffer = []
     with (
         collection(destination, check) as folder,
-        pdf(folder / "report.pdf") as (writer, painter),
+        workbook(folder / "report.xlsx", fields, meta, rtl) as append,
+        pdf(folder / "report.pdf", options.get("dpi", 150)) as (writer, painter),
         (folder / "report.csv").open("w", newline="", encoding="utf-8-sig") as stream,
         (folder / "report.json").open("w", encoding="utf8") as data,
     ):
@@ -130,14 +138,14 @@ def document(kind, records, destination, options, check, **context):
                 for i, (status, n) in enumerate(counts.items()):
                     y = 640 + 145 * i
                     p.fillRect(
-                        90, y, int(1900 * n / max(total, 1)), 90, QColor("#bce9df")
+                        90, y, int(1900 * n / max(total, n, 1)), 90, QColor("#bce9df")
                     )
                     text(p, 110, y, 1850, 90, f"{status}    {n:,}", 44, INK, True, rtl)
                 for i, (key, value) in enumerate(context.items()):
                     text(
                         p,
                         90,
-                        1750 + i * 98,
+                        max(1750, 670 + 145 * len(counts)) + i * 98,
                         1900,
                         95,
                         f"{key}    {value}",
@@ -221,6 +229,7 @@ def document(kind, records, destination, options, check, **context):
                 raise ValueError("Non-finite report value")
             total += 1
             if not options.get("summary"):
+                append(row)
                 csvout.writerow(map(safe_cell, row))
                 data.write(
                     ("," if total > 1 else "")
@@ -229,14 +238,32 @@ def document(kind, records, destination, options, check, **context):
                 buffer.append(row)
                 if len(buffer) == 25:
                     flush()
+        if finish:
+            counts.update(finish(folder))
         if buffer:
             flush()
         flush()
+        if options.get("maps"):
+            from .report_maps import draw
+
+            for layer, caption, overlay in inserts:
+                if layer.featureCount() == 0:
+                    continue
+                check()
+                if not writer.newPage():
+                    raise OSError("Cannot append map")
+                page += 1
+                paint(
+                    painter,
+                    lambda p: draw(p, layer, caption, options, page, check, overlay),
+                    2100,
+                    2970,
+                )
         data.write('],"summary":' + dump(dict(records=total, counts=counts)) + "}")
     return {}, dict(records=total, pages=page)
 
 
-def spatial(layer, destination, options, check):
+def spatial(layer, destination, options, check, services=None):
     kind = options["type"]
     calculator = QgsDistanceArea()
     calculator.setSourceCrs(layer.crs(), layer.transformContext())
@@ -304,7 +331,15 @@ def spatial(layer, destination, options, check):
             else:
                 raise ValueError("Unexpected report geometry")
 
-    return document(kind, rows(), destination, options, check, crs=layer.crs().authid())
+    return document(
+        kind,
+        rows(),
+        destination,
+        options,
+        check,
+        inserts=[(layer, TITLES[kind][options.get("language") == "ar"], services)],
+        crs=layer.crs().authid(),
+    )
 
 
 def comparison(rows, destination, options, check):
@@ -375,3 +410,68 @@ REPORTS = {
         ("file_report", external, "source"),
     )
 }
+
+
+def corners(layer, destination, options, check):
+    def rows():
+        for f in layer.getFeatures():
+            check()
+            g = f.geometry()
+            if g.type() != Qgis.GeometryType.Polygon or not g.isGeosValid():
+                raise ValueError("Polygon required")
+            for i, point in enumerate(g.vertices()):
+                ok, index = g.vertexIdFromVertexNr(i)
+                if not ok:
+                    raise ValueError("Invalid vertex")
+                yield [
+                    f.id(),
+                    index.part,
+                    index.ring,
+                    index.vertex,
+                    point.x(),
+                    point.y(),
+                    point.z() if point.is3D() else None,
+                ]
+
+    return document(
+        "corners",
+        rows(),
+        destination,
+        dict(options, type="corners"),
+        check,
+        crs=layer.crs().authid(),
+    )
+
+
+def mapped_comparison(layer, rows, destination, options, check):
+    from qgis.core import QgsVectorLayer, QgsGeometry, QgsPointXY, QgsFeature
+
+    vectors = QgsVectorLayer("LineString", "Horizontal change", "memory")
+    vectors.setCrs(layer.crs())
+    shifts = {str(p.number): delta for p, status, delta in rows if delta[3]}
+    if shifts:
+        for point in layer.getFeatures():
+            check()
+            move = shifts.get(str(point["point_number"]))
+            if move:
+                end = point.geometry().asPoint()
+                start = QgsPointXY(end.x() - move[0], end.y() - move[1])
+                segment = QgsFeature()
+                segment.setGeometry(QgsGeometry.fromPolylineXY([start, end]))
+                if not vectors.dataProvider().addFeature(segment):
+                    raise ValueError("Vector failed")
+        vectors.updateExtents()
+    flagged = {str(p.number) for p, status, _ in rows if status == "review"}
+    highlight = [
+        f.id() for f in layer.getFeatures() if str(f["point_number"]) in flagged
+    ]
+    return document(
+        "comparison",
+        ([p.number, status, *delta] for p, status, delta in rows),
+        destination,
+        dict(options, highlight=highlight, label="point_number"),
+        check,
+        inserts=[(layer, "Review / مراجعة", vectors)],
+        units="m",
+        crs=layer.crs().authid(),
+    )

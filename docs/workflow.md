@@ -50,3 +50,7 @@ print(run_workflow(load_workflow(path), path.parent))
 The engine now lives in [survey_tools/workflow.py](../survey_tools/workflow.py). The original CLI and import path are retained. [Batch processing](batch.md) uses the same plan and executor with additional file bindings, progress and cooperative checks during supported operations. The packaged QGIS registry uses host CRS validation without importing pyproj. Version 1 documents now have explicit limits of 256 steps and 1,048,576 characters.
 
 See [Phase 3B](phase3b.md) for the visual editor, reporting options, atlas and filesystem limitations.
+
+## Phase 3D extension
+
+[Host operations and layout metadata](phase3d.md) preserve the ordered v1 step format. Standalone Python can still run the original registry without QGIS. Remove the optional top-level visual key before sharing a layout with older versions. They may reject unknown fields or operations.

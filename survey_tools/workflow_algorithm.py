@@ -95,6 +95,13 @@ class WorkflowAlgorithm(QgsProcessingAlgorithm):
         keep_going = self.parameterAsBool(parameters, "CONTINUE", context)
 
         def progress(done, total, filename, step):
+            if filename and hasattr(feedback, "pause"):
+                while feedback.pause.is_set() and not feedback.isCanceled():
+                    import time
+
+                    feedback.waiting.set()
+                    time.sleep(0.05)
+                feedback.waiting.clear()
             feedback.setProgress(min(99, 100 * done / total))
             if filename:
                 feedback.setProgressText(
@@ -110,10 +117,18 @@ class WorkflowAlgorithm(QgsProcessingAlgorithm):
                 continue_on_error=keep_going,
                 cancelled=feedback.isCanceled,
                 progress=progress,
+                recovery=getattr(feedback, "recovery", None),
+                observer=feedback.events.emit
+                if hasattr(feedback, "events")
+                else lambda entry: None,
                 **options,
             )
         except (ValueError, OSError, RuntimeError) as exc:
-            reason = str(exc) if isinstance(exc, (ValueError, RuntimeError)) else type(exc).__name__
+            reason = (
+                str(exc)
+                if isinstance(exc, (ValueError, RuntimeError))
+                else type(exc).__name__
+            )
             if isinstance(exc, UnicodeError):
                 reason = "Invalid UTF-8"
             message = label("Cannot run", "تعذر التشغيل") + " — " + reason
@@ -135,9 +150,14 @@ class WorkflowAlgorithm(QgsProcessingAlgorithm):
         if results["summary"]["failed"] or results["summary"]["cancelled"]:
             raise QgsProcessingException(
                 label(
-                    "Incomplete. Check workflow-report.json",
-                    "التشغيل غير مكتمل. راجع workflow-report.json",
+                    "Incomplete. Check "
+                    + results.get("report", "workflow-report.json"),
+                    "التشغيل غير مكتمل. راجع "
+                    + results.get("report", "workflow-report.json"),
                 )
             )
         feedback.setProgress(100)
-        return {"OUTPUT": str(output), "REPORT": str(output / "workflow-report.json")}
+        return {
+            "OUTPUT": str(output),
+            "REPORT": str(output / results.get("report", "workflow-report.json")),
+        }

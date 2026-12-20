@@ -16,7 +16,7 @@ from qgis.core import (
 from .survey_records import iter_points
 
 
-def survey_layer(csv_path, epsg, check=lambda: None):
+def survey_layer(csv_path, epsg, check=lambda: None, *, preserve_text=False):
     """Add a memory PointZ layer. The EPSG code describes the input coordinates."""
     crs = QgsCoordinateReferenceSystem(f"EPSG:{int(epsg)}")
     if (
@@ -26,7 +26,7 @@ def survey_layer(csv_path, epsg, check=lambda: None):
     ):
         raise ValueError("Use a projected EPSG coordinate system in metres")
 
-    points = iter_points(csv_path, check=check)
+    points = iter_points(csv_path, check=check, preserve_text=preserve_text)
     layer = QgsVectorLayer("PointZ", Path(csv_path).stem, "memory")
     if not layer.isValid():
         raise RuntimeError("Could not create the QGIS memory layer")
@@ -34,7 +34,7 @@ def survey_layer(csv_path, epsg, check=lambda: None):
     provider = layer.dataProvider()
     if not provider.addAttributes(
         [
-            QgsField("point_number", QMetaType.Type.Int),
+            QgsField("point_number", QMetaType.Type.QString if preserve_text else QMetaType.Type.Int),
             QgsField("elevation", QMetaType.Type.Double),
             QgsField("description", QMetaType.Type.QString, len=254),
         ]
