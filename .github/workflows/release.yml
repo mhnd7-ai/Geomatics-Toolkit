@@ -1,0 +1,71 @@
+name: Release automation
+on:
+  pull_request:
+  push:
+    tags:
+      - 'v*'
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Require release tag to point to main history
+        if: github.event_name == 'push'
+        run: git merge-base --is-ancestor HEAD origin/main
+      - name: Build and verify release assets
+        env:
+          EVENT: ${{ github.event_name }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            TAG=$(python -c 'from configparser import ConfigParser; c=ConfigParser(); c.read("survey_tools/metadata.txt"); print("v"+c["general"]["version"])')
+          fi
+          python -m scripts.prepare_release --tag "$TAG" --output release-assets
+          (cd release-assets && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-assets
+          path: release-assets/
+          if-no-files-found: error
+  tests:
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/tests.yml
+  security:
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/security.yml
+  draft:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [package, tests, security]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-assets
+          path: release-assets
+      - name: Verify ZIP checksums
+        working-directory: release-assets
+        run: sha256sum -c SHA256SUMS.txt
+      - name: Create draft GitHub Release (manual publication)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" release-assets/*.zip release-assets/SHA256SUMS.txt \
+            --verify-tag --draft --title "Survey Tools $TAG" --generate-notes \
+            --notes "$(cat release-assets/RELEASE_NOTES.md)"

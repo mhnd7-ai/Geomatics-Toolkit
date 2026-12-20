@@ -23,7 +23,12 @@ def tooltips(menu):
     lines = ['<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"',
              ' xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"',
              ' xmlns:ad="clr-namespace:Autodesk.Windows;assembly=AdWindows">']
-    for macro in ET.fromstring(menu).iter("Macro"):
+    # The CUI is a checked-in UTF-8 build input, not arbitrary user XML.
+    # Reject DTDs/entities before using the standard-library parser.
+    xml = menu.decode("utf-8")
+    if "<!DOCTYPE" in xml or "<!ENTITY" in xml:
+        raise ValueError("DTD and entity declarations are not supported")
+    for macro in ET.fromstring(xml).iter("Macro"):  # nosec B314
         tip = macro.find("ToolTip")
         key = tip.find("ExtendedContent").attrib["SourceKey"]
         command = macro.findtext("CLICommand")

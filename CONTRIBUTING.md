@@ -7,3 +7,5 @@ We welcome reproducible bug reports, documentation improvements and tested GIS/C
 - Run `python -m unittest discover` before submitting a pull request.
 - For desktop integrations, document manual test steps and actual results.
 - Keep changes focused and explain limitations. Respect the MIT license and third-party rights.
+
+- See [GitHub automation and release procedure](docs/github-automation.md) for CI, security checks, and draft releases.
