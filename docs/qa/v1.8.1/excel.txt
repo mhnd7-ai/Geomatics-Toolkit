@@ -1,0 +1,1 @@
+openpyxl verified ['Summary', 'Coordinates'] A2 ('0000000000000000041', 12345678.1234567, -2.125, 0, None, 'مدرسة School', '=SUM(A1)')

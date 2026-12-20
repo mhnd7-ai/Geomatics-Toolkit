@@ -80,3 +80,24 @@ class Stabilization(unittest.TestCase):
                     else:
                         with self.assertRaises(ValueError):
                             read(path)
+
+    def test_workbook_limits(self):
+        from survey_tools.excel import workbook, cell
+        from zipfile import ZipFile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "book.xlsx"
+            with workbook(
+                path, ["id", "z"], {"a": 1, "b": 2}, True, 2, sheet="Coordinates"
+            ) as append:
+                append(["000000000000000000001", -5.25])
+                append(["=1+1", None])
+                append.sheet("Errors", ["Reason"])
+                append(["تنبيه"])
+            with ZipFile(path) as z:
+                self.assertIsNone(z.testzip())
+                for sheet in ("Summary 2", "Coordinates 2", "Errors"):
+                    self.assertIn(sheet.encode(), z.read("xl/workbook.xml"))
+            for value in ("😀" * 16384, "\n" * 254):
+                with self.assertRaises(ValueError):
+                    cell(value)

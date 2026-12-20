@@ -266,6 +266,14 @@ def summary(document, records, source, elapsed, output, report, paths):
         ) as append:
             for s in steps:
                 append([s["id"], s["status"], s["duration_s"], s["error"]])
+            append.sheet("Statistics", ["Metric", "Value"])
+            for k, v in findings.items():
+                append([k, v])
+            if totals["failed"]:
+                append.sheet("Errors", ["Step", "Reason"])
+                for s in steps:
+                    if s["status"] == "failed":
+                        append([s["id"], s["error"]])
         publish(path, stem.with_suffix(".xlsx"))
 
 

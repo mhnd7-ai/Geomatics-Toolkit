@@ -335,7 +335,7 @@ def excel_table(layer, destination, options, check):
     with (
         collection(destination, check) as folder,
         workbook(
-            folder / "results.xlsx", headers, metadata, options.get("language") == "ar"
+            folder / "results.xlsx", headers, metadata, options.get("language") == "ar",sheet=options.get("sheet","Results")
         ) as append,
     ):
         count = 0

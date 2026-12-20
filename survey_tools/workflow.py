@@ -217,7 +217,8 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
     elif kind == "excel_options":
         _check(
             isinstance(value, dict)
-            and set(value) <= {"language", "project", "units"}
+            and set(value) <= {"language", "project", "units","sheet"}
+            and value.get("sheet","Results") in ("Results","Original Data","Cleaned Data","Coordinates","Measurements","Validation","Corrections","Statistics","Errors","Workflow Execution","Project Metadata")
             and all(isinstance(v, str) for v in value.values())
             and value.get("language", "en") in ("en", "ar"),
             "Invalid worksheet metadata",
