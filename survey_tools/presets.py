@@ -64,9 +64,11 @@ def preset(
             add("table", "export_csv", layer=layer, destination="04_result.csv")
 
     source = source or FILES[kind]
-    style = dict(language=language, maps=maps, grid=grid, dpi=dpi, project=project)
+    style = dict(
+        language=language, maps=maps, grid=grid, overview=True, dpi=dpi, project=project
+    )
     if kind in ("A", "D"):
-        raw = add("full_" + kind, "import_survey", source=source, epsg=epsg)
+        raw = add("full_" + kind, "project_xyz", source=source, epsg=epsg)
         rules = dict(
             id="point_number",
             geometry="point",
@@ -101,11 +103,11 @@ def preset(
             deliver(result)
         else:
             second = second or "revisit_points.csv"
-            observed = add("second", "import_survey", source=second, epsg=epsg)
+            observed = add("second", "project_xyz", source=second, epsg=epsg)
             latest = inspect("revisit", observed, **rules)
             add(
                 "delta",
-                "compare",
+                "project_compare",
                 reference=source,
                 observed=second,
                 epsg=epsg,
@@ -241,9 +243,11 @@ def summary(document, records, source, elapsed, output, report, paths):
         issues=sum(counts[k] for k in ("Error", "Critical", "Warning")),
         corrections=counts["applied"],
         warnings=counts["Warning"],
-        references=[
-            p["params"]["epsg"] for p in document["steps"] if "epsg" in p["params"]
-        ],
+        references=sorted(
+            {s["counts"]["crs"] for s in steps if s["counts"].get("crs")}
+        ),
+        inputs_per_run=sum("source" in step["params"] for step in document["steps"]),
+        review_flags=counts["review"],
         units="SI measurements; coordinates in layer units",
         assets=[str(p.relative_to(output)) for p in paths if p.exists()],
         log=report.name,

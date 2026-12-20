@@ -12,7 +12,10 @@ def policy(o):
         "language", "en"
     ) not in ("en", "ar"):
         raise ValueError("Invalid mode or language")
-    if any(type(o.get(k, False)) is not bool for k in ("approved", "repair")):
+    if any(
+        type(o.get(k, False)) is not bool
+        for k in ("approved", "repair", "single", "overlaps", "maps")
+    ):
         raise ValueError("Expected boolean")
     for key in ("required", "numeric"):
         if not isinstance(o.get(key, []), list) or not all(
@@ -70,4 +73,25 @@ def policy(o):
         for v in o.get("formats", {}).values()
     ):
         raise ValueError("Invalid format")
+    if any(
+        k in o and (not isinstance(o[k], str) or not o[k].strip())
+        for k in ("count", "population", "vertical", "expected_crs")
+    ):
+        raise ValueError("Expected reference or field name")
+    if o.get("units", "m") not in ("degrees", "m") or o.get(
+        "geometry", "point"
+    ) not in ("point", "line", "polygon"):
+        raise ValueError("Invalid units or geometry")
+    if "vertical_tolerance" in o:
+        v = o["vertical_tolerance"]
+        if (
+            not o.get("vertical")
+            or type(v) not in (int, float)
+            or not 0 <= v < math.inf
+        ):
+            raise ValueError("Declare Z reference and nonnegative tolerance")
+    for key in ("bounds", "z_range"):
+        values = o.get(key, [])
+        if any(a > b for a, b in zip(values, values[len(values) // 2 :])):
+            raise ValueError("Reversed bounds")
     return o

@@ -43,6 +43,8 @@ def read(path):
     state = wrapper["data"]
     if (
         state.get("schema") != 1
+        or type(state.get("attempt")) is not int
+        or not 1 <= state["attempt"] < 1000000
         or state.get("engine") != "1.8.0"
         or not isinstance(state.get("done"), dict)
     ):
@@ -81,7 +83,12 @@ class Journal:
                 p.get("options", {}).get("logo")
             ]:
                 if v and v != "$input":
-                    if not (self.source.parent/v).resolve().is_relative_to(self.source.parent):raise ValueError("Invalid input path")
+                    if (
+                        not (self.source.parent / v)
+                        .resolve()
+                        .is_relative_to(self.source.parent)
+                    ):
+                        raise ValueError("Invalid input path")
                     files.add(self.source.parent / v)
         return checksum(
             [
@@ -135,6 +142,7 @@ class Journal:
             deps = [v.step for v in args.values() if isinstance(v, OutputRef)]
             if (
                 not isinstance(item, dict)
+                or not isinstance(item.get("counts"), dict)
                 or item.get("deps") != deps
                 or any(f"{index}.{dep}" not in self.valid for dep in deps)
                 or item.get("hash") != (digest(dest) if dest else None)

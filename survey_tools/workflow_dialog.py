@@ -307,7 +307,7 @@ class WorkflowDialog(QDialog):
         from qgis.PyQt import sip
 
         if self.task is not None and sip.isdeleted(self.task):
-            self.finished_run(False, {})
+            self.finished_run(False, {"interrupted": True})
 
     def finished_run(self, ok, results):
         if self.feedback.isCanceled():
@@ -332,7 +332,9 @@ class WorkflowDialog(QDialog):
         )
         outcome = self.feedback.outcome
         self.monitor.finish(
-            "Cancelled"
+            "Interrupted"
+            if (results or {}).get("interrupted") and not self.feedback.isCanceled()
+            else "Cancelled"
             if self.feedback.isCanceled()
             else "Completed"
             if ok

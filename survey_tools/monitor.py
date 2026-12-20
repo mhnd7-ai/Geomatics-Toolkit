@@ -53,6 +53,7 @@ class Monitor(QDialog):
             ("Pause ↔ Resume / إيقاف مؤقت", self.toggle),
             ("Cancel / إلغاء", editor.stop),
             ("Folder / النتائج", self.folder),
+            ("Retry / إعادة", self.retry),
             ("Export / تصدير", self.export),
             ("Clear / مسح", self.clear),
         ]:
@@ -76,7 +77,16 @@ class Monitor(QDialog):
         self.started = monotonic()
         self.cpu = process_time()
         self.rows = []
-        self.state = "Pending"
+        self.signature = (
+            self.editor.path,
+            self.editor.output,
+            tuple(self.editor.files),
+            self.editor.folder,
+        )
+        self.retry_ready = False
+        self.state = (
+            "Resumed" if getattr(feedback, "recovery", None) == "resume" else "Pending"
+        )
         feedback.pause = Event()
         feedback.waiting = Event()
         feedback.events.connect(self.event_row)
@@ -122,6 +132,8 @@ class Monitor(QDialog):
     def display(self, state, detail):
         e = self.editor
         counts = Counter(r["status"] for r in self.rows)
+        warnings = sum(r.get("counts", {}).get("Warning", 0) for r in self.rows)
+        detail += f" · Warnings {warnings}"
         self.info.setPlainText(
             f"{self.run_id}  {self.start_time}\n{Path(e.path).name} [{self.code}] → {e.output}\n{state}  {detail}\n"
             + "  ".join(
@@ -135,8 +147,13 @@ class Monitor(QDialog):
         )
 
     def finish(self, state, outcome):
-        if not hasattr(self,"started"):return
+        if not hasattr(self, "started"):
+            return
         self.timer.stop()
+        self.retry_ready = (
+            state in ("Cancelled", "Failed", "Interrupted")
+            and (Path(self.editor.output) / "survey-checkpoint.json").is_file()
+        )
         if outcome:
             self.rows = [s for f in outcome["files"] for s in f["steps"]]
         self.display(state, f"{monotonic() - self.started:.1f}s")
@@ -154,7 +171,11 @@ class Monitor(QDialog):
         self.refresh()
 
     def saved(self):
-        return json.loads(QSettings().value(KEY + "monitor", "[]"))
+        try:
+            items = json.loads(QSettings().value(KEY + "monitor", "[]"))
+            return items if isinstance(items, list) else []
+        except (TypeError, ValueError):
+            return []
 
     def trim(self, n, new=None):
         QSettings().setValue(KEY + "limit", n)
@@ -175,6 +196,26 @@ class Monitor(QDialog):
     def clear(self):
         QSettings().remove(KEY + "monitor")
         self.refresh()
+
+    def retry(self):
+        e = self.editor
+        if e.task:
+            return
+        if not getattr(self, "retry_ready", False) or self.signature != (
+            e.path,
+            e.output,
+            tuple(e.files),
+            e.folder,
+        ):
+            self.info.setPlainText(
+                e.t(
+                    "Select the original inputs and Resume or retry",
+                    "اختر نفس الملفات ووضع الاستكمال",
+                )
+            )
+            return
+        e.recovery.setCurrentIndex(2)
+        e.start()
 
     def folder(self):
         if self.editor.output:

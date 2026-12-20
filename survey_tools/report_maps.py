@@ -59,6 +59,7 @@ def draw(p, layer, caption, options, page, check, overlay=None):
                 25,
             )
     labels = []
+    highlights = set(options.get("highlight", []))
     for current in (layer, overlay):
         if current is None:
             continue
@@ -67,7 +68,7 @@ def draw(p, layer, caption, options, page, check, overlay=None):
             g = f.geometry()
             if g.isEmpty():
                 continue
-            marked = f.id() in options.get("highlight", [])
+            marked = f.id() in highlights
             color = "#bb4032" if marked or current is overlay else ACCENT
             if "severity" in current.fields().names() and f["severity"] == "Warning":
                 color = "#b86a09"
@@ -119,6 +120,21 @@ def draw(p, layer, caption, options, page, check, overlay=None):
     if options.get("scale", True) and crs.mapUnits() == Qgis.DistanceUnit.Meters:
         p.fillRect(150, 2100, 450, 12, QColor(INK))
         text(p, 150, 2120, 720, 90, f"{extent.width() / 4:.7g} m", 36)
+    if options.get("overview"):
+        inset = QRectF(1570, 2020, 360, 260)
+        p.fillRect(inset, QColor(PAPER))
+        mini, locate = frame(p, extent, inset)
+        for feature in layer.getFeatures():
+            check()
+            shape = feature.geometry()
+            if shape.isEmpty():
+                continue
+            if shape.type() == 2:
+                mini(shape, "#bbdfdb", ACCENT)
+            else:
+                p.setPen(QPen(QColor(INK), 2))
+                for vertex in shape.vertices():
+                    p.drawEllipse(locate(vertex), 3, 3)
     if options.get("legend", True):
         text(
             p,

@@ -71,7 +71,7 @@ def _compare(
 
 
 class Identifier(NamedTuple):
-    number: int
+    number: int | str
 
 
 class ComparisonRows:
@@ -214,6 +214,14 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
             and not set(value).intersection("|\0\r\n"),
             "Expected a field, layer or datum name",
         )
+    elif kind == "excel_options":
+        _check(
+            isinstance(value, dict)
+            and set(value) <= {"language", "project", "units"}
+            and all(isinstance(v, str) for v in value.values())
+            and value.get("language", "en") in ("en", "ar"),
+            "Invalid worksheet metadata",
+        )
     elif kind == "quality_options":
         from .rules import policy
 
@@ -241,6 +249,7 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
                 "language",
                 "summary",
                 "maps",
+                "overview",
                 "label",
                 "grid",
                 "scale",
@@ -263,7 +272,8 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
         for k, v in value.items():
             _check(
                 type(v) is bool
-                if k in ("summary", "maps", "grid", "north", "scale", "legend")
+                if k
+                in ("summary", "maps", "overview", "grid", "north", "scale", "legend")
                 else type(v) is int and 72 <= v <= 300
                 if k == "dpi"
                 else isinstance(v, list) and all(type(i) is int for i in v)

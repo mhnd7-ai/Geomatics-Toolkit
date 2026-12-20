@@ -50,7 +50,7 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
     )
     stats = Counter(input=0, proposed=0, applied=0)
     ids = set()
-    positions = set()
+    positions = {}
     tolerance = o.get("near", 0)
     spatial = (
         QgsSpatialIndex(QgsSpatialIndex.FlagStoreFeatureGeometries)
@@ -181,13 +181,34 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                     )
                     if location in positions:
                         yield issue("duplicate_geometry", severity="Error")
-                    positions.add(location)
+                        if (
+                            "vertical_tolerance" in o
+                            and len(vertices) == 1
+                            and abs(positions[location] - vertices[0].z())
+                            > o["vertical_tolerance"]
+                        ):
+                            yield issue("vertical_difference", severity="Error")
+                    positions.setdefault(
+                        location, vertices[0].z() if len(vertices) == 1 else None
+                    )
                     if spatial is not None:
                         for other in spatial.intersects(
                             g.boundingBox().buffered(tolerance)
                         ):
                             check()
                             distance = g.distance(spatial.geometry(other))
+                            if (
+                                distance <= tolerance
+                                and "vertical_tolerance" in o
+                                and len(vertices) == 1
+                            ):
+                                z = next(spatial.geometry(other).vertices()).z()
+                                if (
+                                    distance > 0
+                                    and abs(z - vertices[0].z())
+                                    > o["vertical_tolerance"]
+                                ):
+                                    yield issue("vertical_difference", severity="Error")
                             if 0 < distance <= tolerance:
                                 yield issue(
                                     "near",
@@ -319,6 +340,7 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                         elif (
                             isinstance(v, str)
                             and name != key
+                            and name not in ("id", "fid", "point_number")
                             and (advanced or not applying)
                         ):
                             changes[name] = (
@@ -367,6 +389,19 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                 "",
                 "Squared layer units",
             )
+        if stats["input"] and not sum(
+            stats[k] for k in ("Warning", "Error", "Critical")
+        ):
+            stats["Information"] += 1
+            yield (
+                None,
+                "Information",
+                "checked",
+                "",
+                "",
+                "",
+                "No findings under selected rules",
+            )
         if not stats["input"]:
             stats["Critical"] += 1
             yield (None, "Critical", "empty_layer", "", "", "", "No records")
@@ -375,7 +410,7 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
         stats["output"] = cleaned.featureCount()
         if stats["input"] != stats["output"]:
             raise ValueError("Feature count changed")
-        if applying:
+        if applying and not stats["Critical"]:
             cleaned.updateExtents()
             host.export(cleaned, folder / "cleaned.gpkg", check)
         if markers.featureCount() and markers.crs().isValid():
@@ -393,6 +428,8 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
         + ([(cleaned, "After / بعد", None)] if applying else []),
         crs=layer.crs().authid(),
     )
-    if gate and (stats["Critical"] or o.get("stop") == "errors" and stats["Error"]):
+    if ((gate or applying) and stats["Critical"]) or (
+        gate and o.get("stop") == "errors" and stats["Error"]
+    ):
         raise UnsafeData("Validation blocked")
-    return {"layer": cleaned}, {**counts, **stats}
+    return {"layer": cleaned}, {**counts, **stats, "crs": layer.crs().authid()}

@@ -444,15 +444,34 @@ def corners(layer, destination, options, check):
 
 
 def mapped_comparison(layer, rows, destination, options, check):
-    flagged = {p.number for p, status, _ in rows if status == "review"}
-    highlight = [f.id() for f in layer.getFeatures() if f["point_number"] in flagged]
+    from qgis.core import QgsVectorLayer, QgsGeometry, QgsPointXY, QgsFeature
+
+    vectors = QgsVectorLayer("LineString", "Horizontal change", "memory")
+    vectors.setCrs(layer.crs())
+    shifts = {str(p.number): delta for p, status, delta in rows if delta[3]}
+    if shifts:
+        for point in layer.getFeatures():
+            check()
+            move = shifts.get(str(point["point_number"]))
+            if move:
+                end = point.geometry().asPoint()
+                start = QgsPointXY(end.x() - move[0], end.y() - move[1])
+                segment = QgsFeature()
+                segment.setGeometry(QgsGeometry.fromPolylineXY([start, end]))
+                if not vectors.dataProvider().addFeature(segment):
+                    raise ValueError("Vector failed")
+        vectors.updateExtents()
+    flagged = {str(p.number) for p, status, _ in rows if status == "review"}
+    highlight = [
+        f.id() for f in layer.getFeatures() if str(f["point_number"]) in flagged
+    ]
     return document(
         "comparison",
         ([p.number, status, *delta] for p, status, delta in rows),
         destination,
         dict(options, highlight=highlight, label="point_number"),
         check,
-        inserts=[(layer, "Review / مراجعة", None)],
+        inserts=[(layer, "Review / مراجعة", vectors)],
         units="m",
         crs=layer.crs().authid(),
     )
