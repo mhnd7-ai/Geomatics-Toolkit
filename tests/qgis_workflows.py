@@ -164,6 +164,51 @@ class DialogTests(unittest.TestCase):
         b.zoom(1.2)
         b.fit()
 
+    def test_home(self):
+        from survey_tools.home import KEY,Home,load,remember
+        from survey_tools.plugin import SurveyTools
+        from qgis.PyQt.QtCore import QSettings
+        settings=QSettings()
+        old={k:settings.value(k) for k in settings.allKeys() if k.startswith(KEY)}
+        def restore():
+            settings.remove(KEY.rstrip("/"))
+            for k,v in old.items():settings.setValue(k,v)
+        self.addCleanup(restore)
+        settings.remove(KEY.rstrip("/"))
+        plugin=SurveyTools(self.iface)
+        hub=Home(plugin)
+        self.addCleanup(hub.deleteLater)
+        self.assertEqual(hub.list.count(),23)
+        hub.lang.setCurrentIndex(0)
+        self.assertEqual(hub.layoutDirection(),Qt.RightToLeft)
+        hub.query.setText("CSV")
+        self.assertEqual(hub.list.count(),2)
+        hub.toggle()
+        hub.nav.setCurrentRow(6)
+        self.assertEqual(hub.list.count(),1)
+        hub.toggle()
+        self.assertFalse(load("stars"))
+        hub.query.clear()
+        remember(5,"success")
+        self.assertFalse(load("history"))
+        hub.nav.setCurrentRow(9)
+        hub.opt.setChecked(True)
+        remember(2,"success")
+        hub.nav.setCurrentRow(8)
+        self.assertEqual(hub.index(),2)
+        with patch.object(hub.tools,"exec_") as launch:
+            hub.launch()
+            launch.assert_called_once()
+        hub.erase()
+        self.assertFalse(load("recent"))
+        hub.nav.setCurrentRow(10)
+        self.assertIn("USAGE",hub.detail.text())
+        hub.nav.setCurrentRow(5)
+        hub.list.setCurrentRow(3)
+        hub.launch()
+        self.addCleanup(plugin.editor.deleteLater)
+        self.assertEqual(plugin.editor.builder.search.text(),"report")
+
     def test_large_point_loader(self):
         from survey_tools.point_import import survey_layer
         source=self.directory/"نقاط.csv"
@@ -202,6 +247,15 @@ class DialogTests(unittest.TestCase):
                     self.assertEqual(b.read(),doc)
                 b.configure(name="validate")
                 self.assertEqual(len(b.read()["steps"]),len(doc["steps"])+1)
+            self.assertIsNone(b.selected())
+            b.edit()
+            b.library.setCurrentRow(0)
+            with patch.object(b,"configure") as configure:
+                b.add()
+                configure.assert_called_once()
+                with patch.object(b,"selected",return_value=0):
+                    b.edit()
+                    self.assertEqual(configure.call_count,2)
             with patch("survey_tools.builder.QMessageBox.information") as preview:
                 b.preview()
                 preview.assert_called_once()

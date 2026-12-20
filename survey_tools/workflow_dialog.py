@@ -275,6 +275,8 @@ class WorkflowDialog(QDialog):
                 "Failed. Check inputs, unused names and output folder.",
                 "فشل التشغيل. راجع المدخلات والأسماء ومجلد النتائج.",
             )
+        from .home import remember
+        remember(20 if self.files or self.folder else 19, "cancelled" if self.feedback.isCanceled() else "success" if ok else "failed")
         outcome = self.feedback.outcome
         self.builder.states.clear()
         if outcome:
