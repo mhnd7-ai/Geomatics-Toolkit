@@ -95,6 +95,12 @@ class WorkflowAlgorithm(QgsProcessingAlgorithm):
         keep_going = self.parameterAsBool(parameters, "CONTINUE", context)
 
         def progress(done, total, filename, step):
+            if filename and hasattr(feedback,"pause"):
+                while feedback.pause.is_set() and not feedback.isCanceled():
+                    import time
+                    feedback.waiting.set()
+                    time.sleep(0.05)
+                feedback.waiting.clear()
             feedback.setProgress(min(99, 100 * done / total))
             if filename:
                 feedback.setProgressText(
@@ -110,6 +116,7 @@ class WorkflowAlgorithm(QgsProcessingAlgorithm):
                 continue_on_error=keep_going,
                 cancelled=feedback.isCanceled,
                 progress=progress,
+                observer=feedback.events.emit if hasattr(feedback,"events") else lambda entry: None,
                 **options,
             )
         except (ValueError, OSError, RuntimeError) as exc:

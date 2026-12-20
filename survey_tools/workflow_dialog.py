@@ -32,6 +32,7 @@ from .workflow import load_workflow, parse_workflow, save_workflow
 
 class TaskFeedback(QgsProcessingFeedback):
     detail = pyqtSignal(str)
+    events = pyqtSignal(object)
     outcome = None
     last_text = ""
 
@@ -109,6 +110,11 @@ class WorkflowDialog(QDialog):
         self.cancel.clicked.connect(self.stop)
         for widget in (self.bar, self.status, self.cancel):
             layout.addWidget(widget)
+        from .monitor import Monitor
+        self.monitor = Monitor(self)
+        self.monitor_button = QPushButton()
+        self.monitor_button.clicked.connect(self.monitor.show)
+        layout.addWidget(self.monitor_button)
         self.language.currentIndexChanged.connect(self.translate)
         self.translate()
 
@@ -139,6 +145,8 @@ class WorkflowDialog(QDialog):
         for button, en, ar in self.buttons:
             button.setText(self.t(en, ar))
         self.keep.setText(self.t("Continue after a file fails", "متابعة بعد فشل ملف"))
+        self.monitor_button.setText(self.t("Execution monitor","مراقبة التنفيذ"))
+        self.monitor.setWindowTitle(self.monitor_button.text())
         self.run.setText(self.t("Run saved workflow", "تشغيل الملف المحفوظ"))
         self.cancel.setText(self.t("Cancel", "إلغاء"))
         self.language.setAccessibleName(self.t("Language", "اللغة"))
@@ -233,6 +241,7 @@ class WorkflowDialog(QDialog):
         )
         self.context = QgsProcessingContext()
         self.feedback = TaskFeedback(False)
+        self.monitor.start(self.feedback)
         params = {
             "WORKFLOW": self.path,
             "OUTPUT": self.output,
@@ -295,6 +304,7 @@ class WorkflowDialog(QDialog):
         from .home import remember
         remember(20 if self.files or self.folder else 19, "cancelled" if self.feedback.isCanceled() else "success" if ok else "failed")
         outcome = self.feedback.outcome
+        self.monitor.finish("Cancelled" if self.feedback.isCanceled() else "Completed" if ok else "Failed",outcome)
         self.builder.states.clear()
         if outcome:
             for record in outcome["files"]:

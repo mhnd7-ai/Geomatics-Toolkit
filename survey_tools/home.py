@@ -218,7 +218,7 @@ class Home(QDialog):
         self.nav.setCurrentRow(0)
 
     def erase(self):
-        for key in ("recent", "history"):
+        for key in ("recent", "history", "monitor"):
             QSettings().remove(KEY + key)
         self.refresh()
 

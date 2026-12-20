@@ -61,6 +61,7 @@ def run_batch(
     continue_on_error=True,
     cancelled=lambda: False,
     progress=lambda *args: None,
+    observer=lambda entry: None,
     **options,
 ):
     """Report file and step outcomes. Never replace an existing output."""
@@ -107,7 +108,7 @@ def run_batch(
                     prepared = plan(
                         document, Paths(source.parent, output, dataset), **options
                     )
-                    steps = execute(prepared, cancelled, notify, poll=cancelled)
+                    steps = execute(prepared, cancelled, notify, poll=cancelled,completed=lambda i,r:observer(asdict(r)))
                 except (OSError, ValueError):
                     # A file can disappear or be claimed after batch preflight.
                     steps = [

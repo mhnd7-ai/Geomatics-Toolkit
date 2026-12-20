@@ -433,7 +433,7 @@ def run_workflow(document, directory, cancelled=lambda: False, **options):
     return execute(plan(document, Paths(root, root), **options), cancelled)
 
 
-def execute(steps, cancelled, progress=lambda index, name: None, poll=lambda: False):
+def execute(steps, cancelled, progress=lambda index, name: None, poll=lambda: False, completed=lambda index, result: None):
     uses = Counter(
         arg.step
         for _, _, args in steps
@@ -443,6 +443,8 @@ def execute(steps, cancelled, progress=lambda index, name: None, poll=lambda: Fa
     outputs, results = {}, []
     stopped = False
     for index, (name, operation, params) in enumerate(steps):
+        if index:
+            completed(index-1, results[-1])
         arguments = params.copy()
         progress(index, name)
         result = StepResult(name, "skipped")
@@ -498,6 +500,8 @@ def execute(steps, cancelled, progress=lambda index, name: None, poll=lambda: Fa
             )
         finally:
             result.duration_s = perf_counter() - started
+    if results:
+        completed(len(results)-1, results[-1])
     return results
 
 
