@@ -904,6 +904,17 @@ class DialogTests(unittest.TestCase):
         self.assertIn("finite Z", self.dialog.report.toPlainText())
         self.assertFalse(self.project.mapLayersByName(self.dialog.task.currentText()))
 
+    def test_longitude_bounds_and_projected_metres(self):
+        path = self.directory / "longitude.csv"
+        for x in (-180.001, 180.001):
+            path.write_text(f"id,x,y\nA,{x},30")
+            with self.assertRaisesRegex(ValueError, "line 2"):
+                import_points(path, self.crs, self.dialog.t)
+            grid = QgsCoordinateReferenceSystem("EPSG:32635")
+            self.assertEqual(import_points(path, grid, self.dialog.t).featureCount(), 1)
+        path.write_text("id,x,y\nA,180,90\nB,-180,-90")
+        self.assertEqual(import_points(path, self.crs, self.dialog.t).featureCount(), 2)
+
     def test_geographic_csv_bounds(self):
         path = self.directory / "latitude.csv"
         path.write_text("id,x,y\nA,31,91")

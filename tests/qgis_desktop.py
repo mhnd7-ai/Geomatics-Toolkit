@@ -108,6 +108,8 @@ def probe():
             traceback.print_exc(file=log)
             log.flush()
             os._exit(1)
-    os._exit(0)
+    project.clear()
+    project.setDirty(False)
+    QTimer.singleShot(0, utils.iface.mainWindow().close)
 
 QTimer.singleShot(300, probe)

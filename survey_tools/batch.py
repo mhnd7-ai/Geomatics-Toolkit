@@ -74,7 +74,7 @@ def run_batch(
         report = output / "workflow-report.json"
         if not output.is_dir() or os.path.lexists(report):
             raise ValueError("Choose an output folder without a report")
-        destinations = set()
+        destinations = {str(report).casefold()}
         for dataset in datasets:
             if cancelled():
                 break
