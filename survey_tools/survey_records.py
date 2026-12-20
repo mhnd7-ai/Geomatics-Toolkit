@@ -41,30 +41,8 @@ def iter_points(path, *, check=None, ordered=False, preserve_text=False):
                 if check:
                     check()
                 line = reader.line_num
-                if None in row or any(value is None for value in row.values()):
-                    raise ValueError(f"CSV line {line}: incorrect number of columns")
-                raw_number = row["point_number"].strip()
-                if not re.fullmatch(r"[0-9]{1,10}", raw_number):
-                    raise ValueError(f"CSV line {line}: invalid point_number")
-                number = int(raw_number)
-                if not 1 <= number <= 2147483647:
-                    raise ValueError(f"CSV line {line}: point_number is out of range")
-                if ordered and number < previous:
-                    raise OutOfOrder()
-                if number == previous or number in used_numbers:
-                    raise ValueError(f"CSV line {line}: duplicate point_number {number}")
-                coordinates = [
-                    _coordinate(row[field], field, line)
-                    for field in ("easting", "northing", "elevation")
-                ]
-                description = row.get("description") or ""
-                if not preserve_text:
-                    description = description.strip()
-                if any(ord(char) < 32 or ord(char) == 127 for char in description):
-                    raise ValueError(f"CSV line {line}: control character in description")
-                if len(description) > 254:
-                    raise ValueError(f"CSV line {line}: description exceeds 254 characters")
-                yield SurveyPoint(raw_number if preserve_text else number, *coordinates, description)
+                number, point = parse_record(row, line, previous, used_numbers, ordered, preserve_text)
+                yield point
                 previous = number
                 if not ordered:
                     used_numbers.add(number)
@@ -87,3 +65,30 @@ def _coordinate(value, field, line):
     return number
 
 
+
+
+def parse_record(row, line, previous, used_numbers, ordered, preserve_text):
+    if None in row or any(value is None for value in row.values()):
+        raise ValueError(f"CSV line {line}: incorrect number of columns")
+    raw_number = row["point_number"].strip()
+    if not re.fullmatch(r"[0-9]{1,10}", raw_number):
+        raise ValueError(f"CSV line {line}: invalid point_number")
+    number = int(raw_number)
+    if not 1 <= number <= 2147483647:
+        raise ValueError(f"CSV line {line}: point_number is out of range")
+    if ordered and number < previous:
+        raise OutOfOrder()
+    if number == previous or number in used_numbers:
+        raise ValueError(f"CSV line {line}: duplicate point_number {number}")
+    coordinates = [
+        _coordinate(row[field], field, line)
+        for field in ("easting", "northing", "elevation")
+    ]
+    description = row.get("description") or ""
+    if not preserve_text:
+        description = description.strip()
+    if any(ord(char) < 32 or ord(char) == 127 for char in description):
+        raise ValueError(f"CSV line {line}: control character in description")
+    if len(description) > 254:
+        raise ValueError(f"CSV line {line}: description exceeds 254 characters")
+    return number, SurveyPoint(raw_number if preserve_text else number, *coordinates, description)

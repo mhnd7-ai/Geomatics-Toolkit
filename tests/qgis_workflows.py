@@ -349,6 +349,45 @@ class DialogTests(unittest.TestCase):
             two.write_text(data.replace("0001",other))
             with self.assertRaises(ValueError):project_compare(**args)
 
+    def test_decisions_and_diagnostics(self):
+        from survey_tools.workflow_dialog import WorkflowDialog
+        from survey_tools.review_table import Decisions
+        from survey_tools.quality import review
+        from survey_tools.automation import Host
+        from survey_tools.diagnostic import diagnose
+        from qgis.core import QgsProcessingContext,QgsProcessingFeedback
+        host=Host(QgsProcessingContext(),QgsProcessingFeedback())
+        check=lambda:None
+        src=self.directory/"فحص.csv"
+        src.write_text("point_number,easting,northing,elevation\n001,1,2,0\n002,3,4,NaN\n001,4,5,6\n")
+        for mode in ("preview","quarantine"):
+            folder=self.directory/mode
+            self.assertEqual(diagnose(src,folder,mode,check)[1],dict(valid=1,rejected=2))
+            self.assertEqual(json.loads((folder/"diagnostics.jsonl").read_text().splitlines()[0])["line"],3)
+            self.assertEqual((folder/"valid.csv").exists(),mode=="quarantine")
+        self.assertIn("001,1,2,0",(folder/"valid.csv").read_text())
+        layer=QgsVectorLayer("Point?crs=EPSG:32635&field=town:string","qa","memory")
+        for i in range(2):
+            f=QgsFeature(layer.fields())
+            f.setGeometry(QgsGeometry.fromWkt(f"POINT ({i} 0)"))
+            f.setAttributes([" Cairo "])
+            layer.dataProvider().addFeature(f)
+        review(host,layer,self.directory/"show",{},check)
+        d=WorkflowDialog(self.iface.window)
+        view=Decisions(d,self.directory/"show/report.json")
+        view.zoom(0)
+        view.filters["severity"].setCurrentIndex(1)
+        view.select_safe()
+        self.assertEqual(len(view.tokens()),2)
+        view.table.item(1,0).setCheckState(Qt.Unchecked)
+        opts=dict(accepted=view.tokens(),mode="advanced",approved=True)
+        output,c=review(host,layer,self.directory/"yes",opts,check)
+        self.assertEqual([f[0] for f in output["layer"].getFeatures()],["Cairo"," Cairo "])
+        self.assertEqual(c["applied"],1)
+        layer.dataProvider().changeAttributeValues({1:{0:" new "}})
+        with self.assertRaises(ValueError):review(host,layer,self.directory/"stale",opts,check)
+        d.deleteLater()
+
     def automation_provider(self):
         from survey_tools.service_workflow import SurveyProvider
         registry = QgsApplication.processingRegistry()

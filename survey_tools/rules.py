@@ -5,9 +5,16 @@ import math
 
 def policy(o):
     if not isinstance(o, dict) or o.keys() - set(
-        "mode approved repair precision numeric required id transform replacements near language ranges formats population count bounds vertical z_range geometry single overlaps expected_crs units stop vertical_tolerance maps".split()
+        "accepted mode approved repair precision numeric required id transform replacements near language ranges formats population count bounds vertical z_range geometry single overlaps expected_crs units stop vertical_tolerance maps".split()
     ):
         raise ValueError("Unknown quality option")
+    tokens = o.get("accepted", [])
+    if (
+        not isinstance(tokens, list)
+        or not all(isinstance(t, str) and len(t) == 64 for t in tokens)
+        or len(set(tokens)) != len(tokens)
+    ):
+        raise ValueError("Invalid review tokens")
     if o.get("mode", "preview") not in ("preview", "safe", "advanced") or o.get(
         "language", "en"
     ) not in ("en", "ar"):

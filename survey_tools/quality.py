@@ -1,6 +1,7 @@
 """Inspect worker-owned layers. Nearness is a warning, never a merge rule."""
 
 import math
+import hashlib
 from collections import Counter
 from decimal import Decimal, InvalidOperation
 from qgis.core import (
@@ -22,6 +23,8 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
         raise ValueError("Validation cannot modify")
     advanced = mode == "advanced"
     applying = mode != "preview"
+    selected = set(o.get("accepted", []))
+    remaining = selected.copy()
     fields = layer.fields()
     names = fields.names()
     key = o.get("id") or next(
@@ -103,6 +106,12 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
             fid = f.id()
             g = f.geometry()
             changes = {}
+            snapshot = (
+                (fid, layer.crs().toWkt(), bytes(g.asWkb()), f.attributes())
+                if not gate
+                else None
+            )
+            allowed = False
 
             def issue(
                 code,
@@ -113,12 +122,30 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                 severity="Warning",
                 correct=False,
             ):
+                nonlocal allowed
+                token = ""
+                action = "review"
+                allowed = False
+                if correct:
+                    token = hashlib.sha256(
+                        repr((snapshot, code, field, old, new)).encode()
+                    ).hexdigest()
+                    allowed = applying and ("accepted" not in o or token in selected)
+                    remaining.discard(token)
+                    safe = code == "normalize" and str(old).strip() == new
+                    action = (
+                        ("manual" if "accepted" in o or advanced else "auto")
+                        if allowed
+                        else (
+                            "rejected" if applying else "safe" if safe else "approval"
+                        )
+                    )
                 stats[severity] += 1
                 if correct:
                     stats["proposed"] += 1
-                    if applying:
+                    if allowed:
                         stats["applied"] += 1
-                if gate and not g.isEmpty():
+                if not g.isEmpty():
                     point = g.pointOnSurface()
                     if not point.isEmpty():
                         marker = QgsFeature(markers.fields())
@@ -126,7 +153,18 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                         marker.setAttributes([str(fid), severity, code])
                         if not markers.dataProvider().addFeature(marker):
                             raise ValueError("Marker failed")
-                return (fid, severity, code, field, str(old), str(new), reason)
+                return (
+                    fid,
+                    severity,
+                    code,
+                    field,
+                    str(old),
+                    str(new),
+                    reason,
+                    action,
+                    token,
+                    stats["input"],
+                )
 
             if g.isEmpty():
                 yield issue("empty_geometry", severity="Critical")
@@ -154,8 +192,10 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                             "GEOS makeValid",
                             correct=True,
                         )
-                        if advanced:
+                        if allowed:
                             g = fixed
+                        elif applying:
+                            raise UnsafeData("Repair not approved")
                     else:
                         yield issue(
                             "invalid_geometry",
@@ -234,7 +274,7 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                                 "Round XY" if valid else "Unsafe rounding",
                                 correct=valid,
                             )
-                            if advanced and valid:
+                            if allowed and valid:
                                 g = fixed
             if not g.isEmpty():
                 if o.get("single") and g.isMultipart():
@@ -366,6 +406,8 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                     yield issue(
                         "normalize", name, v, changes[name], "Text policy", correct=True
                     )
+                    if not allowed:
+                        changes.pop(name)
             if applying:
                 copy = QgsFeature(f)
                 copy.setGeometry(g)
@@ -407,6 +449,8 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
             yield (None, "Critical", "empty_layer", "", "", "", "No records")
 
     def finish(folder):
+        if remaining:
+            raise ValueError("Review expired. Preview again")
         stats["output"] = cleaned.featureCount()
         if stats["input"] != stats["output"]:
             raise ValueError("Feature count changed")
@@ -419,7 +463,7 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
 
     _, counts = document(
         "issues",
-        rows(),
+        (row if len(row) == 10 else (*row, "review", "", 0) for row in rows()),
         destination,
         o,
         check,

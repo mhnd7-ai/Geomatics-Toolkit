@@ -28,7 +28,7 @@ TITLES = {
 }
 HEADERS = {
     "corners": "fid part ring vertex x y z",
-    "issues": "fid severity category field original proposed reason",
+    "issues": "fid severity category field original proposed reason action token record",
     "quality": "warning",
     "coordinates": "id x y z",
     "comparison": "id status dE_m dN_m dZ_m shift_m",
@@ -155,13 +155,14 @@ def document(
                         rtl,
                     )
             else:
-                w = 1920 // len(fields)
-                for i, row in enumerate([fields] + buffer):
+                display = fields[:8] if kind=="issues" else fields
+                w = 1920 // len(display)
+                for i, row in enumerate([display] + buffer):
                     y = 385 + 90 * i
                     if i % 2 == 0:
                         p.fillRect(90, y, 1920, 90, QColor(PAPER))
                     for j, v in enumerate(row):
-                        x = 90 + (len(fields) - 1 - j if rtl else j) * w
+                        x = 90 + (len(display) - 1 - j if rtl else j) * w
                         val = (
                             AR.get(v, v)
                             if rtl and not i
@@ -235,7 +236,7 @@ def document(
                     ("," if total > 1 else "")
                     + dump(dict(zip(fields, row, strict=True)))
                 )
-                buffer.append(row)
+                buffer.append(row[:8] if kind == "issues" else row)
                 if len(buffer) == 25:
                     flush()
         if finish:

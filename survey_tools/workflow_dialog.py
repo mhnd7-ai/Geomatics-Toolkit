@@ -67,6 +67,7 @@ class WorkflowDialog(QDialog):
         form.addWidget(self.full)
         for group in (
             [
+                ("Review changes", "مراجعة التعديلات", self.review_changes),
                 ("Open JSON", "فتح ملف", self.open_file),
                 ("Save as", "حفظ باسم", self.save),
             ],
@@ -403,6 +404,13 @@ class WorkflowDialog(QDialog):
                     "نقطة الاستعادة غير موجودة أو تالفة",
                 )
             )
+
+    def review_changes(self):
+        from .review_table import open_review
+        try:
+            open_review(self)
+        except (KeyError, TypeError, ValueError, OSError) as exc:
+            self.builder.error(str(exc))
 
     def full_workflow(self):
         from .wizard import ProjectWizard

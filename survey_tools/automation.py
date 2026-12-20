@@ -206,12 +206,14 @@ class Host:
         from .atlas import atlas
         from .reports import REPORTS, spatial, corners, mapped_comparison
         from .quality import review
+        from .diagnostic import diagnose
         from functools import partial
 
         layer = ("layer",)
         return {
             **OPERATIONS,
             **REPORTS,
+            "diagnose": Operation(diagnose, dict(source="csv", destination="directory", mode="diagnostic"), ()),
             "export_xlsx": Operation(
                 excel_table,
                 dict(layer="layer", destination="directory", options="excel_options"),

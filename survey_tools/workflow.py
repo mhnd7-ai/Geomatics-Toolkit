@@ -222,6 +222,8 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
             and value.get("language", "en") in ("en", "ar"),
             "Invalid worksheet metadata",
         )
+    elif kind == "diagnostic":
+        _check(value in ("preview", "quarantine"), "Choose preview or quarantine")
     elif kind == "quality_options":
         from .rules import policy
 
