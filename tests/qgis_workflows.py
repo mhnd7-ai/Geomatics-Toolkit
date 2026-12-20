@@ -124,6 +124,41 @@ class DialogTests(unittest.TestCase):
         self.assertAlmostEqual(float(row["y"]), 31.205325519, places=7)
         self.assertEqual(float(row["z"]), 12.75)
 
+    def test_builder_templates(self):
+        import processing
+        import shutil
+        from survey_tools.workflow_dialog import WorkflowDialog
+        from survey_tools.templates import TEMPLATES
+        self.automation_provider()
+        dialog = WorkflowDialog(None)
+        self.addCleanup(dialog.deleteLater)
+        for fixture in ("survey_points.csv","revisit_points.csv","neighborhood_services.gpkg","qgis_field_practice.gpkg"):
+            shutil.copy(ROOT / "examples" / fixture, self.directory)
+        b = dialog.builder
+        for i, template in enumerate(TEMPLATES,1):
+            b.template(i)
+            path = self.directory / f"test{i}.json"
+            with patch("survey_tools.workflow_dialog.QFileDialog.getSaveFileName", return_value=(str(path),"")):
+                dialog.save()
+            self.assertEqual(json.loads(path.read_text(encoding="utf8")),template)
+            output=self.directory/str(i)
+            output.mkdir()
+            result=processing.run("surveytools:workflow",dict(WORKFLOW=str(path),OUTPUT=str(output)))
+            self.assertEqual(json.loads(Path(result["REPORT"]).read_text())["summary"]["success"],1)
+        self.assertFalse(b.connect_ports((1,">layer"),(1,"layer")))
+        self.assertFalse(b.connect_ports((4,">layer"),(1,"layer")))
+        self.assertTrue(b.connect_ports((0,">layer"),(4,"layer")))
+        dialog.editor.undo()
+        self.assertEqual(b.read(),TEMPLATES[-1])
+        dialog.editor.redo()
+        self.assertNotEqual(b.read(),TEMPLATES[-1])
+        with patch("survey_tools.workflow_dialog.QMessageBox.question",return_value=0):
+            b.reset()
+        self.assertTrue(b.read()["steps"])
+        b.filter("measure")
+        b.zoom(1.2)
+        b.fit()
+
     def test_json_services(self):
         target, report = self.workflow("services")
         layer = QgsVectorLayer(str(target / "districts.gpkg"), "districts", "ogr")
