@@ -62,6 +62,9 @@ class WorkflowDialog(QDialog):
         self.scroll.setWidget(self.settings)
         layout.addWidget(self.scroll, 1)
         form = QVBoxLayout(self.settings)
+        self.full = QPushButton()
+        self.full.clicked.connect(self.full_workflow)
+        form.addWidget(self.full)
         for group in (
             [
                 ("Open JSON", "فتح ملف", self.open_file),
@@ -98,11 +101,17 @@ class WorkflowDialog(QDialog):
         self.keep = QCheckBox()
         self.keep.setChecked(True)
         form.addWidget(self.keep)
-        recovery_button=QPushButton("Review checkpoint / مراجعة نقطة الاستعادة")
+        recovery_button = QPushButton("Review checkpoint / مراجعة نقطة الاستعادة")
         recovery_button.clicked.connect(self.checkpoint)
         form.addWidget(recovery_button)
-        self.recovery=QComboBox()
-        self.recovery.addItems(["No checkpoints / بدون حفظ","New checkpoint / حفظ جديد","Resume or retry / استكمال أو إعادة المحاولة"])
+        self.recovery = QComboBox()
+        self.recovery.addItems(
+            [
+                "No checkpoints / بدون حفظ",
+                "New checkpoint / حفظ جديد",
+                "Resume or retry / استكمال أو إعادة المحاولة",
+            ]
+        )
         form.addWidget(self.recovery)
         self.run = QPushButton()
         self.run.clicked.connect(self.start)
@@ -117,6 +126,7 @@ class WorkflowDialog(QDialog):
         for widget in (self.bar, self.status, self.cancel):
             layout.addWidget(widget)
         from .monitor import Monitor
+
         self.monitor = Monitor(self)
         self.monitor_button = QPushButton()
         self.monitor_button.clicked.connect(self.monitor.show)
@@ -151,8 +161,9 @@ class WorkflowDialog(QDialog):
         for button, en, ar in self.buttons:
             button.setText(self.t(en, ar))
         self.keep.setText(self.t("Continue after a file fails", "متابعة بعد فشل ملف"))
-        self.monitor_button.setText(self.t("Execution monitor","مراقبة التنفيذ"))
+        self.monitor_button.setText(self.t("Execution monitor", "مراقبة التنفيذ"))
         self.monitor.setWindowTitle(self.monitor_button.text())
+        self.full.setText(self.t("Run Full Workflow", "تشغيل سير العمل الكامل"))
         self.run.setText(self.t("Run saved workflow", "تشغيل الملف المحفوظ"))
         self.cancel.setText(self.t("Cancel", "إلغاء"))
         self.language.setAccessibleName(self.t("Language", "اللغة"))
@@ -247,7 +258,7 @@ class WorkflowDialog(QDialog):
         )
         self.context = QgsProcessingContext()
         self.feedback = TaskFeedback(False)
-        self.feedback.recovery=(None,"new","resume")[self.recovery.currentIndex()]
+        self.feedback.recovery = (None, "new", "resume")[self.recovery.currentIndex()]
         self.monitor.start(self.feedback)
         params = {
             "WORKFLOW": self.path,
@@ -294,6 +305,7 @@ class WorkflowDialog(QDialog):
         # Cancellation while queued can dispose the runner without executed.
         # Ignore delayed disposal from a previous run.
         from qgis.PyQt import sip
+
         if self.task is not None and sip.isdeleted(self.task):
             self.finished_run(False, {})
 
@@ -309,9 +321,24 @@ class WorkflowDialog(QDialog):
                 "فشل التشغيل. راجع المدخلات والأسماء ومجلد النتائج.",
             )
         from .home import remember
-        remember(20 if self.files or self.folder else 19, "cancelled" if self.feedback.isCanceled() else "success" if ok else "failed")
+
+        remember(
+            20 if self.files or self.folder else 19,
+            "cancelled"
+            if self.feedback.isCanceled()
+            else "success"
+            if ok
+            else "failed",
+        )
         outcome = self.feedback.outcome
-        self.monitor.finish("Cancelled" if self.feedback.isCanceled() else "Completed" if ok else "Failed",outcome)
+        self.monitor.finish(
+            "Cancelled"
+            if self.feedback.isCanceled()
+            else "Completed"
+            if ok
+            else "Failed",
+            outcome,
+        )
         self.builder.states.clear()
         if outcome:
             for record in outcome["files"]:
@@ -329,7 +356,7 @@ class WorkflowDialog(QDialog):
                         + f" — {failure['id']} — {failure['error']}"
                     )
                     break
-            message += " — " + outcome.get("report","workflow-report.json")
+            message += " — " + outcome.get("report", "workflow-report.json")
         elif not self.feedback.isCanceled() and self.feedback.last_text:
             message = self.feedback.last_text
         self.builder.redraw()
@@ -341,12 +368,44 @@ class WorkflowDialog(QDialog):
     def checkpoint(self):
         from pathlib import Path
         from .recovery import read
-        path=Path(self.output)/"survey-checkpoint.json"
+
+        path = Path(self.output) / "survey-checkpoint.json"
         try:
-            if not self.output or self.task:return
-            state=read(path)
-            msg=self.t("Completed steps","خطوات مكتملة")+f" {len(state['done'])}\n"+self.t("Resume with identical inputs. Restart in a fresh directory. Discard checkpoint only?","استكمل بنفس البيانات أو ابدأ في مجلد جديد. حذف نقطة الاستعادة فقط؟")
-            if QMessageBox.question(self,"Recovery / الاستعادة",msg,QMessageBox.Yes|QMessageBox.No,QMessageBox.No)==QMessageBox.Yes and read(path)==state:
+            if not self.output or self.task:
+                return
+            state = read(path)
+            msg = (
+                self.t("Completed steps", "خطوات مكتملة")
+                + f" {len(state['done'])}\n"
+                + self.t(
+                    "Resume with identical inputs. Restart in a fresh directory. Discard checkpoint only?",
+                    "استكمل بنفس البيانات أو ابدأ في مجلد جديد. حذف نقطة الاستعادة فقط؟",
+                )
+            )
+            if (
+                QMessageBox.question(
+                    self,
+                    "Recovery / الاستعادة",
+                    msg,
+                    QMessageBox.Yes | QMessageBox.No,
+                    QMessageBox.No,
+                )
+                == QMessageBox.Yes
+                and read(path) == state
+            ):
                 path.unlink()
-        except (ValueError,OSError):
-            self.status.setText(self.t("Missing or invalid checkpoint","نقطة الاستعادة غير موجودة أو تالفة"))
+        except (ValueError, OSError):
+            self.status.setText(
+                self.t(
+                    "Missing or invalid checkpoint",
+                    "نقطة الاستعادة غير موجودة أو تالفة",
+                )
+            )
+
+    def full_workflow(self):
+        from .wizard import ProjectWizard
+
+        if not self.task and self.may_replace():
+            wizard = ProjectWizard(self)
+            wizard.exec_()
+            wizard.deleteLater()

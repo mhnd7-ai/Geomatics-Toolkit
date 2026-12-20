@@ -29,7 +29,6 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
     )
     required = set(o.get("required", []))
     numeric = set(o.get("numeric", []))
-    required.update(o[k] for k in ("count", "population") if k in o)
     numeric.update(o.get("ranges", {}))
     numeric.update(o[k] for k in ("count", "population") if k in o)
     tables = o.get("replacements", {})
@@ -384,7 +383,15 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
         return stats
 
     _, counts = document(
-        "issues", rows(), destination, o, check, finish=finish, inserts=[(layer,"Before / قبل",markers)]+([(cleaned,"After / بعد",None)] if applying else []), crs=layer.crs().authid()
+        "issues",
+        rows(),
+        destination,
+        o,
+        check,
+        finish=finish,
+        inserts=[(layer, "Before / قبل", markers)]
+        + ([(cleaned, "After / بعد", None)] if applying else []),
+        crs=layer.crs().authid(),
     )
     if gate and (stats["Critical"] or o.get("stop") == "errors" and stats["Error"]):
         raise UnsafeData("Validation blocked")

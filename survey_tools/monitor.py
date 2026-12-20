@@ -135,6 +135,7 @@ class Monitor(QDialog):
         )
 
     def finish(self, state, outcome):
+        if not hasattr(self,"started"):return
         self.timer.stop()
         if outcome:
             self.rows = [s for f in outcome["files"] for s in f["steps"]]

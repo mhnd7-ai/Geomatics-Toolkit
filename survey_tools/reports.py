@@ -14,6 +14,7 @@ from .workflow import Operation
 from .excel import workbook
 
 TITLES = {
+    "corners": ("Parcel vertices", "إحداثيات الأركان"),
     "issues": ("Data review", "مراجعة البيانات"),
     "quality": ("Survey data quality", "جودة بيانات المسح"),
     "coordinates": ("Point coordinates", "إحداثيات النقاط"),
@@ -26,6 +27,7 @@ TITLES = {
     "workflow": ("Workflow execution", "تنفيذ سير العمل"),
 }
 HEADERS = {
+    "corners": "fid part ring vertex x y z",
     "issues": "fid severity category field original proposed reason",
     "quality": "warning",
     "coordinates": "id x y z",
@@ -51,7 +53,9 @@ def safe_cell(value):
     return value
 
 
-def document(kind, records, destination, options, check, *, finish=None, inserts=(), **context):
+def document(
+    kind, records, destination, options, check, *, finish=None, inserts=(), **context
+):
     rtl = options.get("language") == "ar"
     title = TITLES[kind][rtl]
     fields = HEADERS[kind].split()
@@ -76,7 +80,7 @@ def document(kind, records, destination, options, check, *, finish=None, inserts
     with (
         collection(destination, check) as folder,
         workbook(folder / "report.xlsx", fields, meta, rtl) as append,
-        pdf(folder / "report.pdf",options.get("dpi",150)) as (writer, painter),
+        pdf(folder / "report.pdf", options.get("dpi", 150)) as (writer, painter),
         (folder / "report.csv").open("w", newline="", encoding="utf-8-sig") as stream,
         (folder / "report.json").open("w", encoding="utf8") as data,
     ):
@@ -141,7 +145,7 @@ def document(kind, records, destination, options, check, *, finish=None, inserts
                     text(
                         p,
                         90,
-                        max(1750,670+145*len(counts)) + i * 98,
+                        max(1750, 670 + 145 * len(counts)) + i * 98,
                         1900,
                         95,
                         f"{key}    {value}",
@@ -241,12 +245,20 @@ def document(kind, records, destination, options, check, *, finish=None, inserts
         flush()
         if options.get("maps"):
             from .report_maps import draw
-            for layer,caption,overlay in inserts:
-                if layer.featureCount()==0:continue
+
+            for layer, caption, overlay in inserts:
+                if layer.featureCount() == 0:
+                    continue
                 check()
-                if not writer.newPage():raise OSError("Cannot append map")
-                page+=1
-                paint(painter,lambda p:draw(p,layer,caption,options,page,check,overlay),2100,2970)
+                if not writer.newPage():
+                    raise OSError("Cannot append map")
+                page += 1
+                paint(
+                    painter,
+                    lambda p: draw(p, layer, caption, options, page, check, overlay),
+                    2100,
+                    2970,
+                )
         data.write('],"summary":' + dump(dict(records=total, counts=counts)) + "}")
     return {}, dict(records=total, pages=page)
 
@@ -319,7 +331,15 @@ def spatial(layer, destination, options, check, services=None):
             else:
                 raise ValueError("Unexpected report geometry")
 
-    return document(kind, rows(), destination, options, check, inserts=[(layer,TITLES[kind][options.get("language")=="ar"],services)],crs=layer.crs().authid())
+    return document(
+        kind,
+        rows(),
+        destination,
+        options,
+        check,
+        inserts=[(layer, TITLES[kind][options.get("language") == "ar"], services)],
+        crs=layer.crs().authid(),
+    )
 
 
 def comparison(rows, destination, options, check):
@@ -390,3 +410,49 @@ REPORTS = {
         ("file_report", external, "source"),
     )
 }
+
+
+def corners(layer, destination, options, check):
+    def rows():
+        for f in layer.getFeatures():
+            check()
+            g = f.geometry()
+            if g.type() != Qgis.GeometryType.Polygon or not g.isGeosValid():
+                raise ValueError("Polygon required")
+            for i, point in enumerate(g.vertices()):
+                ok, index = g.vertexIdFromVertexNr(i)
+                if not ok:
+                    raise ValueError("Invalid vertex")
+                yield [
+                    f.id(),
+                    index.part,
+                    index.ring,
+                    index.vertex,
+                    point.x(),
+                    point.y(),
+                    point.z() if point.is3D() else None,
+                ]
+
+    return document(
+        "corners",
+        rows(),
+        destination,
+        dict(options, type="corners"),
+        check,
+        crs=layer.crs().authid(),
+    )
+
+
+def mapped_comparison(layer, rows, destination, options, check):
+    flagged = {p.number for p, status, _ in rows if status == "review"}
+    highlight = [f.id() for f in layer.getFeatures() if f["point_number"] in flagged]
+    return document(
+        "comparison",
+        ([p.number, status, *delta] for p, status, delta in rows),
+        destination,
+        dict(options, highlight=highlight, label="point_number"),
+        check,
+        inserts=[(layer, "Review / مراجعة", None)],
+        units="m",
+        crs=layer.crs().authid(),
+    )

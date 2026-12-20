@@ -69,6 +69,10 @@ def run_batch(
     if not _RUNNING.acquire(blocking=False):
         raise RuntimeError("Workflow already running")
     try:
+        from time import monotonic
+
+        start = monotonic()
+        assets = []
         source = Path(workflow).resolve()
         document = load_workflow(source, **options)
         datasets = _inputs(document, files, folder)
@@ -90,6 +94,15 @@ def run_batch(
             str(output / n).casefold()
             for n in ("survey-checkpoint.json", "workflow-report.json")
         )
+        full = document["steps"][0]["id"] in ("full_A", "full_B", "full_C", "full_D")
+        if full:
+            for suffix in (".txt", ".xlsx", ".json"):
+                path = output / (
+                    "10_summary" + report.stem.removeprefix("workflow-report") + suffix
+                )
+                if os.path.lexists(path):
+                    raise ValueError("Choose a fresh summary location")
+                destinations.add(str(path).casefold())
         for idx, dataset in enumerate(datasets):
             if cancelled():
                 break
@@ -102,6 +115,9 @@ def run_batch(
 
             if journal:
                 journal.prepare(idx, ready)
+            assets.extend(
+                args["destination"] for _, _, args in ready if "destination" in args
+            )
         if journal and not cancelled():
             journal.begin()
         records = []
@@ -162,6 +178,12 @@ def run_batch(
         result = dict(summary=dict(summary), files=records)
         with _new_file(report) as stream:
             json.dump(result, stream, ensure_ascii=False, allow_nan=False, indent=2)
+        if full:
+            from .presets import summary as write_summary
+
+            write_summary(
+                document, records, source, monotonic() - start, output, report, assets
+            )
         progress(total, total, "", "")
         if journal:
             result["report"] = report.name

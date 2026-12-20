@@ -159,6 +159,52 @@ class DialogTests(unittest.TestCase):
         self.assertFalse(b.read()["visual"]["manual"])
         d.deleteLater()
 
+    def test_full_projects(self):
+        from survey_tools.presets import preset
+        import processing,shutil
+        self.automation_provider()
+        for name in ("survey_points.csv","revisit_points.csv","neighborhood_services.gpkg","qgis_field_practice.gpkg"):
+            shutil.copy(ROOT/"examples"/name,self.directory)
+        for kind in "ABCD":
+            path=self.directory/(kind+".json")
+            path.write_text(json.dumps(preset(kind)))
+            output=self.directory/kind
+            output.mkdir()
+            try:processing.run("surveytools:workflow",dict(WORKFLOW=str(path),OUTPUT=str(output)))
+            except Exception:
+                if (output/"workflow-report.json").exists():print((output/"workflow-report.json").read_text()[-1600:])
+                raise
+            self.assertEqual(json.loads((output/"10_summary.json").read_text())["status"],"success")
+            self.assertTrue((output/"10_summary.xlsx").exists())
+
+    def test_project_wizard(self):
+        from survey_tools.workflow_dialog import WorkflowDialog,TaskFeedback
+        from survey_tools.wizard import ProjectWizard
+        d=WorkflowDialog(self.iface.window)
+        d.language.setCurrentIndex(1)
+        w=ProjectWizard(d)
+        w.source.setText(str(ROOT/"examples/survey_points.csv"))
+        w.output.setText(str(self.directory))
+        w.fields["datum"].setText("Lab")
+        self.assertEqual(w.prepare()[0]["steps"][0]["id"],"full_A")
+        w.kind.setCurrentIndex(3)
+        with self.assertRaises(ValueError):w.prepare()
+        w.second.setText(str(ROOT/"examples/revisit_points.csv"))
+        w.fields["horizontal"].setText("0.03")
+        w.fields["vertical"].setText("0.02")
+        self.assertEqual(w.prepare()[0]["steps"][0]["id"],"full_D")
+        d.path="test.json"
+        d.feedback=TaskFeedback(False)
+        d.task=True
+        d.monitor.start(d.feedback)
+        d.monitor.toggle()
+        self.assertTrue(d.feedback.pause.is_set())
+        d.monitor.toggle()
+        d.monitor.tick()
+        d.monitor.finish("Cancelled",None)
+        d.task=None
+        d.deleteLater()
+
     def automation_provider(self):
         from survey_tools.service_workflow import SurveyProvider
         registry = QgsApplication.processingRegistry()

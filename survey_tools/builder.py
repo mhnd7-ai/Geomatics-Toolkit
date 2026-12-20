@@ -68,7 +68,7 @@ class Canvas(QGraphicsView):
         name = bytes(event.mimeData().data(MIME)).decode(errors="replace")
         if name in self.owner.registry:
             event.acceptProposedAction()
-            self.owner.configure(name,position=self.mapToScene(event.pos()))
+            self.owner.configure(name, position=self.mapToScene(event.pos()))
 
     def hit(self, pos):
         item = self.itemAt(pos)
@@ -82,11 +82,12 @@ class Canvas(QGraphicsView):
             self.port = item.data(0), item.data(1)
             event.accept()
             return
-        self.dragged=bool(item and item.flags() & QGraphicsItem.ItemIsMovable)
+        self.dragged = bool(item and item.flags() & QGraphicsItem.ItemIsMovable)
         super().mousePressEvent(event)
         if self.dragged and item.data(2):
             for other in self.scene().items():
-                if other.data(2)==item.data(2):other.setSelected(True)
+                if other.data(2) == item.data(2):
+                    other.setSelected(True)
 
     def mouseReleaseEvent(self, event):
         if self.port:
@@ -96,8 +97,8 @@ class Canvas(QGraphicsView):
                 self.owner.connect_ports(start, (item.data(0), item.data(1)))
             return
         super().mouseReleaseEvent(event)
-        if getattr(self,"dragged",False):
-            self.dragged=False
+        if getattr(self, "dragged", False):
+            self.dragged = False
             self.owner.arrange("move")
 
     def mouseDoubleClickEvent(self, event):
@@ -143,8 +144,19 @@ class Builder(QWidget):
         self.notice.setTextFormat(Qt.PlainText)
         layout.addWidget(self.notice)
         for items in [
-            [(en,ar,lambda checked=False,a=a:self.arrange(a)) for a,en,ar in [
-                ("manual","Auto ↔ Free","تلقائي ↔ حر"),("snap","Snap","شبكة"),("align","Align","محاذاة"),("group","Group","مجموعة"),("note","Note","تعليق"),("copy","Copy","نسخ"),("paste","Paste","لصق"),("delete","Delete","حذف المحدد")]],
+            [
+                (en, ar, lambda checked=False, a=a: self.arrange(a))
+                for a, en, ar in [
+                    ("manual", "Auto ↔ Free", "تلقائي ↔ حر"),
+                    ("snap", "Snap", "شبكة"),
+                    ("align", "Align", "محاذاة"),
+                    ("group", "Group", "مجموعة"),
+                    ("note", "Note", "تعليق"),
+                    ("copy", "Copy", "نسخ"),
+                    ("paste", "Paste", "لصق"),
+                    ("delete", "Delete", "حذف المحدد"),
+                ]
+            ],
             [
                 ("Add", "إضافة", self.add),
                 ("Edit", "تعديل", self.edit),
@@ -272,52 +284,73 @@ class Builder(QWidget):
 
     def arrange(self, action, point=None):
         try:
-            doc=self.read()
+            doc = self.read()
         except ValueError as exc:
             self.error(str(exc))
             return
-        steps=doc["steps"]
-        if not steps:return
-        selected=sorted(n.data(0) for n in self.canvas.scene().selectedItems())
-        view=doc.setdefault("visual",dict(manual=False,snap=False,nodes={}))
-        nodes=view["nodes"]
-        def entry(i):
-            return nodes.setdefault(steps[i]["id"],dict(x=260*(i%3),y=155*(i//3),note="",group=""))
-        if action in ("snap","manual"):
-            view[action]=not view[action]
-        elif action=="paste":
-            names={}
-            for step in deepcopy(getattr(self,"clipboard",[])):
-                old=step["id"]
-                step["id"]=names[old]=self.next_id(steps)
-                for k,v in step["params"].items():
-                    if k=="destination":step["params"][k]=step["id"]+"_"+v
-                    if isinstance(v,dict) and "step" in v:v["step"]=names.get(v["step"],v["step"])
-                steps.append(step)
-        elif not selected:return
-        elif action=="copy":
-            self.clipboard=[deepcopy(steps[i]) for i in selected]
+        steps = doc["steps"]
+        if not steps:
             return
-        elif action=="delete":
+        selected = sorted(n.data(0) for n in self.canvas.scene().selectedItems())
+        view = doc.setdefault("visual", dict(manual=False, snap=False, nodes={}))
+        nodes = view["nodes"]
+
+        def entry(i):
+            return nodes.setdefault(
+                steps[i]["id"],
+                dict(x=260 * (i % 3), y=155 * (i // 3), note="", group=""),
+            )
+
+        if action in ("snap", "manual"):
+            view[action] = not view[action]
+        elif action == "paste":
+            names = {}
+            for step in deepcopy(getattr(self, "clipboard", [])):
+                old = step["id"]
+                step["id"] = names[old] = self.next_id(steps)
+                for k, v in step["params"].items():
+                    if k == "destination":
+                        step["params"][k] = step["id"] + "_" + v
+                    if isinstance(v, dict) and "step" in v:
+                        v["step"] = names.get(v["step"], v["step"])
+                steps.append(step)
+        elif not selected:
+            return
+        elif action == "copy":
+            self.clipboard = [deepcopy(steps[i]) for i in selected]
+            return
+        elif action == "delete":
             for i in reversed(selected):
-                nodes.pop(steps.pop(i)["id"],None)
-            if not steps:self.reset();return
-        elif action in ("group","note"):
+                nodes.pop(steps.pop(i)["id"], None)
+            if not steps:
+                self.reset()
+                return
+        elif action in ("group", "note"):
             from qgis.PyQt.QtWidgets import QInputDialog
-            value,ok=QInputDialog.getText(self,action,self.dialog.t("Label","العنوان"))
-            if not ok:return
-            for i in selected:entry(i)[action]=value[:100]
-        elif action=="align":
-            view["manual"]=True
-            y=entry(selected[0])["y"]
-            for j,i in enumerate(selected):entry(i).update(y=y,x=entry(selected[0])["x"]+260*j)
-        elif action=="move" and view["manual"]:
+
+            value, ok = QInputDialog.getText(
+                self, action, self.dialog.t("Label", "العنوان")
+            )
+            if not ok:
+                return
+            for i in selected:
+                entry(i)[action] = value[:100]
+        elif action == "align":
+            view["manual"] = True
+            y = entry(selected[0])["y"]
+            for j, i in enumerate(selected):
+                entry(i).update(y=y, x=entry(selected[0])["x"] + 260 * j)
+        elif action == "move" and view["manual"]:
             for node in self.canvas.scene().selectedItems():
-                i=node.data(0)
-                unit=20 if view["snap"] else 1
-                entry(i).update(x=round(node.x()/unit)*unit,y=round(node.y()/unit)*unit)
-            if doc==self.read():return
-        else:return
+                i = node.data(0)
+                unit = 20 if view["snap"] else 1
+                entry(i).update(
+                    x=round(node.x() / unit) * unit, y=round(node.y() / unit) * unit
+                )
+            if doc == self.read():
+                return
+        else:
+            return
         self.commit(doc)
 
     def change(self, action):
@@ -368,7 +401,7 @@ class Builder(QWidget):
         steps[j]["params"][key] = {"step": steps[i]["id"], "output": output[1:]}
         return self.commit(doc)
 
-    def configure(self, name=None, index=None,position=None):
+    def configure(self, name=None, index=None, position=None):
         try:
             doc = self.read()
         except ValueError as exc:
@@ -427,8 +460,10 @@ class Builder(QWidget):
                 )
                 if index is None:
                     steps.append(current)
-                    if position is not None and doc.get("visual",{}).get("manual"):
-                        doc["visual"]["nodes"][current["id"]]=dict(x=int(position.x()),y=int(position.y()),note="",group="")
+                    if position is not None and doc.get("visual", {}).get("manual"):
+                        doc["visual"]["nodes"][current["id"]] = dict(
+                            x=int(position.x()), y=int(position.y()), note="", group=""
+                        )
                 self.commit(doc)
             except ValueError as exc:
                 self.error(str(exc))
@@ -459,8 +494,8 @@ class Builder(QWidget):
         scene = self.canvas.scene()
         scene.clear()
         try:
-            doc=self.read()
-            steps=doc["steps"]
+            doc = self.read()
+            steps = doc["steps"]
         except ValueError as exc:
             self.error(str(exc))
             return
@@ -475,9 +510,10 @@ class Builder(QWidget):
         for i, step in enumerate(steps):
             x, y = 260 * (i % 3), 155 * (i // 3)
             sid = step["id"]
-            view=doc.get("visual",{})
-            loc=view.get("nodes",{}).get(sid,{})
-            if view.get("manual") and loc:x,y=loc["x"],loc["y"]
+            view = doc.get("visual", {})
+            loc = view.get("nodes", {}).get(sid, {})
+            if view.get("manual") and loc:
+                x, y = loc["x"], loc["y"]
             status = self.states.get(sid, "")
             color = {
                 "failed": "#ac3832",
@@ -491,8 +527,8 @@ class Builder(QWidget):
             node.setPos(x, y)
             node.setData(0, i)
             node.setFlag(QGraphicsItem.ItemIsSelectable)
-            node.setFlag(QGraphicsItem.ItemIsMovable,view.get("manual",False))
-            node.setData(2,loc.get("group",""))
+            node.setFlag(QGraphicsItem.ItemIsMovable, view.get("manual", False))
+            node.setData(2, loc.get("group", ""))
 
             def text(line, dy):
                 item = scene.addSimpleText(line)
@@ -503,9 +539,9 @@ class Builder(QWidget):
 
             text(f"{i + 1}   {sid[:20]}", 6)
             text(step["operation"], 29)
-            note=(loc.get("group","")+" "+loc.get("note","")).strip()
+            note = (loc.get("group", "") + " " + loc.get("note", "")).strip()
             text(status or note[:18], 88)
-            node.setToolTip(sid+" "+note)
+            node.setToolTip(sid + " " + note)
 
             def port(key, dx, dy, fill):
                 item = scene.addEllipse(-7, -7, 14, 14, QPen(Qt.white), QColor(fill))
