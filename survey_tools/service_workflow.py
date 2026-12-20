@@ -137,4 +137,6 @@ class SurveyProvider(QgsProcessingProvider):
     def loadAlgorithms(self):
         self.addAlgorithm(ServiceAnalysis())
         from .workflow_algorithm import WorkflowAlgorithm
+        from .atlas import AtlasAlgorithm
+        self.addAlgorithm(AtlasAlgorithm())
         self.addAlgorithm(WorkflowAlgorithm())

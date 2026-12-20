@@ -323,6 +323,9 @@ class Builder(QWidget):
                 widget.setRange(1, 999999)
                 widget.setValue(value or 32635)
                 getters[key] = widget.value
+            elif kind.endswith("_options"):
+                widget = QLineEdit(json.dumps(value or {}, ensure_ascii=False))
+                getters[key] = lambda w=widget: json.loads(w.text())
             elif kind == "tolerance":
                 widget = QLineEdit(str(value if value is not None else 0.02))
                 getters[key] = lambda w=widget: float(w.text())

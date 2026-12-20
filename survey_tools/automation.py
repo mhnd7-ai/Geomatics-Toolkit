@@ -203,9 +203,23 @@ class Host:
         return {}, {"written": layer.featureCount()}
 
     def registry(self):
+        from .atlas import atlas
+
         layer = ("layer",)
         return {
             **OPERATIONS,
+            "atlas": Operation(
+                atlas,
+                dict(
+                    areas="layer",
+                    services="layer",
+                    name="field",
+                    population="field",
+                    destination="directory",
+                    options="atlas_options",
+                ),
+                (),
+            ),
             "import_xy": Operation(import_xy, {"source": "csv", "epsg": "crs"}, layer),
             "import_survey": Operation(
                 import_survey, {"source": "csv", "epsg": "grid"}, layer

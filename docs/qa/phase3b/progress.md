@@ -4,3 +4,4 @@ Base b5de47a. Resume on feat/phase3b-stabilization-professional-features. Do not
 1. Stabilization implemented. Base 55/35 passed, then 58/35. Exclusive fallback copies are visible during transfer. Native cancellation remains cooperative. See step 7 for stress tests.
 2. Dependabot reviewed read-only. See dependencies.md. No draft download or tag job run.
 3. Visual builder and advanced JSON share v1 validation. All five templates saved and executed. 36 PyQGIS cases passed. Node layout is automatic.
+4. Atlas workflow and Processing algorithm implemented. 37 PyQGIS tests passed including layout clone, cancellation, extents and statistics. Combined PDF inspected (four pages).

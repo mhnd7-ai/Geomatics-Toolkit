@@ -157,14 +157,56 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
             and not set(value).intersection("|\0\r\n"),
             "Expected a field, layer or datum name",
         )
-    elif kind in ("input", "csv", "gpkg", "destination", "package"):
+    elif kind == "atlas_options":
+        _check(
+            isinstance(value, dict)
+            and set(value)
+            <= {
+                "title",
+                "language",
+                "dpi",
+                "margin",
+                "scale",
+                "filter",
+                "labels",
+                "legend",
+                "overview",
+                "color",
+                "png",
+                "individual",
+            },
+            "Unknown atlas setting",
+        )
+        for option, setting in value.items():
+            if option in ("margin", "scale", "dpi"):
+                lo, hi = {
+                    "dpi": (72, 600),
+                    "margin": (0, 100),
+                    "scale": (0, 100000000),
+                }[option]
+                _check(
+                    type(setting) is int and lo <= setting <= hi, "Invalid atlas size"
+                )
+            elif option == "language":
+                _check(setting in ("ar", "en"), "Choose ar or en")
+            elif option == "title":
+                _check(isinstance(setting, str), "Expected a title")
+            elif option == "color":
+                _check(
+                    isinstance(setting, str)
+                    and re.fullmatch("#[0-9a-fA-F]{6}", setting),
+                    "Expected #RRGGBB",
+                )
+            else:
+                _check(type(setting) is bool, "Expected true or false")
+    elif kind in ("input", "csv", "gpkg", "destination", "package", "directory"):
         _check(
             isinstance(value, str)
             and value.strip()
             and not set(value).intersection("|\0\r\n:"),
             "Expected a local filename",
         )
-        output = kind in ("destination", "package")
+        output = kind in ("destination", "package", "directory")
         relative = Path(value)
         _check(
             not relative.anchor and ".." not in relative.parts,
@@ -185,7 +227,7 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
                 _check(
                     path.resolve().is_relative_to(root), "Path outside workflow folder"
                 )
-        if kind != "input" or value == "$input":
+        if kind != "directory" and (kind != "input" or value == "$input"):
             extension = ".gpkg" if kind in ("gpkg", "package") else ".csv"
             _check(path.suffix.lower() == extension, "Unexpected file format")
         if paths and not output:
@@ -334,10 +376,13 @@ def execute(steps, cancelled, progress=lambda index, name: None, poll=lambda: Fa
             # Host and parser exceptions may contain paths, IDs or coordinates.
             result.status = "failed"
             result.error = (
-                "Output already exists" if isinstance(exc, FileExistsError) else
-                "Write permission denied" if isinstance(exc, PermissionError) else
-                "Insufficient disk space" if isinstance(exc, OSError) and exc.errno == 28 else
-                "File access or publication failed"
+                "Output already exists"
+                if isinstance(exc, FileExistsError)
+                else "Write permission denied"
+                if isinstance(exc, PermissionError)
+                else "Insufficient disk space"
+                if isinstance(exc, OSError) and exc.errno == 28
+                else "File access or publication failed"
                 if isinstance(exc, OSError)
                 else "Invalid survey data"
                 if isinstance(exc, ValueError)

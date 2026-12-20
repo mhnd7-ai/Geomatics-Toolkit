@@ -159,6 +159,45 @@ class DialogTests(unittest.TestCase):
         b.zoom(1.2)
         b.fit()
 
+    def test_atlas(self):
+        import processing
+        from qgis.core import QgsPrintLayout, QgsLayoutItemMap, QgsLayoutSize
+        from survey_tools.atlas import atlas
+        from survey_tools.workflow import Cancelled
+        target, _ = self.workflow("atlas")
+        folder = target / "schools"
+        self.assertEqual(len(list(folder.glob("*.pdf"))), 5)
+        self.assertEqual(len(list(folder.glob("*.png"))), 4)
+        with (folder/"pages.csv").open(encoding="utf-8-sig") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual([r["services"] for r in rows], ["2","0","1","1"])
+        self.assertAlmostEqual(float(rows[0]["area_km2"]), 1)
+        self.assertEqual(rows[3]["svc_10k"], "")
+        self.assertEqual(rows[2]["pop_km2"], "")
+        self.assertAlmostEqual(float(rows[0]["ymax"])-float(rows[0]["ymin"]),1200)
+        source = ROOT / "examples/neighborhood_services.gpkg"
+        a,b = [QgsVectorLayer(f"{source}|layername={n}",n,"ogr") for n in ("neighborhoods","schools")]
+        def stop():
+            raise Cancelled()
+        with self.assertRaises(Cancelled):
+            atlas(a,b,"district","population",target/"cancel",{},stop)
+        self.assertFalse((target/"cancel").exists())
+        layout = QgsPrintLayout(self.project)
+        layout.initializeDefaults()
+        layout.setName("QA template")
+        item = QgsLayoutItemMap(layout)
+        item.attemptResize(QgsLayoutSize(150,110))
+        layout.addLayoutItem(item)
+        manager = self.project.layoutManager()
+        self.assertTrue(manager.addLayout(layout))
+        self.addCleanup(manager.removeLayout,layout)
+        extent = item.extent().toString()
+        processing.run("surveytools:atlas",dict(AREAS=a,SERVICES=b,NAME="district",POPULATION="population",
+                         OUTPUT=str(target/"native"),LAYOUT=layout.name()))
+        self.assertEqual(extent,item.extent().toString())
+        self.assertFalse(item.layers())
+        self.assertTrue((target/"native/atlas.pdf").read_bytes().startswith(b"%PDF"))
+
     def test_json_services(self):
         target, report = self.workflow("services")
         layer = QgsVectorLayer(str(target / "districts.gpkg"), "districts", "ogr")
