@@ -159,7 +159,7 @@ class WorkflowAlgorithm(QgsProcessingAlgorithm):
                 str(stats[k]) for k in ("success", "failed", "skipped", "cancelled")
             )
         )
-        if results["summary"]["failed"] or results["summary"]["cancelled"]:
+        if any(stats[k] for k in ("failed", "cancelled", "skipped")):
             raise QgsProcessingException(
                 label(
                     "Incomplete. Check "

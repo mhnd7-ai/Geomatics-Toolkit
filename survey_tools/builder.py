@@ -336,7 +336,13 @@ class Builder(QWidget):
                 step["id"] = names[old] = self.next_id(steps)
                 for k, v in step["params"].items():
                     if k == "destination":
-                        step["params"][k] = step["id"] + "_" + v
+                        from pathlib import Path
+
+                        step["params"][k] = (
+                            Path(v)
+                            .with_name(step["id"] + "_" + Path(v).name)
+                            .as_posix()
+                        )
                     if isinstance(v, dict) and "step" in v:
                         v["step"] = names.get(v["step"], v["step"])
                 steps.append(step)
@@ -370,6 +376,12 @@ class Builder(QWidget):
             for node in self.canvas.scene().selectedItems():
                 i = node.data(0)
                 unit = 20 if view["snap"] else 1
+                if (
+                    steps[i]["id"] not in nodes
+                    and node.x() == 260 * (i % 3)
+                    and node.y() == 155 * (i // 3)
+                ):
+                    continue
                 entry(i).update(
                     x=round(node.x() / unit) * unit, y=round(node.y() / unit) * unit
                 )

@@ -118,6 +118,7 @@ class WorkflowDialog(QDialog):
             "Remember local paths for recovery / حفظ مسارات الاستعادة"
         )
         form.addWidget(self.discovery)
+        self.discovery.toggled.connect(self.privacy_changed)
         self.restore = QPushButton("Restore last session / استعادة آخر جلسة")
         self.restore.clicked.connect(self.restore_session)
         form.addWidget(self.restore)
@@ -142,6 +143,10 @@ class WorkflowDialog(QDialog):
         self.language.currentIndexChanged.connect(self.translate)
         self.translate()
         self.discover()
+
+    def privacy_changed(self,checked):
+        if not checked:
+            self.remember_session(True)
 
     def discover(self):
         from qgis.PyQt.QtCore import QSettings

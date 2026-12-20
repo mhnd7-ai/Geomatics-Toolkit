@@ -106,6 +106,8 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
     )
     markers.setCrs(layer.crs())
 
+    reference = layer.crs().toWkt()
+
     def rows():
         if (
             not layer.crs().isValid()
@@ -142,11 +144,7 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
             if spatial or o.get("overlaps"):
                 ordinals[fid] = stats["input"]
             changes = {}
-            snapshot = (
-                (fid, layer.crs().toWkt(), bytes(g.asWkb()), f.attributes())
-                if not gate
-                else None
-            )
+            snapshot = None
             allowed = False
 
             def issue(
@@ -158,11 +156,19 @@ def review(host, layer, destination, options, check, areas=None, gate=False):
                 severity="Warning",
                 correct=False,
             ):
-                nonlocal allowed
+                nonlocal allowed, snapshot
                 token = ""
                 action = "review"
                 allowed = False
                 if correct:
+                    if snapshot is None:
+                        snapshot = (
+                            fid,
+                            reference,
+                            tuple(names),
+                            bytes(f.geometry().asWkb()),
+                            f.attributes(),
+                        )
                     token = hashlib.sha256(
                         repr((snapshot, code, field, old, new)).encode()
                     ).hexdigest()

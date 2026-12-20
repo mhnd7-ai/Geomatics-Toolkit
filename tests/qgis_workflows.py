@@ -376,6 +376,12 @@ class DialogTests(unittest.TestCase):
         d=WorkflowDialog(self.iface.window)
         view=Decisions(d,self.directory/"show/report.json")
         view.zoom(0)
+        from survey_tools.presets import preset
+        from survey_tools.review_table import open_review
+        d.builder.commit(preset("A"))
+        with patch("qgis.PyQt.QtWidgets.QInputDialog.getItem",return_value=("clean",True)),patch("qgis.PyQt.QtWidgets.QFileDialog.getOpenFileName",return_value=(str(self.directory/"show/report.json"),"")),patch.object(Decisions,"exec_",lambda dialog: (dialog.select_safe() or 1)):
+            open_review(d)
+        self.assertEqual(len(next(s["params"]["options"]["accepted"] for s in d.builder.read()["steps"] if s["id"]=="clean")),2)
         view.filters["severity"].setCurrentIndex(1)
         view.select_safe()
         self.assertEqual(len(view.tokens()),2)
@@ -469,6 +475,111 @@ class DialogTests(unittest.TestCase):
             self.assertEqual(data["status"],"success")
             self.assertEqual(data["unresolved"],int(k=="B"))  # deliberately missing population
             for path in data["files"]:self.assertTrue((out/path).is_file())
+
+    def test_canvas_interaction(self):
+        from survey_tools.workflow_dialog import WorkflowDialog
+        from survey_tools.builder import MIME
+        from qgis.PyQt.QtCore import QMimeData,QPoint
+        from unittest.mock import Mock
+        d=WorkflowDialog(self.iface.window)
+        b=d.builder
+        canvas=b.canvas
+        d.show()
+        QApplication.processEvents()
+        b.template(1)
+        b.fit()
+        QTest.keyClick(canvas,Qt.Key_F)
+        def point(i,key):
+            item=next(x for x in canvas.scene().items() if x.data(0)==i and x.data(1)==key)
+            return canvas.mapFromScene(item.sceneBoundingRect().center())
+        pos=point(1,"layer")
+        QTest.mouseClick(canvas.viewport(),Qt.RightButton,pos=pos)
+        with self.assertRaises(ValueError):b.read()
+        QTest.mousePress(canvas.viewport(),Qt.LeftButton,pos=point(0,">layer"))
+        QTest.mouseRelease(canvas.viewport(),Qt.LeftButton,pos=point(1,"layer"))
+        self.assertEqual(b.read()["steps"][1]["params"]["layer"]["step"],"read")
+        b.arrange("manual")
+        QTest.mouseClick(canvas.viewport(),Qt.LeftButton,pos=point(0,None))
+        QTest.keyClick(canvas,Qt.Key_C,Qt.ControlModifier)
+        n=len(b.read()["steps"])
+        QTest.keyClick(canvas,Qt.Key_V,Qt.ControlModifier)
+        self.assertEqual(len(b.read()["steps"]),n+1)
+        QTest.keyClick(canvas,Qt.Key_Z,Qt.ControlModifier)
+        QTest.keyClick(canvas,Qt.Key_Z,Qt.ControlModifier|Qt.ShiftModifier)
+        event=Mock()
+        event.modifiers.return_value=Qt.ControlModifier
+        event.angleDelta.return_value=QPoint(0,-120)
+        canvas.wheelEvent(event)
+        data=QMimeData()
+        data.setData(MIME,b"clean")
+        event.mimeData.return_value=data
+        event.pos.return_value=point(0,None)
+        with patch.object(b,"configure") as edit:
+            canvas.dragEnterEvent(event)
+            canvas.dropEvent(event)
+            canvas.mouseDoubleClickEvent(event)
+            self.assertEqual(edit.call_count,2)
+        with patch("survey_tools.builder.QDrag") as drag:
+            b.library.setCurrentRow(0)
+            b.library.startDrag(Qt.CopyAction)
+            drag.return_value.exec_.assert_called_once()
+        d.hide()
+        d.deleteLater()
+
+    def test_session_discovery(self):
+        from survey_tools.workflow_dialog import WorkflowDialog,TaskFeedback
+        from survey_tools.home import KEY
+        from qgis.PyQt.QtCore import QSettings
+        doc=ROOT/"examples/points.json"
+        d=WorkflowDialog(self.iface.window)
+        d.path=str(doc)
+        d.output=str(self.directory)
+        d.feedback=TaskFeedback(False)
+        d.feedback.recovery="new"
+        d.discovery.setChecked(True)
+        d.remember_session()
+        (self.directory/"survey-checkpoint.json").write_text("{}")
+        try:
+            second=WorkflowDialog(self.iface.window)
+            self.assertTrue(second.restore.isEnabled())
+            second.restore_session()
+            self.assertEqual(second.path,d.path)
+            self.assertEqual(second.recovery.currentIndex(),2)
+            second.remember_session(True)
+            self.assertFalse(QSettings().contains(KEY+"unfinished"))
+            second.deleteLater()
+        finally:
+            QSettings().remove(KEY+"unfinished")
+            d.deleteLater()
+
+    def test_xy_permutations(self):
+        from survey_tools.operations import import_points
+        for i,row in enumerate(("2,001,1","2,001","2,001,1,3","NaN,001,1","2,,1")):
+            source=self.directory/"نقط.csv"
+            source.write_text("y,id,x\n\n"+row+"\n")
+            args=(source,QgsCoordinateReferenceSystem("EPSG:4326"),lambda en,ar:en)
+            if i:
+                with self.assertRaises(ValueError):import_points(*args)
+            else:
+                f=next(import_points(*args).getFeatures())
+                self.assertEqual((f["id"],f.geometry().asPoint()),("001",QgsPointXY(1,2)))
+
+    def test_publication_interrupted(self):
+        from survey_tools.pages import collection
+        from survey_tools.publication import publish
+        for case in ("file.csv","points.gpkg","sheet.xlsx","map.pdf","atlas.pdf"):
+            out=self.directory/case
+            with self.assertRaises(OSError):
+                with patch("survey_tools.pages.publish") as mocked:
+                    def interrupted(src,dest,check):
+                        if src.name==case:
+                            raise OSError(28,"injected")
+                        return publish(src,dest,check)
+                    mocked.side_effect=interrupted
+                    with collection(out,lambda:None) as tmp:
+                        (tmp/"000.csv").write_bytes(b"complete")
+                        (tmp/case).write_bytes(b"synthetic")
+            self.assertFalse(out.exists())
 
     def automation_provider(self):
         from survey_tools.service_workflow import SurveyProvider
