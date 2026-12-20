@@ -281,14 +281,14 @@ class WorkflowDialog(QDialog):
         QgsApplication.taskManager().addTask(self.task)
 
     def detail(self, text):
-        if self.task:
+        if self.task and self.sender() in (None, self.feedback):
             self.status.setText(text)
             if " — " in text:
                 self.builder.states = {text.split(" — ")[-1].split(" ")[0]: "running"}
                 self.builder.redraw()
 
     def progress(self, percent):
-        if self.task:
+        if self.task and self.sender() in (None, self.feedback):
             self.bar.setValue(min(99, int(percent)))
 
     def stop(self):
@@ -407,6 +407,7 @@ class WorkflowDialog(QDialog):
 
     def review_changes(self):
         from .review_table import open_review
+
         try:
             open_review(self)
         except (KeyError, TypeError, ValueError, OSError) as exc:

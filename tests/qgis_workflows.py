@@ -408,6 +408,14 @@ class DialogTests(unittest.TestCase):
             review(host,layer,folder,options,lambda:None)
             self.assertEqual([r["category"] for r in json.loads((folder/"report.json").read_text())["rows"]],[category])
 
+    def test_estimate(self):
+        from survey_tools.monitor import estimate
+        rows=[dict(status="success",duration_s=2)]*3
+        self.assertIn("Estimating",estimate(rows[:2],(2,5,1)))
+        self.assertEqual(estimate(rows,(3,5,1)),"≈ 4 s")
+        rows[2]=dict(status="success",duration_s=10)
+        self.assertIn("Unavailable",estimate(rows,(3,5,1)))
+
     def automation_provider(self):
         from survey_tools.service_workflow import SurveyProvider
         registry = QgsApplication.processingRegistry()

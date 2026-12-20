@@ -62,6 +62,7 @@ def run_batch(
     cancelled=lambda: False,
     progress=lambda *args: None,
     recovery=None,
+    started=lambda count: None,
     observer=lambda entry: None,
     **options,
 ):
@@ -123,6 +124,7 @@ def run_batch(
         records = []
         stopped = False
         size = len(document["steps"])
+        started(size)
         total = len(datasets) * size
         for index, dataset in enumerate(datasets):
             filename = (dataset or source).name
