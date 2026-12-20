@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "id": "read",
+      "operation": "import_survey",
+      "params": {
+        "source": "survey_points.csv",
+        "epsg": 32635
+      }
+    },
+    {
+      "id": "check",
+      "operation": "validate",
+      "params": {
+        "layer": {
+          "step": "read",
+          "output": "layer"
+        }
+      }
+    },
+    {
+      "id": "project",
+      "operation": "transform",
+      "params": {
+        "layer": {
+          "step": "check",
+          "output": "layer"
+        },
+        "epsg": 4326
+      }
+    },
+    {
+      "id": "save",
+      "operation": "export_gpkg",
+      "params": {
+        "layer": {
+          "step": "project",
+          "output": "layer"
+        },
+        "destination": "points.gpkg"
+      }
+    }
+  ]
+}

@@ -15,9 +15,13 @@ class SurveyPoint:
     description: str
 
 
-def read_points(path):
+def read_points(path, *, check=None):
     """Read a UTF-8 comma-delimited CSV with projected X/Y and metre Z values."""
-    points = []
+    return list(iter_points(path, check=check))
+
+
+def iter_points(path, *, check=None):
+    """Validate incrementally. Only publish after consuming the entire iterator."""
     used_numbers = set()
     required = {"point_number", "easting", "northing", "elevation"}
     with Path(path).open(encoding="utf-8-sig", newline="") as source:
@@ -29,6 +33,8 @@ def read_points(path):
             if len(set(fields)) != len(fields) or "" in fields:
                 raise ValueError("CSV headers must be nonempty and unique")
             for row in reader:
+                if check:
+                    check()
                 line = reader.line_num
                 if None in row or any(value is None for value in row.values()):
                     raise ValueError(f"CSV line {line}: incorrect number of columns")
@@ -49,13 +55,12 @@ def read_points(path):
                     raise ValueError(f"CSV line {line}: control character in description")
                 if len(description) > 254:
                     raise ValueError(f"CSV line {line}: description exceeds 254 characters")
-                points.append(SurveyPoint(number, *coordinates, description))
+                yield SurveyPoint(number, *coordinates, description)
                 used_numbers.add(number)
         except csv.Error as exc:
             raise ValueError(f"CSV line {reader.line_num}: {exc}") from exc
-    if not points:
+    if not used_numbers:
         raise ValueError("The CSV does not contain any points")
-    return points
 
 
 def _coordinate(value, field, line):

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "id": "read",
+      "operation": "import_xy",
+      "params": {
+        "source": "$input",
+        "epsg": 4326
+      }
+    },
+    {
+      "id": "audit",
+      "operation": "validate",
+      "params": {
+        "layer": {
+          "step": "read",
+          "output": "layer"
+        }
+      }
+    },
+    {
+      "id": "save",
+      "operation": "export_csv",
+      "params": {
+        "layer": {
+          "step": "audit",
+          "output": "layer"
+        },
+        "destination": "checked.csv"
+      }
+    }
+  ]
+}

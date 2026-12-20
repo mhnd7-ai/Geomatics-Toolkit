@@ -25,7 +25,7 @@ def output_file(destination):
         Path(temp).unlink(missing_ok=True)
 
 
-def import_points(path, crs, tr):
+def import_points(path, crs, tr, check=lambda: None):
     if not crs.isValid():
         raise ValueError(tr("Choose a valid CRS", "اختر نظام إحداثيات صالحًا"))
     geographic = crs.isGeographic()
@@ -40,6 +40,7 @@ def import_points(path, crs, tr):
         if set(headers) != {"id", "x", "y"} or len(headers) != 3:
             raise ValueError(tr("Use the CSV header id,x,y", "استخدم عناوين الأعمدة id,x,y"))
         for row in reader:
+            check()
             try:
                 x, y = float(row["x"]), float(row["y"])
                 if geographic and abs(y) > 90:
@@ -77,16 +78,20 @@ def export_points(layer, path, tr):
             writer.writerow([identifier, point.x(), point.y()])
 
 
-def measure(layer, tr):
+def distance_calculator(layer, tr, context):
     kind = layer.geometryType()
     if kind not in (Qgis.GeometryType.Line, Qgis.GeometryType.Polygon):
         raise ValueError(tr("Choose lines or polygons", "اختر طبقة خطوط أو مضلعات"))
     if not layer.crs().isValid():
         raise ValueError(tr("Missing layer CRS", "نظام إحداثيات الطبقة غير محدد"))
     distance = QgsDistanceArea()
-    distance.setSourceCrs(layer.crs(), QgsProject.instance().transformContext())
+    distance.setSourceCrs(layer.crs(), context)
     distance.setEllipsoid("WGS84")
-    polygon = kind == Qgis.GeometryType.Polygon
+    return distance, kind == Qgis.GeometryType.Polygon
+
+
+def measure(layer, tr):
+    distance, polygon = distance_calculator(layer, tr, QgsProject.instance().transformContext())
     rows = []
     total = 0.0
     for feature in layer.getFeatures():
@@ -100,12 +105,13 @@ def measure(layer, tr):
     return [tr("Total", "الإجمالي") + f"   {total:,.3f} {unit} (WGS84)", *rows]
 
 
-def inspect(layer, tr):
+def inspection_issues(layer, tr, check=lambda: None):
     issues = []
     seen = {}
     if not layer.crs().isValid():
         issues.append(tr("Missing layer CRS", "نظام إحداثيات الطبقة غير محدد"))
     for feature in layer.getFeatures():
+        check()
         geometry = feature.geometry()
         if geometry.isEmpty():
             issue = tr("Empty geometry", "هندسة فارغة")
@@ -121,7 +127,11 @@ def inspect(layer, tr):
         else:
             continue
         issues.append(f"#{feature.id()}   {issue}")
-    return issues or [tr("No issues found in these checks", "لم تظهر أخطاء في الفحوص المنفذة")]
+    return issues
+
+
+def inspect(layer, tr):
+    return inspection_issues(layer, tr) or [tr("No issues found in these checks", "لم تظهر أخطاء في الفحوص المنفذة")]
 
 
 def export_pdf(canvas, path, tr):

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "id": "read",
+      "operation": "load_layer",
+      "params": {
+        "source": "$input",
+        "name": "alignment"
+      }
+    },
+    {
+      "id": "measure",
+      "operation": "measure",
+      "params": {
+        "layer": {
+          "step": "read",
+          "output": "layer"
+        }
+      }
+    },
+    {
+      "id": "save",
+      "operation": "export_csv",
+      "params": {
+        "layer": {
+          "step": "measure",
+          "output": "layer"
+        },
+        "destination": "lengths.csv"
+      }
+    }
+  ]
+}

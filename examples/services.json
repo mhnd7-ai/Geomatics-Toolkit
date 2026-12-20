@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "id": "areas",
+      "operation": "load_layer",
+      "params": {
+        "source": "neighborhood_services.gpkg",
+        "name": "neighborhoods"
+      }
+    },
+    {
+      "id": "points",
+      "operation": "load_layer",
+      "params": {
+        "source": "neighborhood_services.gpkg",
+        "name": "schools"
+      }
+    },
+    {
+      "id": "counts",
+      "operation": "count_services",
+      "params": {
+        "areas": {
+          "step": "areas",
+          "output": "layer"
+        },
+        "services": {
+          "step": "points",
+          "output": "layer"
+        }
+      }
+    },
+    {
+      "id": "stats",
+      "operation": "indicators",
+      "params": {
+        "layer": {
+          "step": "counts",
+          "output": "layer"
+        },
+        "population": "population",
+        "count": "service_count"
+      }
+    },
+    {
+      "id": "measure",
+      "operation": "measure",
+      "params": {
+        "layer": {
+          "step": "stats",
+          "output": "layer"
+        }
+      }
+    },
+    {
+      "id": "save",
+      "operation": "export_gpkg",
+      "params": {
+        "layer": {
+          "step": "measure",
+          "output": "layer"
+        },
+        "destination": "districts.gpkg"
+      }
+    },
+    {
+      "id": "table",
+      "operation": "export_csv",
+      "params": {
+        "layer": {
+          "step": "stats",
+          "output": "layer"
+        },
+        "destination": "districts.csv"
+      }
+    }
+  ]
+}
