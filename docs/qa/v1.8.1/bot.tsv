@@ -1,0 +1,9 @@
+33	Update bandit requirement from <2,>=1.8 to >=1.9.4,<2	29643ce3a54312ed66b1f693c329958987012502
+32	Update pip-audit requirement from <3,>=2.8 to >=2.10.1,<3	48ef740adae1a896034f4f31a0aa20501f2e2c46
+31	Update coverage requirement from <8,>=7.6 to >=7.18.0,<8	3656f28048da690f6c0287d73bb335eb926e5274
+30	Update pyproj requirement from <4,>=3.6 to >=3.8.0,<4	5b5d21a4572fb929d3d838e8b7da38ea2d589413
+29	Bump actions/checkout from 6 to 7	66db85b01b9f90523a3e2a7f7c23f5501e676161
+28	Bump actions/setup-python from 6 to 7	94b996ed6799bed7274eb569994e0c137709653c
+27	Bump actions/upload-artifact from 4 to 7	3b2e6904818492d7e6e253cf27f37633ea90a8f3
+26	Bump actions/download-artifact from 4 to 8	4446778d2541cf001cc5e29c0977dcac856beed9
+22	QA only: verify AutoCAD 2027 ribbon and contextual F1 help	6e3cb545646417e05885a25c3e9e9fb22a70c57a

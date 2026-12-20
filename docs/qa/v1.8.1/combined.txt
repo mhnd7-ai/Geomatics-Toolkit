@@ -1,0 +1,48 @@
+Name                                 Stmts   Miss  Cover   Missing
+------------------------------------------------------------------
+arcgis_pro/elevation_audit.py           30      1    97%   14
+autocad/build_marketplace.py            36      2    94%   66-67
+compare_surveys.py                      19     11    42%   15-25
+field_exchange.py                      122     13    89%   41, 53, 57, 60, 63, 69, 72-73, 75, 83, 87, 126, 133
+scripts/build_plugin.py                 27      3    89%   31-33
+scripts/prepare_release.py              57     10    82%   22, 47, 62, 85-90, 94
+scripts/workflow.py                      5      1    80%   7
+survey_points.py                        33     26    21%   13-33, 37-46, 50
+survey_tools/__init__.py                 3      0   100%
+survey_tools/atlas.py                  215     21    90%   189, 207-213, 215, 218, 249, 265, 267, 270, 297, 301, 315, 376, 392, 498, 501, 513-514
+survey_tools/automation.py             194     13    93%   36, 46, 52, 100, 124, 129, 145, 171, 177, 184, 186, 201, 350
+survey_tools/batch.py                  129      3    98%   30, 117, 137
+survey_tools/builder.py                477     32    93%   39, 96, 112-114, 137, 299, 314-316, 319, 339-341, 350, 358-359, 367, 391, 397, 403-404, 409, 441-442, 461-462, 470-471, 477, 546, 550-551
+survey_tools/community.py               58      8    86%   18, 24, 46, 48, 57, 62, 65, 77
+survey_tools/diagnostic.py              32      3    91%   11, 26, 58
+survey_tools/excel.py                   87      3    97%   53, 69, 94
+survey_tools/field_geometry.py         100     10    90%   48, 56, 64, 80, 95, 109-111, 121, 140, 147
+survey_tools/field_tools.py            131     13    90%   43-45, 48-50, 70, 74, 96, 161, 164-166
+survey_tools/home.py                   201     10    95%   67-68, 254, 257, 314, 320-325
+survey_tools/monitor.py                156     15    90%   121, 136, 140, 151-152, 154, 188, 200, 207-208, 233, 247-248, 251-252
+survey_tools/operations.py             149     17    89%   31, 42, 66-68, 70, 72, 79, 87, 98, 100, 114, 129, 134, 136, 151, 175
+survey_tools/pages.py                   81      5    94%   55, 68, 76, 80, 116
+survey_tools/plugin.py                 242     12    95%   133, 229-236, 255, 269, 277
+survey_tools/point_import.py            32      4    88%   32, 42, 57, 60
+survey_tools/presets.py                176     10    94%   236, 247, 249-251, 353-356, 415
+survey_tools/publication.py             30      2    93%   12-13
+survey_tools/quality.py                293     30    90%   74, 80, 84-86, 131, 135, 197, 229-240, 283, 324, 336, 353, 368, 374, 400-401, 407, 416, 419, 429, 510-512, 514, 552
+survey_tools/recovery.py               137     15    89%   14, 36, 85, 104, 122, 129-132, 141, 143, 209, 213-216
+survey_tools/repeat_survey.py           45      1    98%   33
+survey_tools/report_maps.py            121      5    96%   14, 21, 80, 117, 164
+survey_tools/reports.py                206     25    88%   81, 214, 233, 236, 266, 269, 295, 309, 315, 348, 356, 382, 445, 449, 477-487
+survey_tools/resection.py               39      2    95%   45, 51
+survey_tools/review_table.py            79      1    99%   114
+survey_tools/rules.py                   56      3    95%   17, 45, 48
+survey_tools/service_workflow.py       105      9    91%   36, 50, 55, 64, 67, 121, 124-125, 135
+survey_tools/survey_dialogs.py         111      8    93%   45, 49, 59, 87, 131, 135, 139-140
+survey_tools/survey_records.py          73      5    93%   37, 39, 75, 91, 93
+survey_tools/templates.py                1      0   100%
+survey_tools/traverse.py                41      2    95%   8, 25
+survey_tools/wizard.py                 127      9    93%   45-53, 204, 213, 219, 253-264
+survey_tools/workflow.py               290      9    97%   69, 232, 390, 466, 549-551, 560, 596
+survey_tools/workflow_algorithm.py      66     10    85%   31, 85, 105-110, 117, 145, 150
+survey_tools/workflow_dialog.py        318     32    90%   40-41, 149, 174-175, 180, 184-188, 258, 265-267, 373-376, 393, 434-438, 441, 455, 491-496, 499-504
+surveying.py                            18      2    89%   14, 22
+------------------------------------------------------------------
+TOTAL                                 4948    416    92%

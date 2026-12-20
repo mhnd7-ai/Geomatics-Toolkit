@@ -1,0 +1,12 @@
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+1.8.1 relocated A PASSED
+1.8.1 relocated B PASSED
+1.8.1 relocated C PASSED
+1.8.1 relocated D PASSED
+1.8.1 relocated preview PASSED
+1.8.1 relocated safe PASSED
+1.8.1 relocated inspect PASSED
+1.8.1 relocated invalid PASSED
+1.8.1 relocated diagnose PASSED
+1.8.1 project, references and batch resume PASSED

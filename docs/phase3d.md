@@ -51,3 +51,13 @@ A schema-1 survey-checkpoint.json binds engine version, workflow, paths, batch o
 export_xlsx accepts layer, directory destination and options with language, units and project. Report options include maps, dpi (72–300), grid, legend, scale, north, overview, label, title, theme and highlight (feature IDs). The north arrow is grid north. Scale bars use projected grid metres. Insets show the source extent. Reports use a bounded label count and avoid intersecting label boxes. QA markers can coincide. Do not infer ground distance from an unprojected map. [Builder and atlas reference](phase3b.md).
 
 The compiler in survey_tools/presets.py returns normal v1 steps. Register handlers in automation.Host.registry. Keep rules in rules.py and quality.py. Preserve the worker boundary. Build the plugin first, then use QT_QPA_PLATFORM=offscreen /usr/bin/python3 qa/phase3d/build.py /tmp/new-kit.zip under Debian with QGIS Processing, Qt 5, GDAL and DejaVu Sans. The lab reuses the 3C synthetic project. Use a fresh path. The package builder includes all top-level runtime modules. [Reproduction and evidence](qa/phase3d/README.md).
+
+## 1.8.1 experimental changes
+
+Open Plugins → Survey Tools → Automation. Use Run Full Workflow for a new project. Numbered folders and the extra feature workbook are optional. The wizard saves JSON beside the inputs and needs an empty output directory. Save a new copy for changes. Maps stay in the report PDFs. Structured projects write logs to 09_Logs and summaries to 10_Final_Summary. Legacy workflows retain their original paths. Do not mix existing exports and new runs.
+
+In 05-Cleaning-and-Validation run preview.json, select Review changes → review → review/report.json, then filter by severity and rule. Click a row for its marker where available. Select safe only resets all rows, including hidden rows. Check individual proposals to approve, leave others unchecked. OK edits the current workflow. Use Save as next to the input under a fresh name, then run in a different empty output folder. An unmatched approval fails closed. The result is a new layer, never an in-place correction. Do not submit a preview from another dataset.
+
+For a disconnected draft right-click one gold input. Reconnect by dragging a compatible earlier output or undo. Execution and saving require valid links. Export v1 omits layout metadata. Use F to fit the graph, Ctrl+C/V to copy/paste on the canvas, Ctrl+Z to undo.
+
+من قائمة الإضافة افتح الأتمتة. راجع القيم قبل الموافقة واحفظ الإعدادات باسم جديد جنب البيانات. استخدم مجلد نتائج فاضي لكل تشغيل. [دليل جلسة القبول](qa/v1.8.1/final-acceptance-ar.md).

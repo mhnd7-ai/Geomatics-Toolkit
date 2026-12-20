@@ -1,5 +1,7 @@
 # Geomatics Automation Engine
 
+[QGIS 1.8.1 stabilization](docs/qa/v1.8.1/README.md) is experimental. Windows acceptance and maintainer approval remain open. No Phase 4 or 5 work in this candidate.
+
 دُمج محرك المقارنة في [طلب الدمج 35](https://github.com/mhnd7-ai/Geomatics-Toolkit/pull/35). اتنشر تحليل خدمات الأحياء في 1.5.0. التكامل مع المحرك وتشغيل الدفعات قيد المراجعة.
 
 This plan covers workflow automation. See the [community roadmap](docs/community-roadmap.md) for broader project priorities and [AGENTS.md](AGENTS.md) for development and test instructions.

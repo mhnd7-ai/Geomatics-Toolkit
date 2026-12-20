@@ -216,3 +216,68 @@ def verify_3d(root, log):
             assert snapshot(lab) == before
         finally:
             project.clear()
+
+
+def verify_181(root,log):
+    """Validate the shipped project and its relative inputs after relocation."""
+    from hashlib import sha256
+    from qgis.core import QgsProcessingException
+    from survey_tools.workflow import load_workflow,plan,Paths
+    from survey_tools.automation import Host,crs_check
+    from qgis.core import QgsProcessingContext,QgsProcessingFeedback
+    from survey_tools.batch import run_batch
+    options=dict(registry=Host(QgsProcessingContext(),QgsProcessingFeedback()).registry(),crs_check=crs_check)
+    with TemporaryDirectory() as tmp:
+        with ZipFile(root/"dist/Geomatics-QGIS-v1.8.1-Final-Testing-Kit.zip") as z:
+            z.extractall(Path(tmp)/"download")
+        moved=(Path(tmp)/"download").rename(Path(tmp)/"نقل 181")
+        def snapshot():
+            return {p:sha256(p.read_bytes()).digest() for p in moved.rglob("*") if p.is_file()}
+        before=snapshot()
+        project=QgsProject.instance()
+        try:
+            assert project.read(str(moved/"03-Ready-QGIS-Project/SurveyLab.qgz"))
+            assert len(project.mapLayers())==7 and all(layer.isValid() for layer in project.mapLayers().values())
+            for name in ("A","B","C","D","preview","safe","inspect","invalid","diagnose"):
+                source=moved/("04-Full-Workflow-Presets" if len(name)==1 else "05-Cleaning-and-Validation")/(name+".json")
+                out=Path(tmp)/name
+                out.mkdir()
+                try:
+                    result=processing.run("surveytools:workflow",dict(WORKFLOW=str(source),OUTPUT=str(out)))
+                    assert name!="invalid" and Path(result["REPORT"]).is_file()
+                except QgsProcessingException:
+                    assert name=="invalid" and "invalid_geometry" in (out/"review/report.json").read_text(encoding="utf8")
+                if len(name)==1:
+                    report=json.loads((out/"10_Final_Summary/10_summary.json").read_text(encoding="utf8"))
+                    assert report["status"]=="success" and report["issues"]==int(name=="B")
+                    assert all((out/p).is_file() for p in report["files"])
+                    if name=="A":
+                        points=rows(out/"07_Reports/07_coordinates/report.csv")
+                        assert len(points)==3 and abs(float(points[0]["x"])-29.907222957)<1e-7 and float(points[2]["z"])==-0.25
+                    if name=="B":
+                        assert [int(r["services"]) for r in rows(out/"06_Atlas/06_atlas/pages.csv")]==[2,0,1,1]
+                    if name=="C":
+                        parcel=rows(out/"07_Reports/07_parcel/report.csv")[0]
+                        assert abs(float(parcel["area_m2"])-1200.9606)<0.001 and abs(float(parcel["perimeter_m"])-140.056)<0.001
+                    if name=="D":
+                        assert [r["status"] for r in rows(out/"07_Reports/07_comparison/report.csv")]==["within","review","missing","new"]
+                elif name=="diagnose":
+                    assert len(rows(out/"diagnostic/valid.csv"))==1
+                elif name!="invalid":
+                    assert len(rows(out/"review/report.csv"))==5
+                print("1.8.1 relocated",name,"PASSED",file=log)
+            lab=moved/"02-Synthetic-Data"
+            for path in lab.glob("*.json"):
+                if path.name in ("training-log.json","loop.json"):continue
+                doc=load_workflow(path,**options)
+                plan(doc,Paths(lab,Path(tmp),lab/"big.csv"),**options)
+            folder=moved/"06-Recovery-Tests"
+            dest=Path(tmp)/"batch"
+            dest.mkdir()
+            for mode in ("new","resume"):
+                result=run_batch(folder/"batch_xy.json",dest,folder=folder/"batch",recovery=mode,**options)
+                assert result["summary"]["success"]==2
+            print("1.8.1 project, references and batch resume PASSED",file=log)
+        finally:
+            project.clear()
+        assert before==snapshot()

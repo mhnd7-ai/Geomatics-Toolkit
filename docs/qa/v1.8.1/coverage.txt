@@ -1,0 +1,26 @@
+Name                             Stmts   Miss  Cover   Missing
+--------------------------------------------------------------
+arcgis_pro/elevation_audit.py       30      1    97%   14
+autocad/build_marketplace.py        36      2    94%   66-67
+compare_surveys.py                  19     11    42%   15-25
+field_exchange.py                  122     13    89%   41, 53, 57, 60, 63, 69, 72-73, 75, 83, 87, 126, 133
+scripts/build_plugin.py             27      3    89%   31-33
+scripts/prepare_release.py          57     10    82%   22, 47, 62, 85-90, 94
+scripts/workflow.py                  5      1    80%   7
+survey_points.py                    33     26    21%   13-33, 37-46, 50
+survey_tools/__init__.py             3      2    33%   2-3
+survey_tools/batch.py              129     11    91%   30, 108-118, 136-138, 211-213
+survey_tools/excel.py               87      3    97%   53, 69, 94
+survey_tools/presets.py            176     67    62%   12, 236, 245, 247, 249-251, 253, 269-276, 281-382, 404, 412, 415, 420
+survey_tools/publication.py         30      2    93%   12-13
+survey_tools/recovery.py           137     21    85%   14, 17-18, 36, 85, 104, 122, 129-132, 141, 143, 178-184, 209, 213-216
+survey_tools/repeat_survey.py       45      1    98%   33
+survey_tools/resection.py           39      2    95%   45, 51
+survey_tools/rules.py               56      5    91%   17, 45, 48, 57, 109
+survey_tools/survey_records.py      73      5    93%   37, 39, 75, 91, 93
+survey_tools/templates.py            1      0   100%
+survey_tools/traverse.py            41      2    95%   8, 25
+survey_tools/workflow.py           290     19    93%   69, 223, 232, 234-236, 390, 398-410, 466, 549-551, 560, 596
+surveying.py                        18      2    89%   14, 22
+--------------------------------------------------------------
+TOTAL                             1454    209    86%

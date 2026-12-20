@@ -55,22 +55,22 @@ Use AutoCAD for Windows with AutoLISP and ActiveX. In a blank drawing, open the 
 
 [دليل التجربة بالعربي](autocad/SURVEY-AR.md) · [Manual test photos and observations (PDF, 11 pages)](autocad/Geomatics_Toolkit_AutoCAD_Test_Evidence.pdf)
 
-## Phase 3D experimental candidate
+## QGIS 1.8.1 experimental candidate
 
 [Run Full Workflow | تشغيل سير العمل الكامل](docs/phase3d.md) opens from Plugins → Survey Tools → Automation. Try a survey, service study, parcel or repeat survey in an empty folder.
 
-[Windows QA kit](dist/Geomatics-QGIS-Phase3D-Testing-Kit.zip) · [Kit SHA-256](docs/qa/phase3d/downloads.sha256) · [دليل الاختبار على ويندوز PDF](docs/qa/phase3d/QGIS_Phase3D_Manual_Testing_AR.pdf) · [Checklist](docs/qa/phase3d/Checklist.csv)
+[Windows QA kit](dist/Geomatics-QGIS-v1.8.1-Final-Testing-Kit.zip) · [Kit SHA-256](docs/qa/v1.8.1/downloads.sha256) · [دليل الاختبار على ويندوز PDF](docs/qa/v1.8.1/FINAL_MANUAL_TESTING_AR.pdf) · [Checklist](docs/qa/v1.8.1/FINAL_ACCEPTANCE_CHECKLIST.xlsx)
 
-Extract the outer kit and install only the ZIP in 01-Plugin. Use a disposable profile. Windows acceptance and maintainer approval are pending.
+Extract the outer kit and install only the ZIP in 01-Installable-Plugin. Use a disposable profile. Windows acceptance and maintainer approval are pending.
 
-[Visual builder, atlas and reports | الباني والأطلس والتقارير](docs/phase3b.md) · [اختبارات اللابتوب](docs/qa/phase3d/laptop-ar.md) · [Checksums](docs/qa/phase3d/downloads.sha256)
+[Visual builder, atlas and reports | الباني والأطلس والتقارير](docs/phase3b.md) · [اختبارات اللابتوب](docs/qa/v1.8.1/final-acceptance-ar.md) · [Checksums](docs/qa/v1.8.1/downloads.sha256)
 
-[Run workflows and batches | تشغيل الدفعات](docs/batch.md) in QGIS with the 1.8.0 review ZIP. The 19 original dialog actions remain. Use the separate **Automation** menu action or **surveytools:workflow** in Processing. [QA evidence](docs/qa/phase3d/README.md) · [Released 1.5.0](https://github.com/mhnd7-ai/Geomatics-Toolkit/releases/tag/v1.5.0)
+[Run workflows and batches | تشغيل الدفعات](docs/batch.md) in QGIS with the 1.8.1 review ZIP. The 19 original dialog actions remain. Use the separate **Automation** menu action or **surveytools:workflow** in Processing. [QA evidence](docs/qa/v1.8.1/README.md) · [Released 1.5.0](https://github.com/mhnd7-ai/Geomatics-Toolkit/releases/tag/v1.5.0)
 
 ## Install in QGIS
 
 1. In QGIS 3.40 or a later 3.x release, enable the built-in **Processing** plugin.
-2. Download [survey_tools-1.8.0.zip](dist/survey_tools-1.8.0.zip) using **Download raw file**. Keep the ZIP compressed.
+2. Download [survey_tools-1.8.1.zip](dist/survey_tools-1.8.1.zip) using **Download raw file**. Keep the ZIP compressed.
 3. Open **Plugins → Manage and Install Plugins → Install from ZIP**. Choose the downloaded file and click **Install Plugin**.
 4. Open **Plugins → Survey Tools | أدوات المساحة** and choose your interface language.
 
