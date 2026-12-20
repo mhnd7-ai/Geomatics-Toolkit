@@ -23,7 +23,8 @@ class Resilience(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.root = Path(tmp.name)
+        # Match run_workflow and run_batch when Windows uses a short TEMP alias.
+        self.root = Path(tmp.name).resolve()
         self.target = self.root / "مدارس.csv"
 
     def test_settings(self):
