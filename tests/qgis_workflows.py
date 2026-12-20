@@ -164,6 +164,66 @@ class DialogTests(unittest.TestCase):
         b.zoom(1.2)
         b.fit()
 
+    def test_large_point_loader(self):
+        from survey_tools.point_import import survey_layer
+        source=self.directory/"نقاط.csv"
+        source.write_text("point_number,easting,northing,elevation\n"+"".join(f"{i},1,2,0\n" for i in range(1,2050)))
+        with self.assertRaises(ValueError):
+            survey_layer(source,4326)
+        layer=survey_layer(source,32635)
+        self.assertEqual(layer.featureCount(),2049)
+        from survey_tools.automation import validate
+        self.assertEqual(validate(layer,lambda:None)[1]["issues"],2048)
+
+    def test_builder_edit(self):
+        from survey_tools.workflow_dialog import WorkflowDialog
+        from survey_tools.templates import TEMPLATES
+        from qgis.PyQt.QtWidgets import QDialog
+        self.automation_provider()
+        d=WorkflowDialog(None)
+        self.addCleanup(d.deleteLater)
+        b=d.builder
+        d.start()
+        with patch("survey_tools.workflow_dialog.QFileDialog") as files:
+            files.getExistingDirectory.return_value=str(self.directory)
+            files.getOpenFileNames.return_value=(["test.csv"],"")
+            d.choose_files()
+            self.assertTrue(d.files)
+            d.choose_folder()
+            d.choose_output()
+            d.clear()
+            self.assertFalse(d.folder)
+            files.getOpenFileName.return_value=(str(ROOT/"examples/reports.json"),"")
+            d.open_file()
+            doc=b.read()
+            with patch.object(QDialog,"exec_",return_value=1):
+                for i in range(len(doc["steps"])):
+                    b.configure(index=i)
+                    self.assertEqual(b.read(),doc)
+                b.configure(name="validate")
+                self.assertEqual(len(b.read()["steps"]),len(doc["steps"])+1)
+            with patch("survey_tools.builder.QMessageBox.information") as preview:
+                b.preview()
+                preview.assert_called_once()
+            with patch.object(b,"selected",return_value=0):
+                b.change("up")
+                b.change("down")
+                b.change("copy")
+                b.change("remove")
+            self.assertFalse(b.commit(dict(version=1,steps=[])))
+            with patch.object(d,"may_replace",return_value=True):
+                b.reset()
+                self.assertFalse(b.read()["steps"])
+                b.template(3)
+                self.assertEqual(b.read(),TEMPLATES[2])
+            files.getSaveFileName.return_value=(str(self.directory/"saved.json"),"")
+            d.save()
+            d.save()
+            self.assertTrue(d.status.text())
+            d.editor.setPlainText("{")
+            b.configure(name="validate")
+            b.preview()
+
     def test_reports(self):
         from survey_tools.reports import spatial,external
         root,_ = self.workflow("reports")
@@ -284,13 +344,20 @@ class DialogTests(unittest.TestCase):
         dialog.start()
         loop = QEventLoop()
         dialog.task.executed.connect(loop.quit)
-        dialog.feedback.detail.connect(dialog.stop, Qt.QueuedConnection)
+        import time
+        requested=[]
+        def stop():
+            if not requested:
+                requested.append(time.perf_counter())
+                dialog.stop()
+        dialog.feedback.detail.connect(stop, Qt.QueuedConnection)
         timer = QTimer()
         timer.timeout.connect(loop.quit)
         timer.start(20000)
         loop.exec_()
         timer.stop()
         self.assertIsNone(dialog.task)
+        print("Cancellation to event loop return (ms)",round((time.perf_counter()-requested[0])*1000,2))
         self.assertIn("Cancelled", dialog.status.text())
         self.assertLess(dialog.bar.value(), 100)
         self.assertFalse((self.directory / "sample_checked.csv").exists())

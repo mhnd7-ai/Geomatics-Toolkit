@@ -8,7 +8,6 @@ from qgis.core import (
     Qgis,
     QgsDistanceArea,
     QgsFeatureRequest,
-    QgsGeometry,
     QgsSpatialIndex,
     QgsCoordinateTransformContext,
     QgsVariantUtils,
