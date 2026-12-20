@@ -450,6 +450,26 @@ class DialogTests(unittest.TestCase):
             self.assertEqual(json.loads(path.read_text()),dict(version=1,steps=steps))
         d.deleteLater()
 
+    def test_organized_projects(self):
+        from survey_tools.presets import preset
+        import processing,shutil
+        self.automation_provider()
+        for name in ("survey_points.csv","revisit_points.csv","neighborhood_services.gpkg","qgis_field_practice.gpkg"):
+            shutil.copy(ROOT/"examples"/name,self.directory)
+        for k in "ABCD":
+            source=self.directory/(k+".json")
+            source.write_text(json.dumps(preset(k,organized=True,spreadsheet=True,layout="table")))
+            out=self.directory/k
+            out.mkdir()
+            result=processing.run("surveytools:workflow",dict(WORKFLOW=str(source),OUTPUT=str(out)))
+            self.assertTrue(Path(result["REPORT"]).is_file())
+            stem=out/"10_Final_Summary/10_summary"
+            self.assertTrue(stem.with_suffix(".pdf").read_bytes().startswith(b"%PDF"))
+            data=json.loads(stem.with_suffix(".json").read_text())
+            self.assertEqual(data["status"],"success")
+            self.assertEqual(data["unresolved"],int(k=="B"))  # deliberately missing population
+            for path in data["files"]:self.assertTrue((out/path).is_file())
+
     def automation_provider(self):
         from survey_tools.service_workflow import SurveyProvider
         registry = QgsApplication.processingRegistry()

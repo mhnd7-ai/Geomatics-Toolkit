@@ -86,7 +86,13 @@ def run_batch(
             lock = acquire(output)
 
             journal = Journal(source, document, datasets, output, recovery)
-        report = output / (
+        from .presets import FOLDERS, structured
+
+        full = document["steps"][0]["id"] in ("full_A", "full_B", "full_C", "full_D")
+        organized = full and structured(document)
+        logroot = output / FOLDERS["09"] if organized else output
+        summaries = output / FOLDERS["10"] if organized else output
+        report = logroot / (
             "workflow-report.json"
             if recovery != "resume"
             else f"workflow-report-{journal.state['attempt']}.json"
@@ -98,10 +104,13 @@ def run_batch(
             str(output / n).casefold()
             for n in ("survey-checkpoint.json", "workflow-report.json")
         )
-        full = document["steps"][0]["id"] in ("full_A", "full_B", "full_C", "full_D")
         if full:
-            for suffix in (".txt", ".xlsx", ".json"):
-                path = output / (
+            for suffix in (
+                (".txt", ".xlsx", ".json", ".pdf")
+                if organized
+                else (".txt", ".xlsx", ".json")
+            ):
+                path = summaries / (
                     "10_summary" + report.stem.removeprefix("workflow-report") + suffix
                 )
                 if os.path.lexists(path):
@@ -122,6 +131,11 @@ def run_batch(
             assets.extend(
                 args["destination"] for _, _, args in ready if "destination" in args
             )
+        for parent in {logroot, summaries, *(p.parent for p in assets)}:
+            if parent.parent == output and parent.name in FOLDERS.values():
+                if parent.is_symlink():
+                    raise ValueError("Linked project directory")
+                parent.mkdir(exist_ok=True)
         if journal and not cancelled():
             journal.begin()
         records = []
@@ -200,8 +214,8 @@ def run_batch(
                 document, records, source, monotonic() - start, output, report, assets
             )
         progress(total, total, "", "")
-        if journal:
-            result["report"] = report.name
+        if journal or organized:
+            result["report"] = str(report.relative_to(output))
         return result
     finally:
         _RUNNING.release()

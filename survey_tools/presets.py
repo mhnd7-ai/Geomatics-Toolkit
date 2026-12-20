@@ -2,6 +2,19 @@
 
 from pathlib import Path
 
+FOLDERS = {
+    name[:2]: name
+    for name in "01_Validated_Data 02_Cleaned_Data 03_Transformed_Data 04_Analysis 06_Atlas 07_Reports 08_Excel 09_Logs 10_Final_Summary".split()
+}
+
+
+def structured(document):
+    return any(
+        Path(s["params"].get("destination", "")).parent.name in FOLDERS.values()
+        for s in document["steps"]
+    )
+
+
 FILES = {
     "A": "survey_points.csv",
     "B": "neighborhood_services.gpkg",
@@ -33,6 +46,11 @@ def preset(
     district="district",
     stop="errors",
     near=0,
+    organized=False,
+    layout="map",
+    sliver_area=0,
+    transform="trim",
+    spreadsheet=False,
 ):
     steps = []
 
@@ -216,6 +234,46 @@ def preset(
         deliver(measured)
     else:
         raise ValueError("Unknown preset")
+    for node in steps:
+        params = node["params"]
+        settings = params.get("options", {})
+        if layout != "map" and node["operation"] in (
+            "layer_report",
+            "service_report",
+            "mapped_comparison",
+        ):
+            settings["layout"] = layout
+        if sliver_area and settings.get("overlaps"):
+            settings["sliver_area"] = sliver_area
+        if transform != "trim" and node["operation"] == "clean" and kind == "A":
+            settings["transform"] = transform
+            if settings["mode"] != "preview":
+                settings.update(mode="advanced", approved=True)
+    if spreadsheet and kind != "D":
+        add(
+            "excel",
+            "export_xlsx",
+            layer=result if kind == "A" else stats if kind == "B" else measured,
+            destination="08_table",
+            options=dict(
+                sheet="Coordinates"
+                if kind == "A"
+                else "Measurements"
+                if kind == "C"
+                else "Statistics",
+                language=language,
+                project=project,
+            ),
+        )
+    if organized:
+        for node in steps:
+            params = node["params"]
+            if "destination" in params:
+                leaf = params["destination"]
+                prefix = leaf[:2]
+                if prefix == "03" and kind != "A":
+                    prefix = "04"
+                params["destination"] = FOLDERS[prefix] + "/" + leaf
     return dict(version=1, steps=steps)
 
 
@@ -234,7 +292,27 @@ def summary(document, records, source, elapsed, output, report, paths):
     for step in steps:
         counts.update({k: v for k, v in step["counts"].items() if type(v) is int})
     totals = Counter(s["status"] for s in steps)
+    organized = structured(document)
+    generated = [
+        str(file.relative_to(output))
+        for p in paths
+        if p.exists()
+        for file in (sorted(p.iterdir()) if p.is_dir() else [p])
+        if file.is_file()
+    ]
     data = dict(
+        project=next(
+            (
+                s["params"]["options"]["project"]
+                for s in document["steps"]
+                if "project" in s["params"].get("options", {})
+            ),
+            source.stem,
+        ),
+        files_generated=len(generated),
+        files=generated,
+        failed_steps=[s["id"] for s in steps if s["status"] == "failed"],
+        skipped_steps=[s["id"] for s in steps if s["status"] == "skipped"],
         workflow=source.stem,
         time=datetime.now().astimezone().isoformat(timespec="seconds"),
         seconds=round(elapsed, 3),
@@ -249,9 +327,11 @@ def summary(document, records, source, elapsed, output, report, paths):
         review_flags=counts["review"],
         units="SI measurements; coordinates in layer units",
         assets=[str(p.relative_to(output)) for p in paths if p.exists()],
-        log=report.name,
+        log=str(report.relative_to(output)),
     )
-    stem = output / ("10_summary" + report.stem.removeprefix("workflow-report"))
+    stem = (output / FOLDERS["10"] if organized else output) / (
+        "10_summary" + report.stem.removeprefix("workflow-report")
+    )
     with _new_file(stem.with_suffix(".json")) as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
     with _new_file(stem.with_suffix(".txt")) as f:
@@ -262,7 +342,7 @@ def summary(document, records, source, elapsed, output, report, paths):
         with workbook(
             path,
             ["step", "status", "seconds", "error"],
-            {k: v for k, v in data.items() if k not in ("assets", "workflow")},
+            {k: v for k, v in data.items() if k not in ("assets", "files", "workflow")},
         ) as append:
             for s in steps:
                 append([s["id"], s["status"], s["duration_s"], s["error"]])
@@ -275,6 +355,31 @@ def summary(document, records, source, elapsed, output, report, paths):
                     if s["status"] == "failed":
                         append([s["id"], s["error"]])
         publish(path, stem.with_suffix(".xlsx"))
+        if organized:
+            from .pages import pdf, paint, text, ACCENT
+
+            def sheet(p):
+                text(
+                    p,
+                    110,
+                    90,
+                    1880,
+                    125,
+                    "Project summary / ملخص المشروع",
+                    70,
+                    ACCENT,
+                    True,
+                )
+                for i, (k, v) in enumerate(
+                    (k, v) for k, v in data.items() if k not in ("assets", "files")
+                ):
+                    text(p, 110, 250 + 95 * i, 590, 85, k, 38, ACCENT, True)
+                    text(p, 720, 250 + 95 * i, 1270, 85, v, 36)
+
+            staged = Path(tmp) / "summary.pdf"
+            with pdf(staged) as (_, painter):
+                paint(painter, sheet, 2100, 2970)
+            publish(staged, stem.with_suffix(".pdf"))
 
 
 def issue_totals(document, records, paths):

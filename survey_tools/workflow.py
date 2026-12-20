@@ -187,6 +187,11 @@ class Paths:
     recovery: bool = False
 
 
+def project_folder(path,root):
+    from .presets import FOLDERS
+    return path.parent.parent==root and path.parent.name in FOLDERS.values() and not path.parent.is_symlink()
+
+
 def _parameter(kind, value, paths, earlier, destinations, crs_check):
     if kind in ("rows", "layer"):
         _keys(value, ("step", "output"))
@@ -373,7 +378,7 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
         if output:
             if paths:
                 _check(
-                    path.parent.is_dir()
+                    (path.parent.is_dir() or project_folder(path, paths.output))
                     and (paths.recovery or not os.path.lexists(path)),
                     "Expected a new file",
                 )
