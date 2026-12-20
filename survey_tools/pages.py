@@ -48,7 +48,12 @@ def collection(destination, check):
 
 @contextmanager
 def pdf(path, dpi=150, landscape=False):
-    writer = QPdfWriter(str(path))
+    from qgis.PyQt.QtCore import QFile, QIODevice
+
+    device = QFile(str(path))
+    if not device.open(QIODevice.WriteOnly | QIODevice.NewOnly):
+        raise OSError("Cannot open staged PDF")
+    writer = QPdfWriter(device)
     writer.setResolution(dpi)
     writer.setPageLayout(
         QPageLayout(
@@ -64,8 +69,15 @@ def pdf(path, dpi=150, landscape=False):
     try:
         yield writer, painter
     finally:
-        painter.end()
-        del writer
+        ended = painter.end()
+        complete = device.flush() and device.error() == QFile.NoError
+        device.close()
+    if not ended or not complete:
+        raise OSError("PDF write failed")
+    with Path(path).open("rb") as stream:
+        stream.seek(-16, 2)
+        if b"%%EOF" not in stream.read():
+            raise OSError("Incomplete PDF")
 
 
 def paint(painter, draw, width, height):

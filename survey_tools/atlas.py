@@ -217,7 +217,11 @@ def render_layout(
             raise ValueError("Layout render failed")
         return rendered
     finally:
-        copy.deleteLater()
+        # Unparented clone belongs to this main-thread call. Release it before
+        # temporary layers leave scope, even inside a long synchronous atlas.
+        from qgis.PyQt import sip
+
+        sip.delete(copy)
 
 
 def atlas(
@@ -258,8 +262,11 @@ def atlas(
             or not f.geometry().isGeosValid()
         ):
             raise ValueError("Use valid single service points")
-        index.addFeature(f)
+        if not index.addFeature(f):
+            raise ValueError("Cannot index service geometry")
     total = areas.featureCount()
+    if total <= 0:
+        raise ValueError("Empty or unknown feature count")
     with (
         collection(destination, check) as folder,
         pdf(folder / "atlas.pdf", dpi, True) as (writer, painter),

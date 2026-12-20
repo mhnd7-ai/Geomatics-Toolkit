@@ -56,7 +56,7 @@ class Canvas(QGraphicsView):
     dragMoveEvent = dragEnterEvent
 
     def dropEvent(self, event):
-        name = bytes(event.mimeData().data(MIME)).decode()
+        name = bytes(event.mimeData().data(MIME)).decode(errors="replace")
         if name in self.owner.registry:
             event.acceptProposedAction()
             self.owner.configure(name)
@@ -435,10 +435,11 @@ class Builder(QWidget):
                     end = port(key, 0, offset, "#d19421")
                     text(key, offset - 6)
                     path = QPainterPath(start)
-                    if end.x() < start.x():
+                    if end.x() - start.x() != 50 or end.y() - start.y() > 30:
                         path.lineTo(start + QPointF(20, 0))
-                        path.lineTo(start.x() + 20, end.y() - 80)
-                        path.lineTo(end.x() - 20, end.y() - 80)
+                        channel = y - 13 if end.y() - start.y() > 30 else y + 130
+                        path.lineTo(start.x() + 20, channel)
+                        path.lineTo(end.x() - 20, channel)
                         path.lineTo(end - QPointF(20, 0))
                         path.lineTo(end)
                     else:

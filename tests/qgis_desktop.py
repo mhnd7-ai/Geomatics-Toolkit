@@ -35,6 +35,20 @@ def probe():
             plugin.action.trigger()
             assert (evidence / "survey-dialog.png").is_file(), "Missing plugin dialog capture"
             print("Plugin menu action opened modal dialog", file=log)
+            assert registry.algorithmById("surveytools:atlas")
+            plugin.navigator.trigger()
+            plugin.automation.trigger()
+            plugin.editor.builder.template(4)
+            for n,lang in enumerate(("en","ar")):
+                plugin.hub.lang.setCurrentIndex(1-n)
+                plugin.editor.language.setCurrentIndex(n)
+                QApplication.processEvents()
+                plugin.editor.builder.fit()
+                QApplication.processEvents()
+                assert plugin.hub.grab().save(str(evidence / f"home-{lang}.png"))
+                assert plugin.editor.grab().save(str(evidence / f"builder-{lang}.png"))
+            plugin.hub.hide()
+            plugin.editor.hide()
             project = QgsProject.instance()
             load = runpy.run_path(str(root / "qgis/import_survey_points.py"))["load_survey_points"]
             layer = load(root / "examples/survey_points.csv", 32635)
@@ -84,6 +98,11 @@ def probe():
             assert utils.unloadPlugin("survey_tools")
             assert not registry.algorithmById(algorithm_id)
             assert not registry.algorithmById("surveytools:workflow")
+            assert not registry.algorithmById("surveytools:atlas")
+            assert utils.loadPlugin("survey_tools") and utils.startPlugin("survey_tools")
+            assert registry.algorithmById("surveytools:atlas")
+            assert utils.unloadPlugin("survey_tools")
+            print("Reloaded package and removed provider",file=log)
             print("Unloaded plugin. PASSED", file=log)
         except BaseException:
             traceback.print_exc(file=log)
