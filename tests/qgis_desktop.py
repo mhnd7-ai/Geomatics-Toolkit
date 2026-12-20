@@ -39,6 +39,12 @@ def probe():
             plugin.navigator.trigger()
             plugin.automation.trigger()
             plugin.editor.builder.template(4)
+            from survey_tools.wizard import ProjectWizard
+            wizard=ProjectWizard(plugin.editor)
+            wizard.show()
+            QApplication.processEvents()
+            assert wizard.grab().save(str(evidence / "wizard.png"))
+            wizard.close()
             for n,lang in enumerate(("en","ar")):
                 plugin.hub.lang.setCurrentIndex(1-n)
                 plugin.editor.language.setCurrentIndex(n)
@@ -111,6 +117,7 @@ def probe():
             )
             assert result.wasSuccessful()
             runpy.run_path(str(root / "tests/qgis_kit.py"))["verify"](root, log)
+            runpy.run_path(str(root / "tests/qgis_kit.py"))["verify_3d"](root,log)
             assert utils.unloadPlugin("survey_tools")
             assert not registry.algorithmById(algorithm_id)
             assert not registry.algorithmById("surveytools:workflow")

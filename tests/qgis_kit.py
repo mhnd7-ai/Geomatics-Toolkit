@@ -119,3 +119,100 @@ def verify(root, log):
             )
         finally:
             project.clear()
+
+
+def verify_3d(root, log):
+    """Unpack the new kit away from the source tree and run delivered JSON."""
+    import json
+    import hashlib
+    from qgis.core import QgsProcessingException
+    from time import perf_counter
+
+    project = QgsProject.instance()
+
+    def snapshot(lab):
+        return {
+            p.name: hashlib.sha256(p.read_bytes()).digest()
+            for p in lab.iterdir()
+            if p.is_file()
+        }
+
+    with TemporaryDirectory() as tmp:
+        home = Path(tmp) / "download"
+        with ZipFile(root / "dist/Geomatics-QGIS-Phase3D-Testing-Kit.zip") as z:
+            assert (
+                z.read("01-Plugin/survey_tools-1.8.0.zip")
+                == (root / "dist/survey_tools-1.8.0.zip").read_bytes()
+            )
+            z.extractall(home)
+        moved = home.rename(Path(tmp) / "تجربة المشروع")
+        lab = moved / "05-Full-Workflow-Presets"
+        before = snapshot(lab)
+        try:
+            assert project.read(str(moved / "03-QGIS-Project/SurveyLab.qgz"))
+            assert len(project.mapLayers()) == 7 and all(
+                layer.isValid() for layer in project.mapLayers().values()
+            )
+            for name in ("A", "B", "C", "D", "safe", "preview", "inspect", "invalid"):
+                source = (
+                    lab
+                    if name in "ABCD"
+                    else moved
+                    / (
+                        "06-Cleaning-Examples"
+                        if name in ("safe", "preview")
+                        else "07-Validation-Examples"
+                    )
+                )
+                out = moved / name
+                out.mkdir()
+                t = perf_counter()
+                try:
+                    processing.run(
+                        "surveytools:workflow",
+                        dict(WORKFLOW=str(source / (name + ".json")), OUTPUT=str(out)),
+                    )
+                    assert name != "invalid"
+                except QgsProcessingException:
+                    if name != "invalid":
+                        raise
+                    assert (
+                        "invalid_geometry" in (out / "review/report.json").read_text()
+                    )
+                if name in "ABCD":
+                    data = json.loads(
+                        (out / "10_summary.json").read_text(encoding="utf8")
+                    )
+                    assert data["status"] == "success"
+                    assert (
+                        data["operations"]
+                        == json.loads(
+                            (moved / f"12-Expected-Results/{name}.json").read_text(
+                                encoding="utf8"
+                            )
+                        )["operations"]
+                    )
+                if name == "B":
+                    assert [
+                        int(r["services"]) for r in rows(out / "06_atlas/pages.csv")
+                    ] == [2, 0, 1, 1]
+                if name == "C":
+                    assert len(rows(out / "04_corners/report.csv")) == 5
+                if name == "D":
+                    assert [
+                        r["status"] for r in rows(out / "07_comparison/report.csv")
+                    ] == ["within", "review", "missing", "new"]
+                if name in ("preview", "safe", "inspect"):
+                    summary = json.loads(
+                        (out / "review/report.json").read_text(encoding="utf8")
+                    )["summary"]
+                    assert summary["records"] == 5 and summary["counts"][
+                        "applied"
+                    ] == int(name == "safe")
+                print(
+                    f"Phase 3D relocated {name} expectations PASSED {perf_counter() - t:.3f}s",
+                    file=log,
+                )
+            assert snapshot(lab) == before
+        finally:
+            project.clear()
