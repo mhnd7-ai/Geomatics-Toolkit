@@ -1,0 +1,10 @@
+Ran 69 tests in 1.424s
+OK
+xyz: 100000 rows, 0.908 s, 2088895 bytes
+control: 100000 rows, 0.816 s, 2677790 bytes
+GGA: 150000 rows, 1.052 s, {'rtk_fixed': 50000, 'rtk_float': 50000, 'no_fix': 50000}
+Ran 1 test in 0.114s
+OK
+Ran 50 tests in 2.554s
+OK
+1 8 0 50

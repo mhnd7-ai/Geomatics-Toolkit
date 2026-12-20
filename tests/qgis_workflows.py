@@ -92,6 +92,30 @@ class DialogTests(unittest.TestCase):
         self.iface.canvas.deleteLater()
         self.iface.window.deleteLater()
 
+    def test_clean_policy(self):
+        from survey_tools.quality import review
+        from survey_tools.automation import Host
+        from qgis.core import QgsProcessingContext, QgsProcessingFeedback
+        layer=QgsVectorLayer("PointZ?crs=EPSG:32635&field=id:string&field=value:string","qa","memory")
+        for x,k,v in [(0,"001","  Cairo "), (0,"001",""),(.123,"002","123.00")]:
+            f=QgsFeature(layer.fields())
+            f.setAttributes([k,v])
+            f.setGeometry(QgsGeometry.fromWkt(f"POINT Z ({x} 0 -2)"))
+            layer.dataProvider().addFeature(f)
+        host=Host(QgsProcessingContext(),QgsProcessingFeedback())
+        for mode in ("preview","safe","advanced"):
+            folder=self.directory/mode
+            output,c=review(host,layer,folder,dict(mode=mode,near=1,approved=True,precision=1,transform="upper"),lambda:None)
+            self.assertEqual(c["input"],3)
+            self.assertEqual(c["Error"],2)
+            self.assertEqual((folder/"cleaned.gpkg").exists(),mode!="preview")
+            items=list(output["layer"].getFeatures())
+            self.assertEqual(items[0]["value"],dict(preview="  Cairo ",safe="Cairo",advanced="CAIRO")[mode])
+            self.assertEqual(items[2].geometry().constGet().z(),-2)
+            self.assertEqual(items[0]["id"],"001")
+        self.assertEqual(next(layer.getFeatures())["value"],"  Cairo ")
+        with self.assertRaises(ValueError):review(host,layer,folder,dict(mode="advanced"),lambda:None)
+
     def automation_provider(self):
         from survey_tools.service_workflow import SurveyProvider
         registry = QgsApplication.processingRegistry()

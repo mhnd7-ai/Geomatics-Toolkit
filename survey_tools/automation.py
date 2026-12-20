@@ -205,11 +205,14 @@ class Host:
     def registry(self):
         from .atlas import atlas
         from .reports import REPORTS
+        from .quality import review
+        from functools import partial
 
         layer = ("layer",)
         return {
             **OPERATIONS,
             **REPORTS,
+            "clean": Operation(partial(review,self),dict(layer="layer",destination="directory",options="quality_options"),layer),
             "atlas": Operation(
                 atlas,
                 dict(

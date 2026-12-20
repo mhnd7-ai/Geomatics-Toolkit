@@ -209,6 +209,9 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
             and not set(value).intersection("|\0\r\n"),
             "Expected a field, layer or datum name",
         )
+    elif kind == "quality_options":
+        from .rules import policy
+        return policy(value)
     elif kind.endswith("_report_options"):
         choices = {
             "layer_report_options": (

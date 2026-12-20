@@ -13,6 +13,7 @@ from .traverse import adjust_traverse
 from .workflow import Operation
 
 TITLES = {
+    "issues": ("Data review", "مراجعة البيانات"),
     "quality": ("Survey data quality", "جودة بيانات المسح"),
     "coordinates": ("Point coordinates", "إحداثيات النقاط"),
     "comparison": ("Repeat survey comparison", "مقارنة الرصد المتكرر"),
@@ -24,6 +25,7 @@ TITLES = {
     "workflow": ("Workflow execution", "تنفيذ سير العمل"),
 }
 HEADERS = {
+    "issues": "fid severity category field original proposed reason",
     "quality": "warning",
     "coordinates": "id x y z",
     "comparison": "id status dE_m dN_m dZ_m shift_m",
@@ -48,7 +50,7 @@ def safe_cell(value):
     return value
 
 
-def document(kind, records, destination, options, check, **context):
+def document(kind, records, destination, options, check, *, finish=None, **context):
     rtl = options.get("language") == "ar"
     title = TITLES[kind][rtl]
     fields = HEADERS[kind].split()
@@ -229,6 +231,8 @@ def document(kind, records, destination, options, check, **context):
                 buffer.append(row)
                 if len(buffer) == 25:
                     flush()
+        if finish:
+            counts.update(finish(folder))
         if buffer:
             flush()
         flush()
