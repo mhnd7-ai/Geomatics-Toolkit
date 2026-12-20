@@ -7,3 +7,4 @@ The ten original requirements were supplied during verification. Earlier baselin
 3. DONE. Three matched rounds per size and three supplementary pre-3B 2M controls. See performance.md. Mixed results. No speedup claimed.
 4. DONE. Analytic controls for UTM 35N, negative Z, resection, Bowditch corrections, DEM and independent rectangle counts, rates, extents and density passed.
 5. DONE for automated cases. 48 PyQGIS checks including all 19 tools, five saved templates, batch, nine report types, page counts and rendered school-marker checks on four atlas maps.
+6. DONE for Qt/Linux scope. Native Night Mapping and light theme captured at 1.5 device ratio. Tested RTL/LTR, Ctrl+F, Tab, Enter and accessible labels. Scroll editor settings to keep cancel reachable at 860×580. Windows display and screen-reader testing pending.

@@ -201,6 +201,9 @@ class Home(QDialog):
         self.query.setPlaceholderText(
             self.t("Search tools    Ctrl+F", "ابحث في الأدوات    Ctrl+F")
         )
+        self.nav.setAccessibleName(self.t("Categories", "الأقسام"))
+        self.list.setAccessibleName(self.t("Tool list", "قائمة الأدوات"))
+        self.lang.setAccessibleName(self.t("Language", "اللغة"))
         self.query.setAccessibleName(self.query.placeholderText())
         self.opt.setText(
             self.t(

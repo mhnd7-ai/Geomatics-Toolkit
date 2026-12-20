@@ -267,6 +267,47 @@ class DialogTests(unittest.TestCase):
         spatial(self.layer,target,dict(type="coordinates",logo=logo),lambda:None)
         self.assertTrue((target/"report.pdf").exists())
 
+    def test_keyboard_accessibility(self):
+        from survey_tools.workflow_dialog import WorkflowDialog
+        from survey_tools.home import Home
+        from survey_tools.plugin import SurveyTools
+        hub = Home(SurveyTools(self.iface))
+        editor = WorkflowDialog(None)
+        for window in (hub, editor):
+            self.addCleanup(window.deleteLater)
+        hub.show()
+        hub.activateWindow()
+        QApplication.processEvents()
+        hub.nav.setFocus()
+        QTest.keyClick(hub.nav, Qt.Key_F, Qt.ControlModifier)
+        self.assertTrue(hub.query.hasFocus())
+        QTest.keyClicks(hub.query, "CSV")
+        self.assertEqual(hub.list.count(), 2)
+        QTest.keyClick(hub.query, Qt.Key_Tab)
+        self.assertTrue(hub.list.hasFocus())
+        editor.show()
+        editor.activateWindow()
+        QApplication.processEvents()
+        for n, direction in enumerate([Qt.LeftToRight, Qt.RightToLeft]):
+            hub.lang.setCurrentIndex(1 - n)
+            editor.language.setCurrentIndex(n)
+            self.assertEqual(editor.layoutDirection(), direction)
+            self.assertEqual(hub.layoutDirection(), direction)
+            builder = editor.builder
+            for widget in (hub.lang, hub.nav, hub.list, editor.bar, builder.canvas,
+                           builder.library, builder.search, editor.editor):
+                self.assertTrue(widget.accessibleName())
+            for button, label, _ in builder.controls:
+                if label in ("↑", "↓", "−", "+"):
+                    self.assertTrue(button.accessibleName())
+            builder.library.setFocus()
+            builder.library.setCurrentRow(0)
+            with patch.object(builder, "configure") as edit:
+                QTest.keyClick(builder.library, Qt.Key_Return)
+                edit.assert_called_once()
+        hub.hide()
+        editor.hide()
+
     def test_home(self):
         from survey_tools.home import KEY,Home,load,remember
         from survey_tools.plugin import SurveyTools

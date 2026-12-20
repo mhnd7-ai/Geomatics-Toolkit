@@ -17,6 +17,7 @@ from qgis.PyQt.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QPlainTextEdit,
+    QScrollArea,
     QProgressBar,
     QPushButton,
     QVBoxLayout,
@@ -54,7 +55,11 @@ class WorkflowDialog(QDialog):
         self.language.addItems(["English", "العربية"])
         layout.addWidget(self.language)
         self.settings = QWidget()
-        layout.addWidget(self.settings)
+        self.scroll = QScrollArea()
+        self.scroll.setWidgetResizable(True)
+        self.scroll.setFrameShape(QScrollArea.NoFrame)
+        self.scroll.setWidget(self.settings)
+        layout.addWidget(self.scroll, 1)
         form = QVBoxLayout(self.settings)
         for group in (
             [
@@ -136,6 +141,9 @@ class WorkflowDialog(QDialog):
         self.keep.setText(self.t("Continue after a file fails", "متابعة بعد فشل ملف"))
         self.run.setText(self.t("Run saved workflow", "تشغيل الملف المحفوظ"))
         self.cancel.setText(self.t("Cancel", "إلغاء"))
+        self.language.setAccessibleName(self.t("Language", "اللغة"))
+        self.editor.setAccessibleName(self.t("Workflow JSON", "ملف سير العمل"))
+        self.bar.setAccessibleName(self.t("Workflow progress", "تقدم سير العمل"))
         self.builder.translate()
         self.tabs.setTabText(0, self.t("Visual builder", "الباني المرئي"))
         self.tabs.setTabText(1, self.t("Advanced JSON", "تحرير JSON"))
