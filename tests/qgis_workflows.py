@@ -51,15 +51,22 @@ class DialogTests(unittest.TestCase):
     def setUpClass(cls):
         if QgsApplication.instance() is not None:
             return
-        cls.app = QgsApplication([], False)
-        cls.app.setPrefixPath("/usr", True)
+        import atexit
+        QApplication.setAttribute(Qt.AA_ShareOpenGLContexts, True)
+        QgsApplication.setPrefixPath("/usr", True)
+        cls.app = QgsApplication([b"survey-tools-tests"], True)
+        atexit.register(cls.app.exitQgis)
         cls.app.initQgis()
         Processing.initialize()
 
     @classmethod
     def tearDownClass(cls):
         from qgis.PyQt.QtCore import QEvent
-        QApplication.sendPostedEvents(None,QEvent.DeferredDelete)
+        import gc
+        # Destroy test canvases and Python reference cycles before the registry.
+        if hasattr(cls, "app"):
+            gc.collect()
+            QApplication.sendPostedEvents(None, QEvent.DeferredDelete)
 
     def setUp(self):
         self.project = QgsProject.instance()
@@ -163,6 +170,58 @@ class DialogTests(unittest.TestCase):
         b.filter("measure")
         b.zoom(1.2)
         b.fit()
+
+    def test_menu_lifecycle(self):
+        from survey_tools import classFactory
+        from unittest.mock import Mock
+        self.iface.addPluginToMenu=Mock()
+        self.iface.removePluginMenu=Mock()
+        plugin=classFactory(self.iface)
+        registry=QgsApplication.processingRegistry()
+        existing=registry.providerById("surveytools")
+        if existing:
+            # The packaged Desktop run already owns the live provider.
+            plugin.initProcessing=lambda:None
+        plugin.initGui()
+        self.assertEqual(self.iface.addPluginToMenu.call_count,3)
+        plugin.navigator.trigger()
+        plugin.automation.trigger()
+        self.assertTrue(plugin.hub.isVisible())
+        self.assertTrue(plugin.editor.isVisible())
+        with patch("survey_tools.plugin.SurveyDialog.exec_",return_value=0):
+            plugin.action.trigger()
+        plugin.unload()
+        self.assertEqual(self.iface.removePluginMenu.call_count,3)
+        self.assertEqual(bool(registry.providerById("surveytools")),bool(existing))
+
+    def test_document_recovery(self):
+        from survey_tools.pages import collection
+        from survey_tools.reports import spatial,safe_cell
+        from survey_tools.atlas import extent_for
+        from survey_tools.publication import publish
+        self.assertEqual(safe_cell(" =SUM(A1)"),"' =SUM(A1)")
+        extent=QgsRectangle(0,0,1000,1000)
+        with self.assertRaises(ValueError):
+            extent_for(extent,10,100)
+        self.assertAlmostEqual(extent_for(extent,10,10000).width(),1800)
+        target=self.directory/"نتائج"
+        def interrupted(source,path,check):
+            if path.name=="b":
+                raise PermissionError()
+            publish(source,path,check)
+        with patch("survey_tools.pages.publish",interrupted), self.assertRaises(PermissionError):
+            with collection(target,lambda:None) as folder:
+                for name in ("a","b"):
+                    (folder/name).write_text("test")
+        self.assertFalse(target.exists())
+        with self.assertRaises(ValueError):
+            spatial(self.layer,target,dict(type="distance"),lambda:None)
+        with self.assertRaises(ValueError):
+            spatial(self.layer,target,dict(type="coordinates",logo=target),lambda:None)
+        self.assertFalse(target.exists())
+        logo=Path(sys.modules["survey_tools"].__file__).parent/"icon.png"
+        spatial(self.layer,target,dict(type="coordinates",logo=logo),lambda:None)
+        self.assertTrue((target/"report.pdf").exists())
 
     def test_home(self):
         from survey_tools.home import KEY,Home,load,remember
@@ -324,6 +383,7 @@ class DialogTests(unittest.TestCase):
         self.assertAlmostEqual(float(rows[0]["ymax"])-float(rows[0]["ymin"]),1200)
         source = ROOT / "examples/neighborhood_services.gpkg"
         a,b = [QgsVectorLayer(f"{source}|layername={n}",n,"ogr") for n in ("neighborhoods","schools")]
+        self.project.addMapLayers([a,b],False)
         def stop():
             raise Cancelled()
         with self.assertRaises(Cancelled):
@@ -498,6 +558,7 @@ class DialogTests(unittest.TestCase):
         path = self.directory / "نتائج.gpkg"
         self.assertEqual(self.run_services(areas, points, path)["OUTPUT"], str(path))
         saved = QgsVectorLayer(str(path), "saved", "ogr")
+        self.project.addMapLayer(saved,False)
         self.assertTrue(saved.isValid())
         self.assertEqual(saved.crs(), areas.crs())
         expected = {f["district"]: f for f in manual.getFeatures()}
@@ -534,6 +595,7 @@ class DialogTests(unittest.TestCase):
             self.run_services(areas, points, path)
         self.assertEqual(path.read_bytes(), data)
         saved = QgsVectorLayer(str(path), "saved", "ogr")
+        self.project.addMapLayer(saved,False)
         self.assertEqual({f.geometry().boundingBox().xMinimum(): f["needs_review"]
                           for f in saved.getFeatures()}, {0: 1, 1: 1, 3: 0})
         self.assertNotIn("needs_review", areas.fields().names())
@@ -547,6 +609,7 @@ class DialogTests(unittest.TestCase):
         another = self.directory / "overlap.gpkg"
         self.run_services(areas, points, another)
         second = QgsVectorLayer(str(another), "second", "ogr")
+        self.project.addMapLayer(second,False)
         self.assertEqual({f.geometry().boundingBox().xMinimum(): f["needs_review"]
                           for f in second.getFeatures()}, {0: 1, 0.25: 1, 1: 0, 3: 0})
         points.setCrs(QgsCoordinateReferenceSystem())

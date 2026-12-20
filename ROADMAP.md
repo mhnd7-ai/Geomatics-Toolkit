@@ -29,11 +29,12 @@ This plan covers workflow automation. See the [community roadmap](docs/community
 - [x] Invalid configuration creates no output. A failed or cancelled run leaves no partial report and preserves pre-existing files.
 - [x] Tests exercise cancellation, a failing step and skipped dependents. Report the commands and CI results in the PR.
 
-## 3. QGIS integration — in review
+## 3. QGIS integration — Phase 3B in review
 
 - Released in [#36](https://github.com/mhnd7-ai/Geomatics-Toolkit/pull/36): neighborhood analysis, boundary flags and GeoPackage output.
-- Candidate 1.6.0: shared registry, [bilingual JSON editor, batch workflows and background tasks](docs/batch.md). See [QA](docs/qa/phase3/README.md).
-- Open: laptop acceptance, Atlas and long-duration reliability checks.
+- Phase 3A merged via #37, candidate 1.6.0: shared registry, [bilingual JSON editor, batch workflows and background tasks](docs/batch.md). See [QA](docs/qa/phase3/README.md).
+- [Phase 3B experimental 1.7.0](docs/phase3b.md) adds a visual editor, atlas, nine report types, Home, memory and reliability improvements. [QA results](docs/qa/phase3b/README.md).
+- Open items include physical laptop acceptance, custom layout and styling verification, sustained memory testing and manual release review.
 
 Original acceptance goals follow.
 

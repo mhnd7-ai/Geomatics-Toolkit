@@ -1,4 +1,4 @@
-Loaded package from /tmp/b17/profile/profiles/default/python/plugins/survey_tools/__init__.py
+Loaded package from /tmp/b17/finalprofile/profiles/default/python/plugins/survey_tools/__init__.py
 Plugin menu action opened modal dialog
 Imported 3 PointZ features; rejected geographic and foot-based CRS
 Native countpointsinpolygon: 1 of 3 inside
@@ -13,6 +13,7 @@ test_builder_templates (<run_path>.DialogTests.test_builder_templates) ... ok
 test_chainage_and_offset (<run_path>.DialogTests.test_chainage_and_offset) ... ok
 test_corner_schedule (<run_path>.DialogTests.test_corner_schedule) ... ok
 test_dem_comparison (<run_path>.DialogTests.test_dem_comparison) ... ok
+test_document_recovery (<run_path>.DialogTests.test_document_recovery) ... ok
 test_duplicate_check_in_both_languages (<run_path>.DialogTests.test_duplicate_check_in_both_languages) ... ok
 test_editor_cancellation (<run_path>.DialogTests.test_editor_cancellation) ... ok
 test_export_points (<run_path>.DialogTests.test_export_points) ... ok
@@ -29,6 +30,7 @@ test_json_services (<run_path>.DialogTests.test_json_services) ... ok
 test_large_point_loader (<run_path>.DialogTests.test_large_point_loader) ... ok
 test_map_pdf (<run_path>.DialogTests.test_map_pdf) ... ok
 test_measurements (<run_path>.DialogTests.test_measurements) ... ok
+test_menu_lifecycle (<run_path>.DialogTests.test_menu_lifecycle) ... ok
 test_neighborhood_services (<run_path>.DialogTests.test_neighborhood_services) ... ok
 test_null_id_export (<run_path>.DialogTests.test_null_id_export) ... ok
 test_population_reference_and_invalid_counts (<run_path>.DialogTests.test_population_reference_and_invalid_counts) ... ok
@@ -47,7 +49,7 @@ test_traverse_dialog (<run_path>.DialogTests.test_traverse_dialog) ... ok
 test_worked_resection (<run_path>.DialogTests.test_worked_resection) ... ok
 
 ----------------------------------------------------------------------
-Ran 41 tests in 2.633s
+Ran 43 tests in 3.048s
 
 OK
 Reloaded package and removed provider

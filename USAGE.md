@@ -1,5 +1,7 @@
 # Geomatics Toolkit
 
+[QGIS 1.7.0 experimental guide | تشغيل الباني والأطلس والتقارير](docs/phase3b.md) · [اختبار لابتوب ويندوز](docs/qa/phase3b/laptop-ar.md)
+
 AI-assisted educational tools for geomatics students.
 
 ## Survey point CSV
