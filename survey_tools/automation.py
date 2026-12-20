@@ -212,6 +212,8 @@ class Host:
         return {
             **OPERATIONS,
             **REPORTS,
+            "inspect_data": Operation(partial(review,self,gate=True),dict(layer="layer",destination="directory",options="quality_options"),layer),
+            "inspect_coverage": Operation(partial(review,self,gate=True),dict(layer="layer",areas="layer",destination="directory",options="quality_options"),layer),
             "clean": Operation(partial(review,self),dict(layer="layer",destination="directory",options="quality_options"),layer),
             "atlas": Operation(
                 atlas,

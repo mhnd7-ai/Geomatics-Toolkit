@@ -20,6 +20,10 @@ from time import perf_counter
 from .repeat_survey import compare_points, write_report
 
 
+class UnsafeData(ValueError):
+    """Stop even independent exports after a quality gate fails."""
+
+
 class Cancelled(Exception):
     """Cooperative stop requested before publishing an output."""
 
@@ -477,6 +481,8 @@ def execute(steps, cancelled, progress=lambda index, name: None, poll=lambda: Fa
                 continue
             # Host and parser exceptions may contain paths, IDs or coordinates.
             result.status = "failed"
+            if isinstance(exc, UnsafeData):
+                stopped = True
             result.error = (
                 "Output already exists"
                 if isinstance(exc, FileExistsError)

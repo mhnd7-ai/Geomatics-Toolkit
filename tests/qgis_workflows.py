@@ -116,6 +116,22 @@ class DialogTests(unittest.TestCase):
         self.assertEqual(next(layer.getFeatures())["value"],"  Cairo ")
         with self.assertRaises(ValueError):review(host,layer,folder,dict(mode="advanced"),lambda:None)
 
+    def test_inspection_gate(self):
+        from survey_tools.quality import review
+        from survey_tools.automation import Host
+        from survey_tools.workflow import UnsafeData
+        from qgis.core import QgsProcessingContext, QgsProcessingFeedback
+        host=Host(QgsProcessingContext(),QgsProcessingFeedback())
+        zones=QgsVectorLayer("Polygon?crs=EPSG:4326","zones","memory")
+        f=QgsFeature()
+        f.setGeometry(QgsGeometry.fromWkt("POLYGON((0 0,0 1,1 1,1 0,0 0))"))
+        zones.dataProvider().addFeature(f)
+        with self.assertRaises(UnsafeData):
+            review(host,self.layer,self.directory/"gate",dict(stop="errors",units="m",geometry="point",bounds=[0,0,1,1],vertical="local"),lambda:None,areas=zones,gate=True)
+        report=json.loads((self.directory/"gate/report.json").read_text())
+        self.assertTrue({"unassigned","crs","missing_z"}<={r["category"] for r in report["rows"]})
+        self.assertTrue((self.directory/"gate/issues.gpkg").exists())
+
     def automation_provider(self):
         from survey_tools.service_workflow import SurveyProvider
         registry = QgsApplication.processingRegistry()

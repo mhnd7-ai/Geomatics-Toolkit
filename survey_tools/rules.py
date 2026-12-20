@@ -5,7 +5,7 @@ import math
 
 def policy(o):
     if not isinstance(o, dict) or o.keys() - set(
-        "mode approved repair precision numeric required id transform replacements near language".split()
+        "mode approved repair precision numeric required id transform replacements near language ranges formats population count bounds vertical z_range geometry single overlaps expected_crs units stop vertical_tolerance maps".split()
     ):
         raise ValueError("Unknown quality option")
     if o.get("mode", "preview") not in ("preview", "safe", "advanced") or o.get(
@@ -40,4 +40,34 @@ def policy(o):
         raise ValueError("Invalid replacement table")
     if o.get("mode") == "advanced" and not o.get("approved"):
         raise ValueError("Advanced mode needs approved=true")
+    if (
+        o.get("stop", "critical") not in ("critical", "errors", "approved")
+        or o.get("stop") == "approved"
+        and not o.get("approved")
+    ):
+        raise ValueError("Invalid stop policy")
+    for name in ("bounds", "z_range"):
+        if name in o and (
+            not isinstance(o[name], list)
+            or len(o[name]) != (4 if name == "bounds" else 2)
+            or not all(type(v) in (float, int) and math.isfinite(v) for v in o[name])
+        ):
+            raise ValueError("Invalid bounds")
+    if not isinstance(o.get("ranges", {}), dict) or not isinstance(
+        o.get("formats", {}), dict
+    ):
+        raise ValueError("Invalid field rules")
+    for limits in o.get("ranges", {}).values():
+        if (
+            not isinstance(limits, list)
+            or len(limits) != 2
+            or not all(type(v) in (int, float) and math.isfinite(v) for v in limits)
+            or limits[0] > limits[1]
+        ):
+            raise ValueError("Invalid limits")
+    if any(
+        v not in ("integer", "text", "digits", "number")
+        for v in o.get("formats", {}).values()
+    ):
+        raise ValueError("Invalid format")
     return o
