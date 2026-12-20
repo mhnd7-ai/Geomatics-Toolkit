@@ -1,18 +1,18 @@
 dist/survey_tools-1.7.1.zip
 
 ----------------------------------------------------------------------
-Ran 68 tests in 1.689s
+Ran 69 tests in 1.629s
 
 OK
 
 ----------------------------------------------------------------------
-Ran 50 tests in 2.576s
+Ran 50 tests in 2.965s
 
 OK
-Cancellation to event loop return (ms) 4.19
-xyz: 100000 rows, 0.795 s, 2088895 bytes
-control: 100000 rows, 0.773 s, 2677790 bytes
-GGA: 150000 rows, 1.048 s, {'rtk_fixed': 50000, 'rtk_float': 50000, 'no_fix': 50000}
+Cancellation to event loop return (ms) 3.34
+xyz: 100000 rows, 0.790 s, 2088895 bytes
+control: 100000 rows, 0.761 s, 2677790 bytes
+GGA: 150000 rows, 1.066 s, {'rtk_fixed': 50000, 'rtk_float': 50000, 'no_fix': 50000}
 [main]	INFO	profile include tests: None
 [main]	INFO	profile exclude tests: None
 [main]	INFO	cli include tests: None

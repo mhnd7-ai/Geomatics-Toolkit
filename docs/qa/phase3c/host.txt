@@ -69,7 +69,7 @@ test_worked_resection (__main__.DialogTests.test_worked_resection) ... This plug
 ok
 
 ----------------------------------------------------------------------
-Ran 50 tests in 2.576s
+Ran 50 tests in 2.965s
 
 OK
-Cancellation to event loop return (ms) 4.19
+Cancellation to event loop return (ms) 3.34

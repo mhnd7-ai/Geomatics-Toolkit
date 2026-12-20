@@ -56,6 +56,7 @@ test_distance (test_surveying.SurveyTests.test_distance) ... ok
 test_forward (test_surveying.SurveyTests.test_forward) ... ok
 test_angle_correction_and_direction (test_traverse.TraverseTests.test_angle_correction_and_direction) ... ok
 test_bad_observations (test_traverse.TraverseTests.test_bad_observations) ... ok
+test_distribution (test_windows_kit.WindowsKit.test_distribution) ... ok
 test_both_limits_inclusive (test_workflow.WorkflowTests.test_both_limits_inclusive) ... ok
 test_cancellation (test_workflow.WorkflowTests.test_cancellation) ... ok
 test_cli_status (test_workflow.WorkflowTests.test_cli_status) ... ok
@@ -68,6 +69,6 @@ test_round_trip_and_cli (test_workflow.WorkflowTests.test_round_trip_and_cli) ..
 test_unordered_replay (test_workflow.WorkflowTests.test_unordered_replay) ... ok
 
 ----------------------------------------------------------------------
-Ran 68 tests in 1.689s
+Ran 69 tests in 1.629s
 
 OK

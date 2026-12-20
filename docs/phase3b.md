@@ -1,6 +1,6 @@
-# Survey Tools 1.7.0 experimental guide | دليل النسخة التجريبية
+# Survey Tools 1.7.1 experimental guide | دليل النسخة التجريبية
 
-Use a fresh QGIS 3.40+ 3.x profile with Processing enabled. Download the [plugin](../dist/survey_tools-1.7.0.zip) and verify the [SHA-256](qa/phase3b/SHA256SUMS.txt). Keep the ZIP compressed and install from Plugins → Manage and Install Plugins → Install from ZIP. Make a separate writable copy of [examples](../examples) preserving names. Never use original field data for acceptance tests.
+Use a fresh QGIS 3.40+ 3.x profile with Processing enabled. Download the [plugin](../dist/survey_tools-1.7.1.zip) and verify the [SHA-256](qa/phase3c/SHA256SUMS.txt). Keep the ZIP compressed and install from Plugins → Manage and Install Plugins → Install from ZIP. Make a separate writable copy of [examples](../examples) preserving names. Never use original field data for acceptance tests.
 
 ## Home and builder
 

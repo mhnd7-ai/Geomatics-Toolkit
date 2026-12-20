@@ -14,8 +14,9 @@ survey_tools/publication.py         30      2    93%   12-13
 survey_tools/repeat_survey.py       45      1    98%   33
 survey_tools/resection.py           39      2    95%   45, 51
 survey_tools/survey_records.py      68      5    93%   37, 39, 48, 62, 64
+survey_tools/templates.py            1      0   100%
 survey_tools/traverse.py            41      2    95%   8, 25
 survey_tools/workflow.py           264      7    97%   65, 345, 397, 472-474, 510
 surveying.py                        18      2    89%   14, 22
 --------------------------------------------------------------
-TOTAL                              914     91    90%
+TOTAL                              915     91    90%

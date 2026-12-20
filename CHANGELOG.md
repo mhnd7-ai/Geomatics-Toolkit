@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.1 experimental candidate — unpublished
+
+- Protect workflow-report.json during planning and reject invalid geographic longitude.
+- Reset progress on rejected runs, handle task destruction and keep controls accessible on small screens.
+- Request geometry without unused attributes during validation. [Timings vary by workload](docs/qa/phase3c/performance.md).
+- [Windows testing lab and verification evidence](docs/qa/phase3c/README.md). Pending manual acceptance. No AutoCAD version change.
+
 ## 1.7.0 experimental candidate — unpublished
 
 - Edit v1 workflows visually or in JSON. Use five starter workflows, Home and optional local history.
