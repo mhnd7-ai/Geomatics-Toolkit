@@ -1,5 +1,7 @@
 # Geomatics Automation Engine
 
+
+See the [Phase 4A.1 stabilization evidence](docs/qa/phase4a1/README.md) before binding the 4B selector to the data engine.
 [QGIS 1.8.1 stabilization](docs/qa/v1.8.1/README.md) is experimental. Windows acceptance and maintainer approval remain open. That baseline predates the [global atlas roadmap](docs/phase4/roadmap.md).
 
 دُمج محرك المقارنة في [طلب الدمج 35](https://github.com/mhnd7-ai/Geomatics-Toolkit/pull/35). اتنشر تحليل خدمات الأحياء في 1.5.0. التكامل مع المحرك وتشغيل الدفعات قيد المراجعة.

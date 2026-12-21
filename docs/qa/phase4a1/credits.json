@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "name": "OpenStreetMap",
+      "dataset": "Geofabrik extract",
+      "version": "4e1ed60d90b8551ccb7041ecb65a91a49e00b4a2a09b071716e36a8ce77e1590",
+      "url": "https://download.geofabrik.de/africa/egypt/egypt-latest.osm.pbf",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors https://www.openstreetmap.org/copyright via Geofabrik",
+      "retrieved": "2026-12-21T06:45:20.850837+00:00",
+      "published": null,
+      "coverage": "egypt",
+      "operation": "osm",
+      "conditions": "Review provider terms before redistribution"
+    },
+    {
+      "name": "HDX",
+      "dataset": "Egypt COD-AB",
+      "version": "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+      "url": "https://data.humdata.org/dataset/b90d81ba-7c7a-4283-9899-827480d80a79/resource/ed434b8a-450b-4bbe-b604-c731ca82a0d7/download/egy_admin_boundaries.geojson.zip",
+      "license_url": "https://data.humdata.org/dataset/cod-ab-egy",
+      "license": "CC BY-IGO",
+      "attribution": "CAPMAS / OCHA via HDX",
+      "retrieved": "2026-12-21T06:48:26.050443+00:00",
+      "published": null,
+      "coverage": "EGY",
+      "operation": "boundary",
+      "conditions": "Review provider terms before redistribution"
+    }
+  ],
+  "warnings": [
+    "Mixed licences. Resolve compatibility and any database share-alike obligations."
+  ],
+  "redistribution_cleared": false
+}

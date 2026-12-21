@@ -16,3 +16,5 @@ Source | Obligations and limits
 Local | Owner controls rights. Preserve notices including for derived datasets.
 
 No new PyPI runtime library. Host components include QGIS (GPL), GDAL and PROJ (permissive core licences with driver-specific terms). Python standard library follows PSF terms. Project source remains under its existing MIT terms. Confirm QGIS repository GPL compatibility, distribution notices and individual map credits before publication. Source metadata is a starting point. The legacy atlas renderer does not automatically place all licence notices on every page.
+
+Version 1.9.1 resolves source records from metadata.json next to data.gpkg after digest verification. Keep them together. Map reports and atlas bundles with recognized layers include separate credits.pdf and credits.json. Keep credits with exports. Check source terms including database share-alike and attribution before sharing derivatives. Mixed or missing licence details trigger warnings. A digest links files but does not authenticate a publisher. Review local metadata independently. No redistribution certification.

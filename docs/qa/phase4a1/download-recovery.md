@@ -1,0 +1,5 @@
+# Recovery contract
+
+Under the existing cache lock a hashed request key owns a partial and a separate atomic receipt. Persist the first chunk, each further 4 MiB and a cooperative stop. Require strong ETag, known total, matching saved digest, age within 48 hours, consistent Content-Range, size, ETag and Last-Modified. Verify the prefix and truncate uncommitted tail before append. A full 200 replaces the partial. Missing validators restart safely. Only complete format-checked bytes and matching metadata are usable. Workflow re-entry uses the same cache, with version-separated operation journals.
+
+[Tests](unit.txt) simulate HTTP 400/403/404/429/500/502/503/504, 416 restart, altered total or validators, malformed partial, disk exhaustion and disconnection. One real isolated subprocess exits at a controlled chunk boundary using a synthetic response. No physical crash or live range reliability implied. Public Overpass retries are suppressed. DNS, socket and native reads can delay cooperative cancellation.

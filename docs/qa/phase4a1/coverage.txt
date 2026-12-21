@@ -1,0 +1,32 @@
+Name                             Stmts   Miss  Cover   Missing
+--------------------------------------------------------------
+arcgis_pro/elevation_audit.py       30      1    97%   14
+autocad/build_marketplace.py        36      2    94%   66-67
+compare_surveys.py                  19     11    42%   15-25
+field_exchange.py                  122     13    89%   41, 53, 57, 60, 63, 69, 72-73, 75, 83, 87, 126, 133
+scripts/build_plugin.py             27      3    89%   31-33
+scripts/prepare_release.py          57     10    82%   22, 47, 62, 85-90, 94
+scripts/workflow.py                  5      1    80%   7
+survey_points.py                    33     26    21%   13-33, 37-46, 50
+survey_tools/__init__.py             3      2    33%   2-3
+survey_tools/batch.py              132     12    91%   30, 34, 111-121, 139-141, 214-216
+survey_tools/excel.py               87      3    97%   53, 69, 94
+survey_tools/geo_budget.py          88     51    42%   21, 44, 61-65, 70-147
+survey_tools/geo_catalog.py        195     14    93%   50, 179-190, 211, 273, 299, 317, 329, 358, 422, 424
+survey_tools/geo_credits.py         49     26    47%   26, 50-112
+survey_tools/geo_entities.py       253    180    29%   129-139, 143-280, 285-437
+survey_tools/geo_resume.py          89     21    76%   29, 54, 59, 70, 110-132
+survey_tools/geo_store.py          352     36    90%   116-119, 200, 203, 216, 288, 297-299, 311-313, 352, 399, 410, 426-433, 441, 456, 471, 506-508, 526-529, 538, 543
+survey_tools/presets.py            176     67    62%   12, 236, 245, 247, 249-251, 253, 269-276, 281-382, 404, 412, 415, 420
+survey_tools/publication.py         30      2    93%   12-13
+survey_tools/recovery.py           140     22    84%   14, 17-18, 36, 85, 104, 108, 126, 133-136, 145, 147, 183-189, 214, 218-221
+survey_tools/repeat_survey.py       45      1    98%   33
+survey_tools/resection.py           39      2    95%   45, 51
+survey_tools/rules.py               56      5    91%   17, 45, 48, 57, 109
+survey_tools/survey_records.py      73      5    93%   37, 39, 75, 91, 93
+survey_tools/templates.py            1      0   100%
+survey_tools/traverse.py            41      2    95%   8, 25
+survey_tools/workflow.py           294     21    93%   70, 224, 233, 235-236, 238-240, 394, 402-414, 470, 553-555, 564, 601
+surveying.py                        18      2    89%   14, 22
+--------------------------------------------------------------
+TOTAL                             2490    541    78%

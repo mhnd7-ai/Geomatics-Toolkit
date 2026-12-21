@@ -1,0 +1,1 @@
+services 80.601 {'total': 511, 'valid': 511, 'invalid': 0, 'empty': 0, 'duplicates': 0, 'duplicate_geometry': 0, 'repaired': 0, 'written': 511, 'missing': {}, 'crs_valid': True, 'extent': [29.518555962990064, 30.58271715, 30.143518508495454, 31.31345645]} [('hit', '4e1ed60d90b8551ccb7041ecb65a91a49e00b4a2a09b071716e36a8ce77e1590', '2026-12-21T06:45:20.850837+00:00')]
