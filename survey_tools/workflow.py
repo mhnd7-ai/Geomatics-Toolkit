@@ -7,6 +7,7 @@ from .survey_records import OutOfOrder
 import json
 import os
 from .publication import publish
+from .geo_store import GeoError
 import re
 import sys
 from collections import Counter
@@ -230,6 +231,9 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
         )
     elif kind == "diagnostic":
         _check(value in ("preview", "quarantine"), "Choose preview or quarantine")
+    elif kind == "geo_options":
+        from .geo_catalog import validate
+        validate(value)
     elif kind == "quality_options":
         from .rules import policy
 
@@ -342,7 +346,7 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
                 )
             else:
                 _check(type(setting) is bool, "Expected true or false")
-    elif kind in ("input", "csv", "gpkg", "destination", "package", "directory"):
+    elif kind in ("geo_file", "input", "csv", "gpkg", "destination", "package", "directory"):
         _check(
             isinstance(value, str)
             and value.strip()
@@ -370,7 +374,7 @@ def _parameter(kind, value, paths, earlier, destinations, crs_check):
                 _check(
                     path.resolve().is_relative_to(root), "Path outside workflow folder"
                 )
-        if kind != "directory" and (kind != "input" or value == "$input"):
+        if kind not in ("directory","geo_file") and (kind != "input" or value == "$input"):
             extension = ".gpkg" if kind in ("gpkg", "package") else ".csv"
             _check(path.suffix.lower() == extension, "Unexpected file format")
         if paths and not output:
@@ -567,6 +571,7 @@ def execute(
                 if isinstance(exc, OSError) and exc.errno == 28
                 else "File access or publication failed"
                 if isinstance(exc, OSError)
+                else str(exc) if isinstance(exc, GeoError)
                 else "Invalid survey data"
                 if isinstance(exc, ValueError)
                 else "Operation failed"

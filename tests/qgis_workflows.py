@@ -591,6 +591,178 @@ class DialogTests(unittest.TestCase):
         with ZipFile(dest/"report.xlsx") as z:
             self.assertEqual(z.read("xl/worksheets/sheet3.xml").count(b"<row>"),10001)
 
+    def test_atlas_data_processing(self):
+        import processing
+        from qgis.core import QgsProcessingException
+        from survey_tools.geo_algorithm import TITLES
+        self.automation_provider()
+        for key in TITLES:
+            self.assertTrue(QgsApplication.processingRegistry().algorithmById("surveytools:geo_"+key))
+        src=self.directory/"نقط.csv"
+        original="x,y,code,name\n29,31,001,مصر\n29,31,001,مصر\n30,31,002,\n"
+        src.write_text(original,encoding="utf8")
+        def execute(key,dest,options,**extra):
+            return processing.run("surveytools:geo_"+key,dict(OPTIONS=json.dumps(options),OUTPUT=str(self.directory/dest),**extra))
+        opts=dict(source_epsg=4326,required=["name"],target_epsg=3857)
+        output=execute("import","geo",opts,SOURCE=str(src),TARGET="EPSG:3857")
+        info=json.loads(Path(output["METADATA"]).read_bytes())
+        self.assertEqual(info["quality"]["duplicates"],1)
+        self.assertEqual(info["quality"]["missing"],{"name":1})
+        layer=QgsVectorLayer(output["DATA"],"point","ogr")
+        f=next(layer.getFeatures())
+        self.assertEqual(f["code"],"001")
+        self.assertAlmostEqual(f.geometry().asPoint().x(),3228265.233,places=2)
+        del layer
+        q=execute("quality","q",{},SOURCE=output["DATA"])
+        self.assertEqual(json.loads(Path(q["METADATA"]).read_bytes())["quality"]["valid"],3)
+        self.assertEqual(src.read_text(encoding="utf8"),original)
+        with self.assertRaises(QgsProcessingException):execute("import","geo",opts,SOURCE=str(src))
+        with self.assertRaises(QgsProcessingException):execute("import","bad",{},SOURCE=str(src))
+        self.assertFalse((self.directory/"bad").exists())
+        d=execute("discover","catalog",dict(registry_only=True))
+        self.assertIn("gb",json.loads(Path(d["METADATA"]).read_bytes())["providers"])
+        path=self.directory/"data.json"
+        path.write_text(json.dumps(dict(version=1,steps=[dict(id="read",operation="geo_import",params=dict(source="$input",options=opts,destination="converted"))])))
+        target=self.directory/"batch"
+        target.mkdir()
+        result=processing.run("surveytools:workflow",dict(WORKFLOW=str(path),OUTPUT=str(target),FILES=[str(src)]))
+        self.assertEqual(json.loads(Path(result["REPORT"]).read_bytes())["summary"]["success"],1)
+        self.assertTrue((target/"نقط_converted/data.gpkg").exists())
+
+    def test_atlas_spatial(self):
+        from qgis.core import QgsProcessingContext,QgsProcessingFeedback
+        from survey_tools.automation import Host
+        from survey_tools.geo_spatial import spatial,wrapped,boxes
+        host=Host(QgsProcessingContext(),QgsProcessingFeedback())
+        def layer(kind,geoms):
+            result=QgsVectorLayer(kind+"?crs=EPSG:4326","test","memory")
+            for wkt in geoms:
+                f=QgsFeature()
+                f.setGeometry(QgsGeometry.fromWkt(wkt))
+                self.assertTrue(result.dataProvider().addFeature(f))
+            result.updateExtents()
+            return result
+        areas=layer("Polygon",["POLYGON((0 0,1 0,1 1,0 1,0 0))","POLYGON((1 0,2 0,2 1,1 1,1 0))"])
+        points=layer("Point",["POINT(0.5 0.5)","POINT(1 0.5)","POINT(3 3)"])
+        def op(mode,source=points):
+            return spatial(host,source,areas,dict(operation=mode),lambda:None)
+        counts,stats=op("count")
+        self.assertEqual([stats[k] for k in ("assigned","ambiguous","outside")],[1,1,1])
+        self.assertEqual(sum(f["service_count"] for f in counts.getFeatures()),1)
+        for key,n in [("join",3),("clip",2),("intersection",3),("extract",2)]:
+            self.assertEqual(op(key)[0].featureCount(),n)
+        self.assertEqual(op("bbox",areas)[0].featureCount(),2)
+        self.assertAlmostEqual(next(op("measure",areas)[0].getFeatures())["area_m2"]/1e9,12.3088,places=3)
+        with self.assertRaises(ValueError):op("clip",layer("Polygon",["POLYGON((0 0,1 1,0 1,1 0,0 0))"]))
+        fiji=wrapped(QgsGeometry.fromWkt("POLYGON((179 -18,-179 -18,-179 -17,179 -17,179 -18))"))
+        self.assertEqual(len(fiji.asGeometryCollection()),2)
+        self.assertAlmostEqual(fiji.area(),2)
+        self.assertEqual(len(boxes([179,-18,-179,-17])),2)
+
+    def test_atlas_osm(self):
+        from survey_tools.geo_osm import collect
+        from survey_tools.geo_store import GeoError
+        from osgeo import gdal
+        src=self.directory/"example.osm"
+        src.write_text('<osm version="0.6" generator="test"><node id="1" lat="31" lon="29"><tag k="amenity" v="school"/><tag k="name" v="'+'س'*310+'"/></node></osm>',encoding="utf8")
+        opts=dict(categories=["schools"])
+        if int(gdal.VersionInfo())<3070000:
+            with self.assertRaises(GeoError):collect([src],opts,lambda:None)
+            return
+        layers,dup=collect([src,src],opts,lambda:None)
+        self.assertEqual(dup,1)
+        item=next(layers["Point"].getFeatures())
+        self.assertEqual(item["osm_ref"],"node/1")
+        self.assertEqual(item["name"],"س"*310)
+
+    def test_atlas_formats(self):
+        from osgeo import gdal,osr
+        from qgis.core import QgsProcessingContext,QgsProcessingFeedback
+        from survey_tools.automation import Host
+        from survey_tools.geo_engine import run
+        from survey_tools.geo_store import GeoError
+        from zipfile import ZipFile
+        def check():pass
+        host=Host(QgsProcessingContext(),QgsProcessingFeedback())
+        src=self.directory/"region.geojson"
+        polygon=dict(type="Polygon",coordinates=[[[0,0],[1,0],[1,1],[0,0]]])
+        src.write_text(json.dumps(dict(type="FeatureCollection",features=[dict(type="Feature",properties={"name":"Example"},geometry=polygon)])))
+        for ext,driver in (("shp","ESRI Shapefile"),("fgb","FlatGeobuf"),("kml","KML")):
+            path=self.directory/("data."+ext)
+            self.assertTrue(gdal.VectorTranslate(str(path),str(src),format=driver))
+            self.assertEqual(run(host,"import",self.directory/ext,{},check,source=path)[1]["features"],1)
+        with ZipFile(self.directory/"data.zip","w") as z:z.write(src,"folder/region.geojson")
+        out=self.directory/"out"
+        run(host,"import",out,dict(member="folder/region.geojson"),check,source=self.directory/"data.zip")
+        with self.assertRaises(GeoError):
+            run(host,"import",self.directory/"invalid",dict(target_epsg=999999),check,source=src)
+        with self.assertRaises(InterruptedError):
+            run(host,"import",self.directory/"stopped",{},lambda:(_ for _ in ()).throw(InterruptedError()),source=src)
+        self.assertFalse((self.directory/"stopped").exists())
+        path=self.directory/"tile.tif"
+        ds=gdal.GetDriverByName("GTiff").Create(str(path),2,3,1)
+        srs=osr.SpatialReference()
+        srs.ImportFromEPSG(4326)
+        ds.SetSpatialRef(srs)
+        ds.SetGeoTransform((28,.1,0,31,0,-.1))
+        ds=None
+        run(host,"raster",self.directory/"raster",{},check,source=path)
+        self.assertEqual(path.read_bytes(),(self.directory/"raster/data.tif").read_bytes())
+
+    def test_atlas_catalog(self):
+        from survey_tools.geo_engine import run,Cache
+        from survey_tools.geo_store import GeoError
+        from survey_tools.geo_catalog import GB
+        from survey_tools.automation import Host
+        from qgis.core import QgsProcessingContext,QgsProcessingFeedback
+        host=Host(QgsProcessingContext(),QgsProcessingFeedback())
+        cache=Cache(self.directory/"cache")
+        def fixture(url,path,*args,**kwargs):
+            catalog=[dict(boundaryType="ADM1",boundaryISO="EGY",boundaryID="version1",gjDownloadURL=GB+"fixture",boundaryName="Egypt",boundaryLicense="test",boundarySource="fixture")]
+            features=[dict(type="Feature",properties=dict(shapeName="الإسكندرية",shapeID=str(i)),geometry=dict(type="Polygon",coordinates=[[[i,0],[i+1,0],[i+1,1],[i,0]]])) for i in (1,2)]
+            path.write_text(json.dumps(catalog if url==GB else dict(type="FeatureCollection",features=features)))
+            return dict(bytes=path.stat().st_size)
+        def get(name,**options):
+            return run(host,"boundary",self.directory/name,dict(iso="EGY",**options),lambda:None,store=cache)[1]["features"]
+        with patch("survey_tools.geo_store.transfer",fixture):
+            self.assertEqual(get("first",level=1,query="الاسكندرية"),2)
+        cache.offline=True
+        self.assertEqual(get("second",level=1,id="2"),1)
+        with self.assertRaises(GeoError):get("wrong",level=2)
+        with self.assertRaises(GeoError):get("unknown",level=1,id="3")
+
+    def test_atlas_osm_workflow(self):
+        import processing
+        from osgeo import gdal
+        from survey_tools.geo_engine import Cache,run
+        from survey_tools.automation import Host
+        from qgis.core import QgsProcessingContext,QgsProcessingFeedback
+        from survey_tools.geo_store import GeoError
+        self.automation_provider()
+        def check():pass
+        host=Host(QgsProcessingContext(),QgsProcessingFeedback())
+        cache=Cache(self.directory/"cache")
+        def fixture(url,path,*args,**kwargs):
+            path.write_bytes(b'<osm version="0.6" generator="test"><node id="1" lat="31" lon="29"><tag k="amenity" v="school"/></node><node id="2" lat="32" lon="29"><tag k="amenity" v="school"/></node></osm>')
+            return dict(bytes=path.stat().st_size)
+        o=dict(provider="overpass",categories=["schools"],bbox=[28.99,30.99,29.01,31.01],sites=True)
+        path=self.directory/"education"
+        with patch("survey_tools.geo_store.transfer",fixture):
+            if int(gdal.VersionInfo())<3070000:
+                with self.assertRaises(GeoError):run(host,"osm",path,o,check,store=cache)
+                return
+            data=run(host,"osm",path,o,check,store=cache)
+        self.assertEqual(data[1]["features"],1)
+        self.assertTrue((path/"Point.gpkg").exists())
+        out=self.directory/"selection"
+        processing.run("surveytools:geo_spatial",dict(SOURCE=str(path/"data.gpkg"),OPTIONS=json.dumps(dict(operation="extent",bbox=o["bbox"])),OUTPUT=str(out)))
+        info=json.loads((out/"metadata.json").read_bytes())
+        self.assertEqual(info["quality"]["total"],1)
+        self.assertEqual(info["inputs"][0]["license"],"ODbL 1.0")
+        self.assertTrue(info["inputs"][0]["metadata_sha256"])
+        run(host,"cache",self.directory/"delete",dict(clear=cache.keys()[0]),check,store=cache)
+        self.assertFalse(cache.keys())
+
     def automation_provider(self):
         from survey_tools.service_workflow import SurveyProvider
         registry = QgsApplication.processingRegistry()

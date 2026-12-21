@@ -103,9 +103,13 @@ class Journal:
                     ):
                         raise ValueError("Invalid input path")
                     files.add(self.source.parent / v)
+        for path in list(files):
+            if path.suffix.lower() == ".shp":
+                files.update(p for p in path.parent.iterdir() if p.stem == path.stem and p.suffix.lower() in (".dbf", ".shx", ".prj", ".cpg"))
         return checksum(
             [
                 str(self.output),
+                *(["geo/1.9.0"] if any(s["operation"].startswith("geo_") for s in self.document["steps"]) else []),
                 self.document,
                 [str(d) for d in self.datasets],
                 [(str(p), digest(p)) for p in sorted(files)],
@@ -170,16 +174,17 @@ class Journal:
                     destination=None,
                     options=None,
                     _op=op,
+                    _geo="geo_options" in op.parameters.values(),
                     _item=item,
                     **kwargs,
                 ):
                     check()
                     if _op.outputs:
-                        if options.get("mode", "preview") != "preview":
+                        if _geo or options.get("mode", "preview") != "preview":
                             from .automation import load_layer
 
                             layer = load_layer(
-                                destination / "cleaned.gpkg", "result", check
+                                destination / ("data.gpkg" if _geo else "cleaned.gpkg"), "result", check
                             )[0]["layer"]
                         return {"layer": layer}, _item["counts"]
                     return {}, _item["counts"]

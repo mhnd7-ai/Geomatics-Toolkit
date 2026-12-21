@@ -203,6 +203,7 @@ class Host:
         return {}, {"written": layer.featureCount()}
 
     def registry(self):
+        from .geo_engine import registry
         from .atlas import atlas
         from .reports import REPORTS, spatial, corners, mapped_comparison
         from .quality import review
@@ -212,6 +213,7 @@ class Host:
         layer = ("layer",)
         return {
             **OPERATIONS,
+            **registry(self),
             **REPORTS,
             "diagnose": Operation(diagnose, dict(source="csv", destination="directory", mode="diagnostic"), ()),
             "export_xlsx": Operation(

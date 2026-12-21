@@ -446,6 +446,8 @@ class Cache:
 
 def extract(path, folder, check, max_bytes=512 * MB):
     """Extract only geodata and sidecars into an empty private directory."""
+    if folder.is_symlink() or not folder.is_dir() or any(folder.iterdir()):
+        raise GeoError("Use an empty private extraction folder")
     seen = set()
     size = 0
     with zipfile.ZipFile(path) as z:

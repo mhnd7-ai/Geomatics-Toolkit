@@ -29,15 +29,18 @@ def _inputs(document, files, folder):
     if len(extensions) != 1:
         raise ValueError("Mixed input formats")
     suffix = extensions.pop()
+    supported = {suffix}
+    if all(op.startswith("geo_") for op, _ in slots):
+        supported = {".tif", ".tiff", ".zip"} if slots[0][0] == "geo_geotiff" else set(".geojson .json .csv .shp .kml .gpkg .fgb .zip".split())
     if folder:
         files = sorted(
             p
             for p in Path(folder).iterdir()
-            if p.is_file() and not p.is_symlink() and p.suffix.lower() == suffix
+            if p.is_file() and not p.is_symlink() and p.suffix.lower() in supported
         )
     datasets = [Path(f).absolute() for f in files]
     if not datasets or any(
-        not p.is_file() or p.suffix.lower() != suffix for p in datasets
+        not p.is_file() or p.suffix.lower() not in supported for p in datasets
     ):
         raise ValueError("Missing or incompatible batch input")
     if len({p.resolve() for p in datasets}) != len(datasets):

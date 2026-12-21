@@ -99,19 +99,21 @@ class AtlasTests(TestCase):
         self.assertFalse(c.discover(rows, iso="JPN"))
 
     def test_archive(self):
+        folder = self.root / "empty"
+        folder.mkdir()
         for bad in ["../a.csv", "a/../x", "/a", "x\\a", "CON.csv", "a:stream", "a./b"]:
             with ZipFile(self.p, "w") as z:
                 z.writestr(bad, "test")
             with self.assertRaises(s.GeoError):
-                s.extract(self.p, self.root, check)
+                s.extract(self.p, folder, check)
         with ZipFile(self.p, "w") as z:
             z.writestr("فرع/ا.csv", "data")
             z.writestr("script.py", "discard")
         with self.assertRaises(s.GeoError):
-            s.extract(self.p, self.root, check, 2)
-        s.extract(self.p, self.root, check)
-        self.assertEqual((self.root / "فرع/ا.csv").read_bytes(), b"data")
-        self.assertFalse((self.root / "script.py").exists())
+            s.extract(self.p, folder, check, 2)
+        s.extract(self.p, folder, check)
+        self.assertEqual((folder / "فرع/ا.csv").read_bytes(), b"data")
+        self.assertFalse((folder / "script.py").exists())
 
     def test_cache(self):
         calls = []
