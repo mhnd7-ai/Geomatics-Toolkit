@@ -1,0 +1,7 @@
+# Offline operation
+
+Add "cache":{"offline":true} to each remote operation's Options. First populate the same requests online. Both index and product must be present. Inspect receipt.cache, retrieved, version, sha256 and stale. An expired valid offline entry remains marked stale. A corrupt or missing entry fails. Use refresh:true online to refetch. Use geo_cache with {} to list entries, then {"clear":"exact 64-character key"} to remove one. Clearing is unavailable to workflow JSON.
+
+Data lives under Qt AppLocalDataLocation/survey-tools/atlas-v1. Default retention 30 days, 1024 MiB cache, 256 MiB per transfer, 512 MiB expanded ZIP. Keys inside cache are days, max_mb, download_mb, connect (12 s), read (40 s), retries (2), offline and refresh. expanded_mb belongs at top level. Budget for staged copies and working space. Oldest downloaded blobs are evicted when inserting. A cache hit is rehashed. The process lock spans use of a cached file, including decoding. A second reader may return Cache busy after ten seconds. Retry later.
+
+Downloads use bounded backoff, HTTP Retry-After, strong ETag and matching Content-Range for in-request retries. Shutdown abandons partial transfers. Next lock cleans abandoned staging. Content and receipts are replaced individually. Mismatched pairs fail verification. Cancellation is cooperative between chunks, feature iterations and native Processing checkpoints, not immediate inside a socket read or GDAL call. Use system HTTPS settings. QGIS-specific authenticated proxies are not inherited.

@@ -1,6 +1,6 @@
 # Geomatics Automation Engine
 
-[QGIS 1.8.1 stabilization](docs/qa/v1.8.1/README.md) is experimental. Windows acceptance and maintainer approval remain open. No Phase 4 or 5 work in this candidate.
+[QGIS 1.8.1 stabilization](docs/qa/v1.8.1/README.md) is experimental. Windows acceptance and maintainer approval remain open. That baseline predates the [global atlas roadmap](docs/phase4/roadmap.md).
 
 دُمج محرك المقارنة في [طلب الدمج 35](https://github.com/mhnd7-ai/Geomatics-Toolkit/pull/35). اتنشر تحليل خدمات الأحياء في 1.5.0. التكامل مع المحرك وتشغيل الدفعات قيد المراجعة.
 
@@ -47,7 +47,11 @@ Original acceptance goals follow.
 - Add folder processing, per-file results, progress and cancellation. Test repeated filenames, Arabic paths, invalid CRS and preservation of originals.
 - Add Atlas export explicitly. The existing [layout exporter](qgis/export_layouts.py) skips Atlas layouts. Verify page count, feature filtering and readable PDFs in the installed plugin.
 
-## 4. AutoCAD integration — proposed
+## 4. Global atlas — 4A experimental
+
+[Engine and scope](docs/phase4/architecture.md) · [4A–4G](docs/phase4/roadmap.md) · [Deferred final acceptance](docs/qa/phase4/FINAL_LAPTOP_ACCEPTANCE.md)
+
+## Independent AutoCAD integration — proposed
 
 Separate selection prompts from reusable calculations in AutoLISP. Pilot a parcel workflow that measures selected boundaries and exports a report. Add multi-drawing processing after verifying cancellation and undo on disposable copies.
 

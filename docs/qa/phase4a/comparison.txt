@@ -1,0 +1,9 @@
+Egypt workbook ADM2 403 Alexandria code sets match 19
+demo 71 453 19 453
+demo2 71 453 19 453
+demo3 71 453 19 453
+All sorted category counts and page tables match
+Example school counts / ambiguous [(147, 0)]
+Spatial index rows (19,)
+Pages:           19
+fd448f2b8cfed6bd0293e7e3a4a1c68e1fc8c90790bb2d95a8319b9b5653af6c  egy_admin_boundaries.xlsx

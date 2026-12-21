@@ -1,0 +1,7 @@
+# Administrative identities
+
+1. Use geo_discover with {} or iso EGY. A country maps to its own levels, release IDs, reported dates, terms and counts. No row means unavailable in that catalog. An exception means discovery failed.
+2. Download geo_boundary with {"iso":"EGY","level":1}. Use shapeID from this specific release with id, or query shapeName/shapeISO. A release ID identifies a dataset, not a feature. Check version on refresh. Missing or nonunique IDs fail. Name queries return every substring match, normalizing case, diacritics and whitespace. No match gives an empty result.
+3. For Arabic and alternative country names use {"provider":"ne","query":"مصر"}. Inspect NAME_AR, NAME_EN, ADMIN, ADM0_A3 and ISO fields. Use ISO3 with gb. Natural Earth also accepts ISO2 when present. Never treat a special disputed code as a unique identifier.
+4. For explicit ancestry use {"provider":"hdx","iso":"EGY","level":2,"parent":"EGY.002"} with the parent adm1_pcode from the matching edition. For sources lacking parent IDs, use geo_spatial extract with contains on the selected parent polygon. Review border-crossing children separately using intersects. Spatial selection does not establish legal ancestry.
+5. Where coverage is missing, import a local referenced vector layer with source-specific IDs and verify its licence. Never substitute another administrative level. Disconnected islands, holes, enclaves and source-specific disputed boundaries remain part of the published geometry. Small-scale simplification can omit islands.

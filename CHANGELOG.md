@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.0 experimental candidate — unpublished
+
+- Add nine Global atlas data algorithms to the existing provider and reusable workflow operations.
+- Discover gbOpen levels, retrieve boundaries, import vector/raster sources, retain OSM geometry families and optionally derive sites.
+- Stage GeoPackages, audit source quality and provenance, support offline replay and indexed spatial assignment.
+- See [evidence and limitations](docs/qa/phase4a/README.md). No AutoCAD changes.
+
 ## 1.8.1 experimental candidate — unpublished
 
 - Added selective review, diagnostic XYZ quarantine, unit-aware point proximity and topology checks. Fixed repeated issue counting and stale UI selection.
