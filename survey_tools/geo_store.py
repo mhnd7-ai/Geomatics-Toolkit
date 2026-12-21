@@ -458,7 +458,7 @@ def extract(path, folder, check, max_bytes=512 * MB):
             name = e.filename.rstrip("/")
             parts = name.split("/")
             if (
-                not name
+                e.orig_filename != e.filename or not name
                 or ":" in name
                 or "\\" in name
                 or any(

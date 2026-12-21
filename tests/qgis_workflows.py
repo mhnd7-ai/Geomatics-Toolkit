@@ -392,6 +392,10 @@ class DialogTests(unittest.TestCase):
         self.assertEqual(c["applied"],1)
         layer.dataProvider().changeAttributeValues({1:{0:" new "}})
         with self.assertRaises(ValueError):review(host,layer,self.directory/"stale",opts,check)
+        # Stop asynchronous preview reads before the temporary GeoPackage goes away.
+        for preview in d.findChildren(QgsMapCanvas):
+            preview.stopRendering()
+            preview.setLayers([])
         d.deleteLater()
 
     def test_metric_and_topology(self):

@@ -98,7 +98,7 @@ ok
 test_xy_permutations (__main__.DialogTests.test_xy_permutations) ... ok
 
 ----------------------------------------------------------------------
-Ran 77 tests in 31.376s
+Ran 77 tests in 14.540s
 
 OK
-Cancellation to event loop return (ms) 12.37
+Cancellation to event loop return (ms) 10.97

@@ -101,9 +101,25 @@ class AtlasTests(TestCase):
     def test_archive(self):
         folder = self.root / "empty"
         folder.mkdir()
-        for bad in ["../a.csv", "a/../x", "/a", "x\\a", "CON.csv", "a:stream", "a./b"]:
+        for bad in [
+            "../a.csv",
+            "a/../x",
+            "/a",
+            "x\\a",
+            "x\x00a",
+            "CON.csv",
+            "a:stream",
+            "a./b",
+        ]:
             with ZipFile(self.p, "w") as z:
-                z.writestr(bad, "test")
+                # Windows normalizes backslashes while writing. Put the same
+                # raw adversarial name in both headers on every platform.
+                z.writestr("X" * len(bad), "test")
+            self.p.write_bytes(
+                self.p.read_bytes().replace(b"X" * len(bad), bad.encode("ascii"))
+            )
+            with ZipFile(self.p) as z:
+                self.assertEqual(z.infolist()[0].orig_filename, bad)
             with self.assertRaises(s.GeoError):
                 s.extract(self.p, folder, check)
         with ZipFile(self.p, "w") as z:
