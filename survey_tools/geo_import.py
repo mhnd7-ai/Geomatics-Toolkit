@@ -12,7 +12,6 @@ from qgis.core import (
     QgsFeature,
     QgsGeometry,
     QgsPointXY,
-    QgsCoordinateTransform,
     QgsCoordinateReferenceSystem,
     QgsDistanceArea,
     QgsField,
@@ -36,6 +35,7 @@ FORMATS = {
     ".fgb": ["FlatGeobuf"],
     ".kml": ["KML"],
     ".csv": ["CSV"],
+    ".xlsx": ["XLSX"],
     ".tif": ["GTiff"],
     ".tiff": ["GTiff"],
 }
@@ -246,7 +246,14 @@ def distance(ref, context):
     return measure
 
 
-def quality(
+def quality(*args, profile=None, **kwargs):
+    from .geo_budget import identities
+
+    with identities(profile or {}) as seen:
+        return _audit(*args, seen=seen, **kwargs)
+
+
+def _audit(
     layer,
     check,
     required=(),
@@ -256,6 +263,8 @@ def quality(
     select=None,
     multi=False,
     split=False,
+    *,
+    seen,
 ):
     names = layer.fields().names()
     missing = Counter()
@@ -269,8 +278,7 @@ def quality(
         repaired=0,
         written=0,
     )
-    fingerprints = set()
-    shapes = set()
+
     extent = QgsRectangle()
     geographic = layer.crs().isGeographic()
     for f in layer.getFeatures():
@@ -316,13 +324,13 @@ def quality(
             else:
                 stats["valid"] += 1
             h = hashlib.sha256(bytes(g.asWkb()))
-            if h.digest() in shapes:
+            if seen(b"g" + h.digest()):
                 stats["duplicate_geometry"] += 1
-            shapes.add(h.digest())
+
             h.update(repr(f.attributes()).encode())
-            if h.digest() in fingerprints:
+            if seen(b"r" + h.digest()):
                 stats["duplicates"] += 1
-            fingerprints.add(h.digest())
+
             if split:
                 from .geo_spatial import wrapped
 
@@ -334,6 +342,7 @@ def quality(
                     raise GeoError("Validate geometries before transformation")
                 if (
                     g.transform(convert) != Qgis.GeometryOperationResult.Success
+                    or convert.fallbackOperationOccurred()
                     or g.isEmpty()
                     or not g.boundingBox().isFinite()
                     or not g.isGeosValid()
@@ -368,6 +377,11 @@ def quality(
 
 
 def save(layer, folder, o, meta, context, check, stem="data", select=None):
+    meta["vertical_status"] = (
+        "Z retained without a verified vertical datum"
+        if QgsWkbTypes.hasZ(layer.wkbType())
+        else "2D"
+    )
     meta["original_crs"] = layer.crs().authid() or layer.crs().toWkt() or None
     if "source_epsg" in o:
         layer.setCrs(crs(o["source_epsg"]))
@@ -377,7 +391,9 @@ def save(layer, folder, o, meta, context, check, stem="data", select=None):
     target = crs(o["target_epsg"]) if "target_epsg" in o else layer.crs()
     convert = None
     if target != layer.crs():
-        convert = QgsCoordinateTransform(layer.crs(), target, context)
+        from .geo_reference import conversion
+
+        convert = conversion(layer.crs(), target, context, meta)
         convert.setAllowFallbackTransforms(False)
         if not convert.isValid():
             raise GeoError("Missing coordinate operation")
@@ -409,6 +425,7 @@ def save(layer, folder, o, meta, context, check, stem="data", select=None):
             select,
             multi,
             split,
+            profile=o,
         )
         if not writer.flushBuffer():
             raise GeoError("GeoPackage flush failed")
@@ -434,3 +451,51 @@ def save(layer, folder, o, meta, context, check, stem="data", select=None):
     if stats["invalid"] > stats["repaired"] or stats["empty"]:
         meta["outcome"] = "invalid geometries retained for review"
     return stats
+
+
+def spreadsheet(path, folder, options, check):
+    """Read bounded, static XY worksheet values without executing workbook logic."""
+    from zipfile import ZipFile
+
+    with ZipFile(path) as archive:
+        entries = archive.infolist()
+        if len(entries) > 1024 or sum(i.file_size for i in entries) > 32 * 1024**2:
+            raise GeoError("Use CSV for large workbooks")
+        for entry in entries:
+            check()
+            if (
+                entry.flag_bits & 1
+                or ".." in entry.filename.split("/")
+                or entry.filename.startswith(("/", "\\"))
+            ):
+                raise GeoError("Unsafe workbook member")
+            if entry.filename.endswith((".xml", ".rels")):
+                raw = archive.read(entry)
+                if (
+                    b"<!DOCTYPE" in raw
+                    or b"<!ENTITY" in raw
+                    or b'TargetMode="External"' in raw
+                ):
+                    raise GeoError("Use standalone worksheet values")
+    ds = gdal.OpenEx(str(path), gdal.OF_VECTOR, allowed_drivers=["XLSX"])
+    if not ds:
+        raise GeoError("Convert to XY CSV if GDAL lacks XLSX support")
+    layer = (
+        ds.GetLayerByName(options["layer"])
+        if "layer" in options
+        else ds.GetLayer(0)
+        if ds.GetLayerCount() == 1
+        else None
+    )
+    if layer is None:
+        raise GeoError("Specify a worksheet by name")
+    output = folder / "worksheet.csv"
+    with output.open("x", encoding="utf-8", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow([field.GetName() for field in layer.schema])
+        for feature in layer:
+            check()
+            writer.writerow(
+                [feature.GetFieldAsString(i) for i in range(feature.GetFieldCount())]
+            )
+    return output

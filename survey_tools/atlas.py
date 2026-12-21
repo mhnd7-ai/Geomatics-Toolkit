@@ -288,6 +288,8 @@ def atlas(
         pdf(folder / "atlas.pdf", dpi, True) as (writer, painter),
         (folder / "pages.csv").open("w", encoding="utf-8-sig", newline="") as stream,
     ):
+        from .geo_credits import credits
+        credits(folder,[areas,services],check)
         table = csv.writer(stream)
         table.writerow(fields)
         for number, feature in enumerate(areas.getFeatures(), 1):

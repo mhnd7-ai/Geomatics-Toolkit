@@ -31,7 +31,7 @@ def _inputs(document, files, folder):
     suffix = extensions.pop()
     supported = {suffix}
     if all(op.startswith("geo_") for op, _ in slots):
-        supported = {".tif", ".tiff", ".zip"} if slots[0][0] == "geo_geotiff" else set(".geojson .json .csv .shp .kml .gpkg .fgb .zip".split())
+        supported = {".pbf",".osm"} if slots[0][0]=="geo_local_osm" else {".tif", ".tiff", ".zip"} if slots[0][0] in ("geo_geotiff","geo_zone") else set(".geojson .json .csv .xlsx .shp .kml .gpkg .fgb .zip".split())
     if folder:
         files = sorted(
             p

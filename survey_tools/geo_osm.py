@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from .geo_catalog import bounds, filters
 from .geo_store import GeoError
+from .geo_budget import budget
 
 
 def objects(path, o, check):
@@ -34,7 +35,7 @@ def objects(path, o, check):
             open_options=[
                 "CONFIG_FILE=" + str(config),
                 "INTERLEAVED_READING=YES",
-                "MAX_TMPFILE_SIZE=24",
+                f"MAX_TMPFILE_SIZE={max(4, budget(o)[0] // 4)}",
             ],
         )
         if ds is None:
@@ -85,7 +86,7 @@ def objects(path, o, check):
 
 
 def collect(paths, o, check):
-    from qgis.core import QgsGeometry, QgsVectorLayer, QgsFeature, QgsRectangle
+    from qgis.core import QgsGeometry, QgsRectangle
 
     layers = {}
     boxes = []
@@ -95,7 +96,15 @@ def collect(paths, o, check):
             QgsGeometry.fromRect(QgsRectangle(left, s, right, n))
             for left, right in ([(w, e)] if w < e else [(w, 180), (-180, e)])
         ]
-    seen = set()
+    from .geo_budget import identities
+
+    with identities(o) as seen:
+        return _collect(paths, o, check, layers, boxes, seen)
+
+
+def _collect(paths, o, check, layers, boxes, seen):
+    from qgis.core import QgsGeometry, QgsVectorLayer, QgsFeature
+
     duplicate = 0
     for path in paths:
         for key, tags, raw, wkb in objects(path, o, check):
@@ -105,10 +114,9 @@ def collect(paths, o, check):
                 raise GeoError("Empty OSM geometry")
             if boxes and not any(g.intersects(box) for box in boxes):
                 continue
-            if key in seen:
+            if seen(key):
                 duplicate += 1
                 continue
-            seen.add(key)
             family = {0: "Point", 1: "MultiLineString", 2: "MultiPolygon"}.get(
                 int(g.type()), "GeometryCollection"
             )

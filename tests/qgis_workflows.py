@@ -764,8 +764,111 @@ class DialogTests(unittest.TestCase):
         self.assertEqual(info["quality"]["total"],1)
         self.assertEqual(info["inputs"][0]["license"],"ODbL 1.0")
         self.assertTrue(info["inputs"][0]["metadata_sha256"])
+        from survey_tools.geo_store import NetworkError
+        cache.refresh=True
+        with patch("survey_tools.geo_store.transfer",side_effect=NetworkError("Provider HTTP 502")),patch("survey_tools.geo_store.wait"):
+            fallback=self.directory/"cached"
+            recovered=run(host,"osm",fallback,dict(o,fallback="cache"),check,store=cache)
+            self.assertEqual(recovered[1]["features"],1)
+            self.assertEqual(json.loads((fallback/"metadata.json").read_bytes())["fallback"]["error"]["http"],502)
         run(host,"cache",self.directory/"delete",dict(clear=cache.keys()[0]),check,store=cache)
         self.assertFalse(cache.keys())
+
+    def test_global_grid(self):
+        import numpy as np
+        from osgeo import gdal, osr
+        from survey_tools.geo_grid import grid
+        from survey_tools.geo_store import GeoError
+        from survey_tools.geo_import import distance, crs
+        from qgis.core import QgsCoordinateTransformContext, QgsPointXY, QgsGeometry
+        measure = distance(crs(4326), QgsCoordinateTransformContext())
+        self.assertAlmostEqual(measure.measureLine(QgsPointXY(0,0),QgsPointXY(1,0)),111319.490793,places=3)
+        square=QgsGeometry.fromWkt("POLYGON((0 0,1 0,1 1,0 1,0 0))")
+        self.assertAlmostEqual(measure.measureArea(square),12308778361,delta=1)
+        paths=[]
+        for i in (0,2):
+            p=self.directory/f"{i}.tif"
+            ds=gdal.GetDriverByName("GTiff").Create(str(p),2,2,1,gdal.GDT_Float32)
+            ds.SetGeoTransform((i,1,0,2,0,-1))
+            ref=osr.SpatialReference()
+            ref.ImportFromEPSG(4326)
+            ds.SetProjection(ref.ExportToWkt())
+            ds.GetRasterBand(1).SetNoDataValue(-9999)
+            ds.GetRasterBand(1).WriteArray(np.array([[1,2],[-9999,4]],dtype="float32"))
+            ds=None
+            paths.append(p)
+        def read(kind,n=1,mask=None,**opts):
+            folder=self.directory/str(len(list(self.directory.iterdir())))
+            folder.mkdir()
+            return grid(paths[:n],folder,dict(opts,product=kind),lambda:None,mask)["bands"][0]
+        self.assertEqual(read("count")["population"],7)
+        self.assertEqual(read("count",bbox=[1,0,2,2])["population"],6)
+        self.assertNotIn("population",read("count",validation="sample"))
+        self.assertEqual(read("category",2)["classes"],[1,2,4])
+        self.assertEqual(read("climate",units="mm",variable="rain",period="2020")["missing"],1)
+        self.assertGreater(read("elevation",target_epsg=3857)["valid"],0)
+        for kind,params in [("count",dict(resolution=2)),("count",dict(target_epsg=3857)),("category",dict(resampling="bilinear")),("climate",{})]:
+            with self.assertRaises(GeoError):
+                read(kind,**params)
+        mask=self.directory/"zone.geojson"
+        mask.write_text('{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[1,0],[2,0],[2,2],[1,2],[1,0]]]}}')
+        self.assertEqual(read("count",mask=mask)["population"],6)
+
+    def test_global_inputs(self):
+        import processing
+        from survey_tools.excel import workbook
+        from osgeo import gdal
+        from qgis.core import QgsVectorLayer
+        self.automation_provider()
+        def execute(action,name,source,options,**extra):
+            params=dict(SOURCE=str(source),OUTPUT=str(self.directory/name),OPTIONS=json.dumps(options),**extra)
+            result=processing.run("surveytools:geo_"+action,params)
+            return json.loads(Path(result["METADATA"]).read_bytes())
+        files=[]
+        for i in range(2):
+            src=self.directory/f"{i}.csv"
+            src.write_text(f"x,y,id,name\n30,31,001,مدرسة{i}\n",encoding="utf8")
+            execute("import",str(i),src,dict(source_epsg=4326))
+            files.append(self.directory/str(i)/"data.gpkg")
+        opts=dict(mapping=[dict(id="id",name="name")]*2,namespaces=["station"]*2,policy="prefer_left")
+        result=execute("combine","both",files[0],opts,AREAS=str(files[1]))
+        self.assertEqual(result["conflicts"],1)
+        combined=QgsVectorLayer(str(self.directory/"both/data.gpkg"),"both","ogr")
+        self.assertEqual([(f["id"],f["name"]) for f in combined.getFeatures()],[("001","مدرسة0")]*2)
+        del combined
+        review=execute("match","match",files[0],opts,AREAS=str(files[1]))
+        self.assertEqual(sum(review["review"].values()),1)
+        if gdal.GetDriverByName("XLSX"):
+            path=self.directory/"عينة.xlsx"
+            with workbook(path,["x","y","id"]) as write:
+                write([31,30,"001"])
+            report=execute("import","sheet",path,dict(source_epsg=4326,layer="Results"))
+            self.assertEqual(report["quality"]["valid"],1)
+
+    def test_global_cache(self):
+        from survey_tools.geo_budget import snapshot
+        from survey_tools.geo_store import Cache, filehash
+        from survey_tools.geo_resume import proxy_handlers
+        proxy_handlers("naturalearth.s3.amazonaws.com")
+        cache=Cache(self.directory/"derivatives")
+        receipt=dict(key="1"*64,sha256="a"*64)
+        builds=[]
+        def access(n,tag="schools"):
+            folder=self.directory/str(n)
+            folder.mkdir()
+            def build():
+                (folder/"data.gpkg").write_bytes(b"synthetic")
+                builds.append(n)
+                return dict(outputs={},sha256=filehash(folder/"data.gpkg",lambda:None))
+            return snapshot(cache,receipt,dict(categories=[tag]),folder,lambda:None,build)["processed_cache"]
+        self.assertEqual(access(0),"built")
+        self.assertEqual(access(1),"hit")
+        next(cache.root.glob("derived-*/data.gpkg")).write_bytes(b"corrupt")
+        self.assertEqual(access(2),"built")
+        self.assertEqual(access(3,"parks"),"built")
+        receipt.update(sha256="b"*64)
+        self.assertEqual(access(4),"built")
+        self.assertEqual(builds,[0,2,3,4])
 
     def automation_provider(self):
         from survey_tools.service_workflow import SurveyProvider

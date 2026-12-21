@@ -7,15 +7,26 @@ from tempfile import TemporaryDirectory
 from functools import partial
 
 from . import geo_catalog as cat
-from .geo_store import Cache, GeoError, filehash
+from .geo_store import Cache, GeoError, NetworkError, filehash, validate_file
+from .geo_budget import budget, snapshot
 from .geo_import import save, vector, quality, select_file, raster
 from .geo_spatial import spatial
 from .geo_osm import collect, representatives
 from .pages import collection
 
-SOURCES = {"import", "quality", "raster"}
-LAYERS = {"import", "boundary", "osm", "spatial", "hydro"}
-ACTIONS = SOURCES | LAYERS | {"discover", "cache"}
+SOURCES = {"local_osm", "import", "quality", "raster"}
+PAIRS = {"combine", "match", "hierarchy", "spatial"}
+LAYERS = {
+    "places",
+    "combine",
+    "local_osm",
+    "import",
+    "boundary",
+    "osm",
+    "spatial",
+    "hydro",
+}
+ACTIONS = SOURCES | PAIRS | LAYERS | {"discover", "cache"}
 
 
 def registry(host):
@@ -26,7 +37,7 @@ def registry(host):
         params = dict(options="geo_options", destination="directory")
         if name in SOURCES and name != "raster":
             params.update(source="geo_file")
-        if name == "spatial":
+        if name in PAIRS:
             params.update(layer="layer", areas="layer")
         result["geo_" + name] = Operation(
             partial(run, host, name), params, ("layer",) if name in LAYERS else ()
@@ -36,6 +47,16 @@ def registry(host):
         dict(source="geo_file", options="geo_options", destination="directory"),
         (),
     )
+    result["geo_zone"] = Operation(
+        partial(run, host, "raster"),
+        dict(
+            source="geo_file",
+            reference="geo_file",
+            options="geo_options",
+            destination="directory",
+        ),
+        (),
+    )
     return result
 
 
@@ -43,6 +64,14 @@ def selector(o, level):
     query = cat.folded(o.get("query", ""))
 
     def match(f):
+        if (
+            o.get("provider") in ("ne", "places")
+            and o.get("iso")
+            and len(o["iso"]) == 3
+            and (level == 1 or o["provider"] == "places")
+            and str(f.attribute(f.fields().lookupField("adm0_a3"))) != o["iso"]
+        ):
+            return False
         values = {k.lower(): str(f[k]) for k in f.fields().names()}
         if o.get("parent") and values.get(f"adm{level - 1}_pcode") != o["parent"]:
             return False
@@ -53,7 +82,8 @@ def selector(o, level):
         ):
             return False
         if o.get("id") and o["id"] not in [
-            values.get(k) for k in ("shapeid", "adm0_a3", f"adm{level}_pcode")
+            values.get(k)
+            for k in ("shapeid", "adm1_code", "ne_id", "adm0_a3", f"adm{level}_pcode")
         ]:
             return False
         return any(
@@ -98,6 +128,7 @@ def boundary(cache, folder, o, meta, context, check, progress):
             published=r.get("sourceDataUpdateDate"),
             year=r.get("boundaryYearRepresented"),
             license=r["boundaryLicense"],
+            license_url=r.get("licenseSource"),
             attribution=meta["attribution"] + " / " + r["boundarySource"],
             coverage=r["boundaryISO"],
             term=r.get("boundaryCanonical"),
@@ -105,6 +136,14 @@ def boundary(cache, folder, o, meta, context, check, progress):
     elif key == "hdx" and o.get("iso", "EGY") == "EGY" and level <= 3:
         url, kind = cat.HDX, "zip"
         o = dict(o, archive=True, member=f"egy_admin{level}.geojson")
+    elif (key == "ne" and level == 1) or key == "places":
+        url, kind = (cat.REGIONS if key == "ne" else cat.PLACES), "zip"
+        meta.update(
+            dataset="Admin 1" if key == "ne" else "Populated places",
+            resolution="1:10m",
+            coverage=o.get("iso", "global"),
+        )
+        o = dict(o, archive=True, member=Path(url).stem + ".shp")
     elif key == "ne" and level == 0:
         url, kind = cat.NE, "zip"
         o = dict(o, archive=True, member="ne_110m_admin_0_countries.shp")
@@ -126,7 +165,10 @@ def boundary(cache, folder, o, meta, context, check, progress):
         path = select_file(path, Path(tmp), o, check)
         layer = vector(path, o, check)
         try:
-            if layer.geometryType() != 2 or layer.crs().authid() != "EPSG:4326":
+            if (
+                layer.geometryType() != (0 if key == "places" else 2)
+                or layer.crs().authid() != "EPSG:4326"
+            ):
                 raise GeoError("Unexpected boundary geometry or CRS")
             stats = save(
                 layer,
@@ -146,8 +188,6 @@ def boundary(cache, folder, o, meta, context, check, progress):
 
 
 def osm(cache, folder, o, meta, context, check, progress):
-    from qgis.core import QgsVectorLayer
-
     cat.filters(o)
     if "bbox" in o:
         cat.bounds(o["bbox"])
@@ -165,6 +205,7 @@ def osm(cache, folder, o, meta, context, check, progress):
         kind = "pbf"
     else:
         urls = list(cat.queries(o))
+        meta.update(url=urls[0].partition("?")[0])
         kind = "osm"
     meta.update(
         receipts=[],
@@ -177,6 +218,17 @@ def osm(cache, folder, o, meta, context, check, progress):
             with cache.fetch(url, kind, check, progress) as (path, receipt):
                 meta["receipts"].append(receipt)
                 meta["retrieved"] = receipt["retrieved"]
+                if kind == "pbf":
+
+                    def build():
+                        out = {"outputs": {}}
+                        write_objects(
+                            *collect([path], o, check), folder, o, out, context, check
+                        )
+                        return out
+
+                    meta.update(snapshot(cache, receipt, o, folder, check, build))
+                    return
                 if len(urls) == 1:
                     layers, duplicates = collect([path], o, check)
                 else:
@@ -188,6 +240,12 @@ def osm(cache, folder, o, meta, context, check, progress):
                     paths.append(dest)
         if paths:
             layers, duplicates = collect(paths, o, check)
+    write_objects(layers, duplicates, folder, o, meta, context, check)
+
+
+def write_objects(layers, duplicates, folder, o, meta, context, check):
+    from qgis.core import QgsVectorLayer
+
     meta.update(duplicates_removed=duplicates)
     if not layers:
         layers["Point"] = QgsVectorLayer(
@@ -234,6 +292,7 @@ def lineage(layer, check):
                     return info
                 if isinstance(data, dict) and data.get("sha256") == info["sha256"]:
                     info["metadata_sha256"] = filehash(side, check)
+                    info["sources"] = data.get("sources", [])
                     for k in (
                         "name",
                         "dataset",
@@ -258,19 +317,26 @@ def run(
     source=None,
     layer=None,
     areas=None,
+    reference=None,
     store=None,
 ):
     from .automation import load_layer
 
+    if reference is not None:
+        if action != "raster" or not Path(reference).is_file():
+            raise GeoError("Invalid zone source")
+        areas = Path(reference)
     cat.validate(options)
     o = options
+    budget(o)
     key = o.get(
         "provider",
-        dict(boundary="gb", osm="osm", discover="gb", hydro="hydro").get(
-            action, "local"
-        ),
+        dict(
+            places="places", boundary="gb", osm="osm", discover="gb", hydro="hydro"
+        ).get(action, "local"),
     )
     allowed = dict(
+        places=("places",),
         boundary=("gb", "ne", "hdx"),
         osm=("osm", "overpass"),
         discover=("gb",),
@@ -299,7 +365,7 @@ def run(
         areas = layer
     if "source_epsg" in o and action == "spatial":
         raise GeoError("Reproject inputs before spatial processing")
-    if source and key != "local":
+    if (source or areas is not None and action == "raster") and key != "local":
         raise GeoError("Choose either local or remote data")
     destination = Path(destination)
     if destination.exists():
@@ -314,6 +380,13 @@ def run(
     check()
     with collection(destination, check) as folder:
         if action == "discover":
+            meta["population_products"] = {
+                "unconstrained_counts": {
+                    "years": list(range(2000, 2021)),
+                    "unit": "people/cell",
+                    "availability": "country specific",
+                }
+            }
             meta["providers"] = {k: p.metadata() for k, p in cat.PROVIDERS.items()}
             if not o.get("registry_only"):
                 rows, meta["catalog"] = cat.catalog(cache, check, progress)
@@ -322,10 +395,77 @@ def run(
                 )
         elif action == "cache":
             meta.update(entries=cache.manage(check, o.get("clear")))
-        elif action in ("boundary", "hydro"):
-            boundary(cache, folder, o, meta, context, check, progress)
+        elif action in ("boundary", "places", "hydro"):
+            boundary(
+                cache, folder, dict(o, provider=key), meta, context, check, progress
+            )
+        elif action == "local_osm":
+            path = Path(source)
+            if not path.is_file() or path.suffix.lower() not in (".pbf", ".osm"):
+                raise GeoError("Choose an OSM XML or PBF")
+            validate_file(path, path.suffix.lower()[1:])
+            meta.update(
+                outputs={},
+                license="ODbL 1.0",
+                attribution=cat.OSM,
+                source_sha256=filehash(path, check),
+                warning="Verify local extract version and completeness",
+            )
+            write_objects(*collect([path], o, check), folder, o, meta, context, check)
         elif action == "osm":
-            osm(cache, folder, o, meta, context, check, progress)
+            try:
+                osm(cache, folder, o, meta, context, check, progress)
+            except NetworkError as exc:
+                chosen = o.get("fallback")
+                if (
+                    chosen not in ("cache", "osm")
+                    or (chosen == "osm" and (key != "overpass" or not o.get("region")))
+                    or any(folder.iterdir())
+                ):
+                    raise
+                if chosen == "cache":
+                    from copy import copy
+
+                    cache = copy(cache)
+                    cache.offline = True
+                    cache.refresh = False
+                actual = key if chosen == "cache" else "osm"
+                meta = cat.PROVIDERS[actual].metadata(
+                    operation=action,
+                    settings=o,
+                    fallback=dict(requested=key, selected=chosen, error=exc.diagnostic),
+                )
+                host.feedback.pushWarning("Fallback / مصدر بديل: " + chosen)
+                osm(
+                    cache,
+                    folder,
+                    dict(o, provider=actual),
+                    meta,
+                    context,
+                    check,
+                    progress,
+                )
+        elif action in PAIRS - {"spatial"}:
+            from .geo_entities import integrate, compare
+
+            if areas is None:
+                raise GeoError("Choose both source layers")
+            meta["inputs"] = [lineage(layer, check), lineage(areas, check)]
+            if action == "combine":
+                result, meta["conflicts"] = integrate(
+                    layer, areas, o, folder, context, check
+                )
+                save(result, folder, o, meta, context, check)
+            else:
+                meta["review"] = compare(
+                    layer,
+                    areas,
+                    o,
+                    folder,
+                    context,
+                    check,
+                    hierarchy=action == "hierarchy",
+                )
         elif action == "spatial":
             if areas is None:
                 raise GeoError("Polygon coverage required")
@@ -335,18 +475,9 @@ def run(
             result, meta["statistics"] = spatial(host, layer, areas, o, check)
             save(result, folder, o, meta, context, check)
         elif key != "local":
-            url, version = cat.specialized(key, o)
-            with cache.fetch(url, "tif", check, progress, version=version) as (
-                path,
-                receipt,
-            ):
-                meta.update(
-                    url=url,
-                    version=version,
-                    receipt=receipt,
-                    retrieved=receipt["retrieved"],
-                )
-                raster(path, folder, meta, o, check)
+            from .geo_grid import remote
+
+            remote(cache, key, folder, o, meta, check, progress)
         else:
             if not source:
                 raise GeoError("Choose a local file")
@@ -361,13 +492,43 @@ def run(
                 if action == "raster":
                     if path.suffix.lower() not in (".tif", ".tiff"):
                         raise GeoError("Choose a GeoTIFF")
-                    raster(path, folder, meta, o, check)
+                    if (
+                        "product" in o
+                        or "validation" in o
+                        or "bbox" in o
+                        or "target_epsg" in o
+                        or areas
+                    ):
+                        from .geo_grid import grid
+
+                        meta["quality"] = grid([path], folder, o, check, mask=areas)
+                        meta.update(
+                            {
+                                k: meta["quality"][k]
+                                for k in (
+                                    "crs",
+                                    "sha256",
+                                    "original_crs",
+                                    "width",
+                                    "height",
+                                )
+                            }
+                        )
+                    else:
+                        raster(path, folder, meta, o, check)
                 else:
+                    if path.suffix.lower() == ".xlsx":
+                        from .geo_import import spreadsheet
+
+                        path = spreadsheet(path, Path(tmp), o, check)
+                        o = dict(o, encoding="utf-8")
                     data = vector(path, o, check)
                     try:
                         if action == "quality":
                             meta.update(
-                                quality=quality(data, check, o.get("required", [])),
+                                quality=quality(
+                                    data, check, o.get("required", []), profile=o
+                                ),
                                 original_crs=data.crs().authid()
                                 or data.crs().toWkt()
                                 or None,
@@ -377,6 +538,8 @@ def run(
                     finally:
                         del data
         check()
+        if action == "raster" and areas is not None:
+            meta["zone_sha256"] = filehash(Path(areas), check)
         if action == "quality":
             meta["crs"] = meta["original_crs"]
         if "receipt" in meta or meta.get("receipts"):
@@ -388,6 +551,9 @@ def run(
             meta["cache_age_days"] = round(
                 (datetime.now(timezone.utc).timestamp() - receipt["created"]) / 86400, 3
             )
+        from .geo_credits import manifest
+
+        meta.update(manifest(meta.get("inputs", [meta])))
         (folder / "metadata.json").write_text(
             json.dumps(meta, ensure_ascii=False, allow_nan=False, indent=2),
             encoding="utf8",
