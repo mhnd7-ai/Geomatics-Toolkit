@@ -321,3 +321,49 @@ s.transfer(c.NE,p,check,lambda *x:os._exit(23),limit=32,opener=o)
             )["status"],
             "potential duplicate",
         )
+
+    def test_cache_contention_and_orphan_cleanup(self):
+        cache = s.Cache(self.root)
+        with (
+            patch("survey_tools.recovery.acquire", side_effect=ValueError),
+            patch.object(s, "wait"),
+        ):
+            with self.assertRaisesRegex(s.GeoError, "busy"):
+                cache.manage(check)
+        orphan = self.root / ("c" * 64 + ".blob")
+        stage = self.root / "stage-abandoned"
+        stage.mkdir()
+        orphan.write_bytes(b"discard")
+        self.assertEqual(cache.manage(check), [])
+        self.assertFalse(stage.exists() or orphan.exists())
+        with self.assertRaises(s.GeoError):
+            cache.inspect("../escape", check)
+
+    def test_redirect_and_tls_policy(self):
+        import ssl
+
+        req = s.Request(c.NE)
+        r = s.Redirect()
+        for url in (
+            c.GB,
+            "http://naturalearth.s3.amazonaws.com/",
+            "https://example.invalid/",
+        ):
+            with self.assertRaises(s.GeoError):
+                r.redirect_request(req, None, 302, "", {}, url)
+        self.assertEqual(
+            r.redirect_request(req, None, 302, "", {}, c.REGIONS).full_url, c.REGIONS
+        )
+        handler = s.Transport(13)
+        with patch.object(handler, "do_open") as opened:
+            handler.https_open(req)
+            ctx = opened.call_args.kwargs["context"]
+            self.assertEqual(ctx.verify_mode, ssl.CERT_REQUIRED)
+            self.assertTrue(ctx.check_hostname)
+            connection = opened.call_args.args[0]("example.invalid")
+            connection.sock = Mock()
+            with patch.object(s.http.client.HTTPSConnection, "connect"):
+                connection.connect()
+            connection.sock.settimeout.assert_called_once_with(13)
+        self.assertEqual(s.delay("bad date"), 0)
+        self.assertEqual(s.delay("Wed, 21 Oct 2015 07:28:00 GMT"), 0)
