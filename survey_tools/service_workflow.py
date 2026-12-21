@@ -135,6 +135,9 @@ class SurveyProvider(QgsProcessingProvider):
         return label("Survey Tools", "أدوات المساحة")
 
     def loadAlgorithms(self):
+        from .geo_algorithm import TITLES, AtlasData
+        for name in TITLES:
+            self.addAlgorithm(AtlasData(name))
         self.addAlgorithm(ServiceAnalysis())
         from .workflow_algorithm import WorkflowAlgorithm
         from .atlas import AtlasAlgorithm

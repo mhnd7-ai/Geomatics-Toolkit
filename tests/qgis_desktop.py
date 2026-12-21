@@ -23,6 +23,7 @@ def probe():
             algorithm_id = "surveytools:neighborhood_services"
             assert registry.algorithmById(algorithm_id)
             assert registry.algorithmById("surveytools:workflow")
+            assert registry.algorithmById("surveytools:geo_boundary")
             plugin = utils.plugins["survey_tools"]
             assert Path(sys.modules["survey_tools"].__file__).resolve().parent == Path(os.environ["QA_PLUGIN"]).resolve()
             print("Loaded package from", sys.modules["survey_tools"].__file__, file=log)
@@ -122,6 +123,7 @@ def probe():
             assert utils.unloadPlugin("survey_tools")
             assert not registry.algorithmById(algorithm_id)
             assert not registry.algorithmById("surveytools:workflow")
+            assert not registry.algorithmById("surveytools:geo_boundary")
             assert not registry.algorithmById("surveytools:atlas")
             assert utils.loadPlugin("survey_tools") and utils.startPlugin("survey_tools")
             assert registry.algorithmById("surveytools:atlas")

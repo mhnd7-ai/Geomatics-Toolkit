@@ -1,0 +1,2 @@
+cycle seconds exit cases
+1 45 0 77

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "steps": [
+    {"id":"regions","operation":"geo_boundary","params":{"options":{"provider":"hdx","level":2,"parent":"EGY.002"},"destination":"regions"}},
+    {"id":"schools","operation":"geo_osm","params":{"options":{"region":"egypt","categories":["schools"],"bbox":[29.38,30.26,30.16,31.34],"sites":true},"destination":"schools"}},
+    {"id":"summary","operation":"geo_spatial","params":{"layer":{"step":"schools","output":"layer"},"areas":{"step":"regions","output":"layer"},"options":{"operation":"count"},"destination":"summary"}}
+  ]
+}
