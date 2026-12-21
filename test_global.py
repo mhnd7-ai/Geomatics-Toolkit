@@ -258,3 +258,66 @@ s.transfer(c.NE,p,check,lambda *x:os._exit(23),limit=32,opener=o)
             [f[-1] for f in fixtures],
         )
         self.assertEqual(len(set(result)), 5)
+
+    def test_recovery_without_ranges(self):
+        from survey_tools.geo_resume import atomic
+
+        self.interrupt()
+        result = self.get(
+            HTTPError(c.NE, 416, "", {}, None), response(b"new!"), retries=1
+        )
+        self.assertEqual(result["resumed_from"], 0)
+        self.assertEqual(self.p.read_bytes(), b"new!")
+        record = self.root / "atomic"
+        atomic(record, {"v": 2})
+        with self.assertRaises(ValueError):
+            atomic(record, {"v": float("nan")})
+        self.assertEqual(record.read_bytes(), b'{"v": 2}')
+        self.assertFalse(list(self.root.glob("state-*")))
+        for status, length in [(201, 4), (200, 33), (200, -1)]:
+            bad = response()
+            bad.status = status
+            bad.headers["Content-Length"] = str(length)
+            with self.assertRaises(s.GeoError):
+                self.get(bad)
+
+    def test_source_contracts(self):
+        c.validate(
+            dict(types={"temperature": "number"}, chunk=512, year=2009, max_span=0.1)
+        )
+        for bad in (
+            dict(types=[]),
+            dict(chunk=True),
+            dict(max_span=0),
+            dict(required=[2]),
+        ):
+            with self.assertRaises(s.GeoError):
+                c.validate(bad)
+        with self.assertRaises(s.GeoError):
+            c.recommend([0, 0, 1, 1], "invalid")
+        self.assertEqual(c.recommend([4, 57, 5, 58]), "EPSG:32632")
+        self.assertEqual(c.recommend([0, 0, 1, 1], "display"), "EPSG:4326")
+        for key, opts in [
+            ("worldpop", dict(iso="eg")),
+            ("cover", dict(lat=1, lon=0)),
+            ("dem", dict(lat=111, lon=3)),
+            ("hydro", dict(region="../bad", accepted_license=True)),
+        ]:
+            with self.assertRaises(s.GeoError):
+                c.specialized(key, opts)
+        sources = [dict(provider="local", year=y, level=2) for y in (2021, 2023)]
+        with self.assertRaisesRegex(s.GeoError, "Ambiguous"):
+            choose(sources, 2, ["local"])
+        self.assertEqual(choose(sources, 2, ["local"], "2021"), sources[0])
+        with self.assertRaises(s.GeoError):
+            score({}, {}, 1, False, dict(fuzzy=2))
+        self.assertEqual(
+            score(
+                dict(id="a", namespace="key"),
+                dict(id="a", namespace="key"),
+                5000,
+                False,
+                {},
+            )["status"],
+            "potential duplicate",
+        )
