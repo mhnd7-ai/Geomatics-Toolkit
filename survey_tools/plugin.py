@@ -33,8 +33,15 @@ class SurveyTools:
 
     def initProcessing(self):
         if not hasattr(self, "provider"):
-            self.provider = SurveyProvider()
-            QgsApplication.processingRegistry().addProvider(self.provider)
+            registry = QgsApplication.processingRegistry()
+            existing = registry.providerById("surveytools")
+            if getattr(existing, "retiring", False):
+                # Reloaded while a cancelled workflow still holds it.
+                existing.retiring = False
+                self.provider = existing
+            else:
+                self.provider = SurveyProvider()
+                registry.addProvider(self.provider)
 
     def initGui(self):
         self.initProcessing()
@@ -96,20 +103,12 @@ class SurveyTools:
             self.hub.hide()
             self.hub.deleteLater()
             del self.hub
+        release = self._provider_release()
         if hasattr(self, "editor"):
-            self.editor.hide()
-            if self.editor.task:
-                # A queued task cancelled before run() may never emit executed.
-                # Keep worker context alive through task destruction in that case.
-                self.editor.task.destroyed.connect(self.editor.deleteLater)
-                self.editor.task.executed.connect(self.editor.deleteLater)
-                self.editor.stop()
-            else:
-                self.editor.deleteLater()
+            self.editor.unload(release)
             del self.editor
-        if hasattr(self, "provider"):
-            QgsApplication.processingRegistry().removeProvider(self.provider)
-            del self.provider
+        else:
+            release()
         if hasattr(self, "action"):
             self.iface.removePluginMenu(self.menu, self.action)
             self.iface.removePluginMenu(self.menu, self.navigator)
@@ -117,6 +116,20 @@ class SurveyTools:
             self.action.deleteLater()
             self.iface.removePluginMenu(self.menu, self.automation)
             self.automation.deleteLater()
+
+    def _provider_release(self):
+        """Detach the provider and return the callback that removes it."""
+        provider = self.__dict__.pop("provider", None)
+        if provider is not None:
+            provider.retiring = True
+
+        def release():
+            # A reload may have claimed the provider in the meantime.
+            if provider is not None and getattr(provider, "retiring", False):
+                provider.retiring = False
+                QgsApplication.processingRegistry().removeProvider(provider)
+
+        return release
 
     def open(self):
         dialog = SurveyDialog(self.iface)
