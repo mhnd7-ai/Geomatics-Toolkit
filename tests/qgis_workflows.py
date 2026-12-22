@@ -1070,6 +1070,96 @@ class DialogTests(unittest.TestCase):
         with self.assertRaises(GeoError):
             request("miss", dict(provider="worldpop", year=2018, iso="FJI"))
 
+    def test_globe_widgets(self):
+        from survey_tools.globe_window import Dialog
+        from survey_tools.globe_data import record
+        from survey_tools.globe_prepare import coverage
+        from survey_tools.geo_store import GeoError
+        from qgis.PyQt.QtCore import Qt
+        from qgis.PyQt.QtTest import QTest
+        g=QgsGeometry.fromWkt("POLYGON((0 0,0 1,1 1,1 0,0 0))")
+        r=record(g,"local","custom",1,"1","001","بَيْت")
+        d=Dialog(None,True,self.directory)
+        self.addCleanup(d.close)
+        d.show()
+        self.assertEqual(d.layoutDirection(),Qt.RightToLeft)
+        self.assertTrue(d.offline.isChecked())
+        d.set_entries([r])
+        d.filter.setText("بيت")
+        d.search_all()
+        self.assertEqual(d.model.rowCount(),1)
+        d.pick(QgsGeometry.fromWkt("POINT(0.2 0.3)"))
+        self.assertEqual(d.highlights(),[r])
+        QTest.mouseClick(d.add, Qt.LeftButton)
+        self.assertEqual(d.rows,[r])
+        preset=d.snapshot()
+        d.undo(-1)
+        self.assertFalse(d.rows)
+        d.undo(1)
+        d.apply(preset)
+        self.assertEqual(d.rows,[r])
+        d.custom.setChecked(True)
+        d.pick(g)
+        self.assertEqual(len(d.rows),2)
+        with self.assertRaises(GeoError):coverage(d.rows,False,lambda:None)
+        self.assertEqual(coverage(d.rows,True,lambda:None)[0].featureCount(),1)
+        d.close()
+        d.show()
+        self.assertEqual(d.nav.count(),7)
+
+    def test_globe_tasks(self):
+        from survey_tools.globe_window import Dialog
+        from qgis.PyQt.QtCore import QEventLoop,QTimer
+        d=Dialog(None,False,self.directory)
+        self.addCleanup(d.close)
+        d.show()
+        results=[]
+        loop=QEventLoop()
+        timer=QTimer()
+        timer.setSingleShot(True)
+        timer.timeout.connect(loop.quit)
+        d.settled.connect(lambda ok:loop.quit())
+        d.submit("old",lambda check,p:1,results.append)
+        d.pause_job()
+        self.assertTrue(d.job.hold.is_set())
+        d.pause_job()
+        d.submit("new",lambda check,p:2,results.append)
+        timer.start(15000)
+        loop.exec_()
+        self.assertEqual(results,[2])
+        with patch("survey_tools.geo_store.transfer",side_effect=AssertionError("offline")) as guard:
+            d.world.click()
+            timer.start(15000)
+            loop.exec_()
+            guard.assert_not_called()
+            self.assertIsNone(d.job)
+            self.assertIn("Failed",d.info.text())
+        d.custom.setChecked(True)
+        d.pick(QgsGeometry.fromWkt("POLYGON((2 2,2 3,3 3,3 2,2 2))"))
+        root=self.directory/"حدود"
+        d.output.setText(str(root))
+        d.start.click()
+        self.assertIsNotNone(d.job)
+        timer.start(15000)
+        loop.exec_()
+        self.assertTrue((root/"complete/summary.json").is_file(),d.info.text())
+        d.start.click()
+        self.assertIsNone(d.job)
+        d.submit("close",lambda check,p:3,results.append)
+        d.close()
+        self.assertIsNone(d.job)
+        self.assertEqual(results,[2])
+
+    def test_osm_collection_crs(self):
+        from survey_tools.geo_osm import _collect
+        geom=QgsGeometry.fromWkt("GEOMETRYCOLLECTION (POINT(1 1), LINESTRING(1 1,2 2))")
+        with patch("survey_tools.geo_osm.objects",return_value=[("r1",{"amenity":"school"},"test",geom.asWkb())]):
+            layers,_=_collect(["probe"],{"categories":["schools"]},lambda:None,{},[],lambda item:False)
+        layer=layers["GeometryCollection"]
+        self.assertEqual(layer.crs().authid(),"EPSG:4326")
+        self.assertEqual(layer.featureCount(),1)
+        self.assertFalse(next(layer.getFeatures()).geometry().isEmpty())
+
     def automation_provider(self):
         from survey_tools.service_workflow import SurveyProvider
 
@@ -1175,7 +1265,7 @@ class DialogTests(unittest.TestCase):
             # The packaged Desktop run already owns the live provider.
             plugin.initProcessing=lambda:None
         plugin.initGui()
-        self.assertEqual(self.iface.addPluginToMenu.call_count,3)
+        self.assertEqual(self.iface.addPluginToMenu.call_count,4)
         plugin.navigator.trigger()
         plugin.automation.trigger()
         self.assertTrue(plugin.hub.isVisible())
@@ -1183,7 +1273,7 @@ class DialogTests(unittest.TestCase):
         with patch("survey_tools.plugin.SurveyDialog.exec_",return_value=0):
             plugin.action.trigger()
         plugin.unload()
-        self.assertEqual(self.iface.removePluginMenu.call_count,3)
+        self.assertEqual(self.iface.removePluginMenu.call_count,4)
         self.assertEqual(bool(registry.providerById("surveytools")),bool(existing))
 
     def test_active_editor_unload(self):

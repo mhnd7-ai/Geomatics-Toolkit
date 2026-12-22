@@ -1,0 +1,362 @@
+"""Prepare separate, atomic atlas inputs using worker-owned layers."""
+
+from pathlib import Path
+import json
+import shutil
+from qgis.core import (
+    QgsProcessingFeedback,
+    QgsProcessingContext,
+    QgsFeature,
+    QgsVectorLayer,
+    QgsGeometry,
+    QgsFeatureRequest,
+    QgsSpatialIndex,
+    QgsMemoryProviderUtils,
+    QgsWkbTypes,
+    QgsRectangle,
+)
+from .globe import review, REFERENCE, key
+from .globe_data import geom, archive
+from .geo_engine import run
+from .geo_catalog import PROVIDERS, PLACES
+from .geo_store import GeoError
+from .geo_import import vector, save, crs
+from .geo_reference import conversion
+from .automation import Host
+from .geo_credits import manifest
+from .pages import collection
+
+
+def write(path, data):
+    with path.open("x", encoding="utf8") as stream:
+        json.dump(data, stream, ensure_ascii=False, allow_nan=False, indent=2)
+
+
+def envelope(rows):
+    box = QgsRectangle()
+    box.setNull()
+    for row in rows:
+        box.combineExtentWith(geom(row).boundingBox())
+    return [box.xMinimum(), box.yMinimum(), box.xMaximum(), box.yMaximum()]
+
+
+def coverage(rows, dissolve, check):
+    review(rows)
+    layer = QgsVectorLayer(
+        "MultiPolygon?crs=EPSG:4326&field=code:string(0)&field=label:string(0)&field=country:string&field=adm:string&field=provider:string&field=edition:string&field=population:double",
+        "Coverage",
+        "memory",
+    )
+    index = QgsSpatialIndex(flags=QgsSpatialIndex.FlagStoreFeatureGeometries)
+
+    def add(g, attrs):
+        if not g.convertToMultiType():
+            raise GeoError("Polygon promotion failed")
+        f = QgsFeature(layer.fields())
+        f.setGeometry(g)
+        f.setAttributes(attrs + [None])
+        if not layer.dataProvider().addFeature(f):
+            raise GeoError("Cannot write region")
+
+    if not rows:
+        raise GeoError("Choose a region / اختار منطقة")
+    parts = []
+    for i, r in enumerate(rows):
+        check()
+        g = geom(r)
+        if r["invalid"] or g.isEmpty() or not g.isGeosValid():
+            raise GeoError("Invalid coverage / حدود غير صالحة")
+        if not dissolve:
+            for j in index.intersects(g.boundingBox()):
+                other = index.geometry(j)
+                if g.intersects(other) and not g.touches(other):
+                    raise GeoError(
+                        "Overlapping regions. Dissolve or remove overlaps / تداخل في الحدود"
+                    )
+            f = QgsFeature(i)
+            f.setGeometry(g)
+            if not index.addFeature(f):
+                raise GeoError("Index failed")
+            add(
+                g, [r[k] for k in ("id", "name", "iso", "level", "provider", "version")]
+            )
+        parts.append(g)
+    union = QgsGeometry.unaryUnion(parts) if len(parts) > 1 else parts[0]
+    if union.isEmpty() or not union.isGeosValid():
+        raise GeoError("Invalid union")
+    if dissolve:
+        add(union, ["union", "Combined / مجمع", "", "", "derived", ""])
+    return layer, union
+
+
+def clip(source, zone, o, ctx, check):
+    """Coarse spatial prefilter, exact intersection, retain original columns."""
+    if not source.crs().isValid():
+        raise GeoError("Missing CRS")
+    if o["geometry"] and int(source.geometryType()) != o["geometry"] - 1:
+        raise GeoError("Unexpected geometry type")
+    mask = QgsGeometry(zone)
+    if source.crs() != crs(4326):
+        if int(mask.transform(conversion(crs(4326), source.crs(), ctx, {}))):
+            raise GeoError("Cannot project study area")
+    wkb = (
+        source.wkbType()
+        if source.geometryType() == 0
+        else QgsWkbTypes.multiType(source.wkbType())
+    )
+    result = QgsMemoryProviderUtils.createMemoryLayer(
+        "Clipped", source.fields(), wkb, source.crs()
+    )
+    engine = QgsGeometry.createGeometryEngine(mask.constGet())
+    engine.prepareGeometry()
+    batch = []
+    invalid = 0
+
+    def flush():
+        if batch and not result.dataProvider().addFeatures(batch)[0]:
+            raise GeoError("Cannot retain attributes")
+        batch.clear()
+
+    field = o.get("field")
+    if field and field not in source.fields().names():
+        raise GeoError("Check attribute field")
+    for f in source.getFeatures(QgsFeatureRequest().setFilterRect(mask.boundingBox())):
+        check()
+        if field and str(f[field]) != o.get("value"):
+            continue
+        g = f.geometry()
+        if g.isEmpty() or not g.isGeosValid():
+            invalid += 1
+            continue
+        if not engine.intersects(g.constGet()):
+            continue
+        if not engine.contains(g.constGet()):
+            g = g.intersection(mask)
+            if g.lastError():
+                raise GeoError("Failed intersection")
+            if g.isEmpty() or g.type() != source.geometryType():
+                continue
+        if QgsWkbTypes.isMultiType(wkb):
+            g.convertToMultiType()
+        f.setGeometry(g)
+        batch.append(f)
+        if len(batch) >= o["chunk"]:
+            flush()
+    flush()
+    result.updateExtents()
+    return result, invalid
+
+
+def prepare(cache, check, progress, rows, o, root):
+    from .atlas import atlas
+
+    class Feedback(QgsProcessingFeedback):
+        def setProgressText(self, value):
+            progress(value, None)
+
+        def pushWarning(self, value):
+            progress(value, None)
+
+    host = Host(QgsProcessingContext(), Feedback())
+    ctx = host.context.transformContext()
+    opts = dict(profile=o["profile"], chunk=o["chunk"], memory_mb=o["memory_mb"])
+    outputs = []
+
+    def stage(name, source, records, extra):
+        check()
+        meta = dict(
+            operation=name, regions=[key(r) for r in rows], **extra, **manifest(records)
+        )
+        with collection(root / name, check) as dest:
+            save(source, dest, dict(opts, target_epsg=o["epsg"]), meta, ctx, check)
+            write(dest / "metadata.json", meta)
+        outputs.append(
+            dict(
+                name=name,
+                count=meta["quality"]["written"],
+                invalid=meta["quality"]["invalid"],
+                excluded=meta.get("excluded", 0),
+                sha256=meta["sha256"],
+            )
+        )
+        return vector(root / name / "data.gpkg", {}, check)
+
+    def notify(title, p):
+        check()
+        progress(title, p)
+
+    if root.exists():
+        raise GeoError("Choose an unused output folder")
+    if shutil.disk_usage(root.parent).free < 1024**2:
+        raise GeoError("Insufficient disk space")
+    notify("Coverage / التغطية", 3)
+    layer, zone = coverage(rows, o["dissolve"], check)
+    refs = []
+    for r in rows:
+        refs.append(
+            PROVIDERS.get(r["provider"], PROVIDERS["local"]).metadata(
+                version=r["version"],
+                coverage=r["iso"],
+                url=r.get("url"),
+                license=r.get("license"),
+                attribution=r.get("attribution"),
+                retrieved=r.get("retrieved"),
+            )
+            if r.get("license")
+            else PROVIDERS.get(r["provider"], PROVIDERS["local"]).metadata(
+                version=r["version"], coverage=r["iso"], url=r.get("url")
+            )
+        )
+    root.mkdir()
+    write(
+        root / "selection.json",
+        dict(
+            regions=[{k: v for k, v in r.items() if k != "wkb"} for r in rows],
+            extent=envelope(rows),
+            dissolved=o["dissolve"],
+        ),
+    )
+    polygons = stage("coverage", layer, refs, {})
+    source = o["source"]
+    points = None
+
+    def process(name, src, metadata):
+        nonlocal points
+        clipped, n = clip(src, zone, o, ctx, check)
+        saved = stage(
+            name,
+            clipped,
+            [*refs, metadata],
+            dict(excluded=n, filter_field=o.get("field")),
+        )
+        if saved.geometryType() == 0:
+            if points is None or not points.featureCount():
+                points = saved
+        if o["duplicates"]:
+            fields = {k.lower(): k for k in saved.fields().names()}
+            mapping = {
+                k: fields[k]
+                for k in ("name", "category", "phone", "address")
+                if k in fields
+            }
+            if not mapping:
+                raise GeoError("Duplicate review requires named attributes")
+            run(
+                host,
+                "match",
+                root / (name + "-review"),
+                dict(mapping=[mapping] * 2),
+                check,
+                layer=saved,
+                areas=saved,
+            )
+
+    cats = o["categories"]
+    if source in ("reference", "places"):
+        files = (
+            {k: REFERENCE[k] for k in cats}
+            if source == "reference"
+            else {"places": PLACES}
+        )
+        if not files:
+            raise GeoError("Select feature types")
+        for i, (name, url) in enumerate(files.items()):
+            notify(name, 10 + i * 65 / len(files))
+            with archive(cache, url, check, progress) as (src, receipt):
+                try:
+                    process(
+                        name,
+                        src,
+                        PROVIDERS["ne"].metadata(
+                            dataset=name,
+                            version=receipt["sha256"],
+                            retrieved=receipt["retrieved"],
+                            url=url,
+                        ),
+                    )
+                finally:
+                    del src
+    elif source in ("osm", "overpass", "local_osm", "local", "hydro"):
+        notify(source, 15)
+        action = {"local": "import", "local_osm": "local_osm", "hydro": "hydro"}.get(
+            source, "osm"
+        )
+        args = {}
+        if action in ("import", "local_osm"):
+            args["source"] = Path(o["input"])
+        if action in ("local_osm", "osm"):
+            opts.update(
+                categories=cats,
+                bbox=envelope(rows),
+                sites=o["geometry"] == 1 or o["atlas"],
+            )
+            if action == "osm":
+                opts["provider"] = source
+                if o.get("region"):
+                    opts["region"] = o["region"]
+                if o["fallback"] != "none":
+                    opts["fallback"] = o["fallback"]
+        if source == "hydro":
+            opts.update(
+                region=o["region"], member=o["member"], accepted_license=o["accept"]
+            )
+        result = run(host, action, root / "original", opts, check, store=cache, **args)[
+            0
+        ]["layer"]
+        info = json.loads((root / "original/metadata.json").read_bytes())
+        if info.get("outputs") and not opts.get("sites"):
+            for family in info["outputs"]:
+                if (root / "original" / (family + ".gpkg")).is_file():
+                    src = vector(root / "original" / (family + ".gpkg"), {}, check)
+                    if (
+                        not o["geometry"]
+                        or int(src.geometryType()) + 1 == o["geometry"]
+                    ):
+                        process(family, src, info)
+            if len(outputs) == 1:
+                process("features", result, info)
+        else:
+            process("features", result, info)
+    elif source != "coverage":
+        notify(source, 12)
+        args = {}
+        if source in ("climate", "hydrosheds"):
+            args["source"] = Path(o["input"])
+            opts.update(
+                product="category" if source == "hydrosheds" else "climate",
+                units=o["units"],
+                variable=o["variable"],
+                period=o["period"],
+            )
+        else:
+            opts.update(provider=source, bbox=envelope(rows))
+            if source == "worldpop":
+                if len(set(r["iso"] for r in rows)) != 1:
+                    raise GeoError("Choose one country")
+                opts.update(iso=rows[0]["iso"], year=o["year"])
+        run(host, "raster", root / "raster", opts, check, store=cache, **args)
+        outputs.append(
+            dict(
+                name="raster",
+                quality=json.loads((root / "raster/metadata.json").read_bytes())[
+                    "quality"
+                ],
+            )
+        )
+    if o["atlas"]:
+        if points is None or not points.featureCount():
+            raise GeoError("Atlas needs point results / الأطلس يحتاج نقاط")
+        notify("Atlas / الأطلس", 85)
+        atlas(
+            polygons,
+            points,
+            "label",
+            "population",
+            root / "atlas",
+            dict(dpi=96, individual=False, png=False),
+            check,
+        )
+    check()
+    with collection(root / "complete", check) as dest:
+        write(dest / "summary.json", outputs)
+    return outputs

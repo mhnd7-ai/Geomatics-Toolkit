@@ -26,7 +26,7 @@ from urllib.error import HTTPError, URLError
 HOSTS = set(
     "data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
 )
-AGENT = "Geomatics-Toolkit/1.9.1 (+https://github.com/mhnd7-ai/Geomatics-Toolkit)"
+AGENT = "Geomatics-Toolkit/1.10.0 (+https://github.com/mhnd7-ai/Geomatics-Toolkit)"
 MB = 1024**2
 
 

@@ -148,6 +148,9 @@ class Home(QDialog):
         self.lang = QComboBox()
         self.lang.addItems(["العربية", "English"])
         self.lang.setCurrentIndex(self.tools.language.currentIndex())
+        self.world = QPushButton()
+        self.world.clicked.connect(lambda: plugin.global_atlas())
+        top.addWidget(self.world)
         top.addWidget(self.lang)
         split = QSplitter()
         self.nav = QListWidget()
@@ -196,6 +199,7 @@ class Home(QDialog):
     def translate(self):
         self.setLayoutDirection(self.t(Qt.LeftToRight, Qt.RightToLeft))
         self.tools.language.setCurrentIndex(self.lang.currentIndex())
+        self.world.setText(self.t("Global Atlas Generator", "مولد الأطلس العالمي"))
         self.nav.clear()
         self.nav.addItems([self.t(*g) for g in GROUPS])
         self.query.setPlaceholderText(

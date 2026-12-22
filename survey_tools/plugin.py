@@ -49,6 +49,24 @@ class SurveyTools:
         self.navigator.triggered.connect(self.home)
         self.iface.addPluginToMenu(self.menu, self.navigator)
 
+        self.globe_action = QAction(
+            QgsApplication.getThemeIcon("/mActionZoomFullExtent.svg"),
+            "Global Atlas Generator | مولد الأطلس العالمي",
+            self.iface.mainWindow(),
+        )
+        self.globe_action.triggered.connect(self.global_atlas)
+        self.iface.addPluginToMenu(self.menu, self.globe_action)
+        if hasattr(self.iface, "addToolBarIcon"):
+            self.iface.addToolBarIcon(self.globe_action)
+
+    def global_atlas(self):
+        from .globe_window import Dialog
+
+        if not hasattr(self, "studio"):
+            self.studio = Dialog(self.iface.mainWindow())
+        self.studio.show()
+        self.studio.raise_()
+
     def home(self):
         from .home import Home
         if not hasattr(self, "hub"):
@@ -65,6 +83,17 @@ class SurveyTools:
         self.editor.raise_()
 
     def unload(self):
+        if hasattr(self, "studio"):
+            self.studio.shutdown()
+            self.studio.hide()
+            self.studio.deleteLater()
+            del self.studio
+        if hasattr(self, "globe_action"):
+            self.iface.removePluginMenu(self.menu, self.globe_action)
+            if hasattr(self.iface, "removeToolBarIcon"):
+                self.iface.removeToolBarIcon(self.globe_action)
+            self.globe_action.deleteLater()
+            del self.globe_action
         if hasattr(self, "hub"):
             self.hub.hide()
             self.hub.deleteLater()

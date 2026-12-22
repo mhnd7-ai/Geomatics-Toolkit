@@ -129,6 +129,10 @@ def _collect(paths, o, check, layers, boxes, seen):
                 )
                 if not layer.isValid():
                     raise GeoError("Unsupported OSM geometry family")
+                if family == "GeometryCollection":
+                    # Some memory providers parse this URI as a non-spatial table.
+                    from qgis.core import QgsCoordinateReferenceSystem
+                    layer.setCrs(QgsCoordinateReferenceSystem("EPSG:4326"))
                 layers[family] = layer
             layer = layers[family]
             if family.startswith("Multi") and not g.isMultipart():

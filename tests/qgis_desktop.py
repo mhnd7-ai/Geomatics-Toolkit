@@ -27,6 +27,10 @@ def probe():
             for action in ("match","combine","hierarchy","places","local_osm"):
                 assert registry.algorithmById("surveytools:geo_"+action)
             plugin = utils.plugins["survey_tools"]
+            plugin.globe_action.trigger()
+            assert plugin.studio.isVisible() and plugin.studio.offline.isChecked()
+            assert plugin.studio.grab().save(str(evidence / "global-atlas.png"))
+            plugin.studio.close()
             assert Path(sys.modules["survey_tools"].__file__).resolve().parent == Path(os.environ["QA_PLUGIN"]).resolve()
             print("Loaded package from", sys.modules["survey_tools"].__file__, file=log)
             def close_dialog():
