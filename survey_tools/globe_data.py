@@ -12,9 +12,12 @@ from .geo_reference import conversion
 from .globe import key
 
 
-def geom(r):
+def geom(r, *, preview=False):
     g = QgsGeometry()
-    if not g.fromWkb(r["wkb"]) and g.isNull():
+    if (
+        not g.fromWkb(r.get("_preview", r["wkb"]) if preview else r["wkb"])
+        and g.isNull()
+    ):
         raise GeoError("Invalid geometry")
     return g
 
@@ -30,7 +33,17 @@ def record(g, provider, iso, level, version, ident, name, aliases=(), **meta):
         or b.yMaximum() > 90.000001
     ):
         raise GeoError("Outside WGS84")
+    # Simplify once during worker-side adaptation, not on each selection signal.
+    if g.constGet().nCoordinates() > 1500:
+        simple = g.simplify(b.width() / 1200)
+        if (
+            not simple.isEmpty()
+            and simple.type() == 2
+            and simple.constGet().nCoordinates() < g.constGet().nCoordinates()
+        ):
+            meta["_preview"] = bytes(simple.asWkb())
     return dict(
+        _bounds=(b.xMinimum(), b.yMinimum(), b.xMaximum(), b.yMaximum()),
         provider=provider,
         iso=iso,
         level=str(level),

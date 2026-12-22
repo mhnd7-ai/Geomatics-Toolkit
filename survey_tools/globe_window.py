@@ -743,7 +743,10 @@ class Dialog(QDialog):
                 self.predicate.currentIndex()
             ]
             found = {key(r): r for r in self.highlights()} if extend else {}
+            box = g.boundingBox()
             for r in self.entries:
+                if not box.intersects(QgsRectangle(*r["_bounds"])):
+                    continue
                 shape = geom(r)
                 if getattr(shape, method)(g):
                     if key(r) in found:

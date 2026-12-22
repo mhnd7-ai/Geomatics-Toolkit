@@ -1,6 +1,6 @@
 """Real Qt interaction with the offline QGIS application, no live dependency."""
 
-import sys, json, time, traceback, resource
+import os, sys, json, time, traceback, resource
 from pathlib import Path
 
 sys.path[:0] = [".", "/usr/share/qgis/python/plugins"]
@@ -27,6 +27,7 @@ CASES = [
     ("M", "FJI", "Eastern", ""),
     ("N", "EGY", "Alexandria", "sites"),
     ("O", "DEU", "Bayern", ""),
+    ("O2", "ITA", "Piemonte", ""),
     ("P", "KEN", "Nairobi", ""),
     ("R", "IND", "Delhi", "NewDelhi"),
 ]
@@ -115,6 +116,8 @@ def run(case, iso, query, pbf, main, cache, osm):
             d.add.click()
         if case == "O":
             choose("AUT", "Salzburg")
+        if case == "O2":
+            choose("CHE", "Ticino")
         d.map.fit()
         assert d.rows
         result["selected"] = [key(r) for r in d.rows]
@@ -151,15 +154,31 @@ def run(case, iso, query, pbf, main, cache, osm):
         if case == "A":
             shot("quality")
         d.nav.setCurrentIndex(5)
-        d.profile.setCurrentIndex(0)
+        compare = os.environ.get("ATLAS_COMPARE") == "1"
+        d.profile.setCurrentIndex(1 if compare else 0)
+        if compare and case in ("O", "O2"):
+            d.dissolve.setChecked(True)
+        result.update(profile=d.profile.currentText(), dissolve=d.dissolve.isChecked())
         if case == "A":
             shot("low")
         d.nav.setCurrentIndex(6)
         d.output.setText(str(folder / "prepared"))
-        d.atlas.setChecked(case not in ("M", "O", "P"))
+        d.atlas.setChecked(case not in ("M", "O", "O2", "P"))
         if case == "A":
             QTimer.singleShot(0, lambda: shot("progress"))
+        if compare and case == "R":
+            d.output.setText(str(folder / "stopped"))
+            d.start.click()
+            assert d.job
+            d.pause.click()
+            assert d.job.hold.is_set()
+            d.stop.click()
+            assert not d.job
+            d.output.setText(str(folder / "prepared"))
         action(d.start)
+        if compare and case == "R":
+            assert not (folder / "stopped/complete/summary.json").exists()
+            result["cancel_no_success"] = True
         parts = json.loads((folder / "prepared/complete/summary.json").read_bytes())
         result["outputs"] = {v["name"]: v["count"] for v in parts}
         result["atlas"] = (folder / "prepared/atlas/atlas.pdf").is_file()

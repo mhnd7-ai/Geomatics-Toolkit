@@ -211,7 +211,10 @@ def prepare(cache, check, progress, rows, o, root):
     write(
         root / "selection.json",
         dict(
-            regions=[{k: v for k, v in r.items() if k != "wkb"} for r in rows],
+            regions=[
+                {k: v for k, v in r.items() if k != "wkb" and not k.startswith("_")}
+                for r in rows
+            ],
             extent=envelope(rows),
             dissolved=o["dissolve"],
         ),

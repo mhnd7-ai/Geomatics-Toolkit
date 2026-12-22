@@ -1078,6 +1078,11 @@ class DialogTests(unittest.TestCase):
         from qgis.PyQt.QtCore import Qt
         from qgis.PyQt.QtTest import QTest
         g=QgsGeometry.fromWkt("POLYGON((0 0,0 1,1 1,1 0,0 0))")
+        from survey_tools.globe_data import geom
+        circle=QgsGeometry.fromWkt("POINT(0 0)").buffer(1,1024)
+        dense=record(circle,"local","custom",1,"1","002","dense")
+        self.assertLess(len(geom(dense,preview=True).asWkb()),len(dense["wkb"]))
+        self.assertEqual(bytes(circle.asWkb()),bytes(geom(dense).asWkb()))
         r=record(g,"local","custom",1,"1","001","بَيْت")
         d=Dialog(None,True,self.directory)
         self.addCleanup(d.close)

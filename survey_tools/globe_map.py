@@ -206,7 +206,7 @@ class Preview(QWidget):
         rect = QgsRectangle()
         rect.setNull()
         for r in self.selected or self.records:
-            rect.combineExtentWith(geom(r).boundingBox())
+            rect.combineExtentWith(QgsRectangle(*r["_bounds"]))
         if not rect.isEmpty():
             rect.scale(1.12)
             self.canvas.setExtent(rect)
@@ -232,11 +232,7 @@ class Preview(QWidget):
                 if r["candidate"]
                 else 3
             )
-            g = geom(r)
-            if g.constGet().nCoordinates() > 1500:
-                simple = g.simplify(g.boundingBox().width() / 1200)
-                if not simple.isEmpty() and simple.type() == 2:
-                    g = simple
+            g = geom(r, preview=True)
             sets[group].append(
                 (
                     g,
