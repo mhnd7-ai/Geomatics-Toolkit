@@ -283,6 +283,8 @@ def document(
                     2100,
                     2970,
                 )
+        from .geo_credits import credits
+        credits(folder,[source for l,_,overlay in inserts for source in (l,overlay) if hasattr(source,"providerType")],check)
         data.write('],"summary":' + dump(dict(records=total, counts=counts)) + "}")
     return {}, dict(records=total, pages=page)
 

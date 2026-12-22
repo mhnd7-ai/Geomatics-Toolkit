@@ -13,11 +13,16 @@ from qgis.core import (
 )
 from .automation import Host
 from .service_workflow import label, check_cancelled
-from .geo_engine import run, LAYERS
+from .geo_engine import run, LAYERS, PAIRS
 from .geo_import import vector
 from .geo_store import GeoError
 
 TITLES = {
+    "places": ("Natural Earth populated places", "التجمعات السكانية"),
+    "combine": ("Reconcile two sources", "توفيق مصدرين للبيانات"),
+    "match": ("Review matching entities", "مراجعة المعالم المتشابهة"),
+    "hierarchy": ("Validate parent boundaries", "فحص التبعية الإدارية"),
+    "local_osm": ("Import local OSM extract", "استيراد ملف محلي من خريطة الشارع"),
     "discover": ("Discover administrative coverage", "استكشاف التغطية الإدارية"),
     "boundary": ("Download administrative boundaries", "تنزيل الحدود الإدارية"),
     "osm": ("Retrieve OpenStreetMap features", "جلب معالم خريطة الشارع المفتوحة"),
@@ -57,7 +62,7 @@ class AtlasData(QgsProcessingAlgorithm):
         )
 
     def initAlgorithm(self, config=None):
-        if self.action in ("import", "quality", "raster", "spatial"):
+        if self.action in PAIRS | {"local_osm", "import", "quality", "raster"}:
             self.addParameter(
                 QgsProcessingParameterFile(
                     "SOURCE",
@@ -65,10 +70,15 @@ class AtlasData(QgsProcessingAlgorithm):
                     optional=self.action == "raster",
                 )
             )
-        if self.action == "spatial":
+        if self.action in PAIRS | {"raster"}:
             self.addParameter(
                 QgsProcessingParameterFile(
-                    "AREAS", label("Polygon file", "ملف المناطق"), optional=True
+                    "AREAS",
+                    label(
+                        "Second source or polygon zone",
+                        "المصدر الثاني أو منطقة التحليل",
+                    ),
+                    optional=True,
                 )
             )
         if self.action in LAYERS:
@@ -131,11 +141,15 @@ class AtlasData(QgsProcessingAlgorithm):
                 options["target_epsg"] = target
             dest = Path(self.parameterAsString(parameters, "OUTPUT", context))
             args = {}
-            if self.action in ("import", "quality", "raster", "spatial"):
+            if self.action in PAIRS | {"local_osm", "import", "quality", "raster"}:
                 source = self.parameterAsFile(parameters, "SOURCE", context)
                 if source:
                     args["source"] = Path(source)
-            if self.action == "spatial":
+            if self.action == "raster" and self.parameterAsFile(
+                parameters, "AREAS", context
+            ):
+                args["areas"] = Path(self.parameterAsFile(parameters, "AREAS", context))
+            if self.action in PAIRS:
                 mask = self.parameterAsFile(parameters, "AREAS", context)
                 args = dict(
                     layer=vector(args["source"], {}, check),

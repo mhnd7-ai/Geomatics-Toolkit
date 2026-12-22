@@ -3,16 +3,18 @@
 Key | Service and request | Observed integration
 ---|---|---
 gb | [geoBoundaries API](https://www.geoboundaries.org/api.html) gbOpen ALL/ALL and exact gjDownloadURL | Live catalog, EGY ADM1/2 and offline replay. Country-specific ADM0–5 availability.
-ne | [Natural Earth](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/) 110m countries | Live ZIP, Arabic Egypt match. Small-scale reference only.
+ne | [Natural Earth](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/) 110m countries and 10m first-level divisions | Live ZIP, Arabic Egypt match. Small-scale reference only.
 hdx | [Egypt COD-AB](https://data.humdata.org/dataset/cod-ab-egy) | Live single GeoJSON collection ZIP. Tested ADM1/2 with parent codes. Check exact membership before requesting 0 or 3.
 osm | [Geofabrik region index](https://download.geofabrik.de/index-v1.json) | Live [Egypt PBF](https://download.geofabrik.de/africa/egypt.html) and offline replay. Use region property id, subject to download limits.
 overpass | [Overpass public instance](https://dev.overpass-api.de/overpass-doc/en/preface/commons.html) | Experimental. XML fixture passed. Unusable response and HTTP 502 in live probes. Use Geofabrik.
 local | Local vector, ZIP or GeoTIFF | Offline. See [inputs](architecture.md).
-worldpop | [WorldPop](https://www.worldpop.org/) 2020 unconstrained population count, iso EGY | Live 3 arc second TIFF. This series is historical.
+worldpop | [WorldPop](https://www.worldpop.org/) 2000–2020 unconstrained population count, iso EGY | Live 3 arc second TIFF. This series is historical.
 dem | [Copernicus DEM GLO-30](https://registry.opendata.aws/copernicus-dem/) | Live DSM tile. Elevations include buildings and canopy.
 cover | [ESA WorldCover](https://esa-worldcover.org/en/data-access) 2021 v200 | Live 10 m land cover tile. For both tile sources use integer lon and lat of southwest corner (27,30 tested), multiples of three for cover.
-hydro | [HydroBASINS](https://www.hydrosheds.org/products/hydrobasins) standard regional v1c | Conditional downloader. Endpoint probe and URL generation only. Large regional file exceeds default caps. No end-to-end claim.
+hydro | [HydroBASINS](https://www.hydrosheds.org/products/hydrobasins) standard regional v1c | Greenland v1c level 03 imported with ID fields. Review invalid geometries before overlay.
 climate | [WorldClim 2.1](https://www.worldclim.org/data/worldclim21.html) | Local licensed files only. Automated access terms unconfirmed.
+places | Natural Earth 10m populated places | 12 regional samples, see [matrix](../qa/phase4a1/international-validation.md).
+hydrosheds | [Core grids](https://www.hydrosheds.org/products/hydrosheds) | Licensed local import only. Use category for direction codes.
 
 ### OSM selection
 

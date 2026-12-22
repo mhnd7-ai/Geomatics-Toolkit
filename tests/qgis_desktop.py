@@ -24,6 +24,8 @@ def probe():
             assert registry.algorithmById(algorithm_id)
             assert registry.algorithmById("surveytools:workflow")
             assert registry.algorithmById("surveytools:geo_boundary")
+            for action in ("match","combine","hierarchy","places","local_osm"):
+                assert registry.algorithmById("surveytools:geo_"+action)
             plugin = utils.plugins["survey_tools"]
             assert Path(sys.modules["survey_tools"].__file__).resolve().parent == Path(os.environ["QA_PLUGIN"]).resolve()
             print("Loaded package from", sys.modules["survey_tools"].__file__, file=log)

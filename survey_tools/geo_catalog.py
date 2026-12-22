@@ -53,7 +53,20 @@ class Provider:
         )
 
 
+REGIONS = NE.replace("110m", "10m").replace(
+    "admin_0_countries", "admin_1_states_provinces"
+)
+PLACES = NE.replace("110m", "10m").replace("admin_0_countries", "populated_places")
 PROVIDERS = {
+    "places": Provider(
+        "Natural Earth",
+        "Populated places",
+        PLACES,
+        "Public domain",
+        "Made with Natural Earth",
+        "point",
+        resolution="1:10m",
+    ),
     "gb": Provider(
         "geoBoundaries",
         "gbOpen",
@@ -65,13 +78,13 @@ PROVIDERS = {
     ),
     "ne": Provider(
         "Natural Earth",
-        "Admin 0 countries",
+        "Admin 0 countries and Admin 1 subdivisions",
         NE,
         "Public domain",
         "Made with Natural Earth",
         "polygon",
-        "ADM0",
-        "1:110m",
+        "ADM0, ADM1",
+        "1:110m / 1:10m",
     ),
     "hdx": Provider(
         "HDX",
@@ -106,7 +119,7 @@ PROVIDERS = {
     ),
     "worldpop": Provider(
         "WorldPop",
-        "Population 2020",
+        "Unconstrained counts 2000–2020",
         "https://data.worldpop.org/GIS/Population/Global_2000_2020/2020/",
         "CC BY 4.0",
         "WorldPop, University of Southampton. Cite country dataset DOI",
@@ -140,6 +153,15 @@ PROVIDERS = {
         "polygon",
         resolution="basin hierarchy 01–12",
         status="requires acceptance",
+    ),
+    "hydrosheds": Provider(
+        "HydroSHEDS",
+        "Core grids",
+        "https://www.hydrosheds.org/products/hydrosheds",
+        "Check product licence",
+        "Cite selected product",
+        "raster",
+        status="local import only",
     ),
     "climate": Provider(
         "WorldClim",
@@ -195,6 +217,10 @@ def discover(rows, query="", iso=""):
             year=r.get("boundaryYearRepresented"),
             count=r.get("admUnitCount"),
         )
+    from .geo_entities import TERMS
+
+    for key, data in result.items():
+        data["terminology_hints"] = TERMS.get(key, ())
     return result
 
 
@@ -279,14 +305,33 @@ def queries(o):
     if (e - w if w < e else 360 + e - w) > 0.2 or n - s > 0.2:
         raise GeoError("Use a regional PBF for bulk requests")
     selectors = [f'["{k}"="{v}"]' if v else f'["{k}"]' for k, v in filters(o)]
+    from .geo_store import managed
+
+    endpoint = {"public": OVER, "managed": managed()}.get(o.get("endpoint", "public"))
+    if not endpoint:
+        raise GeoError("Endpoint not approved or unavailable")
+    span = o.get("max_span", 0.1 if len(selectors) > 8 else 0.2)
+    tiles = []
     for left, right in [(w, e)] if w < e else [(w, 180), (-180, e)]:
+        if left == right:
+            continue
+        nx, ny = math.ceil((right - left) / span), math.ceil((n - s) / span)
+        if nx * ny + len(tiles) > 4:
+            raise GeoError("Use regional data instead of bulk queries")
+        dx, dy = (right - left) / nx, (n - s) / ny
+        tiles.extend(
+            (left + i * dx, s + j * dy, left + (i + 1) * dx, s + (j + 1) * dy)
+            for i in range(nx)
+            for j in range(ny)
+        )
+    for left, s, right, n in tiles:
         if left == right:
             continue
         terms = "".join(f"nwr{t}({s},{left},{n},{right});" for t in selectors)
         query = (
             f"[out:xml][timeout:25][maxsize:33554432];({terms});(._;>>;);out body qt;"
         )
-        yield OVER + "?" + urlencode({"data": query})
+        yield endpoint + "?" + urlencode({"data": query})
 
 
 def specialized(provider, o):
@@ -295,7 +340,12 @@ def specialized(provider, o):
         iso = o.get("iso", "")
         if not re.fullmatch("[A-Z]{3}", iso):
             raise GeoError("Expected ISO3")
-        return base + iso + "/" + iso.lower() + "_ppp_2020.tif", "2020"
+        year = o.get("year", 2020)
+        if type(year) != int or year not in range(2000, 2021):
+            raise GeoError("WorldPop count series 2000–2020")
+        return base.replace(
+            "/2020/", f"/{year}/"
+        ) + iso + "/" + iso.lower() + f"_ppp_{year}.tif", str(year)
     if provider == "hydro":
         region = o.get("region")
         if (
@@ -320,7 +370,7 @@ def specialized(provider, o):
 
 
 def validate(o):
-    keys = "provider iso region query level id parent required repair normalize encoding layer member x y source_epsg target_epsg expanded_mb bbox categories tags accepted_license lat lon operation predicate registry_only cache clear split_dateline sites".split()
+    keys = "provider iso region query level id parent required repair normalize encoding layer member x y source_epsg target_epsg expanded_mb bbox categories tags accepted_license lat lon operation predicate registry_only cache clear split_dateline sites profile memory_mb chunk year fallback max_span endpoint mapping policy namespaces versions types normalize_fields radius_m high fuzzy product units period variable resolution validation resampling language axis".split()
     if not isinstance(o, dict) or set(o) - set(keys):
         raise GeoError("Unknown atlas option")
     for k, v in o.items():
@@ -337,6 +387,37 @@ def validate(o):
         elif k in ("source_epsg", "target_epsg", "expanded_mb", "lat", "lon", "level"):
             if type(v) != int:
                 raise GeoError("Expected integer")
+        elif k in ("memory_mb", "chunk", "year"):
+            if type(v) != int:
+                raise GeoError("Integer required")
+        elif k == "mapping":
+            if (
+                not isinstance(v, list)
+                or len(v) != 2
+                or not all(
+                    isinstance(d, dict) and all(isinstance(x, str) for x in d.values())
+                    for d in v
+                )
+            ):
+                raise GeoError("Two mapping objects required")
+        elif k in ("namespaces", "versions", "normalize_fields"):
+            if (
+                not isinstance(v, list)
+                or not all(isinstance(x, str) and x for x in v)
+                or (k != "normalize_fields" and len(v) != 2)
+            ):
+                raise GeoError("Invalid source descriptors")
+        elif k == "types":
+            if not isinstance(v, dict):
+                raise GeoError("Expected field types")
+        elif k == "axis" and v != "xy":
+            raise GeoError("Explicit GIS XY order required")
+        elif k in ("radius_m", "high", "fuzzy", "resolution"):
+            if type(v) not in (int, float) or not math.isfinite(v):
+                raise GeoError("Nonfinite option")
+        elif k == "max_span":
+            if type(v) not in (int, float) or not 0 < v <= 0.2:
+                raise GeoError("Invalid span")
         elif k == "bbox":
             bounds(v)
         elif k in ("tags", "categories"):

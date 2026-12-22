@@ -1,5 +1,7 @@
 """Bounded HTTPS transport, immutable cache generations and safe ZIP staging."""
 
+import secrets
+from .geo_resume import Partial, atomic, cleanup, space, proxy_handlers
 import hashlib
 import http.client
 import json
@@ -24,7 +26,7 @@ from urllib.error import HTTPError, URLError
 HOSTS = set(
     "data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
 )
-AGENT = "Geomatics-Toolkit/1.9.0 (+https://github.com/mhnd7-ai/Geomatics-Toolkit)"
+AGENT = "Geomatics-Toolkit/1.9.1 (+https://github.com/mhnd7-ai/Geomatics-Toolkit)"
 MB = 1024**2
 
 
@@ -32,11 +34,22 @@ class GeoError(ValueError):
     """Diagnostics must not contain raw URLs, query text or local paths."""
 
 
+def managed():
+    """Only a deployment administrator may grant access to a private service."""
+    url = os.environ.get("GEOMATICS_OVERPASS", "")
+    if (
+        re.fullmatch(r"https://[a-z0-9.-]+/[a-zA-Z0-9/_-]+", url)
+        and urlsplit(url).hostname not in HOSTS
+    ):
+        return url
+    return None
+
+
 def safe_url(url):
     p = urlsplit(url)
     if (
         p.scheme != "https"
-        or p.netloc not in HOSTS
+        or (p.netloc not in HOSTS and url.partition("?")[0] != managed())
         or p.fragment
         or any(c in url for c in "\\\r\n\t ")
     ):
@@ -44,7 +57,16 @@ def safe_url(url):
     return p.hostname
 
 
-class Throttled(GeoError):
+class NetworkError(GeoError):
+    def __init__(self, message):
+        super().__init__(message)
+        self.diagnostic = {
+            "reason": message,
+            "http": int(message[-3:]) if message.startswith("Provider HTTP ") else None,
+        }
+
+
+class Throttled(NetworkError):
     def __init__(self, reason, seconds):
         super().__init__(reason)
         self.seconds = seconds
@@ -113,15 +135,17 @@ def transfer(
     url, path, check, progress, *, limit, connect=12, read=40, retries=2, opener=None
 ):
     host = safe_url(url)
-    opener = opener or build_opener(Redirect(), Transport(read))
-    etag = None
+    opener = opener or build_opener(Redirect(), Transport(read), *proxy_handlers(host))
+    partial = Partial(path)
     for attempt in range(retries + 1):
         check()
-        offset = path.stat().st_size if etag and path.exists() else 0
+        state = partial.restore(url, limit, check)
+        offset = state.get("count", 0)
+        etag = state.get("etag")
         headers = {"User-Agent": AGENT, "Accept-Encoding": "identity"}
         if offset:
             headers.update({"Range": f"bytes={offset}-", "If-Range": etag})
-        pause = 2**attempt
+        pause = 2**attempt + secrets.randbelow(500) / 1000
         try:
             with opener.open(
                 Request(url, headers=headers), timeout=connect
@@ -137,10 +161,17 @@ def transfer(
                         or int(match[1]) != offset
                         or int(match[2]) + 1 != int(match[3])
                         or h.get("ETag") != etag
+                        or state.get("total") != int(match[3])
+                        or state.get("modified") != h.get("Last-Modified")
+                        or int(h.get("Content-Length", int(match[3]) - offset))
+                        != int(match[3]) - offset
                     ):
-                        raise GeoError("Invalid resumed response")
+                        partial.clear()
+                        raise ConnectionError("Invalid resumed response")
                     total = int(match[3])
                 elif response.status == 200:
+                    partial.clear()
+                    partial.digest = hashlib.sha256()
                     offset = 0
                     total = int(h.get("Content-Length", "0"))
                 else:
@@ -170,23 +201,39 @@ def transfer(
                 etag = h.get("ETag", "")
                 if not etag.startswith('"'):
                     etag = None
+                space(path, total - offset)
                 count = offset
                 with path.open("ab" if offset else "wb") as stream:
-                    while True:
-                        check()
-                        data = response.read(128 * 1024)
-                        if not data:
-                            break
-                        count += len(data)
-                        if count > limit:
-                            raise GeoError("Download limit exceeded")
-                        stream.write(data)
-                        progress(count, total)
+                    last = offset
+                    try:
+                        while True:
+                            check()
+                            data = response.read(128 * 1024)
+                            if not data:
+                                break
+                            count += len(data)
+                            if count > limit:
+                                raise GeoError("Download limit exceeded")
+                            stream.write(data)
+                            partial.digest.update(data)
+                            if count - last >= 4 * MB or count == len(data):
+                                partial.write(
+                                    stream, count, total, etag, h.get("Last-Modified")
+                                )
+                                last = count
+                            progress(count, total)
+                    finally:
+                        partial.write(
+                            stream, count, total, etag, h.get("Last-Modified")
+                        )
                     stream.flush()
                     os.fsync(stream.fileno())
                 if not count or total and count != total:
                     raise ConnectionError("Incomplete transfer")
+                partial.record.unlink(missing_ok=True)
                 return dict(
+                    resumed_from=offset,
+                    attempts=attempt + 1,
                     bytes=count,
                     modified=h.get("Last-Modified"),
                     etag=etag,
@@ -194,18 +241,29 @@ def transfer(
                 )
         except HTTPError as exc:
             exc.close()
+            if exc.code == 416 and offset and attempt < retries:
+                partial.clear()
+                continue
             if exc.code not in (408, 429, 500, 502, 503, 504):
                 raise GeoError(f"Provider HTTP {exc.code}") from None
             pause = max(pause, delay(exc.headers.get("Retry-After")))
             reason = f"Provider HTTP {exc.code}"
             if exc.headers.get("Retry-After") and (
-                pause > 60 or attempt >= retries or host == "overpass-api.de"
+                pause > 60
+                or attempt >= retries
+                or host == "overpass-api.de"
+                or host not in HOSTS
             ):
                 raise Throttled(reason, pause) from None
         except (URLError, ConnectionError, TimeoutError, http.client.HTTPException):
             reason = "Network unavailable or transfer interrupted"
-        if attempt >= retries or pause > 60 or host == "overpass-api.de":
-            raise GeoError(reason)
+        if (
+            attempt >= retries
+            or pause > 60
+            or host == "overpass-api.de"
+            or host not in HOSTS
+        ):
+            raise NetworkError(reason)
         wait(pause, check)
 
 
@@ -319,6 +377,7 @@ class Cache:
         else:
             raise GeoError("Cache busy")
         with guard:
+            cleanup(self.root)
             for p in self.root.glob("stage-*"):
                 if p.is_dir() and not p.is_symlink():
                     shutil.rmtree(p)
@@ -363,7 +422,16 @@ class Cache:
     def remove(self, key):
         if not re.fullmatch("[a-f0-9]{64}", key):
             raise GeoError("Invalid cache key")
-        for ext in (".json", ".blob"):
+        for folder in self.root.glob("derived-*"):
+            if folder.is_symlink() or not folder.is_dir():
+                continue
+            try:
+                source = json.loads((folder / "index.json").read_bytes())["source"]
+            except (OSError, KeyError, ValueError, TypeError):
+                continue
+            if key == source:
+                shutil.rmtree(folder)
+        for ext in (".json", ".blob", ".part", ".resume"):
             (self.root / (key + ext)).unlink(missing_ok=True)
 
     def manage(self, check, clear=None):
@@ -390,11 +458,19 @@ class Cache:
                 return
             if self.offline:
                 raise GeoError("Offline cache miss or corruption")
+            circuit = self.root / (host + ".circuit")
+            failures = 0
+            if circuit.is_file() and not circuit.is_symlink():
+                data = json.loads(circuit.read_bytes())
+                if time.time() - data["time"] < 120:
+                    failures = data["count"]
+                    if failures >= 3:
+                        raise NetworkError("Provider circuit open")
             stamp = self.root / (host + ".rate")
             if stamp.is_symlink():
                 raise GeoError("Unsafe rate record")
             if stamp.exists() and stamp.stat().st_mtime > time.time():
-                raise GeoError("Provider cooldown. Retry later")
+                raise NetworkError("Provider cooldown. Retry later")
             if stamp.exists():
                 wait(
                     min(
@@ -402,7 +478,11 @@ class Cache:
                         max(
                             0,
                             stamp.stat().st_mtime
-                            + (5 if host == "overpass-api.de" else 0.5)
+                            + (
+                                5
+                                if host == "overpass-api.de" or host not in HOSTS
+                                else 0.5
+                            )
                             - time.time(),
                         ),
                     ),
@@ -410,14 +490,22 @@ class Cache:
                 )
             stamp.touch()
             with TemporaryDirectory(prefix="stage-", dir=self.root) as tmp:
-                p = Path(tmp) / "download"
+                p = self.root / (key + ".part")
                 try:
                     info = transfer(url, p, check, progress, **self.request)
                 except Throttled as exc:
                     until = time.time() + min(exc.seconds, 315360000)
                     os.utime(stamp, (until, until))
                     raise
-                validate_file(p, kind)
+                except NetworkError:
+                    atomic(circuit, dict(time=time.time(), count=failures + 1))
+                    raise
+                circuit.unlink(missing_ok=True)
+                try:
+                    validate_file(p, kind)
+                except Exception:
+                    Partial(p).clear()
+                    raise
                 item = dict(
                     info,
                     key=key,
@@ -428,7 +516,7 @@ class Cache:
                     retrieved=datetime.now(timezone.utc).isoformat(),
                     stale=False,
                 )
-                record = p.with_suffix(".json")
+                record = Path(tmp) / "metadata.json"
                 record.write_text(json.dumps(item), encoding="utf8")
                 others = [self.root / (k + ".blob") for k in self.keys() if k != key]
                 others = [v for v in others if v.is_file() and not v.is_symlink()]
@@ -458,7 +546,8 @@ def extract(path, folder, check, max_bytes=512 * MB):
             name = e.filename.rstrip("/")
             parts = name.split("/")
             if (
-                e.orig_filename != e.filename or not name
+                e.orig_filename != e.filename
+                or not name
                 or ":" in name
                 or "\\" in name
                 or any(
@@ -482,7 +571,7 @@ def extract(path, folder, check, max_bytes=512 * MB):
             if (
                 e.is_dir()
                 or target.suffix.lower()
-                not in ".shp .dbf .prj .shx .cpg .geojson .json .gpkg .fgb .kml .csv .tif .tiff .pbf".split()
+                not in ".shp .dbf .prj .shx .cpg .geojson .json .gpkg .fgb .kml .csv .xlsx .tif .tiff .pbf".split()
             ):
                 continue
             target.parent.mkdir(parents=True, exist_ok=True)

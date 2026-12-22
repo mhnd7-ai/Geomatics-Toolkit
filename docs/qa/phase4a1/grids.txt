@@ -1,0 +1,4 @@
+dem 2 144 144 [{'valid': 20736, 'missing': 0, 'nodata': 'nan', 'min': 113.49552917480469, 'max': 152.80599975585938, 'mean': 126.12158372188792}]
+cover 2 480 480 [{'valid': 230400, 'missing': 0, 'nodata': 0.0, 'min': 10.0, 'max': 60.0, 'mean': None, 'classes': [10, 20, 30, 40, 50, 60]}]
+worldpop 1 240 120 [{'valid': 10391, 'missing': 18409, 'nodata': -99999.0, 'min': 0.074896901845932, 'max': 503.03375244140625, 'mean': 11.149917230792305, 'population': 115858.78994516283}]
+hydro 4 ['atlas_fid', 'HYBAS_ID', 'NEXT_DOWN', 'NEXT_SINK', 'MAIN_BAS', 'DIST_SINK', 'DIST_MAIN', 'SUB_AREA', 'UP_AREA', 'PFAF_ID', 'ENDO', 'COAST', 'ORDER', 'SORT'] {'total': 4, 'valid': 1, 'invalid': 3, 'empty': 0, 'duplicates': 0, 'duplicate_geometry': 0, 'repaired': 0, 'written': 4, 'missing': {}, 'crs_valid': True, 'extent': [-73.00066799587673, 59.74166666666667, -11.349321831596718, 83.62564277648944]}

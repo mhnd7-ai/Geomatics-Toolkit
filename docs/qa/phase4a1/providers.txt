@@ -1,0 +1,22 @@
+https://www.worldclim.org/data/terms.html HTTP Error 403: Forbidden
+https://www.worldclim.org/data/worldclim21.html 200
+https://www.hydrosheds.org/page/license 200
+https://www.hydrosheds.org/products/hydrobasins 200
+https://registry.opendata.aws/copernicus-dem/ 200
+https://esa-worldcover.org/en/data-access 200
+https://data.worldpop.org/GIS/Population/Global_2000_2020/ 200
+https://www.worldpop.org/datacatalog/global_2000_2020/ HTTP Error 403: Forbidden
+https://www.hydrosheds.org/products/hydrosheds 200
+https://data.humdata.org/api/3/action/package_show?id=cod-ab-egy 200
+https://www.geoboundaries.org/api.html HTTP Error 403: Forbidden
+https://dev.overpass-api.de/overpass-doc/en/preface/commons.html 200
+https://overpass-api.de/api/interpreter?data=%5Bou Provider HTTP 502
+https://www.geoboundaries.org/api/current/gbOpen/ALL/ALL/ 3bdae364 1572432
+https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_populated_places.zip e0bec097 2811199
+https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_1_states_provinces.zip 0b6a1dad 14909524
+dem https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_E029_00_DEM/Copernicus_DSM_COG_10_N30_00_E029_00_DEM.tif 41663514 5529c6bed56857496a198e0c08964d5a59cac46fbdd2a8a3045ce984dce89f1c
+cover https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30E027_Map.tif 11179080 a286a019c9c6ec2e317256264a9c9cfd40033d4ef5a880056d4b69c02830c7d8
+worldpop https://data.worldpop.org/GIS/Population/Global_2000_2020/2020/FJI/fji_ppp_2020.tif 67078316 a593a7ea055d93d86040efcd38acf87e0beb3151ce2a59679ef40a639347a731
+hydro https://data.hydrosheds.org/file/hydrobasins/standard/hybas_gr_lev01-12_v1c.zip 47908359 86905f5d029f191f0446dd3010fb484af38e5223a354ebe8aff3fea163e07d0d
+dem https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_E030_00_DEM/Copernicus_DSM_COG_10_N30_00_E030_00_DEM.tif 48637952 b0d1e50d1e470bf7f883fd73d3674671e08c527993b8e2d8e200bb86a432ec9c
+cover https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30E030_Map.tif 47384785 7109008952637b4f7ecd17e03e25d28c0df14f741d5b9d7b553072cf8de616ee

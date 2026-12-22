@@ -1,4 +1,4 @@
-# Global atlas data · 1.9.0 experimental
+# Global atlas data · 1.9.1 experimental
 
 Use the [ZIP installation steps](../../README.md#install-in-qgis). Enable Processing and search for **Global atlas data** under Survey Tools. The input is a local file or provider options. Supply JSON in Options and a new folder within an existing directory. Default network operations require internet. Each result includes metadata.json. Open data.gpkg → result or data.tif with Add Layer. Keep metadata with the data.
 
@@ -25,3 +25,22 @@ geo_catalog (provider metadata, query validation, CRS advice) and geo_store (tra
 Workflow v1 uses the same IDs except cache management is Processing only and local raster is geo_geotiff. Use source relative to the workflow, or $input for batch. Vector results expose layer for downstream maps, analysis and reports. geo_spatial takes layer and areas references in workflows, reuse the layer reference for unary operations. Review the [example](../../examples/global_atlas.json). Presets can request network resources. Keep output locations separate. Resume checks file and output digests and restores data.gpkg. A completed step represents the archived snapshot. Start in a new folder to request new data. Processing owns task dispatch, cancellation and worker-local layers. Host registration and provider removal follow the existing plugin lifecycle.
 
 Dependencies are the QGIS 3.40+ Python environment, native Processing, GDAL/OGR with appropriate drivers (OSM needs 3.7+ and JSON tags), PROJ and Python standard library. No extra pip install. Local formats are GeoJSON, GeoPackage, ESRI Shapefile, FlatGeobuf, standalone KML, CSV and GeoTIFF/COG. Formats combine extension and driver checks. Set layer for multi-layer vectors and member for multi-file ZIPs. Preserve shapefile sidecars. CSV detects UTF BOMs and defaults to UTF-8, set encoding for legacy input. Use repair only to explicitly request valid same-type 2D GEOS repair. Empty or invalid geometries retained in an audit require review. Duplicate checking uses exact WKB and attribute representations. Original attributes are kept. CSV Z is text unless processed through the existing XYZ tool. Raster quality covers metadata, dimensions and georeferencing, not a pixel survey.
+
+### Processing and workflow contracts in 1.9.1
+
+Processing → Toolbox → Survey Tools → Global atlas data. Search by display name or algorithm ID. Set a new folder for every result. The corresponding workflow uses layer and areas from previous steps in place of SOURCE and AREAS. Outputs never replace originals.
+
+- geo_places takes {"iso":"EGY"}. For matching divisions use geo_boundary with {"provider":"ne","iso":"EGY","level":1}.
+- geo_local_osm takes one PBF or OSM XML, categories and optional bbox. See provider matrix for filters.
+- geo_combine takes two prepared GeoPackages or workflow vector results. Example options follow. Use matching namespaces only for an identical, trusted key system. Leave the default retain policy to preserve both records and inspect conflicts.jsonl. prefer_left or prefer_right coalesces mapped values for shared IDs with a unique preferred record. Both geometries and identifiers remain. Keys are text. Types can be integer, number or text. Missing values stay missing. Original files remain authoritative.
+- geo_match uses the same mapping with optional category, address, phone, radius_m (50), fuzzy (0.82), high (0.8). Inspect review.jsonl. No automatic consolidation.
+- geo_hierarchy takes children then parents. Map parent on the first and id on the second. Inspect containment and border candidates before adopting links.
+- geo_import accepts bounded value-only XY XLSX via GDAL when available. Specify layer for worksheet name, x, y and source_epsg. Store identifiers as text. Export static CSV when the driver is unavailable, formulas need recalculation or expanded workbook exceeds 32 MiB.
+- geo_raster accepts local product and an optional single polygon file in AREAS. Local workflow geo_zone takes source and reference file paths. See [grid semantics](../qa/phase4a1/raster-validation.md). Uses the array bindings shipped with GDAL and NumPy.
+- Use profile low, balanced, high or custom. See [budgets](../qa/phase4a1/memory-benchmarks.md).
+
+```json
+{"mapping":[{"id":"school_code","name":"school"},{"id":"code","name":"label"}],"namespaces":["register","register"],"versions":["2024","2025"],"policy":"retain","target_epsg":4326}
+```
+
+من صندوق المعالجة افتح بيانات الأطلس العالمي. اختار مصدرين بصيغة GeoPackage ومجلد جديد. حدّد أسماء حقول الكود والاسم لكل مصدر في الخيارات. استخدم نفس مساحة الأكواد بس لو الاتنين تابعين لنفس السجل الرسمي. راجع ملف التعارضات قبل اعتماد أي نتيجة. في بيانات السكان اختار count للعدد أو density للكثافة.

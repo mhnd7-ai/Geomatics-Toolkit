@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.1 experimental candidate — unpublished
+
+- Add auditable two-source integration, entity and hierarchy review, local OSM and Natural Earth places.
+- Validate grid cells, mosaic and clip aligned tiles, and protect population totals.
+- Add persistent transfer checkpoints, resource profiles, regional selection reuse and source credits.
+- See [measured results and remaining limits](docs/qa/phase4a1/README.md). AutoCAD unchanged.
+
 ## 1.9.0 experimental candidate — unpublished
 
 - Add nine Global atlas data algorithms to the existing provider and reusable workflow operations.

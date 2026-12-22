@@ -101,3 +101,32 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -v
       - run: python tests/field_exchange_window.py
+      - name: Locate an installed Windows QGIS Desktop
+        id: desktop
+        shell: pwsh
+        run: |
+          $launcher = Get-ChildItem "$env:ProgramFiles\QGIS 3.*\bin\qgis*.bat" -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -in 'qgis.bat', 'qgis-ltr.bat' } | Select-Object -First 1
+          if ($launcher) {
+            "launcher=$($launcher.FullName)" >> $env:GITHUB_OUTPUT
+          } else {
+            "Windows QGIS Desktop unavailable on this image. Host check BLOCKED." >> $env:GITHUB_STEP_SUMMARY
+            Write-Host "No Windows QGIS 3 launcher found"
+          }
+      - name: Run packaged Windows QGIS host tests when installed
+        if: steps.desktop.outputs.launcher != ''
+        timeout-minutes: 6
+        shell: pwsh
+        env:
+          LAUNCHER: ${{ steps.desktop.outputs.launcher }}
+        run: |
+          $env:QA_ROOT = $PWD.Path
+          $env:QA_EVIDENCE = Join-Path $env:RUNNER_TEMP 'qgis-host'
+          $env:QA_PLUGIN = Join-Path $env:QA_EVIDENCE 'profiles/default/python/plugins/survey_tools'
+          $version = ((Select-String '^version=' survey_tools/metadata.txt).Line -split '=')[1]
+          Expand-Archive "dist/survey_tools-$version.zip" (Split-Path $env:QA_PLUGIN)
+          & $env:LAUNCHER --nologo --noversioncheck --profiles-path $env:QA_EVIDENCE --code "$env:QA_ROOT/tests/qgis_desktop.py"
+          if ($LASTEXITCODE -ne 0) { throw "QGIS exited with $LASTEXITCODE" }
+          $log = Get-Content "$env:QA_EVIDENCE/desktop.txt"
+          $log
+          if ($log -notcontains 'Unloaded plugin. PASSED') { throw "Incomplete Desktop verification" }

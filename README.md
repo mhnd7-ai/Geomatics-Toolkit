@@ -55,9 +55,9 @@ Use AutoCAD for Windows with AutoLISP and ActiveX. In a blank drawing, open the 
 
 [دليل التجربة بالعربي](autocad/SURVEY-AR.md) · [Manual test photos and observations (PDF, 11 pages)](autocad/Geomatics_Toolkit_AutoCAD_Test_Evidence.pdf)
 
-## QGIS 1.9.0 experimental candidate
+## QGIS 1.9.1 experimental candidate
 
-[Global atlas data | بيانات الأطلس العالمي](docs/phase4/architecture.md) · [Provider terms](docs/phase4/data-licensing.md) · [Verification](docs/qa/phase4a/README.md)
+[Global atlas data | بيانات الأطلس العالمي](docs/phase4/architecture.md) · [Provider terms](docs/phase4/data-licensing.md) · [Verification](docs/qa/phase4a1/README.md)
 
 Processing → Toolbox → Survey Tools → Global atlas data. Each operation needs a **new** output folder. Inspect metadata.json before using data.gpkg. Network requests are explicit. Review a workflow before running it.
 
@@ -78,7 +78,7 @@ Extract the outer kit and install only the ZIP in 01-Installable-Plugin. Use a d
 ## Install in QGIS
 
 1. In QGIS 3.40 or a later 3.x release, enable the built-in **Processing** plugin.
-2. Download [survey_tools-1.9.0.zip](dist/survey_tools-1.9.0.zip) using **Download raw file**. Keep the ZIP compressed.
+2. Download [survey_tools-1.9.1.zip](dist/survey_tools-1.9.1.zip) using **Download raw file**. Keep the ZIP compressed.
 3. Open **Plugins → Manage and Install Plugins → Install from ZIP**. Choose the downloaded file and click **Install Plugin**.
 4. Open **Plugins → Survey Tools | أدوات المساحة** and choose your interface language.
 

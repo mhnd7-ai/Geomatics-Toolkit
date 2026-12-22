@@ -1,0 +1,20 @@
+gb 0.548 {'total': 1, 'valid': 1, 'invalid': 0, 'empty': 0, 'duplicates': 0, 'duplicate_geometry': 0, 'repaired': 0, 'written': 1, 'missing': {}, 'crs_valid': True, 'extent': [29.58751951802413, 30.3596751, 30.0931217, 31.3323063]} [('hit', '4ba8c1be29e9b41231790a8959a8d04ecd9fb19a92a558f5c555f76edc74e564', '2026-12-21T06:45:22.509788+00:00')]
+gb2 1.52 {'total': 365, 'valid': 365, 'invalid': 0, 'empty': 0, 'duplicates': 0, 'duplicate_geometry': 0, 'repaired': 0, 'written': 365, 'missing': {}, 'crs_valid': True, 'extent': [24.69450759500006, 21.999127739000073, 36.908707382000046, 31.670279953000033]} [('hit', 'af2775ca22cebe4b59cb64e86cbfb725c47a674aa7a9348c3f39687bb8df2b2d', '2026-12-21T06:45:23.634642+00:00')]
+hdx 4.689 {'total': 1, 'valid': 1, 'invalid': 0, 'empty': 0, 'duplicates': 0, 'duplicate_geometry': 0, 'repaired': 0, 'written': 1, 'missing': {}, 'crs_valid': True, 'extent': [29.384627233, 30.262860134999983, 30.151696029, 31.331652797]} [('hit', '65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47', '2026-12-21T06:48:26.050443+00:00')]
+services 0.534 {'total': 511, 'valid': 511, 'invalid': 0, 'empty': 0, 'duplicates': 0, 'duplicate_geometry': 0, 'repaired': 0, 'written': 511, 'missing': {}, 'crs_valid': True, 'extent': [29.518555962990064, 30.58271715, 30.143518508495454, 31.31345645]} [('hit', '4e1ed60d90b8551ccb7041ecb65a91a49e00b4a2a09b071716e36a8ce77e1590', '2026-12-21T06:45:20.850837+00:00')]
+Point {'total': 338, 'valid': 338, 'invalid': 0, 'empty': 0, 'duplicates': 0, 'duplicate_geometry': 0, 'repaired': 0, 'written': 338, 'missing': {}, 'crs_valid': True, 'extent': [29.573753900000003, 30.760012200000002, 30.1356913, 31.309675400000003]}
+MultiPolygon {'total': 173, 'valid': 173, 'invalid': 0, 'empty': 0, 'duplicates': 0, 'duplicate_geometry': 0, 'repaired': 0, 'written': 173, 'missing': {}, 'crs_valid': True, 'extent': [29.51818, 30.5821537, 30.1438276, 31.314086]}
+PBF cache hit
+match 0.246 None []
+Object pairs {'no_candidate': 421, 'distinct feature': 87, 'insufficient information': 20, 'high-confidence candidate': 3}
+parents 0.82 None []
+Parents {'validated': 19}
+Crosswalk {'border': 83}
+combined 0.065 {'total': 2, 'valid': 2, 'invalid': 0, 'empty': 0, 'duplicates': 0, 'duplicate_geometry': 0, 'repaired': 0, 'written': 2, 'missing': {}, 'crs_valid': True, 'extent': [29.384627233, 30.262860134999983, 30.151696029, 31.3323063]} []
+Excluded for invalid geometry 0
+sites 0.688 {'features': 453} []
+join 0.244 {'input': 453, 'assigned': 453, 'ambiguous': 0, 'outside': 0, 'features': 453} []
+counts 0.281 {'input': 453, 'assigned': 453, 'ambiguous': 0, 'outside': 0, 'features': 19} []
+atlas_sites 0.335 {'input': 453, 'assigned': 453, 'ambiguous': 0, 'outside': 0, 'features': 453} []
+Assigned 453 [('clinic', 32), ('college', 9), ('hospital', 68), ('pharmacy', 167), ('school', 147), ('university', 30)]
+{'pages': 19}
