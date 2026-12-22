@@ -106,11 +106,10 @@ class Job(QgsTask):
 
     def finished(self, success):
         owner = self.owner()
-        if (
-            owner is not None
-            and not sip.isdeleted(owner)
-            and owner.serial == self.serial
-        ):
+        if owner is None or sip.isdeleted(owner):
+            return
+        owner._retire(self.serial)
+        if owner.serial == self.serial:
             owner.finish(success, self)
 
 
@@ -139,6 +138,8 @@ class Dialog(QDialog):
         self.closed = False
         self.disposed = False
         QgsApplication.instance().aboutToQuit.connect(self.dispose)
+        self._owned = {}
+        self._delete_requested = False
         self.job = None
         self.last = None
         self.lastout = None
@@ -287,6 +288,17 @@ class Dialog(QDialog):
         self.clock.start()
         self.pending = callback
         self.job = Job(self, fn, title)
+        # Replaced jobs can outlive their UI generation. Queued jobs can
+        # be cancelled without entering run(), so track destruction too.
+        self._owned[self.serial] = self.job
+        ref, generation = weakref.ref(self), self.serial
+
+        def retired(*_):
+            owner = ref()
+            if owner is not None and not sip.isdeleted(owner):
+                owner._retire(generation)
+
+        self.job.destroyed.connect(retired)
         self.pause.setEnabled(True)
         self.stop.setEnabled(True)
         self.start.setEnabled(False)
@@ -415,12 +427,37 @@ class Dialog(QDialog):
         self.shutdown()
         super().reject()
 
+    def _retire(self, generation):
+        self._owned.pop(generation, None)
+        if self._delete_requested and not self._owned:
+            self._delete_requested = False
+            self.deleteLater()
+
+    def unload(self):
+        self.hide()
+        self.dispose()
+        if self._owned:
+            self._delete_requested = True
+        else:
+            self.deleteLater()
+
     def dispose(self):
         if self.disposed:
             return
         self.disposed = True
         self.shutdown()
         self.map.dispose()
+        # One bounded budget across all generations, only on permanent
+        # teardown. Never wait on unrelated tasks or spin the GUI loop.
+        deadline = time.monotonic() + 0.25
+        for generation, job in list(self._owned.items()):
+            if sip.isdeleted(job):
+                self._retire(generation)
+                continue
+            remaining = int((deadline - time.monotonic()) * 1000)
+            if remaining > 0 and job.status() == QgsTask.Running:
+                if job.waitForFinished(remaining):
+                    self._retire(generation)
 
     def shutdown(self):
         if self.closed:

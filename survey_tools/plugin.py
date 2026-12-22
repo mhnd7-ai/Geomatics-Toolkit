@@ -84,9 +84,7 @@ class SurveyTools:
 
     def unload(self):
         if hasattr(self, "studio"):
-            self.studio.dispose()
-            self.studio.hide()
-            self.studio.deleteLater()
+            self.studio.unload()
             del self.studio
         if hasattr(self, "globe_action"):
             self.iface.removePluginMenu(self.menu, self.globe_action)
