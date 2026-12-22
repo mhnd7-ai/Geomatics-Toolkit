@@ -11,7 +11,6 @@ from qgis.core import (
     QgsGeometry,
     QgsFeatureRequest,
     QgsSpatialIndex,
-    QgsMemoryProviderUtils,
     QgsWkbTypes,
     QgsRectangle,
 )
@@ -104,47 +103,75 @@ def clip(source, zone, o, ctx, check):
         if source.geometryType() == 0
         else QgsWkbTypes.multiType(source.wkbType())
     )
-    result = QgsMemoryProviderUtils.createMemoryLayer(
-        "Clipped", source.fields(), wkb, source.crs()
-    )
     engine = QgsGeometry.createGeometryEngine(mask.constGet())
     engine.prepareGeometry()
-    batch = []
-    invalid = 0
+    from .globe_rules import predicate
+    from qgis.core import QgsVariantUtils
 
-    def flush():
-        if batch and not result.dataProvider().addFeatures(batch)[0]:
-            raise GeoError("Cannot retain attributes")
-        batch.clear()
-
+    rule = predicate(o["conditions"]) if o.get("conditions") else None
+    names = source.fields().names()
     field = o.get("field")
     if field and field not in source.fields().names():
         raise GeoError("Check attribute field")
-    for f in source.getFeatures(QgsFeatureRequest().setFilterRect(mask.boundingBox())):
-        check()
-        if field and str(f[field]) != o.get("value"):
-            continue
-        g = f.geometry()
-        if g.isEmpty() or not g.isGeosValid():
-            invalid += 1
-            continue
-        if not engine.intersects(g.constGet()):
-            continue
-        if not engine.contains(g.constGet()):
-            g = g.intersection(mask)
-            if g.lastError():
-                raise GeoError("Failed intersection")
-            if g.isEmpty() or g.type() != source.geometryType():
+
+    def features(stream):
+        stream.excluded = 0
+        for f in source.getFeatures(
+            QgsFeatureRequest().setFilterRect(mask.boundingBox())
+        ):
+            check()
+            if field and str(f[field]) != o.get("value"):
                 continue
-        if QgsWkbTypes.isMultiType(wkb):
-            g.convertToMultiType()
-        f.setGeometry(g)
-        batch.append(f)
-        if len(batch) >= o["chunk"]:
-            flush()
-    flush()
-    result.updateExtents()
-    return result, invalid
+            if rule and not rule(
+                {
+                    k: None
+                    if QgsVariantUtils.isNull(v)
+                    else v.toString("yyyy-MM-dd")
+                    if hasattr(v, "toString")
+                    else v
+                    for k, v in zip(names, f.attributes())
+                }
+            ):
+                continue
+            g = f.geometry()
+            if g.isEmpty() or not g.isGeosValid():
+                stream.excluded += 1
+                continue
+            if not engine.intersects(g.constGet()):
+                continue
+            if not engine.contains(g.constGet()):
+                g = g.intersection(mask)
+                if g.lastError():
+                    raise GeoError("Failed intersection")
+                if g.isEmpty() or g.type() != source.geometryType():
+                    continue
+            if QgsWkbTypes.isMultiType(wkb):
+                g.convertToMultiType()
+            f.setGeometry(g)
+            yield f
+
+    return _Stream(source, wkb, features)
+
+
+class _Stream:
+    """Single-pass adapter. Avoid a local class keeping a worker's OGR layer alive."""
+
+    def __init__(self, source, wkb, features):
+        self.fields = source.fields
+        self.crs = source.crs
+        self.geometryType = source.geometryType
+        self.excluded = 0
+        self._wkb = wkb
+        self._features = features
+
+    def featureCount(self):
+        return -1
+
+    def wkbType(self):
+        return self._wkb
+
+    def getFeatures(self):
+        return self._features(self)
 
 
 def prepare(cache, check, progress, rows, o, root):
@@ -169,6 +196,8 @@ def prepare(cache, check, progress, rows, o, root):
         )
         with collection(root / name, check) as dest:
             save(source, dest, dict(opts, target_epsg=o["epsg"]), meta, ctx, check)
+            if hasattr(source, "excluded"):
+                extra["excluded"] = meta["excluded"] = source.excluded
             write(dest / "metadata.json", meta)
         outputs.append(
             dict(
@@ -225,12 +254,16 @@ def prepare(cache, check, progress, rows, o, root):
 
     def process(name, src, metadata):
         nonlocal points
-        clipped, n = clip(src, zone, o, ctx, check)
+        clipped = clip(src, zone, o, ctx, check)
         saved = stage(
             name,
             clipped,
             [*refs, metadata],
-            dict(excluded=n, filter_field=o.get("field")),
+            dict(
+                excluded=0,
+                filter_field=o.get("field"),
+                compound=bool(o.get("conditions")),
+            ),
         )
         if saved.geometryType() == 0:
             if points is None or not points.featureCount():
@@ -385,3 +418,50 @@ def prepare(cache, check, progress, rows, o, root):
             ),
         )
     return outputs
+
+
+def execute_groups(cache, check, progress, rows, o, root):
+    """Independent group receipts. Do not sum across potentially overlapping areas."""
+    from .globe_rules import partitions
+
+    mode = o.get("partition", 0)
+    if not mode:
+        return prepare(cache, check, progress, rows, o, root)
+    groups = partitions(rows, mode)
+    root.mkdir()
+    results = []
+    failed = []
+    for i, (name, items) in enumerate(groups.items()):
+        check()
+
+        def update(text, n):
+            if isinstance(text, int):
+                progress(text, n)
+            else:
+                progress(
+                    name + " · " + text,
+                    (100 * i + n) / len(groups) if n is not None else None,
+                )
+
+        try:
+            parts = prepare(cache, check, update, items, o, root / name)
+        except InterruptedError:
+            raise
+        except (ValueError, OSError, RuntimeError) as exc:
+            failed.append(
+                dict(
+                    group=name,
+                    reason=type(exc).__name__,
+                    regions=[key(r) for r in items],
+                )
+            )
+            write(root / (name + ".failed.json"), failed[-1])
+            continue
+        for part in parts:
+            results.append(dict(part, group=name, regions=[key(r) for r in items]))
+    check()
+    with collection(root / "run", check) as dest:
+        write(dest / "groups.json", dict(results=results, failed=failed))
+    if failed:
+        raise GeoError(f"{len(failed)} groups failed / مجموعات فشلت · run/groups.json")
+    return results

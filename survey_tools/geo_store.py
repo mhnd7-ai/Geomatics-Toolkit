@@ -26,7 +26,7 @@ from urllib.error import HTTPError, URLError
 HOSTS = set(
     "data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
 )
-AGENT = "Geomatics-Toolkit/1.10.0 (+https://github.com/mhnd7-ai/Geomatics-Toolkit)"
+AGENT = "Geomatics-Toolkit/1.10.1 (+https://github.com/mhnd7-ai/Geomatics-Toolkit)"
 MB = 1024**2
 
 
@@ -408,6 +408,9 @@ class Cache:
             age = time.time() - data["created"]
             if not 0 <= age < math.inf:
                 raise ValueError
+            pin = meta.with_suffix(".pin")
+            if pin.is_file() and not pin.is_symlink() and pin.stat().st_size <= 320:
+                data["collection"] = pin.read_text(encoding="utf8")
             return dict(data, stale=age > self.ttl)
         except (OSError, KeyError, TypeError, ValueError):
             return dict(key=key, corrupt=True)
@@ -419,9 +422,30 @@ class Cache:
             if re.fullmatch("[a-f0-9]{64}", p.stem)
         ]
 
+    def pin(self, key, collection, check):
+        with self.locked(check):
+            if collection and self.inspect(key, check).get("corrupt"):
+                raise GeoError("Invalid dataset")
+            target = self.root / (key + ".pin")
+            if collection:
+                if (
+                    len(collection) > 80
+                    or not collection.strip()
+                    or "://" in collection
+                ):
+                    raise GeoError("Invalid collection name")
+                with TemporaryDirectory(dir=self.root, prefix="stage-") as tmp:
+                    record = Path(tmp) / "pin"
+                    record.write_text(collection, encoding="utf8")
+                    os.replace(record, target)
+            else:
+                target.unlink(missing_ok=True)
+
     def remove(self, key):
         if not re.fullmatch("[a-f0-9]{64}", key):
             raise GeoError("Invalid cache key")
+        if (self.root / (key + ".pin")).exists():
+            raise GeoError("Unpin first / ألغ التثبيت أولا")
         for folder in self.root.glob("derived-*"):
             if folder.is_symlink() or not folder.is_dir():
                 continue
@@ -450,7 +474,9 @@ class Cache:
             path = self.root / (key + ".blob")
             item = self.inspect(key, check)
             if not item.get("corrupt") and (
-                self.offline or not (item["stale"] or self.refresh)
+                self.offline
+                or item.get("collection")
+                or not (item["stale"] or self.refresh)
             ):
                 if item["bytes"] > self.request["limit"]:
                     raise GeoError("Cached dataset exceeds size limit")
@@ -522,7 +548,10 @@ class Cache:
                 others = [v for v in others if v.is_file() and not v.is_symlink()]
                 size = sum(v.stat().st_size for v in others) + info["bytes"]
                 check()
-                for other in sorted(others, key=lambda v: v.stat().st_mtime):
+                eligible = [v for v in others if not v.with_suffix(".pin").exists()]
+                if size - sum(v.stat().st_size for v in eligible) > self.limit:
+                    raise GeoError("Pinned data exceeds cache budget")
+                for other in sorted(eligible, key=lambda v: v.stat().st_mtime):
                     if size <= self.limit:
                         break
                     size -= other.stat().st_size

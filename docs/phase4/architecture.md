@@ -1,4 +1,4 @@
-# Global atlas data · 1.10.0 experimental
+# Global atlas data · 1.10.1 experimental
 
 [Interface contract](interactive-selector.md) · [Settings](user-presets.md) · [Map](map-preview.md) · [Catalog coverage](global-coverage.md)
 

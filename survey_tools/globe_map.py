@@ -13,6 +13,8 @@ from qgis.PyQt.QtWidgets import (
 )
 from qgis.core import (
     QgsFeatureRequest,
+    QgsCoordinateTransform,
+    QgsCsException,
     QgsRectangle,
     QgsPointXY,
     QgsGeometry,
@@ -95,19 +97,36 @@ class Capture(QgsMapTool):
         else:
             self.panel.error()
 
+    def canvasDoubleClickEvent(self, e):
+        if self.panel.mode.currentIndex() == 3 and self.path:
+            p = QgsPointXY(e.mapPoint())
+            if p != self.path[-1]:
+                self.path.append(p)
+            self.finish()
+
     def keyPressEvent(self, e):
+        if e.key() in (Qt.Key_Backspace, Qt.Key_Delete) and self.path:
+            self.path.pop()
+            self.band.reset()
+            for p in self.path:
+                self.band.addPoint(p)
+            e.accept()
+            return
         if e.key() == Qt.Key_Escape:
             self.clear()
+            e.accept()
 
 
 class Preview(QWidget):
     def __init__(self, t, pick, error):
         super().__init__()
-        self.pick = pick
+        self.receive = pick
         self.error = error
         self.records = []
         self.selected = []
         self.extra = []
+        self.layers = []
+        self.suspended = False
         root = QVBoxLayout(self)
         top = QHBoxLayout()
         root.addLayout(top)
@@ -170,14 +189,64 @@ class Preview(QWidget):
         self.canvas.scaleChanged.connect(lambda _: self.position())
         self.reset()
 
+    def transform(self, reverse=False):
+        src, dst = crs(4326), self.canvas.mapSettings().destinationCrs()
+        if reverse:
+            src, dst = dst, src
+        return QgsCoordinateTransform(
+            src, dst, self.canvas.mapSettings().transformContext()
+        )
+
+    def pick(self, g, extend=False):
+        if self.suspended:
+            return
+        try:
+            ref = self.canvas.mapSettings().destinationCrs().authid()
+            if ref != "EPSG:4326":
+                if ref == "EPSG:3832" and g.type() == 2:
+                    meridian = self.transform().transform(QgsPointXY(180, 0)).x()
+                    b = g.boundingBox()
+                    pieces = []
+                    for lo, hi, offset in (
+                        (b.xMinimum(), min(b.xMaximum(), meridian), -0.000001),
+                        (max(b.xMinimum(), meridian), b.xMaximum(), 0.000001),
+                    ):
+                        if hi <= lo:
+                            continue
+                        part = g.clipped(
+                            QgsRectangle(lo, b.yMinimum(), hi, b.yMaximum())
+                        )
+                        if not part.isEmpty():
+                            part.translate(offset, 0)
+                            part.transform(self.transform(True))
+                            pieces.append(part)
+                    g = QgsGeometry.unaryUnion(pieces)
+                else:
+                    g.transform(self.transform(True))
+                if g.type() == 2 and any(
+                    abs(a.x() - b.x()) > 180
+                    for part in g.asGeometryCollection()
+                    for ring in part.asPolygon()
+                    for a, b in zip(ring, ring[1:])
+                ):
+                    self.error()
+                    return
+            self.receive(g, extend)
+        except QgsCsException:
+            self.error()
+
     def pointed(self, p):
         self.position(p)
         self.hover.reset()
         self.canvas.setToolTip("")
         if self.mode.currentIndex() != 1:
             return
+        try:
+            p = self.transform(True).transform(p)
+        except QgsCsException:
+            return
         box = QgsRectangle(p, p)
-        box.grow(self.canvas.mapUnitsPerPixel())
+        box.grow(1e-8)
         for layer in self.layers:
             for f in layer.getFeatures(QgsFeatureRequest().setFilterRect(box)):
                 if f.geometry().contains(p):
@@ -188,6 +257,8 @@ class Preview(QWidget):
                     return
 
     def reset(self):
+        self.canvas.setDestinationCrs(crs(4326))
+        self.capture.clear()
         self.canvas.setExtent(QgsRectangle(-180, -90, 180, 90))
         self.canvas.refresh()
 
@@ -198,7 +269,7 @@ class Preview(QWidget):
 
     def position(self, p=None):
         self.info.setText(
-            f"EPSG:4326    1:{self.canvas.scale():,.0f}   "
+            f"{self.canvas.mapSettings().destinationCrs().authid()}    1:{self.canvas.scale():,.0f}   "
             + (f"{p.x():.4f}, {p.y():.4f}" if p else "")
         )
 
@@ -208,6 +279,32 @@ class Preview(QWidget):
         for r in self.selected or self.records:
             rect.combineExtentWith(QgsRectangle(*r["_bounds"]))
         if not rect.isEmpty():
+            code = (
+                3413
+                if rect.yMinimum() >= 65
+                else 3031
+                if rect.yMaximum() <= -60
+                else 4326
+            )
+            if rect.width() > 180 and rect.yMinimum() > -70 and rect.yMaximum() < 70:
+                shapes = [geom(r, preview=True) for r in self.selected or self.records]
+                if all(abs(p.x()) > 90 for g in shapes for p in g.vertices()):
+                    code = 3832
+            self.capture.clear()
+            self.canvas.setDestinationCrs(crs(code))
+            if code != 4326:
+                projected = QgsRectangle()
+                projected.setNull()
+                try:
+                    transform = self.transform()
+                    for r in self.selected or self.records:
+                        g = geom(r, preview=True)
+                        g.transform(transform)
+                        projected.combineExtentWith(g.boundingBox())
+                except QgsCsException:
+                    self.reset()
+                    return
+                rect = projected
             rect.scale(1.12)
             self.canvas.setExtent(rect)
             self.canvas.refresh()
@@ -218,6 +315,8 @@ class Preview(QWidget):
         self.paint_layers()
 
     def paint_layers(self):
+        if self.suspended:
+            return
         self.hover.reset()
         layers = []
         active = {key(r) for r in self.selected}
@@ -278,9 +377,32 @@ class Preview(QWidget):
         self.layers = layers
         self.canvas.refresh()
 
+    def resume(self):
+        if self.suspended:
+            self.suspended = False
+            self.change(self.mode.currentIndex())
+            self.canvas.setRenderFlag(True)
+
+    def dispose(self):
+        self.release()
+        self.receive = self.error = None
+        self.capture.panel = None
+
     def release(self):
+        if self.suspended:
+            return
+        self.suspended = True
+        self.canvas.setRenderFlag(False)
+        tool = self.canvas.mapTool()
+        if tool is not None:
+            self.canvas.unsetMapTool(tool)
+        self.hover.reset()
+        self.records = self.selected = []
+        self.detach()
+        self.extra = []
+        self.capture.clear()
+
+    def detach(self):
         self.canvas.stopRendering()
         self.canvas.setLayers([])
         self.layers = []
-        self.extra = []
-        self.capture.clear()

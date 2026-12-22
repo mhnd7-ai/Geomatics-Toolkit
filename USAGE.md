@@ -2,7 +2,7 @@
 
 [Global Atlas Generator](docs/phase4/phase4b-user-guide-en.md) · [مولد الأطلس العالمي](docs/phase4/phase4b-user-guide-ar.md) · [Screenshots](docs/qa/phase4b/screenshot-gallery.md)
 
-[Global atlas data, 1.10.0 | شرح بيانات الأطلس](docs/phase4/architecture.md) · [offline operation](docs/phase4/offline-cache.md). Review the source terms before distributing outputs.
+[Global atlas data, 1.10.1 | شرح بيانات الأطلس](docs/phase4/architecture.md) · [offline operation](docs/phase4/offline-cache.md). Review the source terms before distributing outputs.
 
 [QGIS 1.8.1 experimental guide | تشغيل الباني والأطلس والتقارير](docs/phase3d.md) · [اختبار لابتوب ويندوز](docs/qa/v1.8.1/final-acceptance-ar.md)
 

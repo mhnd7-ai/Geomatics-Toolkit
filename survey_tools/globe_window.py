@@ -51,7 +51,8 @@ from .globe import (
     key,
 )
 from .globe_data import contacts, regions, inspect_cache, geom, record, archive, fields
-from .globe_prepare import prepare, envelope, coverage
+from .globe_prepare import execute_groups
+from .globe_prepare import envelope, coverage
 from .geo_store import Cache, GeoError, default_root
 from .geo_catalog import PROVIDERS, PLACES, OSM, recommend
 from .geo_import import crs
@@ -135,10 +136,16 @@ class Dialog(QDialog):
         )
         self.root = Path(cache_root or default_root())
         self.serial = 0
+        self.closed = False
+        self.disposed = False
+        QgsApplication.instance().aboutToQuit.connect(self.dispose)
         self.job = None
         self.last = None
         self.lastout = None
         self.countries = {}
+        self.catalog = {}
+        self.conditions = []
+        self.recent_outputs = []
         self.outlines = []
         self.rows = []
         self.store = {}
@@ -203,6 +210,21 @@ class Dialog(QDialog):
             (QKeySequence.Redo, lambda: self.undo(1)),
         ]:
             QShortcut(code, self, activated=fn)
+        for name, en, ar in [
+            ("country", "Country or territory", "الدولة أو الإقليم"),
+            ("provider", "Boundary provider", "مصدر الحدود"),
+            ("level", "Administrative level", "المستوى الإداري"),
+            ("regions", "Regions", "المناطق"),
+            ("source", "Feature source", "مصدر المعالم"),
+            ("partition", "Output grouping", "تقسيم النتائج"),
+            ("profile", "Memory profile", "ملف الذاكرة"),
+            ("operation", "Measurement purpose", "غرض القياس"),
+            ("categories", "Categories", "الفئات"),
+        ]:
+            w = getattr(self, name)
+            w.setAccessibleName(self.t(en, ar))
+            w.setAccessibleDescription(w.accessibleName())
+            w.setToolTip(w.accessibleName())
         for b in self.findChildren(type(self.add)):
             b.setAutoDefault(False)
 
@@ -251,6 +273,8 @@ class Dialog(QDialog):
         self.sources()
 
     def submit(self, title, fn, callback, execution=False):
+        if self.closed or self.disposed:
+            return
         if self.job:
             self.cancel()
         self.serial += 1
@@ -309,7 +333,9 @@ class Dialog(QDialog):
     def cancel(self):
         if self.job:
             self.serial += 1
-            self.job.cancel()
+            if not sip.isdeleted(self.job):
+                self.job.hold.clear()
+                self.job.cancel()
             self.job = None
             self.pending = None
             self.idle()
@@ -351,6 +377,14 @@ class Dialog(QDialog):
                 error=error,
             )
         )
+        if self.is_execution and hasattr(self, "current_source"):
+            from datetime import datetime, timezone
+
+            states = self.settings("states", {})
+            states.setdefault(self.current_source, {})[
+                "success" if ok else "failure"
+            ] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            self.put("states", states)
         self.settled.emit(ok)
 
     def retry(self):
@@ -381,7 +415,18 @@ class Dialog(QDialog):
         self.shutdown()
         super().reject()
 
+    def dispose(self):
+        if self.disposed:
+            return
+        self.disposed = True
+        self.shutdown()
+        self.map.dispose()
+
     def shutdown(self):
+        if self.closed:
+            return
+        self.closed = True
+        self.clock.stop()
         if self.rows:
             try:
                 self.put("session", self.snapshot())
@@ -395,6 +440,10 @@ class Dialog(QDialog):
 
     def showEvent(self, e):
         super().showEvent(e)
+        if self.disposed:
+            return
+        self.closed = False
+        self.map.resume()
         self.sync()
 
     def load_world(self):
@@ -467,6 +516,18 @@ class Dialog(QDialog):
         for i in matches:
             name, iso, _ = candidates[i]
             self.country.addItem(name + " · " + iso, iso)
+            v = self.countries[iso]
+            self.country.setItemData(
+                self.country.count() - 1,
+                " · ".join(
+                    [
+                        v.get("region") or "—",
+                        "geoBoundaries: " + ", ".join(v.get("levels", {})),
+                        "Natural Earth: " + str(v.get("ne", "—"))[:12],
+                    ]
+                ),
+                Qt.ToolTipRole,
+            )
         self.country.setCurrentIndex(max(0, self.country.findData(old)))
         self.country.blockSignals(False)
         if old != self.country.currentData():
@@ -476,7 +537,7 @@ class Dialog(QDialog):
         s = self.search.text().strip()
         if s and s.isalpha() and len(s) <= 64:
             self.queries = ([s] + [v for v in getattr(self, "queries", []) if v != s])[
-                :12
+                : self.limit_history.value()
             ]
             from qgis.PyQt.QtWidgets import QCompleter
 
@@ -500,7 +561,9 @@ class Dialog(QDialog):
         if iso:
             self.put(
                 "recent",
-                ([iso] + [i for i in self.settings("recent", []) if i != iso])[:15],
+                ([iso] + [i for i in self.settings("recent", []) if i != iso])[
+                    : self.limit_history.value()
+                ],
             )
         if source == "gb":
             for k, v in sorted(info.get("levels", {}).items()):
@@ -572,9 +635,16 @@ class Dialog(QDialog):
             self.received([r for r in self.outlines if r["iso"] == iso])
             return
         c = self.cache()
+        minimum = self.min_share.value() / 100
         self.submit(
             f"{iso} · {src} · ADM{n}",
-            lambda check, p: regions(c, check, p, iso, n, src, parent, local),
+            lambda check, p: [
+                r
+                for r in regions(c, check, p, iso, n, src, parent, local)
+                if r.get("relation") != "spatial"
+                or r.get("share") is None
+                or r["share"] >= minimum
+            ],
             self.received,
         )
 
@@ -599,6 +669,12 @@ class Dialog(QDialog):
             )
 
     def set_entries(self, entries):
+        for r in entries:
+            if key(r) not in self.catalog and len(self.catalog) >= max(
+                500, self.memory_mb.value() * 50
+            ):
+                self.catalog.pop(next(iter(self.catalog)))
+            self.catalog[key(r)] = r
         self.entries = entries
         self.store = {key(r): r for r in self.outlines + self.rows + entries}
         self.words = [[fold(a) for a in r["aliases"]] for r in entries]
@@ -615,6 +691,14 @@ class Dialog(QDialog):
             + str((r.get("ar") if self.arabic else None) or r["name"])
             + "  ·  "
             + r["id"]
+            + " · "
+            + r["iso"]
+            + " / "
+            + r["level"]
+            + " · "
+            + r["provider"]
+            + (" · " + str(r["parent"]) if r.get("parent") else "")
+            + (f" · {r['share']:.2%}" if r.get("share") is not None else "")
         )
 
     def highlights(self):
@@ -625,6 +709,8 @@ class Dialog(QDialog):
         ]
 
     def sync(self):
+        if self.closed:
+            return
         active = self.highlights()
         self.count.setText(
             self.t("Study area", "نطاق الدراسة")
@@ -761,7 +847,9 @@ class Dialog(QDialog):
 
     def by_extent(self):
         b = self.map.canvas.extent()
-        self.pick(QgsGeometry.fromRect(b.intersect(QgsRectangle(-180, -90, 180, 90))))
+        if self.map.canvas.mapSettings().destinationCrs() == crs(4326):
+            b = b.intersect(QgsRectangle(-180, -90, 180, 90))
+        self.map.pick(QgsGeometry.fromRect(b))
 
     def coordinates(self):
         value, ok = QInputDialog.getText(
@@ -781,6 +869,7 @@ class Dialog(QDialog):
             else:
                 g = QgsGeometry.unaryUnion(boxes(nums))
             self.pick(g)
+            self.map.reset()
             self.map.canvas.setCenter(g.centroid().asPoint())
             self.map.canvas.refresh()
         except Exception:
@@ -888,7 +977,7 @@ class Dialog(QDialog):
             )
             if ok:
                 p = QgsPointXY(*items[names.index(name)][1:])
-                self.map.canvas.setCenter(p)
+                self.map.canvas.setCenter(self.map.transform().transform(p))
                 self.map.canvas.zoomScale(300000)
                 self.pick(QgsGeometry.fromPointXY(p))
 
@@ -1088,7 +1177,21 @@ class Dialog(QDialog):
             QgsUnitTypes.toString(ref.mapUnits()),
             ref.bounds().toString(3),
         ]
-        for op in QgsDatumTransform.operations(crs(4326), ref)[:1]:
+        if ref.isGeographic():
+            info.append(
+                self.t(
+                    "Angular units · avoid planar areas",
+                    "وحدات زاوية · تجنب المساحات المستوية",
+                )
+            )
+        if hasattr(ref, "verticalCrs") and ref.verticalCrs().isValid():
+            info.append(
+                self.t(
+                    "Vertical component · no height conversion",
+                    "مكون رأسي · لا يوجد تحويل ارتفاع",
+                )
+            )
+        for op in QgsDatumTransform.operations(crs(4326), ref):
             info.append(
                 str(op.name)
                 + " · "
@@ -1119,9 +1222,84 @@ class Dialog(QDialog):
         if name:
             self.local.setText(name)
 
+    def prefer(self):
+        src = self.source_key()
+        self.put(
+            "priority", [src] + [s for s in self.settings("priority", []) if s != src]
+        )
+        self.status_panel()
+
+    def status_panel(self):
+        order = self.settings("priority", [])
+        keys = list(dict.fromkeys([k for k in order if k in SOURCES] + list(SOURCES)))
+        states = self.settings("states", {})
+        text = [self.t("Priority · manual switch only", "الأولوية · تغيير يدوي فقط")]
+        for i, k in enumerate(keys):
+            last = states.get(k, {})
+            text.append(
+                f"{i + 1}. {self.source.itemText(SOURCES.index(k))} · "
+                + str(last or self.t("Unknown", "غير معروف"))
+            )
+        choice, ok = QInputDialog.getItem(
+            self,
+            self.t("Previous preparation attempts", "محاولات التجهيز السابقة"),
+            "\n".join(text),
+            [self.source.itemText(SOURCES.index(k)) for k in keys],
+            0,
+            False,
+        )
+        if ok:
+            self.source.setCurrentText(choice)
+
+    def failed_groups(self):
+        try:
+            root = Path(self.output.text())
+            if not root.is_absolute():
+                raise GeoError("Choose the previous folder")
+            path = root / "run/groups.json"
+            if path.stat().st_size > 16777216:
+                raise GeoError("Large manifest")
+            failures = json.loads(path.read_bytes())["failed"]
+            if not failures:
+                raise GeoError("No failed groups")
+            all_label = self.t("All", "الكل")
+            choice, ok = QInputDialog.getItem(
+                self,
+                "Retry",
+                self.t(
+                    "Current settings · fresh output", "الإعدادات الحالية · مجلد جديد"
+                ),
+                [all_label] + [str(f["group"]) for f in failures],
+                0,
+                False,
+            )
+            if not ok:
+                return
+            wanted = {
+                tuple(r)
+                for f in failures
+                if choice in (all_label, f["group"])
+                for r in f["regions"]
+            }
+            selected = [r for r in self.rows if key(r) in wanted]
+            if not wanted or len(selected) != len(wanted):
+                raise GeoError("Restore original selection and editions")
+            self.set_rows(selected)
+            self.last = None
+            self.retry()
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            self.message(diagnostic(exc))
+
     def destination(self):
-        folder = QFileDialog.getExistingDirectory(self)
+        folder = QFileDialog.getExistingDirectory(
+            self,
+            self.t("Output parent", "مجلد النتائج"),
+            self.recent_outputs[0] if self.recent_outputs else "",
+        )
         if folder:
+            self.recent_outputs = list(dict.fromkeys([folder] + self.recent_outputs))[
+                : self.limit_history.value()
+            ]
             self.output.setText(str(Path(folder) / "Atlas"))
 
     def options(self):
@@ -1166,6 +1344,16 @@ class Dialog(QDialog):
             if self.offline.isChecked()
             else f"{len(rows)} · {self.profile.currentText()} · " + t("Online", "متصل")
         ]
+        if self.partition.currentIndex():
+            from .globe_rules import partitions
+
+            lines.append(
+                t(
+                    "Independent groups · do not sum overlaps",
+                    "مجموعات مستقلة · متجمعش التداخلات",
+                )
+            )
+            lines.extend(list(partitions(rows, self.partition.currentIndex()))[:250])
         for r in rows[:250]:
             lines.append(
                 f"{r['iso']} · {r['level']} · {self.title(r)} · {r['provider']} · {r['version'][:26]}"
@@ -1234,6 +1422,13 @@ class Dialog(QDialog):
                     )
                 )
             o = self.options()
+            target = self.crs.crs()
+            if getattr(target, "isVertical", lambda: False)() or (
+                hasattr(target, "verticalCrs") and target.verticalCrs().isValid()
+            ):
+                raise GeoError(
+                    self.t("Choose a horizontal CRS only", "اختار نظام أفقي فقط")
+                )
             o.update(
                 {
                     k: getattr(self, k).text()
@@ -1248,7 +1443,13 @@ class Dialog(QDialog):
                     )
                 }
             )
-            o.update(input=self.local.text(), accept=self.terms.isChecked())
+            o.update(
+                input=self.local.text(),
+                accept=self.terms.isChecked(),
+                partition=self.partition.currentIndex(),
+                conditions=self.conditions,
+            )
+            self.current_source = o["source"]
             if (
                 o["source"] in ("osm", "overpass", "reference", "local_osm")
                 and not o["categories"]
@@ -1279,7 +1480,7 @@ class Dialog(QDialog):
                 + rows[0]["name"]
                 + " · "
                 + str(len(rows)),
-                lambda check, p: prepare(c, check, p, rows, o, root),
+                lambda check, p: execute_groups(c, check, p, rows, o, root),
                 self.results,
                 True,
             )
@@ -1287,7 +1488,9 @@ class Dialog(QDialog):
             self.message(diagnostic(e))
 
     def results(self, parts):
+        self.map.detach()
         self.map.extra = []
+        remaining = self.preview.value()
         for part in parts:
             name = part["name"]
             if name == "raster":
@@ -1305,10 +1508,15 @@ class Dialog(QDialog):
                         "مفيش معالم مطابقة. التغطية ممكن تكون ناقصة.",
                     )
                 )
-            path = str(self.lastout / name / "data.gpkg")
+            path = str(self.lastout / part.get("group", "") / name / "data.gpkg")
             if self.load.isChecked():
                 QgsProject.instance().addMapLayer(QgsVectorLayer(path, name, "ogr"))
-            if name != "coverage" and part["count"] <= self.preview.value():
+            if (
+                name != "coverage"
+                and 0 < part["count"] <= remaining
+                and len(self.map.extra) < 32
+            ):
+                remaining -= part["count"]
                 self.map.extra.append(QgsVectorLayer(path, name, "ogr"))
         self.sync()
         self.map.fit()
@@ -1376,6 +1584,7 @@ class Dialog(QDialog):
             )
             w.addItem(
                 mark
+                + str(item.get("collection", ""))
                 + " "
                 + str(item.get("dataset", item.get("host", "")))
                 + " · "
@@ -1398,6 +1607,7 @@ class Dialog(QDialog):
                 v["key"]
                 for i, v in enumerate(items)
                 if not v.get("partial")
+                and not v.get("collection")
                 and (v.get("stale") if expired else i == w.currentRow())
             ]
             if keys and self.confirm(t("Remove cached copies?", "مسح النسخ المحفوظة؟")):
@@ -1411,7 +1621,28 @@ class Dialog(QDialog):
 
                 self.submit(t("Remove", "مسح"), work, self.cache_list)
 
+        def pin():
+            if w.currentRow() < 0:
+                return
+            item = items[w.currentRow()]
+            name, ok = QInputDialog.getText(
+                dialog,
+                t("Offline collection", "مجموعة بدون إنترنت"),
+                t("Name or blank to unpin", "اسم أو اتركه فارغ لإلغاء التثبيت"),
+                text=item.get("collection", ""),
+            )
+            if ok:
+                dialog.accept()
+                c = self.cache()
+
+                def work(check, p):
+                    c.pin(item["key"], name, check)
+                    return inspect_cache(c, check)
+
+                self.submit("Pin", work, self.cache_list)
+
         for label, action in [
+            (t("Pin / unpin", "تثبيت / إلغاء"), pin),
             (t("Remove selected", "احذف المحدد"), lambda: remove(False)),
             (t("Clear expired", "احذف المنتهي"), lambda: remove(True)),
             (t("Close", "إغلاق"), dialog.accept),
@@ -1426,7 +1657,11 @@ class Dialog(QDialog):
                 dict(
                     schema="atlas/1",
                     regions=[key(r) for r in self.rows],
-                    settings=self.options(),
+                    settings={
+                        **self.options(),
+                        "partition": self.partition.currentIndex(),
+                        "conditions": self.conditions,
+                    },
                 )
             )
         )
@@ -1472,6 +1707,8 @@ class Dialog(QDialog):
         settings = decode(json.dumps(doc))
         rows = restore(settings, self.store.values())
         o = settings["settings"]
+        self.conditions = o.get("conditions", [])
+        self.partition.setCurrentIndex(o.get("partition", 0))
         self.profile.setCurrentIndex(PROFILE.index(o["profile"]))
         for field in (
             self.local,
@@ -1542,6 +1779,8 @@ class Dialog(QDialog):
             if i == 8:
                 self.queries = []
                 self.search.setCompleter(None)
+                self.put("states", {})
+                self.recent_outputs = []
                 self.put("recent", [])
                 self.put("recent_crs", [])
                 self.search.clear()
@@ -1550,6 +1789,9 @@ class Dialog(QDialog):
             if i == 9:
                 self.cancel()
                 self.set_rows([])
+                self.conditions = []
+                self.partition.setCurrentIndex(0)
+                self.map.detach()
                 self.map.extra = []
                 self.offline.setChecked(True)
                 self.defaults()

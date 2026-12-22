@@ -35,6 +35,8 @@ STEPS = [
 
 
 def build(d):
+    from . import globe_panels as panels
+
     t = d.t
     d.setWindowTitle(t("Global Atlas Generator", "مولد الأطلس العالمي"))
     d.setLayoutDirection(t(Qt.LeftToRight, Qt.RightToLeft))
@@ -157,8 +159,19 @@ def build(d):
     d.level = combo([])
     d.fetch = action("Load", "تحميل", d.load_regions)
     line(d.provider, d.level, d.fetch)
+    line(
+        action("Keep edition", "حفظ المرجع", lambda: panels.remember(d)),
+        action("Compare", "مقارنة", lambda: panels.difference(d)),
+    )
+    d.min_share = spin("Min. spatial share (%)", "أقل نسبة تداخل (%)", 0, 100, 0)
     d.crumb = label("No parent filter", "بدون تصفية بالأصل")
     d.filter = edit("Name, alias, ID or city", "اسم أو كود أو مدينة")
+    line(
+        action(
+            "Search loaded levels", "بحث في المستويات المحملة", lambda: panels.search(d)
+        ),
+        action("Clear index", "مسح الفهرس", lambda: d.catalog.clear()),
+    )
     line(
         d.filter, action("Parent ↓", "تفرع ↓", d.parent_filter), action("↑", "↑", d.up)
     )
@@ -229,6 +242,10 @@ def build(d):
         ]
     )
     box.addWidget(d.source)
+    line(
+        action("Prefer source", "تفضيل المصدر", d.prefer),
+        action("Source status", "حالة المصادر", d.status_panel),
+    )
     d.details = label("", "")
     d.local = edit("Local dataset", "ملف محلي")
     d.region = edit("Region ID or basin code", "معرف المنطقة أو الحوض")
@@ -279,6 +296,7 @@ def build(d):
     d.field = edit("Attribute", "الحقل")
     d.value = edit("Equals", "يساوي")
     line(d.field, d.value)
+    box.addWidget(action("Compound filter…", "شروط مركبة…", lambda: panels.designer(d)))
     d.duplicates = check("Review duplicate candidates", "مراجعة التكرار")
     box.addWidget(d.duplicates)
     label(
@@ -345,6 +363,10 @@ def build(d):
     d.download_mb = spin("Download limit (MiB)", "حد التنزيل (MiB)", 1, 4096, 256)
     d.max_mb = spin("Cache (MiB)", "التخزين (MiB)", 1, 65536, 1024)
     d.days = spin("Expiry (days)", "الصلاحية بالأيام", 1, 3650, 30)
+    d.limit_history = spin(
+        "Recent items", "عدد العناصر الأخيرة", 1, 100, d.settings("limit", 15)
+    )
+    d.limit_history.valueChanged.connect(lambda value: d.put("limit", value))
     d.refresh = check("Refresh on next request", "تحديث في الطلب التالي")
     box.addWidget(d.refresh)
     line(
@@ -352,6 +374,16 @@ def build(d):
         action("Defaults", "الافتراضي", d.defaults),
     )
     box = page()
+    d.partition = combo(
+        t(
+            ["Together", "Per country", "Per level", "Per region"],
+            ["معًا", "لكل دولة", "لكل مستوى", "لكل منطقة"],
+        )
+    )
+    box.addWidget(d.partition)
+    d.partition.currentIndexChanged.connect(
+        lambda *_: d.review.setPlainText(d.summary())
+    )
     d.output = edit("New output folder", "مجلد نتائج جديد")
     line(d.output, action("Browse", "اختيار", d.destination))
     d.atlas = check("Generate point atlas PDF", "إنشاء أطلس نقاط PDF")
@@ -367,6 +399,9 @@ def build(d):
     line(
         action("Retry", "إعادة المحاولة", d.retry),
         action("Export log", "تصدير السجل", d.export),
+    )
+    box.addWidget(
+        action("Retry failed groups", "إعادة المجموعات الفاشلة", d.failed_groups)
     )
     d.info = QLabel()
     d.info.setTextFormat(Qt.PlainText)

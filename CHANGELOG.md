@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.1 experimental candidate — unpublished
+
+- Detach private canvas resources, invalidate cancelled jobs and guard shutdown. The historical native fault remains under investigation.
+- Compare boundary editions, filter spatial parents, search loaded levels, pin cache entries and stream grouped atlas exports.
+
 ## 1.10.0 experimental candidate — unpublished
 
 - Add the bilingual Global Atlas Generator through Home, the toolbar and the plugin menu.

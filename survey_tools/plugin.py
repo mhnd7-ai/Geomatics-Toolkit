@@ -84,7 +84,7 @@ class SurveyTools:
 
     def unload(self):
         if hasattr(self, "studio"):
-            self.studio.shutdown()
+            self.studio.dispose()
             self.studio.hide()
             self.studio.deleteLater()
             del self.studio

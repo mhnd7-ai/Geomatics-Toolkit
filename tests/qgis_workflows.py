@@ -1070,6 +1070,56 @@ class DialogTests(unittest.TestCase):
         with self.assertRaises(GeoError):
             request("miss", dict(provider="worldpop", year=2018, iso="FJI"))
 
+    def test_wrapped_preview(self):
+        from survey_tools.globe_window import Dialog
+        from survey_tools.globe_data import record
+        from qgis.PyQt.QtCore import Qt,QPoint
+        from qgis.PyQt.QtTest import QTest
+        d=Dialog(None,False,self.directory)
+        self.addCleanup(d.close)
+        d.show()
+        row=record(QgsGeometry.fromWkt("MULTIPOLYGON(((179 0,179 1,180 1,180 0,179 0)),((-180 0,-180 1,-179 1,-179 0,-180 0)))"),"local","custom",1,"a","1","seam")
+        d.set_entries([row])
+        d.map.fit()
+        canvas=d.map.canvas
+        self.assertEqual(canvas.mapSettings().destinationCrs().authid(),"EPSG:3832")
+        self.assertLess(canvas.extent().width(),3000000)
+        d.map.mode.setCurrentIndex(3)
+        view=canvas.viewport()
+        for p in [QPoint(40,40),QPoint(60,60)]:
+            QTest.mouseClick(view,Qt.LeftButton,pos=p)
+        self.assertEqual(len(d.map.capture.path),2)
+        QTest.keyClick(canvas,Qt.Key_Backspace)
+        self.assertEqual(len(d.map.capture.path),1)
+        QTest.keyClick(canvas,Qt.Key_Escape)
+        self.assertFalse(d.map.capture.path)
+        d.dispose()
+        self.assertFalse(canvas.layers())
+        self.assertIsNone(canvas.mapTool())
+        d.submit("closed",lambda *_:1,lambda _:None)
+        self.assertIsNone(d.job)
+
+    def test_atlas_stream_and_editions(self):
+        from survey_tools.globe_prepare import clip
+        from survey_tools.globe_data import record,rows
+        from survey_tools.globe_panels import compare
+        from qgis.core import QgsCoordinateTransformContext
+        layer=QgsVectorLayer("Polygon?crs=EPSG:4326&field=id:string&field=name:string","regions","memory")
+        from qgis.core import QgsRectangle
+        for i in range(3):
+            f=QgsFeature(layer.fields())
+            f.setAttributes([str(i),"東京"])
+            f.setGeometry(QgsGeometry.fromRect(QgsRectangle(i,0,i+1,1)))
+            self.assertTrue(layer.dataProvider().addFeature(f))
+        g=QgsGeometry.fromRect(QgsRectangle(0,0,2,1))
+        parent=record(g,"local","custom",0,"v","0","parent")
+        entries=rows(layer,"local","custom",1,"v","",lambda:None,parent,"id","name")
+        self.assertEqual(len(entries),2)
+        self.assertTrue(all(r["candidate"] and r["share"]==1 for r in entries))
+        self.assertIn("100.0000%",compare(entries,entries,lambda:None))
+        stream=clip(layer,g,dict(geometry=0,conditions=["id",">","0"]),QgsCoordinateTransformContext(),lambda:None)
+        self.assertEqual([f["id"] for f in stream.getFeatures()],["1"])
+
     def test_globe_widgets(self):
         from survey_tools.globe_window import Dialog
         from survey_tools.globe_data import record

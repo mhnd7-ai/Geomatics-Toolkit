@@ -259,7 +259,7 @@ def rows(
             )
             if code and code != parent["id"]:
                 continue
-            if not code and not zone.intersects(g):
+            if not code and (not zone.intersects(g) or zone.touches(g)):
                 continue
             uncertain = not (code and zone.contains(g))
         entry = record(
@@ -281,12 +281,38 @@ def rows(
             term=v.get("type_en"),
             parent=parent["id"] if parent else None,
         )
+        if parent:
+            entry["relation"] = "code" if code else "spatial"
+            if zone.contains(g):
+                entry["share"] = 1.0
+            elif g.isGeosValid() and zone.isGeosValid():
+                entry["share"] = area_share(g, zone)
+                if entry["share"] <= 0 and not code:
+                    continue
+            else:
+                entry["share"] = None
         entry["candidate"] = uncertain
         if key(entry) in seen:
             raise GeoError("Ambiguous source identifier")
         seen.add(key(entry))
         entries.append(entry)
     return entries
+
+
+def area_share(child, parent):
+    """Ratio of ellipsoidal areas for polygon clipping in WGS84."""
+    from qgis.core import QgsDistanceArea
+
+    d = QgsDistanceArea()
+    d.setSourceCrs(crs(4326), QgsCoordinateTransformContext())
+    d.setEllipsoid("WGS84")
+    part = child.intersection(parent)
+    if part.lastError():
+        raise GeoError("Cannot evaluate overlap")
+    total = abs(d.measureArea(child))
+    if not total:
+        raise GeoError("Empty surface")
+    return min(1.0, abs(d.measureArea(part)) / total)
 
 
 def inspect_cache(cache, check):

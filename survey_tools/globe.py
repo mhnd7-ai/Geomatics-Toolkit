@@ -155,10 +155,20 @@ def decode(raw):
         ):
             raise GeoError("Invalid administrative scope")
     o = d["settings"]
-    if not isinstance(o, dict) or set(o) != set(
+    if not isinstance(o, dict) or set(o) - {"conditions", "partition"} != set(
         "profile chunk memory_mb source categories epsg offline dissolve duplicates atlas download_mb days max_mb preview fallback operation year geometry".split()
     ):
         raise GeoError("Invalid settings")
+    if type(o.get("partition", 0)) != int or not 0 <= o.get("partition", 0) <= 3:
+        raise GeoError("Invalid grouping")
+    if o.get("conditions", []) != []:
+        from .globe_rules import predicate
+
+        if len(json.dumps(o["conditions"])) > 8192 or "://" in json.dumps(
+            o["conditions"]
+        ):
+            raise GeoError("Invalid conditions")
+        predicate(o["conditions"])
     if o["source"] not in SOURCES or o["profile"] not in PROFILE:
         raise GeoError("Unknown source or profile")
     cats = o["categories"]
