@@ -1,0 +1,673 @@
+[
+ {
+  "case": "A",
+  "iso": "ZAF",
+  "query": "Gauteng",
+  "source": "Johannesburg",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "selected": [
+   [
+    "ne",
+    "ZAF",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "ZAF-1208"
+   ]
+  ],
+  "outputs": {
+   "coverage": 1,
+   "features": 1755
+  },
+  "atlas": true,
+  "seconds": 30.406,
+  "rss_kib": 394672,
+  "display_names": [
+   "Gauteng"
+  ],
+  "index_rows": 1,
+  "tags": {
+   "clinic": 134,
+   "hospital": 114,
+   "pharmacy": 227,
+   "school": 1243,
+   "university": 37
+  }
+ },
+ {
+  "case": "B",
+  "iso": "NGA",
+  "query": "Kano",
+  "source": "Natural Earth",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "selected": [
+   [
+    "ne",
+    "NGA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NGA-2869"
+   ]
+  ],
+  "outputs": {
+   "coverage": 1,
+   "roads": 14,
+   "airports": 1
+  },
+  "atlas": true,
+  "seconds": 4.126,
+  "rss_kib": 394672,
+  "display_names": [
+   "Kano"
+  ],
+  "index_rows": 1
+ },
+ {
+  "case": "C",
+  "iso": "SAU",
+  "query": "الرياض",
+  "source": "Natural Earth",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "selected": [
+   [
+    "ne",
+    "SAU",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "SAU-1097"
+   ]
+  ],
+  "outputs": {
+   "coverage": 1,
+   "roads": 80,
+   "airports": 1
+  },
+  "atlas": true,
+  "seconds": 8.266,
+  "rss_kib": 394672,
+  "display_names": [
+   "Ar Riyad"
+  ],
+  "index_rows": 1
+ },
+ {
+  "case": "D",
+  "iso": "JPN",
+  "query": "東京",
+  "source": "Natural Earth",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "selected": [
+   [
+    "ne",
+    "JPN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "JPN-1860"
+   ]
+  ],
+  "outputs": {
+   "coverage": 1,
+   "roads": 20,
+   "airports": 1
+  },
+  "atlas": true,
+  "seconds": 9.482,
+  "rss_kib": 394672,
+  "display_names": [
+   "Tokyo"
+  ],
+  "index_rows": 1
+ },
+ {
+  "case": "E",
+  "iso": "ITA",
+  "query": "Lazio",
+  "source": "Natural Earth",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "selected": [
+   [
+    "gb",
+    "ITA",
+    "2",
+    "ITA-ADM2-23120603",
+    "23120603B86473916475875"
+   ]
+  ],
+  "outputs": {
+   "coverage": 1,
+   "roads": 40,
+   "airports": 1
+  },
+  "atlas": true,
+  "seconds": 30.61,
+  "rss_kib": 394672,
+  "display_names": [
+   "Lazio"
+  ],
+  "index_rows": 1
+ },
+ {
+  "case": "F",
+  "iso": "GRC",
+  "query": "Kriti",
+  "source": "Natural Earth",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "selected": [
+   [
+    "ne",
+    "GRC",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "GRC-2990"
+   ]
+  ],
+  "outputs": {
+   "coverage": 1,
+   "roads": 11,
+   "airports": 1
+  },
+  "atlas": true,
+  "seconds": 3.09,
+  "rss_kib": 394672,
+  "display_names": [
+   "Kriti"
+  ],
+  "index_rows": 1
+ },
+ {
+  "case": "G",
+  "iso": "CAN",
+  "query": "Ontario",
+  "source": "Natural Earth",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "selected": [
+   [
+    "ne",
+    "CAN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CAN-682"
+   ]
+  ],
+  "outputs": {
+   "coverage": 1,
+   "roads": 164,
+   "airports": 9
+  },
+  "atlas": true,
+  "seconds": 7.043,
+  "rss_kib": 394672,
+  "display_names": [
+   "Ontario"
+  ],
+  "index_rows": 1
+ },
+ {
+  "case": "H",
+  "iso": "MEX",
+  "query": "MEX-2727",
+  "source": "MexicoCity",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "selected": [
+   [
+    "ne",
+    "MEX",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "MEX-2727"
+   ]
+  ],
+  "outputs": {
+   "coverage": 1,
+   "features": 2590
+  },
+  "atlas": true,
+  "seconds": 15.171,
+  "rss_kib": 433224,
+  "display_names": [
+   "Distrito Federal"
+  ],
+  "index_rows": 1,
+  "tags": {
+   "clinic": 252,
+   "hospital": 177,
+   "pharmacy": 662,
+   "school": 1326,
+   "university": 173
+  }
+ },
+ {
+  "case": "I",
+  "iso": "BRA",
+  "query": "São Paulo",
+  "source": "Natural Earth",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "selected": [
+   [
+    "ne",
+    "BRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "BRA-1311"
+   ]
+  ],
+  "outputs": {
+   "coverage": 1,
+   "roads": 229,
+   "airports": 3
+  },
+  "atlas": true,
+  "seconds": 3.891,
+  "rss_kib": 433224,
+  "display_names": [
+   "São Paulo"
+  ],
+  "index_rows": 1
+ },
+ {
+  "case": "J",
+  "iso": "CHL",
+  "query": "CHL-2698",
+  "source": "Santiago",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "selected": [
+   [
+    "ne",
+    "CHL",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CHL-2698"
+   ]
+  ],
+  "outputs": {
+   "coverage": 1,
+   "features": 5222
+  },
+  "atlas": true,
+  "seconds": 26.939,
+  "rss_kib": 544768,
+  "display_names": [
+   "Región Metropolitana de Santiago"
+  ],
+  "index_rows": 1,
+  "tags": {
+   "clinic": 446,
+   "hospital": 65,
+   "pharmacy": 1270,
+   "school": 3220,
+   "university": 221
+  }
+ },
+ {
+  "case": "K",
+  "iso": "AUS",
+  "query": "Queensland",
+  "source": "Natural Earth",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "selected": [
+   [
+    "ne",
+    "AUS",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "AUS-2657"
+   ],
+   [
+    "ne",
+    "AUS",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "AUS-2654"
+   ]
+  ],
+  "outputs": {
+   "coverage": 2,
+   "roads": 174,
+   "airports": 8
+  },
+  "atlas": true,
+  "seconds": 3.005,
+  "rss_kib": 544768,
+  "display_names": [
+   "Queensland",
+   "New South Wales"
+  ],
+  "index_rows": 2
+ },
+ {
+  "case": "L",
+  "iso": "NZL",
+  "query": "Auckland",
+  "source": "Auckland",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "selected": [
+   [
+    "ne",
+    "NZL",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NZL-3398"
+   ]
+  ],
+  "outputs": {
+   "coverage": 1,
+   "features": 975
+  },
+  "atlas": true,
+  "seconds": 26.65,
+  "rss_kib": 554468,
+  "display_names": [
+   "Auckland"
+  ],
+  "index_rows": 1,
+  "tags": {
+   "clinic": 213,
+   "hospital": 61,
+   "pharmacy": 242,
+   "school": 435,
+   "university": 24
+  }
+ },
+ {
+  "case": "M",
+  "iso": "FJI",
+  "query": "Eastern",
+  "source": "Natural Earth",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "selected": [
+   [
+    "ne",
+    "FJI",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FJI-2618"
+   ]
+  ],
+  "outputs": {
+   "coverage": 1,
+   "roads": 0,
+   "airports": 0
+  },
+  "atlas": false,
+  "seconds": 2.83,
+  "rss_kib": 554468,
+  "display_names": [
+   "Eastern"
+  ]
+ },
+ {
+  "case": "O",
+  "iso": "DEU",
+  "query": "Bayern",
+  "source": "Natural Earth",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "selected": [
+   [
+    "ne",
+    "DEU",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "DEU-1591"
+   ],
+   [
+    "ne",
+    "AUT",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "AUT-2327"
+   ]
+  ],
+  "outputs": {
+   "coverage": 2,
+   "roads": 148,
+   "airports": 3
+  },
+  "atlas": false,
+  "seconds": 4.174,
+  "rss_kib": 554468,
+  "display_names": [
+   "Bayern",
+   "Salzburg"
+  ]
+ },
+ {
+  "case": "P",
+  "iso": "KEN",
+  "query": "Nairobi",
+  "source": "Natural Earth",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "selected": [
+   [
+    "gb",
+    "KEN",
+    "1",
+    "KEN-ADM1-32016919",
+    "32016919B57908315498598"
+   ]
+  ],
+  "outputs": {
+   "coverage": 1,
+   "roads": 6,
+   "airports": 1
+  },
+  "atlas": false,
+  "seconds": 5.441,
+  "rss_kib": 554468,
+  "display_names": [
+   "Nairobi"
+  ]
+ },
+ {
+  "case": "R",
+  "iso": "IND",
+  "query": "Delhi",
+  "source": "NewDelhi",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "selected": [
+   [
+    "ne",
+    "IND",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "IND-2428"
+   ]
+  ],
+  "outputs": {
+   "coverage": 1,
+   "features": 2538
+  },
+  "atlas": true,
+  "seconds": 16.199,
+  "rss_kib": 554468,
+  "display_names": [
+   "Delhi"
+  ],
+  "index_rows": 1,
+  "tags": {
+   "clinic": 490,
+   "hospital": 615,
+   "pharmacy": 369,
+   "school": 1033,
+   "university": 31
+  }
+ },
+ {
+  "case": "N",
+  "iso": "EGY",
+  "query": "Alexandria",
+  "source": "sites",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "candidates": 0,
+  "selected": [
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.001"
+   ],
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.002"
+   ],
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.003"
+   ],
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.004"
+   ],
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.005"
+   ],
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.006"
+   ],
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.007"
+   ],
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.008"
+   ],
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.009"
+   ],
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.010"
+   ],
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.011"
+   ],
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.012"
+   ],
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.013"
+   ],
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.014"
+   ],
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.015"
+   ],
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.016"
+   ],
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.017"
+   ],
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.018"
+   ],
+   [
+    "hdx",
+    "EGY",
+    "2",
+    "65d4211972f63d442e76009fd132de3fdf5e3b58bf0317979b2fc5c65d5e4e47",
+    "EGY.002.019"
+   ]
+  ],
+  "outputs": {
+   "coverage": 19,
+   "features": 453
+  },
+  "atlas": true,
+  "seconds": 75.041,
+  "rss_kib": 275592,
+  "display_names": [
+   "First Al Montaza",
+   "Second Al Montaza",
+   "First Al Ramel",
+   "Second Al Raml",
+   "Sidi Gaber",
+   "Bab Shareq",
+   "Al Atraeen",
+   "Moharem Bik",
+   "Karmouz",
+   "Al Laban",
+   "El Mansheya",
+   "El Gomrok",
+   "Mina El Basal",
+   "Al Dakhilah",
+   "First Al Ameria",
+   "Second Al Ameria",
+   "Borg Alarab",
+   "New Borg Alarab City",
+   "North Coast"
+  ],
+  "index_rows": 19,
+  "tags": {
+   "clinic": 32,
+   "college": 9,
+   "hospital": 68,
+   "pharmacy": 167,
+   "school": 147,
+   "university": 30
+  }
+ }
+]

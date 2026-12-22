@@ -1,0 +1,19 @@
+light ['Blend of Gray', 'Night Mapping', 'default'] 1280 720 1090 670 PyQt5.QtCore.QSize(442, 452)
+light ['Blend of Gray', 'Night Mapping', 'default'] 1280 720 1090 670 PyQt5.QtCore.QSize(423, 498)
+Open ms [1073.5, 104.6, 64.9, 222.5, 190.8, 91.5] peak KiB [232688, 234864, 234864, 234864, 234864, 234864]
+1000 model ms 0.27 rank ms 0.84 234864
+10000 model ms 4.11 rank ms 13.03 234864
+50000 model ms 42.58 rank ms 65.98 243312
+100000 model ms 22.9 rank ms 163.11 261104
+dark ['Night Mapping', 'Blend of Gray', 'default'] 1093 614 1061 564 PyQt5.QtCore.QSize(442, 452)
+dark ['Night Mapping', 'Blend of Gray', 'default'] 1093 614 1061 564 PyQt5.QtCore.QSize(423, 498)
+Open ms [323.0, 158.8, 61.2, 97.4, 126.5, 84.8] peak KiB [233416, 236116, 236244, 236244, 236244, 236244]
+night ['Blend of Gray', 'Night Mapping', 'default'] 1280 720 1090 670 PyQt5.QtCore.QSize(450, 458)
+night ['Blend of Gray', 'Night Mapping', 'default'] 1280 720 1090 670 PyQt5.QtCore.QSize(431, 506)
+Open ms [1420.7, 311.9, 549.5, 726.6, 254.6, 351.0] peak KiB [240460, 242912, 242912, 242912, 242912, 242912]
+light ['default', 'Blend of Gray', 'Night Mapping'] 1463 823 1090 700 PyQt5.QtCore.QSize(442, 452)
+light ['default', 'Blend of Gray', 'Night Mapping'] 1463 823 1090 700 PyQt5.QtCore.QSize(423, 498)
+Open ms [443.5, 226.5, 156.3, 176.2, 73.3, 161.8] peak KiB [247320, 251400, 251400, 251400, 251400, 251400]
+dark ['Blend of Gray', 'Night Mapping', 'default'] 1920 1080 1090 700 PyQt5.QtCore.QSize(442, 452)
+dark ['Blend of Gray', 'Night Mapping', 'default'] 1920 1080 1090 700 PyQt5.QtCore.QSize(423, 498)
+Open ms [955.0, 146.7, 602.4, 696.3, 327.0, 164.2] peak KiB [254280, 259192, 259192, 259192, 259192, 259192]

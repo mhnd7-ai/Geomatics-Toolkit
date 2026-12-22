@@ -1,0 +1,5 @@
+# Engineering record
+
+Base b7b7828 on main included merged #43, version 1.9.1. Baseline 101 Python and 82 PyQGIS. This experimental update adds a native QGIS entry point and seven stages. See [module boundaries](../../phase4/interactive-selector.md), [requirements](requirements-traceability.md) and [worldwide evidence](international-validation.md).
+
+The first application runs on Johannesburg, Santiago and Delhi exposed a missing CRS on GeometryCollection memory layers despite an OSM WGS84 URI. The OSM adapter now explicitly sets that known CRS for this family only. A permanent mixed geometry test checks retained contents. Local unknown CRSs are not assigned. A separate widget test exposed a catalog button and record-list name collision before catalog load. The outline list is now independent. Explicit highlight commands stop delayed filter resets. Processing registration remains unchanged. A generated complete/quality-batch.json executes geo_quality for selected output vectors through the existing workflow runner. The batch test uses a Unicode output folder and verifies its report.

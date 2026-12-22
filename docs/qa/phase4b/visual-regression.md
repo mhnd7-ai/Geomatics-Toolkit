@@ -1,0 +1,3 @@
+# Display review
+
+QGIS widget captures via QWidget.grab and Xvfb. Five pairings of physical display and QT_SCALE_FACTOR, not all 25 combinations. 1280×720 at 100%, 1366×768 at 125%, 1920×1080 at 150% Night Mapping, 2560×1440 at 175% and 3840×2160 at 200%. Dark runs use a Qt palette. [Measured logical sizes](screenlog.txt). Checked next-button reachability and sampled captures in both directions. Compact lists require scrolling. Long edition strings are shortened. Remote islands can compress the mainland preview. No pixel-perfect comparison, font certification or physical monitor transition test. [Gallery](screenshot-gallery.md).

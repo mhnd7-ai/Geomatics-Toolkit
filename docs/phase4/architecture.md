@@ -1,4 +1,6 @@
-# Global atlas data · 1.9.1 experimental
+# Global atlas data · 1.10.0 experimental
+
+[Interface contract](interactive-selector.md) · [Settings](user-presets.md) · [Map](map-preview.md) · [Catalog coverage](global-coverage.md)
 
 Use the [ZIP installation steps](../../README.md#install-in-qgis). Enable Processing and search for **Global atlas data** under Survey Tools. The input is a local file or provider options. Supply JSON in Options and a new folder within an existing directory. Default network operations require internet. Each result includes metadata.json. Open data.gpkg → result or data.tif with Add Layer. Keep metadata with the data.
 

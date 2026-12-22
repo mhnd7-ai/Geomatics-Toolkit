@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.10.0 experimental candidate — unpublished
+
+- Add the bilingual Global Atlas Generator through Home, the toolbar and the plugin menu.
+- Discover administrative records, select geographic areas and export reviewed layers with metadata and optional point atlases. Preserve workflow v1 and the prior Processing algorithms.
+- Extend international OSM filters and retain WGS84 on mixed collection output. Existing geospatial jobs need fresh receipts after this engine change.
+- [Global validation and restrictions](docs/qa/phase4b/README.md). No release or AutoCAD change.
+
 ## 1.9.1 experimental candidate — unpublished
 
 - Add auditable two-source integration, entity and hierarchy review, local OSM and Natural Earth places.

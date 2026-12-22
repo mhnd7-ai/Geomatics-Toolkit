@@ -1,5 +1,7 @@
 # Provider capabilities
 
+[4B source controls](provider-management.md). The selector adds shared Natural Earth 10m airport, port, road, railroad, river and lake archives. Presence in this table does not establish availability in a selected area.
+
 Key | Service and request | Observed integration
 ---|---|---
 gb | [geoBoundaries API](https://www.geoboundaries.org/api.html) gbOpen ALL/ALL and exact gjDownloadURL | Live catalog, EGY ADM1/2 and offline replay. Country-specific ADM0–5 availability.
