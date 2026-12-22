@@ -34,7 +34,7 @@ jobs:
           fi
           python -m scripts.prepare_release --tag "$TAG" --output release-assets
           (cd release-assets && sha256sum -c SHA256SUMS.txt)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-assets
           path: release-assets/
