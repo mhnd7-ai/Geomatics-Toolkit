@@ -178,6 +178,13 @@ class Dialog(QDialog):
         self.clock = QTimer(self)
         self.clock.setInterval(500)
         self.clock.timeout.connect(self.tick)
+        self.output.textChanged.connect(
+            lambda _: (
+                self.review.setPlainText(self.summary())
+                if self.nav.currentIndex() == 6
+                else None
+            )
+        )
         self.crs_changed()
         self.sources()
         self.set_profile()
@@ -410,6 +417,12 @@ class Dialog(QDialog):
             w.blockSignals(False)
         self.country_list()
         self.set_entries(self.outlines)
+        self.availability.setText(
+            self.t(
+                "Choose a territory or pick an outline",
+                "اختار إقليم أو حدد على الخريطة",
+            )
+        )
         self.message(
             str(len(self.countries))
             + self.t(" catalog identifiers. ", " معرف بالفهرس. ")
@@ -970,6 +983,64 @@ class Dialog(QDialog):
                 Qt.Checked if w.data(Qt.UserRole) in selected else Qt.Unchecked
             )
 
+    def select_crs(self):
+        refs = list(
+            dict.fromkeys(
+                self.settings("references", []) + self.settings("recent_crs", [])
+            )
+        )
+        if not refs:
+            self.message(
+                self.t(
+                    "Star a CRS or prepare a dataset first",
+                    "احفظ نظام أو جهز بيانات الأول",
+                )
+            )
+            return
+        name, ok = QInputDialog.getItem(
+            self,
+            "CRS",
+            self.t("Favorites and recent", "المفضلة والأخيرة"),
+            refs,
+            0,
+            False,
+        )
+        if ok and name.startswith("EPSG:"):
+            self.crs.setCrs(crs(int(name[5:])))
+
+    def original_crs(self):
+        if self.source_key() != "local":
+            if self.source_key() in (
+                "coverage",
+                "reference",
+                "places",
+                "osm",
+                "overpass",
+                "local_osm",
+            ):
+                self.crs.setCrs(crs(4326))
+            else:
+                self.message(
+                    self.t(
+                        "Check raster metadata for native grid",
+                        "راجع بيانات الشبكة الأصلية",
+                    )
+                )
+            return
+        path = Path(self.local.text())
+
+        def probe(check, p):
+            from .geo_import import vector
+
+            if not path.is_file():
+                raise GeoError("Select a local vector file first")
+            ref = vector(path, {}, check).crs().authid()
+            if not ref.startswith("EPSG:"):
+                raise GeoError("Missing native EPSG")
+            return int(ref[5:])
+
+        self.submit("EPSG", probe, lambda code: self.crs.setCrs(crs(code)))
+
     def project_crs(self):
         self.crs.setCrs(QgsProject.instance().crs())
 
@@ -1183,6 +1254,11 @@ class Dialog(QDialog):
             c = self.cache()
             rows = self.rows.copy()
             self.review.setPlainText(self.summary())
+            code = self.crs.crs().authid()
+            self.put(
+                "recent_crs",
+                list(dict.fromkeys([code] + self.settings("recent_crs", [])))[:10],
+            )
             self.lastout = root
             self.put("session", self.snapshot())
             self.submit(
@@ -1289,7 +1365,7 @@ class Dialog(QDialog):
             w.addItem(
                 mark
                 + " "
-                + str(item.get("host", ""))
+                + str(item.get("dataset", item.get("host", "")))
                 + " · "
                 + str(item.get("version") or item["key"][:12])
                 + f" · {item.get('bytes', 0):,} B · "
@@ -1385,6 +1461,21 @@ class Dialog(QDialog):
         rows = restore(settings, self.store.values())
         o = settings["settings"]
         self.profile.setCurrentIndex(PROFILE.index(o["profile"]))
+        for field in (
+            self.local,
+            self.region,
+            self.field,
+            self.value,
+            self.member,
+            self.period,
+            self.variable,
+            self.units,
+            self.output,
+        ):
+            field.clear()
+        self.refresh.setChecked(False)
+        self.accept.setChecked(False)
+        self.load.setChecked(False)
         self.source.setCurrentIndex(SOURCES.index(o["source"]))
         for k in (
             "chunk",
@@ -1440,6 +1531,7 @@ class Dialog(QDialog):
                 self.queries = []
                 self.search.setCompleter(None)
                 self.put("recent", [])
+                self.put("recent_crs", [])
                 self.search.clear()
                 self.filter.clear()
                 return

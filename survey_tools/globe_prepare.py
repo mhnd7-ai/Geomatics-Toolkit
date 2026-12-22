@@ -359,4 +359,26 @@ def prepare(cache, check, progress, rows, o, root):
     check()
     with collection(root / "complete", check) as dest:
         write(dest / "summary.json", outputs)
+        # Portable Workflow Builder / batch recheck. Paths are supplied at runtime.
+        write(
+            dest / "quality-batch.json",
+            dict(
+                version=1,
+                steps=[
+                    dict(
+                        id="review",
+                        operation="geo_quality",
+                        params=dict(
+                            source="$input",
+                            destination="quality",
+                            options=dict(
+                                profile=o["profile"],
+                                memory_mb=o["memory_mb"],
+                                chunk=o["chunk"],
+                            ),
+                        ),
+                    )
+                ],
+            ),
+        )
     return outputs

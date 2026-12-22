@@ -307,6 +307,13 @@ def build(d):
         action("Project", "المشروع", d.project_crs),
         action("WGS 84", "WGS 84", lambda: d.crs.setCrs(crs(4326))),
     )
+    line(
+        action(
+            "★ EPSG", "★ EPSG", lambda: d.favorite("references", d.crs.crs().authid())
+        ),
+        action("Saved CRS", "نظم محفوظة", d.select_crs),
+        action("Original CRS", "نظام الملف", d.original_crs),
+    )
     d.crsinfo = label("", "")
     label(
         "Horizontal coordinates only. No height adjustment. Degrees cannot be used as planar metres.",

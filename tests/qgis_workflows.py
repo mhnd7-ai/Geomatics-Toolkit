@@ -1143,6 +1143,12 @@ class DialogTests(unittest.TestCase):
         timer.start(15000)
         loop.exec_()
         self.assertTrue((root/"complete/summary.json").is_file(),d.info.text())
+        import processing
+        self.automation_provider()
+        out=self.directory/"audited"
+        out.mkdir()
+        report=processing.run("surveytools:workflow",dict(WORKFLOW=str(root/"complete/quality-batch.json"),OUTPUT=str(out),FILES=[str(root/"coverage/data.gpkg")]))
+        self.assertEqual(json.loads(Path(report["REPORT"]).read_bytes())["summary"]["success"],1)
         d.start.click()
         self.assertIsNone(d.job)
         d.submit("close",lambda check,p:3,results.append)

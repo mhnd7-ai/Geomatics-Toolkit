@@ -277,8 +277,24 @@ def rows(
 
 
 def inspect_cache(cache, check):
+    import hashlib
+    from .geo_catalog import REGIONS, GB, PLACES, HDX
+    from .globe import REFERENCE
+
+    labels = {
+        hashlib.sha256((kind + " " + url).encode()).hexdigest(): name
+        for kind, url, name in [
+            ("json", GB, "geoBoundaries"),
+            ("zip", NE, "Natural Earth ADM0"),
+            ("zip", REGIONS, "Natural Earth ADM1"),
+            ("zip", HDX, "HDX"),
+            ("zip", PLACES, "Natural Earth places"),
+            *(("zip", url, "Natural Earth " + name) for name, url in REFERENCE.items()),
+        ]
+    }
     results = cache.manage(check)
     for item in results:
+        item["dataset"] = labels.get(item["key"], item.get("host", ""))
         file = cache.root / (item["key"] + ".blob")
         if file.is_file():
             item["access"] = file.stat().st_atime
