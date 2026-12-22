@@ -1,5 +1,6 @@
 """Secondary atlas controls. All dataset work is dispatched to the existing Job."""
 
+from qgis.PyQt import sip
 from qgis.PyQt.QtWidgets import (
     QDialog,
     QVBoxLayout,
@@ -30,7 +31,8 @@ def report(d, title, text):
     box.addWidget(edit)
     box.addWidget(button(d.t("Close", "إغلاق"), w.accept))
     w.exec_()
-    w.deleteLater()
+    if not sip.isdeleted(w):
+        w.deleteLater()
 
 
 def designer(d):
@@ -217,7 +219,7 @@ def difference(d):
     d.submit(
         title,
         lambda check, p: compare(a, b, check),
-        lambda text: report(d, title, text),
+        d.deferred(lambda text: report(d, title, text)),
     )
 
 

@@ -208,7 +208,8 @@ def transfer(
                     try:
                         while True:
                             check()
-                            data = response.read(128 * 1024)
+                            # read1 returns per packet, so a slow stream still sees check().
+                            data = response.read1(128 * 1024)
                             if not data:
                                 break
                             count += len(data)

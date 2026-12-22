@@ -300,6 +300,28 @@ class Dialog(QDialog):
         self.tick()
         QgsApplication.taskManager().addTask(self.job)
 
+    def deferred(self, fn):
+        """Job callback for UI that opens a nested event loop.
+
+        Run it after QgsTask.finished() has returned, unless the dialog closed
+        or another job replaced this one.
+        """
+
+        def schedule(result):
+            serial = self.serial
+
+            def run():
+                if sip.isdeleted(self) or self.closed or self.serial != serial:
+                    return
+                try:
+                    fn(result)
+                except Exception as exc:
+                    self.message(diagnostic(exc))
+
+            QTimer.singleShot(0, run)
+
+        return schedule
+
     def idle(self):
         self.clock.stop()
         self.pause.setText(self.t("Pause", "إيقاف مؤقت"))
@@ -474,6 +496,9 @@ class Dialog(QDialog):
         self.cancel()
         self.serial += 1
         self.last = None
+        # End nested loops of child dialogs before teardown continues.
+        for child in self.findChildren(QDialog):
+            child.reject()
         self.map.release()
 
     def showEvent(self, e):
@@ -1019,7 +1044,7 @@ class Dialog(QDialog):
                 self.map.canvas.zoomScale(300000)
                 self.pick(QgsGeometry.fromPointXY(p))
 
-        self.submit("Natural Earth", find, show)
+        self.submit("Natural Earth", find, self.deferred(show))
 
     def source_key(self):
         return SOURCES[self.source.currentIndex()]
@@ -1649,7 +1674,7 @@ class Dialog(QDialog):
         self.submit(
             self.t("Verify cache", "تحقق من التخزين"),
             lambda check, p: inspect_cache(c, check),
-            self.cache_list,
+            self.deferred(self.cache_list),
         )
 
     def cache_list(self, items):
@@ -1709,7 +1734,7 @@ class Dialog(QDialog):
                         c.manage(check, k)
                     return inspect_cache(c, check)
 
-                self.submit(t("Remove", "مسح"), work, self.cache_list)
+                self.submit(t("Remove", "مسح"), work, self.deferred(self.cache_list))
 
         def pin():
             if w.currentRow() < 0:
@@ -1729,7 +1754,7 @@ class Dialog(QDialog):
                     c.pin(item["key"], name, check)
                     return inspect_cache(c, check)
 
-                self.submit("Pin", work, self.cache_list)
+                self.submit("Pin", work, self.deferred(self.cache_list))
 
         for label, action in [
             (t("Pin / unpin", "تثبيت / إلغاء"), pin),
@@ -1739,7 +1764,8 @@ class Dialog(QDialog):
         ]:
             box.addWidget(button(label, action))
         dialog.exec_()
-        dialog.deleteLater()
+        if not sip.isdeleted(dialog):
+            dialog.deleteLater()
 
     def snapshot(self):
         return decode(
