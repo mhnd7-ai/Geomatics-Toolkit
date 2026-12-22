@@ -1,0 +1,10 @@
+warning: Error disabling address space randomization: Operation not permitted
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+Warning: QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+[Detaching after fork from child process 8283]
+[Detaching after fork from child process 8289]
+[Detaching after vfork from child process 8427]
+[Detaching after vfork from child process 8628]
+[Detaching after vfork from child process 8629]
+[Inferior 1 (process 8170) exited normally]

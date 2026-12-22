@@ -1,0 +1,29 @@
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+light ['default', 'Blend of Gray', 'Night Mapping'] 1280 720 1090 670 PyQt5.QtCore.QSize(442, 452)
+light ['default', 'Blend of Gray', 'Night Mapping'] 1280 720 1090 670 PyQt5.QtCore.QSize(423, 498)
+Open ms [4047.1, 298.0, 1742.3, 2025.8, 167.4, 478.8] peak KiB [231748, 234176, 234176, 234176, 234176, 234176]
+1000 model ms 0.31 rank ms 14.86 234176
+10000 model ms 53.85 rank ms 42.54 234176
+50000 model ms 22.61 rank ms 219.69 243176
+100000 model ms 82.98 rank ms 191.6 260968
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+dark ['default', 'Blend of Gray', 'Night Mapping'] 1093 614 1061 564 PyQt5.QtCore.QSize(442, 452)
+dark ['default', 'Blend of Gray', 'Night Mapping'] 1093 614 1061 564 PyQt5.QtCore.QSize(423, 498)
+Open ms [4468.8, 1466.0, 527.1, 1220.8, 1384.1, 1995.9] peak KiB [233644, 236524, 236524, 236652, 236652, 236652]
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+night ['default', 'Blend of Gray', 'Night Mapping'] 1280 720 1090 670 PyQt5.QtCore.QSize(450, 458)
+night ['default', 'Blend of Gray', 'Night Mapping'] 1280 720 1090 670 PyQt5.QtCore.QSize(431, 506)
+Open ms [3099.4, 868.1, 1424.0, 1893.0, 1192.9, 1691.0] peak KiB [240724, 243144, 243144, 243144, 243144, 243272]
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+light ['Blend of Gray', 'default', 'Night Mapping'] 1463 823 1090 700 PyQt5.QtCore.QSize(442, 452)
+light ['Blend of Gray', 'default', 'Night Mapping'] 1463 823 1090 700 PyQt5.QtCore.QSize(423, 498)
+Open ms [2496.7, 496.3, 678.5, 1323.4, 602.6, 1503.0] peak KiB [247700, 252112, 252240, 252240, 252240, 252240]
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+dark ['Night Mapping', 'default', 'Blend of Gray'] 1920 1080 1090 700 PyQt5.QtCore.QSize(442, 452)
+dark ['Night Mapping', 'default', 'Blend of Gray'] 1920 1080 1090 700 PyQt5.QtCore.QSize(423, 498)
+Open ms [1313.1, 819.7, 454.8, 195.4, 157.9, 1256.7] peak KiB [254804, 260304, 260304, 260304, 260304, 260304]

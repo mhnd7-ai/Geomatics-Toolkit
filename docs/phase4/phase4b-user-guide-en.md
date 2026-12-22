@@ -13,3 +13,7 @@ Install the experimental ZIP through Plugins → Manage and Install Plugins → 
 ![Selection](../qa/phase4b/images/K.png)
 
 [Other controls](interactive-selector.md) · [Map](map-preview.md) · [Offline](performance-settings.md) · [Presets](user-presets.md)
+
+## 1.10.1 experimental review
+
+[Shutdown risk on 3.40.6](../qa/phase4b1/crash-investigation.md). Compare the source edition and overlap percentages before accepting a spatial candidate. On Features, group exact source fields with AND/OR. Review the grouped destinations before running. Retry failed groups into a fresh directory. Do not sum overlapping groups. On HTTP 502 explicitly select an authorized local extract or cached edition and check its date.

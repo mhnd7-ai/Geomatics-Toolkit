@@ -57,6 +57,8 @@ Use AutoCAD for Windows with AutoLISP and ActiveX. In a blank drawing, open the 
 
 ## QGIS 1.10.1 experimental candidate
 
+**Review only.** [Linux QGIS 3.40.6 shutdown failures](docs/qa/phase4b1/crash-investigation.md) block merging. للمراجعة فقط بسبب عطل عند الإغلاق.
+
 [Global Atlas Generator](docs/phase4/phase4b-user-guide-en.md) · [مولد الأطلس العالمي](docs/phase4/phase4b-user-guide-ar.md) · [Screenshots](docs/qa/phase4b1/screenshot-gallery.md)
 
 [Global atlas data | بيانات الأطلس العالمي](docs/phase4/architecture.md) · [Provider terms](docs/phase4/data-licensing.md) · [Verification](docs/qa/phase4b1/README.md)
