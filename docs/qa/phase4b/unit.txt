@@ -105,6 +105,6 @@ test_round_trip_and_cli (test_workflow.WorkflowTests.test_round_trip_and_cli) ..
 test_unordered_replay (test_workflow.WorkflowTests.test_unordered_replay) ... ok
 
 ----------------------------------------------------------------------
-Ran 105 tests in 5.857s
+Ran 105 tests in 21.018s
 
 OK

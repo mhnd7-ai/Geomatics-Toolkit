@@ -1,23 +1,23 @@
 dist/survey_tools-1.10.0.zip
 
 ----------------------------------------------------------------------
-Ran 105 tests in 5.857s
+Ran 105 tests in 21.018s
 
 OK
 
 ----------------------------------------------------------------------
-Ran 85 tests in 33.134s
+Ran 85 tests in 71.989s
 
 OK
-Cancellation to event loop return (ms) 35.56
-xyz: 100000 rows, 2.345 s, 2088895 bytes
-control: 100000 rows, 1.964 s, 2677790 bytes
-GGA: 150000 rows, 3.421 s, {'rtk_fixed': 50000, 'rtk_float': 50000, 'no_fix': 50000}
+Cancellation to event loop return (ms) 762.91
+xyz: 100000 rows, 8.317 s, 2088895 bytes
+control: 100000 rows, 6.497 s, 2677790 bytes
+GGA: 150000 rows, 7.377 s, {'rtk_fixed': 50000, 'rtk_float': 50000, 'no_fix': 50000}
 [main]	INFO	profile include tests: None
 [main]	INFO	profile exclude tests: None
 [main]	INFO	cli include tests: None
 [main]	INFO	cli exclude tests: None
-Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:08
+Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:19
 [json]	INFO	JSON output written to file: /tmp/b4/bandit.json
 No known vulnerabilities found
 stage/GeomaticsSurvey-2027-RC3.zip

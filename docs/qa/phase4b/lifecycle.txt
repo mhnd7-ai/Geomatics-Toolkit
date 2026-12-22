@@ -1,0 +1,22 @@
+20 plugin unloads with pending job, dialog destruction and registry removal
+disposed 1
+disposed 2
+disposed 3
+disposed 4
+disposed 5
+disposed 6
+disposed 7
+disposed 8
+disposed 9
+disposed 10
+disposed 11
+disposed 12
+disposed 13
+disposed 14
+disposed 15
+disposed 16
+disposed 17
+disposed 18
+disposed 19
+disposed 20
+QGIS process exit 0

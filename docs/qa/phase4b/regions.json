@@ -12,7 +12,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "EGY-1533",
   "name": "Al Qahirah",
@@ -33,7 +33,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#EGY0"
+  "evidence": "integrity.json#EGY0",
+  "query_hits": 1,
+  "gui_seconds": 8.922,
+  "gui_rss_kib": 221108,
+  "profile": "low"
  },
  {
   "continent": "Africa",
@@ -48,7 +52,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "EGY-1543",
   "name": "Al Iskandariyah",
@@ -69,7 +73,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#EGY1"
+  "evidence": "integrity.json#EGY1",
+  "query_hits": 1,
+  "gui_seconds": 5.287,
+  "gui_rss_kib": 225460,
+  "profile": "low"
  },
  {
   "continent": "Africa",
@@ -84,7 +92,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "EGY-1548",
   "name": "Aswan",
@@ -105,7 +113,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#EGY2"
+  "evidence": "integrity.json#EGY2",
+  "query_hits": 1,
+  "gui_seconds": 6.917,
+  "gui_rss_kib": 227124,
+  "profile": "low"
  },
  {
   "continent": "Africa",
@@ -120,7 +132,7 @@
   "provider": "gb",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "70788906B33851053053385",
   "name": "Casablanca-Settat",
@@ -141,7 +153,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#MAR0"
+  "evidence": "integrity.json#MAR0",
+  "query_hits": 1,
+  "gui_seconds": 7.799,
+  "gui_rss_kib": 226028,
+  "profile": "balanced"
  },
  {
   "continent": "Africa",
@@ -156,7 +172,7 @@
   "provider": "gb",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "70788906B15955360211262",
   "name": "Rabat-Salé-Kenitra",
@@ -177,7 +193,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#MAR1"
+  "evidence": "integrity.json#MAR1",
+  "query_hits": 1,
+  "gui_seconds": 4.473,
+  "gui_rss_kib": 229100,
+  "profile": "balanced"
  },
  {
   "continent": "Africa",
@@ -192,7 +212,7 @@
   "provider": "gb",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "70788906B60308563647099",
   "name": "Marrakech-Safi",
@@ -213,7 +233,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#MAR2"
+  "evidence": "integrity.json#MAR2",
+  "query_hits": 1,
+  "gui_seconds": 3.636,
+  "gui_rss_kib": 229356,
+  "profile": "balanced"
  },
  {
   "continent": "Africa",
@@ -230,7 +254,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "CACHED REAL-DATA GUI VERIFIED (same boundary, see gui.json case A)",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "ZAF-1208",
   "name": "Gauteng",
@@ -251,7 +275,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#ZAF0"
+  "evidence": "integrity.json#ZAF0",
+  "query_hits": 1,
+  "gui_seconds": 7.182,
+  "gui_rss_kib": 221032,
+  "profile": "low"
  },
  {
   "continent": "Africa",
@@ -268,7 +296,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "ZAF-1189",
   "name": "Western Cape",
@@ -289,7 +317,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#ZAF1"
+  "evidence": "integrity.json#ZAF1",
+  "query_hits": 1,
+  "gui_seconds": 3.498,
+  "gui_rss_kib": 225256,
+  "profile": "low"
  },
  {
   "continent": "Africa",
@@ -306,7 +338,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "ZAF-1216",
   "name": "KwaZulu-Natal",
@@ -327,7 +359,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#ZAF2"
+  "evidence": "integrity.json#ZAF2",
+  "query_hits": 1,
+  "gui_seconds": 1.751,
+  "gui_rss_kib": 226536,
+  "profile": "low"
  },
  {
   "continent": "Africa",
@@ -343,7 +379,7 @@
   "provider": "gb",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "CACHED REAL-DATA GUI VERIFIED (same boundary, see gui.json case P)",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "32016919B57908315498598",
   "name": "Nairobi",
@@ -364,7 +400,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#KEN0"
+  "evidence": "integrity.json#KEN0",
+  "query_hits": 1,
+  "gui_seconds": 8.93,
+  "gui_rss_kib": 234260,
+  "profile": "low"
  },
  {
   "continent": "Africa",
@@ -380,7 +420,7 @@
   "provider": "gb",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "32016919B10079274489584",
   "name": "Mombasa",
@@ -401,7 +441,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#KEN1"
+  "evidence": "integrity.json#KEN1",
+  "query_hits": 1,
+  "gui_seconds": 6.148,
+  "gui_rss_kib": 234388,
+  "profile": "low"
  },
  {
   "continent": "Africa",
@@ -417,7 +461,7 @@
   "provider": "gb",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "32016919B45810624453485",
   "name": "Nakuru",
@@ -438,7 +482,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#KEN2"
+  "evidence": "integrity.json#KEN2",
+  "query_hits": 1,
+  "gui_seconds": 2.218,
+  "gui_rss_kib": 234516,
+  "profile": "low"
  },
  {
   "continent": "Africa",
@@ -453,7 +501,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "NGA-2850",
   "name": "Lagos",
@@ -474,7 +522,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#NGA0"
+  "evidence": "integrity.json#NGA0",
+  "query_hits": 1,
+  "gui_seconds": 9.936,
+  "gui_rss_kib": 229868,
+  "profile": "balanced"
  },
  {
   "continent": "Africa",
@@ -489,7 +541,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "CACHED REAL-DATA GUI VERIFIED (same boundary, see gui.json case B)",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "NGA-2869",
   "name": "Kano",
@@ -510,7 +562,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#NGA1"
+  "evidence": "integrity.json#NGA1",
+  "query_hits": 1,
+  "gui_seconds": 2.283,
+  "gui_rss_kib": 229868,
+  "profile": "balanced"
  },
  {
   "continent": "Africa",
@@ -525,7 +581,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "NGA-2844",
   "name": "Rivers",
@@ -546,7 +602,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#NGA2"
+  "evidence": "integrity.json#NGA2",
+  "query_hits": 2,
+  "gui_seconds": 1.87,
+  "gui_rss_kib": 229996,
+  "profile": "balanced"
  },
  {
   "continent": "Asia",
@@ -561,7 +621,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "CACHED REAL-DATA GUI VERIFIED (same boundary, see gui.json case C)",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "SAU-1097",
   "name": "Ar Riyad",
@@ -582,7 +642,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#SAU0"
+  "evidence": "integrity.json#SAU0",
+  "query_hits": 1,
+  "gui_seconds": 9.39,
+  "gui_rss_kib": 226536,
+  "profile": "low"
  },
  {
   "continent": "Asia",
@@ -597,7 +661,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "SAU-888",
   "name": "Makkah",
@@ -618,7 +682,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#SAU1"
+  "evidence": "integrity.json#SAU1",
+  "query_hits": 1,
+  "gui_seconds": 4.127,
+  "gui_rss_kib": 226536,
+  "profile": "low"
  },
  {
   "continent": "Asia",
@@ -633,7 +701,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "SAU-1098",
   "name": "Ash Sharqiyah",
@@ -654,7 +722,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#SAU2"
+  "evidence": "integrity.json#SAU2",
+  "query_hits": 1,
+  "gui_seconds": 3.377,
+  "gui_rss_kib": 226536,
+  "profile": "low"
  },
  {
   "continent": "Asia",
@@ -668,7 +740,7 @@
   "provider": "gb",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "86790563B99975224300185",
   "name": "Abu Dhabi",
@@ -689,7 +761,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#ARE0"
+  "evidence": "integrity.json#ARE0",
+  "query_hits": 1,
+  "gui_seconds": 11.0,
+  "gui_rss_kib": 256400,
+  "profile": "low"
  },
  {
   "continent": "Asia",
@@ -703,7 +779,7 @@
   "provider": "gb",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "86790563B34058819691262",
   "name": "Dubai",
@@ -724,7 +800,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#ARE1"
+  "evidence": "integrity.json#ARE1",
+  "query_hits": 1,
+  "gui_seconds": 5.013,
+  "gui_rss_kib": 256400,
+  "profile": "low"
  },
  {
   "continent": "Asia",
@@ -738,7 +818,7 @@
   "provider": "gb",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "86790563B63760912918903",
   "name": "Sharjah",
@@ -759,7 +839,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#ARE2"
+  "evidence": "integrity.json#ARE2",
+  "query_hits": 1,
+  "gui_seconds": 3.136,
+  "gui_rss_kib": 256400,
+  "profile": "low"
  },
  {
   "continent": "Asia",
@@ -774,7 +858,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "CACHED REAL-DATA GUI VERIFIED (same boundary, see gui.json case D)",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "JPN-1860",
   "name": "Tokyo",
@@ -795,7 +879,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#JPN0"
+  "evidence": "integrity.json#JPN0",
+  "query_hits": 1,
+  "gui_seconds": 9.139,
+  "gui_rss_kib": 230252,
+  "profile": "balanced"
  },
  {
   "continent": "Asia",
@@ -810,7 +898,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "JPN-1852",
   "name": "Ōsaka",
@@ -831,7 +919,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#JPN1"
+  "evidence": "integrity.json#JPN1",
+  "query_hits": 1,
+  "gui_seconds": 3.262,
+  "gui_rss_kib": 230252,
+  "profile": "balanced"
  },
  {
   "continent": "Asia",
@@ -846,7 +938,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "JPN-1847",
   "name": "Hokkaidō",
@@ -867,7 +959,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#JPN2"
+  "evidence": "integrity.json#JPN2",
+  "query_hits": 1,
+  "gui_seconds": 6.415,
+  "gui_rss_kib": 230508,
+  "profile": "balanced"
  },
  {
   "continent": "Asia",
@@ -883,7 +979,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "CHN-1155",
   "name": "Beijing",
@@ -904,7 +1000,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#CHN0"
+  "evidence": "integrity.json#CHN0",
+  "query_hits": 1,
+  "gui_seconds": 9.176,
+  "gui_rss_kib": 227816,
+  "profile": "low"
  },
  {
   "continent": "Asia",
@@ -920,7 +1020,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "CHN-1819",
   "name": "Shanghai",
@@ -941,7 +1041,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#CHN1"
+  "evidence": "integrity.json#CHN1",
+  "query_hits": 1,
+  "gui_seconds": 4.65,
+  "gui_rss_kib": 228072,
+  "profile": "low"
  },
  {
   "continent": "Asia",
@@ -957,7 +1061,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "CHN-1180",
   "name": "Guangdong",
@@ -978,7 +1082,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#CHN2"
+  "evidence": "integrity.json#CHN2",
+  "query_hits": 1,
+  "gui_seconds": 5.015,
+  "gui_rss_kib": 228712,
+  "profile": "low"
  },
  {
   "continent": "Asia",
@@ -996,7 +1104,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "IND-2447",
   "name": "Maharashtra",
@@ -1017,7 +1125,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#IND0"
+  "evidence": "integrity.json#IND0",
+  "query_hits": 1,
+  "gui_seconds": 7.845,
+  "gui_rss_kib": 256400,
+  "profile": "low"
  },
  {
   "continent": "Asia",
@@ -1035,7 +1147,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "IND-2442",
   "name": "Kerala",
@@ -1056,7 +1168,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#IND1"
+  "evidence": "integrity.json#IND1",
+  "query_hits": 1,
+  "gui_seconds": 1.236,
+  "gui_rss_kib": 256528,
+  "profile": "low"
  },
  {
   "continent": "Asia",
@@ -1074,7 +1190,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "IND-3250",
   "name": "Rajasthan",
@@ -1095,7 +1211,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#IND2"
+  "evidence": "integrity.json#IND2",
+  "query_hits": 1,
+  "gui_seconds": 2.355,
+  "gui_rss_kib": 256528,
+  "profile": "low"
  },
  {
   "continent": "Asia",
@@ -1110,7 +1230,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "IDN-1227",
   "name": "Jakarta Raya",
@@ -1131,7 +1251,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#IDN0"
+  "evidence": "integrity.json#IDN0",
+  "query_hits": 2,
+  "gui_seconds": 10.096,
+  "gui_rss_kib": 231276,
+  "profile": "balanced"
  },
  {
   "continent": "Asia",
@@ -1146,7 +1270,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "IDN-1232",
   "name": "Bali",
@@ -1167,7 +1291,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#IDN1"
+  "evidence": "integrity.json#IDN1",
+  "query_hits": 1,
+  "gui_seconds": 2.269,
+  "gui_rss_kib": 231276,
+  "profile": "balanced"
  },
  {
   "continent": "Asia",
@@ -1182,7 +1310,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "IDN-1223",
   "name": "Jawa Barat",
@@ -1203,7 +1331,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#IDN2"
+  "evidence": "integrity.json#IDN2",
+  "query_hits": 1,
+  "gui_seconds": 3.203,
+  "gui_rss_kib": 231276,
+  "profile": "balanced"
  },
  {
   "continent": "Asia",
@@ -1219,7 +1351,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "KOR-2497",
   "name": "Seoul",
@@ -1240,7 +1372,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#KOR0"
+  "evidence": "integrity.json#KOR0",
+  "query_hits": 1,
+  "gui_seconds": 9.928,
+  "gui_rss_kib": 228712,
+  "profile": "low"
  },
  {
   "continent": "Asia",
@@ -1256,7 +1392,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "KOR-2507",
   "name": "Busan",
@@ -1277,7 +1413,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#KOR1"
+  "evidence": "integrity.json#KOR1",
+  "query_hits": 1,
+  "gui_seconds": 2.631,
+  "gui_rss_kib": 228712,
+  "profile": "low"
  },
  {
   "continent": "Asia",
@@ -1293,7 +1433,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "KOR-2510",
   "name": "Jeju",
@@ -1314,7 +1454,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#KOR2"
+  "evidence": "integrity.json#KOR2",
+  "query_hits": 1,
+  "gui_seconds": 3.974,
+  "gui_rss_kib": 228712,
+  "profile": "low"
  },
  {
   "continent": "Asia",
@@ -1329,7 +1473,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "TUR-2265",
   "name": "Istanbul",
@@ -1350,7 +1494,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#TUR0"
+  "evidence": "integrity.json#TUR0",
+  "query_hits": 1,
+  "gui_seconds": 12.129,
+  "gui_rss_kib": 256528,
+  "profile": "low"
  },
  {
   "continent": "Asia",
@@ -1365,7 +1513,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "TUR-3008",
   "name": "Ankara",
@@ -1386,7 +1534,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#TUR1"
+  "evidence": "integrity.json#TUR1",
+  "query_hits": 1,
+  "gui_seconds": 8.272,
+  "gui_rss_kib": 256528,
+  "profile": "low"
  },
  {
   "continent": "Asia",
@@ -1401,7 +1553,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "TUR-2230",
   "name": "Izmir",
@@ -1422,7 +1574,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#TUR2"
+  "evidence": "integrity.json#TUR2",
+  "query_hits": 1,
+  "gui_seconds": 4.636,
+  "gui_rss_kib": 256528,
+  "profile": "low"
  },
  {
   "continent": "Europe",
@@ -1439,7 +1595,7 @@
   "provider": "gb",
   "level": "2",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "CACHED REAL-DATA GUI VERIFIED (same boundary, see gui.json case E)",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "23120603B86473916475875",
   "name": "Lazio",
@@ -1460,7 +1616,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#ITA0"
+  "evidence": "integrity.json#ITA0",
+  "query_hits": 1,
+  "gui_seconds": 36.896,
+  "gui_rss_kib": 278300,
+  "profile": "balanced"
  },
  {
   "continent": "Europe",
@@ -1477,7 +1637,7 @@
   "provider": "gb",
   "level": "2",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "23120603B71310509030930",
   "name": "Lombardia",
@@ -1498,7 +1658,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#ITA1"
+  "evidence": "integrity.json#ITA1",
+  "query_hits": 1,
+  "gui_seconds": 5.649,
+  "gui_rss_kib": 278300,
+  "profile": "balanced"
  },
  {
   "continent": "Europe",
@@ -1515,7 +1679,7 @@
   "provider": "gb",
   "level": "2",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "23120603B91569774900330",
   "name": "Sicilia",
@@ -1536,7 +1700,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#ITA2"
+  "evidence": "integrity.json#ITA2",
+  "query_hits": 0,
+  "gui_seconds": 4.238,
+  "gui_rss_kib": 279452,
+  "profile": "balanced"
  },
  {
   "continent": "Europe",
@@ -1552,7 +1720,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "CACHED REAL-DATA GUI VERIFIED (same boundary, see gui.json case O)",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "DEU-1591",
   "name": "Bayern",
@@ -1573,7 +1741,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#DEU0"
+  "evidence": "integrity.json#DEU0",
+  "query_hits": 1,
+  "gui_seconds": 7.847,
+  "gui_rss_kib": 228712,
+  "profile": "low"
  },
  {
   "continent": "Europe",
@@ -1589,7 +1761,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "DEU-1599",
   "name": "Berlin",
@@ -1610,7 +1782,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#DEU1"
+  "evidence": "integrity.json#DEU1",
+  "query_hits": 1,
+  "gui_seconds": 4.627,
+  "gui_rss_kib": 228712,
+  "profile": "low"
  },
  {
   "continent": "Europe",
@@ -1626,7 +1802,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "DEU-1572",
   "name": "Nordrhein-Westfalen",
@@ -1647,7 +1823,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#DEU2"
+  "evidence": "integrity.json#DEU2",
+  "query_hits": 1,
+  "gui_seconds": 7.693,
+  "gui_rss_kib": 228712,
+  "profile": "low"
  },
  {
   "continent": "Europe",
@@ -1665,7 +1845,7 @@
   "provider": "ne",
   "level": "region",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "group:Île-de-France",
   "name": "Île-de-France",
@@ -1686,7 +1866,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#FRA0"
+  "evidence": "integrity.json#FRA0",
+  "query_hits": 8,
+  "gui_seconds": 9.192,
+  "gui_rss_kib": 256656,
+  "profile": "low"
  },
  {
   "continent": "Europe",
@@ -1704,7 +1888,7 @@
   "provider": "ne",
   "level": "region",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "group:Provence-Alpes-Côte d'Azur",
   "name": "Provence-Alpes-Côte d'Azur",
@@ -1725,7 +1909,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#FRA1"
+  "evidence": "integrity.json#FRA1",
+  "query_hits": 6,
+  "gui_seconds": 4.342,
+  "gui_rss_kib": 256656,
+  "profile": "low"
  },
  {
   "continent": "Europe",
@@ -1743,7 +1931,7 @@
   "provider": "ne",
   "level": "region",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "group:Bretagne",
   "name": "Bretagne",
@@ -1764,7 +1952,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#FRA2"
+  "evidence": "integrity.json#FRA2",
+  "query_hits": 4,
+  "gui_seconds": 4.612,
+  "gui_rss_kib": 256656,
+  "profile": "low"
  },
  {
   "continent": "Europe",
@@ -1780,7 +1972,7 @@
   "provider": "gb",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "25490228B80227492032103",
   "name": "Cataluña/Catalunya",
@@ -1801,7 +1993,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#ESP0"
+  "evidence": "integrity.json#ESP0",
+  "query_hits": 0,
+  "gui_seconds": 39.045,
+  "gui_rss_kib": 336424,
+  "profile": "balanced"
  },
  {
   "continent": "Europe",
@@ -1817,7 +2013,7 @@
   "provider": "gb",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "25490228B88831207743232",
   "name": "Andalucía",
@@ -1838,7 +2034,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#ESP1"
+  "evidence": "integrity.json#ESP1",
+  "query_hits": 1,
+  "gui_seconds": 5.368,
+  "gui_rss_kib": 336424,
+  "profile": "balanced"
  },
  {
   "continent": "Europe",
@@ -1854,7 +2054,7 @@
   "provider": "gb",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "25490228B43154843394848",
   "name": "Comunidad de Madrid",
@@ -1875,7 +2075,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#ESP2"
+  "evidence": "integrity.json#ESP2",
+  "query_hits": 0,
+  "gui_seconds": 5.705,
+  "gui_rss_kib": 336424,
+  "profile": "balanced"
  },
  {
   "continent": "Europe",
@@ -1891,7 +2095,7 @@
   "provider": "gb",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "14339913B95766344400054",
   "name": "England",
@@ -1912,7 +2116,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#GBR0"
+  "evidence": "integrity.json#GBR0",
+  "query_hits": 1,
+  "gui_seconds": 10.659,
+  "gui_rss_kib": 232424,
+  "profile": "low"
  },
  {
   "continent": "Europe",
@@ -1928,7 +2136,7 @@
   "provider": "gb",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "14339913B23556801435424",
   "name": "Scotland",
@@ -1949,7 +2157,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#GBR1"
+  "evidence": "integrity.json#GBR1",
+  "query_hits": 1,
+  "gui_seconds": 4.636,
+  "gui_rss_kib": 232424,
+  "profile": "low"
  },
  {
   "continent": "Europe",
@@ -1965,7 +2177,7 @@
   "provider": "gb",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "14339913B89763821047858",
   "name": "Wales",
@@ -1986,7 +2198,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#GBR2"
+  "evidence": "integrity.json#GBR2",
+  "query_hits": 1,
+  "gui_seconds": 6.092,
+  "gui_rss_kib": 232424,
+  "profile": "low"
  },
  {
   "continent": "Europe",
@@ -2001,7 +2217,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "NOR-921",
   "name": "Oslo",
@@ -2022,7 +2238,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#NOR0"
+  "evidence": "integrity.json#NOR0",
+  "query_hits": 1,
+  "gui_seconds": 8.239,
+  "gui_rss_kib": 256656,
+  "profile": "low"
  },
  {
   "continent": "Europe",
@@ -2037,7 +2257,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "NOR-75",
   "name": "Nordland",
@@ -2058,7 +2278,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#NOR1"
+  "evidence": "integrity.json#NOR1",
+  "query_hits": 1,
+  "gui_seconds": 5.976,
+  "gui_rss_kib": 256656,
+  "profile": "low"
  },
  {
   "continent": "Europe",
@@ -2073,7 +2297,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "NOR-1062",
   "name": "Finnmark",
@@ -2094,7 +2318,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#NOR2"
+  "evidence": "integrity.json#NOR2",
+  "query_hits": 1,
+  "gui_seconds": 4.914,
+  "gui_rss_kib": 256912,
+  "profile": "low"
  },
  {
   "continent": "Europe",
@@ -2110,7 +2338,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "GRC-2884",
   "name": "Attiki",
@@ -2131,7 +2359,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#GRC0"
+  "evidence": "integrity.json#GRC0",
+  "query_hits": 1,
+  "gui_seconds": 7.917,
+  "gui_rss_kib": 336680,
+  "profile": "balanced"
  },
  {
   "continent": "Europe",
@@ -2147,7 +2379,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "CACHED REAL-DATA GUI VERIFIED (same boundary, see gui.json case F)",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "GRC-2990",
   "name": "Kriti",
@@ -2168,7 +2400,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#GRC1"
+  "evidence": "integrity.json#GRC1",
+  "query_hits": 1,
+  "gui_seconds": 3.279,
+  "gui_rss_kib": 336680,
+  "profile": "balanced"
  },
  {
   "continent": "Europe",
@@ -2184,7 +2420,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "GRC-2991",
   "name": "Kentriki Makedonia",
@@ -2205,7 +2441,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#GRC2"
+  "evidence": "integrity.json#GRC2",
+  "query_hits": 1,
+  "gui_seconds": 2.705,
+  "gui_rss_kib": 336680,
+  "profile": "balanced"
  },
  {
   "continent": "North America",
@@ -2220,7 +2460,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "USA-3521",
   "name": "California",
@@ -2241,7 +2481,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#USA0"
+  "evidence": "integrity.json#USA0",
+  "query_hits": 1,
+  "gui_seconds": 9.306,
+  "gui_rss_kib": 233716,
+  "profile": "low"
  },
  {
   "continent": "North America",
@@ -2256,7 +2500,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "USA-3559",
   "name": "New York",
@@ -2277,7 +2521,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#USA1"
+  "evidence": "integrity.json#USA1",
+  "query_hits": 1,
+  "gui_seconds": 6.29,
+  "gui_rss_kib": 233716,
+  "profile": "low"
  },
  {
   "continent": "North America",
@@ -2292,7 +2540,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "USA-3563",
   "name": "Alaska",
@@ -2313,7 +2561,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#USA2"
+  "evidence": "integrity.json#USA2",
+  "query_hits": 1,
+  "gui_seconds": 8.567,
+  "gui_rss_kib": 234484,
+  "profile": "low"
  },
  {
   "continent": "North America",
@@ -2329,7 +2581,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "CACHED REAL-DATA GUI VERIFIED (same boundary, see gui.json case G)",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "CAN-682",
   "name": "Ontario",
@@ -2350,7 +2602,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#CAN0"
+  "evidence": "integrity.json#CAN0",
+  "query_hits": 1,
+  "gui_seconds": 11.053,
+  "gui_rss_kib": 257040,
+  "profile": "low"
  },
  {
   "continent": "North America",
@@ -2366,7 +2622,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "CAN-683",
   "name": "Québec",
@@ -2387,7 +2643,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#CAN1"
+  "evidence": "integrity.json#CAN1",
+  "query_hits": 1,
+  "gui_seconds": 3.121,
+  "gui_rss_kib": 258064,
+  "profile": "low"
  },
  {
   "continent": "North America",
@@ -2403,7 +2663,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "CAN-633",
   "name": "British Columbia",
@@ -2424,7 +2684,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#CAN2"
+  "evidence": "integrity.json#CAN2",
+  "query_hits": 1,
+  "gui_seconds": 2.844,
+  "gui_rss_kib": 258064,
+  "profile": "low"
  },
  {
   "continent": "North America",
@@ -2439,7 +2703,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "MEX-2719",
   "name": "Jalisco",
@@ -2460,7 +2724,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#MEX0"
+  "evidence": "integrity.json#MEX0",
+  "query_hits": 1,
+  "gui_seconds": 3.243,
+  "gui_rss_kib": 336680,
+  "profile": "balanced"
  },
  {
   "continent": "North America",
@@ -2475,7 +2743,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "MEX-2737",
   "name": "Yucatán",
@@ -2496,7 +2764,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#MEX1"
+  "evidence": "integrity.json#MEX1",
+  "query_hits": 1,
+  "gui_seconds": 1.95,
+  "gui_rss_kib": 336680,
+  "profile": "balanced"
  },
  {
   "continent": "North America",
@@ -2511,7 +2783,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "MEX-2714",
   "name": "Nuevo León",
@@ -2532,7 +2804,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#MEX2"
+  "evidence": "integrity.json#MEX2",
+  "query_hits": 1,
+  "gui_seconds": 1.018,
+  "gui_rss_kib": 336680,
+  "profile": "balanced"
  },
  {
   "continent": "North America",
@@ -2548,7 +2824,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "CRI-1331",
   "name": "San José",
@@ -2569,7 +2845,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#CRI0"
+  "evidence": "integrity.json#CRI0",
+  "query_hits": 1,
+  "gui_seconds": 9.64,
+  "gui_rss_kib": 234484,
+  "profile": "low"
  },
  {
   "continent": "North America",
@@ -2585,7 +2865,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "CRI-1333",
   "name": "Alajuela",
@@ -2606,7 +2886,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#CRI1"
+  "evidence": "integrity.json#CRI1",
+  "query_hits": 1,
+  "gui_seconds": 4.781,
+  "gui_rss_kib": 234484,
+  "profile": "low"
  },
  {
   "continent": "North America",
@@ -2622,7 +2906,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "CRI-1329",
   "name": "Limón",
@@ -2643,7 +2927,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#CRI2"
+  "evidence": "integrity.json#CRI2",
+  "query_hits": 1,
+  "gui_seconds": 4.551,
+  "gui_rss_kib": 234484,
+  "profile": "low"
  },
  {
   "continent": "South America",
@@ -2658,7 +2946,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "CACHED REAL-DATA GUI VERIFIED (same boundary, see gui.json case I)",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "BRA-1311",
   "name": "São Paulo",
@@ -2679,7 +2967,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#BRA0"
+  "evidence": "integrity.json#BRA0",
+  "query_hits": 1,
+  "gui_seconds": 7.695,
+  "gui_rss_kib": 258064,
+  "profile": "low"
  },
  {
   "continent": "South America",
@@ -2694,7 +2986,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "BRA-627",
   "name": "Rio de Janeiro",
@@ -2715,7 +3007,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#BRA1"
+  "evidence": "integrity.json#BRA1",
+  "query_hits": 1,
+  "gui_seconds": 4.353,
+  "gui_rss_kib": 258064,
+  "profile": "low"
  },
  {
   "continent": "South America",
@@ -2730,7 +3026,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "BRA-592",
   "name": "Amazonas",
@@ -2751,7 +3047,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#BRA2"
+  "evidence": "integrity.json#BRA2",
+  "query_hits": 1,
+  "gui_seconds": 3.533,
+  "gui_rss_kib": 258064,
+  "profile": "low"
  },
  {
   "continent": "South America",
@@ -2766,7 +3066,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "ARG-1295",
   "name": "Buenos Aires",
@@ -2787,7 +3087,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#ARG0"
+  "evidence": "integrity.json#ARG0",
+  "query_hits": 0,
+  "gui_seconds": 2.812,
+  "gui_rss_kib": 336808,
+  "profile": "balanced"
  },
  {
   "continent": "South America",
@@ -2802,7 +3106,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "ARG-1299",
   "name": "Córdoba",
@@ -2823,7 +3127,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#ARG1"
+  "evidence": "integrity.json#ARG1",
+  "query_hits": 1,
+  "gui_seconds": 0.72,
+  "gui_rss_kib": 336808,
+  "profile": "balanced"
  },
  {
   "continent": "South America",
@@ -2838,7 +3146,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "ARG-1275",
   "name": "Mendoza",
@@ -2859,7 +3167,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#ARG2"
+  "evidence": "integrity.json#ARG2",
+  "query_hits": 1,
+  "gui_seconds": 1.355,
+  "gui_rss_kib": 336808,
+  "profile": "balanced"
  },
  {
   "continent": "South America",
@@ -2875,7 +3187,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "CACHED REAL-DATA GUI VERIFIED (same boundary, see gui.json case J)",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "CHL-2698",
   "name": "Región Metropolitana de Santiago",
@@ -2896,7 +3208,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#CHL0"
+  "evidence": "integrity.json#CHL0",
+  "query_hits": 1,
+  "gui_seconds": 5.963,
+  "gui_rss_kib": 234484,
+  "profile": "low"
  },
  {
   "continent": "South America",
@@ -2912,7 +3228,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "CHL-2699",
   "name": "Valparaíso",
@@ -2933,7 +3249,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#CHL1"
+  "evidence": "integrity.json#CHL1",
+  "query_hits": 1,
+  "gui_seconds": 4.392,
+  "gui_rss_kib": 234484,
+  "profile": "low"
  },
  {
   "continent": "South America",
@@ -2949,7 +3269,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "CHL-2692",
   "name": "Magallanes y Antártica Chilena",
@@ -2970,7 +3290,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#CHL2"
+  "evidence": "integrity.json#CHL2",
+  "query_hits": 1,
+  "gui_seconds": 5.252,
+  "gui_rss_kib": 234868,
+  "profile": "low"
  },
  {
   "continent": "South America",
@@ -2985,7 +3309,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "PER-591",
   "name": "Lima",
@@ -3006,7 +3330,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#PER0"
+  "evidence": "integrity.json#PER0",
+  "query_hits": 2,
+  "gui_seconds": 7.477,
+  "gui_rss_kib": 258064,
+  "profile": "low"
  },
  {
   "continent": "South America",
@@ -3021,7 +3349,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "PER-571",
   "name": "Cusco",
@@ -3042,7 +3370,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#PER1"
+  "evidence": "integrity.json#PER1",
+  "query_hits": 1,
+  "gui_seconds": 1.75,
+  "gui_rss_kib": 258064,
+  "profile": "low"
  },
  {
   "continent": "South America",
@@ -3057,7 +3389,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "PER-570",
   "name": "Arequipa",
@@ -3078,7 +3410,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#PER2"
+  "evidence": "integrity.json#PER2",
+  "query_hits": 1,
+  "gui_seconds": 1.476,
+  "gui_rss_kib": 258064,
+  "profile": "low"
  },
  {
   "continent": "Oceania",
@@ -3093,7 +3429,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "CACHED REAL-DATA GUI VERIFIED (same boundary, see gui.json case K)",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "AUS-2654",
   "name": "New South Wales",
@@ -3114,7 +3450,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#AUS0"
+  "evidence": "integrity.json#AUS0",
+  "query_hits": 1,
+  "gui_seconds": 2.096,
+  "gui_rss_kib": 336808,
+  "profile": "balanced"
  },
  {
   "continent": "Oceania",
@@ -3129,7 +3469,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "CACHED REAL-DATA GUI VERIFIED (same boundary, see gui.json case K)",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "AUS-2657",
   "name": "Queensland",
@@ -3150,7 +3490,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#AUS1"
+  "evidence": "integrity.json#AUS1",
+  "query_hits": 1,
+  "gui_seconds": 0.609,
+  "gui_rss_kib": 336808,
+  "profile": "balanced"
  },
  {
   "continent": "Oceania",
@@ -3165,7 +3509,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "AUS-2651",
   "name": "Western Australia",
@@ -3186,7 +3530,11 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#AUS2"
+  "evidence": "integrity.json#AUS2",
+  "query_hits": 1,
+  "gui_seconds": 0.832,
+  "gui_rss_kib": 336808,
+  "profile": "balanced"
  },
  {
   "continent": "Oceania",
@@ -3202,7 +3550,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "CACHED REAL-DATA GUI VERIFIED (same boundary, see gui.json case L)",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "NZL-3398",
   "name": "Auckland",
@@ -3223,7 +3571,11 @@
   },
   "categories": "airports, roads, lakes",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#NZL0"
+  "evidence": "integrity.json#NZL0",
+  "query_hits": 2,
+  "gui_seconds": 6.319,
+  "gui_rss_kib": 234868,
+  "profile": "low"
  },
  {
   "continent": "Oceania",
@@ -3239,7 +3591,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "NZL-5468",
   "name": "Waikato",
@@ -3260,7 +3612,11 @@
   },
   "categories": "airports, roads, rivers",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#NZL1"
+  "evidence": "integrity.json#NZL1",
+  "query_hits": 1,
+  "gui_seconds": 1.98,
+  "gui_rss_kib": 234868,
+  "profile": "low"
  },
  {
   "continent": "Oceania",
@@ -3276,7 +3632,7 @@
   "provider": "ne",
   "level": "1",
   "status": "REAL-DATA BACKEND VERIFIED",
-  "gui": "NOT EXECUTED",
+  "gui": "CACHED REAL-DATA GUI VERIFIED",
   "offline": true,
   "id": "NZL-3400",
   "name": "Canterbury",
@@ -3297,6 +3653,10 @@
   },
   "categories": "airports, roads, ports",
   "limitations": "Regional reference features only. No completeness inference.",
-  "evidence": "integrity.json#NZL2"
+  "evidence": "integrity.json#NZL2",
+  "query_hits": 1,
+  "gui_seconds": 2.803,
+  "gui_rss_kib": 234868,
+  "profile": "low"
  }
 ]

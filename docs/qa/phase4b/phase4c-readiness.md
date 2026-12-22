@@ -1,3 +1,5 @@
 # Decision
 
 Code review is appropriate. The versioned geographic references and audited layer products support exploratory 4C development. Do not treat them as an unconditional handoff. Require hierarchy verification for nested aggregation, explicit grid and unit review for numerical mapping, bounded memory for broad overlays, and geometry and attribution checks for combined sources. Wrapped map navigation, untested gestures, granular retries, history, provider ranking and cache pinning affect usability or recovery. They do not prevent reading a verified local GeoPackage. They remain open engineering work before full acceptance. No merge or publication recommendation. Physical acceptance deferred to [4G](../phase4/FINAL_LAPTOP_ACCEPTANCE.md).
+
+**Shutdown gate** · A native Linux QGIS crash occurred once under concurrent load after successful plugin removal. The initial deadline and the subsequent native failure are distinct. See [evidence](shutdown-failure.txt) and [investigation](regression-results.md). Keep merge and broad 4C rollout blocked pending investigation. No ownership of the fault is inferred without a native trace.

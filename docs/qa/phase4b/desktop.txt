@@ -94,7 +94,7 @@ test_worked_resection (<run_path>.DialogTests.test_worked_resection) ... ok
 test_xy_permutations (<run_path>.DialogTests.test_xy_permutations) ... ok
 
 ----------------------------------------------------------------------
-Ran 85 tests in 24.346s
+Ran 85 tests in 20.275s
 
 OK
 Relocated workflow 01
@@ -107,14 +107,14 @@ Relocated workflow more
 Relocated workflow atlas
 Relocated workflow batch_xy
 Relocated kit, seven layers, two atlases and nine reports PASSED
-Phase 3D relocated A expectations PASSED 0.193s
-Phase 3D relocated B expectations PASSED 0.477s
-Phase 3D relocated C expectations PASSED 0.193s
-Phase 3D relocated D expectations PASSED 0.104s
-Phase 3D relocated safe expectations PASSED 0.097s
-Phase 3D relocated preview expectations PASSED 0.080s
-Phase 3D relocated inspect expectations PASSED 0.072s
-Phase 3D relocated invalid expectations PASSED 0.075s
+Phase 3D relocated A expectations PASSED 0.278s
+Phase 3D relocated B expectations PASSED 0.486s
+Phase 3D relocated C expectations PASSED 0.164s
+Phase 3D relocated D expectations PASSED 0.084s
+Phase 3D relocated safe expectations PASSED 0.083s
+Phase 3D relocated preview expectations PASSED 0.083s
+Phase 3D relocated inspect expectations PASSED 0.080s
+Phase 3D relocated invalid expectations PASSED 0.074s
 1.8.1 relocated A PASSED
 1.8.1 relocated B PASSED
 1.8.1 relocated C PASSED
