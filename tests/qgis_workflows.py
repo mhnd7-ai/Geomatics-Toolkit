@@ -1084,6 +1084,17 @@ class DialogTests(unittest.TestCase):
         d.show()
         self.assertEqual(d.layoutDirection(),Qt.RightToLeft)
         self.assertTrue(d.offline.isChecked())
+        from survey_tools.globe import SOURCES
+        for src in SOURCES:
+            d.source.setCurrentIndex(SOURCES.index(src))
+            self.assertTrue(d.details.text())
+        d.source.setCurrentIndex(SOURCES.index("local_osm"))
+        self.assertNotIn("geofabrik",d.details.text().lower())
+        self.assertIn("OpenStreetMap",d.details.text())
+        self.assertIn("ODbL",d.details.text())
+        d.source.setCurrentIndex(SOURCES.index("osm"))
+        self.assertIn("geofabrik",d.details.text().lower())
+        d.source.setCurrentIndex(0)
         d.set_entries([r])
         d.filter.setText("بيت")
         d.search_all()

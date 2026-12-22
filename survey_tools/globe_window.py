@@ -53,7 +53,7 @@ from .globe import (
 from .globe_data import contacts, regions, inspect_cache, geom, record, archive, fields
 from .globe_prepare import prepare, envelope, coverage
 from .geo_store import Cache, GeoError, default_root
-from .geo_catalog import PROVIDERS, PLACES, recommend
+from .geo_catalog import PROVIDERS, PLACES, OSM, recommend
 from .geo_import import crs
 from .geo_spatial import boxes
 from .geo_budget import PROFILES
@@ -907,7 +907,16 @@ class Dialog(QDialog):
         self.details.setText(
             f"{mode}\n{p.name} · {p.coverage} · {p.types}\n{p.status} · {p.license}\n{p.attribution}\n{p.url}"
         )
-        if src == "coverage":
+        if src == "local_osm":
+            self.details.setText(
+                self.t(
+                    "Local OSM extract · confirm source and edition",
+                    "ملف OSM محلي · راجع المصدر والإصدار",
+                )
+                + "\nODbL 1.0\n"
+                + OSM
+            )
+        elif src == "coverage":
             self.details.setText(
                 self.t(
                     "Boundaries only · Review source credits at step 7",
@@ -1236,7 +1245,7 @@ class Dialog(QDialog):
                     )
                 }
             )
-            o.update(input=self.local.text(), accept=self.accept.isChecked())
+            o.update(input=self.local.text(), accept=self.terms.isChecked())
             if (
                 o["source"] in ("osm", "overpass", "reference", "local_osm")
                 and not o["categories"]
@@ -1474,7 +1483,7 @@ class Dialog(QDialog):
         ):
             field.clear()
         self.refresh.setChecked(False)
-        self.accept.setChecked(False)
+        self.terms.setChecked(False)
         self.load.setChecked(False)
         self.source.setCurrentIndex(SOURCES.index(o["source"]))
         for k in (

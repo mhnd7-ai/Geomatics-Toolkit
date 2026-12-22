@@ -244,8 +244,8 @@ def build(d):
     d.year = spin("WorldPop year", "سنة السكان", 2000, 2020, 2020)
     d.member = edit("HydroBASINS .shp member", "ملف shp داخل الأرشيف")
     box.addWidget(d.member)
-    d.accept = check("I accept HydroBASINS terms", "أوافق على ترخيص الأحواض")
-    box.addWidget(d.accept)
+    d.terms = check("I accept HydroBASINS terms", "أوافق على ترخيص الأحواض")
+    box.addWidget(d.terms)
     for k, en, ar in [
         ("variable", "Climate variable", "المتغير المناخي"),
         ("units", "Units", "الوحدات"),
