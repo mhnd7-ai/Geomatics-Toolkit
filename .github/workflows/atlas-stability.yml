@@ -1,0 +1,63 @@
+name: Atlas Desktop stability
+on:
+  push:
+    branches: [feat/phase4b-interactive-global-atlas-generator]
+    paths: ['qa/phase4b2/desktop.sh', '.github/workflows/atlas-stability.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [34006, 34416]
+        shard: [1, 2]
+    container: ${{ matrix.version == 34006 && 'debian:trixie' || 'qgis/qgis:3.44.16-noble' }}
+    env:
+      SHARD: ${{ matrix.shard }}
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          apt-get update
+          extra=""
+          if [ "${{ matrix.version }}" = "34006" ]; then extra="qgis python3-qgis"; fi
+          apt-get install -y --no-install-recommends xvfb xauth unzip fonts-dejavu-core $extra
+          /usr/bin/python3 -c 'from qgis.core import Qgis; print(Qgis.QGIS_VERSION); assert Qgis.QGIS_VERSION_INT == ${{ matrix.version }}'
+          sha256sum dist/survey_tools-1.10.1.zip
+      - run: bash qa/phase4b2/desktop.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desktop-${{ matrix.version }}-${{ matrix.shard }}
+          path: evidence/
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install verified QGIS 3.44.16 on ephemeral runner
+        shell: pwsh
+        run: |
+          $msi = "$env:RUNNER_TEMP\qgis.msi"
+          curl.exe -fSL --retry 1 --max-time 360 https://download.qgis.org/downloads/QGIS-OSGeo4W-3.44.16-1.msi -o $msi
+          if ((Get-FileHash $msi).Hash -ne '6d1dc453ab537b2bba53194e6d240d9aa56e04d4a08b6194aebc2c0176562621') { throw "MSI verification failed" }
+          $result = Start-Process msiexec.exe -ArgumentList "/i `"$msi`" /qn /norestart" -Wait -PassThru
+          if ($result.ExitCode -notin 0,3010) { throw "MSI exit $($result.ExitCode)" }
+      - name: Exercise packaged Desktop
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem "$env:ProgramFiles\QGIS 3.44*\bin\qgis*.exe" | Where-Object Name -in 'qgis-bin.exe','qgis-ltr-bin.exe' | Select-Object -First 1
+          if (!$exe) { throw "Missing QGIS launcher" }
+          $env:QA_ROOT = $PWD.Path
+          $env:QA_EVIDENCE = "$env:RUNNER_TEMP\host"
+          $env:QA_PLUGIN = "$env:QA_EVIDENCE\profiles\default\python\plugins\survey_tools"
+          Expand-Archive dist/survey_tools-1.10.1.zip (Split-Path $env:QA_PLUGIN)
+          $p = Start-Process $exe.FullName -ArgumentList "--nologo --noversioncheck --profiles-path $env:QA_EVIDENCE --code $env:QA_ROOT/tests/qgis_desktop.py" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "Desktop exit $($p.ExitCode)" }
+          $log = Get-Content "$env:QA_EVIDENCE/desktop.txt"
+          $log
+          if ($log -notcontains 'Unloaded plugin. PASSED') { throw "Incomplete Desktop verification" }
