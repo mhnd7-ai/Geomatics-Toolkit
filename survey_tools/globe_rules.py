@@ -92,7 +92,13 @@ def predicate(tree, depth=0):
     return test
 
 
-def partitions(rows, mode):
+def partitions(rows, mode, categories=()):
+    if mode == 4:
+        from .globe import TAGS
+
+        if any(name not in TAGS for name in categories):
+            raise GeoError("Unknown feature category")
+        return {"category-" + name: rows for name in categories}
     groups = {}
     for r in rows:
         fields = (

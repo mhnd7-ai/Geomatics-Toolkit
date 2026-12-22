@@ -38,7 +38,10 @@ def designer(d):
     w = QDialog(d)
     w.setWindowTitle(t("Local conditions", "شروط التصفية المحلية"))
     v = QVBoxLayout(w)
+    w.resize(630, 390)
     tree = QTreeWidget()
+    tree.setColumnWidth(0, 210)
+    tree.setColumnWidth(1, 125)
     tree.setHeaderLabels(
         t(["Field or group", "Operator", "Value"], ["حقل أو مجموعة", "مقارنة", "قيمة"])
     )
@@ -162,7 +165,7 @@ def compare(a, b, check):
         r = rows[0]
         from .globe_prepare import envelope
 
-        return f"{r['iso']} ADM{r['level']} · {r['provider']} {r['version']} · {len(rows)} · {envelope(rows)} · invalid/غير صالح {sum(int(q['invalid']) for q in rows)} · parent/أصل {sum(bool(q.get('parent')) for q in rows)}"
+        return f"{r.get('published') or '—'} · {r['iso']} ADM{r['level']} · {r['provider']} {r['version']} · {len(rows)} · {envelope(rows)} · invalid/غير صالح {sum(int(q['invalid']) for q in rows)} · parent/أصل {sum(bool(q.get('parent')) for q in rows)}"
 
     lines = [header(a), header(b), "Candidates only / مرشحين فقط · share A / B"]
     from qgis.core import QgsSpatialIndex, QgsFeature

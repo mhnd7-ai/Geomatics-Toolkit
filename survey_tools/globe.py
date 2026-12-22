@@ -159,7 +159,7 @@ def decode(raw):
         "profile chunk memory_mb source categories epsg offline dissolve duplicates atlas download_mb days max_mb preview fallback operation year geometry".split()
     ):
         raise GeoError("Invalid settings")
-    if type(o.get("partition", 0)) != int or not 0 <= o.get("partition", 0) <= 3:
+    if type(o.get("partition", 0)) != int or not 0 <= o.get("partition", 0) <= 4:
         raise GeoError("Invalid grouping")
     if o.get("conditions", []) != []:
         from .globe_rules import predicate
@@ -168,6 +168,12 @@ def decode(raw):
             o["conditions"]
         ):
             raise GeoError("Invalid conditions")
+        if (
+            not isinstance(o["conditions"], list)
+            or not o["conditions"]
+            or o["conditions"][0] not in ("AND", "OR")
+        ):
+            raise GeoError("Expected a filter group")
         predicate(o["conditions"])
     if o["source"] not in SOURCES or o["profile"] not in PROFILE:
         raise GeoError("Unknown source or profile")

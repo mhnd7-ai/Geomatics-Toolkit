@@ -427,7 +427,13 @@ def execute_groups(cache, check, progress, rows, o, root):
     mode = o.get("partition", 0)
     if not mode:
         return prepare(cache, check, progress, rows, o, root)
-    groups = partitions(rows, mode)
+    if mode == 4 and (
+        o["source"] not in ("reference", "local_osm") or not o["categories"]
+    ):
+        raise GeoError(
+            "Select Natural Earth categories or local OSM / اختار فئات مرجعية أو OSM محلي"
+        )
+    groups = partitions(rows, mode, o["categories"])
     root.mkdir()
     results = []
     failed = []
@@ -444,7 +450,10 @@ def execute_groups(cache, check, progress, rows, o, root):
                 )
 
         try:
-            parts = prepare(cache, check, update, items, o, root / name)
+            options = (
+                dict(o, categories=[name.removeprefix("category-")]) if mode == 4 else o
+            )
+            parts = prepare(cache, check, update, items, options, root / name)
         except InterruptedError:
             raise
         except (ValueError, OSError, RuntimeError) as exc:
@@ -461,7 +470,10 @@ def execute_groups(cache, check, progress, rows, o, root):
             results.append(dict(part, group=name, regions=[key(r) for r in items]))
     check()
     with collection(root / "run", check) as dest:
-        write(dest / "groups.json", dict(results=results, failed=failed))
+        write(
+            dest / "groups.json",
+            dict(results=results, failed=failed, source=o["source"], partition=mode),
+        )
     if failed:
         raise GeoError(f"{len(failed)} groups failed / مجموعات فشلت · run/groups.json")
     return results

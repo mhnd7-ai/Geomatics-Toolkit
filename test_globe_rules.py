@@ -78,3 +78,12 @@ class RuleTests(unittest.TestCase):
                 c.pin(key, "", lambda: None)
                 c.manage(lambda: None, key)
                 self.assertFalse(c.keys())
+
+    def test_category_partitions(self):
+        rows = [{"id": "001"}]
+        self.assertEqual(
+            partitions(rows, 4, ["roads", "roads", "ports"]),
+            {"category-roads": rows, "category-ports": rows},
+        )
+        with self.assertRaises(GeoError):
+            partitions(rows, 4, ["../../schools"])

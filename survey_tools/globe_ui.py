@@ -376,8 +376,20 @@ def build(d):
     box = page()
     d.partition = combo(
         t(
-            ["Together", "Per country", "Per level", "Per region"],
-            ["معًا", "لكل دولة", "لكل مستوى", "لكل منطقة"],
+            [
+                "Together",
+                "Per country",
+                "Per level",
+                "Per region",
+                "Per category · reference / local OSM",
+            ],
+            [
+                "معًا",
+                "لكل دولة",
+                "لكل مستوى",
+                "لكل منطقة",
+                "لكل فئة · مرجعي أو OSM محلي",
+            ],
         )
     )
     box.addWidget(d.partition)

@@ -1259,7 +1259,18 @@ class Dialog(QDialog):
             path = root / "run/groups.json"
             if path.stat().st_size > 16777216:
                 raise GeoError("Large manifest")
-            failures = json.loads(path.read_bytes())["failed"]
+            receipt = json.loads(path.read_bytes())
+            if (
+                receipt["source"] != self.source_key()
+                or receipt["partition"] != self.partition.currentIndex()
+            ):
+                raise GeoError(
+                    self.t(
+                        "Restore the provider and grouping first",
+                        "ارجع للمصدر والتقسيم الأصلي الأول",
+                    )
+                )
+            failures = receipt["failed"]
             if not failures:
                 raise GeoError("No failed groups")
             all_label = self.t("All", "الكل")
@@ -1284,6 +1295,20 @@ class Dialog(QDialog):
             selected = [r for r in self.rows if key(r) in wanted]
             if not wanted or len(selected) != len(wanted):
                 raise GeoError("Restore original selection and editions")
+            if receipt["partition"] == 4:
+                requested = {
+                    f["group"].removeprefix("category-")
+                    for f in failures
+                    if choice in (all_label, f["group"])
+                }
+                if not requested or not requested.issubset(self.chosen()):
+                    raise GeoError("Restore original categories")
+                for item in self.items():
+                    item.setCheckState(
+                        Qt.Checked
+                        if item.data(Qt.UserRole) in requested
+                        else Qt.Unchecked
+                    )
             self.set_rows(selected)
             self.last = None
             self.retry()
@@ -1353,7 +1378,11 @@ class Dialog(QDialog):
                     "مجموعات مستقلة · متجمعش التداخلات",
                 )
             )
-            lines.extend(list(partitions(rows, self.partition.currentIndex()))[:250])
+            lines.extend(
+                list(partitions(rows, self.partition.currentIndex(), self.chosen()))[
+                    :250
+                ]
+            )
         for r in rows[:250]:
             lines.append(
                 f"{r['iso']} · {r['level']} · {self.title(r)} · {r['provider']} · {r['version'][:26]}"
@@ -1449,6 +1478,27 @@ class Dialog(QDialog):
                 partition=self.partition.currentIndex(),
                 conditions=self.conditions,
             )
+            if o["partition"] == 4 and o["source"] not in ("reference", "local_osm"):
+                raise GeoError(
+                    self.t(
+                        "Group categories only for Natural Earth or local OSM",
+                        "تقسيم الفئات متاح للبيانات المرجعية أو ملف OSM محلي",
+                    )
+                )
+            if (o["conditions"] or o.get("field")) and o["source"] in (
+                "coverage",
+                "dem",
+                "cover",
+                "worldpop",
+                "climate",
+                "hydrosheds",
+            ):
+                raise GeoError(
+                    self.t(
+                        "Clear feature filters for this source",
+                        "امسح شروط المعالم للمصدر ده",
+                    )
+                )
             self.current_source = o["source"]
             if (
                 o["source"] in ("osm", "overpass", "reference", "local_osm")
@@ -1493,6 +1543,8 @@ class Dialog(QDialog):
         remaining = self.preview.value()
         for part in parts:
             name = part["name"]
+            if part.get("group"):
+                self.review.appendPlainText(part["group"])
             if name == "raster":
                 self.review.appendPlainText(
                     name + " · " + str(part["quality"]["width"])
