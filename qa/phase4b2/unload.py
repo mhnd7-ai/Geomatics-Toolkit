@@ -32,6 +32,7 @@ def until(fn):
     end = time.monotonic() + 6
     while not fn():
         app.processEvents()
+        app.sendPostedEvents(None, QEvent.DeferredDelete)
         time.sleep(0.002)
         assert time.monotonic() < end
 mgr = app.taskManager()
@@ -62,7 +63,7 @@ app.sendPostedEvents(None, QEvent.DeferredDelete)
 print('B', Qgis.QGIS_VERSION, case, 'total', mgr.countActiveTasks(), 'worker_running', started.is_set() and (not ended.is_set()), 'dialog_deleted', sip.isdeleted(d), flush=True)
 if case == 'slow':
     assert not sip.isdeleted(d) and (not ended.is_set())
-    until(lambda: ended.is_set() and (not d._owned))
+    until(lambda: ended.is_set() and sip.isdeleted(d))
     app.sendPostedEvents(None, QEvent.DeferredDelete)
 assert sip.isdeleted(d) and (case == 'idle' or ended.is_set())
 print('B drained', ended.is_set(), mgr.countActiveTasks(), flush=True)

@@ -139,7 +139,9 @@ class Dialog(QDialog):
         self.disposed = False
         QgsApplication.instance().aboutToQuit.connect(self.dispose)
         self._owned = {}
-        self._delete_requested = False
+        self._reaper = QTimer(self)
+        self._reaper.setInterval(50)
+        self._reaper.timeout.connect(self._prune_jobs)
         self.job = None
         self.last = None
         self.lastout = None
@@ -288,17 +290,9 @@ class Dialog(QDialog):
         self.clock.start()
         self.pending = callback
         self.job = Job(self, fn, title)
-        # Replaced jobs can outlive their UI generation. Queued jobs can
-        # be cancelled without entering run(), so track destruction too.
+        # Replaced jobs can outlive their UI generation.
+        self._prune_jobs()
         self._owned[self.serial] = self.job
-        ref, generation = weakref.ref(self), self.serial
-
-        def retired(*_):
-            owner = ref()
-            if owner is not None and not sip.isdeleted(owner):
-                owner._retire(generation)
-
-        self.job.destroyed.connect(retired)
         self.pause.setEnabled(True)
         self.stop.setEnabled(True)
         self.start.setEnabled(False)
@@ -427,17 +421,24 @@ class Dialog(QDialog):
         self.shutdown()
         super().reject()
 
+    def _prune_jobs(self):
+        # A queued cancellation may skip finished(). Check wrappers on
+        # the UI thread, without callbacks during native task destruction.
+        for generation, job in list(self._owned.items()):
+            if sip.isdeleted(job):
+                self._retire(generation)
+        if not self._owned and self._reaper.isActive():
+            self._reaper.stop()
+            self.deleteLater()
+
     def _retire(self, generation):
         self._owned.pop(generation, None)
-        if self._delete_requested and not self._owned:
-            self._delete_requested = False
-            self.deleteLater()
 
     def unload(self):
         self.hide()
         self.dispose()
         if self._owned:
-            self._delete_requested = True
+            self._reaper.start()
         else:
             self.deleteLater()
 
