@@ -105,7 +105,7 @@ def selector(o, level):
     return match
 
 
-def boundary(cache, folder, o, meta, context, check, progress):
+def boundary(cache, folder, o, meta, context, check, progress, *, consume=None):
     key = o.get("provider", "gb")
     level = o.get("level", 0)
     if type(level) != int or not 0 <= level <= 5:
@@ -170,6 +170,9 @@ def boundary(cache, folder, o, meta, context, check, progress):
                 or layer.crs().authid() != "EPSG:4326"
             ):
                 raise GeoError("Unexpected boundary geometry or CRS")
+            if consume is not None:
+                # Resolve a cached name while the verified dataset is still open.
+                return consume(layer, selector(o, level))
             stats = save(
                 layer,
                 folder,

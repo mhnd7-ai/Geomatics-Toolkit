@@ -221,7 +221,9 @@ def search(cache, query, check, progress):
 
 
 def resolve(cache, hit, check, progress):
-    from .globe_data import contacts, regions
+    from .globe_data import contacts, rows
+    from .geo_engine import boundary
+    from .geo_catalog import validate
 
     provider, iso, level, ident, title, digest = hit
     local = copy(cache)
@@ -229,7 +231,23 @@ def resolve(cache, hit, check, progress):
     if provider == "ne" and level == 0:
         entries = contacts(local, check, progress)[1]
     else:
-        entries = regions(local, check, progress, iso, level, provider)
+        if provider not in ("gb", "ne", "hdx"):
+            raise GeoError("Unsupported index source")
+        options = dict(provider=provider, iso=iso, level=level, id=ident)
+        validate(options)
+        info = PROVIDERS[provider].metadata()
+
+        def read(layer, select):
+            if info["receipt"]["sha256"] != digest:
+                raise GeoError("Source changed. Search again / أعد البحث")
+            selected = rows(layer, provider, iso, level, info["version"] or digest,
+                            info["url"], check, select=select)
+            for item in selected:
+                item["_source_hash"] = digest
+                item.update({k: info[k] for k in ("license", "attribution", "published", "retrieved")})
+            return selected
+
+        entries = boundary(local, None, options, info, None, check, progress, consume=read)
     matches = [r for r in entries if r["iso"] == iso and r["id"] == ident
                and r.get("_source_hash", r["version"]) == digest and r["name"] == title]
     if len(matches) != 1:

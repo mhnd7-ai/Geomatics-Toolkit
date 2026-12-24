@@ -229,6 +229,8 @@ def rows(
     parent=None,
     idfield=None,
     namefield=None,
+    *,
+    select=None,
 ):
     if not layer.isValid() or layer.geometryType() != 2 or not layer.crs().isValid():
         raise GeoError("Referenced polygon layer required")
@@ -253,10 +255,15 @@ def rows(
     valid_parent = zone.isGeosValid() if parent else False
     for f in layer.getFeatures():
         check()
+        if select is not None and not select(f):
+            continue
         v = fields(f)
         if fid not in v:
             raise GeoError("Missing stable identifier")
         g = f.geometry()
+        # Match the MultiPolygon representation of an ordinary layer load.
+        if select is not None and not g.isMultipart() and not g.convertToMultiType():
+            raise GeoError("Cannot normalize boundary geometry")
         if t and int(g.transform(t)):
             raise GeoError("Coordinate transformation unavailable")
         uncertain = False

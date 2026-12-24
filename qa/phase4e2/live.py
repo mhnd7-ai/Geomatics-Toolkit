@@ -37,6 +37,7 @@ def verify(tmp):
             options = search(fresh, query, check, check)
             hit = next(row for row in options if row[1] == country and row[2] == level)
             restored = resolve(fresh, hit, check, check)[0]
+            assert restored["iso"] == country and restored["id"] == hit[3]
             print("E2 result", country, level, query, restored["id"], flush=True)
         d = Dialog(None, True, tmp)
         d.show()
