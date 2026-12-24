@@ -69,6 +69,27 @@ def verify(tmp):
             assert combo.currentText() == "custom"
         with patch.object(QDialog, "exec_", inspect):
             designer(d, schema)
+        from qgis.PyQt.QtCore import QEventLoop, QTimer
+        from qgis.core import QgsGeometry
+        d.show()
+        before = d.selection_digest()
+        d.custom.setChecked(True)
+        d.pick(QgsGeometry.fromWkt("POLYGON((2 2,2 3,3 3,3 2,2 2))"))
+        assert before != d.selection_digest()
+        root = tmp / "e4-coverage"
+        d.output.setText(str(root))
+        loop = QEventLoop()
+        timer = QTimer()
+        timer.setSingleShot(True)
+        timer.timeout.connect(loop.quit)
+        d.settled.connect(lambda ok: loop.quit())
+        d.start.click()
+        assert d.job is not None, d.info.text()
+        timer.start(15000)
+        loop.exec_()
+        timer.stop()
+        assert (root / "complete/summary.json").is_file(), d.info.text()
+        assert "prepared" in d.settings("states", {})["coverage"][d.selection_digest()]
     finally:
         d.close()
         d.dispose()

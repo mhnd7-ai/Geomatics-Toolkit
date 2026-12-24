@@ -1320,7 +1320,7 @@ class Dialog(QDialog):
         )
         self.status_panel()
 
-    def scope(self):
+    def selection_digest(self):
         from hashlib import sha256
         return sha256(json.dumps(sorted(key(r) for r in self.rows), default=str).encode()).hexdigest()
 
@@ -1330,7 +1330,7 @@ class Dialog(QDialog):
         states = self.settings("states", {})
         text = [self.t("Current selection · last attempts", "المناطق المحددة · آخر المحاولات")]
         for i, k in enumerate(keys):
-            last = states.get(k, {}).get(self.scope(), {})
+            last = states.get(k, {}).get(self.selection_digest(), {})
             text.append(
                 f"{i + 1}. {self.source.itemText(SOURCES.index(k))} · "
                 + str(last or self.t("Unknown", "غير معروف"))
@@ -1595,7 +1595,7 @@ class Dialog(QDialog):
                     )
                 )
             self.current_source = o["source"]
-            self.current_scope = self.scope()
+            self.current_scope = self.selection_digest()
             if (
                 o["source"] in ("osm", "overpass", "reference", "local_osm")
                 and not o["categories"]
