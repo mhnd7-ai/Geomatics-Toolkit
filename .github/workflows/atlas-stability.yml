@@ -2,7 +2,7 @@ name: Atlas Desktop stability
 on:
   push:
     branches: [feat/phase4b-interactive-global-atlas-generator]
-    paths: ['qa/phase4b2/**', 'dist/survey_tools-1.10.1.zip', '.github/workflows/atlas-stability.yml']
+    paths: ['qa/phase4e3/**', 'qa/phase4b2/**', 'dist/survey_tools-1.10.1.zip', '.github/workflows/atlas-stability.yml']
   workflow_dispatch:
 permissions:
   contents: read

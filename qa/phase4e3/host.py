@@ -2,14 +2,16 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from qgis.core import QgsApplication, Qgis
-from verify import verify
 
 QgsApplication.setPrefixPath("/usr", True)
 app = QgsApplication([], True)
 app.initQgis()
 try:
+    from verify import verify
+    from render import render_checks
     with TemporaryDirectory() as tmp:
         verify(Path(tmp))
+        render_checks(Path(tmp))
 finally:
     app.exitQgis()
 print("E3 passed", Qgis.QGIS_VERSION, flush=True)
