@@ -1,0 +1,3 @@
+# Search
+
+[Unit cases](unit.txt) include Arabic, English, French, Spanish, Portuguese, Italian, German, Turkish, Japanese, Chinese, Korean, Greek, Cyrillic and Hindi. [GUI queries](scenarios.jsonl) include الرياض, 東京 and São Paulo. In [the full matrix](controls.json), Sicily, Catalonia, Community of Madrid and Buenos Aires Province returned no direct name hit. Their original IDs were used explicitly. Hits alone do not prove uniqueness. Local aliases and identifiers remain important. No online autocomplete. Some provider names already have apparent encoding damage, including the Chile supplementary sample. Preserve raw names and verify source encoding before deriving alternative spellings.

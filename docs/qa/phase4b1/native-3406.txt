@@ -1,0 +1,221 @@
+warning: Error disabling address space randomization: Operation not permitted
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+Warning: QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+[Detaching after fork from child process 11853]
+[Detaching after fork from child process 11895]
+[Detaching after vfork from child process 12111]
+D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"
+[Detaching after vfork from child process 12346]
+[Detaching after vfork from child process 12347]
+D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"
+D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"
+D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"
+
+Thread 85 "Thread (pooled)" received signal SIGSEGV, Segmentation fault.
+[Switching to Thread 0x7f157ffff6c0 (LWP 12388)]
+0x00007f15d513e336 in ?? () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+
+Thread 85 (Thread 0x7f157ffff6c0 (LWP 12388) "Thread (pooled)"):
+#0  0x00007f15d513e336 in ?? () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#1  0x00007f15d342ab15 in ?? () from /lib/libqgis_core.so.3.40.6
+#2  0x00007f15d5377b4e in ?? () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#3  0x00007f15d513bc51 in QThread::finished(QThread::QPrivateSignal) () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#4  0x00007f15d513d18a in ?? () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#5  0x00007f15d513dd30 in ?? () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#6  0x00007f15d093d8bb in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#7  0x00007f15d09bb370 in clone () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 25 (Thread 0x7f157effd6c0 (LWP 11967) "QNetworkAccessM"):
+#0  0x00007f15d094572e in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f15d093a388 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f15d093a3cd in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f15d09aebee in ppoll () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f15cd46d78c in ?? () from /lib/x86_64-linux-gnu/libglib-2.0.so.0
+#5  0x00007f15cd46de20 in g_main_context_iteration () from /lib/x86_64-linux-gnu/libglib-2.0.so.0
+#6  0x00007f15d539a4ad in QEventDispatcherGlib::processEvents(QFlags<QEventLoop::ProcessEventsFlag>) () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#7  0x00007f15d533bdc2 in QEventLoop::exec(QFlags<QEventLoop::ProcessEventsFlag>) () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#8  0x00007f15d513ca90 in QThread::exec() () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#9  0x00007f15d513dd21 in ?? () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#10 0x00007f15d093d8bb in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#11 0x00007f15d09bb370 in clone () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 20 (Thread 0x7f157cff96c0 (LWP 11852) "QDBusConnection"):
+#0  0x00007f15d094572e in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f15d093a388 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f15d093a3cd in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f15d09aebee in ppoll () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f15cd46d78c in ?? () from /lib/x86_64-linux-gnu/libglib-2.0.so.0
+#5  0x00007f15cd46de20 in g_main_context_iteration () from /lib/x86_64-linux-gnu/libglib-2.0.so.0
+#6  0x00007f15d539a4ad in QEventDispatcherGlib::processEvents(QFlags<QEventLoop::ProcessEventsFlag>) () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#7  0x00007f15d533bdc2 in QEventLoop::exec(QFlags<QEventLoop::ProcessEventsFlag>) () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#8  0x00007f15d513ca90 in QThread::exec() () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#9  0x00007f15ca6207cb in ?? () from /lib/x86_64-linux-gnu/libQt5DBus.so.5
+#10 0x00007f15d513dd21 in ?? () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#11 0x00007f15d093d8bb in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#12 0x00007f15d09bb370 in clone () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 19 (Thread 0x7f157d7fa6c0 (LWP 11851) "Qt bearer threa"):
+#0  0x00007f15d094572e in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f15d093a388 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f15d093a3cd in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f15d09aebee in ppoll () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f15cd46d78c in ?? () from /lib/x86_64-linux-gnu/libglib-2.0.so.0
+#5  0x00007f15cd46de20 in g_main_context_iteration () from /lib/x86_64-linux-gnu/libglib-2.0.so.0
+#6  0x00007f15d539a4ad in QEventDispatcherGlib::processEvents(QFlags<QEventLoop::ProcessEventsFlag>) () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#7  0x00007f15d533bdc2 in QEventLoop::exec(QFlags<QEventLoop::ProcessEventsFlag>) () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#8  0x00007f15d513ca90 in QThread::exec() () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#9  0x00007f15d513dd21 in ?? () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#10 0x00007f15d093d8bb in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#11 0x00007f15d09bb370 in clone () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 13 (Thread 0x7f15a17fa6c0 (LWP 11836) "qgis.bi:disk$0"):
+#0  0x00007f15d094572e in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f15d093a388 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f15d093a9ac in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f15d093ce98 in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f15c0a8ec5d in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#5  0x00007f15c0a5a2ab in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#6  0x00007f15c0a8eb8b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#7  0x00007f15d093d8bb in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f15d09bb370 in clone () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 12 (Thread 0x7f15a1ffb6c0 (LWP 11835) "qgis.bin"):
+#0  0x00007f15d094572e in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f15d093a388 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f15d093a9ac in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f15d093ce98 in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f15c0a8ec5d in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#5  0x00007f15c0d4d93b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#6  0x00007f15c0a8eb8b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#7  0x00007f15d093d8bb in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f15d09bb370 in clone () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 11 (Thread 0x7f15a27fc6c0 (LWP 11834) "qgis.bin"):
+#0  0x00007f15d094572e in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f15d093a388 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f15d093a9ac in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f15d093ce98 in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f15c0a8ec5d in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#5  0x00007f15c0d4d93b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#6  0x00007f15c0a8eb8b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#7  0x00007f15d093d8bb in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f15d09bb370 in clone () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 10 (Thread 0x7f15a2ffd6c0 (LWP 11833) "qgis.bin"):
+#0  0x00007f15d094572e in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f15d093a388 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f15d093a9ac in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f15d093ce98 in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f15c0a8ec5d in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#5  0x00007f15c0d4d93b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#6  0x00007f15c0a8eb8b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#7  0x00007f15d093d8bb in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f15d09bb370 in clone () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 9 (Thread 0x7f15a37fe6c0 (LWP 11832) "qgis.bin"):
+#0  0x00007f15d094572e in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f15d093a388 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f15d093a9ac in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f15d093ce98 in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f15c0a8ec5d in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#5  0x00007f15c0d4d93b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#6  0x00007f15c0a8eb8b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#7  0x00007f15d093d8bb in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f15d09bb370 in clone () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 8 (Thread 0x7f15a3fff6c0 (LWP 11831) "qgis.bin"):
+#0  0x00007f15d094572e in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f15d093a388 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f15d093a9ac in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f15d093ce98 in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f15c0a8ec5d in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#5  0x00007f15c0d4d93b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#6  0x00007f15c0a8eb8b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#7  0x00007f15d093d8bb in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f15d09bb370 in clone () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 7 (Thread 0x7f15b09386c0 (LWP 11830) "llvmpipe-4"):
+#0  0x00007f15d094572e in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f15d093a388 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f15d093a9ac in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f15d093ce98 in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f15c0a8ec5d in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#5  0x00007f15c0d51bcb in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#6  0x00007f15c0a8eb8b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#7  0x00007f15d093d8bb in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f15d09bb370 in clone () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 6 (Thread 0x7f15b11396c0 (LWP 11829) "llvmpipe-3"):
+#0  0x00007f15d094572e in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f15d093a388 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f15d093a9ac in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f15d093ce98 in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f15c0a8ec5d in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#5  0x00007f15c0d51bcb in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#6  0x00007f15c0a8eb8b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#7  0x00007f15d093d8bb in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f15d09bb370 in clone () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 5 (Thread 0x7f15b193a6c0 (LWP 11828) "llvmpipe-2"):
+#0  0x00007f15d094572e in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f15d093a388 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f15d093a9ac in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f15d093ce98 in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f15c0a8ec5d in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#5  0x00007f15c0d51bcb in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#6  0x00007f15c0a8eb8b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#7  0x00007f15d093d8bb in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f15d09bb370 in clone () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 4 (Thread 0x7f15b213b6c0 (LWP 11827) "llvmpipe-1"):
+#0  0x00007f15d094572e in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f15d093a388 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f15d093a9ac in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f15d093ce98 in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f15c0a8ec5d in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#5  0x00007f15c0d51bcb in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#6  0x00007f15c0a8eb8b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#7  0x00007f15d093d8bb in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f15d09bb370 in clone () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 3 (Thread 0x7f15b293c6c0 (LWP 11826) "llvmpipe-0"):
+#0  0x00007f15d094572e in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f15d093a388 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f15d093a9ac in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f15d093ce98 in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f15c0a8ec5d in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#5  0x00007f15c0d51bcb in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#6  0x00007f15c0a8eb8b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.0.7-2+deb13u1.so
+#7  0x00007f15d093d8bb in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f15d09bb370 in clone () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 2 (Thread 0x7f15c37fc6c0 (LWP 11817) "QXcbEventQueue"):
+#0  0x00007f15d094572e in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f15d093a388 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f15d093a3cd in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f15d09ae746 in poll () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f15c422dd82 in ?? () from /lib/x86_64-linux-gnu/libxcb.so.1
+#5  0x00007f15c422fe1a in xcb_wait_for_event () from /lib/x86_64-linux-gnu/libxcb.so.1
+#6  0x00007f15c39a3808 in ?? () from /lib/x86_64-linux-gnu/libQt5XcbQpa.so.5
+#7  0x00007f15d513dd21 in ?? () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#8  0x00007f15d093d8bb in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#9  0x00007f15d09bb370 in clone () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 1 (Thread 0x7f15c3b57280 (LWP 11764) "qgis.bin"):
+#0  0x00007f15d094572e in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f15d093a388 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f15d093a9ac in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f15d093ce98 in pthread_cond_wait () from /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f15d5143e17 in QWaitCondition::wait(QMutex*, QDeadlineTimer) () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#5  0x00007f15d513da21 in QThread::wait(QDeadlineTimer) () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#6  0x00007f15d5140995 in QThreadPoolPrivate::reset() () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#7  0x00007f15d5140ab5 in QThreadPoolPrivate::waitForDone(int) () from /lib/x86_64-linux-gnu/libQt5Core.so.5
+#8  0x00007f15d3ba4818 in QgsTaskManager::~QgsTaskManager() () from /lib/libqgis_core.so.3.40.6
+#9  0x00007f15d3ba4c7d in QgsTaskManager::~QgsTaskManager() () from /lib/libqgis_core.so.3.40.6
+#10 0x00007f15d392e1db in QgsApplication::ApplicationMembers::~ApplicationMembers() () from /lib/libqgis_core.so.3.40.6
+#11 0x00007f15d392e44e in QgsApplication::~QgsApplication() () from /lib/libqgis_core.so.3.40.6
+#12 0x000055ea6531082d in ?? ()
+#13 0x00007f15d08d4ca8 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#14 0x00007f15d08d4d65 in __libc_start_main () from /lib/x86_64-linux-gnu/libc.so.6
+#15 0x000055ea653145c1 in ?? ()

@@ -1,11 +1,15 @@
 """OSM XML and regional PBF share one GDAL streaming decoder."""
 
 import json
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from .geo_catalog import bounds, filters
 from .geo_store import GeoError
 from .geo_budget import budget
+
+
+CONTROL = re.compile(r"[\x00-\x1f]")
 
 
 def objects(path, o, check):
@@ -24,7 +28,8 @@ def objects(path, o, check):
             "other_relations",
         )
         config.write_text(
-            "[general]\nclosed_ways_are_polygons=building,amenity,leisure,natural,tourism,landuse,public_transport=platform,area=yes\ntags_format=json\n"
+            ("[general]\n" if int(gdal.VersionInfo()) >= 3100000 else "")
+            + "closed_ways_are_polygons=building,amenity,leisure,natural,tourism,landuse,public_transport=platform,area=yes\ntags_format=json\n"
             + "".join(f"[{name}]\nosm_id=yes\nall_tags=yes\n" for name in layers),
             encoding="ascii",
         )
@@ -62,7 +67,13 @@ def objects(path, o, check):
                 raw = f.GetField("all_tags")
                 if not raw:
                     continue
-                tags = json.loads(raw)
+                # GDAL may emit literal newlines in tag values. Preserve the
+                # text but always serialize valid JSON into exported fields.
+                if CONTROL.search(raw):
+                    tags = json.loads(raw, strict=False)
+                    raw = json.dumps(tags, ensure_ascii=False)
+                else:
+                    tags = json.loads(raw)
                 match = [k for k, v in pairs if tags.get(k) and (not v or tags[k] == v)]
                 if not match:
                     continue
@@ -129,6 +140,10 @@ def _collect(paths, o, check, layers, boxes, seen):
                 )
                 if not layer.isValid():
                     raise GeoError("Unsupported OSM geometry family")
+                if family == "GeometryCollection":
+                    # Some memory providers parse this URI as a non-spatial table.
+                    from qgis.core import QgsCoordinateReferenceSystem
+                    layer.setCrs(QgsCoordinateReferenceSystem("EPSG:4326"))
                 layers[family] = layer
             layer = layers[family]
             if family.startswith("Multi") and not g.isMultipart():

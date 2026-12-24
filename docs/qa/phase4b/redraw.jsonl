@@ -1,0 +1,2 @@
+{"iso": "ESP", "wkb_sha256": "bf1950dc3eebb81e94bef49326d1c1e64026c28667d4c3c5053f695ba425decf", "regions": 19, "load": 21.4214, "seconds": [5.7991, 10.2241, 15.8433], "cpu_seconds": [4.5187, 6.8497, 11.2494], "median": 10.2241}
+{"iso": "ESP", "wkb_sha256": "bf1950dc3eebb81e94bef49326d1c1e64026c28667d4c3c5053f695ba425decf", "regions": 19, "load": 34.546, "seconds": [0.0553, 0.0607, 0.0621], "cpu_seconds": [0.0346, 0.0482, 0.0284], "median": 0.0607}

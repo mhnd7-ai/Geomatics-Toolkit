@@ -21,6 +21,28 @@ TAGS = {
         "school university college hospital clinic pharmacy place_of_worship police fire_station".split(),
     )
 }
+EXTRA_TAGS = dict(
+    kindergarten=("amenity", "kindergarten"),
+    training=("amenity", "training"),
+    dentists=("amenity", "dentist"),
+    centres=("healthcare", "centre"),
+    buses=("amenity", "bus_station"),
+    airports=("aeroway", "aerodrome"),
+    ports=("industrial", "port"),
+    government=("office", "government"),
+    post=("amenity", "post_office"),
+    residential=("landuse", "residential"),
+    commercial=("landuse", "commercial"),
+    industrial=("landuse", "industrial"),
+    rivers=("waterway", "river"),
+    lakes=("water", "lake"),
+    forests=("landuse", "forest"),
+    coast=("natural", "coastline"),
+    tourism=("tourism", ""),
+    sports=("leisure", "sports_centre"),
+    library=("amenity", "library"),
+    museums=("tourism", "museum"),
+)
 TAGS.update(
     roads=("highway", ""),
     railways=("railway", ""),
@@ -290,11 +312,11 @@ def filters(o):
     categories = o.get("categories", [])
     if (
         not isinstance(categories, list)
-        or len(categories) > 16
-        or not all(isinstance(k, str) and k in TAGS for k in categories)
+        or len(categories) > len(TAGS) + len(EXTRA_TAGS)
+        or not all(isinstance(k, str) and k in (TAGS | EXTRA_TAGS) for k in categories)
     ):
         raise GeoError("Unknown category")
-    pairs = [TAGS[k] for k in categories] + list(tags.items())
+    pairs = [(TAGS | EXTRA_TAGS)[k] for k in categories] + list(tags.items())
     if not pairs:
         raise GeoError("Choose OSM tags")
     return list(dict.fromkeys(pairs))
@@ -329,7 +351,7 @@ def queries(o):
             continue
         terms = "".join(f"nwr{t}({s},{left},{n},{right});" for t in selectors)
         query = (
-            f"[out:xml][timeout:25][maxsize:33554432];({terms});(._;>>;);out body qt;"
+            f"[out:xml][timeout:25][maxsize:33554432];({terms});(._;>>;);out body asc;"
         )
         yield endpoint + "?" + urlencode({"data": query})
 

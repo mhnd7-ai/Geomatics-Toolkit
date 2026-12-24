@@ -1,0 +1,23 @@
+name: Atlas GUI acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/phase4b-interactive-global-atlas-generator]
+    paths: ['qa/phase4e/gui.py', '.github/workflows/atlas-gui.yml']
+permissions:
+  contents: read
+jobs:
+  gui:
+    runs-on: ubuntu-latest
+    container: qgis/qgis:3.44.16-noble
+    timeout-minutes: 14
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify build and run fresh downloads then offline replays
+        run: |
+          /usr/bin/python3 scripts/build_plugin.py /tmp/build
+          cmp dist/survey_tools-1.10.1.zip /tmp/build/survey_tools-1.10.1.zip
+          /usr/bin/python3 -m zipfile -e dist/survey_tools-1.10.1.zip /tmp/candidate
+          HOME=$(mktemp -d) PYTHONPATH="/tmp/candidate:/usr/share/qgis/python/plugins" /usr/bin/python3 -u qa/phase4e/gui.py

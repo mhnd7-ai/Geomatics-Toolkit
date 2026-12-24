@@ -1,0 +1,10 @@
+Verified 90/90 IDs, categories, record counts and EPSG before/after
+Italy, Spain wall seconds under different levels of concurrent activity
+Lazio 29.815 36.896
+Lombardy 26.96 5.649
+Sicily 29.164 4.238
+Catalonia 64.224 39.045
+Andalusia 34.565 5.368
+Community of Madrid 23.987 5.705
+Verified final GUI GeoPackage checksums, SQLite quick_check and counts 360
+Wall median s 4.7155000000000005 Max RSS KiB 336808

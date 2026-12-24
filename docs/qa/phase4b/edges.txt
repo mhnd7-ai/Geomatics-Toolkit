@@ -1,0 +1,38 @@
+{"iso": "FJI", "levels": ["ADM0", "ADM1", "ADM2", "ADM3", "ADM4"], "overview": 1, "ne1": 5, "extent": [-180.0, -18.28799, 180.0, -16.020882256741224], "crs": "geodesic", "invalid": 0}
+{"iso": "GRL", "levels": ["ADM0", "ADM1"], "overview": 1, "ne1": 6, "extent": [-73.297, 60.03676000000001, -12.20855, 83.64513000000001], "crs": "geodesic", "invalid": 0}
+{"iso": "ISL", "levels": ["ADM0", "ADM1", "ADM2"], "overview": 1, "ne1": 9, "extent": [-24.326184047939336, 63.49638296167582, -13.60973222497981, 66.52679230413587], "crs": "geodesic", "invalid": 0}
+{"iso": "MDV", "levels": ["ADM0", "ADM1", "ADM2"], "overview": 0, "ne1": 21, "extent": [72.68482506600003, -0.6885718729999439, 73.75318444100003, 7.107245184000078], "crs": "geodesic", "invalid": 0}
+{"iso": "SGP", "levels": ["ADM0", "ADM1", "ADM2"], "overview": 0, "ne1": 5, "extent": [103.64039147200003, 1.26430898600006, 104.00342858200003, 1.4486351580000587], "crs": "EPSG:32648", "invalid": 0}
+{"iso": "VAT", "levels": ["ADM0"], "overview": 0, "ne1": 1, "extent": [12.452714082000085, 41.90275194100009, 12.454035442000077, 41.903914738000125], "crs": "EPSG:32633", "invalid": 0}
+{"iso": "LSO", "levels": ["ADM0", "ADM1", "ADM2"], "overview": 1, "ne1": 10, "extent": [26.999261915807637, -30.645105889612225, 29.32516645683259, -28.64750172293757], "crs": "EPSG:32735", "invalid": 0}
+{"iso": "ATA", "levels": ["ADM0"], "overview": 1, "ne1": 2, "extent": [-179.99999999999994, -90.0, 180.0, -63.27066048950462], "crs": "geodesic", "invalid": 0}
+EGY Cairo 58 spatial candidates 58
+MAR Casablanca-Settat 17 spatial candidates 17
+ZAF Gauteng 11 spatial candidates 11
+KEN Nairobi 26 spatial candidates 26
+NGA Lagos 29 spatial candidates 29
+SAU Riyadh 39 spatial candidates 39
+ARE Next level not catalogued
+JPN Tokyo 70 spatial candidates 70
+CHN Beijing 24 spatial candidates 24
+IND Maharashtra 68 spatial candidates 68
+IDN Jakarta Offline cache miss or corruption
+KOR Seoul 35 spatial candidates 35
+TUR Istanbul 40 spatial candidates 40
+ITA Lazio 14 spatial candidates 14
+DEU Bavaria 14 spatial candidates 14
+FRA Île-de-France Offline cache miss or corruption
+ESP Catalonia 8 spatial candidates 8
+GBR England 157 spatial candidates 157
+NOR Oslo Offline cache miss or corruption
+GRC Attica 3 spatial candidates 3
+USA California 71 spatial candidates 71
+CAN Ontario 18 spatial candidates 18
+MEX Jalisco Offline cache miss or corruption
+CRI San José 39 spatial candidates 39
+BRA São Paulo Offline cache miss or corruption
+ARG Buenos Aires Province Offline cache miss or corruption
+CHL Santiago Metropolitan Region 12 spatial candidates 12
+PER Lima 24 spatial candidates 24
+AUS New South Wales Offline cache miss or corruption
+NZL Auckland 22 spatial candidates 22

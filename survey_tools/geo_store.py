@@ -26,7 +26,7 @@ from urllib.error import HTTPError, URLError
 HOSTS = set(
     "data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
 )
-AGENT = "Geomatics-Toolkit/1.9.1 (+https://github.com/mhnd7-ai/Geomatics-Toolkit)"
+AGENT = "Geomatics-Toolkit/1.10.1 (+https://github.com/mhnd7-ai/Geomatics-Toolkit)"
 MB = 1024**2
 
 
@@ -55,6 +55,10 @@ def safe_url(url):
     ):
         raise GeoError("Untrusted provider URL")
     return p.hostname
+
+
+class CacheMiss(GeoError):
+    """No validated entry exists for this offline request."""
 
 
 class NetworkError(GeoError):
@@ -137,6 +141,9 @@ def transfer(
     host = safe_url(url)
     opener = opener or build_opener(Redirect(), Transport(read), *proxy_handlers(host))
     partial = Partial(path)
+    endpoint, _, form = url.partition("?")
+    public_query = endpoint == "https://overpass-api.de/api/interpreter" and form.startswith("data=")
+    recovery = None
     for attempt in range(retries + 1):
         check()
         state = partial.restore(url, limit, check)
@@ -147,9 +154,11 @@ def transfer(
             headers.update({"Range": f"bytes={offset}-", "If-Range": etag})
         pause = 2**attempt + secrets.randbelow(500) / 1000
         try:
-            with opener.open(
-                Request(url, headers=headers), timeout=connect
-            ) as response:
+            request = (
+                Request(endpoint, data=form.encode("ascii"), headers=headers)
+                if recovery else Request(url, headers=headers)
+            )
+            with opener.open(request, timeout=connect) as response:
                 h = response.headers
                 if response.status == 206:
                     match = re.fullmatch(
@@ -208,7 +217,8 @@ def transfer(
                     try:
                         while True:
                             check()
-                            data = response.read(128 * 1024)
+                            # read1 returns per packet, so a slow stream still sees check().
+                            data = response.read1(128 * 1024)
                             if not data:
                                 break
                             count += len(data)
@@ -232,6 +242,7 @@ def transfer(
                     raise ConnectionError("Incomplete transfer")
                 partial.record.unlink(missing_ok=True)
                 return dict(
+                    **({"recovery": recovery, "method": "POST"} if recovery else {}),
                     resumed_from=offset,
                     attempts=attempt + 1,
                     bytes=count,
@@ -241,6 +252,13 @@ def transfer(
                 )
         except HTTPError as exc:
             exc.close()
+            # A gateway may reject the encoded query string. Retry the same
+            # read-only query once as form data, preserving cache identity.
+            if (public_query and exc.code == 502 and not attempt and retries
+                    and not offset and "Retry-After" not in exc.headers):
+                wait(max(5, pause), check)
+                recovery = "HTTP 502"
+                continue
             if exc.code == 416 and offset and attempt < retries:
                 partial.clear()
                 continue
@@ -255,7 +273,13 @@ def transfer(
                 or host not in HOSTS
             ):
                 raise Throttled(reason, pause) from None
-        except (URLError, ConnectionError, TimeoutError, http.client.HTTPException):
+        except (URLError, ConnectionError, TimeoutError, http.client.HTTPException) as exc:
+            if (public_query and not attempt and retries and not offset
+                    and isinstance(getattr(exc, "reason", exc), TimeoutError)
+                    and not path.exists()):
+                wait(max(5, pause), check)
+                recovery = "timeout"
+                continue
             reason = "Network unavailable or transfer interrupted"
         if (
             attempt >= retries
@@ -408,6 +432,9 @@ class Cache:
             age = time.time() - data["created"]
             if not 0 <= age < math.inf:
                 raise ValueError
+            pin = meta.with_suffix(".pin")
+            if pin.is_file() and not pin.is_symlink() and pin.stat().st_size <= 320:
+                data["collection"] = pin.read_text(encoding="utf8")
             return dict(data, stale=age > self.ttl)
         except (OSError, KeyError, TypeError, ValueError):
             return dict(key=key, corrupt=True)
@@ -419,9 +446,30 @@ class Cache:
             if re.fullmatch("[a-f0-9]{64}", p.stem)
         ]
 
+    def pin(self, key, collection, check):
+        with self.locked(check):
+            if collection and self.inspect(key, check).get("corrupt"):
+                raise GeoError("Invalid dataset")
+            target = self.root / (key + ".pin")
+            if collection:
+                if (
+                    len(collection) > 80
+                    or not collection.strip()
+                    or "://" in collection
+                ):
+                    raise GeoError("Invalid collection name")
+                with TemporaryDirectory(dir=self.root, prefix="stage-") as tmp:
+                    record = Path(tmp) / "pin"
+                    record.write_text(collection, encoding="utf8")
+                    os.replace(record, target)
+            else:
+                target.unlink(missing_ok=True)
+
     def remove(self, key):
         if not re.fullmatch("[a-f0-9]{64}", key):
             raise GeoError("Invalid cache key")
+        if (self.root / (key + ".pin")).exists():
+            raise GeoError("Unpin first / ألغ التثبيت أولا")
         for folder in self.root.glob("derived-*"):
             if folder.is_symlink() or not folder.is_dir():
                 continue
@@ -450,14 +498,16 @@ class Cache:
             path = self.root / (key + ".blob")
             item = self.inspect(key, check)
             if not item.get("corrupt") and (
-                self.offline or not (item["stale"] or self.refresh)
+                self.offline
+                or item.get("collection")
+                or not (item["stale"] or self.refresh)
             ):
                 if item["bytes"] > self.request["limit"]:
                     raise GeoError("Cached dataset exceeds size limit")
                 yield path, dict(item, cache="hit")
                 return
             if self.offline:
-                raise GeoError("Offline cache miss or corruption")
+                raise CacheMiss("Offline cache miss or corruption")
             circuit = self.root / (host + ".circuit")
             failures = 0
             if circuit.is_file() and not circuit.is_symlink():
@@ -522,7 +572,10 @@ class Cache:
                 others = [v for v in others if v.is_file() and not v.is_symlink()]
                 size = sum(v.stat().st_size for v in others) + info["bytes"]
                 check()
-                for other in sorted(others, key=lambda v: v.stat().st_mtime):
+                eligible = [v for v in others if not v.with_suffix(".pin").exists()]
+                if size - sum(v.stat().st_size for v in eligible) > self.limit:
+                    raise GeoError("Pinned data exceeds cache budget")
+                for other in sorted(eligible, key=lambda v: v.stat().st_mtime):
                     if size <= self.limit:
                         break
                     size -= other.stat().st_size

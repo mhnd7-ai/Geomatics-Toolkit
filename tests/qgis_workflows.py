@@ -5,7 +5,6 @@ import json
 import subprocess
 import struct
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -23,7 +22,7 @@ from qgis.gui import QgsMapCanvas, QgsMapLayerComboBox, QgsFileWidget
 from qgis.PyQt.QtWidgets import QMainWindow, QLineEdit, QPlainTextEdit, QTableWidget
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), "/usr/share/qgis/python/plugins"]
+sys.path[:0] = [str(ROOT / "tests"), str(ROOT), "/usr/share/qgis/python/plugins"]
 
 from processing.core.Processing import Processing
 from survey_tools.field_tools import compare_at_point
@@ -44,6 +43,11 @@ class Interface:
 
     def activeLayer(self):
         return None
+
+
+def pdf_program(name):
+    folder = os.environ.get("QA_POPPLER_BIN")
+    return str(Path(folder) / (name + ".exe")) if folder else name
 
 
 class DialogTests(unittest.TestCase):
@@ -75,9 +79,11 @@ class DialogTests(unittest.TestCase):
         self.iface = Interface()
         self.dialog = SurveyDialog(self.iface)
         self.dialog.language.setCurrentIndex(1)
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        self.directory = Path(tmp.name)
+        from desktop_workspace import desktop_directory
+        from contextlib import ExitStack
+        stack = ExitStack()
+        self.addCleanup(stack.close)
+        self.directory = Path(stack.enter_context(desktop_directory()))
         with patch("survey_tools.plugin.QFileDialog.getOpenFileName",
                    return_value=(str(ROOT / "examples/plugin_points.csv"), "")), \
              patch.object(self.dialog, "choose_crs", return_value=self.crs):
@@ -86,6 +92,7 @@ class DialogTests(unittest.TestCase):
         self.dialog.layer.setLayer(self.layer)
 
     def tearDown(self):
+        self.iface.canvas.stopRendering()
         self.iface.canvas.setLayers([])
         self.project.removeAllMapLayers()
         self.dialog.deleteLater()
@@ -1070,6 +1077,184 @@ class DialogTests(unittest.TestCase):
         with self.assertRaises(GeoError):
             request("miss", dict(provider="worldpop", year=2018, iso="FJI"))
 
+    def test_e4_sources(self):
+        import runpy
+        runpy.run_path(str(ROOT / "qa/phase4e4/verify.py"))["verify"](self.directory)
+
+    def test_e3_canvas(self):
+        import runpy
+        runpy.run_path(str(ROOT / "qa/phase4e3/verify.py"))["verify"](self.directory)
+
+    def test_wrapped_preview(self):
+        from survey_tools.globe_window import Dialog
+        from survey_tools.globe_data import record
+        from qgis.PyQt.QtCore import Qt,QPoint
+        from qgis.PyQt.QtTest import QTest
+        d=Dialog(None,False,self.directory)
+        self.addCleanup(d.close)
+        d.show()
+        row=record(QgsGeometry.fromWkt("MULTIPOLYGON(((179 0,179 1,180 1,180 0,179 0)),((-180 0,-180 1,-179 1,-179 0,-180 0)))"),"local","custom",1,"a","1","seam")
+        d.set_entries([row])
+        d.map.fit()
+        canvas=d.map.canvas
+        self.assertEqual(canvas.mapSettings().destinationCrs().authid(),"EPSG:3832")
+        self.assertLess(canvas.extent().width(),3000000)
+        d.map.mode.setCurrentIndex(3)
+        view=canvas.viewport()
+        for p in [QPoint(40,40),QPoint(60,60)]:
+            QTest.mouseClick(view,Qt.LeftButton,pos=p)
+        self.assertEqual(len(d.map.capture.path),2)
+        QTest.keyClick(canvas,Qt.Key_Backspace)
+        self.assertEqual(len(d.map.capture.path),1)
+        QTest.keyClick(canvas,Qt.Key_Escape)
+        self.assertFalse(d.map.capture.path)
+        d.dispose()
+        self.assertFalse(canvas.layers())
+        self.assertIsNone(canvas.mapTool())
+        d.submit("closed",lambda *_:1,lambda _:None)
+        self.assertIsNone(d.job)
+
+    def test_country_and_cached_names(self):
+        import runpy
+        runpy.run_path(str(ROOT / "qa/phase4e2/verify.py"))["verify"](self.directory)
+
+    def test_edition_and_parent_review(self):
+        import runpy
+        runpy.run_path(str(ROOT / "qa/phase4e1/verify.py"))["verify"](self.directory)
+
+    def test_atlas_stream_and_editions(self):
+        from survey_tools.globe_prepare import clip
+        from survey_tools.globe_data import record,rows
+        from survey_tools.globe_panels import compare
+        from qgis.core import QgsCoordinateTransformContext
+        layer=QgsVectorLayer("Polygon?crs=EPSG:4326&field=id:string&field=name:string","regions","memory")
+        from qgis.core import QgsRectangle
+        for i in range(3):
+            f=QgsFeature(layer.fields())
+            f.setAttributes([str(i),"東京"])
+            f.setGeometry(QgsGeometry.fromRect(QgsRectangle(i,0,i+1,1)))
+            self.assertTrue(layer.dataProvider().addFeature(f))
+        g=QgsGeometry.fromRect(QgsRectangle(0,0,2,1))
+        parent=record(g,"local","custom",0,"v","0","parent")
+        entries=rows(layer,"local","custom",1,"v","",lambda:None,parent,"id","name")
+        self.assertEqual(len(entries),2)
+        self.assertTrue(all(r["candidate"] and r["share"]==1 for r in entries))
+        self.assertIn("100.0000%",compare(entries,entries,lambda:None))
+        stream=clip(layer,g,dict(geometry=0,conditions=["id",">","0"]),QgsCoordinateTransformContext(),lambda:None)
+        self.assertEqual([f["id"] for f in stream.getFeatures()],["1"])
+
+    def test_globe_widgets(self):
+        from survey_tools.globe_window import Dialog
+        from survey_tools.globe_data import record
+        from survey_tools.globe_prepare import coverage
+        from survey_tools.geo_store import GeoError
+        from qgis.PyQt.QtCore import Qt
+        from qgis.PyQt.QtTest import QTest
+        g=QgsGeometry.fromWkt("POLYGON((0 0,0 1,1 1,1 0,0 0))")
+        from survey_tools.globe_data import geom
+        circle=QgsGeometry.fromWkt("POINT(0 0)").buffer(1,1024)
+        dense=record(circle,"local","custom",1,"1","002","dense")
+        self.assertLess(len(geom(dense,preview=True).asWkb()),len(dense["wkb"]))
+        self.assertEqual(bytes(circle.asWkb()),bytes(geom(dense).asWkb()))
+        r=record(g,"local","custom",1,"1","001","بَيْت")
+        d=Dialog(None,True,self.directory)
+        self.addCleanup(d.close)
+        d.show()
+        self.assertEqual(d.layoutDirection(),Qt.RightToLeft)
+        self.assertTrue(d.offline.isChecked())
+        from survey_tools.globe import SOURCES
+        for src in SOURCES:
+            d.source.setCurrentIndex(SOURCES.index(src))
+            self.assertTrue(d.details.text())
+        d.source.setCurrentIndex(SOURCES.index("local_osm"))
+        self.assertNotIn("geofabrik",d.details.text().lower())
+        self.assertIn("OpenStreetMap",d.details.text())
+        self.assertIn("ODbL",d.details.text())
+        d.source.setCurrentIndex(SOURCES.index("osm"))
+        self.assertIn("geofabrik",d.details.text().lower())
+        d.source.setCurrentIndex(0)
+        d.set_entries([r])
+        d.filter.setText("بيت")
+        d.search_all()
+        self.assertEqual(d.model.rowCount(),1)
+        d.pick(QgsGeometry.fromWkt("POINT(0.2 0.3)"))
+        self.assertEqual(d.highlights(),[r])
+        QTest.mouseClick(d.add, Qt.LeftButton)
+        self.assertEqual(d.rows,[r])
+        preset=d.snapshot()
+        d.undo(-1)
+        self.assertFalse(d.rows)
+        d.undo(1)
+        d.apply(preset)
+        self.assertEqual(d.rows,[r])
+        d.custom.setChecked(True)
+        d.pick(g)
+        self.assertEqual(len(d.rows),2)
+        with self.assertRaises(GeoError):coverage(d.rows,False,lambda:None)
+        self.assertEqual(coverage(d.rows,True,lambda:None)[0].featureCount(),1)
+        d.close()
+        d.show()
+        self.assertEqual(d.nav.count(),7)
+
+    def test_globe_tasks(self):
+        from survey_tools.globe_window import Dialog
+        from qgis.PyQt.QtCore import QEventLoop,QTimer
+        d=Dialog(None,False,self.directory)
+        self.addCleanup(d.close)
+        d.show()
+        results=[]
+        loop=QEventLoop()
+        timer=QTimer()
+        timer.setSingleShot(True)
+        timer.timeout.connect(loop.quit)
+        d.settled.connect(lambda ok:loop.quit())
+        d.submit("old",lambda check,p:1,results.append)
+        d.pause_job()
+        self.assertTrue(d.job.hold.is_set())
+        d.pause_job()
+        d.submit("new",lambda check,p:2,results.append)
+        timer.start(15000)
+        loop.exec_()
+        self.assertEqual(results,[2])
+        with patch("survey_tools.geo_store.transfer",side_effect=AssertionError("offline")) as guard:
+            d.world.click()
+            timer.start(15000)
+            loop.exec_()
+            guard.assert_not_called()
+            self.assertIsNone(d.job)
+            self.assertIn("Failed",d.info.text())
+        d.custom.setChecked(True)
+        d.pick(QgsGeometry.fromWkt("POLYGON((2 2,2 3,3 3,3 2,2 2))"))
+        root=self.directory/"حدود"
+        d.output.setText(str(root))
+        d.start.click()
+        self.assertIsNotNone(d.job)
+        timer.start(15000)
+        loop.exec_()
+        self.assertTrue((root/"complete/summary.json").is_file(),d.info.text())
+        import processing
+        self.automation_provider()
+        out=self.directory/"audited"
+        out.mkdir()
+        report=processing.run("surveytools:workflow",dict(WORKFLOW=str(root/"complete/quality-batch.json"),OUTPUT=str(out),FILES=[str(root/"coverage/data.gpkg")]))
+        self.assertEqual(json.loads(Path(report["REPORT"]).read_bytes())["summary"]["success"],1)
+        d.start.click()
+        self.assertIsNone(d.job)
+        d.submit("close",lambda check,p:3,results.append)
+        d.close()
+        self.assertIsNone(d.job)
+        self.assertEqual(results,[2])
+
+    def test_osm_collection_crs(self):
+        from survey_tools.geo_osm import _collect
+        geom=QgsGeometry.fromWkt("GEOMETRYCOLLECTION (POINT(1 1), LINESTRING(1 1,2 2))")
+        with patch("survey_tools.geo_osm.objects",return_value=[("r1",{"amenity":"school"},"test",geom.asWkb())]):
+            layers,_=_collect(["probe"],{"categories":["schools"]},lambda:None,{},[],lambda item:False)
+        layer=layers["GeometryCollection"]
+        self.assertEqual(layer.crs().authid(),"EPSG:4326")
+        self.assertEqual(layer.featureCount(),1)
+        self.assertFalse(next(layer.getFeatures()).geometry().isEmpty())
+
     def automation_provider(self):
         from survey_tools.service_workflow import SurveyProvider
 
@@ -1175,7 +1360,7 @@ class DialogTests(unittest.TestCase):
             # The packaged Desktop run already owns the live provider.
             plugin.initProcessing=lambda:None
         plugin.initGui()
-        self.assertEqual(self.iface.addPluginToMenu.call_count,3)
+        self.assertEqual(self.iface.addPluginToMenu.call_count,4)
         plugin.navigator.trigger()
         plugin.automation.trigger()
         self.assertTrue(plugin.hub.isVisible())
@@ -1183,7 +1368,7 @@ class DialogTests(unittest.TestCase):
         with patch("survey_tools.plugin.SurveyDialog.exec_",return_value=0):
             plugin.action.trigger()
         plugin.unload()
-        self.assertEqual(self.iface.removePluginMenu.call_count,3)
+        self.assertEqual(self.iface.removePluginMenu.call_count,4)
         self.assertEqual(bool(registry.providerById("surveytools")),bool(existing))
 
     def test_active_editor_unload(self):
@@ -1233,11 +1418,11 @@ class DialogTests(unittest.TestCase):
         editor.feedback = TaskFeedback(False)
         editor.feedback.cancel()
         editor.settings.setEnabled(False)
-        editor.task = QObject()
-        editor.task.destroyed.connect(editor.runner_disposed)
+        editor.task = editor._runner = QObject()
         editor.runner_disposed()
         self.assertIsNotNone(editor.task)
         sip.delete(editor.task)
+        editor.runner_disposed()
         self.assertIsNone(editor.task)
         self.assertIsNone(editor.feedback)
         self.assertTrue(editor.settings.isEnabled())
@@ -1528,7 +1713,7 @@ class DialogTests(unittest.TestCase):
                     runs += 1
                 inside = marker
             self.assertEqual(runs, expected)
-        info = subprocess.check_output(["pdfinfo", str(folder/"atlas.pdf")],
+        info = subprocess.check_output([pdf_program("pdfinfo"), str(folder/"atlas.pdf")],
                                        env={**os.environ, "LC_ALL":"C"}, text=True)
         self.assertRegex(info, r"(?m)^Pages:\s+4$")
         with (folder/"pages.csv").open(encoding="utf-8-sig") as stream:
@@ -1867,10 +2052,10 @@ class DialogTests(unittest.TestCase):
         path = self.directory / "map.pdf"
         with patch("survey_tools.plugin.QFileDialog.getSaveFileName", return_value=(str(path), "")):
             self.dialog.execute()
-        info = subprocess.check_output(["pdfinfo", str(path)], env={**os.environ, "LC_ALL": "C"}, text=True)
+        info = subprocess.check_output([pdf_program("pdfinfo"), str(path)], env={**os.environ, "LC_ALL": "C"}, text=True)
         self.assertRegex(info, r"(?m)^Pages:\s+1$")
         prefix = self.directory / "rendered-map"
-        subprocess.run(["pdftoppm", "-singlefile", "-scale-to", "900", "-png",
+        subprocess.run([pdf_program("pdftoppm"), "-singlefile", "-scale-to", "900", "-png",
                         str(path), str(prefix)], check=True)
         from qgis.PyQt.QtGui import QImage
         image = QImage(str(prefix.with_suffix(".png")))

@@ -1,0 +1,30 @@
+Africa|EGY|Cairo|Alexandria|Aswan
+Africa|MAR|Casablanca-Settat|Rabat-Salé-Kénitra|Marrakech-Safi
+Africa|ZAF|Gauteng|Western Cape|KwaZulu-Natal
+Africa|KEN|Nairobi|Mombasa|Nakuru
+Africa|NGA|Lagos|Kano|Rivers
+Asia|SAU|Riyadh|Makkah|Eastern Province
+Asia|ARE|Abu Dhabi|Dubai|Sharjah
+Asia|JPN|Tokyo|Osaka|Hokkaido
+Asia|CHN|Beijing|Shanghai|Guangdong
+Asia|IND|Maharashtra|Kerala|Rajasthan
+Asia|IDN|Jakarta|Bali|West Java
+Asia|KOR|Seoul|Busan|Jeju
+Asia|TUR|Istanbul|Ankara|Izmir
+Europe|ITA|Lazio|Lombardy|Sicily
+Europe|DEU|Bavaria|Berlin|North Rhine-Westphalia
+Europe|FRA|Île-de-France|Provence-Alpes-Côte d'Azur|Brittany
+Europe|ESP|Catalonia|Andalusia|Community of Madrid
+Europe|GBR|England|Scotland|Wales
+Europe|NOR|Oslo|Nordland|Finnmark
+Europe|GRC|Attica|Crete|Central Macedonia
+North America|USA|California|New York|Alaska
+North America|CAN|Ontario|Quebec|British Columbia
+North America|MEX|Jalisco|Yucatán|Nuevo León
+North America|CRI|San José|Alajuela|Limón
+South America|BRA|São Paulo|Rio de Janeiro|Amazonas
+South America|ARG|Buenos Aires Province|Córdoba|Mendoza
+South America|CHL|Santiago Metropolitan Region|Valparaíso|Magallanes
+South America|PER|Lima|Cusco|Arequipa
+Oceania|AUS|New South Wales|Queensland|Western Australia
+Oceania|NZL|Auckland|Waikato|Canterbury

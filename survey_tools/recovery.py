@@ -109,7 +109,7 @@ class Journal:
         return checksum(
             [
                 str(self.output),
-                *(["geo/1.9.1"] if any(s["operation"].startswith("geo_") for s in self.document["steps"]) else []),
+                *(["geo/1.10.1"] if any(s["operation"].startswith("geo_") for s in self.document["steps"]) else []),
                 self.document,
                 [str(d) for d in self.datasets],
                 [(str(p), digest(p)) for p in sorted(files)],

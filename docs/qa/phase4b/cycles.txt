@@ -1,0 +1,4 @@
+cycle seconds exit cases
+1 45 0 85
+2 47 0 85
+3 44 0 85

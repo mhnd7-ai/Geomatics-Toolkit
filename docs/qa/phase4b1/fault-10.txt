@@ -1,0 +1,7 @@
+Warning: QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+28251.0166 opened 1.10.1 3 1 311672
+28251.591 drawing True 1 326520
+28251.7835 drawing True 1 326992
+28251.9996 drawing True 1 326992
+28252.1536 unloaded 1 327248
+QGIS died on signal 11Segmentation fault

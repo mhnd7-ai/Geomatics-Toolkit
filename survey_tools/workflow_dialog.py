@@ -8,7 +8,7 @@ from qgis.core import (
     QgsProcessingContext,
     QgsProcessingFeedback,
 )
-from qgis.PyQt.QtCore import Qt, pyqtSignal
+from qgis.PyQt.QtCore import Qt, pyqtSignal, QTimer
 from qgis.PyQt.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -46,6 +46,13 @@ class WorkflowDialog(QDialog):
 
     def __init__(self, parent):
         super().__init__(parent)
+        # Poll the runner from the GUI thread. A destroyed-signal callback
+        # would execute Python during native task teardown.
+        self.disposed = False
+        self._runner = self._release = None
+        self._reaper = QTimer(self)
+        self._reaper.setInterval(50)
+        self._reaper.timeout.connect(self.runner_disposed)
         self.resize(1000, 760)
         self.options = dict(registry=Host(None, None).registry(), crs_check=crs_check)
         self.files = []
@@ -313,7 +320,7 @@ class WorkflowDialog(QDialog):
         self.refresh()
 
     def start(self):
-        if self.task:
+        if self.task or self.disposed:
             return
         self.bar.setValue(0)
         self.builder.states.clear()
@@ -345,7 +352,8 @@ class WorkflowDialog(QDialog):
             algorithm, params, self.context, self.feedback
         )
         self.task.executed.connect(self.finished_run)
-        self.task.destroyed.connect(self.runner_disposed)
+        self._runner = self.task
+        self._reaper.start()
         self.feedback.detail.connect(self.detail, Qt.QueuedConnection)
         self.feedback.progressChanged.connect(self.progress, Qt.QueuedConnection)
         self.settings.setEnabled(False)
@@ -377,11 +385,34 @@ class WorkflowDialog(QDialog):
 
     def runner_disposed(self):
         # Cancellation while queued can dispose the runner without executed.
-        # Ignore delayed disposal from a previous run.
         from qgis.PyQt import sip
 
+        if self._runner is None or not sip.isdeleted(self._runner):
+            return
+        self._runner = None
+        self._reaper.stop()
         if self.task is not None and sip.isdeleted(self.task):
             self.finished_run(False, {"interrupted": True})
+        if self.disposed:
+            self._finalize()
+
+    def unload(self, release):
+        """Permanent teardown. Call release once no runner can use the provider."""
+        self.disposed = True
+        self._release = release
+        self.monitor.hide()
+        self.hide()
+        if self._runner is None:
+            self._finalize()
+        else:
+            # The reaper finalizes after the host has destroyed the task.
+            self.stop()
+
+    def _finalize(self):
+        release, self._release = self._release, None
+        if release:
+            release()
+            self.deleteLater()
 
     def finished_run(self, ok, results):
         if self.feedback.isCanceled():

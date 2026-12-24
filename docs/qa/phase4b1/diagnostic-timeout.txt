@@ -1,0 +1,7 @@
+Warning: QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+Starting empty profile task
+Ready
+Submitting
+Timeout (0:00:14)!
+Thread 0x00007fabfde0e280 (most recent call first):
+  <no Python frame>
