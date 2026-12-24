@@ -268,8 +268,8 @@ def build(d):
     box.addWidget(d.region)
     d.fallback = combo(
         t(
-            ["No fallback", "Validated cache", "Geofabrik"],
-            ["بدون بديل", "الذاكرة الموثقة", "Geofabrik"],
+            ["No fallback", "Validated cache", "Geofabrik", "Validated cache → Geofabrik"],
+            ["بدون بديل", "الذاكرة الموثقة", "Geofabrik", "الكاش الموثق ثم Geofabrik"],
         )
     )
     line(QLabel(t("On outage", "عند الانقطاع")), d.fallback)
@@ -311,7 +311,7 @@ def build(d):
     d.field = edit("Attribute", "الحقل")
     d.value = edit("Equals", "يساوي")
     line(d.field, d.value)
-    box.addWidget(action("Compound filter…", "شروط مركبة…", lambda: panels.designer(d)))
+    box.addWidget(action("Compound filter…", "شروط مركبة…", lambda: panels.discover(d)))
     d.duplicates = check("Review duplicate candidates", "مراجعة التكرار")
     box.addWidget(d.duplicates)
     label(

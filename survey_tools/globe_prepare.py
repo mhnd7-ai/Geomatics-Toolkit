@@ -202,6 +202,7 @@ def prepare(cache, check, progress, rows, o, root):
         outputs.append(
             dict(
                 name=name,
+                fallback=records[-1].get("fallback", {}).get("selected"),
                 count=meta["quality"]["written"],
                 invalid=meta["quality"]["invalid"],
                 excluded=meta.get("excluded", 0),
@@ -261,6 +262,7 @@ def prepare(cache, check, progress, rows, o, root):
             [*refs, metadata],
             dict(
                 excluded=0,
+                fields=typed_fields(src),
                 filter_field=o.get("field"),
                 compound=bool(o.get("conditions")),
             ),
@@ -327,6 +329,9 @@ def prepare(cache, check, progress, rows, o, root):
                 sites=o["geometry"] == 1 or o["atlas"],
             )
             if action == "osm":
+                if source == "overpass":
+                    from .globe_rules import remote_categories
+                    args["query_categories"] = remote_categories(cats, o.get("conditions"))
                 opts["provider"] = source
                 if o.get("region"):
                     opts["region"] = o["region"]
@@ -477,3 +482,43 @@ def execute_groups(cache, check, progress, rows, o, root):
     if failed:
         raise GeoError(f"{len(failed)} groups failed / مجموعات فشلت · run/groups.json")
     return results
+
+
+def typed_fields(layer):
+    return {f.name(): f.typeName() or str(f.type()) for f in layer.fields()}
+
+
+def discover_fields(cache, o, check, progress):
+    """Inspect local files and cached archives without triggering a download."""
+    from copy import copy
+    from .geo_engine import boundary
+    from .geo_store import CacheMiss
+
+    src = o["source"]
+    if src in ("overpass", "osm", "local_osm"):
+        names = ["osm_ref", "category", "name"]
+        if not (o["geometry"] == 1 or o["atlas"]):
+            names.append("tags")
+        return {k: "String" for k in names}
+    if src == "local":
+        return typed_fields(vector(Path(o["input"]), {}, check))
+    cache = copy(cache)
+    cache.offline = True
+    cache.refresh = False
+    if src == "hydro":
+        opts = dict(provider=src, region=o["region"], member=o["member"], accepted_license=o["accept"])
+        return boundary(cache, None, opts, {}, None, check, progress,
+                        consume=lambda path: typed_fields(vector(path, opts, check)))
+    fields = {}
+    urls = [PLACES] if src == "places" else (
+        [REFERENCE[k] for k in o["categories"]] if src == "reference" else []
+    )
+    for url in urls:
+        try:
+            with archive(cache, url, check, progress) as (layer, _):
+                for name, kind in typed_fields(layer).items():
+                    fields.setdefault(name, set()).add(kind)
+                del layer
+        except CacheMiss:
+            continue
+    return {k: " / ".join(sorted(v)) for k, v in fields.items()}

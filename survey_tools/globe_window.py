@@ -99,6 +99,9 @@ class Job(QgsTask):
             self.check()
             return True
         except Exception as e:
+            from .geo_store import NetworkError, CacheMiss
+            self.failure_kind = ("cache" if isinstance(e, CacheMiss) else
+                                 "network" if isinstance(e, NetworkError) else "local/unknown")
             self.error = diagnostic(e)
             return False
         finally:
@@ -409,9 +412,16 @@ class Dialog(QDialog):
             from datetime import datetime, timezone
 
             states = self.settings("states", {})
-            states.setdefault(self.current_source, {})[
-                "success" if ok else "failure"
-            ] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            history = states.setdefault(self.current_source, {})
+            scope = self.current_scope
+            history.pop(scope, None)
+            outcome = getattr(job, "failure_kind", "local/unknown")
+            if ok:
+                routes = sorted({p["fallback"] for p in job.result if p.get("fallback")})
+                outcome = "fallback " + ", ".join(routes) if routes else "prepared"
+            history[scope] = outcome + " · " + datetime.now(timezone.utc).isoformat(timespec="seconds")
+            while len(history) > 64:
+                history.pop(next(iter(history)))
             self.put("states", states)
         self.settled.emit(ok)
 
@@ -1310,13 +1320,17 @@ class Dialog(QDialog):
         )
         self.status_panel()
 
+    def scope(self):
+        from hashlib import sha256
+        return sha256(json.dumps(sorted(key(r) for r in self.rows), default=str).encode()).hexdigest()
+
     def status_panel(self):
         order = self.settings("priority", [])
         keys = list(dict.fromkeys([k for k in order if k in SOURCES] + list(SOURCES)))
         states = self.settings("states", {})
-        text = [self.t("Priority · manual switch only", "الأولوية · تغيير يدوي فقط")]
+        text = [self.t("Current selection · last attempts", "المناطق المحددة · آخر المحاولات")]
         for i, k in enumerate(keys):
-            last = states.get(k, {})
+            last = states.get(k, {}).get(self.scope(), {})
             text.append(
                 f"{i + 1}. {self.source.itemText(SOURCES.index(k))} · "
                 + str(last or self.t("Unknown", "غير معروف"))
@@ -1437,7 +1451,7 @@ class Dialog(QDialog):
             operation=self.operation.currentIndex(),
             epsg=int(auth.split(":")[1]),
             geometry=self.geometry.currentIndex(),
-            fallback=("none", "cache", "osm")[self.fallback.currentIndex()],
+            fallback=("none", "cache", "osm", "cache_osm")[self.fallback.currentIndex()],
         )
         return d
 
@@ -1581,6 +1595,7 @@ class Dialog(QDialog):
                     )
                 )
             self.current_source = o["source"]
+            self.current_scope = self.scope()
             if (
                 o["source"] in ("osm", "overpass", "reference", "local_osm")
                 and not o["categories"]
@@ -1876,7 +1891,7 @@ class Dialog(QDialog):
             getattr(self, k).setChecked(o[k])
         self.geometry.setCurrentIndex(o["geometry"])
         self.operation.setCurrentIndex(o["operation"])
-        self.fallback.setCurrentIndex(("none", "cache", "osm").index(o["fallback"]))
+        self.fallback.setCurrentIndex(("none", "cache", "osm", "cache_osm").index(o["fallback"]))
         self.crs.setCrs(crs(o["epsg"]))
         for w in self.items():
             w.setCheckState(

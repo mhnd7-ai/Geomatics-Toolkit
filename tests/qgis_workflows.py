@@ -1077,6 +1077,10 @@ class DialogTests(unittest.TestCase):
         with self.assertRaises(GeoError):
             request("miss", dict(provider="worldpop", year=2018, iso="FJI"))
 
+    def test_e4_sources(self):
+        import runpy
+        runpy.run_path(str(ROOT / "qa/phase4e4/verify.py"))["verify"](self.directory)
+
     def test_e3_canvas(self):
         import runpy
         runpy.run_path(str(ROOT / "qa/phase4e3/verify.py"))["verify"](self.directory)

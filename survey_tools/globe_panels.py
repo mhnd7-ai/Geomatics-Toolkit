@@ -35,7 +35,26 @@ def report(d, title, text):
         w.deleteLater()
 
 
-def designer(d):
+def discover(d):
+    from .globe_prepare import discover_fields
+
+    opts = dict(source=d.source_key(), categories=d.chosen(), input=d.local.text(),
+                region=d.region.text(), member=d.member.text(), accept=d.terms.isChecked(),
+                geometry=d.geometry.currentIndex(), atlas=d.atlas.isChecked())
+    cache = d.cache()
+
+    def work(check, progress):
+        try:
+            return discover_fields(cache, opts, check, progress)
+        except (ValueError, OSError, RuntimeError):
+            check()
+            return {}
+
+    d.submit(d.t("Inspect fields", "فحص الحقول"), work,
+             d.deferred(lambda schema: designer(d, schema)))
+
+
+def designer(d, schema=None):
     t = d.t
     w = QDialog(d)
     w.setWindowTitle(t("Local conditions", "شروط التصفية المحلية"))
@@ -50,7 +69,18 @@ def designer(d):
     v.addWidget(tree)
     line = QHBoxLayout()
     v.addLayout(line)
-    field = QLineEdit()
+    choices = QComboBox()
+    choices.setEditable(True)
+    for name, kind in sorted((schema or {}).items()):
+        choices.addItem(name, kind)
+    choices.setCurrentIndex(-1)
+    field = choices.lineEdit()
+    hint = QLabel(t("Local or cached fields · manual entry available",
+                    "حقول محلية أو محفوظة · يمكن الكتابة يدويًا") if schema else
+                  t("Schema unavailable · enter field manually", "الحقول غير متاحة · اكتب اسم الحقل"))
+    v.addWidget(hint)
+    if schema:
+        choices.currentTextChanged.connect(lambda name: hint.setText(schema.get(name, "…")))
     field.setPlaceholderText(t("Attribute", "اسم الحقل"))
     op = QComboBox()
     op.addItems(
@@ -76,7 +106,7 @@ def designer(d):
     )
     value = QLineEdit()
     value.setPlaceholderText(t("a|b or YYYY-MM-DD", "أ|ب أو YYYY-MM-DD"))
-    for widget in (field, op, value):
+    for widget in (choices, op, value):
         line.addWidget(widget)
 
     def insert(parent, node):

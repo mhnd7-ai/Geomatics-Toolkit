@@ -199,7 +199,7 @@ def decode(raw):
     ]:
         if type(o[name]) != int or not lo <= o[name] <= hi:
             raise GeoError("Invalid limit")
-    if o["fallback"] not in ("none", "cache", "osm"):
+    if o["fallback"] not in ("none", "cache", "osm", "cache_osm"):
         raise GeoError("Invalid fallback")
     if any(type(o[n]) != int or o[n] < 1 for n in ("chunk", "memory_mb")):
         raise GeoError("Invalid budget")

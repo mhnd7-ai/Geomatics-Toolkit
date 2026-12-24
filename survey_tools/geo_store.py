@@ -57,6 +57,10 @@ def safe_url(url):
     return p.hostname
 
 
+class CacheMiss(GeoError):
+    """No validated entry exists for this offline request."""
+
+
 class NetworkError(GeoError):
     def __init__(self, message):
         super().__init__(message)
@@ -503,7 +507,7 @@ class Cache:
                 yield path, dict(item, cache="hit")
                 return
             if self.offline:
-                raise GeoError("Offline cache miss or corruption")
+                raise CacheMiss("Offline cache miss or corruption")
             circuit = self.root / (host + ".circuit")
             failures = 0
             if circuit.is_file() and not circuit.is_symlink():

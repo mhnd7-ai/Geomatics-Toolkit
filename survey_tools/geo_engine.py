@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from functools import partial
 
 from . import geo_catalog as cat
-from .geo_store import Cache, GeoError, NetworkError, filehash, validate_file
+from .geo_store import Cache, CacheMiss, GeoError, NetworkError, filehash, validate_file
 from .geo_budget import budget, snapshot
 from .geo_import import save, vector, quality, select_file, raster
 from .geo_spatial import spatial
@@ -189,6 +189,52 @@ def boundary(cache, folder, o, meta, context, check, progress, *, consume=None):
             del layer
 
 
+def fetch_osm(cache, folder, o, meta, context, check, progress, feedback):
+    """Retry only explicitly permitted routes before any output is written."""
+    from copy import copy
+
+    key = o.get("provider", "osm")
+    mode = o.get("fallback")
+    try:
+        osm(cache, folder, o, meta, context, check, progress)
+        return meta
+    except NetworkError as exc:
+        if any(folder.iterdir()) or mode not in ("cache", "osm", "cache_osm"):
+            raise
+        regional = key == "overpass" and bool(o.get("region")) and mode != "cache"
+        if mode == "osm" and not regional:
+            raise
+        error = exc.diagnostic
+    attempts = [dict(source=key, error=error)]
+    routes = ["cache"] if mode != "osm" else []
+    if regional:
+        routes.append("osm")
+    for route in routes:
+        check()
+        active = cache
+        if route == "cache":
+            active = copy(cache)
+            active.offline = True
+            active.refresh = False
+        actual = key if route == "cache" else "osm"
+        receipt = cat.PROVIDERS[actual].metadata(
+            operation="osm", settings=meta["settings"], processed=meta["processed"],
+            fallback=dict(requested=key, selected=route, error=error, attempts=attempts),
+        )
+        if "query_categories" in meta and route == "cache":
+            receipt["query_categories"] = meta["query_categories"]
+        feedback.pushWarning("Fallback / مصدر بديل: " + route)
+        try:
+            osm(active, folder, dict(o, provider=actual), receipt, context, check, progress)
+        except (CacheMiss, NetworkError) as exc:
+            if route != "cache" or not regional or any(folder.iterdir()):
+                raise
+            attempts.append(dict(source=route, error=str(exc)))
+            continue
+        attempts.append(dict(source=route, status="ok"))
+        return receipt
+
+
 def osm(cache, folder, o, meta, context, check, progress):
     cat.filters(o)
     if "bbox" in o:
@@ -206,12 +252,13 @@ def osm(cache, folder, o, meta, context, check, progress):
         meta.update(url=urls[0], catalog=receipt, coverage=o["region"])
         kind = "pbf"
     else:
-        if o.get("fallback") == "osm" and o.get("region") and "bbox" in o:
+        if o.get("fallback") in ("osm", "cache_osm") and o.get("region") and "bbox" in o:
             west, south, east, north = cat.bounds(o["bbox"])
             span = east - west if east > west else 360 + east - west
             if span > 0.2 or north - south > 0.2:
                 raise NetworkError("Area exceeds public query limit. Use selected regional extract")
-        urls = list(cat.queries(o))
+        query = dict(o, categories=o["_query_categories"]) if "_query_categories" in o else o
+        urls = list(cat.queries(query))
         meta.update(url=urls[0].partition("?")[0])
         kind = "osm"
     meta.update(
@@ -326,6 +373,7 @@ def run(
     areas=None,
     reference=None,
     store=None,
+    query_categories=None,
 ):
     from .automation import load_layer
 
@@ -420,38 +468,10 @@ def run(
             )
             write_objects(*collect([path], o, check), folder, o, meta, context, check)
         elif action == "osm":
-            try:
-                osm(cache, folder, o, meta, context, check, progress)
-            except NetworkError as exc:
-                chosen = o.get("fallback")
-                if (
-                    chosen not in ("cache", "osm")
-                    or (chosen == "osm" and (key != "overpass" or not o.get("region")))
-                    or any(folder.iterdir())
-                ):
-                    raise
-                if chosen == "cache":
-                    from copy import copy
-
-                    cache = copy(cache)
-                    cache.offline = True
-                    cache.refresh = False
-                actual = key if chosen == "cache" else "osm"
-                meta = cat.PROVIDERS[actual].metadata(
-                    operation=action,
-                    settings=o,
-                    fallback=dict(requested=key, selected=chosen, error=exc.diagnostic),
-                )
-                host.feedback.pushWarning("Fallback / مصدر بديل: " + chosen)
-                osm(
-                    cache,
-                    folder,
-                    dict(o, provider=actual),
-                    meta,
-                    context,
-                    check,
-                    progress,
-                )
+            if query_categories and key == "overpass":
+                o = dict(o, _query_categories=query_categories)
+                meta["query_categories"] = query_categories
+            meta = fetch_osm(cache, folder, o, meta, context, check, progress, host.feedback)
         elif action in PAIRS - {"spatial"}:
             from .geo_entities import integrate, compare
 

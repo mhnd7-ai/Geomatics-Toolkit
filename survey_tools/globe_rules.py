@@ -115,3 +115,23 @@ def partitions(rows, mode, categories=()):
         + sha256(json.dumps(k).encode()).hexdigest()[:20]: v
         for k, v in groups.items()
     }
+
+
+def remote_categories(categories, tree):
+    """Only prune exact, known tag values excluded by a necessary condition."""
+    from .geo_catalog import TAGS, EXTRA_TAGS
+
+    if not tree:
+        return categories
+    predicate(tree)
+
+    def possible(node, value):
+        if node[0] in ("AND", "OR"):
+            combine = all if node[0] == "AND" else any
+            return combine(possible(child, value) for child in node[1:])
+        if node[0] != "category" or node[1] not in ("=", "one of"):
+            return True
+        return predicate(node)({"category": value})
+
+    tags = TAGS | EXTRA_TAGS
+    return [k for k in categories if not tags[k][1] or possible(tree, tags[k][1])] or categories
