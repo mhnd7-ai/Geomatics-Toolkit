@@ -343,3 +343,77 @@ def search(d):
         )
 
     d.submit(d.t("Search loaded levels", "بحث في المستويات المحملة"), work, done)
+
+
+def country_report(d):
+    selected = d.country.currentData()
+    lines = [d.t("Catalog coverage, not live availability. Compare editions before use.",
+                 "تغطية الكتالوج فقط. راجع الإصدارات قبل الاستخدام.")]
+    for iso, data in sorted(d.countries.items()):
+        if selected and selected != iso:
+            continue
+        lines.append(f"\n{iso} · {data['name']}")
+        lines.append("Natural Earth ADM0 · " + ("✓" if data.get("ne") else "—"))
+        if data.get("cached_levels"):
+            lines.append(d.t("Cached files", "ملفات محفوظة") + " · " + ", ".join(data["cached_levels"]))
+        if not data.get("levels"):
+            lines.append("geoBoundaries · —")
+        for level, item in sorted(data.get("levels", {}).items()):
+            lines.append(f"{level} · {item['id']} · {item.get('year') or '—'} · "
+                         f"{item.get('count') or '—'}")
+        lines.extend("⚠ " + x for x in data.get("issues", []))
+        lines.extend(data.get("changes", []))
+    report(d, d.t("Coverage and ID changes", "التغطية وتغييرات الأكواد"), "\n".join(lines))
+
+
+def clear_search(d):
+    from .globe_index import clear
+
+    if d.confirm(d.t("Clear search index? Downloaded files will be kept.",
+                     "مسح فهرس البحث؟ ملفات الحدود هتفضل محفوظة.")):
+        cache = d.cache()
+        d.submit(d.t("Clear index", "مسح الفهرس"), lambda check, p: clear(cache, check),
+                 lambda _: d.catalog.clear())
+
+
+def cached_search(d):
+    from qgis.PyQt.QtWidgets import QInputDialog
+    from .globe_index import search as find, resolve
+
+    cache, query = d.cache(), d.filter.text()
+    title = d.t("Cached boundaries", "الحدود المحفوظة")
+
+    def show(entries):
+        r = entries[0]
+        d.parents = []
+        d.search.clear()
+        d.continent.setCurrentIndex(0)
+        d.subregion.setCurrentIndex(0)
+        d.scope.setCurrentIndex(0)
+        d.country_list()
+        d.country.setCurrentIndex(max(0, d.country.findData(r["iso"])))
+        d.provider.setCurrentIndex(("gb", "ne", "hdx").index(r["provider"]))
+        d.changed()
+        d.level.setCurrentIndex(d.level.findData(int(r["level"])))
+        d.filter.clear()
+        d.timer.stop()
+        d.received(entries)
+        d.highlight(entries)
+        d.crumb.setText(title + " · " + d.title(entries[0]))
+
+    def choose(hits):
+        if not hits:
+            d.message(d.t("No indexed match. Cache a catalog and its boundaries first.",
+                          "مفيش تطابق. احفظ الكتالوج والحدود الأول."))
+            return
+        labels = [
+            f"{n}. {name} · {iso} ADM{level} · {provider} · {ident}"
+            for n, (provider, iso, level, ident, name, _) in enumerate(hits[:100], 1)
+        ]
+        prompt = d.t("First 100. Refine your query.", "أول ١٠٠ نتيجة. حدّد بحثك.") if len(hits) > 100 else title
+        value, ok = QInputDialog.getItem(d, title, prompt, labels, 0, False)
+        if ok and not d.closed:
+            hit = hits[labels.index(value)]
+            d.submit(title, lambda check, p: resolve(cache, hit, check, p), show)
+
+    d.submit(title, lambda check, p: find(cache, query, check, p), d.deferred(choose))

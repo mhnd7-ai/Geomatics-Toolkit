@@ -139,6 +139,8 @@ def build(d):
     d.search = edit("Country, code or local name", "الدولة أو الكود أو الاسم المحلي")
     d.world = action("Load catalog", "تحميل الفهرس", d.load_world)
     line(d.search, d.world)
+    box.addWidget(action("Coverage and ID changes", "التغطية وتغييرات الأكواد",
+                         lambda: panels.country_report(d)))
     d.continent = combo([])
     d.subregion = combo([])
     d.scope = combo(t(["All", "Recent", "Favorites"], ["الكل", "الأخيرة", "المفضلة"]))
@@ -180,7 +182,10 @@ def build(d):
         action(
             "Search loaded levels", "بحث في المستويات المحملة", lambda: panels.search(d)
         ),
-        action("Clear index", "مسح الفهرس", lambda: d.catalog.clear()),
+        action("Search cache", "بحث في الكاش", lambda: panels.cached_search(d)),
+    )
+    line(
+        action("Clear search index", "مسح فهرس البحث", lambda: panels.clear_search(d)),
     )
     line(
         d.filter, action("Parent ↓", "تفرع ↓", d.parent_filter), action("↑", "↑", d.up)

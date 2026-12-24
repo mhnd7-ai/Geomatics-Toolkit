@@ -89,6 +89,7 @@ def archive(cache, url, check, progress, member=None):
 
 def contacts(cache, check, progress):
     countries = {}
+    entries = []
     errors = []
     try:
         entries, receipt = catalog(cache, check, progress)
@@ -138,6 +139,11 @@ def contacts(cache, check, progress):
         raise GeoError(
             "No catalog available. Check offline mode or import local polygons"
         )
+    from .globe_index import observe
+    try:
+        observe(cache, countries, entries, world, check)
+    except (OSError, json.JSONDecodeError):
+        errors.append("Catalog history unavailable / تعذر قراءة سجل التغييرات")
     return countries, world, errors
 
 
@@ -183,6 +189,7 @@ def regions(cache, check, progress, iso, level, provider, parent=None, local=Non
                     parent,
                 )
                 for r in result:
+                    r["_source_hash"] = info["receipt"]["sha256"]
                     r.update(
                         {
                             k: info[k]

@@ -1106,6 +1106,10 @@ class DialogTests(unittest.TestCase):
         d.submit("closed",lambda *_:1,lambda _:None)
         self.assertIsNone(d.job)
 
+    def test_country_and_cached_names(self):
+        import runpy
+        runpy.run_path(str(ROOT / "qa/phase4e2/verify.py"))["verify"](self.directory)
+
     def test_edition_and_parent_review(self):
         import runpy
         runpy.run_path(str(ROOT / "qa/phase4e1/verify.py"))["verify"](self.directory)

@@ -578,7 +578,8 @@ class Dialog(QDialog):
         matches = rank(self.search.text(), [v[2] for v in candidates], True)
         for i in matches:
             name, iso, _ = candidates[i]
-            self.country.addItem(name + " · " + iso, iso)
+            flag = "⚠ " if self.countries[iso].get("issues") else ""
+            self.country.addItem(flag + name + " · " + iso, iso)
             v = self.countries[iso]
             self.country.setItemData(
                 self.country.count() - 1,
@@ -587,6 +588,8 @@ class Dialog(QDialog):
                         v.get("region") or "—",
                         "geoBoundaries: " + ", ".join(v.get("levels", {})),
                         "Natural Earth: " + str(v.get("ne", "—"))[:12],
+                        *v.get("issues", []),
+                        *v.get("changes", [])[-3:],
                     ]
                 ),
                 Qt.ToolTipRole,
