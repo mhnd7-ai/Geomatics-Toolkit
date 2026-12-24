@@ -36,14 +36,18 @@ jobs:
           path: evidence/
   windows:
     runs-on: windows-latest
-    timeout-minutes: 16
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/qgis.msi
+          key: qgis-win-34416-6d1dc453
       - name: Install verified QGIS 3.44.16 on ephemeral runner
         shell: pwsh
         run: |
           $msi = "$env:RUNNER_TEMP\qgis.msi"
-          curl.exe -fSL --retry 1 --max-time 360 https://download.qgis.org/downloads/QGIS-OSGeo4W-3.44.16-1.msi -o $msi
+          if (!(Test-Path $msi)) { curl.exe -fSL --retry 1 --max-time 360 https://download.qgis.org/downloads/QGIS-OSGeo4W-3.44.16-1.msi -o $msi }
           if ((Get-FileHash $msi).Hash -ne '6d1dc453ab537b2bba53194e6d240d9aa56e04d4a08b6194aebc2c0176562621') { throw "MSI verification failed" }
           $result = Start-Process msiexec.exe -ArgumentList "/i `"$msi`" /qn /norestart" -Wait -PassThru
           if ($result.ExitCode -notin 0,3010) { throw "MSI exit $($result.ExitCode)" }
@@ -74,12 +78,26 @@ jobs:
         run: |
           $exe = Get-ChildItem "$env:ProgramFiles\QGIS 3.44*\bin\qgis*.exe" | Where-Object Name -in 'qgis-bin.exe','qgis-ltr-bin.exe' | Select-Object -First 1
           if (!$exe) { throw "Missing QGIS launcher" }
+          choco install poppler -y --no-progress
+          if ($LASTEXITCODE) { throw "Poppler installation failed" }
+          $bin = (Get-ChildItem "$env:ChocolateyInstall/lib/poppler" -Filter pdfinfo.exe -Recurse | Select-Object -First 1).DirectoryName
+          if (!$bin) { $bin = (Get-Command pdfinfo.exe).Source | Split-Path }
+          $env:PATH = "$env:PATH;$bin"
+          pdfinfo.exe -v
+          pdftoppm.exe -v
           $env:QA_ROOT = $PWD.Path
+          $env:QA_WINDOWS_TEMP = (New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/qa-$([guid]::NewGuid().ToString('N').Substring(0,8))").FullName
           $env:QA_EVIDENCE = "$env:RUNNER_TEMP\host"
           $env:QA_PLUGIN = "$env:QA_EVIDENCE\profiles\default\python\plugins\survey_tools"
           Expand-Archive dist/survey_tools-1.10.1.zip (Split-Path $env:QA_PLUGIN)
           $p = Start-Process $exe.FullName -ArgumentList "--nologo --noversioncheck --profiles-path $env:QA_EVIDENCE --code $env:QA_ROOT/tests/qgis_desktop.py" -PassThru -Wait
-          $log = Get-Content "$env:QA_EVIDENCE/desktop.txt"
+          $log = Get-Content "$env:QA_EVIDENCE/desktop.txt" -Encoding utf8
           $log
+          if (Test-Path "$env:QA_WINDOWS_TEMP/deferred.txt") {
+            Write-Host "Directories requiring post-exit cleanup:" (Get-Content "$env:QA_WINDOWS_TEMP/deferred.txt").Count
+          }
+          Remove-Item -LiteralPath $env:QA_WINDOWS_TEMP -Recurse -Force -ErrorAction Stop
+          if (Test-Path -LiteralPath $env:QA_WINDOWS_TEMP) { throw "Residual test data" }
+          Write-Host "Windows test workspace removed after Desktop exit"
           if ($p.ExitCode -ne 0) { throw "Desktop exit $($p.ExitCode)" }
           if ($log -notcontains 'Unloaded plugin. PASSED') { throw "Incomplete Desktop verification" }

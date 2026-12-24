@@ -3,7 +3,7 @@
 import csv
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from desktop_workspace import desktop_directory
 from zipfile import ZipFile
 
 import processing
@@ -17,7 +17,7 @@ def rows(path):
 
 def verify(root, log):
     project = QgsProject.instance()
-    with TemporaryDirectory() as tmp:
+    with desktop_directory() as tmp:
         unpack = Path(tmp) / "download"
         with ZipFile(root / "dist/Geomatics-Windows-QA-1.7.1.zip") as kit:
             kit.extractall(unpack)
@@ -137,7 +137,7 @@ def verify_3d(root, log):
             if p.is_file()
         }
 
-    with TemporaryDirectory() as tmp:
+    with desktop_directory() as tmp:
         home = Path(tmp) / "download"
         with ZipFile(root / "dist/Geomatics-QGIS-Phase3D-Testing-Kit.zip") as z:
             assert (
@@ -227,7 +227,7 @@ def verify_181(root,log):
     from qgis.core import QgsProcessingContext,QgsProcessingFeedback
     from survey_tools.batch import run_batch
     options=dict(registry=Host(QgsProcessingContext(),QgsProcessingFeedback()).registry(),crs_check=crs_check)
-    with TemporaryDirectory() as tmp:
+    with desktop_directory() as tmp:
         with ZipFile(root/"dist/Geomatics-QGIS-v1.8.1-Final-Testing-Kit.zip") as z:
             z.extractall(Path(tmp)/"download")
         moved=(Path(tmp)/"download").rename(Path(tmp)/"نقل 181")

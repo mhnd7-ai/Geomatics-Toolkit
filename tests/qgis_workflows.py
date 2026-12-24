@@ -5,7 +5,6 @@ import json
 import subprocess
 import struct
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -23,7 +22,7 @@ from qgis.gui import QgsMapCanvas, QgsMapLayerComboBox, QgsFileWidget
 from qgis.PyQt.QtWidgets import QMainWindow, QLineEdit, QPlainTextEdit, QTableWidget
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), "/usr/share/qgis/python/plugins"]
+sys.path[:0] = [str(ROOT / "tests"), str(ROOT), "/usr/share/qgis/python/plugins"]
 
 from processing.core.Processing import Processing
 from survey_tools.field_tools import compare_at_point
@@ -75,9 +74,11 @@ class DialogTests(unittest.TestCase):
         self.iface = Interface()
         self.dialog = SurveyDialog(self.iface)
         self.dialog.language.setCurrentIndex(1)
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        self.directory = Path(tmp.name)
+        from desktop_workspace import desktop_directory
+        from contextlib import ExitStack
+        stack = ExitStack()
+        self.addCleanup(stack.close)
+        self.directory = Path(stack.enter_context(desktop_directory()))
         with patch("survey_tools.plugin.QFileDialog.getOpenFileName",
                    return_value=(str(ROOT / "examples/plugin_points.csv"), "")), \
              patch.object(self.dialog, "choose_crs", return_value=self.crs):
@@ -86,11 +87,17 @@ class DialogTests(unittest.TestCase):
         self.dialog.layer.setLayer(self.layer)
 
     def tearDown(self):
+        self.iface.canvas.stopRendering()
         self.iface.canvas.setLayers([])
         self.project.removeAllMapLayers()
         self.dialog.deleteLater()
         self.iface.canvas.deleteLater()
         self.iface.window.deleteLater()
+        if os.name == 'nt':
+            import gc
+            from qgis.PyQt.QtCore import QEvent
+            QApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+            gc.collect()
 
     def test_clean_policy(self):
         from survey_tools.quality import review

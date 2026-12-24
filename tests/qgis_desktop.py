@@ -15,7 +15,8 @@ def probe():
     root = Path(os.environ["QA_ROOT"])
     evidence = Path(os.environ["QA_EVIDENCE"])
     sys.path.append(str(root))
-    with (evidence / "desktop.txt").open("w") as log:
+    sys.path.append(str(root / "tests"))
+    with (evidence / "desktop.txt").open("w", encoding="utf-8") as log:
         try:
             utils.updateAvailablePlugins()
             assert utils.loadPlugin("survey_tools") and utils.startPlugin("survey_tools")
