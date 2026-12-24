@@ -30,7 +30,7 @@ def verify(root):
         ids = []
         for offline in (False, True):
             cache.offline = offline
-            dest = root / (region + str(offline))
+            dest = root / (slug + str(offline))
             result = run(host, "osm", dest, options, lambda: None, store=cache)
             meta = json.loads((dest / "metadata.json").read_bytes())
             receipt = meta["receipts"][0]
