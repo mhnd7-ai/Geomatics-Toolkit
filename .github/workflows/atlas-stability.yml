@@ -2,7 +2,7 @@ name: Atlas Desktop stability
 on:
   push:
     branches: [feat/phase4b-interactive-global-atlas-generator]
-    paths: ['qa/phase4b2/desktop.sh', '.github/workflows/atlas-stability.yml']
+    paths: ['qa/phase4b2/**', 'dist/survey_tools-1.10.1.zip', '.github/workflows/atlas-stability.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,7 +35,6 @@ jobs:
           name: desktop-${{ matrix.version }}-${{ matrix.shard }}
           path: evidence/
   windows:
-    if: github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
     timeout-minutes: 16
     steps:
@@ -48,7 +47,29 @@ jobs:
           if ((Get-FileHash $msi).Hash -ne '6d1dc453ab537b2bba53194e6d240d9aa56e04d4a08b6194aebc2c0176562621') { throw "MSI verification failed" }
           $result = Start-Process msiexec.exe -ArgumentList "/i `"$msi`" /qn /norestart" -Wait -PassThru
           if ($result.ExitCode -notin 0,3010) { throw "MSI exit $($result.ExitCode)" }
+      - name: Independent Windows shutdown sessions
+        shell: pwsh
+        run: |
+          Get-FileHash dist/survey_tools-1.10.1.zip
+          $exe = Get-ChildItem "$env:ProgramFiles\QGIS 3.44*\bin\qgis*.exe" | Where-Object Name -in 'qgis-bin.exe','qgis-ltr-bin.exe' | Select-Object -First 1
+          if (!$exe) { throw "Missing QGIS launcher" }
+          $env:ATLAS_PROBE = "$PWD/qa/phase4b2/atlas_windows.py"
+          $env:VERSION = "1.10.1"
+          $failed = 0
+          foreach ($mode in 0,1,2,3,5) {
+            $env:MODE = "$mode"
+            $root = "$env:RUNNER_TEMP/atlas-$mode"
+            $env:C_LOG = "$root/probe.txt"
+            Expand-Archive dist/survey_tools-1.10.1.zip "$root/profiles/default/python/plugins"
+            $p = Start-Process $exe.FullName -ArgumentList "--nologo --noversioncheck --profiles-path $root --code $PWD/qa/phase4b2/ready.py" -PassThru
+            if (!$p.WaitForExit(65000)) { $p.Kill(); $failed++; Write-Host "Timeout $mode"; continue }
+            $log = Get-Content $env:C_LOG -ErrorAction SilentlyContinue
+            Write-Host "C_RESULT $mode $($p.ExitCode) $($log -match 'unloaded [0-9]')"
+            if ($p.ExitCode -ne 0 -or !($log -match 'unloaded [0-9]')) { $failed++; $log | Select-Object -Last 20 }
+          }
+          if ($failed) { throw "$failed Windows sessions failed" }
       - name: Exercise packaged Desktop
+        if: always()
         shell: pwsh
         run: |
           $exe = Get-ChildItem "$env:ProgramFiles\QGIS 3.44*\bin\qgis*.exe" | Where-Object Name -in 'qgis-bin.exe','qgis-ltr-bin.exe' | Select-Object -First 1
@@ -58,7 +79,7 @@ jobs:
           $env:QA_PLUGIN = "$env:QA_EVIDENCE\profiles\default\python\plugins\survey_tools"
           Expand-Archive dist/survey_tools-1.10.1.zip (Split-Path $env:QA_PLUGIN)
           $p = Start-Process $exe.FullName -ArgumentList "--nologo --noversioncheck --profiles-path $env:QA_EVIDENCE --code $env:QA_ROOT/tests/qgis_desktop.py" -PassThru -Wait
-          if ($p.ExitCode -ne 0) { throw "Desktop exit $($p.ExitCode)" }
           $log = Get-Content "$env:QA_EVIDENCE/desktop.txt"
           $log
+          if ($p.ExitCode -ne 0) { throw "Desktop exit $($p.ExitCode)" }
           if ($log -notcontains 'Unloaded plugin. PASSED') { throw "Incomplete Desktop verification" }
