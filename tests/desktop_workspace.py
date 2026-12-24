@@ -11,6 +11,13 @@ def desktop_directory():
     try:
         yield tmp.name
     finally:
+        if os.name == "nt":
+            # Run after unittest's per-widget cleanups, before removing datasets.
+            import gc
+            from qgis.PyQt.QtCore import QEvent
+            from qgis.PyQt.QtWidgets import QApplication
+            QApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+            gc.collect()
         try:
             tmp.cleanup()
         except PermissionError as exc:

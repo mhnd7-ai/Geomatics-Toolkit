@@ -95,7 +95,7 @@ jobs:
           $log
           if (Test-Path "$env:QA_WINDOWS_TEMP/deferred.txt") {
             Write-Host "Directories requiring post-exit cleanup:" (Get-Content "$env:QA_WINDOWS_TEMP/deferred.txt").Count
-          }
+          } else { Write-Host "No deferred test directories" }
           Remove-Item -LiteralPath $env:QA_WINDOWS_TEMP -Recurse -Force -ErrorAction Stop
           if (Test-Path -LiteralPath $env:QA_WINDOWS_TEMP) { throw "Residual test data" }
           Write-Host "Windows test workspace removed after Desktop exit"
