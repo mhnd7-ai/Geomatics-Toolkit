@@ -7,8 +7,14 @@ from survey_tools.repeat_survey import compare_points, write_report
 
 def compare_surveys(reference, observed, report, horizontal, vertical):
     rows = list(compare_points(reference, observed, horizontal, vertical))
-    with Path(report).open("x", encoding="utf-8", newline="") as output:
-        write_report(output, rows)
+    path = Path(report)
+    output = path.open("x", encoding="utf-8", newline="")
+    try:
+        with output:
+            write_report(output, rows)
+    except BaseException:
+        path.unlink(missing_ok=True)
+        raise
 
 
 if __name__ == "__main__":
