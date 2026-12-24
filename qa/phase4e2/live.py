@@ -1,5 +1,4 @@
 """Verify multilingual administrative search against downloaded Natural Earth data."""
-import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -71,7 +70,7 @@ def verify(tmp):
 
 if __name__ == "__main__":
     QgsApplication.setPrefixPath("/usr", True)
-    app = QgsApplication(sys.argv[:1], True)
+    app = QgsApplication([], True)
     app.initQgis()
     try:
         with TemporaryDirectory() as tmp:
