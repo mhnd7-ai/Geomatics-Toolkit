@@ -24,7 +24,8 @@ def objects(path, o, check):
             "other_relations",
         )
         config.write_text(
-            "[general]\nclosed_ways_are_polygons=building,amenity,leisure,natural,tourism,landuse,public_transport=platform,area=yes\ntags_format=json\n"
+            ("[general]\n" if int(gdal.VersionInfo()) >= 3100000 else "")
+            + "closed_ways_are_polygons=building,amenity,leisure,natural,tourism,landuse,public_transport=platform,area=yes\ntags_format=json\n"
             + "".join(f"[{name}]\nosm_id=yes\nall_tags=yes\n" for name in layers),
             encoding="ascii",
         )

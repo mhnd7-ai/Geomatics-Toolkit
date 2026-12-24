@@ -56,7 +56,8 @@ if __name__ == "__main__":
     QgsApplication.setPrefixPath("/usr", True)
     app = QgsApplication([], False)
     app.initQgis()
-    print(Qgis.QGIS_VERSION)
+    from osgeo import gdal
+    print(Qgis.QGIS_VERSION, gdal.VersionInfo())
     try:
         with TemporaryDirectory() as tmp:
             verify(Path(tmp))

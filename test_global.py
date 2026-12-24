@@ -139,6 +139,8 @@ s.transfer(c.NE,p,check,lambda *x:os._exit(23),limit=32,opener=o)
 
     def test_overpass_gateway(self):
         url = next(c.queries(dict(categories=["schools"], bbox=[1, 1, 1.01, 1.01])))
+        self.assertIn("out+body+asc", url)
+
         def fetch(*items, retries=2):
             self.opener.reset_mock()
             self.opener.open.side_effect = list(items)

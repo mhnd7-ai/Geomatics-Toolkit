@@ -351,7 +351,7 @@ def queries(o):
             continue
         terms = "".join(f"nwr{t}({s},{left},{n},{right});" for t in selectors)
         query = (
-            f"[out:xml][timeout:25][maxsize:33554432];({terms});(._;>>;);out body qt;"
+            f"[out:xml][timeout:25][maxsize:33554432];({terms});(._;>>;);out body asc;"
         )
         yield endpoint + "?" + urlencode({"data": query})
 
