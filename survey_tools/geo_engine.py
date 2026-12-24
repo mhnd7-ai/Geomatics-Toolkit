@@ -204,6 +204,11 @@ def osm(cache, folder, o, meta, context, check, progress):
         meta.update(url=urls[0], catalog=receipt, coverage=o["region"])
         kind = "pbf"
     else:
+        if o.get("fallback") == "osm" and o.get("region") and "bbox" in o:
+            west, south, east, north = cat.bounds(o["bbox"])
+            span = east - west if east > west else 360 + east - west
+            if span > 0.2 or north - south > 0.2:
+                raise NetworkError("Area exceeds public query limit. Use selected regional extract")
         urls = list(cat.queries(o))
         meta.update(url=urls[0].partition("?")[0])
         kind = "osm"

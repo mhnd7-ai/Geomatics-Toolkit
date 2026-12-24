@@ -137,6 +137,34 @@ s.transfer(c.NE,p,check,lambda *x:os._exit(23),limit=32,opener=o)
             2,
         )
 
+    def test_overpass_gateway(self):
+        url = next(c.queries(dict(categories=["schools"], bbox=[1, 1, 1.01, 1.01])))
+        def fetch(*items, retries=2):
+            self.opener.reset_mock()
+            self.opener.open.side_effect = list(items)
+            return s.transfer(url, self.p, check, lambda *a: None,
+                              limit=1024, retries=retries, opener=self.opener)
+
+        def error(code=502, headers=None):
+            return HTTPError(url, code, "", headers or {}, None)
+
+        with patch.object(s, "wait") as pause:
+            for code, headers, retries in [(429, {}, 2), (502, {"Retry-After": "60"}, 2), (502, {}, 0)]:
+                with self.assertRaises(s.NetworkError):
+                    fetch(error(code, headers), retries=retries)
+                self.assertEqual(self.opener.open.call_count, 1)
+            with self.assertRaises(s.NetworkError):
+                fetch(error(), error())
+            self.assertEqual(self.opener.open.call_count, 2)
+            result = fetch(error(), response())
+            self.assertEqual(result["recovered_http"], 502)
+            first, second = [call.args[0] for call in self.opener.open.call_args_list]
+            self.assertEqual(first.get_method(), "GET")
+            self.assertEqual(second.get_method(), "POST")
+            self.assertEqual(second.full_url, c.OVER)
+            self.assertEqual(second.data.decode(), url.partition("?")[2])
+            self.assertGreaterEqual(pause.call_args.args[0], 5)
+
     def test_breaker(self):
         cache = s.Cache(self.root)
         with (

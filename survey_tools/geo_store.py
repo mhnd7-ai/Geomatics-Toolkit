@@ -137,6 +137,9 @@ def transfer(
     host = safe_url(url)
     opener = opener or build_opener(Redirect(), Transport(read), *proxy_handlers(host))
     partial = Partial(path)
+    endpoint, _, form = url.partition("?")
+    public_query = endpoint == "https://overpass-api.de/api/interpreter" and form.startswith("data=")
+    post = False
     for attempt in range(retries + 1):
         check()
         state = partial.restore(url, limit, check)
@@ -147,9 +150,11 @@ def transfer(
             headers.update({"Range": f"bytes={offset}-", "If-Range": etag})
         pause = 2**attempt + secrets.randbelow(500) / 1000
         try:
-            with opener.open(
-                Request(url, headers=headers), timeout=connect
-            ) as response:
+            request = (
+                Request(endpoint, data=form.encode("ascii"), headers=headers)
+                if post else Request(url, headers=headers)
+            )
+            with opener.open(request, timeout=connect) as response:
                 h = response.headers
                 if response.status == 206:
                     match = re.fullmatch(
@@ -233,6 +238,7 @@ def transfer(
                     raise ConnectionError("Incomplete transfer")
                 partial.record.unlink(missing_ok=True)
                 return dict(
+                    **({'recovered_http': 502, 'method': 'POST'} if post else {}),
                     resumed_from=offset,
                     attempts=attempt + 1,
                     bytes=count,
@@ -242,6 +248,13 @@ def transfer(
                 )
         except HTTPError as exc:
             exc.close()
+            # A gateway may reject the encoded query string. Retry the same
+            # read-only query once as form data, preserving cache identity.
+            if (public_query and exc.code == 502 and not attempt and retries
+                    and not offset and "Retry-After" not in exc.headers):
+                wait(max(5, pause), check)
+                post = True
+                continue
             if exc.code == 416 and offset and attempt < retries:
                 partial.clear()
                 continue
