@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feat/phase4b-interactive-global-atlas-generator]
-    paths: ['qa/phase4e2/live.py', '.github/workflows/atlas-index.yml']
+    paths: ['survey_tools/globe_index.py', 'qa/phase4e2/live.py', '.github/workflows/atlas-index.yml']
 permissions:
   contents: read
 jobs:

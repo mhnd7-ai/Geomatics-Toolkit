@@ -128,39 +128,62 @@ def sources(cache, check):
     return found
 
 
+def features(path, check):
+    """Avoid the QGIS OGR connection pool holding locks on disposable cache files."""
+    from osgeo import gdal, ogr, osr
+    from .geo_import import FORMATS
+
+    ds = gdal.OpenEx(str(path), gdal.OF_VECTOR, allowed_drivers=FORMATS[path.suffix.lower()])
+    if not ds or ds.GetLayerCount() != 1:
+        raise GeoError("Expected one boundary layer")
+    layer = ds.GetLayer(0)
+    crs = layer.GetSpatialRef()
+    expected = osr.SpatialReference()
+    expected.ImportFromEPSG(4326)
+    if crs:
+        expected.SetAxisMappingStrategy(crs.GetAxisMappingStrategy())
+    if (not crs or not crs.IsSame(expected)
+            or ogr.GT_Flatten(layer.GetGeomType()) not in (ogr.wkbPolygon, ogr.wkbMultiPolygon)):
+        raise GeoError("Unexpected boundary layer")
+    try:
+        for feature in layer:
+            check()
+            values = {k.lower(): str(v) for k, v in feature.items().items()
+                      if v is not None and str(v).strip()}
+            yield feature, values
+    finally:
+        feature = layer = ds = None
+
+
+def labels(v, provider, iso, level):
+    country = iso or v.get("adm0_a3")
+    if provider == "gb":
+        ident, title = v.get("shapeid"), v.get("shapename")
+    elif provider == "hdx":
+        ident, title = v.get(f"adm{level}_pcode"), v.get(f"adm{level}_name")
+    elif level:
+        ident, title = v.get("adm1_code"), v.get("name")
+    else:
+        ident, title = v.get("ne_id", country), v.get("admin")
+    aliases = [value for k, value in v.items()
+               if k.startswith(("name", "shape", f"adm{level}_name"))
+               or k in ("iso_a2", "iso_a3", "abbrev", "formal_en", "gn_name",
+                        f"adm{level-1}_pcode")]
+    return country, ident, title or ident, aliases
+
+
 def names(path, provider, iso, level, member, check):
-    from .geo_import import select_file, vector
-    from .globe_data import fields
+    from .geo_import import select_file
 
     with TemporaryDirectory() as tmp:
         if member:
             path = select_file(path, Path(tmp), dict(archive=True, member=member), check)
-        layer = vector(path, {}, check)
-        try:
-            if layer.geometryType() != 2 or layer.crs().authid() != "EPSG:4326":
-                raise GeoError("Unexpected boundary layer")
-            for feature in layer.getFeatures():
-                check()
-                v = fields(feature)
-                country = iso or v.get("adm0_a3")
-                if provider == "gb":
-                    ident, title = v.get("shapeid"), v.get("shapename")
-                elif provider == "hdx":
-                    ident, title = v.get(f"adm{level}_pcode"), v.get(f"adm{level}_name")
-                elif level:
-                    ident, title = v.get("adm1_code"), v.get("name")
-                else:
-                    ident, title = v.get("ne_id", country), v.get("admin")
-                if not country or not ident:
-                    continue
-                words = {fold(ident), fold(country), fold(title or ident)}
-                words.update(fold(value) for k, value in v.items()
-                             if k.startswith(("name", "shape", f"adm{level}_name"))
-                             or k in ("iso_a2", "iso_a3", "abbrev", "formal_en", "gn_name",
-                                      f"adm{level-1}_pcode"))
-                yield country, ident, title or ident, " " + " ".join(sorted(words)) + " "
-        finally:
-            del layer
+        for _, v in features(path, check):
+            country, ident, title, aliases = labels(v, provider, iso, level)
+            if not country or not ident:
+                continue
+            words = {fold(a) for a in [ident, country, title, *aliases]}
+            yield country, ident, title, " " + " ".join(sorted(words)) + " "
 
 
 def index_path(cache):
@@ -221,35 +244,44 @@ def search(cache, query, check, progress):
 
 
 def resolve(cache, hit, check, progress):
-    from .globe_data import contacts, rows
+    from qgis.core import QgsGeometry
+    from .globe_data import record
     from .geo_engine import boundary
     from .geo_catalog import validate
 
     provider, iso, level, ident, title, digest = hit
     local = copy(cache)
     local.offline, local.refresh = True, False
-    if provider == "ne" and level == 0:
-        entries = contacts(local, check, progress)[1]
-    else:
-        if provider not in ("gb", "ne", "hdx"):
-            raise GeoError("Unsupported index source")
-        options = dict(provider=provider, iso=iso, level=level, id=ident)
-        validate(options)
-        info = PROVIDERS[provider].metadata()
+    if provider not in ("gb", "ne", "hdx"):
+        raise GeoError("Unsupported index source")
+    options = dict(provider=provider, iso=iso, level=level, id=ident)
+    validate(options)
+    info = PROVIDERS[provider].metadata()
 
-        def read(layer, select):
-            if info["receipt"]["sha256"] != digest:
-                raise GeoError("Source changed. Search again / أعد البحث")
-            selected = rows(layer, provider, iso, level, info["version"] or digest,
-                            info["url"], check, select=select)
-            for item in selected:
-                item["_source_hash"] = digest
-                item.update({k: info[k] for k in ("license", "attribution", "published", "retrieved")})
-            return selected
+    def read(path):
+        if info["receipt"]["sha256"] != digest:
+            raise GeoError("Source changed. Search again / أعد البحث")
+        matches = []
+        for feature, v in features(path, check):
+            country, code, name, aliases = labels(v, provider, "" if provider == "ne" else iso, level)
+            if country != iso or code != ident:
+                continue
+            shape = feature.GetGeometryRef()
+            g = QgsGeometry()
+            if shape is not None:
+                g.fromWkb(bytes(shape.ExportToWkb()))
+            if g.isNull():
+                raise GeoError("Missing boundary geometry")
+            if not (provider == "ne" and level == 0) and not g.isMultipart():
+                if not g.convertToMultiType():
+                    raise GeoError("Cannot normalize boundary geometry")
+            matches.append(record(
+                g, provider, iso, level, info["version"] or digest, ident, name, aliases,
+                ar=v.get("name_ar"), url=info["url"], _source_hash=digest,
+                **{k: info[k] for k in ("license", "attribution", "published", "retrieved")}
+            ))
+        if len(matches) != 1 or matches[0]["name"] != title:
+            raise GeoError("Index changed or ambiguous. Search again / أعد البحث")
+        return matches
 
-        entries = boundary(local, None, options, info, None, check, progress, consume=read)
-    matches = [r for r in entries if r["iso"] == iso and r["id"] == ident
-               and r.get("_source_hash", r["version"]) == digest and r["name"] == title]
-    if len(matches) != 1:
-        raise GeoError("Index changed or ambiguous. Search again / أعد البحث")
-    return matches
+    return boundary(local, None, options, info, None, check, progress, consume=read)

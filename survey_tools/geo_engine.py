@@ -163,6 +163,8 @@ def boundary(cache, folder, o, meta, context, check, progress, *, consume=None):
     ):
         meta.update(receipt=receipt, retrieved=receipt["retrieved"])
         path = select_file(path, Path(tmp), o, check)
+        if consume is not None:
+            return consume(path)
         layer = vector(path, o, check)
         try:
             if (
@@ -170,9 +172,6 @@ def boundary(cache, folder, o, meta, context, check, progress, *, consume=None):
                 or layer.crs().authid() != "EPSG:4326"
             ):
                 raise GeoError("Unexpected boundary geometry or CRS")
-            if consume is not None:
-                # Resolve a cached name while the verified dataset is still open.
-                return consume(layer, selector(o, level))
             stats = save(
                 layer,
                 folder,
