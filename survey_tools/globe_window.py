@@ -926,7 +926,10 @@ class Dialog(QDialog):
     def by_extent(self):
         b = self.map.canvas.extent()
         if self.map.canvas.mapSettings().destinationCrs() == crs(4326):
-            b = b.intersect(QgsRectangle(-180, -90, 180, 90))
+            if b.width() >= 360:
+                b = b.intersect(QgsRectangle(-180, -90, 180, 90))
+                if not b.isEmpty():
+                    b = QgsRectangle(-180, b.yMinimum(), 180, b.yMaximum())
         self.map.pick(QgsGeometry.fromRect(b))
 
     def coordinates(self):

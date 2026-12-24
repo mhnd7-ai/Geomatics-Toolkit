@@ -28,6 +28,8 @@ from qgis.gui import QgsMapCanvas, QgsMapTool, QgsMapToolPan, QgsRubberBand
 from .geo_import import crs
 from .globe_data import geom
 from .globe import key
+from .geo_store import GeoError
+from .globe_wrap import capture, longitude, compact_extent
 
 
 def button(title, fn):
@@ -185,6 +187,8 @@ class Preview(QWidget):
         self.hover = QgsRubberBand(self.canvas)
         self.hover.setColor(QColor(10, 210, 140, 90))
         self.hover.setWidth(2)
+        self.wrapping = False
+        self.canvas.extentsChanged.connect(self.wrap_center)
         self.canvas.xyCoordinates.connect(self.pointed)
         self.canvas.scaleChanged.connect(lambda _: self.position())
         self.reset()
@@ -197,43 +201,29 @@ class Preview(QWidget):
             src, dst, self.canvas.mapSettings().transformContext()
         )
 
+    def wrap_center(self):
+        if (self.suspended or self.wrapping or self.capture.path
+                or self.canvas.mapSettings().destinationCrs().authid() != "EPSG:4326"):
+            return
+        center = self.canvas.center()
+        if abs(center.x()) > 180:
+            self.wrapping = True
+            try:
+                self.canvas.setCenter(QgsPointXY(longitude(center.x()), center.y()))
+            finally:
+                self.wrapping = False
+
     def pick(self, g, extend=False):
         if self.suspended:
             return
         try:
-            ref = self.canvas.mapSettings().destinationCrs().authid()
-            if ref != "EPSG:4326":
-                if ref == "EPSG:3832" and g.type() == 2:
-                    meridian = self.transform().transform(QgsPointXY(180, 0)).x()
-                    b = g.boundingBox()
-                    pieces = []
-                    for lo, hi, offset in (
-                        (b.xMinimum(), min(b.xMaximum(), meridian), -0.000001),
-                        (max(b.xMinimum(), meridian), b.xMaximum(), 0.000001),
-                    ):
-                        if hi <= lo:
-                            continue
-                        part = g.clipped(
-                            QgsRectangle(lo, b.yMinimum(), hi, b.yMaximum())
-                        )
-                        if not part.isEmpty():
-                            part.translate(offset, 0)
-                            part.transform(self.transform(True))
-                            pieces.append(part)
-                    g = QgsGeometry.unaryUnion(pieces)
-                else:
-                    g.transform(self.transform(True))
-                if g.type() == 2 and any(
-                    abs(a.x() - b.x()) > 180
-                    for part in g.asGeometryCollection()
-                    for ring in part.asPolygon()
-                    for a, b in zip(ring, ring[1:])
-                ):
-                    self.error()
-                    return
-            self.receive(g, extend)
-        except QgsCsException:
+            code = self.canvas.mapSettings().destinationCrs().postgisSrid()
+            result = capture(g, code, self.transform(True))
+        except (GeoError, QgsCsException, ValueError, OverflowError):
             self.error()
+            return
+        self.wrap_center()
+        self.receive(result, extend)
 
     def pointed(self, p):
         self.position(p)
@@ -257,7 +247,10 @@ class Preview(QWidget):
                     return
 
     def reset(self):
+        changed = self.canvas.mapSettings().destinationCrs() != crs(4326)
         self.canvas.setDestinationCrs(crs(4326))
+        if changed:
+            self.paint_layers()
         self.capture.clear()
         self.canvas.setExtent(QgsRectangle(-180, -90, 180, 90))
         self.canvas.refresh()
@@ -268,6 +261,8 @@ class Preview(QWidget):
         self.canvas.setMapTool(self.capture if index else self.pan)
 
     def position(self, p=None):
+        if p is not None and self.canvas.mapSettings().destinationCrs() == crs(4326):
+            p = QgsPointXY(longitude(p.x()), p.y())
         self.info.setText(
             f"{self.canvas.mapSettings().destinationCrs().authid()}    1:{self.canvas.scale():,.0f}   "
             + (f"{p.x():.4f}, {p.y():.4f}" if p else "")
@@ -290,8 +285,13 @@ class Preview(QWidget):
                 shapes = [geom(r, preview=True) for r in self.selected or self.records]
                 if all(abs(p.x()) > 90 for g in shapes for p in g.vertices()):
                     code = 3832
+                elif code == 4326:
+                    rect = compact_extent(shapes, rect)
             self.capture.clear()
+            changed = self.canvas.mapSettings().destinationCrs() != crs(code)
             self.canvas.setDestinationCrs(crs(code))
+            if changed:
+                self.paint_layers()
             if code != 4326:
                 projected = QgsRectangle()
                 projected.setNull()
@@ -361,6 +361,13 @@ class Preview(QWidget):
                     f.setGeometry(g)
                     f.setAttributes([label])
                     fs.append(f)
+                    if self.canvas.mapSettings().destinationCrs().authid() == "EPSG:4326":
+                        for offset in (-360, 360):
+                            copy = QgsGeometry(g)
+                            copy.translate(offset, 0)
+                            neighbor = QgsFeature(f)
+                            neighbor.setGeometry(copy)
+                            fs.append(neighbor)
                 layer.dataProvider().addFeatures(fs)
                 layer.dataProvider().createSpatialIndex()
                 layer.updateExtents()
