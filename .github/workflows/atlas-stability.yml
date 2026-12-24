@@ -82,9 +82,9 @@ jobs:
           if ($LASTEXITCODE) { throw "Poppler installation failed" }
           $bin = (Get-ChildItem "$env:ChocolateyInstall/lib/poppler" -Filter pdfinfo.exe -Recurse | Select-Object -First 1).DirectoryName
           if (!$bin) { $bin = (Get-Command pdfinfo.exe).Source | Split-Path }
-          $env:PATH = "$env:PATH;$bin"
-          pdfinfo.exe -v
-          pdftoppm.exe -v
+          $env:QA_POPPLER_BIN = $bin
+          & "$bin/pdfinfo.exe" -v
+          & "$bin/pdftoppm.exe" -v
           $env:QA_ROOT = $PWD.Path
           $env:QA_WINDOWS_TEMP = (New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/qa-$([guid]::NewGuid().ToString('N').Substring(0,8))").FullName
           $env:QA_EVIDENCE = "$env:RUNNER_TEMP\host"

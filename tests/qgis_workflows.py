@@ -45,6 +45,11 @@ class Interface:
         return None
 
 
+def pdf_program(name):
+    folder = os.environ.get("QA_POPPLER_BIN")
+    return str(Path(folder) / (name + ".exe")) if folder else name
+
+
 class DialogTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -93,11 +98,6 @@ class DialogTests(unittest.TestCase):
         self.dialog.deleteLater()
         self.iface.canvas.deleteLater()
         self.iface.window.deleteLater()
-        if os.name == 'nt':
-            import gc
-            from qgis.PyQt.QtCore import QEvent
-            QApplication.sendPostedEvents(None, QEvent.DeferredDelete)
-            gc.collect()
 
     def test_clean_policy(self):
         from survey_tools.quality import review
@@ -1697,7 +1697,7 @@ class DialogTests(unittest.TestCase):
                     runs += 1
                 inside = marker
             self.assertEqual(runs, expected)
-        info = subprocess.check_output(["pdfinfo", str(folder/"atlas.pdf")],
+        info = subprocess.check_output([pdf_program("pdfinfo"), str(folder/"atlas.pdf")],
                                        env={**os.environ, "LC_ALL":"C"}, text=True)
         self.assertRegex(info, r"(?m)^Pages:\s+4$")
         with (folder/"pages.csv").open(encoding="utf-8-sig") as stream:
@@ -2036,10 +2036,10 @@ class DialogTests(unittest.TestCase):
         path = self.directory / "map.pdf"
         with patch("survey_tools.plugin.QFileDialog.getSaveFileName", return_value=(str(path), "")):
             self.dialog.execute()
-        info = subprocess.check_output(["pdfinfo", str(path)], env={**os.environ, "LC_ALL": "C"}, text=True)
+        info = subprocess.check_output([pdf_program("pdfinfo"), str(path)], env={**os.environ, "LC_ALL": "C"}, text=True)
         self.assertRegex(info, r"(?m)^Pages:\s+1$")
         prefix = self.directory / "rendered-map"
-        subprocess.run(["pdftoppm", "-singlefile", "-scale-to", "900", "-png",
+        subprocess.run([pdf_program("pdftoppm"), "-singlefile", "-scale-to", "900", "-png",
                         str(path), str(prefix)], check=True)
         from qgis.PyQt.QtGui import QImage
         image = QImage(str(prefix.with_suffix(".png")))
