@@ -24,6 +24,7 @@ def verify(tmp):
         with cache.fetch(url, "zip", check) as (_, receipt):
             assert receipt["cache"] == "download"
             print("E2 file", receipt["sha256"], flush=True)
+    print("E2 offline verification", flush=True)
     cache.offline = True
     with patch("survey_tools.geo_store.transfer", side_effect=AssertionError("network")):
         data = contacts(cache, check, check)

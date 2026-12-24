@@ -9,7 +9,7 @@ import re
 import sqlite3
 from tempfile import TemporaryDirectory
 
-from .geo_catalog import GB, HDX, NE, REGIONS
+from .geo_catalog import GB, HDX, NE, REGIONS, PROVIDERS
 from .geo_resume import atomic
 from .geo_store import GeoError
 from .globe import fold
@@ -42,6 +42,7 @@ def observe(cache, countries, entries, world, check):
         owners["ne", r["id"]].add((r["iso"], "ADM0"))
         current["ne/" + r["iso"] + "/ADM0"] = r["id"]
     for iso, data in countries.items():
+        data["aliases"] = [a for a in data.get("aliases", []) if str(a).strip() not in ("", "-99")]
         for alias in (iso, data["name"], *data.get("aliases", [])):
             if fold(alias) and str(alias) != "-99":
                 aliases[fold(alias)].add(iso)
@@ -102,7 +103,9 @@ def sources(cache, check):
     """Resolve supported files only through the current cached catalog."""
     found = [(source_key("zip", NE), "ne", "", 0, Path(NE).stem + ".shp"),
              (source_key("zip", REGIONS), "ne", "", 1, Path(REGIONS).stem + ".shp")]
-    found.extend((source_key("zip", HDX), "hdx", "EGY", n, f"egy_admin{n}.geojson")
+    coverage = PROVIDERS["hdx"].coverage
+    found.extend((source_key("zip", HDX), "hdx", coverage, n,
+                  f"{coverage.lower()}_admin{n}.geojson")
                  for n in range(4))
     cat = source_key("json", GB)
     info = cache.inspect(cat, check)
