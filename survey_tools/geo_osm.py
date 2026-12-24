@@ -1,11 +1,15 @@
 """OSM XML and regional PBF share one GDAL streaming decoder."""
 
 import json
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from .geo_catalog import bounds, filters
 from .geo_store import GeoError
 from .geo_budget import budget
+
+
+CONTROL = re.compile(r"[\x00-\x1f]")
 
 
 def objects(path, o, check):
@@ -63,7 +67,13 @@ def objects(path, o, check):
                 raw = f.GetField("all_tags")
                 if not raw:
                     continue
-                tags = json.loads(raw)
+                # GDAL may emit literal newlines in tag values. Preserve the
+                # text but always serialize valid JSON into exported fields.
+                if CONTROL.search(raw):
+                    tags = json.loads(raw, strict=False)
+                    raw = json.dumps(tags, ensure_ascii=False)
+                else:
+                    tags = json.loads(raw)
                 match = [k for k, v in pairs if tags.get(k) and (not v or tags[k] == v)]
                 if not match:
                     continue

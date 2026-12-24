@@ -44,7 +44,7 @@ def verify(root):
             assert layer.isValid() and layer.featureCount() > 0
             results.append(sorted(str(f["osm_ref"]) for f in layer.getFeatures()))
             print("D_RESULT", name, receipt["host"], receipt["cache"], receipt.get("method", "GET"),
-                  len(results[-1]), receipt["sha256"], flush=True)
+                  len(results[-1]), receipt.get("recovery"), receipt["sha256"], flush=True)
             del layer
         else:
             assert results[0] == results[1]

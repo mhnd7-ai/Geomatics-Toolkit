@@ -139,7 +139,7 @@ def transfer(
     partial = Partial(path)
     endpoint, _, form = url.partition("?")
     public_query = endpoint == "https://overpass-api.de/api/interpreter" and form.startswith("data=")
-    post = False
+    recovery = None
     for attempt in range(retries + 1):
         check()
         state = partial.restore(url, limit, check)
@@ -152,7 +152,7 @@ def transfer(
         try:
             request = (
                 Request(endpoint, data=form.encode("ascii"), headers=headers)
-                if post else Request(url, headers=headers)
+                if recovery else Request(url, headers=headers)
             )
             with opener.open(request, timeout=connect) as response:
                 h = response.headers
@@ -238,7 +238,7 @@ def transfer(
                     raise ConnectionError("Incomplete transfer")
                 partial.record.unlink(missing_ok=True)
                 return dict(
-                    **({'recovered_http': 502, 'method': 'POST'} if post else {}),
+                    **({"recovery": recovery, "method": "POST"} if recovery else {}),
                     resumed_from=offset,
                     attempts=attempt + 1,
                     bytes=count,
@@ -253,7 +253,7 @@ def transfer(
             if (public_query and exc.code == 502 and not attempt and retries
                     and not offset and "Retry-After" not in exc.headers):
                 wait(max(5, pause), check)
-                post = True
+                recovery = "HTTP 502"
                 continue
             if exc.code == 416 and offset and attempt < retries:
                 partial.clear()
@@ -269,7 +269,13 @@ def transfer(
                 or host not in HOSTS
             ):
                 raise Throttled(reason, pause) from None
-        except (URLError, ConnectionError, TimeoutError, http.client.HTTPException):
+        except (URLError, ConnectionError, TimeoutError, http.client.HTTPException) as exc:
+            if (public_query and not attempt and retries and not offset
+                    and isinstance(getattr(exc, "reason", exc), TimeoutError)
+                    and not path.exists()):
+                wait(max(5, pause), check)
+                recovery = "timeout"
+                continue
             reason = "Network unavailable or transfer interrupted"
         if (
             attempt >= retries

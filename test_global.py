@@ -158,8 +158,10 @@ s.transfer(c.NE,p,check,lambda *x:os._exit(23),limit=32,opener=o)
             with self.assertRaises(s.NetworkError):
                 fetch(error(), error())
             self.assertEqual(self.opener.open.call_count, 2)
+            self.assertEqual(fetch(TimeoutError(), response())["recovery"], "timeout")
+            self.p.unlink()
             result = fetch(error(), response())
-            self.assertEqual(result["recovered_http"], 502)
+            self.assertEqual(result["recovery"], "HTTP 502")
             first, second = [call.args[0] for call in self.opener.open.call_args_list]
             self.assertEqual(first.get_method(), "GET")
             self.assertEqual(second.get_method(), "POST")
