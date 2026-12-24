@@ -12,8 +12,9 @@ def verify(root):
     from survey_tools.automation import Host
 
     host = Host(QgsProcessingContext(), QgsProcessingFeedback())
-    cache = Cache(root / "cache")
+    cache = Cache(root / "cache", connect=45, read=90)
     # The catalog's region ID can differ from its downloadable filename.
+    print("Fetching Geofabrik index", flush=True)
     with cache.fetch(INDEX, "json", lambda: None) as (path, _):
         catalog = [item["properties"] for item in json.loads(path.read_bytes())["features"]]
     for slug, box in [
