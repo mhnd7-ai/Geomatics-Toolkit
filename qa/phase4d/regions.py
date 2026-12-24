@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 import json
 from qgis.core import QgsApplication, QgsProcessingContext, QgsProcessingFeedback
 from survey_tools.geo_store import Cache
+from survey_tools.geo_catalog import INDEX
 from survey_tools.geo_engine import run
 
 
@@ -12,11 +13,18 @@ def verify(root):
 
     host = Host(QgsProcessingContext(), QgsProcessingFeedback())
     cache = Cache(root / "cache")
-    for region, box in [
+    # The catalog's region ID can differ from its downloadable filename.
+    with cache.fetch(INDEX, "json", lambda: None) as (path, _):
+        catalog = [item["properties"] for item in json.loads(path.read_bytes())["features"]]
+    for slug, box in [
         ("bremen", [8.4, 52.9, 9.1, 53.7]),
         ("hamburg", [8.3, 53.3, 10.4, 54.1]),
         ("district-of-columbia", [-77.15, 38.78, -76.88, 39.01]),
     ]:
+        candidates = [row["id"] for row in catalog
+                      if row.get("urls", {}).get("pbf", "").endswith("/" + slug + "-latest.osm.pbf")]
+        assert len(candidates) == 1, (slug, candidates)
+        region = candidates[0]
         options = dict(provider="overpass", fallback="osm", region=region,
                        bbox=box, categories=["schools", "hospitals", "pharmacies"], sites=True)
         ids = []
