@@ -239,7 +239,11 @@ def rows(
     fid, label = names[provider]
     seen = set()
     entries = []
-    zone = geom(parent) if parent else None
+    from .globe_review import split_seam, stamp
+
+    zone = split_seam(geom(parent)) if parent else None
+    parent_hash = stamp(parent) if parent else None
+    valid_parent = zone.isGeosValid() if parent else False
     for f in layer.getFeatures():
         check()
         v = fields(f)
@@ -250,6 +254,7 @@ def rows(
             raise GeoError("Coordinate transformation unavailable")
         uncertain = False
         if parent:
+            g = split_seam(g)
             code = (
                 v.get(f"adm{level - 1}_pcode")
                 if provider == "hdx"
@@ -261,7 +266,7 @@ def rows(
                 continue
             if not code and (not zone.intersects(g) or zone.touches(g)):
                 continue
-            uncertain = not (code and zone.contains(g))
+            uncertain = not (code and valid_parent and g.isGeosValid() and zone.contains(g))
         entry = record(
             g,
             provider,
@@ -282,10 +287,11 @@ def rows(
             parent=parent["id"] if parent else None,
         )
         if parent:
+            entry.update(_parent_key=key(parent), _parent_hash=parent_hash, _source_candidate=uncertain)
             entry["relation"] = "code" if code else "spatial"
-            if zone.contains(g):
+            if valid_parent and not entry["invalid"] and zone.contains(g):
                 entry["share"] = 1.0
-            elif g.isGeosValid() and zone.isGeosValid():
+            elif valid_parent and not entry["invalid"]:
                 entry["share"] = area_share(g, zone)
                 if entry["share"] <= 0 and not code:
                     continue

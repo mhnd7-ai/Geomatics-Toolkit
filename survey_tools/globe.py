@@ -110,6 +110,8 @@ def review(rows):
     seen = set()
     versions = {}
     for r in rows:
+        if r.get("parent_review", {}).get("status") == "reject":
+            raise GeoError("Rejected local parent link")
         item = key(r)
         if item in seen:
             raise GeoError("Duplicate selection")

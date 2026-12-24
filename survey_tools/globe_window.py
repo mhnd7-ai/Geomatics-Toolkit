@@ -698,11 +698,14 @@ class Dialog(QDialog):
             self.received([r for r in self.outlines if r["iso"] == iso])
             return
         c = self.cache()
+        from .globe_review import apply_review
+
+        reviews = self.settings("parent_reviews", {})
         minimum = self.min_share.value() / 100
         self.submit(
             f"{iso} · {src} · ADM{n}",
             lambda check, p: [
-                r
+                apply_review(r, parent, reviews)
                 for r in regions(c, check, p, iso, n, src, parent, local)
                 if r.get("relation") != "spatial"
                 or r.get("share") is None
@@ -749,8 +752,11 @@ class Dialog(QDialog):
         self.sync()
 
     def title(self, r):
+        label = {"accept": self.t("[local approval] ", "[اعتماد محلي] "),
+                 "reject": self.t("[rejected] ", "[مرفوض] ")}
         return (
-            ("⚠ " if r["invalid"] else "? " if r["candidate"] else "")
+            label.get(r.get("parent_review", {}).get("status"), "")
+            + ("⚠ " if r["invalid"] else "? " if r["candidate"] else "")
             + str((r.get("ar") if self.arabic else None) or r["name"])
             + "  ·  "
             + r["id"]
@@ -828,6 +834,9 @@ class Dialog(QDialog):
                 )
             )
             return
+        if chosen[0].get("parent_review", {}).get("status") == "reject":
+            self.message(self.t("Rejected parent link", "علاقة مرفوضة"))
+            return
         self.parents.append(chosen[0])
         self.level.setCurrentIndex(pos + 1)
         self.load_regions()
@@ -840,6 +849,9 @@ class Dialog(QDialog):
 
     def include(self):
         selected = self.highlights()
+        if any(r.get("parent_review", {}).get("status") == "reject" for r in selected):
+            self.message(self.t("Review rejected links first", "راجع العلاقات المرفوضة أولاً"))
+            return
         if any(r["candidate"] for r in selected) and not self.confirm(
             self.t(
                 "Accept uncertain spatial relationship?",

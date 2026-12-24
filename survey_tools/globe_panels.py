@@ -157,8 +157,17 @@ def designer(d):
     w.deleteLater()
 
 
-def compare(a, b, check):
-    from .globe_data import geom, area_share
+def compare(a, b, check, minimum=95, tolerance=1):
+    from .globe_data import geom
+    from .globe_review import meter, metrics, split_seam
+
+    if not (0 <= minimum <= 100 and 0 <= tolerance <= 1e9):
+        raise GeoError("Invalid comparison thresholds")
+    for side in (a, b):
+        if len({(r["provider"], r["version"]) for r in side}) > 1:
+            raise GeoError("Mixed editions")
+        if len({r["id"] for r in side}) != len(side):
+            raise GeoError("Duplicate identifiers")
 
     if not a or not b or len({(r["iso"], r["level"]) for r in a + b}) != 1:
         raise GeoError("Choose two editions of the same territory and level")
@@ -169,41 +178,122 @@ def compare(a, b, check):
 
         return f"{r.get('published') or '—'} · {r['iso']} ADM{r['level']} · {r['provider']} {r['version']} · {len(rows)} · {envelope(rows)} · invalid/غير صالح {sum(int(q['invalid']) for q in rows)} · parent/أصل {sum(bool(q.get('parent')) for q in rows)}"
 
-    lines = [header(a), header(b), "Candidates only / مرشحين فقط · share A / B"]
+    lines = [header(a), header(b), "Candidates only / مرشحين فقط · share A / B",
+             f"Min A & B ≥ {minimum}% · |Δ| ≤ {tolerance} km² · WGS84"]
     from qgis.core import QgsSpatialIndex, QgsFeature
 
+    d = meter()
     idx = QgsSpatialIndex()
+    shapes = {}
     for i, r in enumerate(b):
         check()
+        if r["invalid"]:
+            continue
+        shapes[i] = split_seam(geom(r))
         f = QgsFeature(i)
-        f.setGeometry(geom(r))
+        f.setGeometry(shapes[i])
         idx.addFeature(f)
-    seen = set()
+    matches = []
+    counts = {}
     for r in a:
         check()
-        g = geom(r)
         found = []
-        if not r["invalid"]:
-            for i in idx.intersects(g.boundingBox()):
-                check()
-                s = b[i]
-                if s["invalid"]:
-                    continue
-                h = geom(s)
-                if not g.intersects(h) or g.touches(h):
-                    continue
-                x, y = area_share(g, h), area_share(h, g)
-                seen.add(i)
-                changed = " ≠" if fold(r["name"]) != fold(s["name"]) else ""
-                found.append((x, f"{s['name']} {s['id']}{changed} {x:.4%}/{y:.4%}"))
-        lines.append(
-            f"{r['name']} {r['id']} → "
-            + (" | ".join(z for _, z in sorted(found, reverse=True)) or "—")
-        )
+        matches.append(found)
+        if r["invalid"]:
+            continue
+        g = split_seam(geom(r))
+        for i in idx.intersects(g.boundingBox()):
+            check()
+            h = shapes[i]
+            if not g.intersects(h) or g.touches(h):
+                continue
+            values = metrics(d, g, h, minimum, tolerance)
+            if values:
+                found.append((values, i))
+                counts[i] = counts.get(i, 0) + 1
+    for r, found in zip(a, matches):
+        check()
+        labels = []
+        for (left, right, x, y, delta, within), i in sorted(
+            found, key=lambda pair: (-pair[0][2], pair[1])
+        ):
+            s = b[i]
+            tag = "within / ضمن الحدود" if within else "review / راجع"
+            if len(found) > 1 or counts[i] > 1:
+                tag += " · ambiguous / متعدد"
+            elif (within and r["provider"] == s["provider"] and r["id"] == s["id"]
+                  and fold(r["name"]) != fold(s["name"])):
+                tag += " · possible rename / تغيير اسم محتمل"
+            changed = " ≠" if fold(r["name"]) != fold(s["name"]) else ""
+            labels.append(
+                f"{s['name']} {s['id']}{changed} {x:.4%}/{y:.4%} · "
+                f"A {left:.6f} B {right:.6f} |Δ| {delta:.6f} km² · {tag}"
+            )
+        missing = "invalid / غير صالح" if r["invalid"] else "—"
+        lines.append(f"{r['name']} {r['id']} → " + (" | ".join(labels) or missing))
     lines.extend(
-        "+? " + r["name"] + " " + r["id"] for i, r in enumerate(b) if i not in seen
+        ("invalid / غير صالح " if r["invalid"] else "+? ") + r["name"] + " " + r["id"]
+        for i, r in enumerate(b) if i not in counts
     )
     return "\n".join(lines)
+
+
+def review_parent(d):
+    from qgis.PyQt.QtWidgets import QInputDialog
+    from .globe import key
+    from .globe_review import decision, apply_review
+
+    selected = d.highlights()
+    if d.job or not d.parents or len(selected) != 1:
+        d.message(d.t("Select one child under a parent", "اختار منطقة واحدة بعد التفرع"))
+        return
+    child, parent = selected[0], d.parents[-1]
+    if child.get("_parent_key") != key(parent):
+        d.message(d.t("Reload this parent first", "أعد تحميل المنطقة الأصل أولاً"))
+        return
+    records = d.settings("parent_reviews", {})
+    token = str(key(child))
+    old = child.get("parent_review", {})
+    title = d.t("Local review", "مراجعة محلية")
+    actions = d.t(["Approve locally", "Reject link", "Reset to source"],
+                  ["اعتماد محلي", "رفض العلاقة", "رجوع للمصدر"])
+    choice, ok = QInputDialog.getItem(
+        d, title, d.title(child) + " → " + d.title(parent)
+        + "\n" + str(child.get("relation")) + " · " + old.get("evidence", ""),
+        actions, 0, False,
+    )
+    if not ok:
+        return
+    if choice == actions[2]:
+        if not old:
+            return
+        records.pop(token, None)
+    else:
+        note, ok = QInputDialog.getText(
+            d, title, d.t("Reference or reason (saved with export)",
+                          "المرجع أو السبب (يُحفظ مع التصدير)"), text=old.get("evidence", "")
+        )
+        if not ok:
+            return
+        try:
+            item = decision(child, parent, "accept" if choice == actions[0] else "reject", note)
+        except GeoError as exc:
+            d.message(str(exc))
+            return
+        if token in records and not old and not d.confirm(d.t(
+            "Replace another local parent decision?", "استبدال قرار تبعية محلي سابق؟"
+        )):
+            return
+        records[token] = item
+    d.put("parent_reviews", records)
+    updated = apply_review(child, parent, records)
+    d.set_entries([updated if key(r) == key(child) else r for r in d.entries])
+    # Remove any stale basket copy, including copies reachable through Undo.
+    d.set_rows([r for r in d.rows if key(r) != key(child)], False)
+    d.history = [[r for r in group if key(r) != key(child)] for group in d.history]
+    d.highlight([updated])
+    d.message(d.t("Review saved. Re-add the child if needed.",
+                  "تم الحفظ. أعد إضافة المنطقة عند الحاجة."))
 
 
 def remember(d):
@@ -215,10 +305,11 @@ def remember(d):
 
 def difference(d):
     a, b = getattr(d, "baseline", []), d.entries.copy()
+    minimum, delta = d.compare_share.value(), d.compare_delta.value()
     title = d.t("Edition comparison", "مقارنة الإصدارات")
     d.submit(
         title,
-        lambda check, p: compare(a, b, check),
+        lambda check, p: compare(a, b, check, minimum, delta),
         d.deferred(lambda text: report(d, title, text)),
     )
 

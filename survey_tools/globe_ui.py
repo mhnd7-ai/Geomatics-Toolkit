@@ -163,6 +163,16 @@ def build(d):
         action("Keep edition", "حفظ المرجع", lambda: panels.remember(d)),
         action("Compare", "مقارنة", lambda: panels.difference(d)),
     )
+    from qgis.PyQt.QtWidgets import QDoubleSpinBox
+    d.compare_share = spin("Min. overlap each way (%)", "أقل تداخل في الاتجاهين (%)", 0, 100, 95)
+    d.compare_delta = QDoubleSpinBox()
+    d.compare_delta.setDecimals(6)
+    d.compare_delta.setRange(0, 1e9)
+    d.compare_delta.setValue(1)
+    caption = t("Max. area difference (km²)", "أقصى فرق مساحة (كم²)")
+    d.compare_delta.setAccessibleName(caption)
+    line(QLabel(caption), d.compare_delta)
+    box.addWidget(action("Review parent link", "مراجعة التبعية", lambda: panels.review_parent(d)))
     d.min_share = spin("Min. spatial share (%)", "أقل نسبة تداخل (%)", 0, 100, 0)
     d.crumb = label("No parent filter", "بدون تصفية بالأصل")
     d.filter = edit("Name, alias, ID or city", "اسم أو كود أو مدينة")
