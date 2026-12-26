@@ -120,5 +120,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates
           /usr/bin/python3 -m zipfile -e dist/survey_tools-1.10.1.zip /tmp/f2-package
           HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH="/tmp/f2-package:/usr/share/qgis/python/plugins" /usr/bin/python3 qa/phase4f2/live.py

@@ -61,6 +61,23 @@ def administrative(root):
 
 
 if __name__ == "__main__":
+    from urllib.request import OpenerDirector
+    from urllib.parse import urlsplit
+    from urllib.error import URLError
+
+    original_open = OpenerDirector.open
+
+    def logged(self, request, *args, **kwargs):
+        try:
+            return original_open(self, request, *args, **kwargs)
+        except (URLError, OSError) as exc:
+            reason = getattr(exc, "reason", exc)
+            print("F2 connection", urlsplit(getattr(request, "full_url", "")).hostname,
+                  type(reason).__name__, getattr(reason, "errno", None),
+                  getattr(reason, "verify_message", ""), getattr(exc, "code", None), flush=True)
+            raise
+
+    OpenerDirector.open = logged
     QgsApplication.setPrefixPath("/usr", True)
     app = QgsApplication([], True)
     app.initQgis()
