@@ -447,3 +447,28 @@ def cached_search(d):
             d.submit(title, lambda check, p: resolve(cache, hit, check, p), show)
 
     d.submit(title, lambda check, p: find(cache, query, check, p), d.deferred(choose))
+
+
+def height_tool(d):
+    from qgis.PyQt.QtWidgets import QInputDialog
+    from .geo_reference import egm96_height
+
+    title = d.t("Point height (m)", "ارتفاع نقطة بالمتر")
+    choices = ["WGS 84 → EGM96", "EGM96 → WGS 84"]
+    mode, ok = QInputDialog.getItem(d, title, title, choices, 0, False)
+    if not ok:
+        return
+    values = []
+    for label, limit in [(d.t("Longitude", "خط الطول"), 180),
+                         (d.t("Latitude", "خط العرض"), 90),
+                         (title, 100000)]:
+        value, ok = QInputDialog.getDouble(d, title, label, 0, -limit, limit, 8)
+        if not ok:
+            return
+        values.append(value)
+    try:
+        z, grids = egm96_height(*values, reverse=mode == choices[1])
+    except (ValueError, RuntimeError) as exc:
+        report(d, title, str(exc))
+        return
+    report(d, title, f"{mode}\n{z:.4f} m\n" + ", ".join(grids))

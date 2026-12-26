@@ -80,7 +80,17 @@ def coverage(rows, dissolve, check):
                 g, [r[k] for k in ("id", "name", "iso", "level", "provider", "version")]
             )
         parts.append(g)
-    union = QgsGeometry.unaryUnion(parts) if len(parts) > 1 else parts[0]
+    while len(parts) > 1:
+        merged = []
+        for start in range(0, len(parts), 64):
+            check()
+            batch = parts[start:start + 64]
+            result = QgsGeometry.unaryUnion(batch) if len(batch) > 1 else batch[0]
+            if result.isEmpty() or result.lastError():
+                raise GeoError("Invalid partial union")
+            merged.append(result)
+        parts = merged
+    union = parts[0]
     if union.isEmpty() or not union.isGeosValid():
         raise GeoError("Invalid union")
     if dissolve:

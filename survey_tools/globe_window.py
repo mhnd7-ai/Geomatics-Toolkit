@@ -1773,23 +1773,40 @@ class Dialog(QDialog):
             if w.currentRow() < 0:
                 return
             item = items[w.currentRow()]
-            name, ok = QInputDialog.getText(
+            name, ok = QInputDialog.getMultiLineText(
                 dialog,
                 t("Offline collection", "مجموعة بدون إنترنت"),
-                t("Name or blank to unpin", "اسم أو اتركه فارغ لإلغاء التثبيت"),
-                text=item.get("collection", ""),
+                t("One name per line, blank to unpin", "اسم لكل سطر أو اتركه فارغ لإلغاء التثبيت"),
+                "\n".join(item.get("collections", [])),
             )
             if ok:
                 dialog.accept()
                 c = self.cache()
 
                 def work(check, p):
-                    c.pin(item["key"], name, check)
+                    c.pin_many(item["key"], [n.strip() for n in name.splitlines() if n.strip()], check)
                     return inspect_cache(c, check)
 
                 self.submit("Pin", work, self.deferred(self.cache_list))
 
+        def export_group():
+            names = sorted({n for item in items for n in item.get("collections", [])})
+            if not names:
+                msg.setText(t("Pin a dataset first", "ثبّت البيانات أولاً"))
+                return
+            title = t("Export offline collection", "تصدير مجموعة بدون إنترنت")
+            name, ok = QInputDialog.getItem(dialog, title, title, names, 0, False)
+            if not ok:
+                return
+            dest = QFileDialog.getSaveFileName(dialog, t("New folder name", "اسم مجلد جديد"))[0]
+            if dest:
+                dialog.accept()
+                cache = self.cache()
+                self.submit(title, lambda check, p: cache.export_group(name, dest, check),
+                            lambda n: self.message(title + " · " + str(n)))
+
         for label, action in [
+            (t("Export offline collection", "تصدير مجموعة بدون إنترنت"), export_group),
             (t("Pin / unpin", "تثبيت / إلغاء"), pin),
             (t("Remove selected", "احذف المحدد"), lambda: remove(False)),
             (t("Clear expired", "احذف المنتهي"), lambda: remove(True)),

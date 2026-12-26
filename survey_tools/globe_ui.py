@@ -347,6 +347,7 @@ def build(d):
         action("Saved CRS", "نظم محفوظة", d.select_crs),
         action("Original CRS", "نظام الملف", d.original_crs),
     )
+    box.addWidget(action("Point height · EGM96", "ارتفاع نقطة · EGM96", lambda: panels.height_tool(d)))
     d.crsinfo = label("", "")
     label(
         "Horizontal coordinates only. No height adjustment. Degrees cannot be used as planar metres.",

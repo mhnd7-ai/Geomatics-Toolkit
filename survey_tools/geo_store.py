@@ -433,8 +433,10 @@ class Cache:
             if not 0 <= age < math.inf:
                 raise ValueError
             pin = meta.with_suffix(".pin")
-            if pin.is_file() and not pin.is_symlink() and pin.stat().st_size <= 320:
-                data["collection"] = pin.read_text(encoding="utf8")
+            if pin.is_file() and not pin.is_symlink() and pin.stat().st_size <= 8192:
+                names = pin.read_text(encoding="utf8").splitlines()
+                data["collections"] = names
+                data["collection"] = ", ".join(names)
             return dict(data, stale=age > self.ttl)
         except (OSError, KeyError, TypeError, ValueError):
             return dict(key=key, corrupt=True)
@@ -447,23 +449,57 @@ class Cache:
         ]
 
     def pin(self, key, collection, check):
+        self.pin_many(key, [collection] if collection else [], check)
+
+    def pin_many(self, key, names, check):
+        if not re.fullmatch("[a-f0-9]{64}", key):
+            raise GeoError("Invalid cache key")
+        if len(names) > 20 or any(not n.strip() or len(n) > 80 or not n.isprintable()
+                                  or "://" in n for n in names):
+            raise GeoError("Invalid collection name")
+        names = list(dict.fromkeys(names))
         with self.locked(check):
-            if collection and self.inspect(key, check).get("corrupt"):
+            if names and self.inspect(key, check).get("corrupt"):
                 raise GeoError("Invalid dataset")
             target = self.root / (key + ".pin")
-            if collection:
-                if (
-                    len(collection) > 80
-                    or not collection.strip()
-                    or "://" in collection
-                ):
-                    raise GeoError("Invalid collection name")
+            if names:
                 with TemporaryDirectory(dir=self.root, prefix="stage-") as tmp:
                     record = Path(tmp) / "pin"
-                    record.write_text(collection, encoding="utf8")
+                    record.write_bytes("\n".join(names).encode())
                     os.replace(record, target)
             else:
                 target.unlink(missing_ok=True)
+
+    def export_group(self, name, destination, check):
+        from .pages import collection
+
+        count = 0
+        with self.locked(check), collection(destination, check) as stage:
+            for key in self.keys():
+                check()
+                pin = self.root / (key + ".pin")
+                if not pin.is_file():
+                    continue
+                if pin.is_symlink() or pin.stat().st_size > 8192:
+                    raise GeoError("Invalid pin")
+                if name not in pin.read_text(encoding="utf8").splitlines():
+                    continue
+                item = self.inspect(key, check)
+                if item.get("corrupt"):
+                    raise GeoError("Corrupt dataset")
+                blob = stage / (key + ".blob")
+                with (self.root / blob.name).open("rb") as src, blob.open("xb") as dst:
+                    while chunk := src.read(MB):
+                        check()
+                        dst.write(chunk)
+                if filehash(blob, check) != item["sha256"]:
+                    raise GeoError("Copy verification failed")
+                shutil.copyfile(self.root / (key + ".json"), blob.with_suffix(".json"))
+                blob.with_suffix(".pin").write_text(name, encoding="utf8")
+                count += 1
+            if not count:
+                raise GeoError("Empty collection")
+        return count
 
     def remove(self, key):
         if not re.fullmatch("[a-f0-9]{64}", key):
