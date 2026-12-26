@@ -65,6 +65,19 @@ if __name__ == "__main__":
     from urllib.parse import urlsplit
     from urllib.error import URLError
 
+    from survey_tools import geo_store
+    validate = geo_store.safe_url
+
+    def checked(url):
+        try:
+            return validate(url)
+        except geo_store.GeoError:
+            parts = urlsplit(url)
+            print("F2 rejected", parts.scheme, parts.hostname, parts.path.endswith(".pbf"),
+                  bool(parts.query), flush=True)
+            raise
+
+    geo_store.safe_url = checked
     original_open = OpenerDirector.open
 
     def logged(self, request, *args, **kwargs):
