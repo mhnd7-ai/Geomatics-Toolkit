@@ -115,7 +115,7 @@ def review(rows):
         item = key(r)
         if item in seen:
             raise GeoError("Duplicate selection")
-        if item[3] != versions.setdefault(item[:3], item[3]):
+        if item[:3] != ("local", "custom", "drawn") and item[3] != versions.setdefault(item[:3], item[3]):
             raise GeoError("Mixed editions")
         seen.add(item)
     return len({r["iso"] for r in rows}), len(rows)

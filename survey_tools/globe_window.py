@@ -1530,13 +1530,13 @@ class Dialog(QDialog):
             ),
         )
 
-    def execute(self):
+    def execute(self, resume=False):
         try:
             root = Path(self.output.text())
             if (
                 not self.rows
                 or not root.is_absolute()
-                or root.exists()
+                or (root.exists() and not resume)
                 or not root.parent.is_dir()
             ):
                 raise GeoError(
@@ -1626,7 +1626,7 @@ class Dialog(QDialog):
                 + rows[0]["name"]
                 + " · "
                 + str(len(rows)),
-                lambda check, p: execute_groups(c, check, p, rows, o, root),
+                lambda check, p: execute_groups(c, check, p, rows, o, root, resume=resume),
                 self.results,
                 True,
             )
@@ -1832,13 +1832,52 @@ class Dialog(QDialog):
             )
         )
 
-    def reopen(self, doc):
+    def profile_session(self, saving):
+        from .globe_session import FIELDS, save_session, restore_session
+
+        if saving:
+            title = self.t("Save paths and local polygons in this profile?",
+                           "حفظ المسارات والحدود المحلية في البروفايل؟")
+            if not self.confirm(title):
+                return
+            fields = {k: getattr(self, k).text() for k in FIELDS}
+            preset = self.snapshot()
+            rows = self.rows.copy()
+            path = self.local.text() if self.local.isEnabled() else ""
+            self.submit(title, lambda check, p: save_session(preset, rows, fields, path, check),
+                        lambda doc: self.put("private_session", doc))
+            return
+        doc = self.settings("private_session", {})
+        if not doc:
+            raise GeoError("No saved profile session")
+        path = doc["path"]
+        title = self.t("Restore profile session", "استعادة جلسة البروفايل")
+        if path and (not Path(path).is_file() or self.confirm(
+                self.t("Relink local input?", "اختيار مسار جديد للملف المحلي؟"))):
+            path = QFileDialog.getOpenFileName(self, title)[0]
+            if not path:
+                return
+
+        def finish():
+            self.local.setText(path)
+            for k in FIELDS:
+                getattr(self, k).setText(doc["fields"][k])
+
+        def loaded(found):
+            self.store.update(found)
+            self.reopen(doc["preset"], finish)
+
+        self.submit(title, lambda check, p: restore_session(doc, path, check),
+                    self.deferred(loaded))
+
+    def reopen(self, doc, after=None):
         preset = decode(json.dumps(doc))
         missing = {
             tuple(ref[:3]) for ref in preset["regions"] if tuple(ref) not in self.store
         }
         if not missing:
-            return self.apply(preset)
+            self.apply(preset)
+            return after() if after else None
         if any(provider == "local" for provider, _, _ in missing):
             raise GeoError(
                 self.t(
@@ -1866,6 +1905,8 @@ class Dialog(QDialog):
         def done(found):
             self.store.update(found)
             self.apply(preset)
+            if after:
+                after()
 
         self.submit(self.t("Revalidate selection", "مراجعة الاختيار"), load, done)
 
@@ -1931,6 +1972,8 @@ class Dialog(QDialog):
             t("Clear history", "مسح السجل"),
             t("Reset", "إعادة ضبط"),
             t("Last session", "آخر جلسة"),
+            t("Save profile session", "حفظ جلسة البروفايل"),
+            t("Restore profile session", "استعادة جلسة البروفايل"),
         ]
         cmd, ok = QInputDialog.getItem(
             self, self.windowTitle(), t("Presets", "القوالب"), choices, 0, False
@@ -1940,12 +1983,16 @@ class Dialog(QDialog):
         i = choices.index(cmd)
         all_items = self.settings("presets", {})
         try:
+            if i in (11, 12):
+                return self.profile_session(i == 11)
             if i == 10:
                 return self.reopen(self.settings("session", {}))
             if i == 8:
                 self.queries = []
                 self.search.setCompleter(None)
                 self.put("states", {})
+                self.put("private_session", {})
+                self.put("session", {})
                 self.recent_outputs = []
                 self.put("recent", [])
                 self.put("recent_crs", [])

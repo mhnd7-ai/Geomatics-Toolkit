@@ -431,6 +431,8 @@ def build(d):
     box.addWidget(
         action("Retry failed groups", "إعادة المجموعات الفاشلة", d.failed_groups)
     )
+    box.addWidget(action("Resume interrupted groups", "استكمال المجموعات المتوقفة",
+                         lambda: d.execute(resume=True)))
     d.info = QLabel()
     d.info.setTextFormat(Qt.PlainText)
     d.info.setWordWrap(True)

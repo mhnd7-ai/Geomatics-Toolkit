@@ -1077,6 +1077,10 @@ class DialogTests(unittest.TestCase):
         with self.assertRaises(GeoError):
             request("miss", dict(provider="worldpop", year=2018, iso="FJI"))
 
+    def test_e6_session_recovery(self):
+        import runpy
+        runpy.run_path(str(ROOT / "qa/phase4e6/verify.py"))["verify"](self.directory)
+
     def test_e5_height_cache_union(self):
         import runpy
         runpy.run_path(str(ROOT / "qa/phase4e5/verify.py"))["verify"](self.directory)

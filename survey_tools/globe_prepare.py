@@ -435,12 +435,14 @@ def prepare(cache, check, progress, rows, o, root):
     return outputs
 
 
-def execute_groups(cache, check, progress, rows, o, root):
+def execute_groups(cache, check, progress, rows, o, root, resume=False):
     """Independent group receipts. Do not sum across potentially overlapping areas."""
     from .globe_rules import partitions
 
     mode = o.get("partition", 0)
     if not mode:
+        if resume:
+            raise GeoError("Resume requires grouped output")
         return prepare(cache, check, progress, rows, o, root)
     if mode == 4 and (
         o["source"] not in ("reference", "local_osm") or not o["categories"]
@@ -449,7 +451,35 @@ def execute_groups(cache, check, progress, rows, o, root):
             "Select Natural Earth categories or local OSM / اختار فئات مرجعية أو OSM محلي"
         )
     groups = partitions(rows, mode, o["categories"])
-    root.mkdir()
+    from .recovery import acquire
+    from .geo_resume import atomic
+    from .globe_session import signature
+
+    token = signature(rows, o, check)
+    state = root / "atlas-checkpoint.json"
+    if resume:
+        if root.is_symlink() or state.is_symlink() or not state.is_file():
+            raise GeoError("Missing checkpoint")
+    else:
+        root.mkdir()
+    with acquire(root):
+        if resume:
+            if state.stat().st_size > 16777216 or (root / "run").exists():
+                raise GeoError("Use Retry failed groups for a finished run")
+            journal = json.loads(state.read_bytes())
+            if journal["signature"] != token:
+                raise GeoError("Restore the original inputs and settings")
+        else:
+            journal = dict(signature=token, done={})
+            atomic(state, journal)
+        return run_groups(cache, check, progress, o, root, groups, mode, state, journal)
+
+
+def run_groups(cache, check, progress, o, root, groups, mode, state, journal):
+    from .geo_resume import atomic
+    from .globe_session import inventory, reuse
+    from uuid import uuid4
+
     results = []
     failed = []
     for i, (name, items) in enumerate(groups.items()):
@@ -464,11 +494,21 @@ def execute_groups(cache, check, progress, rows, o, root):
                     (100 * i + n) / len(groups) if n is not None else None,
                 )
 
+        previous = journal["done"].get(name)
+        if previous:
+            actual = previous["folder"]
+            import re
+            if not re.fullmatch(re.escape(name) + r"(?:-[0-9a-f]{32})?", actual):
+                raise GeoError("Invalid checkpoint group")
+            parts = reuse(root / actual, previous["digest"], check)
+            results.extend(dict(part, group=actual, regions=[key(r) for r in items]) for part in parts)
+            continue
+        actual = name if not (root / name).exists() else name + "-" + uuid4().hex
         try:
             options = (
                 dict(o, categories=[name.removeprefix("category-")]) if mode == 4 else o
             )
-            parts = prepare(cache, check, update, items, options, root / name)
+            parts = prepare(cache, check, update, items, options, root / actual)
         except InterruptedError:
             raise
         except (ValueError, OSError, RuntimeError) as exc:
@@ -479,10 +519,15 @@ def execute_groups(cache, check, progress, rows, o, root):
                     regions=[key(r) for r in items],
                 )
             )
-            write(root / (name + ".failed.json"), failed[-1])
+            marker = root / (actual + ".failed.json")
+            if marker.exists():
+                marker = root / (actual + "-" + uuid4().hex + ".failed.json")
+            write(marker, failed[-1])
             continue
+        journal["done"][name] = dict(folder=actual, digest=inventory(root / actual, check))
+        atomic(state, journal)
         for part in parts:
-            results.append(dict(part, group=name, regions=[key(r) for r in items]))
+            results.append(dict(part, group=actual, regions=[key(r) for r in items]))
     check()
     with collection(root / "run", check) as dest:
         write(
