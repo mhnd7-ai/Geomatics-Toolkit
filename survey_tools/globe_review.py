@@ -105,3 +105,34 @@ def apply_review(child, parent, records):
             item["parent_review"] = expected
             item["candidate"] = expected["status"] != "accept"
     return item
+
+
+def current_links(rows, records, parents):
+    """Resolve against this profile. A serialized approval is never authoritative."""
+    from .globe import review
+
+    result = []
+    for source in rows:
+        item = dict(source)
+        old = item.pop("parent_review", None)
+        ref = tuple(item.get("_parent_key") or ())
+        if ref:
+            item["_parent_key"] = ref
+        if ref or old:
+            item["candidate"] = item.get("_source_candidate", True)
+        saved = records.get(str(key(item)))
+        if saved and saved.get("child") == list(key(item)):
+            same_child = saved.get("child_hash") == stamp(item)
+            same_parent = list(ref) == saved.get("parent")
+            if same_child and saved.get("status") == "reject" and (not ref or same_parent):
+                raise GeoError("Rejected local parent link / علاقة إدارية مرفوضة")
+            if same_parent:
+                parent = parents.get(ref)
+                if not parent or not same_child or stamp(parent) != item.get("_parent_hash"):
+                    raise GeoError("Reload parent and review link / أعد تحميل المنطقة الأصل ومراجعة التبعية")
+                item = apply_review(item, parent, records)
+                if not item.get("parent_review"):
+                    raise GeoError("Review changed parent link")
+        result.append(item)
+    review(result)
+    return result

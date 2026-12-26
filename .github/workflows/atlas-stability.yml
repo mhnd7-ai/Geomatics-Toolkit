@@ -2,7 +2,7 @@ name: Atlas Desktop stability
 on:
   push:
     branches: [feat/phase4b-interactive-global-atlas-generator]
-    paths: ['qa/phase4e6/**', 'qa/phase4e5/**', 'qa/phase4e4/**', 'qa/phase4e3/**', 'qa/phase4b2/**', 'dist/survey_tools-1.10.1.zip', '.github/workflows/atlas-stability.yml']
+    paths: ['qa/phase4f1/**', 'qa/phase4f2/**', 'qa/phase4e6/**', 'qa/phase4e5/**', 'qa/phase4e4/**', 'qa/phase4e3/**', 'qa/phase4b2/**', 'dist/survey_tools-1.10.1.zip', '.github/workflows/atlas-stability.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
           apt-get install -y --no-install-recommends xvfb xauth unzip fonts-dejavu-core $extra
           /usr/bin/python3 -c 'from qgis.core import Qgis; print(Qgis.QGIS_VERSION); assert Qgis.QGIS_VERSION_INT == ${{ matrix.version }}'
           sha256sum dist/survey_tools-1.10.1.zip
-      - name: Validate packaged E3 through E6
+      - name: Validate packaged E3 through F1
         if: matrix.shard == 1
         run: |
           mkdir -p /tmp/e3-package
@@ -37,6 +37,7 @@ jobs:
           HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH="/tmp/e3-package:/usr/share/qgis/python/plugins" /usr/bin/python3 qa/phase4e4/host.py
           HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH="/tmp/e3-package:/usr/share/qgis/python/plugins" /usr/bin/python3 qa/phase4e5/host.py
           HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH="/tmp/e3-package:/usr/share/qgis/python/plugins" /usr/bin/python3 qa/phase4e6/host.py
+          HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH="/tmp/e3-package:/usr/share/qgis/python/plugins" /usr/bin/python3 qa/phase4f1/host.py
       - run: bash qa/phase4b2/desktop.sh
       - uses: actions/upload-artifact@v4
         if: always()
@@ -110,3 +111,14 @@ jobs:
           Write-Host "Windows test workspace removed after Desktop exit"
           if ($p.ExitCode -ne 0) { throw "Desktop exit $($p.ExitCode)" }
           if ($log -notcontains 'Unloaded plugin. PASSED') { throw "Incomplete Desktop verification" }
+
+  live-acceptance:
+    if: contains(github.event.head_commit.message, '[atlas-live]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    container: qgis/qgis:3.44.16-noble
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          /usr/bin/python3 -m zipfile -e dist/survey_tools-1.10.1.zip /tmp/f2-package
+          HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH="/tmp/f2-package:/usr/share/qgis/python/plugins" /usr/bin/python3 qa/phase4f2/live.py

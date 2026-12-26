@@ -455,6 +455,7 @@ def execute_groups(cache, check, progress, rows, o, root, resume=False):
     from .geo_resume import atomic
     from .globe_session import signature
 
+    review(rows)
     token = signature(rows, o, check)
     state = root / "atlas-checkpoint.json"
     if resume:

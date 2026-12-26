@@ -1530,6 +1530,18 @@ class Dialog(QDialog):
             ),
         )
 
+    def checked_links(self, rows):
+        from .globe_review import current_links
+
+        parents = {**self.catalog, **self.store}
+        parents.update((key(r), r) for r in self.parents)
+        return current_links(rows, self.settings("parent_reviews", {}), parents)
+
+    def active_input(self):
+        return self.local.text() if self.source_key() in (
+            "local", "local_osm", "climate", "hydrosheds"
+        ) else ""
+
     def execute(self, resume=False):
         try:
             root = Path(self.output.text())
@@ -1568,7 +1580,7 @@ class Dialog(QDialog):
                 }
             )
             o.update(
-                input=self.local.text(),
+                input=self.active_input(),
                 accept=self.terms.isChecked(),
                 partition=self.partition.currentIndex(),
                 conditions=self.conditions,
@@ -1611,7 +1623,7 @@ class Dialog(QDialog):
                     self.t("Select a metre projection", "اختار إسقاط بالمتر")
                 )
             c = self.cache()
-            rows = self.rows.copy()
+            rows = self.checked_links(self.rows)
             self.review.setPlainText(self.summary())
             code = self.crs.crs().authid()
             self.put(
@@ -1842,8 +1854,8 @@ class Dialog(QDialog):
                 return
             fields = {k: getattr(self, k).text() for k in FIELDS}
             preset = self.snapshot()
-            rows = self.rows.copy()
-            path = self.local.text() if self.local.isEnabled() else ""
+            rows = self.checked_links(self.rows)
+            path = self.active_input()
             self.submit(title, lambda check, p: save_session(preset, rows, fields, path, check),
                         lambda doc: self.put("private_session", doc))
             return
@@ -1864,7 +1876,8 @@ class Dialog(QDialog):
                 getattr(self, k).setText(doc["fields"][k])
 
         def loaded(found):
-            self.store.update(found)
+            checked = self.checked_links(found.values())
+            self.store.update((key(r), r) for r in checked)
             self.reopen(doc["preset"], finish)
 
         self.submit(title, lambda check, p: restore_session(doc, path, check),
@@ -1912,7 +1925,10 @@ class Dialog(QDialog):
 
     def apply(self, doc):
         settings = decode(json.dumps(doc))
-        rows = restore(settings, self.store.values())
+        wanted = set(map(tuple, settings["regions"]))
+        rows = restore(settings, self.checked_links(
+            r for k, r in self.store.items() if k in wanted
+        ))
         o = settings["settings"]
         self.conditions = o.get("conditions", [])
         self.partition.setCurrentIndex(o.get("partition", 0))

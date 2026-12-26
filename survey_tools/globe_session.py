@@ -56,8 +56,13 @@ def restore_session(doc, path, check):
             raise GeoError("Drawing checksum mismatch")
         row = record(geom(dict(wkb=data)), *ref, metadata["name"])
         for k, v in metadata.items():
+            if k == "parent_review":
+                continue
             if k not in row or k in ("aliases", "candidate"):
                 row[k] = v
+        if row.get("_parent_key"):
+            row["_parent_key"] = tuple(row["_parent_key"])
+            row["candidate"] = row.get("_source_candidate", True)
         if row["invalid"]:
             raise GeoError("Invalid saved polygon")
         rows[key(row)] = row
@@ -67,10 +72,18 @@ def restore_session(doc, path, check):
 def signature(rows, opts, check):
     settings = dict(opts)
     path = settings.pop("input", "")
+    if settings.get("source") not in ("local", "local_osm", "climate", "hydrosheds"):
+        path = ""
     selected = []
     for r in rows:
         check()
-        selected.append([key(r), r["name"], hashlib.sha256(r["wkb"]).hexdigest()])
+        entry = [key(r), r["name"], hashlib.sha256(r["wkb"]).hexdigest()]
+        if r.get("parent") or r.get("_parent_key") or r.get("parent_review") or r.get("candidate"):
+            entry.append({k: r.get(k) for k in (
+                "parent", "_parent_key", "_parent_hash", "parent_review",
+                "candidate", "_source_candidate", "relation", "share",
+            )})
+        selected.append(entry)
     return fingerprint(["groups/1", settings, selected, inputs(path, check)])
 
 
