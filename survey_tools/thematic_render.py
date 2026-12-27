@@ -108,12 +108,18 @@ def preview(layer, boundary, path, check):
 
 
 def render(source, destination, field="", palette=0, shape="circle", size=3.2,
-           check=lambda: None):
+           check=lambda: None, *, classification=None):
     source = Path(source)
     if shape not in SHAPES or palette not in (0, 1) or not 1 <= size <= 12:
         raise GeoError("Invalid symbol settings")
-    method = "categorized" if field else "points"
-    report = plan(source, field, "category" if field else "unspecified", method, check)
+    if classification is not None:
+        from .thematic_classes import graduated, reload_verified
+        report = plan(source, field, "measurement", "auto", check)
+        if report["selected"] != "graduated" and report["audit"].get("minimum") != report["audit"].get("maximum"):
+            raise GeoError("Expected a numeric vector field")
+    else:
+        method = "categorized" if field else "points"
+        report = plan(source, field, "category" if field else "unspecified", method, check)
     root = source.parent.parent
     boundary = root / "coverage/data.gpkg"
     digest = read(boundary.parent / "metadata.json")["sha256"]
@@ -123,11 +129,23 @@ def render(source, destination, field="", palette=0, shape="circle", size=3.2,
         layer = vector(source, {}, check)
         backdrop = vector(boundary, {}, check) if source != boundary else None
         try:
-            legend = style(layer, field, palette, shape, size, check)
+            if classification is None:
+                legend = style(layer, field, palette, shape, size, check)
+            else:
+                family = int(layer.geometryType())
+
+                def make_symbol(i, n):
+                    ink = QColor(color(0, palette)).lighter(100 + round(80 * (n-1-i) / max(1,n-1)))
+                    return symbol(family, ink.name(), shape, size)
+                fit, legend, info = graduated(layer, field, classification, make_symbol, check)
+                report["classification"] = info
+                report["warnings"].extend(fit.warnings)
             preview(layer, backdrop, stage / "preview.png", check)
             message, ok = layer.saveNamedStyle(str(stage / "style.qml"))
             if not ok:
                 raise GeoError(message)
+            if classification is not None:
+                reload_verified(layer, stage / "style.qml", field, fit, check)
         finally:
             del layer, backdrop
         if filehash(source, check) != report["sha256"] or filehash(boundary, check) != digest:

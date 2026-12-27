@@ -221,3 +221,17 @@ class ClassificationTests(unittest.TestCase):
         for v in (2**52, 2**62, -(2**62)):
             self.assertEqual(classify([v + 1], classes=2).median, v + 1)
             self.assertEqual(classify([v, v + 1], classes=2).counts, (1, 1))
+
+    def test_adaptive_labels(self):
+        fit = classify([-0.0001, 0, 0.0001], classes=2, precision=0)
+        self.assertEqual(fit.precision, 4)
+        self.assertEqual(fit.labels, ("[-0.0001, 0.0000]", "(0.0000, 0.0001]"))
+        tiny = classify([0, 5e-324, 1e-323], "manual", 2, breaks=[5e-324])
+        self.assertIn("5e-324", tiny.labels[0])
+        self.assertIn("round-trip", " ".join(tiny.warnings))
+        single = classify([0, 1, 1, 1], "quantile", 2)
+        self.assertEqual(single.effective_classes, 1)
+        self.assertIn("one effective class", " ".join(single.warnings))
+        empty = classify([0, 10], "manual", 3, breaks=[1, 2])
+        self.assertIn("empty", empty.labels[1])
+        self.assertIn("1-based): 2", " ".join(empty.warnings))

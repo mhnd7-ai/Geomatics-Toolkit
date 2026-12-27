@@ -1,0 +1,11 @@
+# 4C.3-B · Native renderer membership and legend checks
+
+[4C.3-A baseline](../phase4c3a/README.md) · [Contract](../../phase4/classification.md) · [User guide](../../phase4/thematic.md) · [Probe](../../../qa/phase4c3b/host.py) · [Local evidence](results.txt)
+
+This change leaves all six fitting algorithms and break selection intact. Standalone tests include the prior independent Jenks oracle plus automatic precision, signed zero, round-trip labels, an explicitly collapsed quantile and empty intervals. Original categorical and point rendering remain the default.
+
+The packaged [thematic matrix](../../../.github/workflows/thematic.yml) runs the host probe on Linux 3.40.6 and 3.44.16. Use the current [PR checks](https://github.com/mhnd7-ai/Geomatics-Toolkit/pull/45/checks) for remote results. Local 3.40.6 runs used an extracted ZIP and fresh HOME. The 17 memory-layer cases cover all six methods, exact shared cuts, adjacent binary64 values on either side of zero and one, extreme signed 64-bit integers, repeated observations, nulls, tiny decimals, a constant, empty bins and the Jenks approximation. Each checks native legend keys and symbol colors against the engine before and after reload. A deliberate range mutation at zero must be caught. Comparing Python wrapper identity for symbol copies initially gave a false mismatch, so verification uses native range UUIDs and actual symbol output instead.
+
+Three additional Processing cases use synthetic GeoJSON through 4B preparation to GeoPackage. Their decimal and wide-integer manual bins both contain 2, 1 and 1 observations. The decimal case has one additional NULL. The wide input includes a manual integer written with a decimal suffix. The constant case produces one warned class of three. Each checks the report and PNG colors, with QML verification inside the staged export.
+
+The [QGIS 3.40.6 writer](https://github.com/qgis/QGIS/blob/final-3_40_6/src/core/symbology/qgsgraduatedsymbolrenderer.cpp) uses fixed 15-place endpoint serialization. We write round-trip values into the newly staged ranges, verify persisted bounds and reject any membership discrepancy before publication. Verification applies to values actually read from the audited layer. It cannot restore precision already lost upstream or guarantee styles later edited in other software. No physical Windows claim. No version bump.

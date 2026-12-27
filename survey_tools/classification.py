@@ -186,6 +186,26 @@ def _manual(breaks, classes):
     return result
 
 
+def _legend_edges(edges, requested, notes):
+    """Display the same endpoint identically on both sides of each cut."""
+    for places in range(requested, 18):
+        text = [format(Decimal(x), f".{places}f") for x in edges]
+        # -0.00 and 0.00 are the same displayed number.
+        if all(
+            x == y or Decimal(a) != Decimal(b)
+            for (x, y), (a, b) in zip(
+                itertools.pairwise(edges), itertools.pairwise(text)
+            )
+        ):
+            if places != requested:
+                notes.append(
+                    f"Legend precision increased from {requested} to {places} decimal places"
+                )
+            return text, places
+    notes.append("Legend switched to round-trip notation for very close boundaries")
+    return [str(x) for x in edges], 17
+
+
 def classify(
     values,
     method="equal_interval",
@@ -290,15 +310,18 @@ def classify(
     boundaries = (low, *upper)
     stops = [0] + [bisect_right(data, x) for x in upper]
     counts = tuple(b - a for a, b in itertools.pairwise(stops))
-    if 0 in counts:
-        notes.append("Some intervals contain no observations")
-    text = [format(Decimal(x), f".{precision}f") for x in boundaries]
-    if any(a == b and x != y for a, b, x, y in zip(text, text[1:], boundaries, upper)):
+    if len(counts) == 1:
         notes.append(
-            "Rounded labels coincide: increase precision or inspect boundaries"
+            "Only one effective class. No variation between classes can be shown."
         )
+    empty = [str(i) for i, count in enumerate(counts, 1) if not count]
+    if empty:
+        notes.append("Empty intervals (1-based): " + ", ".join(empty))
+    text, precision = _legend_edges(boundaries, precision, notes)
     labels = tuple(
-        f"{'(' if i else '['}{text[i]}, {text[i + 1]}]" for i in range(len(upper))
+        f"{'(' if i else '['}{text[i]}, {text[i + 1]}]"
+        + (" (empty)" if not count else "")
+        for i, count in enumerate(counts)
     )
     return Classification(
         method,
