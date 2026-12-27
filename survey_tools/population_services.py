@@ -1,0 +1,245 @@
+"""Audited regional indicators and editable QGIS maps, Phase 4C.4."""
+import json
+import math
+from pathlib import Path
+
+from qgis.PyQt.QtCore import QMetaType
+from qgis.core import (
+    NULL, QgsDistanceArea, QgsFeatureRequest, QgsField, QgsProcessingAlgorithm,
+    QgsProcessingException, QgsProcessingOutputFile, QgsProcessingParameterEnum,
+    QgsProcessingParameterFile, QgsProcessingParameterFolderDestination,
+    QgsProcessingParameterNumber, QgsProcessingParameterString, QgsSpatialIndex,
+    QgsVariantUtils, QgsWkbTypes, edit,
+)
+
+from . import choropleth
+from .community import check_new_fields
+from .geo_credits import manifest
+from .geo_import import save, vector
+from .geo_store import GeoError, filehash
+from .pages import collection
+from .service_workflow import check_cancelled, label
+from .thematic import plan
+from .thematic_render import preview
+
+METRICS = ("svc_10k", "pop_km2", "svc_km2", "svc_capita", "low_cover")
+UNITS = ("services/10000 people", "people/km²", "services/km²", "services/person", "flag")
+
+
+def assign(areas, points, check):
+    """Count only uniquely interior points. Never allocate ties by feature order."""
+    if points.crs() != areas.crs() or QgsWkbTypes.flatType(points.wkbType()) != QgsWkbTypes.Point:
+        raise GeoError("Prepare single service points in the same CRS as the polygons")
+    index = QgsSpatialIndex(flags=QgsSpatialIndex.FlagStoreFeatureGeometries)
+    counts, review = {}, set()
+    for area in areas.getFeatures():
+        check()
+        if not index.addFeature(area):
+            raise GeoError("Cannot index region")
+        counts[area.id()] = 0
+    stats = dict(assigned=0, outside=0, ambiguous=0)
+    for point in points.getFeatures():
+        check()
+        geom = point.geometry()
+        hits = []
+        for fid in index.intersects(geom.boundingBox()):
+            check()
+            if index.geometry(fid).intersects(geom):
+                hits.append(fid)
+        if not hits:
+            stats["outside"] += 1
+        elif len(hits) == 1 and index.geometry(hits[0]).contains(geom):
+            counts[hits[0]] += 1
+            stats["assigned"] += 1
+        else:
+            stats["ambiguous"] += 1
+            review.update(hits)
+    return counts, review, stats
+
+
+def quantity(value, integer=False):
+    if QgsVariantUtils.isNull(value):
+        return None
+    if not math.isfinite(value) or value < 0 or (integer and (int(value) != value or value >= 2**63)):
+        raise GeoError("Invalid population or service count / قيمة سكان أو عدد خدمات غير صالح")
+    return int(value) if integer else value
+
+
+def calculate(areas, population, count, points, threshold, transform, check):
+    if int(areas.geometryType()) != 2 or not math.isfinite(threshold) or threshold <= 0:
+        raise GeoError("Choose polygons and a positive threshold / اختر مضلعات وحدًا موجبًا")
+    for name in ([population, count] if count else [population]):
+        if areas.fields().indexOf(name) < 0 or not areas.fields().field(name).isNumeric():
+            raise GeoError("Expected an existing numeric field / اختر حقلاً رقميًا موجودًا")
+    if population == count:
+        raise GeoError("Choose distinct population and service fields")
+    names = ["area_km2", "pop_km2", "svc_capita", "svc_10k", "svc_km2", "low_cover", "needs_review"]
+    if not count:
+        names.append("service_count")
+    check_new_fields(areas, names, label)
+    measure = QgsDistanceArea()
+    measure.setSourceCrs(areas.crs(), transform)
+    if not measure.setEllipsoid("WGS84"):
+        raise GeoError("WGS84 unavailable")
+    result = areas.materialize(QgsFeatureRequest())
+    counts, review, assignment = ({}, set(), None) if count else assign(result, points, check)
+    totals = dict(low=0, adequate=0, unknown=0, review=len(review))
+    with edit(result):
+        for name in names:
+            kind = QMetaType.Type.Double
+            if name == "service_count":
+                kind = QMetaType.Type.LongLong
+            elif name in ("low_cover", "needs_review"):
+                kind = QMetaType.Type.Int
+            if not result.addAttribute(QgsField(name, kind)):
+                raise GeoError("Cannot add " + name)
+        for f in result.getFeatures():
+            check()
+            area = measure.measureArea(f.geometry()) / 1e6
+            if not math.isfinite(area) or area <= 0:
+                raise GeoError("Invalid ellipsoidal area")
+            pop = quantity(f[population])
+            flagged = f.id() in review
+            services = quantity(f[count], True) if count else (None if flagged else counts[f.id()])
+            rate = services / pop if pop and services is not None else None
+            per10k = services * 10000 / pop if rate is not None else None
+            low = int(per10k < threshold) if per10k is not None else None
+            totals["unknown" if low is None else "low" if low else "adequate"] += 1
+            values = [area, pop / area if pop is not None else None, rate, per10k,
+                      services / area if services is not None else None, low, int(flagged)]
+            if not count:
+                values.append(services)
+            for name, value in zip(names, values):
+                if value is not None and not math.isfinite(value):
+                    raise GeoError("Indicator outside numeric range")
+                if not result.changeAttributeValue(f.id(), result.fields().indexOf(name),
+                                                   NULL if value is None else value):
+                    raise GeoError("Cannot write " + name)
+    return result, totals, assignment
+
+
+def export(areas, population, count, points, threshold, metric, dest, transform, check):
+    if bool(count) == bool(points) or metric not in METRICS or dest.exists():
+        raise GeoError("Select either service points or a count field and a new folder")
+    inputs = [areas] + ([points] if points else [])
+    reports = [plan(path, check=check) for path in inputs]
+    if reports[0]["selected"] != "boundaries" or (points and (
+            reports[1]["selected"] != "points" or reports[1]["regions"] != reports[0]["regions"])):
+        raise GeoError("Expected polygons and matching service coverage")
+    layers = [vector(path, {}, check) for path in inputs]
+    result, totals, assignment = calculate(layers[0], population, count,
+        layers[1] if points else None, threshold, transform, check)
+    del layers
+    report = dict(schema="population-services/1", regions=reports[0]["regions"],
+                  input_hashes=[r["sha256"] for r in reports], population=population,
+                  services=count or "service_count", threshold_per_10000=threshold,
+                  coverage=totals, assignment=assignment, ellipsoid="WGS84",
+                  metric=metric, unit=UNITS[METRICS.index(metric)], **manifest(reports))
+    if totals["review"]:
+        report["warnings"].append("Ambiguous service assignments / راجع الخدمات على الحدود")
+    with collection(dest, check) as stage:
+        save(result, stage, {}, report, transform, check)
+        del result
+        layer = vector(stage / "data.gpkg", {}, check)
+        try:
+            valid = []
+            for f in layer.getFeatures():
+                check()
+                if not QgsVariantUtils.isNull(f[metric]):
+                    valid.append(f[metric])
+            if metric == "low_cover" or not valid:
+                from qgis.core import QgsCategorizedSymbolRenderer, QgsRendererCategory, QgsFillSymbol
+                items = [(None, "Unknown / غير معروف", "#bdbdbd")]
+                if metric == "low_cover":
+                    items = [(0, "Meets threshold / يحقق الحد", "#007f80"),
+                             (1, "Below threshold / أقل من الحد", "#c44e16")] + items
+                legend = [dict(label=title, color=ink, count=valid.count(key) if key is not None
+                               else layer.featureCount() - len(valid)) for key, title, ink in items]
+                layer.setRenderer(QgsCategorizedSymbolRenderer(metric, [
+                    QgsRendererCategory(key, QgsFillSymbol.createSimple(dict(color=ink)), title)
+                    for key, title, ink in items]))
+                fit = None
+            else:
+                fit, legend, info = choropleth.style(layer, metric, dict(method="quantile", classes=5),
+                    dict(role="rate", unit=report["unit"], denominator=1, credit="Derived"), check)
+                report["classification"] = info
+                report["warnings"].extend(fit.warnings)
+            report["legend"] = legend
+            preview(layer, None, stage / "preview.png", check)
+            qml = str(stage / "style.qml")
+            if not layer.saveNamedStyle(qml)[1] or not layer.loadNamedStyle(qml)[1]:
+                raise GeoError("Cannot round-trip style")
+            if fit:
+                choropleth.verify(layer, metric, fit, legend, check)
+        finally:
+            del layer
+        for path, receipt in zip(inputs, reports):
+            if filehash(path, check) != receipt["sha256"]:
+                raise GeoError("Input changed during analysis")
+        report["hashes"] = {name: filehash(stage / name, check)
+                            for name in ("data.gpkg", "style.qml", "preview.png")}
+        (stage / "map.json").write_text(json.dumps(report, ensure_ascii=False, allow_nan=False,
+                                                    indent=2), encoding="utf8")
+    return report
+
+
+class PopulationServices(QgsProcessingAlgorithm):
+    def name(self):
+        return "population_services"
+
+    def displayName(self):
+        return label("Population and service coverage maps", "خرائط السكان وتغطية الخدمات")
+
+    def groupId(self):
+        return "globalatlas"
+
+    def group(self):
+        return label("Global atlas data", "بيانات الأطلس العالمي")
+
+    def createInstance(self):
+        return PopulationServices()
+
+    def shortHelpString(self):
+        return label("Use audited 4B polygons with population and either a count field or matching "
+                     "4B single points. Below the threshold is low. Review ambiguous boundaries.",
+                     "اختر مضلعات 4B وحقل السكان ثم حقل عدد الخدمات أو نقاط 4B متطابقة. "
+                     "التغطية منخفضة تحت الحد المحدد. راجع النقاط الحدودية.")
+
+    def initAlgorithm(self, config=None):
+        self.addParameter(QgsProcessingParameterFile("AREAS", label("4B polygons", "مضلعات 4B")))
+        self.addParameter(QgsProcessingParameterString("POPULATION", label("Population field", "حقل السكان")))
+        self.addParameter(QgsProcessingParameterString("COUNT", label("Service count field", "حقل عدد الخدمات"), optional=True))
+        self.addParameter(QgsProcessingParameterFile("POINTS", label("4B service points", "نقاط الخدمات 4B"), optional=True))
+        self.addParameter(QgsProcessingParameterNumber("THRESHOLD", label("Minimum services per 10,000", "الحد الأدنى لكل ١٠ آلاف"),
+                          type=QgsProcessingParameterNumber.Double, minValue=0))
+        self.addParameter(QgsProcessingParameterEnum("METRIC", label("Map indicator", "مؤشر الخريطة"),
+                          options=["Services per 10,000 / خدمات لكل ١٠ آلاف", "Population per km² / كثافة السكان",
+                                   "Services per km² / كثافة الخدمات", "Services per person / نصيب الفرد",
+                                   "Low coverage / التغطية المنخفضة"], defaultValue=0))
+        self.addParameter(QgsProcessingParameterFolderDestination("OUTPUT", label("New folder", "مجلد جديد")))
+        for key in ("GPKG", "PNG", "QML", "JSON"):
+            self.addOutput(QgsProcessingOutputFile(key, key))
+
+    def processAlgorithm(self, parameters, context, feedback):
+        dest = Path(self.parameterAsString(parameters, "OUTPUT", context))
+        points = self.parameterAsFile(parameters, "POINTS", context)
+        try:
+            report = export(Path(self.parameterAsFile(parameters, "AREAS", context)),
+                            self.parameterAsString(parameters, "POPULATION", context),
+                            self.parameterAsString(parameters, "COUNT", context),
+                            Path(points) if points else None,
+                            self.parameterAsDouble(parameters, "THRESHOLD", context),
+                            METRICS[self.parameterAsEnum(parameters, "METRIC", context)],
+                            dest, context.transformContext(), lambda: check_cancelled(feedback))
+        except (ValueError, KeyError, TypeError, IndexError, OSError, RuntimeError, ArithmeticError) as exc:
+            # Release Python exception frames holding QGIS objects before crossing SIP.
+            message = str(exc)
+        else:
+            message = None
+        if message is not None:
+            raise QgsProcessingException(message)
+        for warning in report["warnings"]:
+            feedback.pushWarning(warning)
+        feedback.setProgress(100)
+        return dict(OUTPUT=str(dest), GPKG=str(dest / "data.gpkg"), PNG=str(dest / "preview.png"),
+                    QML=str(dest / "style.qml"), JSON=str(dest / "map.json"))

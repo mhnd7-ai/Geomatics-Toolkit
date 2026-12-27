@@ -140,6 +140,8 @@ class SurveyProvider(QgsProcessingProvider):
         self.addAlgorithm(ThematicPlan())
         from .thematic_style_algorithm import ThematicStyle
         self.addAlgorithm(ThematicStyle())
+        from .population_services import PopulationServices
+        self.addAlgorithm(PopulationServices())
         for name in TITLES:
             self.addAlgorithm(AtlasData(name))
         self.addAlgorithm(ServiceAnalysis())
