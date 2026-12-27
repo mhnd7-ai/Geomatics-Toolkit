@@ -25,8 +25,8 @@ from .thematic import plan, read
 from .globe_prepare import PARTIAL_FIELD
 from .thematic_render import preview
 
-METRICS = ("svc_10k", "pop_km2", "svc_km2", "svc_capita", "low_cover")
-UNITS = ("services/10000 people", "people/km²", "services/km²", "services/person", "flag")
+METRICS = ("svc_10k", "pop_km2", "svc_km2", "svc_capita", "low_cover", "wp_fraction")
+UNITS = ("services/10000 people", "people/km²", "services/km²", "services/person", "flag", "valid fraction (0-1)")
 
 
 def assign(areas, points, check):
@@ -159,7 +159,9 @@ def calculate(areas, population, count, points, threshold, transform, check, gri
 def export(areas, population, count, points, threshold, metric, dest, transform, check, worldpop=None):
     if bool(population) == bool(worldpop):
         raise GeoError("Choose a population field OR WorldPop / اختر حقل السكان أو ملف WorldPop فقط")
-    density_only = worldpop and metric == "pop_km2" and not count and not points
+    if metric == "wp_fraction" and not worldpop:
+        raise GeoError("WorldPop coverage requires a WorldPop raster / اختر ملف WorldPop")
+    density_only = worldpop and metric in ("pop_km2", "wp_fraction") and not count and not points
     if (not density_only and bool(count) == bool(points)) or metric not in METRICS or dest.exists():
         raise GeoError("Select either service points or a count field and a new folder")
     inputs = [areas] + ([points] if points else [])
@@ -278,7 +280,8 @@ class PopulationServices(QgsProcessingAlgorithm):
         self.addParameter(QgsProcessingParameterEnum("METRIC", label("Map indicator", "مؤشر الخريطة"),
                           options=["Services per 10,000 / خدمات لكل ١٠ آلاف", "Population per km² / كثافة السكان",
                                    "Services per km² / كثافة الخدمات", "Services per person / نصيب الفرد",
-                                   "Low coverage / التغطية المنخفضة"], defaultValue=0))
+                                   "Low coverage / التغطية المنخفضة",
+                                   "WorldPop valid fraction / نسبة تغطية بيانات السكان"], defaultValue=0))
         self.addParameter(QgsProcessingParameterFolderDestination("OUTPUT", label("New folder", "مجلد جديد")))
         for key in ("GPKG", "PNG", "QML", "JSON"):
             self.addOutput(QgsProcessingOutputFile(key, key))
@@ -290,7 +293,7 @@ class PopulationServices(QgsProcessingAlgorithm):
         try:
             index = self.parameterAsEnum(parameters, "METRIC", context)
             count = self.parameterAsString(parameters, "COUNT", context)
-            standalone = raster and not points and not count and METRICS[index] == "pop_km2"
+            standalone = raster and not points and not count and METRICS[index] in ("pop_km2", "wp_fraction")
             report = export(Path(self.parameterAsFile(parameters, "AREAS", context)),
                             self.parameterAsString(parameters, "POPULATION", context),
                             count,

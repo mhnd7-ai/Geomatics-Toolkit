@@ -64,6 +64,8 @@ def verify_grid(tmp):
     assert f["wp_observed"] == 7 and f["wp_fraction"] == .5 and f["needs_review"]
     assert all(QgsVariantUtils.isNull(f[k]) for k in ("wp_total","pop_km2","svc_10k"))
     assert info["worldpop"]["complete"] == 3 and info["worldpop"]["incomplete"] == 1
+    coverage, _ = density(base, tmp/"coverage-map", METRIC=5)
+    assert coverage["metric"] == "wp_fraction" and coverage["classification"]["minimum"] == .5
     for patch in [dict(POPULATION="population"), dict(METRIC=0)]:
         try:
             density(base, tmp/"blocked", **patch)
@@ -159,6 +161,8 @@ def world(tmp):
             assert bool(f["needs_review"]) == QgsVariantUtils.isNull(f["wp_total"])
             print("4C.4-B LIVE", iso, level, row["name"], "valid fraction", f["wp_fraction"],
                   "total", f["wp_total"], "observed", f["wp_observed"], flush=True)
+            if level == 1:
+                verify_interior(cache, opts, tmp, row, base)
         cache.offline = False
         successes.append(iso)
         if len(successes) == 3:
@@ -166,3 +170,33 @@ def world(tmp):
     print("4C.4-B live completed", successes, flush=True)
     if not successes:
         print("::warning::No fresh WorldPop downloads. Only synthetic grids verified.")
+
+
+def verify_interior(cache, opts, tmp, row, base):
+    """Compare an interior test window against an independent native GDAL sum."""
+    from survey_tools.globe_data import geom
+    from survey_tools.geo_grid import open_grid
+    ds = open_grid(base/"raster/data.tif")
+    band = ds.GetRasterBand(1)
+    x0, dx, _, y0, _, dy = ds.GetGeoTransform()
+    polygon = geom(row)
+    for j in range(5, ds.RasterYSize-5, 10):
+        for i in range(5, ds.RasterXSize-5, 10):
+            rectangle = QgsRectangle(x0+(i-4)*dx, y0+(j+4)*dy, x0+(i+4)*dx, y0+(j-4)*dy)
+            g = QgsGeometry.fromRect(rectangle)
+            if not polygon.contains(g) or not band.GetMaskBand().ReadAsArray(i-5,j-5,10,10).all():
+                continue
+            expected = float(band.ReadAsArray(i-4,j-4,8,8).sum(dtype=np.float64))
+            if expected <= 0:
+                continue
+            src = tmp/(base.name+"-inner.geojson")
+            src.write_text(json.dumps(dict(type="FeatureCollection", features=[
+                dict(type="Feature", properties=dict(idx=1), geometry=json.loads(g.asJson(17)))])))
+            local = tmp/(base.name+"-inner")
+            prepare(cache, check, check, [row], dict(opts, source="local", input=str(src)), local)
+            _, features = density(base, tmp/(base.name+"-inner-map"), AREAS=str(local/"features/data.gpkg"))
+            observed = features[0]["wp_total"]
+            assert math.isclose(observed, expected, rel_tol=1e-7, abs_tol=1e-7), (observed, expected)
+            print("4C.4-B verified 64 real cells", row["iso"], row["name"], expected, observed, flush=True)
+            return
+    raise AssertionError("No fully observed interior test window")

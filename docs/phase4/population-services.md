@@ -107,3 +107,9 @@ Unsupported grids and mismatched selection receipts are refused.
 وwp_observed يخص الجزء المتاح فقط، وwp_fraction نسبة المساحة ذات البيانات.
 يعتمد تقدير الخلية الجزئية على توزيع متساوٍ داخلها. لا تعتبر المناطق
 غير المغطاة صفرًا. أعد تجهيز البيانات القديمة إذا نقصت خلايا الحواف.
+
+Choose **WorldPop valid fraction** to map coverage quality instead of density.
+This ratio measures the share of the polygon in native grid coordinates
+with usable cells, not the fraction of the population observed.
+اختر نسبة تغطية بيانات السكان لمعاينة صلاحية البيانات. النسبة تخص مساحة
+المنطقة في إحداثيات الشبكة وليست نسبة السكان.
