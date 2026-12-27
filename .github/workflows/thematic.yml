@@ -1,7 +1,8 @@
 name: Thematic acceptance
 on:
+  pull_request:
   push:
-    branches: [feat/phase4c-thematic-maps]
+    branches: ["**"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,8 +27,10 @@ jobs:
           apt-get install -y --no-install-recommends ca-certificates fonts-dejavu-core $extra
           /usr/bin/python3 -c 'from qgis.core import Qgis; assert Qgis.QGIS_VERSION_INT == ${{ matrix.version }}'
           /usr/bin/python3 scripts/build_plugin.py /tmp/build
-          cmp dist/survey_tools-1.10.1.zip /tmp/build/survey_tools-1.10.1.zip
-          /usr/bin/python3 -m zipfile -e dist/survey_tools-1.10.1.zip /tmp/package
+          set -- /tmp/build/survey_tools-*.zip
+          test "$#" -eq 1
+          cmp "dist/$(basename "$1")" "$1"
+          /usr/bin/python3 -m zipfile -e "$1" /tmp/package
           HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH="/tmp/package:/usr/share/qgis/python/plugins" /usr/bin/python3 qa/phase4c1/host.py --world
           HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH="/tmp/package:/usr/share/qgis/python/plugins" /usr/bin/python3 qa/phase4c2/host.py --world
           HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH=/tmp/package /usr/bin/python3 qa/phase4c3a/host.py /tmp/package

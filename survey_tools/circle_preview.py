@@ -22,10 +22,46 @@ class _Anchor(QgsSimpleMarkerSymbolLayer):
         self.points.append((point.x(), point.y()))
 
 
+def _index(points, check):
+    """Balanced center bounds for crowded cells. Never reorder the input."""
+    check()
+    left = bottom = math.inf
+    right = top = radius = -math.inf
+    for i, (x, y, r) in enumerate(points):
+        if i % 1024 == 1023:
+            check()
+        left, right = min(left, x), max(right, x)
+        bottom, top = min(bottom, y), max(top, y)
+        radius = max(radius, r)
+    bounds = (left, bottom, right, top, radius)
+    if len(points) <= 16:
+        return bounds, points, ()
+    axis = 0 if right - left >= top - bottom else 1
+    ordered = sorted(points, key=lambda item: item[axis])
+    mid = len(ordered) // 2
+    return bounds, (), (_index(ordered[:mid], check), _index(ordered[mid:], check))
+
+
+def _intersects(node, circle, check):
+    bounds, points, children = node
+    left, bottom, right, top, radius = bounds
+    x, y, r = circle
+    # Even the largest radius cannot bridge this distance along one axis.
+    if max(left - x, x - right, bottom - y, y - top) >= r + radius:
+        return False
+    if children:
+        check()
+        return any(_intersects(child, circle, check) for child in children)
+    return any(other is not circle and
+               math.hypot(x - other[0], y - other[1]) < r + other[2]
+               for other in points)
+
+
 def _overlaps(grid, check):
     # Cell width is the maximum diameter. Count each circle once, stopping at
     # its first neighbour instead of enumerating every pair in dense clusters.
     count = 0
+    indexes = {}
     for (i, j), cell in grid.items():
         neighbours = [
             grid.get((i + x, j + y), ()) for x in (0, -1, 1) for y in (0, -1, 1)
@@ -41,10 +77,16 @@ def _overlaps(grid, check):
                     count += 1
                     continue
             for group in neighbours:
+                # Keep the cheap early hit for coincident clusters. Build a
+                # tree only if a large cell actually needs a deeper search.
                 found = False
                 for n, other in enumerate(group):
-                    if n % 1024 == 1023:
-                        check()
+                    if n == 16 and len(group) > 64:
+                        key = id(group)
+                        if key not in indexes:
+                            indexes[key] = _index(group, check)
+                        found = _intersects(indexes[key], circle, check)
+                        break
                     u, v, s = other
                     if other is not circle and math.hypot(x - u, y - v) < r + s:
                         found = True

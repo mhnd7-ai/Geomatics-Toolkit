@@ -1,6 +1,6 @@
 """Real boundaries when supplied, always synthetic attributes."""
 import json
-from qgis.core import QgsGeometry, QgsRectangle, QgsProcessingContext, QgsProcessingFeedback
+from qgis.core import QgsGeometry, QgsRectangle, QgsProcessingContext, QgsProcessingFeedback, QgsProcessingException
 from qgis.PyQt.QtGui import QColor
 from survey_tools.globe_data import record, geom
 from survey_tools.globe_prepare import prepare
@@ -81,6 +81,23 @@ def test_fills(tmp, regions=None):
                 CLASSIFICATION=1, CHOROPLETH=json.dumps(settings))
     alg.processAlgorithm(args, QgsProcessingContext(), QgsProcessingFeedback())
     assert (tmp/"pct/style.qml").is_file()
+    # One interior break must produce two classes regardless of the UI count.
+    for auto in (True, False):
+        dest = tmp / f"manual-{auto}"
+        manual = dict(args, CLASSIFICATION=6, CLASSES=5, BREAKS="1",
+                      OUTPUT=str(dest), CHOROPLETH=json.dumps(dict(settings, auto_classes=auto)))
+        alg.processAlgorithm(manual, QgsProcessingContext(), QgsProcessingFeedback())
+        info = json.loads((dest / "classification.json").read_bytes())
+        assert info["boundaries"] == [0, 1, 3] and info["counts"] == [3, 4]
+    for cuts in ("1,1", "2,1", "4"):
+        try:
+            alg.processAlgorithm(dict(manual, BREAKS=cuts, OUTPUT=str(tmp/"invalid-cuts")),
+                                 QgsProcessingContext(), QgsProcessingFeedback())
+        except QgsProcessingException:
+            assert not (tmp/"invalid-cuts").exists()
+        else:
+            raise AssertionError(cuts)
+
     def cancel():
         raise GeoError("Cancelled")
 

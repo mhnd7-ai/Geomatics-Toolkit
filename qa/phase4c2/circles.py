@@ -196,4 +196,15 @@ def verify_overlap_grid():
             for x, y, r in order:
                 grid[math.floor(x/10), math.floor(y/10)].append((x, y, r))
             assert _overlaps(grid, check) == expected
+    # Trigger the indexed path in two adjacent crowded cells. Include a
+    # cross-cell overlap, exact tangency and a coincident pair.
+    points = [(i / 128, 0, .00001) for i in range(256)]
+    points.extend([(.9999, .5, .001), (1.0001, .5, .001),
+                   (.25, .75, .125), (.50, .75, .125),
+                   (.1, .2, .0001), (.1, .2, .0001)])
+    grid = defaultdict(list)
+    for x, y, r in points:
+        grid[math.floor(x), math.floor(y)].append((x, y, r))
+    assert _overlaps(grid, check) == 4
+    assert _overlaps({(0, 0): [(i / 4096, 0, 1e-6) for i in range(4096)]}, check) == 0
     print("4C.3-F overlap grid matches all-pairs reference", flush=True)

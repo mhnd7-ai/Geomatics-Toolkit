@@ -100,7 +100,10 @@ def style(layer, field, options, cfg, check):
             check()
             if not QgsVariantUtils.isNull(f[field]) and (not number(f[d]) or f[d] <= 0):
                 raise GeoError("Missing or nonpositive denominator")
-    if options.get("classes") == "auto":
+    if options.get("method") == "manual":
+        # Interior limits define the bins, even when auto_classes is enabled.
+        options = dict(options, classes=len(options.get("breaks") or ()) + 1)
+    elif options.get("classes") == "auto":
         options = dict(options, classes=min(12, max(2, math.ceil(math.log2(layer.featureCount()) + 1))))
     fit = classify((v for _, v in _observations(layer, field, check)), check=check, **options)
     if (not fit.valid or fit.invalid or (fit.minimum < 0 and not cfg.get("signed"))
