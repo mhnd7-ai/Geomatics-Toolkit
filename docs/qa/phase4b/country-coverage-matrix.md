@@ -1,0 +1,36 @@
+# Thirty target countries
+
+All rows are REAL-DATA BACKEND VERIFIED. Each entry gives requested name → provider label, then the sum of returned geographic records. Counts are regional hits, not distinct institutions. See [IDs, scope, timings, categories and GUI overlap](regional-validation-matrix.csv).
+
+ISO | Boundary | First | Second | Third
+---|---|---|---|---
+EGY | ne 1 | Cairo → Al Qahirah (21) | Alexandria → Al Iskandariyah (15) | Aswan → Aswan (14)
+MAR | gb 1 | Casablanca-Settat → Casablanca-Settat (15) | Rabat-Salé-Kénitra → Rabat-Salé-Kenitra (20) | Marrakech-Safi → Marrakech-Safi (27)
+ZAF | ne 1 | Gauteng → Gauteng (59) | Western Cape → Western Cape (122) | KwaZulu-Natal → KwaZulu-Natal (64)
+KEN | gb 1 | Nairobi → Nairobi (7) | Mombasa → Mombasa (4) | Nakuru → Nakuru (14)
+NGA | ne 1 | Lagos → Lagos (12) | Kano → Kano (16) | Rivers → Rivers (14)
+SAU | ne 1 | Riyadh → Ar Riyad (81) | Makkah → Makkah (66) | Eastern Province → Ash Sharqiyah (90)
+ARE | gb 1 | Abu Dhabi → Abu Dhabi (25) | Dubai → Dubai (13) | Sharjah → Sharjah (12)
+JPN | ne 1 | Tokyo → Tokyo (21) | Osaka → Ōsaka (14) | Hokkaido → Hokkaidō (25)
+CHN | ne 1 | Beijing → Beijing (100) | Shanghai → Shanghai (422) | Guangdong → Guangdong (604)
+IND | ne 1 | Maharashtra → Maharashtra (48) | Kerala → Kerala (10) | Rajasthan → Rajasthan (73)
+IDN | ne 1 | Jakarta → Jakarta Raya (6) | Bali → Bali (9) | West Java → Jawa Barat (25)
+KOR | ne 1 | Seoul → Seoul (12) | Busan → Busan (8) | Jeju → Jeju (8)
+TUR | ne 1 | Istanbul → Istanbul (19) | Ankara → Ankara (52) | Izmir → Izmir (18)
+ITA | gb 2 | Lazio → Lazio (42) | Lombardy → Lombardia (55) | Sicily → Sicilia (51)
+DEU | ne 1 | Bavaria → Bayern (137) | Berlin → Berlin (27) | North Rhine-Westphalia → Nordrhein-Westfalen (129)
+FRA | ne region | Île-de-France → Île-de-France (64) | Provence-Alpes-Côte d'Azur → Provence-Alpes-Côte d'Azur (32) | Brittany → Bretagne (30)
+ESP | gb 1 | Catalonia → Cataluña/Catalunya (40) | Andalusia → Andalucía (64) | Community of Madrid → Comunidad de Madrid (34)
+GBR | gb 1 | England → England (338) | Scotland → Scotland (105) | Wales → Wales (38)
+NOR | ne 1 | Oslo → Oslo (7) | Nordland → Nordland (30) | Finnmark → Finnmark (23)
+GRC | ne 1 | Attica → Attiki (10) | Crete → Kriti (12) | Central Macedonia → Kentriki Makedonia (27)
+USA | ne 1 | California → California (420) | New York → New York (314) | Alaska → Alaska (41)
+CAN | ne 1 | Ontario → Ontario (222) | Quebec → Québec (187) | British Columbia → British Columbia (138)
+MEX | ne 1 | Jalisco → Jalisco (62) | Yucatán → Yucatán (22) | Nuevo León → Nuevo León (33)
+CRI | ne 1 | San José → San José (6) | Alajuela → Alajuela (8) | Limón → Limón (6)
+BRA | ne 1 | São Paulo → São Paulo (242) | Rio de Janeiro → Rio de Janeiro (57) | Amazonas → Amazonas (25)
+ARG | ne 1 | Buenos Aires Province → Buenos Aires (99) | Córdoba → Córdoba (42) | Mendoza → Mendoza (26)
+CHL | ne 1 | Santiago Metropolitan Region → Región Metropolitana de Santiago (21) | Valparaíso → Valparaíso (17) | Magallanes → Magallanes y Antártica Chilena (39)
+PER | ne 1 | Lima → Lima (16) | Cusco → Cusco (16) | Arequipa → Arequipa (24)
+AUS | ne 1 | New South Wales → New South Wales (90) | Queensland → Queensland (114) | Western Australia → Western Australia (123)
+NZL | ne 1 | Auckland → Auckland (19) | Waikato → Waikato (82) | Canterbury → Canterbury (39)

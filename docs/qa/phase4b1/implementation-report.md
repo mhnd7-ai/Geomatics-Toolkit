@@ -1,0 +1,5 @@
+# Changes relative to 184239c
+
+[1fbdeb8](https://github.com/mhnd7-ai/Geomatics-Toolkit/commit/1fbdeb8) changed object disposal, streaming, cache pins, hierarchy review, filters and group publication. [5df2729](https://github.com/mhnd7-ai/Geomatics-Toolkit/commit/5df2729) added independent category retry and corrected filter presentation. [Task review](requirements-traceability.md) gives affected modules and tests. [Developer scripts](../../../qa/phase4b1) use disposable profiles and opt-in sources. Follow existing Desktop paths with an unpacked plugin on PYTHONPATH. Never run the empty profile probe against an existing profile.
+
+The [experimental ZIP](../../../dist/survey_tools-1.10.1.zip) was rebuilt identically and checked in the [rehearsal](checks.txt). [SHA-256](SHA256SUMS.txt). Metadata, icons, runtime modules and translations travel with the plugin. No evidence or downloaded world layers are required inside the ZIP. Linux installation and functional tests succeeded. Clean shutdown remains unreliable in the older desktop campaign. Review only.

@@ -1,0 +1,7 @@
+  a72b02:	48 8b 43 18          	mov    0x18(%rbx),%rax
+  a72b06:	4c 8d a0 80 00 00 00 	lea    0x80(%rax),%r12
+  a72b0d:	4c 89 e7             	mov    %r12,%rdi
+  a72b10:	e8 0b 29 a0 ff       	call   475420 <QMutex::lock()@plt>
+  a72b15:	48 8d 7b 10          	lea    0x10(%rbx),%rdi
+  a72b19:	e8 f2 54 a0 ff       	call   478010 <QSqlDatabase::removeDatabase(QString const&)@plt>
+  a72b1e:	48 8b 6b 18          	mov    0x18(%rbx),%rbp

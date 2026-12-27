@@ -1,0 +1,2987 @@
+[
+ {
+  "continent": "Africa",
+  "country": "Egypt",
+  "iso": "EGY",
+  "request": "Cairo",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "EGY",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "EGY-1533"
+   ]
+  ],
+  "epsg": "EPSG:32636",
+  "counts": {
+   "roads": 20,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 20.711,
+  "rss_kib": 222784,
+  "offline": true,
+  "integrity": "EGY0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Africa",
+  "country": "Egypt",
+  "iso": "EGY",
+  "request": "Alexandria",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "EGY",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "EGY-1543"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 13,
+   "airports": 1,
+   "rivers": 1
+  },
+  "profile": "low",
+  "seconds": 7.907,
+  "rss_kib": 225216,
+  "offline": true,
+  "integrity": "EGY1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Africa",
+  "country": "Egypt",
+  "iso": "EGY",
+  "request": "Aswan",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "EGY",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "EGY-1548"
+   ]
+  ],
+  "epsg": "EPSG:32636",
+  "counts": {
+   "roads": 13,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 6.415,
+  "rss_kib": 226624,
+  "offline": true,
+  "integrity": "EGY2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Africa",
+  "country": "Morocco",
+  "iso": "MAR",
+  "request": "Casablanca-Settat",
+  "provider": "gb",
+  "level": "1",
+  "version": "MAR-ADM1-70788906",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "MAR",
+    "1",
+    "MAR-ADM1-70788906",
+    "70788906B33851053053385"
+   ]
+  ],
+  "epsg": "EPSG:32629",
+  "counts": {
+   "roads": 13,
+   "airports": 2,
+   "lakes": 0
+  },
+  "profile": "balanced",
+  "seconds": 17.026,
+  "rss_kib": 225924,
+  "offline": true,
+  "integrity": "MAR0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Africa",
+  "country": "Morocco",
+  "iso": "MAR",
+  "request": "Rabat-Salé-Kénitra",
+  "provider": "gb",
+  "level": "1",
+  "version": "MAR-ADM1-70788906",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "MAR",
+    "1",
+    "MAR-ADM1-70788906",
+    "70788906B15955360211262"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 18,
+   "airports": 1,
+   "rivers": 1
+  },
+  "profile": "balanced",
+  "seconds": 8.107,
+  "rss_kib": 228228,
+  "offline": true,
+  "integrity": "MAR1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Africa",
+  "country": "Morocco",
+  "iso": "MAR",
+  "request": "Marrakech-Safi",
+  "provider": "gb",
+  "level": "1",
+  "version": "MAR-ADM1-70788906",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "MAR",
+    "1",
+    "MAR-ADM1-70788906",
+    "70788906B60308563647099"
+   ]
+  ],
+  "epsg": "EPSG:32629",
+  "counts": {
+   "roads": 25,
+   "airports": 1,
+   "ports": 1
+  },
+  "profile": "balanced",
+  "seconds": 6.701,
+  "rss_kib": 229892,
+  "offline": true,
+  "integrity": "MAR2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Africa",
+  "country": "South Africa",
+  "iso": "ZAF",
+  "request": "Gauteng",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "ZAF",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "ZAF-1208"
+   ]
+  ],
+  "epsg": "EPSG:32735",
+  "counts": {
+   "roads": 57,
+   "airports": 1,
+   "lakes": 1
+  },
+  "profile": "low",
+  "seconds": 20.165,
+  "rss_kib": 221464,
+  "offline": true,
+  "integrity": "ZAF0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Africa",
+  "country": "South Africa",
+  "iso": "ZAF",
+  "request": "Western Cape",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "ZAF",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "ZAF-1189"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 117,
+   "airports": 1,
+   "rivers": 4
+  },
+  "profile": "low",
+  "seconds": 7.216,
+  "rss_kib": 225048,
+  "offline": true,
+  "integrity": "ZAF1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Africa",
+  "country": "South Africa",
+  "iso": "ZAF",
+  "request": "KwaZulu-Natal",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "ZAF",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "ZAF-1216"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 63,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 6.819,
+  "rss_kib": 226328,
+  "offline": true,
+  "integrity": "ZAF2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Africa",
+  "country": "Kenya",
+  "iso": "KEN",
+  "request": "Nairobi",
+  "provider": "gb",
+  "level": "1",
+  "version": "KEN-ADM1-32016919",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "KEN",
+    "1",
+    "KEN-ADM1-32016919",
+    "32016919B57908315498598"
+   ]
+  ],
+  "epsg": "EPSG:32737",
+  "counts": {
+   "roads": 6,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 23.692,
+  "rss_kib": 235736,
+  "offline": true,
+  "integrity": "KEN0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Africa",
+  "country": "Kenya",
+  "iso": "KEN",
+  "request": "Mombasa",
+  "provider": "gb",
+  "level": "1",
+  "version": "KEN-ADM1-32016919",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "KEN",
+    "1",
+    "KEN-ADM1-32016919",
+    "32016919B10079274489584"
+   ]
+  ],
+  "epsg": "EPSG:32737",
+  "counts": {
+   "roads": 3,
+   "airports": 1,
+   "rivers": 0
+  },
+  "profile": "low",
+  "seconds": 7.824,
+  "rss_kib": 235736,
+  "offline": true,
+  "integrity": "KEN1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Africa",
+  "country": "Kenya",
+  "iso": "KEN",
+  "request": "Nakuru",
+  "provider": "gb",
+  "level": "1",
+  "version": "KEN-ADM1-32016919",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "KEN",
+    "1",
+    "KEN-ADM1-32016919",
+    "32016919B45810624453485"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 14,
+   "airports": 0,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 5.538,
+  "rss_kib": 235736,
+  "offline": true,
+  "integrity": "KEN2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Africa",
+  "country": "Nigeria",
+  "iso": "NGA",
+  "request": "Lagos",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "NGA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NGA-2850"
+   ]
+  ],
+  "epsg": "EPSG:32631",
+  "counts": {
+   "roads": 11,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "balanced",
+  "seconds": 15.782,
+  "rss_kib": 230404,
+  "offline": true,
+  "integrity": "NGA0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Africa",
+  "country": "Nigeria",
+  "iso": "NGA",
+  "request": "Kano",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "NGA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NGA-2869"
+   ]
+  ],
+  "epsg": "EPSG:32632",
+  "counts": {
+   "roads": 14,
+   "airports": 1,
+   "rivers": 1
+  },
+  "profile": "balanced",
+  "seconds": 6.871,
+  "rss_kib": 230404,
+  "offline": true,
+  "integrity": "NGA1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Africa",
+  "country": "Nigeria",
+  "iso": "NGA",
+  "request": "Rivers",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 2,
+  "selection": [
+   [
+    "ne",
+    "NGA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NGA-2844"
+   ]
+  ],
+  "epsg": "EPSG:32632",
+  "counts": {
+   "roads": 12,
+   "airports": 1,
+   "ports": 1
+  },
+  "profile": "balanced",
+  "seconds": 9.232,
+  "rss_kib": 230660,
+  "offline": true,
+  "integrity": "NGA2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "Saudi Arabia",
+  "iso": "SAU",
+  "request": "Riyadh",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "SAU",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "SAU-1097"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 80,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 13.6,
+  "rss_kib": 226840,
+  "offline": true,
+  "integrity": "SAU0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "Saudi Arabia",
+  "iso": "SAU",
+  "request": "Makkah",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "SAU",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "SAU-888"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 65,
+   "airports": 1,
+   "rivers": 0
+  },
+  "profile": "low",
+  "seconds": 3.562,
+  "rss_kib": 226840,
+  "offline": true,
+  "integrity": "SAU1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "Saudi Arabia",
+  "iso": "SAU",
+  "request": "Eastern Province",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "SAU",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "SAU-1098"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 89,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 8.301,
+  "rss_kib": 226840,
+  "offline": true,
+  "integrity": "SAU2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "United Arab Emirates",
+  "iso": "ARE",
+  "request": "Abu Dhabi",
+  "provider": "gb",
+  "level": "1",
+  "version": "ARE-ADM1-86790563",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "ARE",
+    "1",
+    "ARE-ADM1-86790563",
+    "86790563B99975224300185"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 24,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 18.053,
+  "rss_kib": 257296,
+  "offline": true,
+  "integrity": "ARE0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "United Arab Emirates",
+  "iso": "ARE",
+  "request": "Dubai",
+  "provider": "gb",
+  "level": "1",
+  "version": "ARE-ADM1-86790563",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "ARE",
+    "1",
+    "ARE-ADM1-86790563",
+    "86790563B34058819691262"
+   ]
+  ],
+  "epsg": "EPSG:32640",
+  "counts": {
+   "roads": 12,
+   "airports": 1,
+   "rivers": 0
+  },
+  "profile": "low",
+  "seconds": 5.945,
+  "rss_kib": 257296,
+  "offline": true,
+  "integrity": "ARE1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "United Arab Emirates",
+  "iso": "ARE",
+  "request": "Sharjah",
+  "provider": "gb",
+  "level": "1",
+  "version": "ARE-ADM1-86790563",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "ARE",
+    "1",
+    "ARE-ADM1-86790563",
+    "86790563B63760912918903"
+   ]
+  ],
+  "epsg": "EPSG:32640",
+  "counts": {
+   "roads": 11,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 7.385,
+  "rss_kib": 257296,
+  "offline": true,
+  "integrity": "ARE2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "Japan",
+  "iso": "JPN",
+  "request": "Tokyo",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "JPN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "JPN-1860"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 20,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "balanced",
+  "seconds": 19.899,
+  "rss_kib": 230660,
+  "offline": true,
+  "integrity": "JPN0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "Japan",
+  "iso": "JPN",
+  "request": "Osaka",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "JPN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "JPN-1852"
+   ]
+  ],
+  "epsg": "EPSG:32653",
+  "counts": {
+   "roads": 12,
+   "airports": 2,
+   "rivers": 0
+  },
+  "profile": "balanced",
+  "seconds": 9.656,
+  "rss_kib": 230660,
+  "offline": true,
+  "integrity": "JPN1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "Japan",
+  "iso": "JPN",
+  "request": "Hokkaido",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "JPN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "JPN-1847"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 23,
+   "airports": 1,
+   "ports": 1
+  },
+  "profile": "balanced",
+  "seconds": 6.212,
+  "rss_kib": 230660,
+  "offline": true,
+  "integrity": "JPN2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "China",
+  "iso": "CHN",
+  "request": "Beijing",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CHN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CHN-1155"
+   ]
+  ],
+  "epsg": "EPSG:32650",
+  "counts": {
+   "roads": 99,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 27.797,
+  "rss_kib": 228504,
+  "offline": true,
+  "integrity": "CHN0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "China",
+  "iso": "CHN",
+  "request": "Shanghai",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CHN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CHN-1819"
+   ]
+  ],
+  "epsg": "EPSG:32651",
+  "counts": {
+   "roads": 419,
+   "airports": 2,
+   "rivers": 1
+  },
+  "profile": "low",
+  "seconds": 7.294,
+  "rss_kib": 228504,
+  "offline": true,
+  "integrity": "CHN1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "China",
+  "iso": "CHN",
+  "request": "Guangdong",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CHN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CHN-1180"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 599,
+   "airports": 2,
+   "ports": 3
+  },
+  "profile": "low",
+  "seconds": 6.144,
+  "rss_kib": 229016,
+  "offline": true,
+  "integrity": "CHN2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "India",
+  "iso": "IND",
+  "request": "Maharashtra",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "IND",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "IND-2447"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 42,
+   "airports": 6,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 14.929,
+  "rss_kib": 257296,
+  "offline": true,
+  "integrity": "IND0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "India",
+  "iso": "IND",
+  "request": "Kerala",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "IND",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "IND-2442"
+   ]
+  ],
+  "epsg": "EPSG:32643",
+  "counts": {
+   "roads": 7,
+   "airports": 3,
+   "rivers": 0
+  },
+  "profile": "low",
+  "seconds": 4.794,
+  "rss_kib": 257296,
+  "offline": true,
+  "integrity": "IND1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "India",
+  "iso": "IND",
+  "request": "Rajasthan",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "IND",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "IND-3250"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 70,
+   "airports": 3,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 5.891,
+  "rss_kib": 257296,
+  "offline": true,
+  "integrity": "IND2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "Indonesia",
+  "iso": "IDN",
+  "request": "Jakarta",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 2,
+  "selection": [
+   [
+    "ne",
+    "IDN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "IDN-1227"
+   ]
+  ],
+  "epsg": "EPSG:32748",
+  "counts": {
+   "roads": 6,
+   "airports": 0,
+   "lakes": 0
+  },
+  "profile": "balanced",
+  "seconds": 10.129,
+  "rss_kib": 230660,
+  "offline": true,
+  "integrity": "IDN0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "Indonesia",
+  "iso": "IDN",
+  "request": "Bali",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "IDN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "IDN-1232"
+   ]
+  ],
+  "epsg": "EPSG:32750",
+  "counts": {
+   "roads": 9,
+   "airports": 0,
+   "rivers": 0
+  },
+  "profile": "balanced",
+  "seconds": 6.256,
+  "rss_kib": 230660,
+  "offline": true,
+  "integrity": "IDN1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "Indonesia",
+  "iso": "IDN",
+  "request": "West Java",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "IDN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "IDN-1223"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 24,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "balanced",
+  "seconds": 6.221,
+  "rss_kib": 230660,
+  "offline": true,
+  "integrity": "IDN2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "Republic of Korea",
+  "iso": "KOR",
+  "request": "Seoul",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "KOR",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "KOR-2497"
+   ]
+  ],
+  "epsg": "EPSG:32652",
+  "counts": {
+   "roads": 11,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 11.198,
+  "rss_kib": 229272,
+  "offline": true,
+  "integrity": "KOR0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "Republic of Korea",
+  "iso": "KOR",
+  "request": "Busan",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "KOR",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "KOR-2507"
+   ]
+  ],
+  "epsg": "EPSG:32652",
+  "counts": {
+   "roads": 7,
+   "airports": 0,
+   "rivers": 1
+  },
+  "profile": "low",
+  "seconds": 5.967,
+  "rss_kib": 229272,
+  "offline": true,
+  "integrity": "KOR1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "Republic of Korea",
+  "iso": "KOR",
+  "request": "Jeju",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "KOR",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "KOR-2510"
+   ]
+  ],
+  "epsg": "EPSG:32652",
+  "counts": {
+   "roads": 8,
+   "airports": 0,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 5.736,
+  "rss_kib": 229272,
+  "offline": true,
+  "integrity": "KOR2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "Turkey",
+  "iso": "TUR",
+  "request": "Istanbul",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "TUR",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "TUR-2265"
+   ]
+  ],
+  "epsg": "EPSG:32635",
+  "counts": {
+   "roads": 18,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 9.308,
+  "rss_kib": 257296,
+  "offline": true,
+  "integrity": "TUR0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "Turkey",
+  "iso": "TUR",
+  "request": "Ankara",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "TUR",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "TUR-3008"
+   ]
+  ],
+  "epsg": "EPSG:32636",
+  "counts": {
+   "roads": 50,
+   "airports": 1,
+   "rivers": 1
+  },
+  "profile": "low",
+  "seconds": 2.697,
+  "rss_kib": 257296,
+  "offline": true,
+  "integrity": "TUR1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Asia",
+  "country": "Turkey",
+  "iso": "TUR",
+  "request": "Izmir",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "TUR",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "TUR-2230"
+   ]
+  ],
+  "epsg": "EPSG:32635",
+  "counts": {
+   "roads": 17,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 4.633,
+  "rss_kib": 257808,
+  "offline": true,
+  "integrity": "TUR2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "Italy",
+  "iso": "ITA",
+  "request": "Lazio",
+  "provider": "gb",
+  "level": "2",
+  "version": "ITA-ADM2-23120603",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "ITA",
+    "2",
+    "ITA-ADM2-23120603",
+    "23120603B86473916475875"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 40,
+   "airports": 1,
+   "lakes": 1
+  },
+  "profile": "balanced",
+  "seconds": 30.377,
+  "rss_kib": 279496,
+  "offline": true,
+  "integrity": "ITA0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "Italy",
+  "iso": "ITA",
+  "request": "Lombardy",
+  "provider": "gb",
+  "level": "2",
+  "version": "ITA-ADM2-23120603",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "ITA",
+    "2",
+    "ITA-ADM2-23120603",
+    "23120603B71310509030930"
+   ]
+  ],
+  "epsg": "EPSG:32632",
+  "counts": {
+   "roads": 48,
+   "airports": 3,
+   "rivers": 4
+  },
+  "profile": "balanced",
+  "seconds": 3.889,
+  "rss_kib": 280008,
+  "offline": true,
+  "integrity": "ITA1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "Italy",
+  "iso": "ITA",
+  "request": "Sicily",
+  "provider": "gb",
+  "level": "2",
+  "version": "ITA-ADM2-23120603",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 0,
+  "selection": [
+   [
+    "gb",
+    "ITA",
+    "2",
+    "ITA-ADM2-23120603",
+    "23120603B91569774900330"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 47,
+   "airports": 2,
+   "ports": 2
+  },
+  "profile": "balanced",
+  "seconds": 3.627,
+  "rss_kib": 280648,
+  "offline": true,
+  "integrity": "ITA2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "Germany",
+  "iso": "DEU",
+  "request": "Bavaria",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "DEU",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "DEU-1591"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 133,
+   "airports": 3,
+   "lakes": 1
+  },
+  "profile": "low",
+  "seconds": 6.793,
+  "rss_kib": 229272,
+  "offline": true,
+  "integrity": "DEU0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "Germany",
+  "iso": "DEU",
+  "request": "Berlin",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "DEU",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "DEU-1599"
+   ]
+  ],
+  "epsg": "EPSG:32633",
+  "counts": {
+   "roads": 26,
+   "airports": 1,
+   "rivers": 0
+  },
+  "profile": "low",
+  "seconds": 4.005,
+  "rss_kib": 229272,
+  "offline": true,
+  "integrity": "DEU1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "Germany",
+  "iso": "DEU",
+  "request": "North Rhine-Westphalia",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "DEU",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "DEU-1572"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 127,
+   "airports": 2,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 4.313,
+  "rss_kib": 229272,
+  "offline": true,
+  "integrity": "DEU2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "France",
+  "iso": "FRA",
+  "request": "Île-de-France",
+  "provider": "ne",
+  "level": "region",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 8,
+  "selection": [
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5333"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5306"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5344"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5349"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5357"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5289"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5342"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5350"
+   ]
+  ],
+  "epsg": "EPSG:32631",
+  "counts": {
+   "roads": 62,
+   "airports": 2,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 14.006,
+  "rss_kib": 257808,
+  "offline": true,
+  "integrity": "FRA0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "France",
+  "iso": "FRA",
+  "request": "Provence-Alpes-Côte d'Azur",
+  "provider": "ne",
+  "level": "region",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 6,
+  "selection": [
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5266"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5265"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5304"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5351"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5274"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5352"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 28,
+   "airports": 2,
+   "rivers": 2
+  },
+  "profile": "low",
+  "seconds": 2.958,
+  "rss_kib": 257808,
+  "offline": true,
+  "integrity": "FRA1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "France",
+  "iso": "FRA",
+  "request": "Brittany",
+  "provider": "ne",
+  "level": "region",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 4,
+  "selection": [
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5327"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5292"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5283"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5308"
+   ]
+  ],
+  "epsg": "EPSG:32630",
+  "counts": {
+   "roads": 26,
+   "airports": 0,
+   "ports": 4
+  },
+  "profile": "low",
+  "seconds": 3.785,
+  "rss_kib": 257808,
+  "offline": true,
+  "integrity": "FRA2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "Spain",
+  "iso": "ESP",
+  "request": "Catalonia",
+  "provider": "gb",
+  "level": "1",
+  "version": "ESP-ADM1-25490228",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 0,
+  "selection": [
+   [
+    "gb",
+    "ESP",
+    "1",
+    "ESP-ADM1-25490228",
+    "25490228B80227492032103"
+   ]
+  ],
+  "epsg": "EPSG:32631",
+  "counts": {
+   "roads": 39,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "balanced",
+  "seconds": 53.829,
+  "rss_kib": 336676,
+  "offline": true,
+  "integrity": "ESP0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "Spain",
+  "iso": "ESP",
+  "request": "Andalusia",
+  "provider": "gb",
+  "level": "1",
+  "version": "ESP-ADM1-25490228",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "ESP",
+    "1",
+    "ESP-ADM1-25490228",
+    "25490228B88831207743232"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 61,
+   "airports": 1,
+   "rivers": 2
+  },
+  "profile": "balanced",
+  "seconds": 6.646,
+  "rss_kib": 336676,
+  "offline": true,
+  "integrity": "ESP1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "Spain",
+  "iso": "ESP",
+  "request": "Community of Madrid",
+  "provider": "gb",
+  "level": "1",
+  "version": "ESP-ADM1-25490228",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 0,
+  "selection": [
+   [
+    "gb",
+    "ESP",
+    "1",
+    "ESP-ADM1-25490228",
+    "25490228B43154843394848"
+   ]
+  ],
+  "epsg": "EPSG:32630",
+  "counts": {
+   "roads": 33,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "balanced",
+  "seconds": 6.361,
+  "rss_kib": 336676,
+  "offline": true,
+  "integrity": "ESP2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "United Kingdom",
+  "iso": "GBR",
+  "request": "England",
+  "provider": "gb",
+  "level": "1",
+  "version": "GBR-ADM1-14339913",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "GBR",
+    "1",
+    "GBR-ADM1-14339913",
+    "14339913B95766344400054"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 329,
+   "airports": 9,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 7.534,
+  "rss_kib": 233240,
+  "offline": true,
+  "integrity": "GBR0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "United Kingdom",
+  "iso": "GBR",
+  "request": "Scotland",
+  "provider": "gb",
+  "level": "1",
+  "version": "GBR-ADM1-14339913",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "GBR",
+    "1",
+    "GBR-ADM1-14339913",
+    "14339913B23556801435424"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 94,
+   "airports": 6,
+   "rivers": 5
+  },
+  "profile": "low",
+  "seconds": 6.514,
+  "rss_kib": 233240,
+  "offline": true,
+  "integrity": "GBR1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "United Kingdom",
+  "iso": "GBR",
+  "request": "Wales",
+  "provider": "gb",
+  "level": "1",
+  "version": "GBR-ADM1-14339913",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "GBR",
+    "1",
+    "GBR-ADM1-14339913",
+    "14339913B89763821047858"
+   ]
+  ],
+  "epsg": "EPSG:32630",
+  "counts": {
+   "roads": 36,
+   "airports": 1,
+   "ports": 1
+  },
+  "profile": "low",
+  "seconds": 4.84,
+  "rss_kib": 233240,
+  "offline": true,
+  "integrity": "GBR2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "Norway",
+  "iso": "NOR",
+  "request": "Oslo",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "NOR",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NOR-921"
+   ]
+  ],
+  "epsg": "EPSG:32632",
+  "counts": {
+   "roads": 7,
+   "airports": 0,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 10.318,
+  "rss_kib": 257808,
+  "offline": true,
+  "integrity": "NOR0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "Norway",
+  "iso": "NOR",
+  "request": "Nordland",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "NOR",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NOR-75"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 30,
+   "airports": 0,
+   "rivers": 0
+  },
+  "profile": "low",
+  "seconds": 8.483,
+  "rss_kib": 257808,
+  "offline": true,
+  "integrity": "NOR1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "Norway",
+  "iso": "NOR",
+  "request": "Finnmark",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "NOR",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NOR-1062"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 20,
+   "airports": 1,
+   "ports": 2
+  },
+  "profile": "low",
+  "seconds": 5.887,
+  "rss_kib": 257808,
+  "offline": true,
+  "integrity": "NOR2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "Greece",
+  "iso": "GRC",
+  "request": "Attica",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "GRC",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "GRC-2884"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 9,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "balanced",
+  "seconds": 12.428,
+  "rss_kib": 336676,
+  "offline": true,
+  "integrity": "GRC0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "Greece",
+  "iso": "GRC",
+  "request": "Crete",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "GRC",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "GRC-2990"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 11,
+   "airports": 1,
+   "rivers": 0
+  },
+  "profile": "balanced",
+  "seconds": 3.297,
+  "rss_kib": 336676,
+  "offline": true,
+  "integrity": "GRC1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Europe",
+  "country": "Greece",
+  "iso": "GRC",
+  "request": "Central Macedonia",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "GRC",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "GRC-2991"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 26,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "balanced",
+  "seconds": 1.06,
+  "rss_kib": 336676,
+  "offline": true,
+  "integrity": "GRC2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "North America",
+  "country": "United States of America",
+  "iso": "USA",
+  "request": "California",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "USA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "USA-3521"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 399,
+   "airports": 13,
+   "lakes": 8
+  },
+  "profile": "low",
+  "seconds": 12.585,
+  "rss_kib": 234600,
+  "offline": true,
+  "integrity": "USA0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "North America",
+  "country": "United States of America",
+  "iso": "USA",
+  "request": "New York",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "USA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "USA-3559"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 301,
+   "airports": 6,
+   "rivers": 7
+  },
+  "profile": "low",
+  "seconds": 7.715,
+  "rss_kib": 235368,
+  "offline": true,
+  "integrity": "USA1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "North America",
+  "country": "United States of America",
+  "iso": "USA",
+  "request": "Alaska",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "USA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "USA-3563"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 32,
+   "airports": 5,
+   "ports": 4
+  },
+  "profile": "low",
+  "seconds": 6.733,
+  "rss_kib": 235496,
+  "offline": true,
+  "integrity": "USA2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "North America",
+  "country": "Canada",
+  "iso": "CAN",
+  "request": "Ontario",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CAN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CAN-682"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 164,
+   "airports": 9,
+   "lakes": 49
+  },
+  "profile": "low",
+  "seconds": 12.884,
+  "rss_kib": 258192,
+  "offline": true,
+  "integrity": "CAN0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "North America",
+  "country": "Canada",
+  "iso": "CAN",
+  "request": "Quebec",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CAN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CAN-683"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 147,
+   "airports": 3,
+   "rivers": 37
+  },
+  "profile": "low",
+  "seconds": 7.984,
+  "rss_kib": 258576,
+  "offline": true,
+  "integrity": "CAN1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "North America",
+  "country": "Canada",
+  "iso": "CAN",
+  "request": "British Columbia",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CAN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CAN-633"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 126,
+   "airports": 7,
+   "ports": 5
+  },
+  "profile": "low",
+  "seconds": 5.092,
+  "rss_kib": 258576,
+  "offline": true,
+  "integrity": "CAN2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "North America",
+  "country": "Mexico",
+  "iso": "MEX",
+  "request": "Jalisco",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "MEX",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "MEX-2719"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 59,
+   "airports": 1,
+   "lakes": 2
+  },
+  "profile": "balanced",
+  "seconds": 4.988,
+  "rss_kib": 336676,
+  "offline": true,
+  "integrity": "MEX0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "North America",
+  "country": "Mexico",
+  "iso": "MEX",
+  "request": "Yucatán",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "MEX",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "MEX-2737"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 21,
+   "airports": 1,
+   "rivers": 0
+  },
+  "profile": "balanced",
+  "seconds": 2.401,
+  "rss_kib": 336676,
+  "offline": true,
+  "integrity": "MEX1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "North America",
+  "country": "Mexico",
+  "iso": "MEX",
+  "request": "Nuevo León",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "MEX",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "MEX-2714"
+   ]
+  ],
+  "epsg": "EPSG:32614",
+  "counts": {
+   "roads": 32,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "balanced",
+  "seconds": 2.967,
+  "rss_kib": 336676,
+  "offline": true,
+  "integrity": "MEX2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "North America",
+  "country": "Costa Rica",
+  "iso": "CRI",
+  "request": "San José",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CRI",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CRI-1331"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 6,
+   "airports": 0,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 8.862,
+  "rss_kib": 235496,
+  "offline": true,
+  "integrity": "CRI0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "North America",
+  "country": "Costa Rica",
+  "iso": "CRI",
+  "request": "Alajuela",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CRI",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CRI-1333"
+   ]
+  ],
+  "epsg": "EPSG:32616",
+  "counts": {
+   "roads": 7,
+   "airports": 0,
+   "rivers": 1
+  },
+  "profile": "low",
+  "seconds": 6.35,
+  "rss_kib": 235496,
+  "offline": true,
+  "integrity": "CRI1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "North America",
+  "country": "Costa Rica",
+  "iso": "CRI",
+  "request": "Limón",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CRI",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CRI-1329"
+   ]
+  ],
+  "epsg": "EPSG:32617",
+  "counts": {
+   "roads": 5,
+   "airports": 0,
+   "ports": 1
+  },
+  "profile": "low",
+  "seconds": 6.239,
+  "rss_kib": 235496,
+  "offline": true,
+  "integrity": "CRI2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "South America",
+  "country": "Brazil",
+  "iso": "BRA",
+  "request": "São Paulo",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "BRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "BRA-1311"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 229,
+   "airports": 3,
+   "lakes": 10
+  },
+  "profile": "low",
+  "seconds": 9.491,
+  "rss_kib": 258576,
+  "offline": true,
+  "integrity": "BRA0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "South America",
+  "country": "Brazil",
+  "iso": "BRA",
+  "request": "Rio de Janeiro",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "BRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "BRA-627"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 55,
+   "airports": 1,
+   "rivers": 1
+  },
+  "profile": "low",
+  "seconds": 8.03,
+  "rss_kib": 258576,
+  "offline": true,
+  "integrity": "BRA1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "South America",
+  "country": "Brazil",
+  "iso": "BRA",
+  "request": "Amazonas",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "BRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "BRA-592"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 23,
+   "airports": 2,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 4.628,
+  "rss_kib": 258576,
+  "offline": true,
+  "integrity": "BRA2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "South America",
+  "country": "Argentina",
+  "iso": "ARG",
+  "request": "Buenos Aires Province",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 0,
+  "selection": [
+   [
+    "ne",
+    "ARG",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "ARG-1295"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 96,
+   "airports": 3,
+   "lakes": 0
+  },
+  "profile": "balanced",
+  "seconds": 2.642,
+  "rss_kib": 336676,
+  "offline": true,
+  "integrity": "ARG0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "South America",
+  "country": "Argentina",
+  "iso": "ARG",
+  "request": "Córdoba",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "ARG",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "ARG-1299"
+   ]
+  ],
+  "epsg": "EPSG:32720",
+  "counts": {
+   "roads": 38,
+   "airports": 1,
+   "rivers": 3
+  },
+  "profile": "balanced",
+  "seconds": 2.767,
+  "rss_kib": 336676,
+  "offline": true,
+  "integrity": "ARG1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "South America",
+  "country": "Argentina",
+  "iso": "ARG",
+  "request": "Mendoza",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "ARG",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "ARG-1275"
+   ]
+  ],
+  "epsg": "EPSG:32719",
+  "counts": {
+   "roads": 25,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "balanced",
+  "seconds": 3.381,
+  "rss_kib": 336676,
+  "offline": true,
+  "integrity": "ARG2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "South America",
+  "country": "Chile",
+  "iso": "CHL",
+  "request": "Santiago Metropolitan Region",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CHL",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CHL-2698"
+   ]
+  ],
+  "epsg": "EPSG:32719",
+  "counts": {
+   "roads": 20,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 7.131,
+  "rss_kib": 235496,
+  "offline": true,
+  "integrity": "CHL0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "South America",
+  "country": "Chile",
+  "iso": "CHL",
+  "request": "Valparaíso",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CHL",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CHL-2699"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 14,
+   "airports": 2,
+   "rivers": 1
+  },
+  "profile": "low",
+  "seconds": 3.037,
+  "rss_kib": 235496,
+  "offline": true,
+  "integrity": "CHL1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "South America",
+  "country": "Chile",
+  "iso": "CHL",
+  "request": "Magallanes",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CHL",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CHL-2692"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 38,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 6.349,
+  "rss_kib": 236008,
+  "offline": true,
+  "integrity": "CHL2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "South America",
+  "country": "Peru",
+  "iso": "PER",
+  "request": "Lima",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 2,
+  "selection": [
+   [
+    "ne",
+    "PER",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "PER-591"
+   ]
+  ],
+  "epsg": "EPSG:32718",
+  "counts": {
+   "roads": 16,
+   "airports": 0,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 7.754,
+  "rss_kib": 258576,
+  "offline": true,
+  "integrity": "PER0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "South America",
+  "country": "Peru",
+  "iso": "PER",
+  "request": "Cusco",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "PER",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "PER-571"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 13,
+   "airports": 1,
+   "rivers": 2
+  },
+  "profile": "low",
+  "seconds": 1.913,
+  "rss_kib": 258576,
+  "offline": true,
+  "integrity": "PER1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "South America",
+  "country": "Peru",
+  "iso": "PER",
+  "request": "Arequipa",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "PER",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "PER-570"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 21,
+   "airports": 1,
+   "ports": 2
+  },
+  "profile": "low",
+  "seconds": 3.249,
+  "rss_kib": 258576,
+  "offline": true,
+  "integrity": "PER2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Oceania",
+  "country": "Australia",
+  "iso": "AUS",
+  "request": "New South Wales",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "AUS",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "AUS-2654"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 81,
+   "airports": 4,
+   "lakes": 5
+  },
+  "profile": "balanced",
+  "seconds": 2.898,
+  "rss_kib": 336676,
+  "offline": true,
+  "integrity": "AUS0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Oceania",
+  "country": "Australia",
+  "iso": "AUS",
+  "request": "Queensland",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "AUS",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "AUS-2657"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 98,
+   "airports": 4,
+   "rivers": 12
+  },
+  "profile": "balanced",
+  "seconds": 1.027,
+  "rss_kib": 336676,
+  "offline": true,
+  "integrity": "AUS1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Oceania",
+  "country": "Australia",
+  "iso": "AUS",
+  "request": "Western Australia",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "AUS",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "AUS-2651"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 112,
+   "airports": 3,
+   "ports": 8
+  },
+  "profile": "balanced",
+  "seconds": 1.991,
+  "rss_kib": 336676,
+  "offline": true,
+  "integrity": "AUS2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Oceania",
+  "country": "New Zealand",
+  "iso": "NZL",
+  "request": "Auckland",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 2,
+  "selection": [
+   [
+    "ne",
+    "NZL",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NZL-3398"
+   ]
+  ],
+  "epsg": "EPSG:32760",
+  "counts": {
+   "roads": 18,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 8.551,
+  "rss_kib": 236648,
+  "offline": true,
+  "integrity": "NZL0",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Oceania",
+  "country": "New Zealand",
+  "iso": "NZL",
+  "request": "Waikato",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "NZL",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NZL-5468"
+   ]
+  ],
+  "epsg": "EPSG:32760",
+  "counts": {
+   "roads": 72,
+   "airports": 1,
+   "rivers": 9
+  },
+  "profile": "low",
+  "seconds": 4.904,
+  "rss_kib": 236648,
+  "offline": true,
+  "integrity": "NZL1",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ },
+ {
+  "continent": "Oceania",
+  "country": "New Zealand",
+  "iso": "NZL",
+  "request": "Canterbury",
+  "provider": "ne",
+  "level": "1",
+  "version": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "NZL",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NZL-3400"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 36,
+   "airports": 1,
+   "ports": 2
+  },
+  "profile": "low",
+  "seconds": 3.013,
+  "rss_kib": 236648,
+  "offline": true,
+  "integrity": "NZL2",
+  "limits": "Reference layers only. Stable ID assistance, no service completeness claim."
+ }
+]

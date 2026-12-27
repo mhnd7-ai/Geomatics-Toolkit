@@ -1,0 +1,12 @@
+https://download.bbbike.org/osm/bbbike/Johannesburg/Johannesburg.osm.pbf
+1644ae9edbd4c495b2ee4b4f72a5e8b880e900f1269537066f070b0e3a38a178  Johannesburg.pbf
+https://download.bbbike.org/osm/bbbike/MexicoCity/MexicoCity.osm.pbf
+69e174f7b3a3657e47add603da24f88520f177d9fa8cbb924b9acd1342ecba54  MexicoCity.pbf
+https://download.bbbike.org/osm/bbbike/Santiago/Santiago.osm.pbf
+2b700aa77a89faaa9687602a0c7e0c8950b836630482ced9cf78d478d7b4764e  Santiago.pbf
+https://download.bbbike.org/osm/bbbike/NewDelhi/NewDelhi.osm.pbf
+3fbe08e69732ba26888478d54ef9425364af23ad9454b2ee7c0a5c7e44c275f5  NewDelhi.pbf
+https://download.bbbike.org/osm/bbbike/Auckland/Auckland.osm.pbf
+34ad75be8763c16f744bf656c7cd70ce2396fb3f3d59b603a3d59ad63f8fcba7  Auckland.pbf
+https://download.bbbike.org/osm/bbbike/Berlin/Berlin.osm.pbf
+curl: (63) Maximum file size exceeded

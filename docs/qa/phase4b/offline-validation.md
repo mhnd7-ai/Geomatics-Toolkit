@@ -1,0 +1,3 @@
+# Network denial and recovery
+
+The GUI harness replaces the transfer entry point with a failing guard and asserts no calls. Real archive reads still use validation, extraction, provider code and geoprocessing. The host test also uses an empty offline cache and requires a visible failure. [Replay](replaylog.txt) injects HTTP 502 separately, retries from cache and restores a new window. This tests the plugin downloader, not a firewall or unrelated QGIS plugins. [Overpass probe](overpass.txt) was an actual HTTP failure. [Local PBF sources](extracts.txt) were separately downloaded. Berlin exceeded the optional download cap and was not used.

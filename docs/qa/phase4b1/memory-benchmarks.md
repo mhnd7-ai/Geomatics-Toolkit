@@ -1,0 +1,3 @@
+# Memory
+
+[Clip comparison](performance-comparison.md) isolates removal of a full in-memory intermediate. RSS includes QGIS, drivers and all native allocations. The iterator benchmark does not model provider file buffers, member indexing or atlas PDF rendering. The [50-reload run](stress.txt) rose from 324928 to 353428 KiB high water. A high-water mark cannot demonstrate either a leak or return to baseline. Retained references, driver caches and private render allocations still require longer heap profiling. Preview layers are capped by cumulative row count and 32 layers. The incremental search index is count bounded. A few detailed multipolygons can still be large.

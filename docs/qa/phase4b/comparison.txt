@@ -1,0 +1,9 @@
+low R features 2538 d16056734ec369bb11f4d7aabda6f0c70c53fb1627b4fa2ef4223e9c742a11c2
+balanced R features 2538 d16056734ec369bb11f4d7aabda6f0c70c53fb1627b4fa2ef4223e9c742a11c2
+same rows True
+low O roads 148 e630057b2e11d806e0e2021a3942e37f516c148cf399f263d5ac99f022c16e81
+balanced O roads 148 e630057b2e11d806e0e2021a3942e37f516c148cf399f263d5ac99f022c16e81
+same rows True
+low O airports 3 003ffa67e27b94280e1b0b5f424dc5b4a5cefd211a54288f339d4b3eb42db3ee
+balanced O airports 3 003ffa67e27b94280e1b0b5f424dc5b4a5cefd211a54288f339d4b3eb42db3ee
+same rows True

@@ -1,0 +1,11 @@
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Q injected 502 + cache retry and S new widget restore [["ne", "BRA", "1", "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05", "BRA-1311"]]
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+T selected extent [1.0, 0.0, 2.0, 1.0]

@@ -1,0 +1,6 @@
+{'EGY': {'name': 'Egypt', 'levels': {'ADM0': {'id': 'EGY-ADM0-61154384', 'term': '', 'year': '2017', 'count': '1'}, 'ADM1': {'id': 'EGY-ADM1-46179711', 'term': '', 'year': '2017', 'count': '27'}, 'ADM2': {'id': 'EGY-ADM2-37247803', 'term': 'marakiz and aqsam', 'year': '2020', 'count': '365'}}, 'terminology_hints': ['Governorate', 'Markaz / Qism (section)']}}
+counts 0.232 {'input': 453, 'assigned': 453, 'ambiguous': 0, 'outside': 0, 'features': 19} []
+Assigned 453 [('clinic', 32), ('college', 9), ('hospital', 68), ('pharmacy', 167), ('school', 147), ('university', 30)]
+{'pages': 19}
+4d3d363dba394c18f794ae2bb1caa1341519d285081a3da91c3c29e0cd022974    audit.json
+4d3d363dba394c18f794ae2bb1caa1341519d285081a3da91c3c29e0cd022974    audit.json

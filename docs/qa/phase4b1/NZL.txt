@@ -1,0 +1,27 @@
+Thu Jan 19 07:31:04 2023 · NZL ADM1 · gb NZL-ADM1-40311993 · 17 · [-176.89314197010816, -47.289992514270644, 178.57724348531463, -34.392630182237205] · invalid/غير صالح 0 · parent/أصل 0
+— · NZL ADM1 · ne efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05 · 24 · [-177.9579971999999, -52.60031327099995, 178.84392337300005, -8.543226820999905] · invalid/غير صالح 0 · parent/أصل 0
+Candidates only / مرشحين فقط · share A / B
+Northland Region 40311993B95835387341305 → Northland NZL-3404 ≠ 90.2538%/92.1466%
+Auckland Region 40311993B8827335688438 → Auckland NZL-3398 ≠ 82.2785%/87.8893% | Northland NZL-3404 ≠ 0.7338%/0.2958% | Waikato NZL-5468 ≠ 0.3320%/0.0678%
+Waikato Region 40311993B15069482995997 → Waikato NZL-5468 ≠ 96.2795%/97.6981% | Bay of Plenty NZL-3399 ≠ 0.3949%/0.7826% | Auckland NZL-3398 ≠ 0.2882%/1.5300% | Manawatu-Wanganui NZL-3334 ≠ 0.2672%/0.2960% | Hawke's Bay NZL-3397 ≠ 0.0719%/0.1207% | Taranaki NZL-3405 ≠ 0.0275%/0.0915%
+Bay of Plenty Region 40311993B61794104142346 → Bay of Plenty NZL-3399 ≠ 97.3189%/96.2003% | Waikato NZL-5468 ≠ 0.6502%/0.3291% | Gisborne District NZL-3396 ≠ 0.2913%/0.4249% | Hawke's Bay NZL-3397 ≠ 0.1157%/0.0969%
+Gisborne Region 40311993B37770658240242 → Gisborne District NZL-3396 ≠ 96.8905%/96.3386% | Hawke's Bay NZL-3397 ≠ 2.1203%/1.2102% | Bay of Plenty NZL-3399 ≠ 0.5309%/0.3577%
+Hawke's Bay Region 40311993B4436499338527 → Hawke's Bay NZL-3397 ≠ 98.5509%/95.3775% | Manawatu-Wanganui NZL-3334 ≠ 0.6203%/0.3963% | Bay of Plenty NZL-3399 ≠ 0.4364%/0.4986% | Gisborne District NZL-3396 ≠ 0.1197%/0.2017% | Waikato NZL-5468 ≠ 0.0831%/0.0486%
+Taranaki Region 40311993B7212192632593 → Taranaki NZL-3405 ≠ 98.3914%/96.5981% | Manawatu-Wanganui NZL-3334 ≠ 0.1205%/0.0395% | Waikato NZL-5468 ≠ 0.0548%/0.0164%
+Manawatu-Wanganui Region 40311993B31372788647917 → Manawatu-Wanganui NZL-3334 ≠ 98.6604%/98.8325% | Taranaki NZL-3405 ≠ 0.6414%/1.9273% | Waikato NZL-5468 ≠ 0.2773%/0.2544% | Wellington NZL-5469 ≠ 0.1570%/0.4188% | Hawke's Bay NZL-3397 ≠ 0.0851%/0.1291%
+Wellington Region 40311993B14632257030086 → Wellington NZL-5469 ≠ 98.2020%/95.7200% | Manawatu-Wanganui NZL-3334 ≠ 0.6605%/0.2418%
+West Coast Region 40311993B79805700367517 → West Coast NZL-3406 ≠ 94.4223%/98.2781% | Canterbury NZL-3400 ≠ 0.6074%/0.3088% | Otago NZL-3407 ≠ 0.5640%/0.3995% | Tasman District NZL-3403 ≠ 0.4578%/1.1068% | Southland NZL-3408 ≠ 0.0150%/0.0115%
+Canterbury Region 40311993B76352407092523 → Canterbury NZL-3400 ≠ 98.6241%/97.2472% | West Coast NZL-3406 ≠ 0.3485%/0.7034% | Otago NZL-3407 ≠ 0.2184%/0.3000% | Tasman District NZL-3403 ≠ 0.0850%/0.3987% | Marlborough District NZL-3401 ≠ 0.0553%/0.2319%
+Otago Region 40311993B75469314212010 → Otago NZL-3407 ≠ 98.8044%/95.6538% | Canterbury NZL-3400 ≠ 0.5586%/0.3882% | Southland NZL-3408 ≠ 0.4072%/0.4261% | West Coast NZL-3406 ≠ 0.0823%/0.1171%
+Southland Region 40311993B33496206587618 → Southland NZL-3408 ≠ 92.8710%/96.7982% | Otago NZL-3407 ≠ 0.7955%/0.7670% | West Coast NZL-3406 ≠ 0.1205%/0.1708%
+Tasman Region 40311993B18940272977460 → Tasman District NZL-3403 ≠ 96.8522%/96.9737% | West Coast NZL-3406 ≠ 1.3051%/0.5626% | Marlborough District NZL-3401 ≠ 0.7382%/0.6612% | Nelson City NZL-3402 ≠ 0.0217%/0.5351% | Canterbury NZL-3400 ≠ 0.0043%/0.0009%
+Nelson Region 40311993B93133537770676 → Nelson City NZL-3402 ≠ 87.0405%/94.5613% | Marlborough District NZL-3401 ≠ 8.1229%/0.3200% | Tasman District NZL-3403 ≠ 0.2312%/0.0102%
+Marlborough Region 40311993B74827549991310 → Marlborough District NZL-3401 ≠ 96.3535%/93.6332% | Canterbury NZL-3400 ≠ 0.9848%/0.2250% | Tasman District NZL-3403 ≠ 0.1215%/0.1320% | Nelson City NZL-3402 ≠ 0.0145%/0.3876%
+Chatham Islands Territory 40311993B35256795067825 → Chatham Islands Territory NZL-5470 75.6879%/73.6192%
++? Auckland Islands NZL-5479
++? Campbell Islands NZL-5478
++? Antipodes Islands NZL-5477
++? Kermadec Islands NZL-5471
++? Tokelau NZL-5472
++? The Snares NZL-5480
++? Three Kings Islands NZL-5476

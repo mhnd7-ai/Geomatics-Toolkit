@@ -1,5 +1,7 @@
 # Provider capabilities
 
+[4B source controls](provider-management.md). The selector adds shared Natural Earth 10m airport, port, road, railroad, river and lake archives. Presence in this table does not establish availability in a selected area.
+
 Key | Service and request | Observed integration
 ---|---|---
 gb | [geoBoundaries API](https://www.geoboundaries.org/api.html) gbOpen ALL/ALL and exact gjDownloadURL | Live catalog, EGY ADM1/2 and offline replay. Country-specific ADM0–5 availability.
@@ -21,3 +23,5 @@ hydrosheds | [Core grids](https://www.hydrosheds.org/products/hydrosheds) | Lice
 Use categories schools, universities, colleges, hospitals, clinics, pharmacies, worship, police, fire, roads, railways, buildings, transit, parks, water or hotels. These correspond to amenity values school, university, college, hospital, clinic, pharmacy, place_of_worship, police and fire_station, then highway, railway, building, public_transport, leisure=park, natural=water and tourism=hotel. Presence tests include negative and historical values where tagged. Inspect raw tags. Add exact matches with tags such as {"amenity":"library"} or an empty value for key presence. Restricted ASCII tag grammar excludes executable query fragments. Alternatives use OR. First matching tag supplies category. Preserve osm_ref (type/ID) and JSON tags. Distinct objects may represent one institution.
 
 All requests use approved HTTPS hosts. Regional extracts scan locally. Public Overpass requires bbox no wider or taller than 0.2 degrees, split only at ±180. No bulk tiling, no automatic retry. The remote query exposes the requested extent and tags. For confidential areas, use local data or a broad regional extract. GDAL assembles ways and relations before precise filtering. Data outside regional boundaries may be incomplete. Individual geometry families are separate GeoPackages. By default data.gpkg is the first family (points preferred). Set sites true for a single representative point per valid object in data.gpkg and all original families alongside. Check excluded_invalid. Treat no matches as a statement about a particular extract, query and time only.
+
+For 1.10.1 see [provider trials](../qa/phase4b1/live-provider-gui-validation.md). Priority orders preferences. A preparation status includes local failures and cannot certify provider uptime.

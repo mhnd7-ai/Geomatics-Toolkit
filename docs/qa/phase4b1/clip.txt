@@ -1,0 +1,32 @@
+/tmp/b4/fast
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+{"n": 10000, "count": 5000, "seconds": 1.5051, "peak_kib": 181240}
+/tmp/b41/f/pkg
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+{"n": 10000, "count": 5000, "seconds": 0.7615, "peak_kib": 179328}
+/tmp/b4/fast
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+{"n": 100000, "count": 50000, "seconds": 5.2409, "peak_kib": 194524}
+/tmp/b41/f/pkg
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+{"n": 100000, "count": 50000, "seconds": 3.6335, "peak_kib": 179140}
+/tmp/b4/fast
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+{"n": 500000, "count": 250000, "seconds": 46.0246, "peak_kib": 253752}
+/tmp/b41/f/pkg
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+{"n": 500000, "count": 250000, "seconds": 26.0769, "peak_kib": 179368}
+/tmp/b4/fast
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+{"n": 1000000, "count": 500000, "seconds": 61.3185, "peak_kib": 328248}
+/tmp/b41/f/pkg
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+{"n": 1000000, "count": 500000, "seconds": 40.2367, "peak_kib": 179136}

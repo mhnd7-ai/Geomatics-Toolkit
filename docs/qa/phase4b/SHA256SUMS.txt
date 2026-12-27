@@ -1,0 +1,2 @@
+8ed7148904aa82f27fc82a0f4c967233e8d1445d199e66488b5c5acd45cfbf1b  GeomaticsSurvey-2027-RC3.zip
+1cf7d6a8f2b845e8581c41c2e26b5ddde583dfadbeddaad6d80c79511ba4a245  survey_tools-1.10.0.zip

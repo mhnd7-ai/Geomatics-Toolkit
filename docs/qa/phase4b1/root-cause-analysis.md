@@ -1,0 +1,5 @@
+# Native teardown hypothesis
+
+The observed lock on a pooled thread during connection removal can be explained by cleanup outliving storage. A mutex failure alone cannot establish a dangling pointer, exclude prior corruption, or identify who scheduled the original operation. See [mapped frames and upstream source](native-diagnostics.md). The atlas worker does not control host authentication storage or final pool destruction. Changing global thread expiry, blocking QObject destruction or touching unrelated tasks would risk user sessions.
+
+To distinguish the suspected host lifetime issue, repeat the render and cancel control with a symbolized 3.40.6 build and then the same build with only the upstream connection-context change. Record storage destruction, finished handler entry, mutex address and thread IDs. Repeat the complete candidate workload on 3.44.16. Report to QGIS with a reduced reproducer if confirmed. A clean CI run cannot substitute for these comparisons. Until then, allow tasks to drain before quitting as a precaution only. No safe guarantee or version exemption.

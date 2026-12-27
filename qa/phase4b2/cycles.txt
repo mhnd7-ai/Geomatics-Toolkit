@@ -1,0 +1,24 @@
+Linux PyQGIS offscreen, isolated HOME, synthetic work. Each process exited 0.
+Version / cycle / RSS (4096-byte pages) / peak KiB
+3.40.6-Bratislava 1 50397 203984
+3.40.6-Bratislava 10 51297 204580
+3.40.6-Bratislava 20 51302 204580
+3.40.6-Bratislava 30 51305 204580
+3.40.6-Bratislava 40 51306 204580
+3.40.6-Bratislava 50 51308 204580
+3.40.6-Bratislava 60 51309 204580
+3.40.6-Bratislava 70 51310 204580
+3.40.6-Bratislava 80 51310 204580
+3.40.6-Bratislava 90 51310 204580
+3.40.6-Bratislava 100 51311 204580
+3.44.16-Solothurn 1 57763 233328
+3.44.16-Solothurn 10 58693 234144
+3.44.16-Solothurn 20 58699 234144
+3.44.16-Solothurn 30 58702 234144
+3.44.16-Solothurn 40 58704 234144
+3.44.16-Solothurn 50 58706 234272
+3.44.16-Solothurn 60 58707 234272
+3.44.16-Solothurn 70 58709 234272
+3.44.16-Solothurn 80 58710 234272
+3.44.16-Solothurn 90 58710 234272
+3.44.16-Solothurn 100 58712 234272

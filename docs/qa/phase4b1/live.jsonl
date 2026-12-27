@@ -1,0 +1,16 @@
+{"iso": "ZAF", "status": "LIVE GUI END-TO-END VERIFIED", "editions": 9, "name": "Eastern Cape", "key": ["gb", "ZAF", "1", "ZAF-ADM1-76434192", "76434192B98113213215773"], "counts": {"coverage": 1, "roads": 115, "rivers": 4}, "transfers": 1}
+{"iso": "KEN", "status": "LIVE GUI END-TO-END VERIFIED", "editions": 47, "name": "Turkana", "key": ["gb", "KEN", "1", "KEN-ADM1-32016919", "32016919B72266624462344"], "counts": {"coverage": 1, "roads": 11, "rivers": 0}, "transfers": 1}
+{"iso": "JPN", "status": "PARTIAL", "error": "Download limit exceeded", "transfers": 0}
+{"iso": "SAU", "status": "LIVE GUI END-TO-END VERIFIED", "editions": 13, "name": "Eastern Region", "key": ["gb", "SAU", "1", "SAU-ADM1-25081817", "25081817B34473806557189"], "counts": {"coverage": 1, "roads": 90, "rivers": 0}, "transfers": 1}
+{"iso": "DEU", "status": "LIVE GUI END-TO-END VERIFIED", "editions": 16, "name": "Baden-Württemberg", "key": ["gb", "DEU", "1", "DEU-ADM1-10402087", "10402087B60055985875400"], "counts": {"coverage": 1, "roads": 58, "rivers": 6}, "transfers": 1}
+{"iso": "GRC", "status": "LIVE GUI END-TO-END VERIFIED", "editions": 8, "name": "Agion Oros", "key": ["gb", "GRC", "1", "GRC-ADM1-93993887", "93993887B40019078264500"], "counts": {"coverage": 1, "roads": 0, "rivers": 0}, "transfers": 1}
+{"iso": "MEX", "status": "LIVE GUI END-TO-END VERIFIED", "editions": 32, "name": "Aguascalientes", "key": ["gb", "MEX", "1", "MEX-ADM1-31927357", "31927357B17004778023462"], "counts": {"coverage": 1, "roads": 12, "rivers": 0}, "transfers": 1}
+{"iso": "CRI", "status": "LIVE GUI END-TO-END VERIFIED", "editions": 7, "name": "Provincia Heredia", "key": ["gb", "CRI", "1", "CRI-ADM1-80129987", "80129987B30917059240714"], "counts": {"coverage": 1, "roads": 4, "rivers": 1}, "transfers": 1}
+{"iso": "CHL", "status": "PARTIAL", "error": "Download limit exceeded", "transfers": 0}
+{"iso": "PER", "status": "LIVE GUI END-TO-END VERIFIED", "editions": 26, "name": "Puno", "key": ["gb", "PER", "1", "PER-ADM1-1875124", "1875124B3772980127380"], "counts": {"coverage": 1, "roads": 32, "rivers": 1}, "transfers": 1}
+{"iso": "AUS", "status": "PARTIAL", "error": "Download limit exceeded", "transfers": 0}
+{"iso": "NZL", "status": "PARTIAL", "error": "Download limit exceeded", "transfers": 0}
+{"iso": "JPN", "status": "LIVE GUI END-TO-END VERIFIED", "editions": 47, "name": "Osaka Prefecture", "key": ["gb", "JPN", "1", "JPN-ADM1-47310658", "47310658B55038426470858"], "counts": {"coverage": 1, "roads": 13, "rivers": 0}, "transfers": 1}
+{"iso": "CHL", "status": "LIVE GUI END-TO-END VERIFIED", "editions": 16, "name": "RegiÃ³n de Antofagasta", "key": ["gb", "CHL", "1", "CHL-ADM1-47653553", "47653553B40993810137393"], "counts": {"coverage": 1, "roads": 42, "rivers": 0}, "transfers": 1}
+{"iso": "AUS", "status": "LIVE GUI END-TO-END VERIFIED", "editions": 9, "name": "New South Wales", "key": ["gb", "AUS", "1", "AUS-ADM1-82085004", "82085004B21656044714531"], "counts": {"coverage": 1, "roads": 81, "rivers": 11}, "transfers": 1}
+{"iso": "NZL", "status": "LIVE GUI END-TO-END VERIFIED", "editions": 17, "name": "Northland Region", "key": ["gb", "NZL", "1", "NZL-ADM1-40311993", "40311993B95835387341305"], "counts": {"coverage": 1, "roads": 30, "rivers": 2}, "transfers": 1}

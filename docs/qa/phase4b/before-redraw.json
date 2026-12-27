@@ -1,0 +1,2305 @@
+[
+ {
+  "iso": "EGY",
+  "request": "Cairo",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "EGY",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "EGY-1533"
+   ]
+  ],
+  "epsg": "EPSG:32636",
+  "counts": {
+   "roads": 20,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 5.915,
+  "rss_kib": 220856
+ },
+ {
+  "iso": "EGY",
+  "request": "Alexandria",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "EGY",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "EGY-1543"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 13,
+   "airports": 1,
+   "rivers": 1
+  },
+  "profile": "low",
+  "seconds": 1.543,
+  "rss_kib": 224440
+ },
+ {
+  "iso": "EGY",
+  "request": "Aswan",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "EGY",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "EGY-1548"
+   ]
+  ],
+  "epsg": "EPSG:32636",
+  "counts": {
+   "roads": 13,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 1.448,
+  "rss_kib": 225464
+ },
+ {
+  "iso": "KEN",
+  "request": "Nairobi",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "KEN",
+    "1",
+    "KEN-ADM1-32016919",
+    "32016919B57908315498598"
+   ]
+  ],
+  "epsg": "EPSG:32737",
+  "counts": {
+   "roads": 6,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 14.155,
+  "rss_kib": 235388
+ },
+ {
+  "iso": "KEN",
+  "request": "Mombasa",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "KEN",
+    "1",
+    "KEN-ADM1-32016919",
+    "32016919B10079274489584"
+   ]
+  ],
+  "epsg": "EPSG:32737",
+  "counts": {
+   "roads": 3,
+   "airports": 1,
+   "rivers": 0
+  },
+  "profile": "low",
+  "seconds": 13.291,
+  "rss_kib": 235516
+ },
+ {
+  "iso": "KEN",
+  "request": "Nakuru",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "KEN",
+    "1",
+    "KEN-ADM1-32016919",
+    "32016919B45810624453485"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 14,
+   "airports": 0,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 10.846,
+  "rss_kib": 235644
+ },
+ {
+  "iso": "ARE",
+  "request": "Abu Dhabi",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "ARE",
+    "1",
+    "ARE-ADM1-86790563",
+    "86790563B99975224300185"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 24,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 12.418,
+  "rss_kib": 272508
+ },
+ {
+  "iso": "ARE",
+  "request": "Dubai",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "ARE",
+    "1",
+    "ARE-ADM1-86790563",
+    "86790563B34058819691262"
+   ]
+  ],
+  "epsg": "EPSG:32640",
+  "counts": {
+   "roads": 12,
+   "airports": 1,
+   "rivers": 0
+  },
+  "profile": "low",
+  "seconds": 10.132,
+  "rss_kib": 273148
+ },
+ {
+  "iso": "ARE",
+  "request": "Sharjah",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "ARE",
+    "1",
+    "ARE-ADM1-86790563",
+    "86790563B63760912918903"
+   ]
+  ],
+  "epsg": "EPSG:32640",
+  "counts": {
+   "roads": 11,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 7.183,
+  "rss_kib": 273148
+ },
+ {
+  "iso": "IND",
+  "request": "Maharashtra",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "IND",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "IND-2447"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 42,
+   "airports": 6,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 6.363,
+  "rss_kib": 273276
+ },
+ {
+  "iso": "IND",
+  "request": "Kerala",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "IND",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "IND-2442"
+   ]
+  ],
+  "epsg": "EPSG:32643",
+  "counts": {
+   "roads": 7,
+   "airports": 3,
+   "rivers": 0
+  },
+  "profile": "low",
+  "seconds": 6.33,
+  "rss_kib": 273276
+ },
+ {
+  "iso": "IND",
+  "request": "Rajasthan",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "IND",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "IND-3250"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 70,
+   "airports": 3,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 9.67,
+  "rss_kib": 273276
+ },
+ {
+  "iso": "TUR",
+  "request": "Istanbul",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "TUR",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "TUR-2265"
+   ]
+  ],
+  "epsg": "EPSG:32635",
+  "counts": {
+   "roads": 18,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 12.899,
+  "rss_kib": 273276
+ },
+ {
+  "iso": "TUR",
+  "request": "Ankara",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "TUR",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "TUR-3008"
+   ]
+  ],
+  "epsg": "EPSG:32636",
+  "counts": {
+   "roads": 50,
+   "airports": 1,
+   "rivers": 1
+  },
+  "profile": "low",
+  "seconds": 1.826,
+  "rss_kib": 273276
+ },
+ {
+  "iso": "TUR",
+  "request": "Izmir",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "TUR",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "TUR-2230"
+   ]
+  ],
+  "epsg": "EPSG:32635",
+  "counts": {
+   "roads": 17,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 2.265,
+  "rss_kib": 273276
+ },
+ {
+  "iso": "FRA",
+  "request": "Île-de-France",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 8,
+  "selection": [
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5333"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5306"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5344"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5349"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5357"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5289"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5342"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5350"
+   ]
+  ],
+  "epsg": "EPSG:32631",
+  "counts": {
+   "roads": 62,
+   "airports": 2,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 7.666,
+  "rss_kib": 273404
+ },
+ {
+  "iso": "FRA",
+  "request": "Provence-Alpes-Côte d'Azur",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 6,
+  "selection": [
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5266"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5265"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5304"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5351"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5274"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5352"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 28,
+   "airports": 2,
+   "rivers": 2
+  },
+  "profile": "low",
+  "seconds": 5.138,
+  "rss_kib": 273404
+ },
+ {
+  "iso": "FRA",
+  "request": "Brittany",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 4,
+  "selection": [
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5327"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5292"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5283"
+   ],
+   [
+    "ne",
+    "FRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "FRA-5308"
+   ]
+  ],
+  "epsg": "EPSG:32630",
+  "counts": {
+   "roads": 26,
+   "airports": 0,
+   "ports": 4
+  },
+  "profile": "low",
+  "seconds": 2.299,
+  "rss_kib": 273404
+ },
+ {
+  "iso": "NOR",
+  "request": "Oslo",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "NOR",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NOR-921"
+   ]
+  ],
+  "epsg": "EPSG:32632",
+  "counts": {
+   "roads": 7,
+   "airports": 0,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 9.908,
+  "rss_kib": 273404
+ },
+ {
+  "iso": "NOR",
+  "request": "Nordland",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "NOR",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NOR-75"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 30,
+   "airports": 0,
+   "rivers": 0
+  },
+  "profile": "low",
+  "seconds": 6.123,
+  "rss_kib": 222700,
+  "first_attempt": {
+   "iso": "NOR",
+   "request": "Nordland",
+   "status": "FAILED",
+   "query_hits": 1,
+   "selection": [
+    [
+     "ne",
+     "NOR",
+     "1",
+     "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+     "NOR-75"
+    ]
+   ],
+   "epsg": "EPSG:6933",
+   "error": "Failed. Check inputs, cache or local alternatives. Cache busy",
+   "seconds": 13.787,
+   "rss_kib": 273404
+  }
+ },
+ {
+  "iso": "NOR",
+  "request": "Finnmark",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "NOR",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NOR-1062"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 20,
+   "airports": 1,
+   "ports": 2
+  },
+  "profile": "low",
+  "seconds": 10.818,
+  "rss_kib": 273660
+ },
+ {
+  "iso": "CAN",
+  "request": "Ontario",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CAN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CAN-682"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 164,
+   "airports": 9,
+   "lakes": 49
+  },
+  "profile": "low",
+  "seconds": 8.784,
+  "rss_kib": 273788
+ },
+ {
+  "iso": "CAN",
+  "request": "Quebec",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CAN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CAN-683"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 147,
+   "airports": 3,
+   "rivers": 37
+  },
+  "profile": "low",
+  "seconds": 4.047,
+  "rss_kib": 274300
+ },
+ {
+  "iso": "CAN",
+  "request": "British Columbia",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CAN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CAN-633"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 126,
+   "airports": 7,
+   "ports": 5
+  },
+  "profile": "low",
+  "seconds": 2.525,
+  "rss_kib": 274300
+ },
+ {
+  "iso": "BRA",
+  "request": "São Paulo",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "BRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "BRA-1311"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 229,
+   "airports": 3,
+   "lakes": 10
+  },
+  "profile": "low",
+  "seconds": 3.036,
+  "rss_kib": 274300
+ },
+ {
+  "iso": "BRA",
+  "request": "Rio de Janeiro",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "BRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "BRA-627"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 55,
+   "airports": 1,
+   "rivers": 1
+  },
+  "profile": "low",
+  "seconds": 1.473,
+  "rss_kib": 274300
+ },
+ {
+  "iso": "BRA",
+  "request": "Amazonas",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "BRA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "BRA-592"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 23,
+   "airports": 2,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 1.531,
+  "rss_kib": 274300
+ },
+ {
+  "iso": "PER",
+  "request": "Lima",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 2,
+  "selection": [
+   [
+    "ne",
+    "PER",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "PER-591"
+   ]
+  ],
+  "epsg": "EPSG:32718",
+  "counts": {
+   "roads": 16,
+   "airports": 0,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 4.867,
+  "rss_kib": 274300
+ },
+ {
+  "iso": "PER",
+  "request": "Cusco",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "PER",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "PER-571"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 13,
+   "airports": 1,
+   "rivers": 2
+  },
+  "profile": "low",
+  "seconds": 3.154,
+  "rss_kib": 274300
+ },
+ {
+  "iso": "PER",
+  "request": "Arequipa",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "PER",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "PER-570"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 21,
+   "airports": 1,
+   "ports": 2
+  },
+  "profile": "low",
+  "seconds": 4.793,
+  "rss_kib": 274300
+ },
+ {
+  "iso": "MAR",
+  "request": "Casablanca-Settat",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "MAR",
+    "1",
+    "MAR-ADM1-70788906",
+    "70788906B33851053053385"
+   ]
+  ],
+  "epsg": "EPSG:32629",
+  "counts": {
+   "roads": 13,
+   "airports": 2,
+   "lakes": 0
+  },
+  "profile": "balanced",
+  "seconds": 6.318,
+  "rss_kib": 230528
+ },
+ {
+  "iso": "MAR",
+  "request": "Rabat-Salé-Kénitra",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "MAR",
+    "1",
+    "MAR-ADM1-70788906",
+    "70788906B15955360211262"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 18,
+   "airports": 1,
+   "rivers": 1
+  },
+  "profile": "balanced",
+  "seconds": 3.633,
+  "rss_kib": 233216
+ },
+ {
+  "iso": "MAR",
+  "request": "Marrakech-Safi",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "MAR",
+    "1",
+    "MAR-ADM1-70788906",
+    "70788906B60308563647099"
+   ]
+  ],
+  "epsg": "EPSG:32629",
+  "counts": {
+   "roads": 25,
+   "airports": 1,
+   "ports": 1
+  },
+  "profile": "balanced",
+  "seconds": 5.214,
+  "rss_kib": 234368
+ },
+ {
+  "iso": "NGA",
+  "request": "Lagos",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "NGA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NGA-2850"
+   ]
+  ],
+  "epsg": "EPSG:32631",
+  "counts": {
+   "roads": 11,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "balanced",
+  "seconds": 4.534,
+  "rss_kib": 234368
+ },
+ {
+  "iso": "NGA",
+  "request": "Kano",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "NGA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NGA-2869"
+   ]
+  ],
+  "epsg": "EPSG:32632",
+  "counts": {
+   "roads": 14,
+   "airports": 1,
+   "rivers": 1
+  },
+  "profile": "balanced",
+  "seconds": 3.033,
+  "rss_kib": 234368
+ },
+ {
+  "iso": "NGA",
+  "request": "Rivers",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 2,
+  "selection": [
+   [
+    "ne",
+    "NGA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NGA-2844"
+   ]
+  ],
+  "epsg": "EPSG:32632",
+  "counts": {
+   "roads": 12,
+   "airports": 1,
+   "ports": 1
+  },
+  "profile": "balanced",
+  "seconds": 3.172,
+  "rss_kib": 234496
+ },
+ {
+  "iso": "JPN",
+  "request": "Tokyo",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "JPN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "JPN-1860"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 20,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "balanced",
+  "seconds": 10.799,
+  "rss_kib": 234496
+ },
+ {
+  "iso": "JPN",
+  "request": "Osaka",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "JPN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "JPN-1852"
+   ]
+  ],
+  "epsg": "EPSG:32653",
+  "counts": {
+   "roads": 12,
+   "airports": 2,
+   "rivers": 0
+  },
+  "profile": "balanced",
+  "seconds": 3.642,
+  "rss_kib": 234496
+ },
+ {
+  "iso": "JPN",
+  "request": "Hokkaido",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "JPN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "JPN-1847"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 23,
+   "airports": 1,
+   "ports": 1
+  },
+  "profile": "balanced",
+  "seconds": 2.557,
+  "rss_kib": 234624
+ },
+ {
+  "iso": "IDN",
+  "request": "Jakarta",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 2,
+  "selection": [
+   [
+    "ne",
+    "IDN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "IDN-1227"
+   ]
+  ],
+  "epsg": "EPSG:32748",
+  "counts": {
+   "roads": 6,
+   "airports": 0,
+   "lakes": 0
+  },
+  "profile": "balanced",
+  "seconds": 7.126,
+  "rss_kib": 234624
+ },
+ {
+  "iso": "IDN",
+  "request": "Bali",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "IDN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "IDN-1232"
+   ]
+  ],
+  "epsg": "EPSG:32750",
+  "counts": {
+   "roads": 9,
+   "airports": 0,
+   "rivers": 0
+  },
+  "profile": "balanced",
+  "seconds": 3.258,
+  "rss_kib": 234624
+ },
+ {
+  "iso": "IDN",
+  "request": "West Java",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "IDN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "IDN-1223"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 24,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "balanced",
+  "seconds": 4.383,
+  "rss_kib": 234624
+ },
+ {
+  "iso": "ITA",
+  "request": "Lazio",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "ITA",
+    "2",
+    "ITA-ADM2-23120603",
+    "23120603B86473916475875"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 40,
+   "airports": 1,
+   "lakes": 1
+  },
+  "profile": "balanced",
+  "seconds": 29.815,
+  "rss_kib": 311512
+ },
+ {
+  "iso": "ITA",
+  "request": "Lombardy",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "ITA",
+    "2",
+    "ITA-ADM2-23120603",
+    "23120603B71310509030930"
+   ]
+  ],
+  "epsg": "EPSG:32632",
+  "counts": {
+   "roads": 48,
+   "airports": 3,
+   "rivers": 4
+  },
+  "profile": "balanced",
+  "seconds": 26.96,
+  "rss_kib": 313048
+ },
+ {
+  "iso": "ITA",
+  "request": "Sicily",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 0,
+  "selection": [
+   [
+    "gb",
+    "ITA",
+    "2",
+    "ITA-ADM2-23120603",
+    "23120603B91569774900330"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 47,
+   "airports": 2,
+   "ports": 2
+  },
+  "profile": "balanced",
+  "seconds": 29.164,
+  "rss_kib": 315608
+ },
+ {
+  "iso": "ESP",
+  "request": "Catalonia",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 0,
+  "selection": [
+   [
+    "gb",
+    "ESP",
+    "1",
+    "ESP-ADM1-25490228",
+    "25490228B80227492032103"
+   ]
+  ],
+  "epsg": "EPSG:32631",
+  "counts": {
+   "roads": 39,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "balanced",
+  "seconds": 64.224,
+  "rss_kib": 388280
+ },
+ {
+  "iso": "ESP",
+  "request": "Andalusia",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "ESP",
+    "1",
+    "ESP-ADM1-25490228",
+    "25490228B88831207743232"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 61,
+   "airports": 1,
+   "rivers": 2
+  },
+  "profile": "balanced",
+  "seconds": 34.565,
+  "rss_kib": 398008
+ },
+ {
+  "iso": "ESP",
+  "request": "Community of Madrid",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 0,
+  "selection": [
+   [
+    "gb",
+    "ESP",
+    "1",
+    "ESP-ADM1-25490228",
+    "25490228B43154843394848"
+   ]
+  ],
+  "epsg": "EPSG:32630",
+  "counts": {
+   "roads": 33,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "balanced",
+  "seconds": 23.987,
+  "rss_kib": 398136
+ },
+ {
+  "iso": "GRC",
+  "request": "Attica",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "GRC",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "GRC-2884"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 9,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "balanced",
+  "seconds": 7.128,
+  "rss_kib": 398136
+ },
+ {
+  "iso": "GRC",
+  "request": "Crete",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "GRC",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "GRC-2990"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 11,
+   "airports": 1,
+   "rivers": 0
+  },
+  "profile": "balanced",
+  "seconds": 1.528,
+  "rss_kib": 398136
+ },
+ {
+  "iso": "GRC",
+  "request": "Central Macedonia",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "GRC",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "GRC-2991"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 26,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "balanced",
+  "seconds": 1.313,
+  "rss_kib": 398136
+ },
+ {
+  "iso": "MEX",
+  "request": "Jalisco",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "MEX",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "MEX-2719"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 59,
+   "airports": 1,
+   "lakes": 2
+  },
+  "profile": "balanced",
+  "seconds": 2.186,
+  "rss_kib": 398136
+ },
+ {
+  "iso": "MEX",
+  "request": "Yucatán",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "MEX",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "MEX-2737"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 21,
+   "airports": 1,
+   "rivers": 0
+  },
+  "profile": "balanced",
+  "seconds": 1.276,
+  "rss_kib": 398136
+ },
+ {
+  "iso": "MEX",
+  "request": "Nuevo León",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "MEX",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "MEX-2714"
+   ]
+  ],
+  "epsg": "EPSG:32614",
+  "counts": {
+   "roads": 32,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "balanced",
+  "seconds": 3.461,
+  "rss_kib": 398136
+ },
+ {
+  "iso": "ARG",
+  "request": "Buenos Aires Province",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 0,
+  "selection": [
+   [
+    "ne",
+    "ARG",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "ARG-1295"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 96,
+   "airports": 3,
+   "lakes": 0
+  },
+  "profile": "balanced",
+  "seconds": 16.207,
+  "rss_kib": 398136
+ },
+ {
+  "iso": "ARG",
+  "request": "Córdoba",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "ARG",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "ARG-1299"
+   ]
+  ],
+  "epsg": "EPSG:32720",
+  "counts": {
+   "roads": 38,
+   "airports": 1,
+   "rivers": 3
+  },
+  "profile": "balanced",
+  "seconds": 4.627,
+  "rss_kib": 398136
+ },
+ {
+  "iso": "ARG",
+  "request": "Mendoza",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "ARG",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "ARG-1275"
+   ]
+  ],
+  "epsg": "EPSG:32719",
+  "counts": {
+   "roads": 25,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "balanced",
+  "seconds": 5.245,
+  "rss_kib": 398136
+ },
+ {
+  "iso": "AUS",
+  "request": "New South Wales",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "AUS",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "AUS-2654"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 81,
+   "airports": 4,
+   "lakes": 5
+  },
+  "profile": "balanced",
+  "seconds": 10.462,
+  "rss_kib": 398136
+ },
+ {
+  "iso": "AUS",
+  "request": "Queensland",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "AUS",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "AUS-2657"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 98,
+   "airports": 4,
+   "rivers": 12
+  },
+  "profile": "balanced",
+  "seconds": 8.375,
+  "rss_kib": 398136
+ },
+ {
+  "iso": "AUS",
+  "request": "Western Australia",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "AUS",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "AUS-2651"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 112,
+   "airports": 3,
+   "ports": 8
+  },
+  "profile": "balanced",
+  "seconds": 3.925,
+  "rss_kib": 398136
+ },
+ {
+  "iso": "ZAF",
+  "request": "Gauteng",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "ZAF",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "ZAF-1208"
+   ]
+  ],
+  "epsg": "EPSG:32735",
+  "counts": {
+   "roads": 57,
+   "airports": 1,
+   "lakes": 1
+  },
+  "profile": "low",
+  "seconds": 5.946,
+  "rss_kib": 220772
+ },
+ {
+  "iso": "ZAF",
+  "request": "Western Cape",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "ZAF",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "ZAF-1189"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 117,
+   "airports": 1,
+   "rivers": 4
+  },
+  "profile": "low",
+  "seconds": 3.06,
+  "rss_kib": 224484
+ },
+ {
+  "iso": "ZAF",
+  "request": "KwaZulu-Natal",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "ZAF",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "ZAF-1216"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 63,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 3.588,
+  "rss_kib": 225636
+ },
+ {
+  "iso": "SAU",
+  "request": "Riyadh",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "SAU",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "SAU-1097"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 80,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 6.623,
+  "rss_kib": 226276
+ },
+ {
+  "iso": "SAU",
+  "request": "Makkah",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "SAU",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "SAU-888"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 65,
+   "airports": 1,
+   "rivers": 0
+  },
+  "profile": "low",
+  "seconds": 6.168,
+  "rss_kib": 226404
+ },
+ {
+  "iso": "SAU",
+  "request": "Eastern Province",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "SAU",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "SAU-1098"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 89,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 3.461,
+  "rss_kib": 226404
+ },
+ {
+  "iso": "CHN",
+  "request": "Beijing",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CHN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CHN-1155"
+   ]
+  ],
+  "epsg": "EPSG:32650",
+  "counts": {
+   "roads": 99,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 11.252,
+  "rss_kib": 228580
+ },
+ {
+  "iso": "CHN",
+  "request": "Shanghai",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CHN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CHN-1819"
+   ]
+  ],
+  "epsg": "EPSG:32651",
+  "counts": {
+   "roads": 419,
+   "airports": 2,
+   "rivers": 1
+  },
+  "profile": "low",
+  "seconds": 5.212,
+  "rss_kib": 229092
+ },
+ {
+  "iso": "CHN",
+  "request": "Guangdong",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CHN",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CHN-1180"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 599,
+   "airports": 2,
+   "ports": 3
+  },
+  "profile": "low",
+  "seconds": 5.026,
+  "rss_kib": 229604
+ },
+ {
+  "iso": "KOR",
+  "request": "Seoul",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "KOR",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "KOR-2497"
+   ]
+  ],
+  "epsg": "EPSG:32652",
+  "counts": {
+   "roads": 11,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 3.709,
+  "rss_kib": 229604
+ },
+ {
+  "iso": "KOR",
+  "request": "Busan",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "KOR",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "KOR-2507"
+   ]
+  ],
+  "epsg": "EPSG:32652",
+  "counts": {
+   "roads": 7,
+   "airports": 0,
+   "rivers": 1
+  },
+  "profile": "low",
+  "seconds": 3.367,
+  "rss_kib": 229604
+ },
+ {
+  "iso": "KOR",
+  "request": "Jeju",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "KOR",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "KOR-2510"
+   ]
+  ],
+  "epsg": "EPSG:32652",
+  "counts": {
+   "roads": 8,
+   "airports": 0,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 10.795,
+  "rss_kib": 229604
+ },
+ {
+  "iso": "DEU",
+  "request": "Bavaria",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "DEU",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "DEU-1591"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 133,
+   "airports": 3,
+   "lakes": 1
+  },
+  "profile": "low",
+  "seconds": 5.597,
+  "rss_kib": 229604
+ },
+ {
+  "iso": "DEU",
+  "request": "Berlin",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "DEU",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "DEU-1599"
+   ]
+  ],
+  "epsg": "EPSG:32633",
+  "counts": {
+   "roads": 26,
+   "airports": 1,
+   "rivers": 0
+  },
+  "profile": "low",
+  "seconds": 4.905,
+  "rss_kib": 229604
+ },
+ {
+  "iso": "DEU",
+  "request": "North Rhine-Westphalia",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "DEU",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "DEU-1572"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 127,
+   "airports": 2,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 3.84,
+  "rss_kib": 229604
+ },
+ {
+  "iso": "GBR",
+  "request": "England",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "GBR",
+    "1",
+    "GBR-ADM1-14339913",
+    "14339913B95766344400054"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 329,
+   "airports": 9,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 5.14,
+  "rss_kib": 233188
+ },
+ {
+  "iso": "GBR",
+  "request": "Scotland",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "GBR",
+    "1",
+    "GBR-ADM1-14339913",
+    "14339913B23556801435424"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 94,
+   "airports": 6,
+   "rivers": 5
+  },
+  "profile": "low",
+  "seconds": 4.422,
+  "rss_kib": 233188
+ },
+ {
+  "iso": "GBR",
+  "request": "Wales",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "gb",
+    "GBR",
+    "1",
+    "GBR-ADM1-14339913",
+    "14339913B89763821047858"
+   ]
+  ],
+  "epsg": "EPSG:32630",
+  "counts": {
+   "roads": 36,
+   "airports": 1,
+   "ports": 1
+  },
+  "profile": "low",
+  "seconds": 1.305,
+  "rss_kib": 233188
+ },
+ {
+  "iso": "USA",
+  "request": "California",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "USA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "USA-3521"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 399,
+   "airports": 13,
+   "lakes": 8
+  },
+  "profile": "low",
+  "seconds": 8.69,
+  "rss_kib": 236656
+ },
+ {
+  "iso": "USA",
+  "request": "New York",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "USA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "USA-3559"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 301,
+   "airports": 6,
+   "rivers": 7
+  },
+  "profile": "low",
+  "seconds": 9.613,
+  "rss_kib": 236656
+ },
+ {
+  "iso": "USA",
+  "request": "Alaska",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "USA",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "USA-3563"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 32,
+   "airports": 5,
+   "ports": 4
+  },
+  "profile": "low",
+  "seconds": 4.267,
+  "rss_kib": 237680
+ },
+ {
+  "iso": "CRI",
+  "request": "San José",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CRI",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CRI-1331"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 6,
+   "airports": 0,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 6.399,
+  "rss_kib": 237680
+ },
+ {
+  "iso": "CRI",
+  "request": "Alajuela",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CRI",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CRI-1333"
+   ]
+  ],
+  "epsg": "EPSG:32616",
+  "counts": {
+   "roads": 7,
+   "airports": 0,
+   "rivers": 1
+  },
+  "profile": "low",
+  "seconds": 4.278,
+  "rss_kib": 237680
+ },
+ {
+  "iso": "CRI",
+  "request": "Limón",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CRI",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CRI-1329"
+   ]
+  ],
+  "epsg": "EPSG:32617",
+  "counts": {
+   "roads": 5,
+   "airports": 0,
+   "ports": 1
+  },
+  "profile": "low",
+  "seconds": 4.578,
+  "rss_kib": 237680
+ },
+ {
+  "iso": "CHL",
+  "request": "Santiago Metropolitan Region",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CHL",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CHL-2698"
+   ]
+  ],
+  "epsg": "EPSG:32719",
+  "counts": {
+   "roads": 20,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 6.181,
+  "rss_kib": 237680
+ },
+ {
+  "iso": "CHL",
+  "request": "Valparaíso",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CHL",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CHL-2699"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 14,
+   "airports": 2,
+   "rivers": 1
+  },
+  "profile": "low",
+  "seconds": 10.647,
+  "rss_kib": 237680
+ },
+ {
+  "iso": "CHL",
+  "request": "Magallanes",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "CHL",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "CHL-2692"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 38,
+   "airports": 1,
+   "ports": 0
+  },
+  "profile": "low",
+  "seconds": 7.342,
+  "rss_kib": 230508,
+  "first_attempt": {
+   "iso": "CHL",
+   "request": "Magallanes",
+   "status": "FAILED",
+   "query_hits": 1,
+   "selection": [
+    [
+     "ne",
+     "CHL",
+     "1",
+     "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+     "CHL-2692"
+    ]
+   ],
+   "epsg": "EPSG:6933",
+   "error": "Failed. Check inputs, cache or local alternatives. Cache busy",
+   "seconds": 10.956,
+   "rss_kib": 238192
+  }
+ },
+ {
+  "iso": "NZL",
+  "request": "Auckland",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 2,
+  "selection": [
+   [
+    "ne",
+    "NZL",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NZL-3398"
+   ]
+  ],
+  "epsg": "EPSG:32760",
+  "counts": {
+   "roads": 18,
+   "airports": 1,
+   "lakes": 0
+  },
+  "profile": "low",
+  "seconds": 6.937,
+  "rss_kib": 238192
+ },
+ {
+  "iso": "NZL",
+  "request": "Waikato",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "NZL",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NZL-5468"
+   ]
+  ],
+  "epsg": "EPSG:32760",
+  "counts": {
+   "roads": 72,
+   "airports": 1,
+   "rivers": 9
+  },
+  "profile": "low",
+  "seconds": 5.561,
+  "rss_kib": 238192
+ },
+ {
+  "iso": "NZL",
+  "request": "Canterbury",
+  "status": "CACHED REAL-DATA GUI VERIFIED",
+  "query_hits": 1,
+  "selection": [
+   [
+    "ne",
+    "NZL",
+    "1",
+    "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+    "NZL-3400"
+   ]
+  ],
+  "epsg": "EPSG:6933",
+  "counts": {
+   "roads": 36,
+   "airports": 1,
+   "ports": 2
+  },
+  "profile": "low",
+  "seconds": 2.545,
+  "rss_kib": 238192
+ }
+]

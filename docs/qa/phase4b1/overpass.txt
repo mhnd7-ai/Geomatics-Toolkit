@@ -1,0 +1,16 @@
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+[False] Failed. Check inputs, cache or local alternatives. 1 groups failed / مجموعات فشلت · run/groups.json
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+[True] Prepared. Check missing or excluded features.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Independent group retry preserved previous GeoPackage
+[False] Failed. Check inputs, cache or local alternatives. Provider HTTP 502
+Overpass False {'status': 'failed', 'duration_s': 2.63, 'error': 'Provider HTTP 502'}
