@@ -79,6 +79,57 @@ def verify(tmp):
             assert not (tmp/"bad").exists()
         else:
             raise AssertionError(patch)
+    mixed = build("mixed", [dict(type="Feature",
+        properties=dict(pop=10000, svc=2, region=i, adminCode=9, ADM1_PCODE=42, كود=8),
+        geometry=json.loads(QgsGeometry.fromRect(QgsRectangle(lo, 0, hi, 1)).asJson()))
+        for i, (lo, hi) in enumerate([(-1, 1), (1, 2)])])
+    pristine = mixed.read_bytes()
+    for metric in range(5):
+        out = run("partial" + str(metric), AREAS=str(mixed), METRIC=metric)
+        summary = json.loads(Path(out["JSON"]).read_bytes())
+        assert summary["partial_polygons"] == 1
+        assert summary["coverage"] == dict(low=0, adequate=1, unknown=1, review=1)
+        layer = QgsVectorLayer(out["GPKG"], "masked", "ogr")
+        clipped, intact = sorted(layer.getFeatures(), key=lambda f: f["region"])
+        assert clipped["atlas_partial"] == clipped["needs_review"] == 1
+        assert clipped["area_km2"] > 0 and all(QgsVariantUtils.isNull(clipped[k])
+            for k in ("pop", "svc", "pop_km2", "svc_km2", "svc_capita", "svc_10k", "low_cover"))
+        assert intact["atlas_partial"] == 0 and intact["svc_10k"] == 2
+        del layer
+    out = run("mixedpoints", AREAS=str(mixed), COUNT="", POINTS=str(points))
+    layer = QgsVectorLayer(out["GPKG"], "masked", "ogr")
+    clipped = next(f for f in layer.getFeatures() if f["region"] == 0)
+    assert clipped["needs_review"] and QgsVariantUtils.isNull(clipped["service_count"])
+    del layer
+    assert mixed.read_bytes() == pristine
+    for name in ("atlas_fid", "atlas_fid_", "atlas_partial", "region", "adminCode", "ADM1_PCODE", "كود"):
+        for role in ("POPULATION", "COUNT"):
+            try:
+                run("blocked", AREAS=str(mixed), **{role: name})
+            except QgsProcessingException as exc:
+                assert "identifier" in str(exc), (name, exc)
+                assert not (tmp / "blocked").exists()
+            else:
+                raise AssertionError((name, role))
+    inherited = build("inherited", [dict(type="Feature",
+        properties=dict(admin_population=10000, svc=2, atlas_partial=1),
+        geometry=json.loads(QgsGeometry.fromRect(QgsRectangle(1, 0, 2, 1)).asJson()))])
+    out = run("inherited-result", AREAS=str(inherited), POPULATION="admin_population")
+    assert json.loads(Path(out["JSON"]).read_bytes())["partial_polygons"] == 1
+    receipt = mixed.parent / "metadata.json"
+    saved = receipt.read_bytes()
+    legacy = json.loads(saved)
+    del legacy["clip_status_field"]
+    receipt.write_text(json.dumps(legacy))
+    try:
+        run("legacy", AREAS=str(mixed))
+    except QgsProcessingException as exc:
+        assert "Rebuild" in str(exc) and not (tmp / "legacy").exists()
+    else:
+        raise AssertionError("Accepted unverified clipping history")
+    finally:
+        receipt.write_bytes(saved)
+    print("4C.4-A1 passed: mixed polygons, five metrics, points, 14 ID refusals, legacy, input integrity")
     from survey_tools.population_services import export
     def stop():
         if any(tmp.glob("tmp*/preview.png")):

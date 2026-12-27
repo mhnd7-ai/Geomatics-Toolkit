@@ -45,3 +45,29 @@ population rasters or modify the active project.
 النتيجة غير معروفة. راجع النقاط على الحدود أو داخل مناطق متداخلة، وتأكد
 أن عدد السكان يخص المساحة الفعلية بعد القص. افتح data.gpkg وحمّل style.qml
 على نفس الطبقة. مؤشرات التغطية لا تقيس زمن الوصول للخدمة أو قدرتها الاستيعابية.
+
+## 4C.4-A1 · Input safeguards / حماية المدخلات
+
+Prepare polygons from the original source using the updated 4B tool.
+Earlier layers without a clipping receipt are refused. Reimporting a
+previously clipped file without its history cannot recover the original
+extent. Check the source and vintage before use.
+
+The reserved atlas_partial flag follows each polygon through clipping.
+A prior 1 remains 1. Touching the study boundary without losing area does
+not trigger the flag. Partial polygons keep their measured area and are
+marked needs_review. Selected population and service totals on the derived
+copy, all five indicators and any derived count are NULL. No allocation by
+area is assumed. map.json reports partial_polygons. Review is a subset of
+unknown, not an additional coverage category. Point assignment statistics
+describe spatial matches before masking. The source file is unchanged.
+
+Both quantity inputs reject primary keys, internal identifiers and common
+English and Arabic code names. Names cannot establish statistical meaning.
+Use documented numeric totals for the exact polygons and reference year.
+
+أعد تجهيز الطبقات القديمة من المصدر الأصلي. لا يمكن استرجاع حدود ضاعت
+قبل الاستيراد. يحتفظ الحقل atlas_partial بعلامة القص الجزئي. تظل مساحة
+الجزء معلومة، وتُحجب القيم المختارة والمؤشرات في نسخة النتيجة فقط.
+تدخل المناطق التي تحتاج مراجعة ضمن فئة غير معروف. لا تستخدم أكواد
+المناطق أو المعرّفات كأعداد. تأكد من معنى الحقل والسنة ونطاق البيانات.

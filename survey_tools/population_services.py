@@ -1,6 +1,8 @@
 """Audited regional indicators and editable QGIS maps, Phase 4C.4."""
 import json
 import math
+import re
+import unicodedata
 from pathlib import Path
 
 from qgis.PyQt.QtCore import QMetaType
@@ -19,7 +21,8 @@ from .geo_import import save, vector
 from .geo_store import GeoError, filehash
 from .pages import collection
 from .service_workflow import check_cancelled, label
-from .thematic import plan
+from .thematic import plan, read
+from .globe_prepare import PARTIAL_FIELD
 from .thematic_render import preview
 
 METRICS = ("svc_10k", "pop_km2", "svc_km2", "svc_capita", "low_cover")
@@ -65,12 +68,27 @@ def quantity(value, integer=False):
     return int(value) if integer else value
 
 
+def validate_quantity_field(layer, name):
+    index = layer.fields().indexOf(name)
+    if index < 0 or not layer.fields().at(index).isNumeric():
+        raise GeoError("Expected an existing numeric field / اختر حقلاً رقميًا موجودًا")
+    clean = unicodedata.normalize("NFKC", name)
+    clean = re.sub(r"([a-z])([A-Z])", r"\1_\2", clean).casefold()
+    parts = re.split(r"[\W_]+", clean)
+    ids = {"id", "fid", "objectid", "oid", "gid", "uuid", "geoid", "code", "pcode",
+           "identifier", "كود", "الكود", "معرف", "المعرف", "رمز", "الرمز"}
+    if (index in layer.primaryKeyAttributes() or name == PARTIAL_FIELD
+            or ids.intersection(parts)
+            or re.fullmatch(r"(?:adm|admin)\d*|(?:adm|admin|region|district|province|atlas|service|population)\d*(?:code|pcode|fid|id)", clean.strip("_"))
+            or clean.strip("_") in {"region", "district", "province", "governorate", "iso", "iso3"}):
+        raise GeoError(f"{name}: choose a quantity, not an identifier / اختر حقل قيم وليس كودًا أو معرّفًا")
+
+
 def calculate(areas, population, count, points, threshold, transform, check):
     if int(areas.geometryType()) != 2 or not math.isfinite(threshold) or threshold <= 0:
         raise GeoError("Choose polygons and a positive threshold / اختر مضلعات وحدًا موجبًا")
     for name in ([population, count] if count else [population]):
-        if areas.fields().indexOf(name) < 0 or not areas.fields().field(name).isNumeric():
-            raise GeoError("Expected an existing numeric field / اختر حقلاً رقميًا موجودًا")
+        validate_quantity_field(areas, name)
     if population == count:
         raise GeoError("Choose distinct population and service fields")
     names = ["area_km2", "pop_km2", "svc_capita", "svc_10k", "svc_km2", "low_cover", "needs_review"]
@@ -83,7 +101,8 @@ def calculate(areas, population, count, points, threshold, transform, check):
         raise GeoError("WGS84 unavailable")
     result = areas.materialize(QgsFeatureRequest())
     counts, review, assignment = ({}, set(), None) if count else assign(result, points, check)
-    totals = dict(low=0, adequate=0, unknown=0, review=len(review))
+    totals = dict(low=0, adequate=0, unknown=0, review=0)
+    partial_count = 0
     with edit(result):
         for name in names:
             kind = QMetaType.Type.Double
@@ -98,9 +117,20 @@ def calculate(areas, population, count, points, threshold, transform, check):
             area = measure.measureArea(f.geometry()) / 1e6
             if not math.isfinite(area) or area <= 0:
                 raise GeoError("Invalid ellipsoidal area")
-            pop = quantity(f[population])
-            flagged = f.id() in review
-            services = quantity(f[count], True) if count else (None if flagged else counts[f.id()])
+            status = f[PARTIAL_FIELD]
+            if QgsVariantUtils.isNull(status) or status not in (0, 1):
+                raise GeoError("Invalid polygon clipping status / حالة القص غير صالحة")
+            partial = bool(status)
+            partial_count += int(partial)
+            flagged = partial or f.id() in review
+            totals["review"] += int(flagged)
+            pop = None if partial else quantity(f[population])
+            services = None if flagged else (quantity(f[count], True) if count else counts[f.id()])
+            if partial:
+                # Suppress inherited totals only on the derived copy.
+                for field in (population, count):
+                    if field and not result.changeAttributeValue(f.id(), result.fields().indexOf(field), NULL):
+                        raise GeoError("Cannot mask unverified totals")
             rate = services / pop if pop and services is not None else None
             per10k = services * 10000 / pop if rate is not None else None
             low = int(per10k < threshold) if per10k is not None else None
@@ -115,7 +145,7 @@ def calculate(areas, population, count, points, threshold, transform, check):
                 if not result.changeAttributeValue(f.id(), result.fields().indexOf(name),
                                                    NULL if value is None else value):
                     raise GeoError("Cannot write " + name)
-    return result, totals, assignment
+    return result, totals, assignment, partial_count
 
 
 def export(areas, population, count, points, threshold, metric, dest, transform, check):
@@ -127,7 +157,10 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
             reports[1]["selected"] != "points" or reports[1]["regions"] != reports[0]["regions"])):
         raise GeoError("Expected polygons and matching service coverage")
     layers = [vector(path, {}, check) for path in inputs]
-    result, totals, assignment = calculate(layers[0], population, count,
+    if (read(areas.parent / "metadata.json").get("clip_status_field") != PARTIAL_FIELD
+            or layers[0].fields().indexOf(PARTIAL_FIELD) < 0):
+        raise GeoError("Rebuild 4B polygons from original data to verify clipping / أعد تجهيز المضلعات من المصدر الأصلي للتحقق من القص")
+    result, totals, assignment, partial_count = calculate(layers[0], population, count,
         layers[1] if points else None, threshold, transform, check)
     del layers
     report = dict(schema="population-services/1", regions=reports[0]["regions"],
@@ -135,7 +168,10 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
                   services=count or "service_count", threshold_per_10000=threshold,
                   coverage=totals, assignment=assignment, ellipsoid="WGS84",
                   metric=metric, unit=UNITS[METRICS.index(metric)], **manifest(reports))
-    if totals["review"]:
+    report["partial_polygons"] = partial_count
+    if partial_count:
+        report["warnings"].append("Partial polygons: totals and indicators withheld / حُجبت المجاميع والمؤشرات للأجزاء المقصوصة")
+    if assignment and assignment["ambiguous"]:
         report["warnings"].append("Ambiguous service assignments / راجع الخدمات على الحدود")
     with collection(dest, check) as stage:
         save(result, stage, {}, report, transform, check)
@@ -201,9 +237,9 @@ class PopulationServices(QgsProcessingAlgorithm):
 
     def shortHelpString(self):
         return label("Use audited 4B polygons with population and either a count field or matching "
-                     "4B single points. Below the threshold is low. Review ambiguous boundaries.",
+                     "4B single points. Below the threshold is low. Check field meanings. Partial polygons require review.",
                      "اختر مضلعات 4B وحقل السكان ثم حقل عدد الخدمات أو نقاط 4B متطابقة. "
-                     "التغطية منخفضة تحت الحد المحدد. راجع النقاط الحدودية.")
+                     "التغطية منخفضة تحت الحد المحدد. تحقق من معنى الحقول وراجع المناطق المقصوصة والنقاط الحدودية.")
 
     def initAlgorithm(self, config=None):
         self.addParameter(QgsProcessingParameterFile("AREAS", label("4B polygons", "مضلعات 4B")))
