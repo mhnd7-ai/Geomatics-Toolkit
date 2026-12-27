@@ -7,3 +7,11 @@ Choose an attribute by its exact name and declare its meaning. Unspecified uses 
 The thematic/1 JSON records the proposed method, eligible alternatives, exclusions, fields, ranges, provenance and warnings. A matching checksum cannot certify official coverage, licence or an edited receipt. Use trusted exports. Decisions reflect the export snapshot. Regenerate after hierarchy changes. Custom drawings, uncertain links, Z geometries and excluded or invalid vector features require separate review. Run separately per completed group. The live test uses public-domain Natural Earth 110m countries and 10m first-level divisions, one sample per country. Quantitative tests use synthetic attributes only.
 
 البيانات المطلوبة هي ملفات المرحلة 4B مع سجلاتها الأصلية. اختر الحقل ومعناه ومجلدًا لملف الخطة الجديد. التدرج اللوني للمعدلات والكثافات فقط. الناتج خطة تمثيل ولا يتم رسم الخريطة في هذه الخطوة.
+
+## 4C.2 · Render points or categories
+
+Under Global atlas data, run surveytools:thematic_style on a trusted completed 4B data.gpkg. Keep its receipts and coverage in place. Leave FIELD blank for uniform points or supply the exact field name for 2–32 distinct nonempty classes on points, lines or polygons. Text and numeric labels up to 256 characters are supported. Missing values use gray. Select a palette and choose circle, square, triangle or diamond in 1–12 mm for points. Symbols may overlap at small scales.
+
+Choose a fresh output folder. preview.png is a 1400 × 1000 preview in the source CRS with coverage underneath. Load style.qml using Layer Properties → Symbology → Style → Load Style on the same layer to edit symbols. map.json contains labels, counts, colors, credits and warnings. Attribute values can be sensitive. Check rights before sharing. No automatic project changes. The preview has no page layout or printed legend. Cancellation is checked around synchronous drawing.
+
+لرسم النقاط اترك حقل الفئات فارغاً. للتمثيل النوعي اكتب اسم الحقل كما يظهر في الطبقة. افتح ملف النمط على نفس الطبقة لتعديل الألوان والرموز داخل QGIS.
