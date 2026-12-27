@@ -136,6 +136,10 @@ class SurveyProvider(QgsProcessingProvider):
 
     def loadAlgorithms(self):
         from .geo_algorithm import TITLES, AtlasData
+        from .thematic_algorithm import ThematicPlan
+        self.addAlgorithm(ThematicPlan())
+        from .thematic_style_algorithm import ThematicStyle
+        self.addAlgorithm(ThematicStyle())
         for name in TITLES:
             self.addAlgorithm(AtlasData(name))
         self.addAlgorithm(ServiceAnalysis())
