@@ -71,6 +71,9 @@ def world(tmp):
             print("4C.3-D international solid area", area, flush=True)
             print("4C.3-D Natural Earth synthetic counts", receipt["sha256"],
                   sorted(samples), flush=True)
+        from acceptance import validate
+        validate(base, list(samples.values()) if level else regions, "ADM" + str(level),
+                 samples if level else chosen, receipt["sha256"])
         for iso, row in sorted(chosen.items()):
             dest = tmp / (iso + str(level))
             prepare(cache, check, check, [row], dict(opts, source="places"), dest)

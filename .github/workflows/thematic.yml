@@ -16,6 +16,7 @@ jobs:
     container: ${{ matrix.version == 34006 && 'debian:trixie' || 'qgis/qgis:3.44.16-noble' }}
     env:
       DEBIAN_FRONTEND: noninteractive
+      ACCEPTANCE_DIR: /tmp/phase4c3e
     steps:
       - uses: actions/checkout@v6
       - run: |
@@ -31,3 +32,9 @@ jobs:
           HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH="/tmp/package:/usr/share/qgis/python/plugins" /usr/bin/python3 qa/phase4c2/host.py --world
           HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH=/tmp/package /usr/bin/python3 qa/phase4c3a/host.py /tmp/package
           HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH="/tmp/package:/usr/share/qgis/python/plugins" /usr/bin/python3 qa/phase4c3b/host.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thematic-acceptance-${{ matrix.version }}
+          path: /tmp/phase4c3e/
+          if-no-files-found: error
+          retention-days: 14
