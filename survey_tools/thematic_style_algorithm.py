@@ -178,6 +178,12 @@ class ThematicStyle(QgsProcessingAlgorithm):
         self.addParameter(QgsProcessingParameterBoolean(
             "PROPORTIONAL", label("Proportional circles for counts (size = maximum diameter)",
                                   "دوائر نسبية للأعداد (الحجم هو أكبر قطر)"), defaultValue=False))
+        self.addParameter(QgsProcessingParameterNumber(
+            "REFERENCE_MAX", label("Shared maximum count (blank = automatic)", "أكبر عدد مشترك (فارغ للتحديد التلقائي)"),
+            type=QgsProcessingParameterNumber.Double, optional=True))
+        self.addParameter(QgsProcessingParameterNumber(
+            "MIN_DIAMETER", label("Minimum positive diameter (mm, 0 = proportional)", "أقل قطر موجب (مم، صفر للتناسب الدقيق)"),
+            type=QgsProcessingParameterNumber.Double, defaultValue=0, minValue=0, maxValue=12))
         for k in ("PNG", "QML", "JSON"):
             self.addOutput(QgsProcessingOutputFile(k, k))
 
@@ -203,8 +209,14 @@ class ThematicStyle(QgsProcessingAlgorithm):
                 self.parameterAsDouble(parameters, "SIZE", context),
                 lambda: check_cancelled(feedback),
                 classification=options, choropleth=settings,
+                reference_maximum=(self.parameterAsDouble(parameters, "REFERENCE_MAX", context)
+                                   if parameters.get("REFERENCE_MAX") not in (None, "") else None),
+                minimum_mm=self.parameterAsDouble(parameters, "MIN_DIAMETER", context),
                 proportional=self.parameterAsBool(parameters, "PROPORTIONAL", context),
             )
+            if report["selected"] == "proportional":
+                for warning in report["warnings"]:
+                    feedback.pushWarning(warning)
             for warning in report.get("classification", {}).get("warnings", []):
                 feedback.pushWarning(warning)
         except (

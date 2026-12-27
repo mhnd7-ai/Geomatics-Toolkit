@@ -71,7 +71,7 @@ def style(layer, field, palette, shape, size, check):
     return legend
 
 
-def preview(layer, boundary, path, check):
+def preview(layer, boundary, path, check, inspect=None):
     settings = QgsMapSettings()
     settings.setDestinationCrs(layer.crs())
     settings.setBackgroundColor(QColor("#f7fafc"))
@@ -91,6 +91,8 @@ def preview(layer, boundary, path, check):
     if not settings.hasValidSettings():
         raise GeoError("Invalid map extent")
     check()
+    if inspect:
+        inspect(layer, settings)
     image = QImage(settings.outputSize(), QImage.Format_ARGB32_Premultiplied)
     image.setDotsPerMeterX(round(120 / .0254))
     image.setDotsPerMeterY(round(120 / .0254))
@@ -108,7 +110,8 @@ def preview(layer, boundary, path, check):
 
 
 def render(source, destination, field="", palette=0, shape="circle", size=3.2,
-           check=lambda: None, *, classification=None, choropleth=None, proportional=False):
+           check=lambda: None, *, classification=None, choropleth=None, proportional=False,
+           reference_maximum=None, minimum_mm=0):
     source = Path(source)
     if shape not in SHAPES or palette not in (0, 1) or not 1 <= size <= 12:
         raise GeoError("Invalid symbol settings")
@@ -117,10 +120,9 @@ def render(source, destination, field="", palette=0, shape="circle", size=3.2,
         if classification is not None or choropleth is not None or shape != "circle":
             raise GeoError("Use circles without classification or polygon fills")
         report = plan(source, field, "count", "proportional", check)
-        maximum = report["audit"]["maximum"]
-        report["scale"] = dict(maximum=maximum, diameter_mm=size,
-                               formula="diameter_mm * sqrt(count / maximum)")
-        report["warnings"].append("Small symbols may overlap or be subpixel / قد تتداخل الرموز أو تصغر عن بكسل")
+        scale = circles.scale(report["audit"]["maximum"], size, reference_maximum, minimum_mm)
+        maximum = scale["maximum"]
+        report["scale"] = scale
     elif choropleth is not None:
         from . import choropleth as fills
         if classification is None:
@@ -144,9 +146,15 @@ def render(source, destination, field="", palette=0, shape="circle", size=3.2,
     with collection(destination, check) as stage:
         layer = vector(source, {}, check)
         backdrop = vector(boundary, {}, check) if source != boundary else None
+        inspect = None
         try:
             if proportional:
-                legend = circles.apply(layer, field, maximum, size, palette, check)
+                legend = circles.apply(layer, field, maximum, size, palette, check, minimum_mm)
+                from .circle_preview import diagnose, draw_legend
+
+                def inspect(source_layer, settings):
+                    diagnose(source_layer, field, settings, report, check)
+                    draw_legend(stage / "legend.png", legend, scale, check)
             elif classification is None:
                 legend = style(layer, field, palette, shape, size, check)
             elif choropleth is not None:
@@ -164,7 +172,7 @@ def render(source, destination, field="", palette=0, shape="circle", size=3.2,
                 fit, legend, info = graduated(layer, field, classification, make_symbol, check)
                 report["classification"] = info
                 report["warnings"].extend(fit.warnings)
-            preview(layer, backdrop, stage / "preview.png", check)
+            preview(layer, backdrop, stage / "preview.png", check, inspect)
             message, ok = layer.saveNamedStyle(str(stage / "style.qml"))
             if not ok:
                 raise GeoError(message)
@@ -173,7 +181,7 @@ def render(source, destination, field="", palette=0, shape="circle", size=3.2,
                 if not ok:
                     raise GeoError(message)
                 if proportional:
-                    circles.verify(layer, field, maximum, size, legend, check)
+                    circles.verify(layer, field, maximum, size, legend, check, minimum_mm)
                 else:
                     fills.verify(layer, field, fit, legend, check)
             elif classification is not None:

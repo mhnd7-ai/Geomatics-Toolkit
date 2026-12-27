@@ -1,0 +1,32 @@
+dist/survey_tools-1.10.1.zip
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-agent'
+STYLE Point passed
+4C.3-C rendered point areas [250, 1042, 2418]
+STYLE LineString passed
+STYLE Polygon passed
+4C.3-C polygon circles 8
+4C.3-B1/B2 10 ramps, 6 methods, Processing, PNG, QML and invalid inputs passed
+4C.3-D exact {'overlapping': 3, 'subpixel_before': 1, 'adjusted': 0, 'subpixel_after': 1} [0, 17, 36] [17, 36, 55]
+4C.3-D shared-a {'overlapping': 3, 'subpixel_before': 1, 'adjusted': 1, 'subpixel_after': 0} [8, 17, 36] [17, 36, 55]
+4C.3-D shared-b {'overlapping': 0, 'subpixel_before': 4, 'adjusted': 4, 'subpixel_after': 0} [8, 17, 36] [17, 36, 55]
+WORLD categories 0 6
+4C.3-C polygon circles 6
+WORLD choropleth ['Mexico', 'Brazil', 'Germany', 'Australia', 'Japan', 'Egypt']
+WORLD points 0 AUS Australia 209
+WORLD points 0 BRA Brazil 384
+WORLD points 0 DEU Germany 57
+WORLD points 0 EGY Egypt 35
+WORLD points 0 JPN Japan 66
+WORLD points 0 MEX Mexico 181
+WORLD categories 1 6
+4C.3-C polygon circles 6
+WORLD choropleth ['Rio Grande do Sul', 'Sachsen', 'Sonora', "Shamal Sina'", 'Western Australia', 'Kagoshima']
+4C.3-D international solid area 4084
+4C.3-D Natural Earth synthetic counts efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05 ['AU-WA', 'BR-RS', 'DE-SN', 'EG-SIN', 'JP-46', 'MX-SON']
+WORLD points 1 AUS Western Australia 43
+WORLD points 1 BRA Rio Grande do Sul 31
+WORLD points 1 DEU Sachsen 3
+WORLD points 1 EGY Shamal Sina' 1
+WORLD points 1 JPN Kagoshima 2
+WORLD points 1 MEX Sonora 13
+4C.2 passed 3.40.6-Bratislava

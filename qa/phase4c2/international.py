@@ -17,10 +17,18 @@ def world(tmp):
         del places
     for level, url in enumerate((NE, REGIONS)):
         chosen = {}
+        targets = {"EG-SIN", "JP-46", "DE-SN", "BR-RS", "MX-SON", "AU-WA"} if level else set()
+        samples = {}
         with archive(cache, url, check, check) as (layer, receipt):
             for feature in layer.getFeatures():
                 v = fields(feature)
                 iso = v.get("adm0_a3")
+                region = v.get("iso_3166_2")
+                if region in targets:
+                    sample = record(feature.geometry(), "ne", iso, level, receipt["sha256"],
+                                    v["adm1_code"], v["name"], url=url)
+                    assert not sample["invalid"] and region not in samples
+                    samples[region] = sample
                 if iso not in wanted or iso in chosen:
                     continue
                 code = v.get("adm1_code") if level else iso
@@ -30,7 +38,7 @@ def world(tmp):
                                  code, name, url=url)
                     if not row["invalid"]:
                         chosen[iso] = row
-                if len(chosen) == len(wanted):
+                if len(chosen) == len(wanted) and not targets:
                     break
             del layer
         assert set(chosen) == wanted, chosen.keys()
@@ -43,6 +51,26 @@ def world(tmp):
         print("WORLD categories", level, len(result["legend"]), flush=True)
         from fills import test_fills
         test_fills(base, regions)
+        if level:
+            assert set(samples) == targets, targets - samples.keys()
+            assert len({r["iso"] for r in samples.values()}) == 6
+            if {r["id"] for r in regions} != {r["id"] for r in samples.values()}:
+                base = tmp / "named-regions"
+                base.mkdir()
+                test_fills(base, [samples[k] for k in sorted(samples)])
+            mapped = render(base / "data/features/data.gpkg", base / "shared",
+                            "amount", proportional=True, size=12, reference_maximum=16, minimum_mm=1)
+            assert mapped["legend"][0]["count"] == 6
+            assert mapped["visibility"]["overlapping"] == 0
+            image = QImage(str(base / "shared/preview.png"))
+            # Two circles at each of 3, 6 and 9 mm. Check the total solid area
+            # against the theoretical area, allowing for antialiased edges.
+            blue = QColor("#2166ac").rgb()
+            area = sum(image.pixel(x, y) == blue for x in range(1400) for y in range(1000))
+            assert 3900 < area < 4500, area
+            print("4C.3-D international solid area", area, flush=True)
+            print("4C.3-D Natural Earth synthetic counts", receipt["sha256"],
+                  sorted(samples), flush=True)
         for iso, row in sorted(chosen.items()):
             dest = tmp / (iso + str(level))
             prepare(cache, check, check, [row], dict(opts, source="places"), dest)

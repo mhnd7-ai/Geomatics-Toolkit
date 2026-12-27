@@ -13,6 +13,8 @@ try:
         from fills import test_fills
         test_fills(Path(tmp))
         import sys
+        from circles import test_circles
+        test_circles(Path(tmp) / "refinement")
         if "--world" in sys.argv:
             from international import world
             world(Path(tmp))
