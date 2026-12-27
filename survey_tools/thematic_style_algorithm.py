@@ -78,8 +78,8 @@ class ThematicStyle(QgsProcessingAlgorithm):
 
     def shortHelpString(self):
         return label(
-            'Choose a completed 4B data.gpkg. Leave field blank for uniform points. For numeric fields choose a classification. Manual cuts are comma-separated interior upper limits. For numeric polygons add JSON e.g. {"role":"density","unit":"people per km2","denominator":"area","credit":"Survey"}. Load style.qml on the same layer.',
-            "اختر طبقة 4B واترك الحقل فارغاً للنقاط الموحدة. للقيم الرقمية اختر التصنيف. اكتب الحدود اليدوية الداخلية بفواصل إنجليزية. للمضلعات الرقمية أدخل نوع المؤشر والوحدة والمقام والمصدر بصيغة JSON. حمّل style.qml على نفس الطبقة.",
+            'Choose a completed 4B data.gpkg. Leave field blank for uniform vector symbols. For numeric fields choose a classification. Manual cuts are comma-separated interior upper limits. Numeric polygons use surface markers. For area fills add JSON e.g. {"role":"density","unit":"people per km2","denominator":"area","credit":"Survey"}. Load style.qml on the same layer.',
+            "اختر طبقة 4B واترك الحقل فارغاً للرموز الموحدة. للقيم الرقمية اختر التصنيف. اكتب الحدود اليدوية الداخلية بفواصل إنجليزية. تظهر رموز داخل المضلعات. لتلوين المساحات أدخل نوع المؤشر والوحدة والمقام والمصدر بصيغة JSON. حمّل style.qml على نفس الطبقة.",
         )
 
     def initAlgorithm(self, config=None):
@@ -214,7 +214,7 @@ class ThematicStyle(QgsProcessingAlgorithm):
                 minimum_mm=self.parameterAsDouble(parameters, "MIN_DIAMETER", context),
                 proportional=self.parameterAsBool(parameters, "PROPORTIONAL", context),
             )
-            if report["selected"] == "proportional":
+            if report["selected"] == "proportional" or report.get("placement"):
                 for warning in report["warnings"]:
                     feedback.pushWarning(warning)
             for warning in report.get("classification", {}).get("warnings", []):

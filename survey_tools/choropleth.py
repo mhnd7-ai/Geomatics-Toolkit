@@ -6,6 +6,7 @@ from qgis.core import (QgsExpression, QgsFillSymbol, QgsRendererCategory,
                        QgsCategorizedSymbolRenderer, QgsRenderContext, QgsVariantUtils)
 from .classification import classify
 from .geo_store import GeoError
+from .thematic import intensity_field
 from .thematic_classes import _integer_key, _observations
 
 RAMPS = {
@@ -31,8 +32,7 @@ def validate(cfg, field):
     }:
         raise GeoError("Invalid choropleth settings")
     role = cfg.get("role")
-    if role not in ("density", "percentage", "rate", "ratio") or re.search(
-            r"(^|_)(fid|id|code|count|identifier|total)($|_)", field, re.I):
+    if role not in ("density", "percentage", "rate", "ratio") or not intensity_field(field):
         raise GeoError("Use a precomputed intensity, never IDs or raw totals")
     for key in ("unit", "credit"):
         if not isinstance(cfg.get(key), str) or not cfg[key].strip():

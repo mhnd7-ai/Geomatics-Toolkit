@@ -28,11 +28,18 @@ def _overlaps(grid, check):
     count = 0
     for (i, j), cell in grid.items():
         neighbours = [
-            grid.get((i + x, j + y), ()) for x in (-1, 0, 1) for y in (-1, 0, 1)
+            grid.get((i + x, j + y), ()) for x in (0, -1, 1) for y in (0, -1, 1)
         ]
-        for circle in cell:
+        for index, circle in enumerate(cell):
             check()
             x, y, r = circle
+            # Adjacent input features are often spatial neighbours. A positive
+            # match is conclusive, otherwise retain the complete grid search.
+            if len(cell) > 1:
+                u, v, s = cell[index - 1]
+                if math.hypot(x - u, y - v) < r + s:
+                    count += 1
+                    continue
             for group in neighbours:
                 found = False
                 for n, other in enumerate(group):

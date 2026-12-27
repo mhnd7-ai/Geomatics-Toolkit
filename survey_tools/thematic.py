@@ -41,6 +41,17 @@ def audit_selection(root, meta):
     return keys
 
 
+def count_field(field, wkb):
+    import re
+    return (QgsWkbTypes.flatType(wkb) != QgsWkbTypes.MultiPoint
+            and not re.search(r"(^|_)(fid|id|identifier|code)($|_)", field, re.I))
+
+
+def intensity_field(field):
+    import re
+    return not re.search(r"(^|_)(fid|id|code|count|identifier|total)($|_)", field, re.I)
+
+
 def inspect_vector(path, meta, part, field, role, check):
     layer = vector(path, {}, check)
     ref = layer.crs()
@@ -93,9 +104,9 @@ def inspect_vector(path, meta, part, field, role, check):
         options.insert(0, "categorized")
     if numeric and lo != hi:
         options.insert(0, "graduated")
-        if role == "count" and family != "linear":
+        if role == "count" and family != "linear" and count_field(field, layer.wkbType()):
             options.insert(0, "proportional")
-        if role in ("rate", "density") and family == "boundaries":
+        if role in ("rate", "density") and family == "boundaries" and intensity_field(field):
             options.insert(0, "choropleth")
     return options, dict(crs=meta["crs"], geometry=meta["geometry"], fields=fields,
                          count=count, missing=missing, minimum=lo, maximum=hi)
@@ -159,8 +170,8 @@ def plan(source, field="", role="unspecified", method="auto", check=lambda: None
     reasons = dict(points="Requires points", linear="Requires lines", boundaries="Requires polygons",
                    categorized="Requires a category with 2–32 distinct values",
                    graduated="Requires a varying quantitative attribute",
-                   proportional="Requires varying counts on points or polygons",
-                   choropleth="Requires a varying rate or density on polygons",
+                   proportional="Use varying counts on single points or polygons, excluding identifiers / اختر أعدادًا متغيرة لنقاط مفردة أو مضلعات دون المعرّفات",
+                   choropleth="Use a varying polygon rate or density, excluding IDs and totals / اختر معدلًا أو كثافة متغيرة دون الأكواد والمجاميع",
                    raster="Requires a raster", terrain="Requires a DEM")
     excluded = {k: v for k, v in reasons.items() if k not in options}
     if method in excluded:

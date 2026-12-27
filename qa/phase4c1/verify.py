@@ -6,6 +6,10 @@ from survey_tools.globe_data import record
 from survey_tools.globe_window import Dialog
 from survey_tools.globe_prepare import prepare
 from survey_tools.thematic import plan
+from survey_tools.thematic_render import render
+from survey_tools.thematic_style_algorithm import ThematicStyle
+from qgis.core import QgsVectorLayer
+from qgis.PyQt.QtGui import QImage, QColor
 from survey_tools.thematic_algorithm import ThematicPlan
 from survey_tools.geo_store import GeoError
 
@@ -64,13 +68,50 @@ def verify(tmp):
     ):
         src = tmp / (kind + ".geojson")
         src.write_text(json.dumps(dict(type="FeatureCollection", features=[
-            dict(type="Feature", properties=dict(amount=i, ratio=i/10),
+            dict(type="Feature", properties=dict(amount=i, ratio=i/10, total=i, code=i),
                  geometry=dict(type=kind, coordinates=coords(i+.2))) for i in (0,1)])))
         prepare(cache, check, check, rows, dict(opts, source="local", input=str(src)), tmp / kind)
         path = tmp / kind / "features/data.gpkg"
         assert plan(path)["selected"] == expected
+        assert render(path, tmp / ("uniform-" + kind))["selected"] == expected
         assert plan(path, "amount", "count", "graduated")["selected"] == "graduated"
         reject(lambda: plan(path, "amount", "count", "choropleth"))
+        assert "proportional" not in plan(path, "code", "count")["eligible"]
+        predicted = plan(path, "amount", "measurement")["selected"]
+        dest = tmp / ("graduated-" + kind)
+        alg = ThematicStyle()
+        alg.initAlgorithm()
+        output = alg.processAlgorithm(dict(SOURCE=str(path), FIELD="amount", CLASSIFICATION=1,
+                                           CLASSES=2, SIZE=8, OUTPUT=str(dest)),
+                                      QgsProcessingContext(), QgsProcessingFeedback())
+        actual = json.loads((dest / "map.json").read_bytes())
+        assert actual["selected"] == predicted == "graduated"
+        assert [e["count"] for e in actual["legend"]] == [1, 1]
+        if kind == "Polygon":
+            reject(lambda: plan(path, "total", "rate", "choropleth"))
+            assert actual["placement"] == "point_on_surface"
+            layer = QgsVectorLayer(str(path), "fresh", "ogr")
+            assert layer.loadNamedStyle(output["QML"])[1]
+            for item in layer.renderer().ranges():
+                anchor = item.symbol().symbolLayer(0)
+                assert anchor.pointOnSurface() and not anchor.pointOnAllParts()
+            del layer
+            img = QImage(output["PNG"])
+            colors = {img.pixel(x, y) for x in range(0, img.width(), 3)
+                      for y in range(0, img.height(), 3)}
+            assert all(QColor(e["color"]).rgb() in colors for e in actual["legend"])
+            retry = tmp / "retry"
+            def cancel():
+                if any(tmp.glob("tmp*/preview.png")):
+                    raise InterruptedError
+            try:
+                render(path, retry, "amount", classification=dict(classes=2), check=cancel)
+            except InterruptedError:
+                assert not retry.exists()
+            else:
+                raise AssertionError("Expected cancellation after preview")
+            assert render(path, retry, "amount", classification=dict(classes=2))["selected"] == predicted
+            print("4C.3-F polygon markers, QML, cancellation and retry passed", flush=True)
         if kind == "Polygon":
             assert plan(path, "ratio", "density")["selected"] == "choropleth"
             assert plan(path, "amount", "count")["selected"] == "proportional"

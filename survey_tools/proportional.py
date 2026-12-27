@@ -1,7 +1,6 @@
 """Area-proportional circles for audited count data."""
 
 import math
-import re
 import sys
 from qgis.core import (
     QgsCategorizedSymbolRenderer,
@@ -13,9 +12,9 @@ from qgis.core import (
     QgsRendererCategory,
     QgsRenderContext,
     QgsVectorSimplifyMethod,
-    QgsWkbTypes,
 )
 from .geo_store import GeoError
+from .thematic import count_field
 from .thematic_classes import _observations
 
 
@@ -62,10 +61,8 @@ def anchor_symbol(marker):
 
 
 def apply(layer, field, maximum, diameter, palette, check, minimum=0):
-    if re.search(r"(^|_)(fid|id|identifier|code)($|_)", field, re.I):
-        raise GeoError("Choose a count, not an identifier")
-    if QgsWkbTypes.flatType(layer.wkbType()) == QgsWkbTypes.MultiPoint:
-        raise GeoError("Choose single points to avoid repeating the count")
+    if not count_field(field, layer.wkbType()):
+        raise GeoError("Use single points or polygons and a count field / اختر أعدادًا لنقاط مفردة أو مضلعات")
     if int(layer.geometryType()) == 2:
         # Keep the native surface anchor identical in the probe and the map job.
         method = layer.simplifyMethod()

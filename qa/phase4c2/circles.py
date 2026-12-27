@@ -32,6 +32,7 @@ def span(image, x, y):
 
 
 def test_circles(tmp):
+    verify_overlap_grid()
     tmp.mkdir()
     cache, opts = options(tmp)
     cache.offline = True
@@ -174,3 +175,25 @@ def test_circles(tmp):
     assert (
         tmp / "exact/map.json"
     ).read_bytes() == before and path.read_bytes() == original
+
+
+def verify_overlap_grid():
+    """Independent all-pairs oracle for the grid's early exits and boundaries."""
+    from collections import defaultdict
+    import math
+    import random
+    from survey_tools.circle_preview import _overlaps
+    rng = random.Random(45)
+    for spread in (2, 50, 500):
+        points = [(rng.uniform(-spread, spread), rng.uniform(-spread, spread),
+                   rng.uniform(.01, 5)) for _ in range(240)]
+        points.extend([(1000, 0, 5), (1010, 0, 5), (2000, 0, 1), (2000, 0, 1)])
+        expected = sum(any(i != j and math.dist((x, y), (a, b)) < r + s
+                           for j, (a, b, s) in enumerate(points))
+                       for i, (x, y, r) in enumerate(points))
+        for order in (points, list(reversed(points))):
+            grid = defaultdict(list)
+            for x, y, r in order:
+                grid[math.floor(x/10), math.floor(y/10)].append((x, y, r))
+            assert _overlaps(grid, check) == expected
+    print("4C.3-F overlap grid matches all-pairs reference", flush=True)

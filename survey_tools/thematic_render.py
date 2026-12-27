@@ -42,7 +42,7 @@ def style(layer, field, palette, shape, size, check):
     if not field:
         ink = color(0, palette)
         layer.setRenderer(QgsSingleSymbolRenderer(symbol(family, ink, shape, size)))
-        return [dict(label="Points", color=ink, count=layer.featureCount())]
+        return [dict(label=("Points", "Lines", "Polygons")[family], color=ink, count=layer.featureCount())]
     groups = {}
     missing = 0
     for feature in layer.getFeatures():
@@ -136,8 +136,10 @@ def render(source, destination, field="", palette=0, shape="circle", size=3.2,
         if report["selected"] != "graduated" and report["audit"].get("minimum") != report["audit"].get("maximum"):
             raise GeoError("Expected a numeric vector field")
     else:
-        method = "categorized" if field else "points"
+        method = "categorized" if field else "auto"
         report = plan(source, field, "category" if field else "unspecified", method, check)
+    if report["selected"] in ("terrain", "raster"):
+        raise GeoError("Select a vector layer / اختر طبقة متجهة")
     root = source.parent.parent
     boundary = root / "coverage/data.gpkg"
     digest = read(boundary.parent / "metadata.json")["sha256"]
@@ -162,12 +164,19 @@ def render(source, destination, field="", palette=0, shape="circle", size=3.2,
                 report["classification"] = info
                 report["warnings"].extend(fit.warnings)
             else:
-                if int(layer.geometryType()) == 2:
-                    raise GeoError("Declare choropleth settings for numeric polygons")
                 family = int(layer.geometryType())
+                if family == 2:
+                    from .proportional import anchor_symbol
+                    report["placement"] = "point_on_surface"
+                    report["warnings"].append(
+                        "Graduated markers only. Declare a normalized indicator for area fills. / "
+                        "رموز متدرجة فقط. لتلوين المساحات حدّد مؤشرًا نسبيًا ومقامه."
+                    )
 
                 def make_symbol(i, n):
                     ink = QColor(color(0, palette)).lighter(100 + round(80 * (n-1-i) / max(1,n-1)))
+                    if family == 2:
+                        return anchor_symbol(symbol(0, ink.name(), shape, size))
                     return symbol(family, ink.name(), shape, size)
                 fit, legend, info = graduated(layer, field, classification, make_symbol, check)
                 report["classification"] = info
