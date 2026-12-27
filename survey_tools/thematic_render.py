@@ -108,11 +108,20 @@ def preview(layer, boundary, path, check):
 
 
 def render(source, destination, field="", palette=0, shape="circle", size=3.2,
-           check=lambda: None, *, classification=None, choropleth=None):
+           check=lambda: None, *, classification=None, choropleth=None, proportional=False):
     source = Path(source)
     if shape not in SHAPES or palette not in (0, 1) or not 1 <= size <= 12:
         raise GeoError("Invalid symbol settings")
-    if choropleth is not None:
+    if proportional:
+        from . import proportional as circles
+        if classification is not None or choropleth is not None or shape != "circle":
+            raise GeoError("Use circles without classification or polygon fills")
+        report = plan(source, field, "count", "proportional", check)
+        maximum = report["audit"]["maximum"]
+        report["scale"] = dict(maximum=maximum, diameter_mm=size,
+                               formula="diameter_mm * sqrt(count / maximum)")
+        report["warnings"].append("Small symbols may overlap or be subpixel / قد تتداخل الرموز أو تصغر عن بكسل")
+    elif choropleth is not None:
         from . import choropleth as fills
         if classification is None:
             raise GeoError("Select a classification for polygon fills")
@@ -136,7 +145,9 @@ def render(source, destination, field="", palette=0, shape="circle", size=3.2,
         layer = vector(source, {}, check)
         backdrop = vector(boundary, {}, check) if source != boundary else None
         try:
-            if classification is None:
+            if proportional:
+                legend = circles.apply(layer, field, maximum, size, palette, check)
+            elif classification is None:
                 legend = style(layer, field, palette, shape, size, check)
             elif choropleth is not None:
                 fit, legend, info = fills.style(layer, field, classification, choropleth, check)
@@ -157,11 +168,14 @@ def render(source, destination, field="", palette=0, shape="circle", size=3.2,
             message, ok = layer.saveNamedStyle(str(stage / "style.qml"))
             if not ok:
                 raise GeoError(message)
-            if choropleth is not None:
+            if proportional or choropleth is not None:
                 message, ok = layer.loadNamedStyle(str(stage / "style.qml"))
                 if not ok:
                     raise GeoError(message)
-                fills.verify(layer, field, fit, legend, check)
+                if proportional:
+                    circles.verify(layer, field, maximum, size, legend, check)
+                else:
+                    fills.verify(layer, field, fit, legend, check)
             elif classification is not None:
                 reload_verified(layer, stage / "style.qml", field, fit, check)
         finally:
@@ -169,6 +183,9 @@ def render(source, destination, field="", palette=0, shape="circle", size=3.2,
         if filehash(source, check) != report["sha256"] or filehash(boundary, check) != digest:
             raise GeoError("Input changed during rendering")
         report.update(legend=legend, coverage_sha256=digest)
+        if proportional:
+            (stage / "legend.json").write_text(json.dumps(legend, ensure_ascii=False, indent=2), encoding="utf8")
+            report["hashes"] = {p.name: filehash(p, check) for p in stage.iterdir() if p.is_file()}
         if choropleth is None:
             report.update(palette=palette, marker=shape, size_mm=size)
         else:

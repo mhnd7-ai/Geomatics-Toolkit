@@ -8,6 +8,7 @@ from qgis.core import (
     QgsProcessingAlgorithm,
     QgsProcessingException,
     QgsProcessingOutputFile,
+    QgsProcessingParameterBoolean,
     QgsProcessingParameterEnum,
     QgsProcessingParameterFile,
     QgsProcessingParameterFolderDestination,
@@ -174,6 +175,9 @@ class ThematicStyle(QgsProcessingAlgorithm):
         self.addParameter(QgsProcessingParameterString(
             "CHOROPLETH", label("Numeric polygons (JSON)", "المضلعات الرقمية (JSON)"),
             multiLine=True, optional=True))
+        self.addParameter(QgsProcessingParameterBoolean(
+            "PROPORTIONAL", label("Proportional circles for counts (size = maximum diameter)",
+                                  "دوائر نسبية للأعداد (الحجم هو أكبر قطر)"), defaultValue=False))
         for k in ("PNG", "QML", "JSON"):
             self.addOutput(QgsProcessingOutputFile(k, k))
 
@@ -199,6 +203,7 @@ class ThematicStyle(QgsProcessingAlgorithm):
                 self.parameterAsDouble(parameters, "SIZE", context),
                 lambda: check_cancelled(feedback),
                 classification=options, choropleth=settings,
+                proportional=self.parameterAsBool(parameters, "PROPORTIONAL", context),
             )
             for warning in report.get("classification", {}).get("warnings", []):
                 feedback.pushWarning(warning)

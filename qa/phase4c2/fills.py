@@ -25,10 +25,25 @@ def test_fills(tmp, regions=None):
         values = [-3, -2, -1, 0, 1, 2, 3, None]
     src = tmp / "values.geojson"
     src.write_text(json.dumps(dict(type="FeatureCollection", features=[
-        dict(type="Feature", properties=dict(rate=v, base=100, bad=0, share=abs(v) if v is not None else None),
+        dict(type="Feature", properties=dict(amount=v*v if v is not None else None, rate=v, base=100, bad=0, share=abs(v) if v is not None else None),
              geometry=json.loads(g.asJson(17))) for v, g in zip(values, shapes)])))
     prepare(cache, check, check, rows, dict(opts, source="local", input=str(src)), tmp / "data")
     source = tmp / "data/features/data.gpkg"
+    for rejected in ("rate", "bad"):
+        try:
+            render(source, tmp/"invalid-count", rejected, proportional=True)
+        except GeoError:
+            assert not (tmp/"invalid-count").exists()
+        else:
+            raise AssertionError(rejected)
+    circles = tmp / "circles"
+    mapped = render(source, circles, "amount", proportional=True, size=12)
+    assert mapped["selected"] == "proportional"
+    assert [e["count"] for e in mapped["legend"]] == ([6, 0, 0] if regions else [6, 1, 1])
+    if not regions:
+        inks = pixels(circles)
+        assert all(QColor(e["color"]).rgb() in inks for e in mapped["legend"])
+    print("4C.3-C polygon circles", len(values), flush=True)
     cfg = dict(role="rate", unit="change per 100", signed=True, denominator="base",
                credit="Synthetic values / " + ("Natural Earth" if regions else "test rectangles"),
                palette="Blue-Orange", zero="#ffee00")

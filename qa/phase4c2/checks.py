@@ -44,7 +44,7 @@ def verify(tmp):
     ):
         src = tmp / (kind + ".geojson")
         src.write_text(json.dumps(dict(type="FeatureCollection", features=[
-            dict(type="Feature", properties=dict(service=value),
+            dict(type="Feature", properties=dict(service=value, amount=[1,4,9][i]),
                  geometry=dict(type=kind, coordinates=coords(i+.3)))
             for i, value in enumerate(["مدرسة", "Hospital", None])])))
         prepare(cache, check, check, rows, dict(opts, source="local", input=str(src)), tmp / kind)
@@ -64,6 +64,15 @@ def verify(tmp):
         if kind == "Point":
             alg = ThematicStyle()
             alg.initAlgorithm()
+            target = tmp / "point-circles"
+            alg.processAlgorithm(dict(SOURCE=str(path), OUTPUT=str(target), FIELD="amount",
+                                      PROPORTIONAL=True, SIZE=12), QgsProcessingContext(), QgsProcessingFeedback())
+            img = QImage(str(target / "preview.png"))
+            blue = QColor("#2166ac").rgb()
+            areas = [sum(img.pixel(x,y) == blue for x in range(i*1400//3,(i+1)*1400//3)
+                         for y in range(460,540)) for i in range(3)]
+            print("4C.3-C rendered point areas", areas, flush=True)
+            assert areas[0] and 3.5 < areas[1]/areas[0] < 4.8 and 8 < areas[2]/areas[0] < 11
             out = tmp / "simple"
             res = alg.processAlgorithm(dict(SOURCE=str(path), OUTPUT=str(out), SHAPE=1,
                                             SIZE=4, PALETTE=0), QgsProcessingContext(), QgsProcessingFeedback())
