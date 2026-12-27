@@ -108,11 +108,18 @@ def preview(layer, boundary, path, check):
 
 
 def render(source, destination, field="", palette=0, shape="circle", size=3.2,
-           check=lambda: None, *, classification=None):
+           check=lambda: None, *, classification=None, choropleth=None):
     source = Path(source)
     if shape not in SHAPES or palette not in (0, 1) or not 1 <= size <= 12:
         raise GeoError("Invalid symbol settings")
-    if classification is not None:
+    if choropleth is not None:
+        from . import choropleth as fills
+        if classification is None:
+            raise GeoError("Select a classification for polygon fills")
+        role = fills.validate(choropleth, field)
+        report = plan(source, field, role, "choropleth", check)
+        report.update(role=choropleth["role"], settings=choropleth)
+    elif classification is not None:
         from .thematic_classes import graduated, reload_verified
         report = plan(source, field, "measurement", "auto", check)
         if report["selected"] != "graduated" and report["audit"].get("minimum") != report["audit"].get("maximum"):
@@ -131,7 +138,13 @@ def render(source, destination, field="", palette=0, shape="circle", size=3.2,
         try:
             if classification is None:
                 legend = style(layer, field, palette, shape, size, check)
+            elif choropleth is not None:
+                fit, legend, info = fills.style(layer, field, classification, choropleth, check)
+                report["classification"] = info
+                report["warnings"].extend(fit.warnings)
             else:
+                if int(layer.geometryType()) == 2:
+                    raise GeoError("Declare choropleth settings for numeric polygons")
                 family = int(layer.geometryType())
 
                 def make_symbol(i, n):
@@ -144,14 +157,27 @@ def render(source, destination, field="", palette=0, shape="circle", size=3.2,
             message, ok = layer.saveNamedStyle(str(stage / "style.qml"))
             if not ok:
                 raise GeoError(message)
-            if classification is not None:
+            if choropleth is not None:
+                message, ok = layer.loadNamedStyle(str(stage / "style.qml"))
+                if not ok:
+                    raise GeoError(message)
+                fills.verify(layer, field, fit, legend, check)
+            elif classification is not None:
                 reload_verified(layer, stage / "style.qml", field, fit, check)
         finally:
             del layer, backdrop
         if filehash(source, check) != report["sha256"] or filehash(boundary, check) != digest:
             raise GeoError("Input changed during rendering")
-        report.update(legend=legend, coverage_sha256=digest, palette=palette,
-                      marker=shape, size_mm=size)
+        report.update(legend=legend, coverage_sha256=digest)
+        if choropleth is None:
+            report.update(palette=palette, marker=shape, size_mm=size)
+        else:
+            stats = {k: info[k] for k in ("minimum", "maximum", "mean", "median",
+                                         "population_stddev", "valid", "missing", "invalid")}
+            for name, data in (("statistics", stats), ("classification", info), ("legend", legend)):
+                (stage / (name + ".json")).write_text(json.dumps(data, ensure_ascii=False,
+                                                          allow_nan=False, indent=2), encoding="utf8")
+            report["hashes"] = {p.name: filehash(p, check) for p in stage.iterdir() if p.is_file()}
         (stage / "map.json").write_text(json.dumps(report, ensure_ascii=False,
                                                 allow_nan=False, indent=2), encoding="utf8")
     return report

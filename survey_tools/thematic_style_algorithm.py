@@ -1,5 +1,6 @@
 """Thematic Processing adapter. Classification is opt-in."""
 
+import json
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -76,8 +77,8 @@ class ThematicStyle(QgsProcessingAlgorithm):
 
     def shortHelpString(self):
         return label(
-            "Choose a completed 4B data.gpkg. Leave field blank for uniform points. For numeric fields choose a classification. Manual cuts are comma-separated interior upper limits. Load style.qml on the same layer.",
-            "اختر طبقة 4B واترك الحقل فارغاً للنقاط الموحدة. للقيم الرقمية اختر التصنيف. اكتب الحدود اليدوية الداخلية بفواصل إنجليزية. حمّل style.qml على نفس الطبقة.",
+            'Choose a completed 4B data.gpkg. Leave field blank for uniform points. For numeric fields choose a classification. Manual cuts are comma-separated interior upper limits. For numeric polygons add JSON e.g. {"role":"density","unit":"people per km2","denominator":"area","credit":"Survey"}. Load style.qml on the same layer.',
+            "اختر طبقة 4B واترك الحقل فارغاً للنقاط الموحدة. للقيم الرقمية اختر التصنيف. اكتب الحدود اليدوية الداخلية بفواصل إنجليزية. للمضلعات الرقمية أدخل نوع المؤشر والوحدة والمقام والمصدر بصيغة JSON. حمّل style.qml على نفس الطبقة.",
         )
 
     def initAlgorithm(self, config=None):
@@ -170,12 +171,25 @@ class ThematicStyle(QgsProcessingAlgorithm):
                 optional=True,
             )
         )
+        self.addParameter(QgsProcessingParameterString(
+            "CHOROPLETH", label("Numeric polygons (JSON)", "المضلعات الرقمية (JSON)"),
+            multiLine=True, optional=True))
         for k in ("PNG", "QML", "JSON"):
             self.addOutput(QgsProcessingOutputFile(k, k))
 
     def processAlgorithm(self, parameters, context, feedback):
         dest = Path(self.parameterAsString(parameters, "OUTPUT", context))
         try:
+            raw = self.parameterAsString(parameters, "CHOROPLETH", context).strip()
+            settings = json.loads(raw) if raw else None
+            options = class_options(self, parameters, context)
+            if raw and (not isinstance(settings, dict) or options is None):
+                raise ValueError("Select a classification and provide a JSON object")
+            auto = settings.pop("auto_classes", False) if settings else False
+            if type(auto) is not bool:
+                raise ValueError("auto_classes must be boolean")
+            if auto:
+                options["classes"] = "auto"
             report = render(
                 self.parameterAsFile(parameters, "SOURCE", context),
                 dest,
@@ -184,7 +198,7 @@ class ThematicStyle(QgsProcessingAlgorithm):
                 SHAPES[self.parameterAsEnum(parameters, "SHAPE", context)],
                 self.parameterAsDouble(parameters, "SIZE", context),
                 lambda: check_cancelled(feedback),
-                classification=class_options(self, parameters, context),
+                classification=options, choropleth=settings,
             )
             for warning in report.get("classification", {}).get("warnings", []):
                 feedback.pushWarning(warning)

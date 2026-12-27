@@ -41,6 +41,8 @@ def world(tmp):
         result = render(base / "coverage/data.gpkg", tmp / ("categories" + str(level)), "country")
         assert {i["label"] for i in result["legend"]} == wanted
         print("WORLD categories", level, len(result["legend"]), flush=True)
+        from fills import test_fills
+        test_fills(base, regions)
         for iso, row in sorted(chosen.items()):
             dest = tmp / (iso + str(level))
             prepare(cache, check, check, [row], dict(opts, source="places"), dest)

@@ -10,6 +10,8 @@ try:
     from checks import verify
     with TemporaryDirectory() as tmp:
         verify(Path(tmp))
+        from fills import test_fills
+        test_fills(Path(tmp))
         import sys
         if "--world" in sys.argv:
             from international import world
