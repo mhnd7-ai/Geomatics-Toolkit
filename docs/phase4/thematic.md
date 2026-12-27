@@ -15,3 +15,10 @@ Under Global atlas data, run surveytools:thematic_style on a trusted completed 4
 Choose a fresh output folder. preview.png is a 1400 × 1000 preview in the source CRS with coverage underneath. Load style.qml using Layer Properties → Symbology → Style → Load Style on the same layer to edit symbols. map.json contains labels, counts, colors, credits and warnings. Attribute values can be sensitive. Check rights before sharing. No automatic project changes. The preview has no page layout or printed legend. Cancellation is checked around synchronous drawing.
 
 لرسم النقاط اترك حقل الفئات فارغاً. للتمثيل النوعي اكتب اسم الحقل كما يظهر في الطبقة. افتح ملف النمط على نفس الطبقة لتعديل الألوان والرموز داخل QGIS.
+
+## 4C.3-A · Statistical classification
+
+[Standalone Python API, conventions and limits](classification.md) · [Verification](../qa/phase4c3a/README.md).
+This step computes intervals only. The planner still determines field eligibility and the existing category renderer is unchanged.
+
+محرك التصنيف بيحسب حدود الفئات وأعداد القيم من غير رسم. الصفر قيمة صحيحة، والقيم الناقصة بتتسجل لوحدها. استخدم الحدود الأصلية في الحساب، لأن تقريب الأرقام للعرض ممكن يخلي حدّين يبانوا متساويين.

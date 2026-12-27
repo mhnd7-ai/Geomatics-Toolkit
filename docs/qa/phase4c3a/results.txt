@@ -1,0 +1,41 @@
+----------------------------------------------------------------------
+Ran 111 tests in 3.555s
+
+OK
+test_adjacent_values (test_classification.ClassificationTests.test_adjacent_values) ... ok
+test_bounded_jenks (test_classification.ClassificationTests.test_bounded_jenks) ... ok
+test_cancel (test_classification.ClassificationTests.test_cancel) ... ok
+test_empty_constant (test_classification.ClassificationTests.test_empty_constant) ... ok
+test_exact_jenks (test_classification.ClassificationTests.test_exact_jenks) ... ok
+test_extreme_values (test_classification.ClassificationTests.test_extreme_values) ... ok
+test_known_breaks (test_classification.ClassificationTests.test_known_breaks) ... ok
+test_manual (test_classification.ClassificationTests.test_manual) ... ok
+test_missing_invalid_and_statistics (test_classification.ClassificationTests.test_missing_invalid_and_statistics) ... ok
+test_parameters (test_classification.ClassificationTests.test_parameters) ... ok
+test_precision (test_classification.ClassificationTests.test_precision) ... ok
+test_reordered (test_classification.ClassificationTests.test_reordered) ... ok
+----------------------------------------------------------------------
+Ran 123 tests in 4.604s
+
+OK
+............
+----------------------------------------------------------------------
+Ran 12 tests in 2.037s
+
+OK
+Name                             Stmts   Miss  Cover   Missing
+--------------------------------------------------------------
+survey_tools/classification.py     210      1    99%   175
+--------------------------------------------------------------
+TOTAL                              210      1    99%
+Ran 96 tests in 18.135s
+OK
+4C.1 vector, selection, output protection and cancellation passed
+4C.1 raster passed
+4C.1 passed 3.40.6-Bratislava
+STYLE Point passed
+STYLE LineString passed
+STYLE Polygon passed
+4C.2 passed 3.40.6-Bratislava
+4C.3-A six methods passed 3.40.6-Bratislava
+5c1bf32337c71dfa1a94a58af2e81771094dd53bb4454e65477a85d3a7e84de0  dist/survey_tools-1.10.1.zip
