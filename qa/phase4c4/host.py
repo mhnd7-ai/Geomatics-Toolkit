@@ -143,6 +143,12 @@ def verify(tmp):
         raise AssertionError("Expected late cancellation")
     assert original == [p.read_bytes() for p in (areas, points)]
     del features, a
+    from worldpop_test import verify_grid
+    verify_grid(tmp)
+    import sys
+    if "--world" in sys.argv:
+        from worldpop_test import world
+        world(tmp)
     registry.removeProvider(provider)
     print("4C.4 passed: five metrics, rates, NULL, zeros, thresholds, spatial assignment and protections")
 

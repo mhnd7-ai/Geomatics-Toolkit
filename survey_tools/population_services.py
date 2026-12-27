@@ -84,23 +84,25 @@ def validate_quantity_field(layer, name):
         raise GeoError(f"{name}: choose a quantity, not an identifier / اختر حقل قيم وليس كودًا أو معرّفًا")
 
 
-def calculate(areas, population, count, points, threshold, transform, check):
+def calculate(areas, population, count, points, threshold, transform, check, grid=None, coverage=False):
     if int(areas.geometryType()) != 2 or not math.isfinite(threshold) or threshold <= 0:
         raise GeoError("Choose polygons and a positive threshold / اختر مضلعات وحدًا موجبًا")
-    for name in ([population, count] if count else [population]):
+    for name in filter(None, (population, count)):
         validate_quantity_field(areas, name)
-    if population == count:
+    if population and population == count:
         raise GeoError("Choose distinct population and service fields")
     names = ["area_km2", "pop_km2", "svc_capita", "svc_10k", "svc_km2", "low_cover", "needs_review"]
     if not count:
         names.append("service_count")
+    if grid:
+        names.extend(["wp_total", "wp_observed", "wp_fraction"])
     check_new_fields(areas, names, label)
     measure = QgsDistanceArea()
     measure.setSourceCrs(areas.crs(), transform)
     if not measure.setEllipsoid("WGS84"):
         raise GeoError("WGS84 unavailable")
     result = areas.materialize(QgsFeatureRequest())
-    counts, review, assignment = ({}, set(), None) if count else assign(result, points, check)
+    counts, review, assignment = ({}, set(), None) if not points else assign(result, points, check)
     totals = dict(low=0, adequate=0, unknown=0, review=0)
     partial_count = 0
     with edit(result):
@@ -117,15 +119,19 @@ def calculate(areas, population, count, points, threshold, transform, check):
             area = measure.measureArea(f.geometry()) / 1e6
             if not math.isfinite(area) or area <= 0:
                 raise GeoError("Invalid ellipsoidal area")
-            status = f[PARTIAL_FIELD]
+            status = 0 if coverage else f[PARTIAL_FIELD]
             if QgsVariantUtils.isNull(status) or status not in (0, 1):
                 raise GeoError("Invalid polygon clipping status / حالة القص غير صالحة")
             partial = bool(status)
             partial_count += int(partial)
-            flagged = partial or f.id() in review
+            if grid:
+                pop, observed, fraction = grid.estimate(f.geometry(), check)
+            else:
+                pop = None if partial else quantity(f[population])
+            unsafe = f.id() in review or (partial and (not grid or bool(count)))
+            flagged = unsafe or bool(grid and pop is None)
             totals["review"] += int(flagged)
-            pop = None if partial else quantity(f[population])
-            services = None if flagged else (quantity(f[count], True) if count else counts[f.id()])
+            services = None if unsafe else (quantity(f[count], True) if count else counts.get(f.id()))
             if partial:
                 # Suppress inherited totals only on the derived copy.
                 for field in (population, count):
@@ -139,6 +145,8 @@ def calculate(areas, population, count, points, threshold, transform, check):
                       services / area if services is not None else None, low, int(flagged)]
             if not count:
                 values.append(services)
+            if grid:
+                values.extend([pop, observed, fraction])
             for name, value in zip(names, values):
                 if value is not None and not math.isfinite(value):
                     raise GeoError("Indicator outside numeric range")
@@ -148,8 +156,11 @@ def calculate(areas, population, count, points, threshold, transform, check):
     return result, totals, assignment, partial_count
 
 
-def export(areas, population, count, points, threshold, metric, dest, transform, check):
-    if bool(count) == bool(points) or metric not in METRICS or dest.exists():
+def export(areas, population, count, points, threshold, metric, dest, transform, check, worldpop=None):
+    if bool(population) == bool(worldpop):
+        raise GeoError("Choose a population field OR WorldPop / اختر حقل السكان أو ملف WorldPop فقط")
+    density_only = worldpop and metric == "pop_km2" and not count and not points
+    if (not density_only and bool(count) == bool(points)) or metric not in METRICS or dest.exists():
         raise GeoError("Select either service points or a count field and a new folder")
     inputs = [areas] + ([points] if points else [])
     reports = [plan(path, check=check) for path in inputs]
@@ -157,19 +168,34 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
             reports[1]["selected"] != "points" or reports[1]["regions"] != reports[0]["regions"])):
         raise GeoError("Expected polygons and matching service coverage")
     layers = [vector(path, {}, check) for path in inputs]
-    if (read(areas.parent / "metadata.json").get("clip_status_field") != PARTIAL_FIELD
+    grid = None
+    coverage = bool(worldpop and areas.parent.name == "coverage")
+    if worldpop:
+        from .worldpop_zones import PopulationGrid
+        inputs.append(worldpop)
+        reports.append(plan(worldpop, check=check))
+        grid = PopulationGrid(worldpop, reports[-1], reports[0]["regions"], layers[0].crs(), transform)
+    if not coverage and (read(areas.parent / "metadata.json").get("clip_status_field") != PARTIAL_FIELD
             or layers[0].fields().indexOf(PARTIAL_FIELD) < 0):
         raise GeoError("Rebuild 4B polygons from original data to verify clipping / أعد تجهيز المضلعات من المصدر الأصلي للتحقق من القص")
     result, totals, assignment, partial_count = calculate(layers[0], population, count,
-        layers[1] if points else None, threshold, transform, check)
+        layers[1] if points else None, threshold, transform, check, grid, coverage)
     del layers
     report = dict(schema="population-services/1", regions=reports[0]["regions"],
-                  input_hashes=[r["sha256"] for r in reports], population=population,
-                  services=count or "service_count", threshold_per_10000=threshold,
+                  input_hashes=[r["sha256"] for r in reports], population=population or "wp_total",
+                  services=None if density_only else (count or "service_count"), threshold_per_10000=None if density_only else threshold,
                   coverage=totals, assignment=assignment, ellipsoid="WGS84",
                   metric=metric, unit=UNITS[METRICS.index(metric)], **manifest(reports))
     report["partial_polygons"] = partial_count
-    if partial_count:
+    if grid:
+        report["worldpop"] = grid.info
+        report["warnings"].append("Estimated uniform distribution within each cell / توزيع تقديري داخل الخلية")
+        if grid.info["incomplete"]:
+            report["warnings"].append("Incomplete WorldPop coverage: totals withheld / تغطية غير مكتملة، حُجبت المجاميع")
+        if partial_count and count:
+            report["warnings"].append("Clipped service totals withheld / حُجبت أعداد الخدمات المقصوصة")
+        del grid
+    elif partial_count:
         report["warnings"].append("Partial polygons: totals and indicators withheld / حُجبت المجاميع والمؤشرات للأجزاء المقصوصة")
     if assignment and assignment["ambiguous"]:
         report["warnings"].append("Ambiguous service assignments / راجع الخدمات على الحدود")
@@ -237,17 +263,18 @@ class PopulationServices(QgsProcessingAlgorithm):
 
     def shortHelpString(self):
         return label("Use audited 4B polygons with population and either a count field or matching "
-                     "4B single points. Below the threshold is low. Check field meanings. Partial polygons require review.",
+                     "4B single points. Below the threshold is low. For population density alone choose WorldPop with matching coverage polygons and no services.",
                      "اختر مضلعات 4B وحقل السكان ثم حقل عدد الخدمات أو نقاط 4B متطابقة. "
-                     "التغطية منخفضة تحت الحد المحدد. تحقق من معنى الحقول وراجع المناطق المقصوصة والنقاط الحدودية.")
+                     "التغطية منخفضة تحت الحد المحدد. للكثافة وحدها اختر WorldPop والمناطق المطابقة دون خدمات.")
 
     def initAlgorithm(self, config=None):
         self.addParameter(QgsProcessingParameterFile("AREAS", label("4B polygons", "مضلعات 4B")))
-        self.addParameter(QgsProcessingParameterString("POPULATION", label("Population field", "حقل السكان")))
+        self.addParameter(QgsProcessingParameterString("POPULATION", label("Population field", "حقل السكان"), optional=True))
+        self.addParameter(QgsProcessingParameterFile("WORLDPOP", label("4B WorldPop data.tif instead of population field", "ملف WorldPop من 4B بدل حقل السكان"), optional=True))
         self.addParameter(QgsProcessingParameterString("COUNT", label("Service count field", "حقل عدد الخدمات"), optional=True))
         self.addParameter(QgsProcessingParameterFile("POINTS", label("4B service points", "نقاط الخدمات 4B"), optional=True))
         self.addParameter(QgsProcessingParameterNumber("THRESHOLD", label("Minimum services per 10,000", "الحد الأدنى لكل ١٠ آلاف"),
-                          type=QgsProcessingParameterNumber.Double, minValue=0))
+                          type=QgsProcessingParameterNumber.Double, optional=True, minValue=0))
         self.addParameter(QgsProcessingParameterEnum("METRIC", label("Map indicator", "مؤشر الخريطة"),
                           options=["Services per 10,000 / خدمات لكل ١٠ آلاف", "Population per km² / كثافة السكان",
                                    "Services per km² / كثافة الخدمات", "Services per person / نصيب الفرد",
@@ -259,14 +286,19 @@ class PopulationServices(QgsProcessingAlgorithm):
     def processAlgorithm(self, parameters, context, feedback):
         dest = Path(self.parameterAsString(parameters, "OUTPUT", context))
         points = self.parameterAsFile(parameters, "POINTS", context)
+        raster = self.parameterAsFile(parameters, "WORLDPOP", context)
         try:
+            index = self.parameterAsEnum(parameters, "METRIC", context)
+            count = self.parameterAsString(parameters, "COUNT", context)
+            standalone = raster and not points and not count and METRICS[index] == "pop_km2"
             report = export(Path(self.parameterAsFile(parameters, "AREAS", context)),
                             self.parameterAsString(parameters, "POPULATION", context),
-                            self.parameterAsString(parameters, "COUNT", context),
+                            count,
                             Path(points) if points else None,
-                            self.parameterAsDouble(parameters, "THRESHOLD", context),
-                            METRICS[self.parameterAsEnum(parameters, "METRIC", context)],
-                            dest, context.transformContext(), lambda: check_cancelled(feedback))
+                            1 if standalone else self.parameterAsDouble(parameters, "THRESHOLD", context),
+                            METRICS[index],
+                            dest, context.transformContext(), lambda: check_cancelled(feedback),
+                            Path(raster) if raster else None)
         except (ValueError, KeyError, TypeError, IndexError, OSError, RuntimeError, ArithmeticError) as exc:
             # Release Python exception frames holding QGIS objects before crossing SIP.
             message = str(exc)

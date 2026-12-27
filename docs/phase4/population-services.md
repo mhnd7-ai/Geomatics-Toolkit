@@ -71,3 +71,39 @@ Use documented numeric totals for the exact polygons and reference year.
 الجزء معلومة، وتُحجب القيم المختارة والمؤشرات في نسخة النتيجة فقط.
 تدخل المناطق التي تحتاج مراجعة ضمن فئة غير معروف. لا تستخدم أكواد
 المناطق أو المعرّفات كأعداد. تأكد من معنى الحقل والسنة ونطاق البيانات.
+
+## 4C.4-B · WorldPop population / استخراج السكان
+
+1. Prepare one country's administrative selection with the 4B WorldPop
+   count provider (2000–2020). Keep the whole output folder. New exports
+   retain intersecting edge cells. Rebuild older crops if edges are missing.
+2. In Population and service coverage maps set AREAS to coverage/data.gpkg
+   from that run or a 4B polygon layer with exactly the same selection.
+   Choose raster/data.tif in WORLDPOP and leave POPULATION blank.
+3. For population alone select Population per km² and omit services.
+   For rates provide audited matching service points or a count field and
+   a positive threshold per 10,000. Use a new output folder.
+
+The total wp_total is an estimate in people. Sum native one-band WGS84
+counts, weighting boundary cells by overlap in grid coordinates. This
+assumes uniform population within each cell. The output is not rounded.
+Density uses WGS84 ellipsoidal polygon area. No reprojection of counts.
+Overlapping polygons are evaluated separately. Do not sum overlapping areas.
+
+wp_fraction is the valid grid area fraction (0–1). wp_observed is the
+estimate over just the valid portion, NULL when none. NoData may include
+water or gaps in national coverage. Do not treat it as zero. Incomplete
+coverage withholds wp_total, density and population-based rates and sets
+needs_review. Valid zero cells remain zero. Partial 4B polygons can now use
+newly measured population and fresh service points. Inherited service totals
+still stay masked. map.json retains the year, source URL, input hashes,
+credits and diagnostic counts. Cite the relevant WorldPop country product.
+Unsupported grids and mismatched selection receipts are refused.
+
+اختر دولة واحدة وسنة من ٢٠٠٠ إلى ٢٠٢٠ في أداة 4B وجهّز WorldPop.
+اختر ملف coverage/data.gpkg وملف raster/data.tif من نفس التجهيز
+واترك حقل السكان فارغًا. اختر الكثافة السكانية وحدها أو أضف نقاط
+الخدمات وحدًا موجبًا لحساب المؤشرات. حقل wp_total تقدير السكان،
+وwp_observed يخص الجزء المتاح فقط، وwp_fraction نسبة المساحة ذات البيانات.
+يعتمد تقدير الخلية الجزئية على توزيع متساوٍ داخلها. لا تعتبر المناطق
+غير المغطاة صفرًا. أعد تجهيز البيانات القديمة إذا نقصت خلايا الحواف.
