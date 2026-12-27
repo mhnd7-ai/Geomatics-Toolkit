@@ -1,0 +1,30 @@
+name: Thematic acceptance
+on:
+  push:
+    branches: [feat/phase4c-thematic-maps]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  world:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [34006, 34416]
+    container: ${{ matrix.version == 34006 && 'debian:trixie' || 'qgis/qgis:3.44.16-noble' }}
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          apt-get update
+          extra=""
+          if [ "${{ matrix.version }}" = "34006" ]; then extra="qgis python3-qgis"; fi
+          apt-get install -y --no-install-recommends ca-certificates fonts-dejavu-core $extra
+          /usr/bin/python3 -c 'from qgis.core import Qgis; assert Qgis.QGIS_VERSION_INT == ${{ matrix.version }}'
+          /usr/bin/python3 scripts/build_plugin.py /tmp/build
+          cmp dist/survey_tools-1.10.1.zip /tmp/build/survey_tools-1.10.1.zip
+          /usr/bin/python3 -m zipfile -e dist/survey_tools-1.10.1.zip /tmp/package
+          HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH="/tmp/package:/usr/share/qgis/python/plugins" /usr/bin/python3 qa/phase4c1/host.py --world

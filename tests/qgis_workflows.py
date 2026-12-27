@@ -1077,6 +1077,13 @@ class DialogTests(unittest.TestCase):
         with self.assertRaises(GeoError):
             request("miss", dict(provider="worldpop", year=2018, iso="FJI"))
 
+    def test_thematic_plan(self):
+        import runpy
+        self.automation_provider()
+        from qgis.core import QgsApplication
+        self.assertIsNotNone(QgsApplication.processingRegistry().algorithmById("surveytools:thematic_plan"))
+        runpy.run_path(str(ROOT / "qa/phase4c1/verify.py"))["verify"](self.directory)
+
     def test_f1_profile_links(self):
         import runpy
         runpy.run_path(str(ROOT / "qa/phase4f1/verify.py"))["verify"](self.directory)

@@ -1,0 +1,9 @@
+# 4C.1 · Thematic planning
+
+Run surveytools:thematic_plan under Global atlas data. Select a completed 4B group's coverage/data.gpkg, a feature layer's data.gpkg or raster/data.tif. Keep the selection, original coverage, layer metadata and complete summary together. Choose a new JSON destination. No network, rendering or edits to the source are required.
+
+Choose an attribute by its exact name and declare its meaning. Unspecified uses geometry only. Category accepts 2–32 distinct nonempty classes. Varying numeric values support graduated symbols. Nonnegative integral counts on polygons or points support proportional symbols. A polygon choropleth requires a rate or density. Check units, denominator, year and data completeness before declaring either. No ratios are inferred. Missing values stay missing. A single value falls back to geometry. Choose a method explicitly to enforce eligibility. A raster uses the recorded product and a full band scan. Elevation products also allow terrain planning.
+
+The thematic/1 JSON records the proposed method, eligible alternatives, exclusions, fields, ranges, provenance and warnings. A matching checksum cannot certify official coverage, licence or an edited receipt. Use trusted exports. Decisions reflect the export snapshot. Regenerate after hierarchy changes. Custom drawings, uncertain links, Z geometries and excluded or invalid vector features require separate review. Run separately per completed group. The live test uses public-domain Natural Earth 110m countries and 10m first-level divisions, one sample per country. Quantitative tests use synthetic attributes only.
+
+البيانات المطلوبة هي ملفات المرحلة 4B مع سجلاتها الأصلية. اختر الحقل ومعناه ومجلدًا لملف الخطة الجديد. التدرج اللوني للمعدلات والكثافات فقط. الناتج خطة تمثيل ولا يتم رسم الخريطة في هذه الخطوة.
