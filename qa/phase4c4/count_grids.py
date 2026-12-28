@@ -233,6 +233,8 @@ def sources(tmp, live):
 
     assert len(CAPMAS) == 27 and sum(CAPMAS.values()) == 94798827
     base = area("egy", [("EG-ALX", (29.90,31.18,29.95,31.22)), ("EG-C", (31.2,30,31.3,30.1))])
+    from selection6 import known
+    known(tmp,base)
     info, fs = density(base, tmp/"capmas", WORLDPOP="", POP_SOURCE=3)
     assert {f["code"]: f["census_total"] for f in fs} == {"EG-ALX":5163750, "EG-C":9539673}
     assert info["census"]["year"] == 2017
