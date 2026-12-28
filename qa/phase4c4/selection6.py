@@ -85,7 +85,7 @@ def national(tmp):
         assert not (tmp/"refused").exists()
     else:
         raise AssertionError("Accepted damaged file")
-    for i,(iso,level,year) in enumerate(EDITIONS):
+    for i,(iso,level,year) in enumerate(list(EDITIONS)[:3]):
         params = dict(EDITION=i,OUTPUT=str(tmp/("national-"+iso)))
         fixture = Path(__file__).parent/"f7"/EDITIONS[(iso,level,year)][3]
         mode = "live and offline"
@@ -111,3 +111,44 @@ def national(tmp):
         report,values = run(tmp,"join-"+iso,iso,level,year,[item])
         assert values == expected and report["selected"]["table_sha256"] == EDITIONS[(iso,level,year)][2]
         print("F7",mode,"passed",iso,len(rows),values,flush=True)
+
+
+def expanded(tmp):
+    from survey_tools.national import EDITIONS
+    from survey_tools.population_accuracy import read_counts
+    from checks import check
+    algo = "surveytools:national_census"
+    for i,(iso,level,year) in enumerate(EDITIONS):
+        joined = i<3
+        dest = tmp/("expanded-"+iso)
+        params = dict(EDITION=i,BOUNDARIES=joined,OUTPUT=str(dest))
+        mode = "bundled" if iso=="EGY" else "live"
+        result = processing.run(algo,params)
+        rows = read_counts(Path(result["CSV"]),check)[0][str(year)]
+        expected = {code:r["official"] for code,r in rows.items()}
+        assert len(expected)==[52,27,16,331,27][i]
+        report = json.loads(Path(result["JSON"]).read_text())
+        if joined:
+            key = report["boundaries"]["key"]
+            layer = QgsVectorLayer(result["GPKG"],iso,"ogr")
+            assert layer.isValid() and layer.featureCount()==len(expected)
+            assert {str(f[key]):f["f6_people"] for f in layer.getFeatures()}==expected
+            del layer
+        elif iso=="EGY":
+            print("F7.1 Egyptian publication",report["document"],flush=True)
+            assert report["offline"] and report["transcribed"] and expected["EG-ALX"]==5163750
+        else:
+            assert expected["E06000001"]==92338 and expected["W06000024"]==58836
+        replay = processing.run(algo,dict(params,LOCAL=result["RAW"],OUTPUT=str(tmp/("replay-"+iso)),
+                                          LOCAL_ZIP=str(dest/"boundaries.zip") if joined else ""))
+        assert Path(result["CSV"]).read_bytes()==Path(replay["CSV"]).read_bytes()
+        print("F7.1",iso,mode,len(rows),"paired" if joined else "counts", "offline OK",flush=True)
+    for i in (0,3,4):
+        bad = tmp/("bad-join-"+str(i))
+        try:
+            processing.run(algo,dict(EDITION=i,BOUNDARIES=True,OUTPUT=str(bad),
+                LOCAL=str(tmp/"expanded-USA/states.csv"),LOCAL_ZIP=str(tmp/"expanded-BRA/boundaries.zip")))
+        except QgsProcessingException:
+            assert not bad.exists()
+        else:
+            raise AssertionError("Wrong vintage accepted")

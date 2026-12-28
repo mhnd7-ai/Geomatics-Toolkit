@@ -74,5 +74,43 @@ For reviewed boundaries replace table, table_sha256 and reference with
 `"national":"download/states.csv"` (or download/ibge.json or download/iter.zip).
 F6 verifies the raw file against the selected scope and allows subsets
 with exact official codes. Preserve leading zeros. The built-in Mexico City
-boundary ZIP still uses its bundled counts. F7 retrieves counts only.
+boundary ZIP still uses its bundled counts. F7.1 adds the optional paired output below.
 Egypt remains on the existing local CAPMAS series.
+
+## F7.1 · Paired boundaries and expanded coverage
+
+Use **Retrieve official census counts** and enable **Include same-year
+boundaries** to get a ready-to-open data.gpkg with f6_people. This is an
+opt-in download because the Mexico City archive alone is about 83 MB.
+The edition fixes both the geographic scope and the census year.
+
+| Edition | Official boundary | Matched records |
+|---|---|---:|
+| US 2010 | [Census 1:500,000 cartographic file](https://www2.census.gov/geo/tiger/GENZ2010/gz_2010_us_040_00_500k.zip), STATE | 52 |
+| Brazil 2022 | [IBGE UF](https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2022/Brasil/BR/BR_UF_2022.zip), CD_UF | 27 |
+| Mexico City 2020 | [INEGI 09mun](https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/marcogeo/889463807469/09_ciudaddemexico.zip), CVEGEO | 16 |
+
+These are cartographic or statistical polygons. Do not use them for legal
+surveying. The exact archive digest, geometry validity, unique codes and
+complete one-to-one match are required. The report includes the archive
+URL and digest, join field and layer digest. For offline use specify both
+LOCAL (the saved raw census file) and LOCAL_ZIP (boundaries.zip) with a
+new destination. The downloaded GeoPackage is already joined.
+
+Two further editions support counts only. Leave the boundary option off
+and use F6 with separately reviewed polygons where available.
+
+- [ONS TS001](https://www.nomisweb.co.uk/output/census/2021/census2021-ts001.zip)
+  covers 331 lower-tier local authorities in England and Wales in 2021.
+  GBR level 2 here excludes Scotland and Northern Ireland.
+- [Egypt in Figures 2018](https://sis.gov.eg/media/66694/egypt-in-numbers2018.pdf#page=24)
+  reproduces the 2017 CAPMAS governorate figures. The plugin exports a
+  reviewed transcription (27 EG- codes, total 94,798,827), with no PDF
+  parsing. A separate attempt to retrieve the reference publication from
+  SIS records document.status and a file digest on success. A failed
+  download never substitutes a web page for a census. The CSV digest
+  identifies the transcription only. Supplying LOCAL skips all requests.
+
+F7.1 acceptance uses live sources for the three pairs and ONS, compares
+each joined feature against the count table and replays saved files offline.
+An unavailable required live endpoint can interrupt the world run.

@@ -3,13 +3,14 @@ import csv
 import io
 import json
 import zipfile
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
 from qgis.core import (QgsProcessingAlgorithm, QgsProcessingException, QgsProcessingOutputFile,
-                       QgsProcessingParameterEnum, QgsProcessingParameterFile,
+                       QgsProcessingParameterBoolean, QgsProcessingParameterEnum, QgsProcessingParameterFile,
                        QgsProcessingParameterFolderDestination)
 
-from .census_table import US_URL, US_TABLE
+from .census_table import US_URL, US_TABLE, CAPMAS, CAPMAS_URL
 from .geo_store import MB, filehash, transfer
 from .pages import collection
 from .service_workflow import check_cancelled, label
@@ -21,7 +22,11 @@ EDITIONS = {
     ("BRA",1,2022): ("IBGE SIDRA", BR,
                      "3bffd8eef8d0ca97edf33d3d46b55a672a019ec9a3b287ec73ad6da61d037a0a", "ibge.json"),
     ("MEX",2,2020): ("INEGI Ciudad de México", ITER,
-                     "45b70f15f12564eeb5593ebb1b4ad0968d75896cef2d5888098bc0ff4259af27", "iter.zip")
+                     "45b70f15f12564eeb5593ebb1b4ad0968d75896cef2d5888098bc0ff4259af27", "iter.zip"),
+    ("GBR",2,2021): ("ONS England and Wales LTLA", "https://www.nomisweb.co.uk/output/census/2021/census2021-ts001.zip",
+                     "b724c1208b7628c7c558156fcc619446486353a12d0b6e0bf388add225653dc6","ts001.zip"),
+    ("EGY",1,2017): ("CAPMAS 2017 (bundled counts / أرقام محلية)", CAPMAS_URL,
+                     "8f49ca0d8d2dd39d4e3e6a41c772968d8ed2a19607af7dd5d5a47634f8ef6ab5","capmas.csv")
 }
 
 
@@ -49,6 +54,21 @@ def counts(path, scope, check):
                 raise ValueError("Unexpected SIDRA series")
             add(row["D1C"],row["V"])
         valid = len(values)==27 and sum(values.values())==203080756
+    elif scope[0]=="GBR":
+        with zipfile.ZipFile(path) as archive, archive.open("census2021-ts001-ltla.csv") as data:
+            rows = csv.reader(io.TextIOWrapper(data,encoding="utf-8-sig",newline=""))
+            next(rows)
+            for year,_,code,total,household,communal in rows:
+                check()
+                if (year!="2021" or code in values or code[0] not in "EW"
+                        or int(household)+int(communal)!=int(total)):
+                    raise ValueError("Unexpected ONS data")
+                values[code] = int(total)
+        valid = len(values)==331 and sum(values.values())==59597541
+    elif scope[0]=="EGY":
+        with path.open(encoding="ascii") as stream:
+            values = {code:int(value) for code,value in csv.reader(stream)}
+        valid = len(values)==27 and sum(values.values())==94798827
     else:
         member = "iter_09_cpv2020/conjunto_de_datos/conjunto_de_datos_iter_09CSV20.csv"
         with zipfile.ZipFile(path) as archive, archive.open(member) as data:
@@ -60,6 +80,31 @@ def counts(path, scope, check):
     if not valid:
         raise ValueError("National control totals failed")
     return values
+
+
+def egypt_publication(stage,check):
+    """Fetch the cited publication separately. It never supplies unchecked counts."""
+    errors = []
+    for url in (CAPMAS_URL.split("#")[0],
+                "https://www.sis.gov.eg/UP/Egypt%20in%20Figures%202018/egypt-in-numbers2018.pdf"):
+        check()
+        with TemporaryDirectory(dir=stage) as folder:
+            paper = Path(folder)/"egypt-in-numbers2018.pdf"
+            try:
+                transfer(url,paper,check,lambda *_:check(),limit=64*MB,connect=8,read=30,retries=0)
+                with paper.open("rb") as stream:
+                    if stream.read(5)!=b"%PDF-":
+                        raise ValueError("Not a PDF")
+                    stream.seek(max(0,paper.stat().st_size-1024))
+                    if b"%%EOF" not in stream.read():
+                        raise ValueError("Incomplete PDF")
+            except (ValueError,OSError) as exc:
+                errors.append(str(exc))
+                continue
+            digest = filehash(paper,check)
+            paper.rename(stage/paper.name)
+            return dict(url=url,sha256=digest,file=paper.name,status="downloaded")
+    return dict(status="unavailable",errors=errors)
 
 
 class National(QgsProcessingAlgorithm):
@@ -87,14 +132,26 @@ class National(QgsProcessingAlgorithm):
         self.addParameter(QgsProcessingParameterEnum("EDITION",label("Edition","الإصدار"),
             options=[f"{spec[0]} {year} ADM{level}" for (_,level,year),spec in EDITIONS.items()]))
         self.addParameter(QgsProcessingParameterFile("LOCAL",label("Original file (offline)","ملف أصلي محلي"),optional=True))
+        self.addParameter(QgsProcessingParameterBoolean("BOUNDARIES",label(
+            "Include same-year boundaries (USA, Brazil, Mexico City)",
+            "تنزيل حدود سنة التعداد (أمريكا والبرازيل ومكسيكو سيتي)"),defaultValue=False))
+        self.addParameter(QgsProcessingParameterFile("LOCAL_ZIP",label(
+            "Original boundaries ZIP for offline use","أرشيف الحدود الأصلي دون إنترنت"),optional=True))
         self.addParameter(QgsProcessingParameterFolderDestination("OUTPUT",label("New folder","مجلد جديد")))
-        for key in ("RAW","CSV","JSON"):
+        for key in ("RAW","CSV","JSON","GPKG"):
             self.addOutput(QgsProcessingOutputFile(key,key))
 
     def processAlgorithm(self, parameters, context, feedback):
         scope = list(EDITIONS)[self.parameterAsEnum(parameters,"EDITION",context)]
         publisher,url,digest,name = EDITIONS[scope]
         local = self.parameterAsFile(parameters,"LOCAL",context)
+        from .census_boundaries import attach, BOUNDARIES
+        archive = self.parameterAsFile(parameters,"LOCAL_ZIP",context)
+        include = self.parameterAsBool(parameters,"BOUNDARIES",context) or bool(archive)
+        if include and scope not in BOUNDARIES:
+            raise QgsProcessingException("No verified same-year boundary edition / لا تتوفر حدود موثقة لنفس السنة")
+        if include and local and not archive:
+            raise QgsProcessingException("Offline counts require a local boundary ZIP when joining")
         dest = Path(self.parameterAsString(parameters,"OUTPUT",context))
 
         def check():
@@ -109,6 +166,10 @@ class National(QgsProcessingAlgorithm):
                     if len(data)>4*MB:
                         raise ValueError("Unexpected size")
                     raw.write_bytes(data)
+                elif scope[0]=="EGY":
+                    raw.write_bytes("".join(f"EG-{k},{v}\n" for k,v in CAPMAS.items()).encode("ascii"))
+                    feedback.pushWarning(label("Bundled CAPMAS counts. The PDF is a separate reference.",
+                                               "الأرقام محفوظة محليًا وملف المرجع منفصل"))
                 else:
                     transfer(url,raw,check,lambda *_:check(),limit=4*MB)
                 values = counts(raw,scope,check)
@@ -118,8 +179,21 @@ class National(QgsProcessingAlgorithm):
                     for code,value in sorted(values.items()):
                         writer.writerow([code,scope[2],value,"","",""])
                 report = dict(scope=scope,publisher=publisher,url=url,sha256=digest,raw=name,
-                              offline=bool(local),regions=len(values),csv_sha256=filehash(stage/"counts.csv",check))
+                              offline=bool(local) or scope[0]=="EGY",regions=len(values),csv_sha256=filehash(stage/"counts.csv",check))
+                if scope[0]=="EGY":
+                    report.update(transcribed=True,publication="Egypt in Figures 2018 p.24")
+                    if not local:
+                        report["document"] = egypt_publication(stage,check)
+                        if report["document"]["status"]=="unavailable":
+                            feedback.pushWarning(label("Publication unavailable. Used verified local counts.",
+                                                       "تعذّر تنزيل المرجع. استُخدمت أرقام التعداد المحلية المراجعة."))
+                if include:
+                    report["boundaries"] = attach(stage,scope,values,Path(archive) if archive else None,
+                                                   context.transformContext(),check)
                 (stage/"source.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
         except (ValueError,OSError,KeyError,csv.Error,zipfile.BadZipFile) as exc:
             raise QgsProcessingException(str(exc)) from exc
-        return dict(OUTPUT=str(dest),RAW=str(dest/name),CSV=str(dest/"counts.csv"),JSON=str(dest/"source.json"))
+        result = dict(OUTPUT=str(dest),RAW=str(dest/name),CSV=str(dest/"counts.csv"),JSON=str(dest/"source.json"))
+        if include:
+            result["GPKG"] = str(dest/"data.gpkg")
+        return result

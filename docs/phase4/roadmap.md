@@ -12,7 +12,7 @@
 ### 4C.4 population and atlas sequence
 
 - F6 · [Local population and boundary selection](source-choice.md), experimental.
-- F7 · [National census connectors](source-choice.md#f7--official-downloads), first three editions.
+- F7 · [National census connectors](source-choice.md#f7--official-downloads), [paired boundaries and five census editions](source-choice.md#f71--paired-boundaries-and-expanded-coverage).
 - F8 · Planned health, education, economy, agriculture, industry and climate sources.
 - F9 · Planned discovery, normalization and quality checks.
 - F10 · Planned atlas integration with maps, charts, reports and references alongside 4D–4E.

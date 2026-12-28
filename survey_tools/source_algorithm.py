@@ -97,6 +97,20 @@ def inspect(root, item, scope, trust, check):
     return info,layer,{k:v[info["source"]] for k,v in rows.items()}
 
 
+def joined(layer,key,values,check):
+    result = layer.materialize(QgsFeatureRequest())
+    del layer
+    with edit(result):
+        if result.fields().indexOf("f6_people") >= 0 or not result.addAttribute(QgsField("f6_people",QMetaType.Type.Double)):
+            raise ValueError("Cannot add f6_people")
+        result.updateFields()
+        for f in result.getFeatures():
+            check()
+            if not result.changeAttributeValue(f.id(),result.fields().indexOf("f6_people"),values[str(f[key])]):
+                raise ValueError("Cannot join population")
+    return result
+
+
 def select(catalog, scope, trust, dest, context, check):
     digest = filehash(catalog,check)
     if catalog.suffix.lower()==".zip":
@@ -125,16 +139,8 @@ def select(catalog, scope, trust, dest, context, check):
     info,layer,values = inspect(catalog.parent,entries[selected["index"]],scope,trust,check)
     if dict(info,index=selected["index"]) != selected:
         raise ValueError("Candidate changed")
-    result = layer.materialize(QgsFeatureRequest())
+    result = joined(layer,info["key"],values,check)
     del layer
-    with edit(result):
-        if result.fields().indexOf("f6_people") >= 0 or not result.addAttribute(QgsField("f6_people",QMetaType.Type.Double)):
-            raise ValueError("Cannot add f6_people")
-        result.updateFields()
-        for f in result.getFeatures():
-            check()
-            if not result.changeAttributeValue(f.id(),result.fields().indexOf("f6_people"),values[str(f[info["key"]])]):
-                raise ValueError("Cannot join population")
     with collection(dest,check) as stage:
         meta = {}
         stats = save(result,stage,{},meta,context,check)
