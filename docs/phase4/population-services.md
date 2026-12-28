@@ -150,3 +150,17 @@ WorldPop estimates near a rounding boundary can change the result by one.
 لو السكان ١٢ ألف والحد خدمتين لكل ١٠ آلاف، العدد المستهدف ٣ خدمات.
 لو الموجود خدمتين فالعجز خدمة واحدة. النتيجة الفارغة تعني تعذّر الحساب.
 ده مؤشر تخطيطي مرتبط بالحد المختار واكتمال التسجيل، وليس تقديراً للطلب الفعلي.
+
+### 4C.4-E1 · Threshold precision / دقة الحد
+
+Before rounding up a WorldPop service requirement, snap it to the nearest
+positive integer only within eight floating-point steps (ULPs at that integer),
+capped at 0.000000001 service. This never snaps to zero. At equality the
+reported per-person and per-10,000 rates reflect the exact threshold.
+The raw population estimate stays unchanged. Supplied population fields
+use strict decimal arithmetic. The service_gap entry in map.json records
+the rounding rule. This tolerance covers numerical noise only.
+
+لو تقدير السكان من WorldPop سبّب فرقًا عدديًا ضئيلًا عند حد الخدمة،
+بيتضبط الاحتياج قبل التقريب لأعلى. تقدير السكان الأصلي يفضل محفوظ.
+القاعدة لا تنطبق على حقل السكان المدخل مباشرة ولا تعالج نقص البيانات.

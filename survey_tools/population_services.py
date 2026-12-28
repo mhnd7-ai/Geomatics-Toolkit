@@ -91,6 +91,18 @@ def validate_quantity_field(layer, name):
         raise GeoError(f"{name}: choose a quantity, not an identifier / اختر حقل قيم وليس كودًا أو معرّفًا")
 
 
+def service_requirement(pop, multiplier, raster):
+    """Keep exact decimals for supplied data. Bound raster noise in service units."""
+    raw = Fraction(str(pop)) * multiplier
+    if raster and raw <= 2**53:
+        nearest = round(raw)
+        if nearest > 0:
+            tolerance = min(8 * math.ulp(nearest), 1e-9)
+            if abs(raw - nearest) <= tolerance:
+                return Fraction(nearest)
+    return raw
+
+
 def calculate(areas, population, count, points, threshold, transform, check, grid=None, coverage=False, matching=None):
     if int(areas.geometryType()) != 2 or not math.isfinite(threshold) or threshold <= 0:
         raise GeoError("Choose polygons and a positive threshold / اختر مضلعات وحدًا موجبًا")
@@ -153,10 +165,14 @@ def calculate(areas, population, count, points, threshold, transform, check, gri
             per10k = services * 10000 / pop if rate is not None else None
             target = gap = low = None
             if has_services and pop:
-                target = math.ceil(Fraction(str(pop)) * multiplier)
+                requirement = service_requirement(pop, multiplier, grid is not None)
+                target = math.ceil(requirement)
                 if target > 2**53 - 1:
                     raise GeoError("Service target exceeds exact map range / الحد المطلوب كبير جدًا")
                 if services is not None:
+                    if grid is not None and requirement == services:
+                        per10k = threshold
+                        rate = threshold / 10000
                     gap = max(0, target - int(services))
                     low = int(gap > 0)
             totals["unknown" if low is None else "low" if low else "adequate"] += 1
@@ -212,7 +228,9 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
     report["partial_polygons"] = partial_count
     if not density_only:
         report["service_gap"] = dict(target="ceil(population * threshold_per_10000 / 10000)",
-                                     gap="max(0, svc_target - services)", unit="additional services")
+                                     gap="max(0, svc_target - services)", unit="additional services",
+                                     rounding=("snap positive integer within min(8 ULP, 1e-9) before ceiling"
+                                               if worldpop else "exact decimal ceiling"))
     if audit is not None:
         report["duplicates"] = {k: v for k, v in audit.items()
                                 if k not in ("examples", "review_fids", "excluded_fids")}

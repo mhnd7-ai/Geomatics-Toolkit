@@ -48,6 +48,7 @@ def density(base, target, **params):
 
 def verify_grid(tmp):
     cache, opts = options(tmp)
+    verify_threshold(tmp, cache, opts)
     rows = [record(QgsGeometry.fromRect(QgsRectangle(a, 0, b, 1)), "local", "EGY",
                    1, "test", str(i), str(i)) for i, (a,b) in enumerate(
                        [(.25,.75), (.75,2), (2,3), (3,5)])]
@@ -202,3 +203,31 @@ def verify_interior(cache, opts, tmp, row, base):
             print("4C.4-B verified 64 real cells", row["iso"], row["name"], expected, observed, flush=True)
             return
     raise AssertionError("No fully observed interior test window")
+
+def verify_threshold(tmp, cache, opts):
+    from fractions import Fraction
+    from survey_tools.population_services import service_requirement
+    m = Fraction(1, 10000)
+    assert math.ceil(service_requirement(30000.000000000004, m, False)) == 4
+    assert math.ceil(service_requirement(30000.000000001, m, True)) == 4
+    assert math.ceil(service_requirement(1e-16, m, True)) == 1
+    assert math.ceil(service_requirement("10000000000000.01", m, True)) == 1000000001
+    probe = [record(QgsGeometry.fromRect(QgsRectangle(.1, 0, .4, 1)), "local", "EGY",
+                    1, "trial", "1", "trial")]
+    grid = Fixture(tmp/"edge.tif", (0, 0, 1, 1), np.array([[100000]]))
+    prepare(grid, check, check, probe, dict(opts, source="worldpop", year=2020), tmp/"edge-grid")
+    src = tmp/"edge.geojson"
+    points = [dict(type="Feature", properties=dict(num=i),
+                   geometry=dict(type="Point", coordinates=[.15+i*.1, .5])) for i in range(3)]
+    src.write_text(json.dumps(dict(type="FeatureCollection", features=points)))
+    prepare(cache, check, check, probe, dict(opts, source="local", input=str(src)), tmp/"edge-sites")
+    for i, t in enumerate((1, .9999999999, 1.0000000001)):
+        data, rows = density(tmp/"edge-grid", tmp/("edge-map"+str(i)), METRIC=6, THRESHOLD=t,
+                             POINTS=str(tmp/"edge-sites/features/data.gpkg"))
+        f = rows[0]
+        assert abs(f["wp_total"] - 30000) < 1e-8 and f["service_count"] == 3
+        assert f["svc_target"] == 3 + (i == 2)
+        assert f["low_cover"] == f["svc_gap"] == data["coverage"]["low"] == int(i == 2)
+        if i == 0:
+            assert f["svc_10k"] == 1 and f["svc_capita"] == .0001
+    print("4C.4-E1 fractional cell, strict field, cap and real gaps passed", flush=True)

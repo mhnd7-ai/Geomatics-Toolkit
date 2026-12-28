@@ -74,3 +74,11 @@ def international(tmp, code, row, cache, opts, base):
     print("4C.4-D WorldPop grid service gap passed", code, flush=True)
     assert abs(features[0]["svc_10k"] * features[0]["wp_total"] - 10000) < 1e-6
     print("4C.4-C real boundary, synthetic duplicate counted once", code, flush=True)
+    limit = 10000 / features[0]["wp_total"]
+    for index, factor in enumerate((1, 1.00000001, .99999999)):
+        _, test = density(base, tmp/(code+"-edge"+str(index)), POINTS=str(src/"features/data.gpkg"),
+                          METRIC=6, THRESHOLD=limit*factor, MATCH_ID="uid",
+                          MATCH_NAME="title", MATCH_CATEGORY="kind")
+        assert test[0]["svc_target"] == 1 + (index == 1), code
+        assert test[0]["svc_gap"] == test[0]["low_cover"] == int(index == 1), code
+    print("4C.4-E1 equality and both sides passed", code, flush=True)
