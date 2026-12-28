@@ -131,3 +131,37 @@ def verify_drive(tmp, sample=None):
                 raise AssertionError(name)
         ee.batch.Export.image.toDrive.return_value.start.assert_called_once()
     print("F4.2 simulated Drive load, duplicates, checksum and bounds passed",flush=True)
+
+
+def native54(base, tmp):
+    import numpy as np
+    from osgeo import gdal
+    from qgis.core import QgsRasterLayer
+    from survey_tools import earth_engine
+    folder = Path(__file__).parent/"f54"
+    from survey_tools.geo_store import filehash
+    digest = filehash(base/"coverage/data.gpkg",lambda:None)
+    for code,x,y in [("EG",29.9,31.18),("LU",6.12,49.6),("SG",103.83,1.3)]:
+        preview = QgsRasterLayer(str(folder/(code+".tif")),code,"gdal")
+        assert preview.isValid() and preview.crs().authid() == "EPSG:4326"
+        data = np.load(folder/(code+".npy"),allow_pickle=False)
+        ee = client()
+        ee.data.computePixels.return_value = data
+        out = tmp/("native-"+code)
+        with patch.object(cloud,"sdk",return_value=ee), patch.object(
+                earth_engine,"area_bounds",return_value=((x,y,x+.015,y+.015),{"sha256":digest})):
+            report = run(base,out,4)
+            assert report["valid"] == data.size
+            ds = gdal.Open(str(out/report["file"]))
+            assert np.array_equal(ds.ReadAsArray(),data["population_count"])
+            ds = None
+            ee.data.computePixels.assert_called_once()
+            ee.Image.assert_called_once_with("JRC/GHSL/P2023A/GHS_POP/2020")
+            data["x"] += 1
+            try:
+                run(base,tmp/("shift-"+code),4)
+            except QgsProcessingException:
+                assert not (tmp/("shift-"+code)).exists()
+            else:
+                raise AssertionError("Shifted GHSL accepted")
+        print("F5.4 real pixels and preview replay",code,flush=True)

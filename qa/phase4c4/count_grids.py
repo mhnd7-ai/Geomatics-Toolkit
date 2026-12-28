@@ -84,6 +84,13 @@ def international(tmp, base, code, polygon):
     assert years["2025"]["common_codes"] == []
     assert years["2025"]["masked_as_zero_scenario"]["pairs"]["gpw_minus_ghsl"]["bias"] == 10
     if code == "MEX":
+        from cloud import native54
+        native54(base,tmp)
+        boroughs = Path(__file__).resolve().parents[2]/"docs/qa/phase4c4f54/boroughs.csv"
+        r54 = processing.run("surveytools:population_accuracy",dict(TABLE=str(boroughs),OUTPUT=str(tmp/"fourway")))
+        scores54 = json.loads(Path(r54["JSON"]).read_text())["years"]["2020"]["common_sample"]
+        assert all(s["n"] == 8 for s in scores54.values())
+        print("F5.4 four-way passed",flush=True)
         real = Path(__file__).resolve().parents[2]/"docs/qa/phase4c4f5/matched2020.csv"
         run = processing.run("surveytools:population_accuracy", dict(TABLE=str(real), OUTPUT=str(tmp/"mex-real")))
         measured = json.loads(Path(run["JSON"]).read_text())["years"]["2020"]

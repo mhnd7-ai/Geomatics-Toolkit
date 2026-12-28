@@ -21,19 +21,8 @@ DATASET = "CIESIN/GPWv411/GPW_Population_Count"
 def prepare_task(areas, destination, year, context, check):
     if year not in YEARS or destination.exists():
         raise GeoError("Choose a supported epoch and a new folder")
-    report = plan(areas, check=check)
-    if report["selected"] != "boundaries":
-        raise GeoError("Select audited 4B polygons")
-    layer = vector(areas, {}, check)
-    box = layer.extent()
-    if layer.crs() != crs(4326):
-        op = conversion(layer.crs(), crs(4326), context, {})
-        box = op.transformBoundingBox(box)
-        if op.fallbackOperationOccurred():
-            raise GeoError("Approximate region transform refused")
-    w, s, e, n = box.xMinimum(), box.yMinimum(), box.xMaximum(), box.yMaximum()
-    if not (-180 <= w < e <= 180 and -90 <= s < n <= 90 and e-w <= 180):
-        raise GeoError("Invalid bounds or dateline crossing")
+    coords,report = area_bounds(areas,context,check)
+    w,s,e,n = coords
     x, y = math.floor(w*120), math.floor(s*120)
     a, b = math.ceil(e*120), math.ceil(n*120)
     if (a-x)*(b-y) > 100000000:
@@ -103,3 +92,20 @@ class EarthEngineTask(QgsProcessingAlgorithm):
         except (ValueError, KeyError, IndexError, RuntimeError, OSError) as exc:
             raise QgsProcessingException(str(exc)) from exc
         return dict(OUTPUT=str(dest), SCRIPT=str(dest/"export.js"), JSON=str(dest/"task.json"))
+
+
+def area_bounds(areas,context,check):
+    report = plan(areas, check=check)
+    if report["selected"] != "boundaries":
+        raise GeoError("Select audited 4B polygons")
+    layer = vector(areas, {}, check)
+    box = layer.extent()
+    if layer.crs() != crs(4326):
+        op = conversion(layer.crs(), crs(4326), context, {})
+        box = op.transformBoundingBox(box)
+        if op.fallbackOperationOccurred():
+            raise GeoError("Approximate region transform refused")
+    w, s, e, n = box.xMinimum(), box.yMinimum(), box.xMaximum(), box.yMaximum()
+    if not (-180 <= w < e <= 180 and -90 <= s < n <= 90 and e-w <= 180):
+        raise GeoError("Invalid bounds or dateline crossing")
+    return (w,s,e,n),report

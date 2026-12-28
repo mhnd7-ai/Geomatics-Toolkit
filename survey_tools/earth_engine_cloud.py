@@ -90,6 +90,18 @@ def execute(mode, project, areas, year, task_id, dest, seconds, context, feedbac
         ee.Authenticate(auth_mode="localhost:0", quiet=False)
     ee.Initialize(project=project)
     check_cancelled(feedback)
+    if mode == 4:
+        from .earth_engine import area_bounds
+        from .ghsl_native import fetch
+        if year != 2020:
+            raise GeoError("GHSL mode requires 2020")
+        def check():
+            check_cancelled(feedback)
+        bounds,report = area_bounds(areas,context,check)
+        from .geo_store import filehash
+        if filehash(areas,check) != report["sha256"]:
+            raise GeoError("Boundary file changed")
+        return fetch(ee,dest,bounds,check)
     path = dest/"status.json"
     record = dict(project=project, state="CONNECTED", task_id=task_id)
     if mode == 2:
@@ -147,7 +159,7 @@ class EarthEngineCloud(QgsProcessingAlgorithm):
         return "earth_engine_cloud"
 
     def displayName(self):
-        return label("Earth Engine GPW to Drive and task monitor", "تصدير GPW ومتابعة مهام Earth Engine")
+        return label("Earth Engine GHSL download, GPW to Drive and task monitor", "تنزيل GHSL وتصدير GPW ومتابعة مهام Earth Engine")
 
     def groupId(self):
         return "globalatlas"
@@ -166,7 +178,8 @@ class EarthEngineCloud(QgsProcessingAlgorithm):
     def initAlgorithm(self, config=None):
         self.addParameter(QgsProcessingParameterEnum("MODE", label("Action", "الإجراء"), options=[
             "Check connection / فحص الاتصال", "Google sign-in / تسجيل الدخول",
-            "Submit to Drive and monitor / تصدير ومتابعة", "Monitor existing ID / متابعة مهمة"], defaultValue=0))
+            "Submit to Drive and monitor / تصدير ومتابعة", "Monitor existing ID / متابعة مهمة",
+            "GHSL 2020 direct GeoTIFF / تنزيل GHSL 2020 مباشرة"], defaultValue=0))
         self.addParameter(QgsProcessingParameterString("PROJECT", label("Google Cloud project ID", "معرّف المشروع")))
         self.addParameter(QgsProcessingParameterFile("AREAS", label("4B polygons for submission", "مضلعات التصدير"), optional=True))
         self.addParameter(QgsProcessingParameterEnum("YEAR", label("Year", "السنة"), options=list(map(str, YEARS)), defaultValue=4))
@@ -187,11 +200,11 @@ class EarthEngineCloud(QgsProcessingAlgorithm):
         try:
             mode = self.parameterAsEnum(parameters, "MODE", context)
             source = self.parameterAsFile(parameters, "AREAS", context)
-            if mode == 2 and not source:
+            if mode in (2,4) and not source:
                 raise GeoError("Select 4B polygons for submission")
             original = self.parameterAsFile(parameters, "ORIGINAL", context)
             download = self.parameterAsBool(parameters, "DOWNLOAD", context)
-            if download and mode not in (2,3):
+            if download and mode not in (2,3,4):
                 raise GeoError("Download requires submission or monitoring")
             result = execute(mode, value("PROJECT"), Path(source),
                            YEARS[self.parameterAsEnum(parameters, "YEAR", context)], value("TASK_ID"),
@@ -200,7 +213,7 @@ class EarthEngineCloud(QgsProcessingAlgorithm):
                            Path(original) if original else None)
             if "GRID" in result and context.project() is not None:
                 context.addLayerToLoadOnCompletion(result["GRID"], QgsProcessingContext.LayerDetails(
-                    "GPW", context.project(), "GRID"))
+                    "GHSL 2020" if mode == 4 else "GPW", context.project(), "GRID"))
             return result
         except QgsProcessingException:
             raise
