@@ -139,6 +139,8 @@ def world(tmp):
             assert math.isclose(features[0]["wp_total"], expected, rel_tol=1e-7), code
             from duplicates import international
             international(tmp, code, row, cache, opts, base)
+            import count_grids
+            count_grids.international(tmp, base, code, geom(row))
         print("4C.4-B real boundaries, synthetic grid", level, sorted(chosen), flush=True)
 
     successes = []

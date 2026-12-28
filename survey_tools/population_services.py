@@ -209,12 +209,13 @@ def calculate(areas, population, count, points, threshold, transform, check, gri
     return result, totals, assignment, partial_count, audit
 
 
-def export(areas, population, count, points, threshold, metric, dest, transform, check, worldpop=None, matching=None, census_path=None, region_key=None):
-    if sum(map(bool, (population, worldpop, census_path))) != 1:
-        raise GeoError("Choose one population source: field, WorldPop or CSV / اختر مصدر سكان واحدًا")
-    if metric == "wp_fraction" and not worldpop:
-        raise GeoError("WorldPop coverage requires a WorldPop raster / اختر ملف WorldPop")
-    density_only = (worldpop or census_path) and metric in ("pop_km2", "wp_fraction") and not count and not points
+def export(areas, population, count, points, threshold, metric, dest, transform, check, worldpop=None, matching=None, census_path=None, region_key=None, count_grid=None):
+    raster = worldpop or count_grid
+    if sum(map(bool, (population, worldpop, census_path, count_grid))) != 1:
+        raise GeoError("Choose one population source: field, WorldPop, count grid or CSV / اختر مصدر سكان واحدًا")
+    if metric == "wp_fraction" and not raster:
+        raise GeoError("Coverage requires a population raster / اختر شبكة سكان")
+    density_only = (raster or census_path) and metric in ("pop_km2", "wp_fraction") and not count and not points
     if (not density_only and bool(count) == bool(points)) or metric not in METRICS or dest.exists():
         raise GeoError("Select either service points or a count field and a new folder")
     inputs = [areas] + ([points] if points else [])
@@ -228,7 +229,12 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
     if census_path:
         from .census_table import census_table
         census, provenance = census_table(census_path, layers[0], region_key or "code", check)
-    coverage = bool((worldpop or census_path) and areas.parent.name == "coverage")
+    coverage = bool((raster or census_path) and areas.parent.name == "coverage")
+    if count_grid:
+        from .count_grid import CountGrid
+        grid = CountGrid(count_grid, layers[0].crs(), transform, check)
+        inputs.append(count_grid)
+        reports.append(grid.info)
     if worldpop:
         from .worldpop_zones import PopulationGrid
         inputs.append(worldpop)
@@ -253,7 +259,7 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
         report["service_gap"] = dict(target="ceil(population * threshold_per_10000 / 10000)",
                                      gap="max(0, svc_target - services)", unit="additional services",
                                      rounding=("snap positive integer within min(8 ULP, 1e-9) before ceiling"
-                                               if worldpop else "exact decimal ceiling"))
+                                               if raster else "exact decimal ceiling"))
     if audit is not None:
         report["duplicates"] = {k: v for k, v in audit.items()
                                 if k not in ("examples", "review_fids", "excluded_fids")}
@@ -262,10 +268,14 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
         if audit["review_pairs"]:
             report["warnings"].append("Possible duplicates: inspect duplicates.json / راجع التكرارات المحتملة")
     if grid:
-        report["worldpop"] = grid.info
+        report["worldpop" if worldpop else "count_grid"] = grid.info
+        if count_grid:
+            report["warnings"].append("Verify local grid provenance / تحقق من مصدر الشبكة المحلية")
+            if grid.info["projection"]:
+                report["warnings"].append("Projected population / إسقاط سكاني")
         report["warnings"].append("Estimated uniform distribution within each cell / توزيع تقديري داخل الخلية")
         if grid.info["incomplete"]:
-            report["warnings"].append("Incomplete WorldPop coverage: totals withheld / تغطية غير مكتملة، حُجبت المجاميع")
+            report["warnings"].append("Incomplete population grid coverage: totals withheld / تغطية غير مكتملة، حُجبت المجاميع")
         if partial_count and count:
             report["warnings"].append("Clipped service totals withheld / حُجبت أعداد الخدمات المقصوصة")
         del grid
@@ -342,15 +352,16 @@ class PopulationServices(QgsProcessingAlgorithm):
 
     def shortHelpString(self):
         return label("Use audited 4B polygons with population and either a count field or matching "
-                     "4B single points. Below the threshold is low. For population density alone choose census CSV (match polygon codes) or WorldPop with matching coverage polygons and no services.",
+                     "4B single points. Below the threshold is low. For population density alone choose census CSV (match polygon codes) or a population grid with matching coverage polygons and no services.",
                      "اختر مضلعات 4B وحقل السكان ثم حقل عدد الخدمات أو نقاط 4B متطابقة. "
-                     "التغطية منخفضة تحت الحد المحدد. للكثافة وحدها اختر جدول التعداد CSV بكود المنطقة أو WorldPop والمناطق المطابقة دون خدمات.")
+                     "التغطية منخفضة تحت الحد المحدد. للكثافة وحدها اختر جدول التعداد CSV بكود المنطقة أو شبكة سكان والمناطق المطابقة دون خدمات.")
 
     def initAlgorithm(self, config=None):
         self.addParameter(QgsProcessingParameterFile("AREAS", label("4B polygons", "مضلعات 4B")))
         self.addParameter(QgsProcessingParameterString("POPULATION", label("Population field", "حقل السكان"), optional=True))
         self.addParameter(QgsProcessingParameterFile("CENSUS", label("Census CSV (code,population,year,source)", "جدول التعداد CSV (code,population,year,source)"), optional=True))
         self.addParameter(QgsProcessingParameterString("REGION_KEY", label("Polygon code field for census CSV", "حقل كود المنطقة لجدول التعداد"), defaultValue="code", optional=True))
+        self.addParameter(QgsProcessingParameterFile("COUNT_GRID", label("Local GHS-POP counts (native WGS84 GeoTIFF)", "أعداد السكان GHS-POP المحلية بصيغة GeoTIFF"), optional=True))
         self.addParameter(QgsProcessingParameterFile("WORLDPOP", label("4B WorldPop data.tif instead of population field", "ملف WorldPop من 4B بدل حقل السكان"), optional=True))
         self.addParameter(QgsProcessingParameterString("COUNT", label("Service count field", "حقل عدد الخدمات"), optional=True))
         self.addParameter(QgsProcessingParameterFile("POINTS", label("4B service points", "نقاط الخدمات 4B"), optional=True))
@@ -368,7 +379,7 @@ class PopulationServices(QgsProcessingAlgorithm):
                           options=["Services per 10,000 / خدمات لكل ١٠ آلاف", "Population per km² / كثافة السكان",
                                    "Services per km² / كثافة الخدمات", "Services per person / نصيب الفرد",
                                    "Low coverage / التغطية المنخفضة",
-                                   "WorldPop valid fraction / نسبة تغطية بيانات السكان",
+                                   "Population grid valid fraction / نسبة تغطية بيانات السكان",
                                    "Additional services to threshold / عجز الخدمات للوصول للحد"], defaultValue=0))
         self.addParameter(QgsProcessingParameterFolderDestination("OUTPUT", label("New folder", "مجلد جديد")))
         for key in ("GPKG", "PNG", "QML", "JSON"):
@@ -382,7 +393,8 @@ class PopulationServices(QgsProcessingAlgorithm):
             index = self.parameterAsEnum(parameters, "METRIC", context)
             count = self.parameterAsString(parameters, "COUNT", context)
             census = self.parameterAsFile(parameters, "CENSUS", context)
-            standalone = (raster or census) and not points and not count and METRICS[index] in ("pop_km2", "wp_fraction")
+            local = self.parameterAsFile(parameters, "COUNT_GRID", context)
+            standalone = (raster or census or local) and not points and not count and METRICS[index] in ("pop_km2", "wp_fraction")
             report = export(Path(self.parameterAsFile(parameters, "AREAS", context)),
                             self.parameterAsString(parameters, "POPULATION", context),
                             count,
@@ -396,7 +408,8 @@ class PopulationServices(QgsProcessingAlgorithm):
                                  category=self.parameterAsString(parameters, "MATCH_CATEGORY", context),
                                  radius_m=self.parameterAsDouble(parameters, "MATCH_RADIUS", context)),
                             Path(census) if census else None,
-                            self.parameterAsString(parameters, "REGION_KEY", context))
+                            self.parameterAsString(parameters, "REGION_KEY", context),
+                            Path(local) if local else None)
         except (ValueError, KeyError, TypeError, IndexError, OSError, RuntimeError, ArithmeticError) as exc:
             # Release Python exception frames holding QGIS objects before crossing SIP.
             message = str(exc)

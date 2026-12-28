@@ -220,3 +220,25 @@ missing and cannot be a rate denominator.
 فارغين. طابق كود كل منطقة حرفيًا بما فيه الأصفار في البداية. استخدم سنة
 ومصدرًا واحدًا وتأكد من تطابق إصدار الحدود مع التعداد. المثال افتراضي.
 للكثافة وحدها اترك الخدمات فارغة. لا تُستخدم مجاميع المناطق المقصوصة.
+
+### 4C.4-F2 · GHS-POP R2023A
+
+Extract one [JRC GHS-POP](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php)
+V1.0 WGS84 count GeoTIFF. Keep its original name, e.g.
+`GHS_POP_E2020_GLOBE_R2023A_4326_30ss_V1_0.tif` (tile suffixes accepted).
+Choose **COUNT_GRID**, leave WorldPop, census and the population field
+empty. Select metric 1 for density or 5 for valid fraction. Supports 3 and
+30 arc-seconds at five-year epochs from 1975 through 2030. 2025 and 2030
+are projections. No automatic download, reprojection of the grid, or tile
+mosaic. Prefer the global file for regions spanning tiles.
+
+Legacy names wp_total, wp_observed and wp_fraction apply to all grids.
+A partial tile or NoData leaves the total unavailable. The observed sum
+covers valid cells only. Boundary allocation assumes uniform population
+within each native pixel, weighted by overlap in grid coordinates. Check
+map.json count_grid for source, epoch and digest. Filename and metadata
+validation do not authenticate a local file. Verify provenance separately.
+
+اختر ملف GHS-POP الأصلي بعد فك الضغط واترك مصادر السكان الأخرى فارغة.
+استخدم الملف العالمي للمناطق الممتدة عبر بلاطات متعددة. لا يُعامل الجزء
+المرصود كتعداد كامل، وقيم 2025 و2030 إسقاطات سكانية.

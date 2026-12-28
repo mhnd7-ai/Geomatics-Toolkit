@@ -37,7 +37,7 @@ class PopulationGrid:
     def estimate(self, geometry, check):
         g = QgsGeometry(geometry)
         if self.transform and (int(g.transform(self.transform)) or self.transform.fallbackOperationOccurred()):
-            raise GeoError("Cannot transform polygon to WorldPop grid")
+            raise GeoError("Cannot transform polygon to population grid")
         if not g.isGeosValid() or g.isEmpty() or g.area() <= 0 or g.boundingBox().width() > 180:
             raise GeoError("Invalid polygon or dateline crossing / راجع حدود المنطقة")
         engine = QgsGeometry.createGeometryEngine(g.constGet())
@@ -73,7 +73,7 @@ class PopulationGrid:
             if w == h == 1:
                 cut = tile.intersection(g)
                 if cut.lastError():
-                    raise GeoError("Failed WorldPop cell intersection")
+                    raise GeoError("Failed population cell intersection")
                 area = min(pixel_area, cut.area())
                 if area <= 0:
                     return 0.0
@@ -100,7 +100,10 @@ class PopulationGrid:
                     data = band.ReadAsArray(x, y, w, h)
                     mask = band.GetMaskBand().ReadAsArray(x, y, w, h)
                     if data is None or mask is None:
-                        raise GeoError("WorldPop read failed")
+                        raise GeoError("Population grid read failed")
+                    valid = data[mask != 0]
+                    if not np.isfinite(valid).all() or (valid < 0).any():
+                        raise GeoError("Invalid population count / قيمة سكان غير صالحة")
                     yield parts(x, y, w, h, data, mask, 0, 0)
 
         try:

@@ -181,6 +181,8 @@ def verify(tmp):
     verify_duplicates(tmp, build, run)
     from worldpop_test import verify_grid
     verify_grid(tmp)
+    import count_grids
+    count_grids.verify(tmp)
     import sys
     if "--world" in sys.argv:
         from worldpop_test import world
