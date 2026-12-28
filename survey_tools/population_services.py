@@ -8,7 +8,7 @@ from pathlib import Path
 
 from qgis.PyQt.QtCore import QMetaType
 from qgis.core import (
-    NULL, QgsDistanceArea, QgsFeatureRequest, QgsField, QgsProcessingAlgorithm,
+    NULL, QgsGeometry, QgsDistanceArea, QgsFeatureRequest, QgsField, QgsProcessingAlgorithm,
     QgsProcessingException, QgsProcessingOutputFile, QgsProcessingParameterEnum,
     QgsProcessingParameterFile, QgsProcessingParameterFolderDestination,
     QgsProcessingParameterNumber, QgsProcessingParameterString, QgsSpatialIndex,
@@ -43,8 +43,18 @@ def assign(areas, points, check, context, options):
         if not index.addFeature(area):
             raise GeoError("Cannot index region")
         counts[area.id()] = 0
+    # Engines borrow the polygon. Retain its owner and prepare only visited areas.
+    prepared = {}
+    def engine(fid):
+        if fid not in prepared:
+            polygon = index.geometry(fid)
+            predicate = QgsGeometry.createGeometryEngine(polygon.constGet())
+            predicate.prepareGeometry()
+            prepared[fid] = (polygon, predicate)
+        return prepared[fid][1]
+
     stats = dict(assigned=0, outside=0, ambiguous=0)
-    for point in points.getFeatures():
+    for point in points.getFeatures(QgsFeatureRequest().setNoAttributes()):
         check()
         if point.id() in omitted:
             continue
@@ -52,13 +62,13 @@ def assign(areas, points, check, context, options):
         hits = []
         for fid in index.intersects(geom.boundingBox()):
             check()
-            if index.geometry(fid).intersects(geom):
+            if engine(fid).intersects(geom.constGet()):
                 hits.append(fid)
         if point.id() in pending:
             review.update(hits)
         if not hits:
             stats["outside"] += 1
-        elif len(hits) == 1 and index.geometry(hits[0]).contains(geom):
+        elif len(hits) == 1 and engine(hits[0]).contains(geom.constGet()):
             counts[hits[0]] += 1
             stats["assigned"] += 1
         else:

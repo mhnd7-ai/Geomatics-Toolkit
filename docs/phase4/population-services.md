@@ -184,3 +184,13 @@ the sequence was 232,368 then 233,080 KiB. No measured memory reduction.
 
 تجميع المقارنات للنقاط المتطابقة لا يحذف السجلات المختلفة. يظل العدد
 الكامل للأزواج محل المراجعة محفوظاً حتى إذا اقتصر التقرير على عينة من الأمثلة.
+
+E2 also prepares visited polygons once per assignment pass. A local Linux
+QGIS 3.40.6 microbenchmark assigned 100,000 unique points (i/100000, 0)
+inside a radius-2 circle (500 segments per quadrant) in 0.626 s versus
+4.249 s at bb96e83. Both counted 100,000. Single runs, memory layers,
+excluding duplicate detection, layer creation and export. Prepared polygons
+can use extra memory. Boundary and overlap ties still require review.
+
+تُجهّز حدود كل منطقة عند أول استخدام لتسريع إسناد النقاط. تظل النقاط
+على الحدود أو داخل مناطق متداخلة بحاجة إلى مراجعة.
