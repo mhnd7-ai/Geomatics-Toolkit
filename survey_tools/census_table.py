@@ -79,7 +79,7 @@ CAPMAS = dict(zip(
     (9539673, 5163750, 749371, 728180, 1496765, 6492381, 7163824, 5627420, 3362185,
      4999633, 4301601, 6171613, 1303993, 8632021, 3154100, 3596954, 5497095, 4383289,
      4967409, 3164281, 1473975, 1250209, 359888, 241247, 425624, 450328, 102018)))
-CAPMAS_URL = "https://sis.gov.eg/media/66694/egypt-in-numbers2018.pdf#page=24"
+CAPMAS_URL = "https://www.capmas.gov.eg:8080/Publication/Pdf/94ce008c-9a6e-4393-b6ce-ae789edb58be.pdf#page=24"
 
 
 def egypt(layer, key, regions, check):

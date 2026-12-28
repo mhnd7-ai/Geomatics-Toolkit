@@ -97,20 +97,49 @@ URL and digest, join field and layer digest. For offline use specify both
 LOCAL (the saved raw census file) and LOCAL_ZIP (boundaries.zip) with a
 new destination. The downloaded GeoPackage is already joined.
 
-Two further editions support counts only. Leave the boundary option off
-and use F6 with separately reviewed polygons where available.
+## F7.2 · Refresh and additional boundaries
+
+In **Retrieve official census counts**, select an edition and a fresh
+destination. Enable LATEST for on-demand discovery. Every run checks
+the publisher and writes a new snapshot. No background schedule or overwrite.
+For exact reproduction disable LATEST and select the recorded edition,
+LOCAL and optionally LOCAL_ZIP (now ZIP or GeoJSON).
+Inspect discovery in source.json for requested and selected years, catalogue
+URL and digest. For Egypt, offline describes the counts, document describes
+the independent live PDF request and boundaries describes the vector source.
+
+- USA. The [Census catalogue](https://api.census.gov/data.json) supplies
+  decennial PL vintages. Starting at 2010 can advance to 2020. Use
+  [resident totals](https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.xlsx)
+  and [2020 cartographic boundaries](https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_state_500k.zip)
+  for the same 52 codes as 2010, omitting AS, GU, MP and VI outside Table 2.
+- Brazil. Check [IBGE table 4714 periods](https://servicodados.ibge.gov.br/api/v3/agregados/4714/periodos).
+- Egypt. Check the CAPMAS census results catalogue on HTTPS port 8080.
+  The reviewed 2017 counts (27 governorates, 94,798,827 residents) were
+  checked against [Egypt in Figures 2018, PDF page 24](https://www.capmas.gov.eg:8080/Publication/Pdf/94ce008c-9a6e-4393-b6ce-ae789edb58be.pdf#page=24).
+  Verify the PDF digest on download. No runtime PDF parsing. A failed
+  document request leaves the labelled transcription available. If discovery
+  itself is unavailable, choose the fixed edition.
+- Ireland. [CSO F1001](https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/F1001/JSON-stat/2.0/en)
+  includes historical census years and 26 counties. LATEST follows a new
+  year only under the expected schema with consistent sex and national totals.
+  Counts only. Fixed replay and F6 national files require a reviewed digest.
+  Use counts.csv as a reviewed table for a newer snapshot.
+
+Discovery is series-specific. For the US, Brazil and Egypt new unreviewed
+editions halt publication. ONS and INEGI support fixed editions only.
+A changed archive digest requires review. Network availability affects world tests.
+
+### Additional joins
 
 - [ONS TS001](https://www.nomisweb.co.uk/output/census/2021/census2021-ts001.zip)
-  covers 331 lower-tier local authorities in England and Wales in 2021.
-  GBR level 2 here excludes Scotland and Northern Ireland.
-- [Egypt in Figures 2018](https://sis.gov.eg/media/66694/egypt-in-numbers2018.pdf#page=24)
-  reproduces the 2017 CAPMAS governorate figures. The plugin exports a
-  reviewed transcription (27 EG- codes, total 94,798,827), with no PDF
-  parsing. A separate attempt to retrieve the reference publication from
-  SIS records document.status and a file digest on success. A failed
-  download never substitutes a web page for a census. The CSV digest
-  identifies the transcription only. Supplying LOCAL skips all requests.
-
-F7.1 acceptance uses live sources for the three pairs and ONS, compares
-each joined feature against the count table and replays saved files offline.
-An unavailable required live endpoint can interrupt the world run.
+  matches 331 lower-tier local authorities from [ONS December 2021 UK BGC](https://www.arcgis.com/home/item.html?id=7ceb69f99a024752b97ddac6b0323ab0).
+  Only England and Wales are in scope. Filter on E and W codes before the join.
+- For Egypt enable MIRROR explicitly to accept the [third-party ArcGIS copy](https://www.arcgis.com/home/item.html?id=709b155ae9c642a4b8b18c56ccc4d7f1)
+  of egy_admbnda_adm1_capmas_20170421. Its 27 codes match the
+  [HDX ADM1 table](https://data.humdata.org/dataset/cod-ps-egy).
+  The 21 April 2017 validity date and digest are checked. This does not
+  establish government custody of the mirror or survey accuracy.
+  Map EG01 to EG-C, EG02 to EG-ALX and so on via EG_CODES. Retain original
+  PCODEs. For Damietta only, a self-intersection may be repaired with
+  makeValid under 1e-10 relative planar area tolerance. See boundaries.repairs.

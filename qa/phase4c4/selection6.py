@@ -118,37 +118,61 @@ def expanded(tmp):
     from survey_tools.population_accuracy import read_counts
     from checks import check
     algo = "surveytools:national_census"
-    for i,(iso,level,year) in enumerate(EDITIONS):
-        joined = i<3
-        dest = tmp/("expanded-"+iso)
-        params = dict(EDITION=i,BOUNDARIES=joined,OUTPUT=str(dest))
+    from survey_tools.census_boundaries import EG_CODES
+    for i in (4,3,5,6,0,1,2):
+        iso,level,year = list(EDITIONS)[i]
+        joined = i!=6
+        dest = tmp/("expanded-"+iso+str(year))
+        params = dict(EDITION=0 if i==5 else i,LATEST=i in (1,4,5,6),MIRROR=i==4,
+                      BOUNDARIES=joined,OUTPUT=str(dest))
         mode = "bundled" if iso=="EGY" else "live"
         result = processing.run(algo,params)
         rows = read_counts(Path(result["CSV"]),check)[0][str(year)]
         expected = {code:r["official"] for code,r in rows.items()}
-        assert len(expected)==[52,27,16,331,27][i]
+        assert len(expected)==[52,27,16,331,27,52,26][i]
         report = json.loads(Path(result["JSON"]).read_text())
+        if params["LATEST"]:
+            assert report["discovery"]["latest"]==year
+        if iso=="EGY":
+            print("F7.2 CAPMAS",report["document"]["status"],report["boundaries"]["repairs"],flush=True)
+            assert report["transcribed"] and expected["EG-ALX"]==5163750
+            expected = {k:expected[v] for k,v in EG_CODES.items()}
+        elif iso=="GBR":
+            assert expected["E06000001"]==92338 and expected["W06000024"]==58836
+        elif iso=="IRL":
+            assert expected["02"]==1458154
+        elif i==5:
+            assert expected["06"]==39538223 and report["discovery"]["requested"]==2010
         if joined:
             key = report["boundaries"]["key"]
             layer = QgsVectorLayer(result["GPKG"],iso,"ogr")
             assert layer.isValid() and layer.featureCount()==len(expected)
             assert {str(f[key]):f["f6_people"] for f in layer.getFeatures()}==expected
             del layer
-        elif iso=="EGY":
-            print("F7.1 Egyptian publication",report["document"],flush=True)
-            assert report["offline"] and report["transcribed"] and expected["EG-ALX"]==5163750
-        else:
-            assert expected["E06000001"]==92338 and expected["W06000024"]==58836
-        replay = processing.run(algo,dict(params,LOCAL=result["RAW"],OUTPUT=str(tmp/("replay-"+iso)),
-                                          LOCAL_ZIP=str(dest/"boundaries.zip") if joined else ""))
+        replay = processing.run(algo,dict(params,EDITION=i,LATEST=False,LOCAL=result["RAW"],
+                                          OUTPUT=str(tmp/("replay-"+iso+str(year))),
+                                          LOCAL_ZIP=str(dest/report["boundaries"]["raw"]) if joined else ""))
         assert Path(result["CSV"]).read_bytes()==Path(replay["CSV"]).read_bytes()
-        print("F7.1",iso,mode,len(rows),"paired" if joined else "counts", "offline OK",flush=True)
+        print("F7.2",iso,year,mode,len(rows),"paired" if joined else "counts", "offline OK",flush=True)
     for i in (0,3,4):
         bad = tmp/("bad-join-"+str(i))
         try:
             processing.run(algo,dict(EDITION=i,BOUNDARIES=True,OUTPUT=str(bad),
-                LOCAL=str(tmp/"expanded-USA/states.csv"),LOCAL_ZIP=str(tmp/"expanded-BRA/boundaries.zip")))
+                LOCAL=str(tmp/"expanded-USA2010/states.csv"),LOCAL_ZIP=str(tmp/"expanded-BRA2022/boundaries.zip")))
         except QgsProcessingException:
             assert not bad.exists()
         else:
             raise AssertionError("Wrong vintage accepted")
+    from survey_tools.census_refresh import irish
+    cube = json.loads((tmp/"expanded-IRL2022/cso.json").read_bytes())
+    cube["dimension"]["TLIST(A1)"]["category"]["index"].append("2032")
+    cube["value"].extend(cube["value"][-81:])
+    assert irish(cube)[0]==2032
+    cube["value"][-1] += 1
+    try:
+        irish(cube)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Invalid county subtotal accepted")
+    print("F7.2 synthetic future edition and inconsistency checks passed",flush=True)
