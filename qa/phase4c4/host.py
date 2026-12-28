@@ -211,6 +211,7 @@ def verify(tmp):
     count_grids.sources(tmp, bool(os.environ.get("POP_LIVE")) or "--world" in sys.argv)
     import cloud
     cloud.verify(tmp)
+    cloud.verify_drive(tmp)
     if os.environ.get("GHSL_TEST_DIR"):
         count_grids.real_tiles(tmp, Path(os.environ["GHSL_TEST_DIR"]))
     if "--world" in sys.argv:

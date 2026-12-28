@@ -69,6 +69,10 @@ def international(tmp, base, code, polygon):
     box = QgsGeometry.fromRect(QgsRectangle(x, y-3/120, x+3/120, y))
     expected = polygon.intersection(box).area() * 14400 * 10
     assert expected > 0
+    from cloud import verify_drive
+    local = verify_drive(tmp, (x,y,code))
+    _, returned = density(base, tmp/(code+"-returned"), WORLDPOP="", COUNT_GRID=str(local), METRIC=5)
+    assert math.isclose(returned[0]["wp_observed"], expected, rel_tol=1e-7)
     for name, filename, nodata in PRODUCTS:
         path = tmp/filename
         write(path, x, y, np.full((3, 3), 10.), nodata)

@@ -1,12 +1,13 @@
 """Opt-in Earth Engine Drive exports. Never retry a submission automatically."""
 import json
 import re
+import secrets
 from pathlib import Path
 from threading import Lock
 from time import monotonic, sleep
 
 from qgis.core import (QgsProcessingAlgorithm, QgsProcessingException,
-                       QgsProcessingOutputFile, QgsProcessingParameterEnum,
+                       QgsProcessingOutputFile, QgsProcessingParameterBoolean, QgsProcessingContext, QgsProcessingParameterEnum,
                        QgsProcessingParameterFile, QgsProcessingParameterFolderDestination,
                        QgsProcessingParameterNumber, QgsProcessingParameterString)
 
@@ -34,7 +35,7 @@ def drive_task(ee, spec):
         raise GeoError("Expected one GPW epoch")
     image = images.first().select("population_count")
     native = image.projection().getInfo()
-    prefix = Path(spec["expected_file"]).stem
+    prefix = spec.get("drive_prefix") or Path(spec["expected_file"]).stem
     return ee.batch.Export.image.toDrive(
         image=image.toFloat().unmask(value=-9999, sameFootprint=False),
         description=prefix, fileNamePrefix=prefix,
@@ -49,7 +50,8 @@ def track(ee, path, record, seconds, feedback):
     while True:
         check_cancelled(feedback)
         try:
-            state = ee.data.getTaskStatus(record["task_id"])[0]["state"]
+            status = ee.data.getTaskStatus(record["task_id"])[0]
+            state = status["state"]
         except Exception:
             failures += 1
             if failures >= 3:
@@ -65,7 +67,7 @@ def track(ee, path, record, seconds, feedback):
             if state in FINAL:
                 if state != "COMPLETED":
                     raise GeoError("Earth Engine " + state + ". Inspect the Tasks panel.")
-                return
+                return status.get("description")
         if monotonic() >= deadline:
             feedback.pushWarning("Monitoring paused. Resume by task ID / استأنف برقم المهمة")
             return
@@ -75,7 +77,7 @@ def track(ee, path, record, seconds, feedback):
             sleep(max(0, min(.25, until-monotonic())))
 
 
-def execute(mode, project, areas, year, task_id, dest, seconds, context, feedback):
+def execute(mode, project, areas, year, task_id, dest, seconds, context, feedback, download=False, original=None):
     if not re.fullmatch(r"[a-z][a-z0-9-]{4,28}[a-z0-9]", project):
         raise GeoError("Enter a Google Cloud project ID / أدخل معرّف المشروع")
     if (mode == 3 and not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", task_id)) or (mode != 3 and task_id):
@@ -94,6 +96,9 @@ def execute(mode, project, areas, year, task_id, dest, seconds, context, feedbac
         prepare_task(areas, dest, year, context, lambda: check_cancelled(feedback))
         manifest = dest/"task.json"
         spec = json.loads(manifest.read_text(encoding="utf-8"))
+        if download:
+            spec["drive_prefix"] = Path(spec["expected_file"]).stem + "_" + secrets.token_hex(12)
+            spec["project"] = project
         task = drive_task(ee, spec)
         check_cancelled(feedback)
         record.update(state="SUBMITTING", expected_file=spec["expected_file"])
@@ -112,11 +117,28 @@ def execute(mode, project, areas, year, task_id, dest, seconds, context, feedbac
         spec.update(submitted=True, task_id=task.id)
         atomic(manifest, spec)
     else:
+        if download:
+            if not original or original.stat().st_size > 65536:
+                raise GeoError("Select the original task.json")
+            spec = json.loads(original.read_text(encoding="utf-8"))
+            if spec.get("task_id") != task_id or spec.get("project") != project or not spec.get("drive_prefix"):
+                raise GeoError("Select the matching download-enabled task.json")
         dest.mkdir()
         record["state"] = "MONITORING" if mode == 3 else "CONNECTED"
         atomic(path, record)
     if mode in (2, 3):
-        track(ee, path, record, seconds, feedback)
+        description = track(ee, path, record, seconds, feedback)
+        if download and record["state"] == "COMPLETED":
+            from .earth_drive import retrieve
+            try:
+                record["download"] = retrieve(ee, spec, description, dest, context,
+                                              lambda: check_cancelled(feedback))
+            except (GeoError, QgsProcessingException):
+                raise
+            except Exception:
+                raise GeoError("Drive download failed. Check Drive API and permissions, then resume.") from None
+            atomic(path, record)
+            return dict(OUTPUT=str(dest), STATUS=str(path), GRID=str(dest/record["download"]["file"]))
     return dict(OUTPUT=str(dest), STATUS=str(path))
 
 
@@ -149,6 +171,9 @@ class EarthEngineCloud(QgsProcessingAlgorithm):
         self.addParameter(QgsProcessingParameterFile("AREAS", label("4B polygons for submission", "مضلعات التصدير"), optional=True))
         self.addParameter(QgsProcessingParameterEnum("YEAR", label("Year", "السنة"), options=list(map(str, YEARS)), defaultValue=4))
         self.addParameter(QgsProcessingParameterString("TASK_ID", label("Existing task ID", "رقم المهمة السابقة"), optional=True))
+        self.addParameter(QgsProcessingParameterBoolean("DOWNLOAD", label("Download and load GPW after completion", "تنزيل وفتح الشبكة بعد الاكتمال"), defaultValue=False))
+        self.addParameter(QgsProcessingParameterFile("ORIGINAL", label("Original task.json for resumed download", "ملف المهمة الأصلي لاستئناف التنزيل"), optional=True))
+        self.addOutput(QgsProcessingOutputFile("GRID", "GeoTIFF"))
         self.addParameter(QgsProcessingParameterNumber("WAIT", label("Monitor seconds", "مدة المتابعة بالثواني"),
                           type=QgsProcessingParameterNumber.Integer, defaultValue=600, minValue=0, maxValue=86400))
         self.addParameter(QgsProcessingParameterFolderDestination("OUTPUT", label("New folder", "مجلد جديد")))
@@ -164,10 +189,19 @@ class EarthEngineCloud(QgsProcessingAlgorithm):
             source = self.parameterAsFile(parameters, "AREAS", context)
             if mode == 2 and not source:
                 raise GeoError("Select 4B polygons for submission")
-            return execute(mode, value("PROJECT"), Path(source),
+            original = self.parameterAsFile(parameters, "ORIGINAL", context)
+            download = self.parameterAsBool(parameters, "DOWNLOAD", context)
+            if download and mode not in (2,3):
+                raise GeoError("Download requires submission or monitoring")
+            result = execute(mode, value("PROJECT"), Path(source),
                            YEARS[self.parameterAsEnum(parameters, "YEAR", context)], value("TASK_ID"),
                            Path(self.parameterAsString(parameters, "OUTPUT", context)),
-                           self.parameterAsInt(parameters, "WAIT", context), context.transformContext(), feedback)
+                           self.parameterAsInt(parameters, "WAIT", context), context.transformContext(), feedback, download,
+                           Path(original) if original else None)
+            if "GRID" in result and context.project() is not None:
+                context.addLayerToLoadOnCompletion(result["GRID"], QgsProcessingContext.LayerDetails(
+                    "GPW", context.project(), "GRID"))
+            return result
         except QgsProcessingException:
             raise
         except GeoError as exc:

@@ -357,3 +357,29 @@ with Earth Engine enabled, authorized access and Drive export permissions.
 في مجلد جديد. إيقاف المتابعة لا يلغي التصدير السحابي. عند عدم تأكيد الإرسال
 راجع قائمة مهام Google قبل إعادة المحاولة. بعد الاكتمال نزّل الملف من Drive
 واستورده بنفس اسمه.
+
+### 4C.4-F4.2 · Download and load a completed GPW export
+
+Enable **Download and load GPW after completion** when submitting a new
+Earth Engine task. The default remains manual. Enable Google Drive API
+in the project and use a Google account with Drive read and export access.
+The client uses the existing SDK authorization. A successful SRTM read
+does not verify Drive permissions.
+
+This option gives the remote filename a random suffix. On completion the
+tool looks for one owned, untrashed matching file. It checks the Drive
+SHA-256, size (600 MiB limit), native WGS84 grid, bounds, NoData and counts
+before publishing the GeoTIFF under its standard COUNT_GRID name. QGIS
+Desktop schedules the raster for loading when a project is attached.
+Headless callers use GRID. The tool never deletes the Drive copy.
+
+If monitoring stops or Drive is slow, choose Monitor existing ID, enter
+the project and task ID, check Download, select the **original task.json**
+and use a new folder. Do not submit again. A completed export and a verified
+local download are separate states. Check the download entry in status.json.
+Older tasks and split exports require manual retrieval.
+
+فعّل خيار التنزيل عند إرسال مهمة جديدة. للاستئناف اختر المتابعة برقم المهمة
+والمشروع نفسه، وحدد ملف task.json الأصلي مع مجلد جديد وفعّل التنزيل.
+ظهور COMPLETED يعني انتهاء التصدير فقط. تأكد من وجود download في status.json
+للتحقق من نجاح التنزيل. تظل نسخة Drive محفوظة.
