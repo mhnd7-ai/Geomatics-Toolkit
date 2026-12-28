@@ -254,6 +254,10 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
     if census_path:
         report["census"] = provenance
         report["input_hashes"].append(provenance["sha256"])
+        if "url" in provenance:
+            report["sources"].append(dict(name=provenance["source"], url=provenance["url"],
+                                          dataset="CENSUS2010POP", version="NST-EST2019-ALLDATA"))
+            report["warnings"].append("Check US state FIPS and 2010 boundaries / راجع أكواد وحدود الولايات لعام 2010")
     report["partial_polygons"] = partial_count
     if not density_only:
         report["service_gap"] = dict(target="ceil(population * threshold_per_10000 / 10000)",
@@ -271,6 +275,8 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
         report["worldpop" if worldpop else "count_grid"] = grid.info
         if count_grid:
             report["warnings"].append("Verify local grid provenance / تحقق من مصدر الشبكة المحلية")
+            if grid.info["nodata"] is None:
+                report["warnings"].append("No NoData sentinel. Zeros treated as counts / الصفر قيمة فعلية وفق الملف")
             if grid.info["projection"]:
                 report["warnings"].append("Projected population / إسقاط سكاني")
         report["warnings"].append("Estimated uniform distribution within each cell / توزيع تقديري داخل الخلية")
@@ -319,6 +325,8 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
                 choropleth.verify(layer, metric, fit, legend, check)
         finally:
             del layer
+        if census_path and filehash(census_path, check) != provenance["sha256"]:
+            raise GeoError("Census changed during analysis")
         for path, receipt in zip(inputs, reports):
             if filehash(path, check) != receipt["sha256"]:
                 raise GeoError("Input changed during analysis")
@@ -359,9 +367,9 @@ class PopulationServices(QgsProcessingAlgorithm):
     def initAlgorithm(self, config=None):
         self.addParameter(QgsProcessingParameterFile("AREAS", label("4B polygons", "مضلعات 4B")))
         self.addParameter(QgsProcessingParameterString("POPULATION", label("Population field", "حقل السكان"), optional=True))
-        self.addParameter(QgsProcessingParameterFile("CENSUS", label("Census CSV (code,population,year,source)", "جدول التعداد CSV (code,population,year,source)"), optional=True))
+        self.addParameter(QgsProcessingParameterFile("CENSUS", label("Census CSV (code,population,year,source or US NST-EST2019-ALLDATA)", "جدول التعداد CSV أو ملف الولايات الأمريكي 2010"), optional=True))
         self.addParameter(QgsProcessingParameterString("REGION_KEY", label("Polygon code field for census CSV", "حقل كود المنطقة لجدول التعداد"), defaultValue="code", optional=True))
-        self.addParameter(QgsProcessingParameterFile("COUNT_GRID", label("Local GHS-POP counts (native WGS84 GeoTIFF)", "أعداد السكان GHS-POP المحلية بصيغة GeoTIFF"), optional=True))
+        self.addParameter(QgsProcessingParameterFile("COUNT_GRID", label("Local GHS-POP or GPW counts (native WGS84 GeoTIFF)", "أعداد السكان GHS-POP أو GPW المحلية بصيغة GeoTIFF"), optional=True))
         self.addParameter(QgsProcessingParameterFile("WORLDPOP", label("4B WorldPop data.tif instead of population field", "ملف WorldPop من 4B بدل حقل السكان"), optional=True))
         self.addParameter(QgsProcessingParameterString("COUNT", label("Service count field", "حقل عدد الخدمات"), optional=True))
         self.addParameter(QgsProcessingParameterFile("POINTS", label("4B service points", "نقاط الخدمات 4B"), optional=True))

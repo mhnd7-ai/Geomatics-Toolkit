@@ -242,3 +242,31 @@ validation do not authenticate a local file. Verify provenance separately.
 اختر ملف GHS-POP الأصلي بعد فك الضغط واترك مصادر السكان الأخرى فارغة.
 استخدم الملف العالمي للمناطق الممتدة عبر بلاطات متعددة. لا يُعامل الجزء
 المرصود كتعداد كامل، وقيم 2025 و2030 إسقاطات سكانية.
+
+The [WFP 2025 distribution](https://source.coop/wfp/jrc-ghsl-pop)
+uses 12,000 × 12,000 Float64 tiles at 3 arc-seconds, a shifted native
+origin and no declared NoData. The reader uses the actual geotransform,
+counts zeros and records a warning. No missingness can be inferred from
+a zero. For local QA set GHSL_TEST_DIR to the folder containing R6_C21,
+R6_C22, R4_C19 or R5_C22 from this distribution. The --world suite attempts
+one digest-pinned Alexandria sample and reports network skips explicitly.
+
+### 4C.4-F3 · GPW and official census tables
+
+Use COUNT_GRID for [GPWv4 Population Count, Revision 11](https://data.nasa.gov/dataset/gridded-population-of-the-world-version-4-gpwv4-population-count-revision-11)
+at 30 arc-seconds, 2000–2020 every five years. Example:
+`gpw_v4_population_count_rev11_2020_30_sec.tif`. Use original unadjusted
+counts with a declared negative NoData value, never density or UN-adjusted
+totals. Local headers are checked but the product cannot be authenticated
+from the filename.
+
+The CENSUS input also accepts the unchanged [US Census Bureau national file](https://www2.census.gov/programs-surveys/popest/datasets/2010-2019/national/totals/nst-est2019-alldata.csv).
+Choose STATEFP, STATEFP10 or STATE_FIPS as the key on matching state polygons,
+stored as two-digit text. Only the pinned file may have extra states.
+The adapter reads SUMLEV 040 and CENSUS2010POP, not the annual estimates.
+Verify boundary year. For QA set US_CENSUS_2010 to the downloaded file.
+Other jurisdictions can use the four-column CSV workflow.
+
+استخدم ملف GPW لأعداد السكان غير المعدلة بدقة 30 ثانية قوسية.
+يدعم حقل التعداد أيضًا ملف الولايات الأمريكي الأصلي الموضح أعلاه.
+اختر كود الولاية النصي من رقمين. القراءة من تعداد 2010 وليست من التقديرات السنوية.

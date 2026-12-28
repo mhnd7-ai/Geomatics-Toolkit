@@ -181,10 +181,38 @@ def verify(tmp):
     verify_duplicates(tmp, build, run)
     from worldpop_test import verify_grid
     verify_grid(tmp)
+    import os
+    from unittest.mock import patch
+    from survey_tools import census_table
+    us = build("state-polygons", [
+        dict(type="Feature", properties=dict(STATEFP=code),
+             geometry=json.loads(QgsGeometry.fromRect(QgsRectangle(i, 0, i+1, 1)).asJson()))
+        for i, code in enumerate(["36", "06"])])
+    national = tmp/"states.csv"
+    national.write_text("SUMLEV,STATE,CENSUS2010POP,POPESTIMATE2019\n"
+                        "010,00,308745538,1\n040,01,4779736,1\n"
+                        "040,06,37253956,1\n040,36,19378102,1\n", encoding="ascii")
+    digest = census_table.filehash(national, check)
+    if os.environ.get("US_CENSUS_2010"):
+        national = Path(os.environ["US_CENSUS_2010"])
+        digest = census_table.US_TABLE
+    with patch.object(census_table, "US_TABLE", digest):
+        out = run("states", AREAS=str(us), CENSUS=str(national), REGION_KEY="STATEFP",
+                  COUNT="", POPULATION="", METRIC=1)
+        state_map = QgsVectorLayer(out["GPKG"], "states", "ogr")
+        assert {f["STATEFP"]: f["census_total"] for f in state_map.getFeatures()} == {
+            "06": 37253956, "36": 19378102}
+        assert json.loads(Path(out["JSON"]).read_text())["census"]["year"] == 2010
+        del state_map
+    print("US state census passed", digest, flush=True)
     import count_grids
     count_grids.verify(tmp)
+    if os.environ.get("GHSL_TEST_DIR"):
+        count_grids.real_tiles(tmp, Path(os.environ["GHSL_TEST_DIR"]))
     import sys
     if "--world" in sys.argv:
+        if not os.environ.get("GHSL_TEST_DIR"):
+            count_grids.live_sample(tmp)
         from worldpop_test import world
         world(tmp)
     registry.removeProvider(provider)

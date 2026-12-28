@@ -8,6 +8,7 @@ from qgis.core import QgsGeometry, QgsRectangle, QgsVariantUtils, QgsProcessingE
 from checks import check, options, prepare, record
 
 PRODUCTS = [
+    ("GPW", "gpw_v4_population_count_rev11_2020_30_sec.tif", -9999),
     ("GHSL", "GHS_POP_E2020_GLOBE_R2023A_4326_30ss_V1_0_R6_C22.tif", -200),
 ]
 
@@ -77,3 +78,58 @@ def international(tmp, base, code, polygon):
         assert math.isclose(f["wp_observed"], expected, rel_tol=1e-7)
         assert math.isclose(f["wp_fraction"], expected / (144000 * polygon.area()), rel_tol=1e-7)
         print(name, "partial coverage passed", code, flush=True)
+
+
+def real_tiles(tmp, folder):
+    """Optional external WFP files. Compare native pixels against packaged Processing."""
+    from worldpop_test import density
+    cache, opts = options(tmp)
+    probes = {"R6_C21": (29.91, 31.20), "R6_C22": (31.24, 30.05),
+              "R4_C19": (4.90, 52.37), "R5_C22": (32.86, 39.93)}
+    tiles = sorted(folder.glob("GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0_*.tif"))
+    assert tiles
+    for path in tiles:
+        tag = path.stem.split("V1_0_")[1]
+        lon, lat = probes[tag]
+        ds = gdal.Open(str(path))
+        west, dx, _, north, _, dy = ds.GetGeoTransform()
+        i, j = int((lon-west)/dx), int((lat-north)/dy)
+        expected = math.fsum(ds.GetRasterBand(1).ReadAsArray(i, j, 8, 8).flat)
+        assert expected > 0
+        ds = None
+        box = QgsRectangle(west+i*dx, north+(j+8)*dy, west+(i+8)*dx, north+j*dy)
+        rows = [record(QgsGeometry.fromRect(box), "local", "TEST", 1, "window", tag, tag)]
+        base = tmp/("window-"+tag)
+        prepare(cache, check, check, rows, dict(opts, source="coverage"), base)
+        info, features = density(base, tmp/("live-"+tag), WORLDPOP="", COUNT_GRID=str(path))
+        actual = features[0]["wp_total"]
+        print("GHSL real 64 cells", tag, expected, actual, flush=True)
+        assert info["count_grid"]["projection"] and math.isclose(actual, expected, rel_tol=1e-7)
+
+
+def live_sample(tmp):
+    """Optional pinned Alexandria sample for --world. No remote data in offline tests."""
+    import hashlib
+    import http.client
+
+    folder = tmp/"wfp"
+    folder.mkdir()
+    path = folder/"GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0_R6_C21.tif"
+    connection = http.client.HTTPSConnection("data.source.coop", timeout=45)
+    try:
+        connection.request("GET", "/wfp/jrc-ghsl-pop/r2023/" + path.name)
+        response = connection.getresponse()
+        if response.status != 200:
+            print("GHSL sample unavailable", response.status, flush=True)
+            return
+        data = response.read(35 * 1024**2)
+    except (OSError, http.client.HTTPException) as exc:
+        print("GHSL sample unavailable", type(exc).__name__, flush=True)
+        return
+    finally:
+        connection.close()
+    if hashlib.sha256(data).hexdigest() != "dc3ead4a452cf4dc789c79f3718294ccc4bf64ea87a60b39a6af7837dd9565cb":
+        raise AssertionError("Unexpected WFP sample digest")
+    path.write_bytes(data)
+    del data
+    real_tiles(tmp, folder)
