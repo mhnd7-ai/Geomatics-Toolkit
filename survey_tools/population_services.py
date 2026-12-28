@@ -3,6 +3,7 @@ import json
 import math
 import re
 import unicodedata
+from fractions import Fraction
 from pathlib import Path
 
 from qgis.PyQt.QtCore import QMetaType
@@ -25,8 +26,8 @@ from .thematic import plan, read
 from .globe_prepare import PARTIAL_FIELD
 from .thematic_render import preview
 
-METRICS = ("svc_10k", "pop_km2", "svc_km2", "svc_capita", "low_cover", "wp_fraction")
-UNITS = ("services/10000 people", "people/km²", "services/km²", "services/person", "flag", "valid fraction (0-1)")
+METRICS = ("svc_10k", "pop_km2", "svc_km2", "svc_capita", "low_cover", "wp_fraction", "svc_gap")
+UNITS = ("services/10000 people", "people/km²", "services/km²", "services/person", "flag", "valid fraction (0-1)", "additional services")
 
 
 def assign(areas, points, check, context, options):
@@ -98,6 +99,10 @@ def calculate(areas, population, count, points, threshold, transform, check, gri
     if population and population == count:
         raise GeoError("Choose distinct population and service fields")
     names = ["area_km2", "pop_km2", "svc_capita", "svc_10k", "svc_km2", "low_cover", "needs_review"]
+    has_services = bool(count or points is not None)
+    if has_services:
+        names.extend(["svc_target", "svc_gap"])
+    multiplier = Fraction(str(threshold)) / 10000
     if not count:
         names.append("service_count")
     if grid:
@@ -115,7 +120,7 @@ def calculate(areas, population, count, points, threshold, transform, check, gri
     with edit(result):
         for name in names:
             kind = QMetaType.Type.Double
-            if name == "service_count":
+            if name in ("service_count", "svc_gap", "svc_target"):
                 kind = QMetaType.Type.LongLong
             elif name in ("low_cover", "needs_review"):
                 kind = QMetaType.Type.Int
@@ -146,10 +151,19 @@ def calculate(areas, population, count, points, threshold, transform, check, gri
                         raise GeoError("Cannot mask unverified totals")
             rate = services / pop if pop and services is not None else None
             per10k = services * 10000 / pop if rate is not None else None
-            low = int(per10k < threshold) if per10k is not None else None
+            target = gap = low = None
+            if has_services and pop:
+                target = math.ceil(Fraction(str(pop)) * multiplier)
+                if target > 2**53 - 1:
+                    raise GeoError("Service target exceeds exact map range / الحد المطلوب كبير جدًا")
+                if services is not None:
+                    gap = max(0, target - int(services))
+                    low = int(gap > 0)
             totals["unknown" if low is None else "low" if low else "adequate"] += 1
             values = [area, pop / area if pop is not None else None, rate, per10k,
                       services / area if services is not None else None, low, int(flagged)]
+            if has_services:
+                values.extend([target, gap])
             if not count:
                 values.append(services)
             if grid:
@@ -196,6 +210,9 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
                   coverage=totals, assignment=assignment, ellipsoid="WGS84",
                   metric=metric, unit=UNITS[METRICS.index(metric)], **manifest(reports))
     report["partial_polygons"] = partial_count
+    if not density_only:
+        report["service_gap"] = dict(target="ceil(population * threshold_per_10000 / 10000)",
+                                     gap="max(0, svc_target - services)", unit="additional services")
     if audit is not None:
         report["duplicates"] = {k: v for k, v in audit.items()
                                 if k not in ("examples", "review_fids", "excluded_fids")}
@@ -308,7 +325,8 @@ class PopulationServices(QgsProcessingAlgorithm):
                           options=["Services per 10,000 / خدمات لكل ١٠ آلاف", "Population per km² / كثافة السكان",
                                    "Services per km² / كثافة الخدمات", "Services per person / نصيب الفرد",
                                    "Low coverage / التغطية المنخفضة",
-                                   "WorldPop valid fraction / نسبة تغطية بيانات السكان"], defaultValue=0))
+                                   "WorldPop valid fraction / نسبة تغطية بيانات السكان",
+                                   "Additional services to threshold / عجز الخدمات للوصول للحد"], defaultValue=0))
         self.addParameter(QgsProcessingParameterFolderDestination("OUTPUT", label("New folder", "مجلد جديد")))
         for key in ("GPKG", "PNG", "QML", "JSON"):
             self.addOutput(QgsProcessingOutputFile(key, key))

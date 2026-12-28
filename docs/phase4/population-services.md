@@ -35,8 +35,8 @@ invalidate service counts in every affected region. Outside points are
 reported separately. Totals must describe the actual exported polygons.
 Clipping regions does not apportion population or counts. Use complete
 regions and verify the denominator, year and licensing yourself. The
-tool holds polygons and a spatial index in memory. It does not aggregate
-population rasters or modify the active project.
+tool holds polygons and a spatial index in memory. Use the WorldPop option to aggregate
+population rasters. The active project is unchanged.
 
 اختر مضلعات مكتملة من مرحلة 4B وحقل السكان، ثم حقل عدد الخدمات أو طبقة
 نقاط خدمات بنفس المناطق ونظام الإحداثيات. حدّد الحد الأدنى لكل عشرة آلاف
@@ -133,3 +133,20 @@ corrected copy and rerun. The original file stays unchanged.
 والموقع والصفات تتحسب مرة واحدة. راجع السجلات المشتبه فيها في
 duplicates.json وصحح نسخة من المصدر وأعد التشغيل. القيم الفارغة في
 المناطق المتأثرة لا تعني انعدام الخدمات. الفحص يخص النقاط فقط.
+
+## 4C.4-D · Additional services to threshold / عجز الخدمات
+
+Select the seventh indicator with either point records or an existing count.
+For positive population, svc_target rounds population × threshold / 10,000
+up to the next whole service, keeping exact integers unchanged. svc_gap
+is the positive shortfall or zero when the target is met. Missing or zero
+population leaves both fields NULL. An uncertain count leaves the gap
+unknown even when the population supports a target. Density-only runs
+omit both fields. The estimate uses the entered threshold and recorded
+supply. It cannot establish demand, opening hours, capacity or travel time.
+WorldPop estimates near a rounding boundary can change the result by one.
+
+اختار المؤشر السابع لحساب عدد الخدمات الإضافية للوصول إلى الحد المحدد.
+لو السكان ١٢ ألف والحد خدمتين لكل ١٠ آلاف، العدد المستهدف ٣ خدمات.
+لو الموجود خدمتين فالعجز خدمة واحدة. النتيجة الفارغة تعني تعذّر الحساب.
+ده مؤشر تخطيطي مرتبط بالحد المختار واكتمال التسجيل، وليس تقديراً للطلب الفعلي.

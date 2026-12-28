@@ -45,7 +45,7 @@ def verify(tmp):
         params.update(overrides)
         return processing.run("surveytools:population_services", params, context=QgsProcessingContext(), feedback=QgsProcessingFeedback())
 
-    for metric in range(5):
+    for metric in (*range(5), 6):
         out = run(str(metric), METRIC=metric)
         data = json.loads(Path(out["JSON"]).read_text())
         assert data["coverage"] == dict(low=1, adequate=2, unknown=3, review=0)
@@ -59,9 +59,19 @@ def verify(tmp):
         assert math.isclose(a["svc_km2"] * a["area_km2"], 2)
         assert math.isclose(a["pop_km2"] * a["area_km2"], 10000)
         assert features[1]["low_cover"] == 1 and features[2]["pop_km2"] == 0
+        assert [features[i]["svc_gap"] for i in (0, 1, 5)] == [0, 1, 0]
+        assert features[4]["svc_target"] == 1
         for index in (2, 3, 4):
+            assert QgsVariantUtils.isNull(features[index]["svc_gap"])
             assert QgsVariantUtils.isNull(features[index]["svc_10k"])
         del layer
+    for name, threshold, expected in (("fraction", 2.01, 1), ("decimal", 2.2, 1), ("high", 5, 3)):
+        out = run(name, METRIC=6, THRESHOLD=threshold)
+        layer = QgsVectorLayer(out["GPKG"], "gap", "ogr")
+        a = next(f for f in layer.getFeatures() if f["region"] == 0)
+        assert a["svc_gap"] == expected and a["low_cover"] == 1
+        del layer
+    print("4C.4-D gap, threshold equality, surplus, NULL, QML passed", flush=True)
     out = run("نقاط", COUNT="", POINTS=str(points), METRIC=4)
     report = json.loads(Path(out["JSON"]).read_text())
     assert report["assignment"] == dict(assigned=3, ambiguous=1, outside=1), report
@@ -84,7 +94,7 @@ def verify(tmp):
         geometry=json.loads(QgsGeometry.fromRect(QgsRectangle(lo, 0, hi, 1)).asJson()))
         for i, (lo, hi) in enumerate([(-1, 1), (1, 2)])])
     pristine = mixed.read_bytes()
-    for metric in range(5):
+    for metric in (*range(5), 6):
         out = run("partial" + str(metric), AREAS=str(mixed), METRIC=metric)
         summary = json.loads(Path(out["JSON"]).read_bytes())
         assert summary["partial_polygons"] == 1

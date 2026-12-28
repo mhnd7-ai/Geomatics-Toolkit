@@ -1,5 +1,6 @@
 """Service identity tests with synthetic sites and immutable source evidence."""
 import json
+import math
 from pathlib import Path
 from qgis.core import QgsVectorLayer, QgsVariantUtils, QgsProcessingException
 from survey_tools.geo_store import filehash
@@ -41,7 +42,7 @@ def verify_duplicates(tmp, build, run):
         assert audit["review_pairs"] == 1 and rows[0]["needs_review"]
         assert rows[0]["pop_km2"] > 0 and rows[1]["service_count"] == 1
         assert all(QgsVariantUtils.isNull(rows[0][k]) for k in
-                   ("service_count", "svc_km2", "svc_capita", "svc_10k", "low_cover"))
+                   ("svc_gap", "service_count", "svc_km2", "svc_capita", "svc_10k", "low_cover"))
     audit, rows = case("tight", close, MATCH_RADIUS=5)
     assert rows[0]["service_count"] == 2
     audit, rows = case("conflict", [site(.3,"x","North"), site(1.3,"x","South")])
@@ -67,7 +68,9 @@ def international(tmp, code, row, cache, opts, base):
     path.write_text(json.dumps(dict(type="FeatureCollection", features=records)))
     prepare(cache, check, check, [row], dict(opts, source="local", input=str(path)), src)
     data, features = density(base, tmp/(code+"-counted"), POINTS=str(src/"features/data.gpkg"),
-                             METRIC=0, MATCH_ID="uid", MATCH_NAME="title", MATCH_CATEGORY="kind")
+                             METRIC=6, THRESHOLD=200, MATCH_ID="uid", MATCH_NAME="title", MATCH_CATEGORY="kind")
     assert data["duplicates"]["counted_once"] == 1 and features[0]["service_count"] == 1
+    assert features[0]["svc_gap"] == max(0, math.ceil(features[0]["wp_total"]/50) - 1)
+    print("4C.4-D WorldPop grid service gap passed", code, flush=True)
     assert abs(features[0]["svc_10k"] * features[0]["wp_total"] - 10000) < 1e-6
     print("4C.4-C real boundary, synthetic duplicate counted once", code, flush=True)
