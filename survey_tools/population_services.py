@@ -29,10 +29,12 @@ METRICS = ("svc_10k", "pop_km2", "svc_km2", "svc_capita", "low_cover", "wp_fract
 UNITS = ("services/10000 people", "people/km²", "services/km²", "services/person", "flag", "valid fraction (0-1)")
 
 
-def assign(areas, points, check):
+def assign(areas, points, check, context, options):
     """Count only uniquely interior points. Never allocate ties by feature order."""
     if points.crs() != areas.crs() or QgsWkbTypes.flatType(points.wkbType()) != QgsWkbTypes.Point:
         raise GeoError("Prepare single service points in the same CRS as the polygons")
+    from .service_duplicates import detect
+    omitted, pending, audit = detect(points, context, check, options)
     index = QgsSpatialIndex(flags=QgsSpatialIndex.FlagStoreFeatureGeometries)
     counts, review = {}, set()
     for area in areas.getFeatures():
@@ -43,12 +45,16 @@ def assign(areas, points, check):
     stats = dict(assigned=0, outside=0, ambiguous=0)
     for point in points.getFeatures():
         check()
+        if point.id() in omitted:
+            continue
         geom = point.geometry()
         hits = []
         for fid in index.intersects(geom.boundingBox()):
             check()
             if index.geometry(fid).intersects(geom):
                 hits.append(fid)
+        if point.id() in pending:
+            review.update(hits)
         if not hits:
             stats["outside"] += 1
         elif len(hits) == 1 and index.geometry(hits[0]).contains(geom):
@@ -57,7 +63,7 @@ def assign(areas, points, check):
         else:
             stats["ambiguous"] += 1
             review.update(hits)
-    return counts, review, stats
+    return counts, review, stats, audit
 
 
 def quantity(value, integer=False):
@@ -84,7 +90,7 @@ def validate_quantity_field(layer, name):
         raise GeoError(f"{name}: choose a quantity, not an identifier / اختر حقل قيم وليس كودًا أو معرّفًا")
 
 
-def calculate(areas, population, count, points, threshold, transform, check, grid=None, coverage=False):
+def calculate(areas, population, count, points, threshold, transform, check, grid=None, coverage=False, matching=None):
     if int(areas.geometryType()) != 2 or not math.isfinite(threshold) or threshold <= 0:
         raise GeoError("Choose polygons and a positive threshold / اختر مضلعات وحدًا موجبًا")
     for name in filter(None, (population, count)):
@@ -102,7 +108,8 @@ def calculate(areas, population, count, points, threshold, transform, check, gri
     if not measure.setEllipsoid("WGS84"):
         raise GeoError("WGS84 unavailable")
     result = areas.materialize(QgsFeatureRequest())
-    counts, review, assignment = ({}, set(), None) if not points else assign(result, points, check)
+    counts, review, assignment, audit = ({}, set(), None, None) if not points else assign(
+        result, points, check, transform, matching or {})
     totals = dict(low=0, adequate=0, unknown=0, review=0)
     partial_count = 0
     with edit(result):
@@ -153,10 +160,10 @@ def calculate(areas, population, count, points, threshold, transform, check, gri
                 if not result.changeAttributeValue(f.id(), result.fields().indexOf(name),
                                                    NULL if value is None else value):
                     raise GeoError("Cannot write " + name)
-    return result, totals, assignment, partial_count
+    return result, totals, assignment, partial_count, audit
 
 
-def export(areas, population, count, points, threshold, metric, dest, transform, check, worldpop=None):
+def export(areas, population, count, points, threshold, metric, dest, transform, check, worldpop=None, matching=None):
     if bool(population) == bool(worldpop):
         raise GeoError("Choose a population field OR WorldPop / اختر حقل السكان أو ملف WorldPop فقط")
     if metric == "wp_fraction" and not worldpop:
@@ -180,8 +187,8 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
     if not coverage and (read(areas.parent / "metadata.json").get("clip_status_field") != PARTIAL_FIELD
             or layers[0].fields().indexOf(PARTIAL_FIELD) < 0):
         raise GeoError("Rebuild 4B polygons from original data to verify clipping / أعد تجهيز المضلعات من المصدر الأصلي للتحقق من القص")
-    result, totals, assignment, partial_count = calculate(layers[0], population, count,
-        layers[1] if points else None, threshold, transform, check, grid, coverage)
+    result, totals, assignment, partial_count, audit = calculate(layers[0], population, count,
+        layers[1] if points else None, threshold, transform, check, grid, coverage, matching)
     del layers
     report = dict(schema="population-services/1", regions=reports[0]["regions"],
                   input_hashes=[r["sha256"] for r in reports], population=population or "wp_total",
@@ -189,6 +196,13 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
                   coverage=totals, assignment=assignment, ellipsoid="WGS84",
                   metric=metric, unit=UNITS[METRICS.index(metric)], **manifest(reports))
     report["partial_polygons"] = partial_count
+    if audit is not None:
+        report["duplicates"] = {k: v for k, v in audit.items()
+                                if k not in ("examples", "review_fids", "excluded_fids")}
+        if audit["counted_once"]:
+            report["warnings"].append("Repeated records counted once / حُسبت السجلات المتطابقة مرة واحدة")
+        if audit["review_pairs"]:
+            report["warnings"].append("Possible duplicates: inspect duplicates.json / راجع التكرارات المحتملة")
     if grid:
         report["worldpop"] = grid.info
         report["warnings"].append("Estimated uniform distribution within each cell / توزيع تقديري داخل الخلية")
@@ -242,6 +256,11 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
                 raise GeoError("Input changed during analysis")
         report["hashes"] = {name: filehash(stage / name, check)
                             for name in ("data.gpkg", "style.qml", "preview.png")}
+        if audit is not None:
+            audit["point_sha256"] = reports[1]["sha256"]
+            review_path = stage / "duplicates.json"
+            review_path.write_text(json.dumps(audit, ensure_ascii=False, allow_nan=False, indent=2), encoding="utf8")
+            report["hashes"][review_path.name] = filehash(review_path, check)
         (stage / "map.json").write_text(json.dumps(report, ensure_ascii=False, allow_nan=False,
                                                     indent=2), encoding="utf8")
     return report
@@ -275,6 +294,14 @@ class PopulationServices(QgsProcessingAlgorithm):
         self.addParameter(QgsProcessingParameterFile("WORLDPOP", label("4B WorldPop data.tif instead of population field", "ملف WorldPop من 4B بدل حقل السكان"), optional=True))
         self.addParameter(QgsProcessingParameterString("COUNT", label("Service count field", "حقل عدد الخدمات"), optional=True))
         self.addParameter(QgsProcessingParameterFile("POINTS", label("4B service points", "نقاط الخدمات 4B"), optional=True))
+        for key, en, ar in (
+                ("ID", "Trusted service ID (one namespace)", "معرّف الخدمة الموثوق من مصدر واحد"),
+                ("NAME", "Service name field", "حقل اسم الخدمة"),
+                ("CATEGORY", "Service type field", "حقل نوع الخدمة")):
+            self.addParameter(QgsProcessingParameterString("MATCH_" + key, label(en, ar), optional=True))
+        self.addParameter(QgsProcessingParameterNumber("MATCH_RADIUS",
+            label("Duplicate review radius (m)", "نطاق مراجعة التكرار بالمتر"),
+            type=QgsProcessingParameterNumber.Double, defaultValue=25, minValue=0.01, maxValue=1000))
         self.addParameter(QgsProcessingParameterNumber("THRESHOLD", label("Minimum services per 10,000", "الحد الأدنى لكل ١٠ آلاف"),
                           type=QgsProcessingParameterNumber.Double, optional=True, minValue=0))
         self.addParameter(QgsProcessingParameterEnum("METRIC", label("Map indicator", "مؤشر الخريطة"),
@@ -301,7 +328,11 @@ class PopulationServices(QgsProcessingAlgorithm):
                             1 if standalone else self.parameterAsDouble(parameters, "THRESHOLD", context),
                             METRICS[index],
                             dest, context.transformContext(), lambda: check_cancelled(feedback),
-                            Path(raster) if raster else None)
+                            Path(raster) if raster else None,
+                            dict(id=self.parameterAsString(parameters, "MATCH_ID", context),
+                                 name=self.parameterAsString(parameters, "MATCH_NAME", context),
+                                 category=self.parameterAsString(parameters, "MATCH_CATEGORY", context),
+                                 radius_m=self.parameterAsDouble(parameters, "MATCH_RADIUS", context)))
         except (ValueError, KeyError, TypeError, IndexError, OSError, RuntimeError, ArithmeticError) as exc:
             # Release Python exception frames holding QGIS objects before crossing SIP.
             message = str(exc)

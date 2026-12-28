@@ -113,3 +113,23 @@ This ratio measures the share of the polygon in native grid coordinates
 with usable cells, not the fraction of the population observed.
 اختر نسبة تغطية بيانات السكان لمعاينة صلاحية البيانات. النسبة تخص مساحة
 المنطقة في إحداثيات الشبكة وليست نسبة السكان.
+
+## 4C.4-C · Review duplicate service points / مراجعة تكرار الخدمات
+
+For POINTS, choose MATCH_ID only for a stable identifier within one source
+namespace. By default only typed OSM references in osm_ref qualify. A matching
+ID, position and attributes (excluding technical row keys) allow one count.
+MATCH_NAME and MATCH_CATEGORY override name and category. MATCH_RADIUS defaults
+to 25 metres. Nearby candidates and conflicting IDs require review. These
+checks cannot infer every real institution or audit aggregated COUNT inputs.
+
+Inspect duplicates.json beside map.json. counted_once counts excluded copies.
+All excluded and review row IDs refer to the original point layer. Examples
+are limited to 5,000. Affected zones keep population density but service
+counts, rates and low coverage flags are NULL. Review the source, prepare a
+corrected copy and rerun. The original file stays unchanged.
+
+اختار حقل معرّف ثابت وفريد من مصدر واحد. النسخ المتطابقة بنفس المعرّف
+والموقع والصفات تتحسب مرة واحدة. راجع السجلات المشتبه فيها في
+duplicates.json وصحح نسخة من المصدر وأعد التشغيل. القيم الفارغة في
+المناطق المتأثرة لا تعني انعدام الخدمات. الفحص يخص النقاط فقط.

@@ -143,6 +143,8 @@ def verify(tmp):
         raise AssertionError("Expected late cancellation")
     assert original == [p.read_bytes() for p in (areas, points)]
     del features, a
+    from duplicates import verify_duplicates
+    verify_duplicates(tmp, build, run)
     from worldpop_test import verify_grid
     verify_grid(tmp)
     import sys

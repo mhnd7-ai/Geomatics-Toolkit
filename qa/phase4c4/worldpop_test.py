@@ -136,6 +136,8 @@ def world(tmp):
             info, features = density(base, tmp/(code+"-map"))
             expected = geom(row).area() * 10/(dx*dy)
             assert math.isclose(features[0]["wp_total"], expected, rel_tol=1e-7), code
+            from duplicates import international
+            international(tmp, code, row, cache, opts, base)
         print("4C.4-B real boundaries, synthetic grid", level, sorted(chosen), flush=True)
 
     successes = []
