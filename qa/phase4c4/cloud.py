@@ -142,8 +142,11 @@ def native54(base, tmp):
     from survey_tools.geo_store import filehash
     digest = filehash(base/"coverage/data.gpkg",lambda:None)
     for code,x,y in [("EG",29.9,31.18),("LU",6.12,49.6),("SG",103.83,1.3)]:
-        preview = QgsRasterLayer(str(folder/(code+".tif")),code,"gdal")
+        preview_path = tmp/(code+"-preview.tif")
+        preview_path.write_bytes((folder/(code+".tif")).read_bytes())
+        preview = QgsRasterLayer(str(preview_path),code,"gdal")
         assert preview.isValid() and preview.crs().authid() == "EPSG:4326"
+        del preview
         data = np.load(folder/(code+".npy"),allow_pickle=False)
         ee = client()
         ee.data.computePixels.return_value = data
@@ -165,3 +168,28 @@ def native54(base, tmp):
             else:
                 raise AssertionError("Shifted GHSL accepted")
         print("F5.4 real pixels and preview replay",code,flush=True)
+    # Exercise tile seams, the short final row/column and a real zero.
+    def pixels(request):
+        grid = request["grid"]
+        affine = grid["affineTransform"]
+        x0 = (affine["translateX"]+18041000)/100
+        y0 = (9000000-affine["translateY"])/100
+        shape = grid["dimensions"]["height"],grid["dimensions"]["width"]
+        m = np.empty(shape,dtype=[("x","f8"),("y","f8"),("population_count","f4")])
+        m["x"] = x0+np.arange(shape[1])+.5
+        m["y"] = y0+np.arange(shape[0])[:,None]+.5
+        m["population_count"] = (m["x"]+m["y"]) % 71
+        return m
+
+    ee = client()
+    ee.data.computePixels.side_effect = pixels
+    out = tmp/"native-seams"
+    with patch.object(cloud,"sdk",return_value=ee), patch.object(
+            earth_engine,"area_bounds",return_value=((29,30,30,31),{"sha256":digest})):
+        report = run(base,out,4)
+    assert ee.data.computePixels.call_count >= 4
+    ds = gdal.Open(str(out/report["file"]))
+    values = ds.ReadAsArray()
+    assert report["valid"] == values.size and values.min() == 0
+    assert np.all(np.diff(values,axis=0)%71 == 1) and np.all(np.diff(values,axis=1)%71 == 1)
+    print("F5.4 native tile seams passed",flush=True)
