@@ -2,7 +2,8 @@
 from qgis.core import QgsVectorLayer, QgsFeatureRequest, edit
 
 from .geo_import import save
-from .geo_store import MB, filehash, transfer
+from .geo_store import MB, filehash
+from .census_recovery import verified
 from .source_algorithm import joined
 
 BOUNDARIES = {
@@ -36,6 +37,21 @@ BOUNDARIES = {
 }
 
 
+BOUNDARIES["GB-NIR",2,2021] = BOUNDARIES["GBR",2,2021]
+BOUNDARIES["GB-SCT",2,2022] = (
+    "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/"
+    "Local_Authority_Districts_December_2022_UK_BGC_V2/FeatureServer/0/query?"
+    "where=LAD22CD%20LIKE%20%27S%25%27&outFields=LAD22CD%2CLAD22NM&outSR=4326&f=geojson",
+    "329d26643e630fd6ea9c8312c134e68e492d5a11a96ada9fdccd94aa82c6b2ff",None,"LAD22CD")
+BOUNDARIES["IRL",1,2022] = (
+    "https://services-eu1.arcgis.com/BuS9rtTsYEV5C0xh/arcgis/rest/services/"
+    "ICWGPII2022_GPIIA05_CO/FeatureServer/0/query?where=1%3D1&outFields=County%2CYear&outSR=4326&f=geojson",
+    "015b41bc0befd4de40c9bdbde3ee53d234da74ef69497b07c6983d248d5b56ef",None,"County")
+IE_CODES = {"Co. "+name:f"{i:02}" for i,name in enumerate((
+    "Carlow Dublin Kildare Kilkenny Laois Longford Louth Meath Offaly Westmeath Wexford Wicklow "
+    "Clare Cork Kerry Limerick Tipperary Waterford Galway Leitrim Mayo Roscommon Sligo Cavan Donegal Monaghan"
+).split(),1)}
+
 EG_CODES = dict(zip(
     "EG01 EG02 EG03 EG04 EG11 EG12 EG13 EG14 EG15 EG16 EG17 EG18 EG19 EG21 EG22 EG23 EG24 EG25 EG26 EG27 EG28 EG29 EG31 EG32 EG33 EG34 EG35".split(),
     ("EG-"+code for code in "C ALX PTS SUZ DT DK SHR KB KFS GH MNF BH IS GZ BNS FYM MN AST SHG KN ASN LX BA WAD MT SIN JS".split())))
@@ -46,6 +62,7 @@ def attach(stage,scope,values,local,context,check):
         raise ValueError("No verified same-year boundaries for this edition")
     url,digest,member,key = BOUNDARIES[scope]
     path = stage/("boundaries.zip" if member else "boundaries.geojson")
+    retrieval = dict(mode="local")
     if local:
         if filehash(local,check)!=digest:
             raise ValueError("Wrong boundary edition")
@@ -54,7 +71,7 @@ def attach(stage,scope,values,local,context,check):
                 check()
                 out.write(data)
     else:
-        transfer(url,path,check,lambda *_:check(),limit=96*MB,read=90)
+        retrieval = verified(url,path,digest,check,96*MB)
     if filehash(path,check)!=digest:
         raise ValueError("Boundary checksum mismatch")
     uri = "/vsizip/"+path.resolve().as_posix()+"/"+member if member else str(path)
@@ -64,6 +81,12 @@ def attach(stage,scope,values,local,context,check):
     if scope[0]=="EGY" and layer.fields().indexOf("validOn")<0:
         raise ValueError("Missing validity date")
     repairs = {}
+    if scope[0]=="GB-NIR":
+        layer = layer.materialize(QgsFeatureRequest().setFilterExpression("left(LAD21CD,1)='N'"))
+    if scope[0]=="IRL":
+        if any(str(f["Year"])!="2022" for f in layer.getFeatures()):
+            raise ValueError("Incorrect Irish county vintage")
+        values = {name:values[code] for name,code in IE_CODES.items()}
     if scope[0]=="GBR":
         layer = layer.materialize(QgsFeatureRequest().setFilterExpression("left(LAD21CD,1) IN ('E','W')"))
     if scope==("USA",1,2020):
@@ -98,6 +121,6 @@ def attach(stage,scope,values,local,context,check):
     stats = save(result,stage,{},meta,context,check)
     if stats["written"]!=len(values) or stats["invalid"] or stats["empty"]:
         raise ValueError("Incomplete boundary export")
-    return dict(url=url,sha256=digest,key=key,year=scope[2],offline=bool(local),
+    return dict(url=url,retrieval=retrieval,sha256=digest,key=key,year=scope[2],offline=bool(local),
                 raw=path.name,repairs=repairs,third_party_mirror=scope[0]=="EGY",
                 matched=len(values),output_sha256=meta["sha256"])

@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 from pathlib import Path
 from urllib.parse import quote
 
+from .census_global import CALENDAR, NOMIS, NRS, COUNTRIES, catalogue_year
 from .geo_store import filehash, transfer, MB
 
 IRELAND = "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/F1001/JSON-stat/2.0/en"
@@ -14,6 +15,8 @@ CATALOGS = {
     "BRA":"https://servicodados.ibge.gov.br/api/v3/agregados/4714/periodos",
     "EGY":"https://www.capmas.gov.eg:8080/api/Publication/Search?keyWord="+quote("تعداد السكان")+"&PageSize=50&CurrentPage=1",
     "IRL":IRELAND,
+    "GBR":NOMIS, "GB-NIR":CALENDAR, "GB-SCT":NRS, "MEX":CALENDAR,
+    **{iso:CALENDAR for iso in COUNTRIES},
 }
 
 
@@ -62,6 +65,16 @@ def discover(scope,editions,stage,check):
     with TemporaryDirectory(dir=stage) as folder:
         path = Path(folder)/"catalog.json"
         transfer(url,path,check,lambda *_:check(),limit=16*MB)
+        if url in (CALENDAR,NOMIS,NRS):
+            observed = catalogue_year(iso,path)
+            status = "edition found"
+            if observed>year:
+                status = "newer signal requires review"
+            elif observed<year:
+                status = "calendar behind edition"
+            return scope,dict(requested=year,latest=year if observed==year else None,catalog=url,observed=observed,
+                              status=status,
+                              sha256=filehash(path,check))
         data = json.loads(path.read_bytes())
         if iso=="USA":
             latest = max(int(r["c_vintage"]) for r in data["dataset"] if r.get("c_dataset")==["dec","pl"])

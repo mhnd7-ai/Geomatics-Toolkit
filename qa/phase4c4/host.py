@@ -223,6 +223,8 @@ def verify(tmp):
         national(tmp)
         from selection6 import expanded
         expanded(tmp)
+        from selection6 import extended
+        extended(tmp)
     registry.removeProvider(provider)
     print("4C.4 passed: five metrics, rates, NULL, zeros, thresholds, spatial assignment and protections")
 

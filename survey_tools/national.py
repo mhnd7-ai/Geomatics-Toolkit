@@ -15,6 +15,9 @@ from .geo_store import MB, filehash, transfer
 from .pages import collection
 from .service_workflow import check_cancelled, label
 from .source_algorithm import ITER, INEGI
+from .census_global import EXTRA, COUNTRIES, extract
+from .census_recovery import verified
+from .geo_store import GeoError
 from .census_refresh import IRELAND, irish, us2020, discover
 
 BR = "https://apisidra.ibge.gov.br/values/t/4714/n3/all/v/93/p/2022"
@@ -35,9 +38,14 @@ EDITIONS = {
 }
 
 
+EDITIONS.update(EXTRA)
+
+
 def counts(path, scope, check):
     if scope not in EDITIONS or filehash(path,check) != EDITIONS[scope][2]:
         raise ValueError("Unrecognized national census edition or checksum")
+    if scope in EXTRA:
+        return extract(path,scope)
     if scope==("USA",1,2020):
         return us2020(path)
     if scope[0]=="IRL":
@@ -134,8 +142,8 @@ class National(QgsProcessingAlgorithm):
             options=[f"{spec[0]} {year} ADM{level}" for (_,level,year),spec in EDITIONS.items()]))
         self.addParameter(QgsProcessingParameterFile("LOCAL",label("Original file (offline)","ملف أصلي محلي"),optional=True))
         self.addParameter(QgsProcessingParameterBoolean("LATEST",label(
-            "Refresh from census catalogue (US, Brazil, Egypt, Ireland)",
-            "تحديث من فهرس التعداد (أمريكا والبرازيل ومصر وأيرلندا)"),defaultValue=False))
+            "Check census catalogue and refresh supported editions",
+            "فحص فهرس التعداد وتحديث الإصدارات المدعومة"),defaultValue=False))
         self.addParameter(QgsProcessingParameterBoolean("MIRROR",label(
             "Allow third-party mirror of Egypt 2017 polygons",
             "السماح بنسخة حدود مصر 2017 المستضافة عند طرف ثالث"),defaultValue=False))
@@ -172,8 +180,15 @@ class National(QgsProcessingAlgorithm):
         try:
             with collection(dest,check) as stage:
                 discovery = None
+                retrieval = None
+                dynamic = False
                 if latest:
-                    scope,discovery = discover(scope,EDITIONS,stage,check)
+                    try:
+                        scope,discovery = discover(scope,EDITIONS,stage,check)
+                        dynamic = scope[0]=="IRL"
+                    except (GeoError,json.JSONDecodeError,KeyError,TypeError,IndexError):
+                        discovery = dict(status="unavailable",requested=scope[2],latest=None)
+                        feedback.pushWarning("Catalogue unavailable or malformed. Using the selected fixed edition.")
                     if scope[0]!="IRL":
                         publisher,url,digest,name = EDITIONS[scope]
                 raw = stage/name
@@ -187,9 +202,9 @@ class National(QgsProcessingAlgorithm):
                     raw.write_bytes("".join(f"EG-{k},{v}\n" for k,v in CAPMAS.items()).encode("ascii"))
                     feedback.pushWarning(label("Bundled CAPMAS counts. The PDF is a separate reference.",
                                                "الأرقام محفوظة محليًا وملف المرجع منفصل"))
-                elif not (latest and scope[0]=="IRL"):
-                    transfer(url,raw,check,lambda *_:check(),limit=4*MB)
-                if scope[0]=="IRL" and latest:
+                elif not dynamic:
+                    retrieval = verified(url,raw,digest,check,4*MB)
+                if dynamic:
                     digest = filehash(raw,check)
                     values = irish(json.loads(raw.read_bytes()),scope[2])[1]
                 else:
@@ -201,6 +216,18 @@ class National(QgsProcessingAlgorithm):
                         writer.writerow([code,scope[2],value,"","",""])
                 report = dict(scope=scope,publisher=publisher,url=url,sha256=digest,raw=name,
                               offline=bool(local) or scope[0]=="EGY",regions=len(values),csv_sha256=filehash(stage/"counts.csv",check))
+                if retrieval:
+                    report["retrieval"] = retrieval
+                if scope[0]=="GB-SCT":
+                    report["rounded_to"] = 100
+                    feedback.pushWarning("NRS first results rounded to the nearest 100.")
+                if scope[0] in COUNTRIES:
+                    report["coverage"] = "national census total only, UN DYB 2025 Table 3"
+                    feedback.pushWarning(f"UN yearbook census reference year {scope[2]}. Later results may exist.")
+                if discovery and discovery.get("status")=="calendar behind edition":
+                    feedback.pushWarning("Calendar predates verified census. Retained the selected edition.")
+                if discovery and discovery.get("status")=="newer signal requires review":
+                    feedback.pushWarning("Newer calendar entry needs coverage review. Exported the dated archive only.")
                 if discovery:
                     report["discovery"] = discovery
                 if scope[0]=="EGY":
@@ -216,6 +243,9 @@ class National(QgsProcessingAlgorithm):
                     if scope[0]=="EGY":
                         feedback.pushWarning(label("Third-party mirror of 2017 boundaries. See repair log.",
                                                    "نسخة خارجية لحدود 2017. راجع سجل إصلاح الأشكال."))
+                for source in (report,report.get("boundaries",{})):
+                    if source.get("retrieval",{}).get("mode")=="verified-cache":
+                        feedback.pushWarning("Live source unavailable or changed. Recovered verified fixed copy.")
                 (stage/"source.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
         except (ValueError,OSError,KeyError,TypeError,IndexError,csv.Error,zipfile.BadZipFile) as exc:
             raise QgsProcessingException(str(exc)) from exc

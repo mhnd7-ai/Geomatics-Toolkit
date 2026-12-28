@@ -123,18 +123,18 @@ the independent live PDF request and boundaries describes the vector source.
 - Ireland. [CSO F1001](https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/F1001/JSON-stat/2.0/en)
   includes historical census years and 26 counties. LATEST follows a new
   year only under the expected schema with consistent sex and national totals.
-  Counts only. Fixed replay and F6 national files require a reviewed digest.
+  F7.3 supports the 2022 county join. Fixed replay and F6 national files require a reviewed digest.
   Use counts.csv as a reviewed table for a newer snapshot.
 
 Discovery is series-specific. For the US, Brazil and Egypt new unreviewed
-editions halt publication. ONS and INEGI support fixed editions only.
+editions halt publication. F7.3 adds release checks for ONS and Mexico.
 A changed archive digest requires review. Network availability affects world tests.
 
 ### Additional joins
 
 - [ONS TS001](https://www.nomisweb.co.uk/output/census/2021/census2021-ts001.zip)
   matches 331 lower-tier local authorities from [ONS December 2021 UK BGC](https://www.arcgis.com/home/item.html?id=7ceb69f99a024752b97ddac6b0323ab0).
-  Only England and Wales are in scope. Filter on E and W codes before the join.
+  This edition covers England and Wales. Filter on E and W codes before the join.
 - For Egypt enable MIRROR explicitly to accept the [third-party ArcGIS copy](https://www.arcgis.com/home/item.html?id=709b155ae9c642a4b8b18c56ccc4d7f1)
   of egy_admbnda_adm1_capmas_20170421. Its 27 codes match the
   [HDX ADM1 table](https://data.humdata.org/dataset/cod-ps-egy).
@@ -143,3 +143,45 @@ A changed archive digest requires review. Network availability affects world tes
   Map EG01 to EG-C, EG02 to EG-ALX and so on via EG_CODES. Retain original
   PCODEs. For Damietta only, a self-intersection may be repaired with
   makeValid under 1e-10 relative planar area tolerance. See boundaries.repairs.
+
+## F7.3 · Discovery and recovery
+
+Run **Retrieve official census counts**, choose an edition and a new folder.
+Enable LATEST for publisher checks and BOUNDARIES for supported regional
+layers. No scheduled jobs run. Do not merge UK vintages into a single-year
+total. In particular the Scottish first results are rounded to hundreds.
+
+| Edition | Census source | Boundary scope |
+|---|---|---|
+| Ireland 2022 | CSO F1001 | [CSO county geography](https://services-eu1.arcgis.com/BuS9rtTsYEV5C0xh/arcgis/rest/services/ICWGPII2022_GPIIA05_CO/FeatureServer/0), 26 exact county names mapped to F1001 codes. No income data requested |
+| Scotland 2022 | [NRS first results, Table 1](https://www.scotlandscensus.gov.uk/documents/scotlands-census-2022-rounded-population-estimates-data/) | [ONS Dec 2022 BGC](https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_December_2022_UK_BGC_V2/FeatureServer/0), 32 councils |
+| Northern Ireland 2021 | [NISRA MS-A01 LGD](https://www.nisra.gov.uk/system/files/statistics/census-2021-ms-a01.xlsx) | 11 N codes from the ONS 2021 UK layer |
+
+The two new UK scopes use GB-SCT and GB-NIR inside the retrieval tool.
+Use the joined GeoPackages directly. F6 ISO3 catalogues cannot distinguish
+these subdivision keys.
+
+[UN Demographic Yearbook 2025 Table 3](https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2025/table03.xls)
+supplies the national both-sex census column only. DJ and DF refer to
+de jure and de facto populations. Consult the table footnotes before comparing.
+These are international snapshots without subnational geometry or direct
+agency connectors. Years are Saudi Arabia 2022, UAE 2005, Jordan 2015,
+Morocco 2024, India 2011, China 2020, Japan 2020, Australia 2021,
+Canada 2021, Germany 2022 and France 2021. They may lag current releases.
+
+Discovery checks the Nomis TS001 catalogue for England and Wales, NRS
+publication index for Scotland, and [UN census calendar](https://unstats.un.org/unsd/demographic-social/census/censusdates/)
+for Northern Ireland, Mexico and the 11 country snapshots. Parenthesized
+plans are excluded. These are signals only. If dates disagree, discovery.latest
+is null, observed records the signal, and the dated edition is retained with a
+warning. No automatic adoption of an unverified release or geographic scope.
+
+Fixed census and boundary files are cached by expected SHA-256 under
+the QGIS application data folder survey-tools/atlas-v1/census. After a
+transport or digest failure the tool rechecks a cached copy and reports
+verified-cache and the failure reason in source.json. A failed catalogue
+request can fall back to the selected fixed year with latest set to null.
+A missing or corrupt backup stops the export. No fallback reuses a different
+year. Downloaded files are limited in size. Delete the census cache folder
+when offline copies are no longer needed. This recovery covers census
+retrieval, not arbitrary site failures or schema changes.

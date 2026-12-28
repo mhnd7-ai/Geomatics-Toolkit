@@ -176,3 +176,49 @@ def expanded(tmp):
     else:
         raise AssertionError("Invalid county subtotal accepted")
     print("F7.2 synthetic future edition and inconsistency checks passed",flush=True)
+
+
+def extended(tmp):
+    from survey_tools.national import EDITIONS
+    from survey_tools.census_boundaries import IE_CODES
+    from survey_tools.census_global import COUNTRIES
+    from survey_tools.population_accuracy import read_counts
+    from checks import check
+    algo = "surveytools:national_census"
+    for i in (6,7,8,3,2,9):
+        scope = list(EDITIONS)[i]
+        iso,_,year = scope
+        paired = i in (6,7,8)
+        dest = tmp/("f73-"+iso)
+        params = dict(EDITION=i,LATEST=True,BOUNDARIES=paired,OUTPUT=str(dest))
+        result = processing.run(algo,params)
+        report = json.loads(Path(result["JSON"]).read_text())
+        assert report["discovery"]["latest"]==year
+        if paired:
+            layer = QgsVectorLayer(result["GPKG"],iso,"ogr")
+            key = report["boundaries"]["key"]
+            rows = read_counts(Path(result["CSV"]),check)[0][str(year)]
+            observed = {str(f[key]):f["f6_people"] for f in layer.getFeatures()}
+            assert len(observed)==[26,32,11][i-6]
+            assert all(v==rows[IE_CODES.get(k,k)]["official"] for k,v in observed.items())
+            del layer
+            replay = processing.run(algo,dict(params,LATEST=False,LOCAL=result["RAW"],
+                LOCAL_ZIP=str(dest/report["boundaries"]["raw"]),OUTPUT=str(tmp/("local73-"+iso))))
+            assert Path(replay["CSV"]).read_bytes()==Path(result["CSV"]).read_bytes()
+        print("F7.3",iso,year,report["regions"],report.get("boundaries",{}).get("retrieval"),flush=True)
+    for i,iso in enumerate(COUNTRIES,9):
+        year = COUNTRIES[iso][1]
+        out = processing.run(algo,dict(EDITION=i,LOCAL=result["RAW"],OUTPUT=str(tmp/("un-"+iso))))
+        rows = read_counts(Path(out["CSV"]),check)[0][str(year)]
+        assert list(rows)==[iso] and rows[iso]["official"]>0
+        print("F7.3 UN",iso,year,int(rows[iso]["official"]),flush=True)
+    from unittest.mock import patch
+    from survey_tools.geo_store import NetworkError
+    with patch("survey_tools.census_recovery.transfer",side_effect=NetworkError("simulated outage")), \
+            patch("survey_tools.census_refresh.transfer",side_effect=NetworkError("simulated outage")):
+        recovered = processing.run(algo,dict(EDITION=7,LATEST=True,BOUNDARIES=True,OUTPUT=str(tmp/"recovered")))
+        report = json.loads(Path(recovered["JSON"]).read_text())
+        assert report["discovery"]["latest"] is None
+        assert report["retrieval"]["mode"]==report["boundaries"]["retrieval"]["mode"]=="verified-cache"
+        assert Path(recovered["CSV"]).read_bytes()==(tmp/"f73-GB-SCT/counts.csv").read_bytes()
+        print("F7.3 outage recovery passed",flush=True)
