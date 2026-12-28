@@ -32,6 +32,9 @@ class PopulationAccuracy(QgsProcessingAlgorithm):
 
     def initAlgorithm(self, config=None):
         self.addParameter(QgsProcessingParameterFile("TABLE", label("Population CSV", "جدول السكان")))
+        self.addParameter(QgsProcessingParameterFile("BASELINE", label(
+            "Previous boundaries CSV with same census codes and totals",
+            "جدول الحدود السابقة بنفس أكواد وأعداد التعداد"), optional=True))
         self.addParameter(QgsProcessingParameterFolderDestination("OUTPUT", label("New folder", "مجلد جديد")))
         self.addOutput(QgsProcessingOutputFile("JSON", "JSON"))
 
@@ -44,7 +47,10 @@ class PopulationAccuracy(QgsProcessingAlgorithm):
 
         try:
             digest = filehash(path, check)
-            results = compare(path, check)
+            old = self.parameterAsFile(parameters,"BASELINE",context)
+            baseline = Path(old) if old else None
+            old_digest = filehash(baseline,check) if baseline else None
+            results = compare(path, check, baseline)
             if any(group.get("partial_sources") for group in results.values()):
                 feedback.pushWarning(label(
                     "Masked cells may contain positive counts. Zero-fill results are hypothetical.",
@@ -54,6 +60,10 @@ class PopulationAccuracy(QgsProcessingAlgorithm):
                     raise ValueError("Table changed")
                 data = dict(input_sha256=digest, years=results, units="people unless marked pct",
                             warning="Boundary, epoch definition and reference independence require external verification")
+                if baseline:
+                    if filehash(baseline,check) != old_digest:
+                        raise ValueError("Baseline changed")
+                    data["baseline_sha256"] = old_digest
                 (stage/"accuracy.json").write_text(json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2), encoding="utf-8")
         except (ValueError, csv.Error, OSError) as exc:
             raise QgsProcessingException(str(exc)) from exc

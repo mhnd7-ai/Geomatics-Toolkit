@@ -57,3 +57,19 @@ class Accuracy(unittest.TestCase):
             result = compare(path, lambda:None)["2020"]
             self.assertEqual(result["complete_counts"], {"A":{"ghsl":0}, "B":{}})
             self.assertEqual(result["against_official"]["ghsl"]["n"],1)
+
+    def test_boundary_intersection_and_identity(self):
+        with TemporaryDirectory() as folder:
+            old, new = [Path(folder)/n for n in ("old.csv","new.csv")]
+            header = "code,year,official,worldpop,ghsl,gpw\n"
+            new.write_text(header+"01,2020,100,99,90,103\n02,2020,10,8,8,10")
+            for bad in ("1,2020,100", "01,2015,100", "01,2020,101", "01,2020,"):
+                old.write_text(header+bad+",120,80,90\n02,2020,10,,11,10")
+                with self.assertRaises(ValueError):
+                    compare(new,lambda:None,old)
+            old.write_text(header+"02,2020,10,,11,10\n01,2020,100,120,80,90")
+            review = compare(new,lambda:None,old)["2020"]["boundary_review"]
+            self.assertEqual(review["common_codes"],["01"])
+            self.assertEqual(review["by_source"]["ghsl"]["codes"],["01","02"])
+            scores = review["common_sample"]["worldpop"]
+            self.assertEqual((scores["before"]["mae"],scores["after"]["mae"]),(20,1))

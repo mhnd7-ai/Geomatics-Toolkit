@@ -91,6 +91,8 @@ def international(tmp, base, code, polygon):
         scores54 = json.loads(Path(r54["JSON"]).read_text())["years"]["2020"]["common_sample"]
         assert all(s["n"] == 8 for s in scores54.values())
         print("F5.4 four-way passed",flush=True)
+        from official55 import verify55
+        verify55(tmp,boroughs.parents[1]/"phase4c4f55")
         real = Path(__file__).resolve().parents[2]/"docs/qa/phase4c4f5/matched2020.csv"
         run = processing.run("surveytools:population_accuracy", dict(TABLE=str(real), OUTPUT=str(tmp/"mex-real")))
         measured = json.loads(Path(run["JSON"]).read_text())["years"]["2020"]
@@ -140,6 +142,9 @@ def international(tmp, base, code, polygon):
             else:
                 assert score53["n"] == size and abs(score53["mape_pct"]-pct) < .00001
             print("F5.3 Earth Engine replay passed",group,size,flush=True)
+    audit55 = processing.run("surveytools:population_accuracy", dict(TABLE=str(table), BASELINE=str(table), OUTPUT=str(tmp/(code+"-audit55"))))
+    assert json.loads(Path(audit55["JSON"]).read_text())["years"]["2020"]["boundary_review"]["common_codes"] == [code]
+    print("F5.5 paired code passed",code,flush=True)
     print("F5.1 coverage passed",code,flush=True)
     print("F5 paired counts passed",code,flush=True)
     assert expected > 0

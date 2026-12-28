@@ -415,3 +415,14 @@ same four-way sample for each pair. masked_as_zero_scenario reports a
 separate hypothetical comparison on rows with all four observations.
 absolute_error_lower_bounds allows nonnegative additions to partial sums.
 These minima are not estimates or confidence intervals.
+
+### F5.5 · Review two boundary editions
+
+In Compare population counts by year, supply the census-aligned table as
+TABLE and the previous estimates as BASELINE. Use identical region codes,
+years, model editions and official counts. Check any splits or mergers
+before running. The tool verifies keys and counts, not legal equivalence.
+Read boundary_review.by_source for comparisons of each model using only
+complete cases on both editions. Use boundary_review.common_sample for
+comparisons requiring all three models on both editions.
+See the [Mexico City example](../qa/phase4c4f55/README.md).

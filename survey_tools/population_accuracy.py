@@ -42,7 +42,7 @@ def weights(row):
         yield valid / total
 
 
-def compare(path, check):
+def read_counts(path, check):
     groups, observed, fractions = {}, {}, {}
     with path.open(encoding="utf-8-sig", newline="") as stream:
         rows = csv.reader(stream, strict=True)
@@ -85,6 +85,35 @@ def compare(path, check):
             group[code] = values
     if not groups:
         raise ValueError("Empty table")
+    return groups, observed, fractions, header in (extended, weighted), header == weighted
+
+
+def paired_boundaries(before, after, check):
+    if before.keys() != after.keys():
+        raise ValueError("Boundary editions must contain identical region codes")
+    for code in after:
+        check()
+        if "official" not in after[code] or before[code].get("official") != after[code]["official"]:
+            raise ValueError("Both editions require the same official counts")
+    common = sorted(k for k in after if len(before[k]) == len(after[k]) == len(SOURCES))
+    def paired(keys, source):
+        def stats(rows):
+            return score([(rows[k]["official"], rows[k][source]) for k in keys])
+        return dict(before=stats(before), after=stats(after))
+    models = {}
+    for source in SOURCES[1:]:
+        keys = sorted(k for k in after if source in before[k] and source in after[k])
+        models[source] = dict(codes=keys, **paired(keys, source))
+    return dict(common_codes=common, by_source=models,
+                common_sample={s: paired(common,s) for s in SOURCES[1:]})
+
+
+def compare(path, check, baseline=None):
+    groups, observed, fractions, has_coverage, has_weights = read_counts(path, check)
+    if baseline:
+        previous = read_counts(baseline,check)[0]
+        if previous.keys() != groups.keys():
+            raise ValueError("Boundary editions require identical census years")
     output = {}
     for year, regions in groups.items():
         check()
@@ -103,11 +132,13 @@ def compare(path, check):
             model_pairs={b+"_minus_"+a: {k:x for k,x in score([(v[a],v[b]) for v in regions.values()
                          if a in v and b in v]).items() if k in ("n","bias","mae","rmse")}
                          for a,b in combinations(SOURCES[1:],2)})
-        if header == weighted:
+        if baseline:
+            output[year]["boundary_review"] = paired_boundaries(previous[year], regions, check)
+        if has_weights:
             output[year]["complete_counts"] = {
                 code: {s:v[s] for s in SOURCES[1:] if s in v} for code,v in regions.items()
             }
-        if header in (extended, weighted):
+        if has_coverage:
             output[year]["partial_sources"] = {
                 code: sorted(name for name, fraction in row.items() if fraction < 1)
                 for code, row in fractions[year].items() if any(f < 1 for f in row.values())

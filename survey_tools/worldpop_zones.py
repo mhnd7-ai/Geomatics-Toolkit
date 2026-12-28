@@ -38,7 +38,8 @@ class PopulationGrid:
         g = QgsGeometry(geometry)
         if self.transform and (int(g.transform(self.transform)) or self.transform.fallbackOperationOccurred()):
             raise GeoError("Cannot transform polygon to population grid")
-        if not g.isGeosValid() or g.isEmpty() or g.area() <= 0 or g.boundingBox().width() > 180:
+        if not g.isGeosValid() or g.isEmpty() or g.area() <= 0 or (g.boundingBox().width() > 180 and
+                not self.dataset.GetSpatialRef().IsProjected()):
             raise GeoError("Invalid polygon or dateline crossing / راجع حدود المنطقة")
         engine = QgsGeometry.createGeometryEngine(g.constGet())
         engine.prepareGeometry()
