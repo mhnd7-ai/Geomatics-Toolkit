@@ -55,6 +55,20 @@ def verify_duplicates(tmp, build, run):
         assert not (tmp/"invalid-field").exists()
     else:
         raise AssertionError("Internal FID accepted")
+    from time import perf_counter
+    dense = [site(.4, str(i + 1), "Clinic") for i in range(1000)]
+    start = perf_counter()
+    audit, rows = case("dense", dense + [dense[0]])
+    assert audit["counted_once"] == 1 and audit["retained"] == 1000
+    assert audit["review_pairs"] == 499500 and len(audit["review_fids"]) == 1000
+    assert audit["examples_truncated"] and len(audit["examples"]) == 5000
+    assert rows[0]["needs_review"] and QgsVariantUtils.isNull(rows[0]["svc_gap"])
+    print("4C.4-E2 dense 1000 plus copy, seconds", perf_counter()-start, flush=True)
+    mixed = [site(.4, "A", "Clinic"), site(.4, "B", "Clinic"), site(.4, "A", "Clinic")]
+    mixed[-1]["properties"]["extra"] = 1
+    audit, rows = case("mixed-identity", mixed + [site(1.4, "B", "West")])
+    assert audit["review_pairs"] == 4 and not audit["counted_once"]
+    assert len(audit["review_fids"]) == 4 and rows[1]["needs_review"]
     print("4C.4-C exact, untrusted, shared building, Arabic, order, distance, conflicts and NULL passed", flush=True)
 
 
@@ -82,3 +96,16 @@ def international(tmp, code, row, cache, opts, base):
         assert test[0]["svc_target"] == 1 + (index == 1), code
         assert test[0]["svc_gap"] == test[0]["low_cover"] == int(index == 1), code
     print("4C.4-E1 equality and both sides passed", code, flush=True)
+
+    dense = [site(p.x(), str(i+1), "Site", "clinic" if i % 2 else "school", p.y())
+             for i in range(120)]
+    path = tmp/(code+"-dense.geojson")
+    src = tmp/(code+"-dense")
+    path.write_text(json.dumps(dict(type="FeatureCollection", features=dense)))
+    prepare(cache, check, check, [row], dict(opts, source="local", input=str(path)), src)
+    info, test = density(base, tmp/(code+"-review"), POINTS=str(src/"features/data.gpkg"),
+                         METRIC=1, MATCH_ID="uid", MATCH_NAME="title", MATCH_CATEGORY="kind")
+    assert info["duplicates"]["review_pairs"] == 2 * math.comb(60, 2)
+    assert test[0]["needs_review"] and QgsVariantUtils.isNull(test[0]["service_count"])
+    assert test[0]["pop_km2"] > 0
+    print("4C.4-E2 clustered categories passed", code, flush=True)

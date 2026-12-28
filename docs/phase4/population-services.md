@@ -164,3 +164,23 @@ the rounding rule. This tolerance covers numerical noise only.
 لو تقدير السكان من WorldPop سبّب فرقًا عدديًا ضئيلًا عند حد الخدمة،
 بيتضبط الاحتياج قبل التقريب لأعلى. تقدير السكان الأصلي يفضل محفوظ.
 القاعدة لا تنطبق على حقل السكان المدخل مباشرة ولا تعالج نقص البيانات.
+
+### 4C.4-E2 · Dense service layers / تكدس نقاط الخدمات
+
+At identical coordinates, records sharing the same matching attributes
+reuse one spatial comparison. Each retained source row still contributes
+to review counts. Shared identifiers are checked separately, including
+distant conflicts. Review examples remain ordered and limited to 5,000.
+Distinct matching attributes, distinct nearby locations or many conflicting
+versions of one ID can still require quadratic work.
+
+Local Linux QGIS 3.40.6, single runs per packaged version, same synthetic
+layers, Processing including output, excluding data preparation. For 1,000
+coincident points with no matching fields the time went from 4.876 to 0.170 s
+with 499,500 review pairs. For 500 coincident points split between two
+categories it went from 1.696 to 0.202 s with 62,250 pairs. For 10,000
+dispersed points it went from 0.599 to 0.538 s. Process peak RSS across
+the sequence was 232,368 then 233,080 KiB. No measured memory reduction.
+
+تجميع المقارنات للنقاط المتطابقة لا يحذف السجلات المختلفة. يظل العدد
+الكامل للأزواج محل المراجعة محفوظاً حتى إذا اقتصر التقرير على عينة من الأمثلة.

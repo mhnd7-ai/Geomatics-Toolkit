@@ -45,7 +45,10 @@ def detect(layer, context, check, options):
     transform = conversion(layer.crs(), ref, context, {}) if layer.crs() != ref else None
     attrs = [i for i, name in enumerate(fields.names())
              if i not in layer.primaryKeyAttributes() and not re.fullmatch("atlas_fid_*", name, re.I)]
-    seen, cells, rows = {}, {}, {}
+    # The ID test is independent of spatial similarity. Group identical scoring
+    # inputs, but retain each FID and process shared IDs even outside the radius.
+    seen, cells, groups = {}, {}, {}
+    retained = 0
     omitted, pending = set(), set()
     examples = []
     pairs = 0
@@ -68,42 +71,81 @@ def detect(layer, context, check, options):
                 or automatic and not re.fullmatch(r"(node|way|relation)/[1-9][0-9]*", key)):
             key = ""
             row.pop("id", None)
-        same = seen.get(key, []) if key else []
-        signature = tuple((type(f[i]), str(f[i])) for i in attrs) if key else None
-        copy = next((other for other in same
-                     if rows[other][2] == xy and rows[other][3] == signature), None)
-        if copy is not None:
-            omitted.add(fid)
-            if len(examples) < 5000:
-                examples.append(dict(action="count_once", first=copy, second=fid,
-                                     reasons=["shared source ID, coordinates and attributes"]))
-            continue
+        if key:
+            signature = (xy, tuple((type(f[i]), str(f[i])) for i in attrs))
+            same = seen.setdefault(key, {})
+            copy = same.get(signature)
+            if copy is not None:
+                omitted.add(fid)
+                if len(examples) < 5000:
+                    examples.append(dict(action="count_once", first=copy[0], second=fid,
+                                         reasons=["shared source ID, coordinates and attributes"]))
+                continue
 
         cell = bucket(p, radius)
-        hits = set(same)
-        for delta in product((-1, 0, 1), repeat=3):
-            hits.update(cells.get(tuple(a+b for a, b in zip(cell, delta)), ()))
-        for other in sorted(hits):
-            check()
-            prior, q, place, _ = rows[other]
-            metres = measure.measureLine(p, q)
-            shared = key and key == prior.get("id")
-            if not shared and metres > radius:
-                continue
-            result = score(row, prior, metres, xy == place, {"radius_m": radius})
-            if not shared and (result["status"] == "distinct feature" or
-                               (result["status"] == "insufficient information" and xy != place)):
-                continue
-            pending.update((other, fid))
-            pairs += 1
-            if len(examples) < 5000:
-                examples.append(dict(action="review", first=other, second=fid,
-                                     metres=round(metres, 3), reasons=result["reasons"]))
+        row.pop("id", None)
+        identity = (xy, tuple(row.items()))
+        # Generate the same ordered audit sample as the pairwise implementation.
+        slots = 5000 - len(examples)
+        sample = []
+        shared = {}
+        sampled_ids = set() if slots and key and same else None
         if key:
-            seen.setdefault(key, []).append(fid)
-        cells.setdefault(cell, []).append(fid)
-        rows[fid] = (row, p, xy, signature)
-    audit = dict(input_rows=len(rows)+len(omitted), retained=len(rows), counted_once=len(omitted),
+            for other, group_key in same.values():
+                check()
+                shared[group_key] = shared.get(group_key, 0) + 1
+                pending.update((other, fid))
+                pairs += 1
+                if sampled_ids is not None:
+                    sampled_ids.add(other)
+                if len(sample) < slots:
+                    prior, q, _, _ = groups[group_key]
+                    metres = measure.measureLine(p, q)
+                    result = score(dict(row, id=key), dict(prior, id=key), metres,
+                                   xy == group_key[0], {"radius_m": radius})
+                    sample.append((other, metres, result["reasons"]))
+
+        for delta in product((-1, 0, 1), repeat=3):
+            for group_key in cells.get(tuple(a+b for a, b in zip(cell, delta)), ()):
+                check()
+                prior, q, members, marked = groups[group_key]
+                amount = len(members) - shared.get(group_key, 0)
+                if not amount:
+                    continue
+                metres = measure.measureLine(p, q)
+                if metres > radius:
+                    continue
+                result = score(row, prior, metres, xy == group_key[0], {"radius_m": radius})
+                if (result["status"] == "distinct feature" or
+                        (result["status"] == "insufficient information" and xy != group_key[0])):
+                    continue
+                # Shared IDs were already marked. Visit each older FID once.
+                pending.update(members[marked:])
+                groups[group_key][3] = len(members)
+                pending.add(fid)
+                pairs += amount
+                if slots:
+                    added = 0
+                    for other in members:
+                        if sampled_ids and other in sampled_ids:
+                            continue
+                        sample.append((other, metres, result["reasons"]))
+                        added += 1
+                        if added == slots:
+                            break
+                    if len(sample) > 2 * slots:
+                        sample = sorted(sample)[:slots]
+        for other, metres, reasons in sorted(sample)[:slots]:
+            examples.append(dict(action="review", first=other, second=fid,
+                                 metres=round(metres, 3), reasons=reasons))
+        if key:
+            same[signature] = (fid, identity)
+        if identity not in groups:
+            cells.setdefault(cell, []).append(identity)
+            groups[identity] = [row, p, [], 0]
+        groups[identity][2].append(fid)
+        retained += 1
+    audit = dict(input_rows=retained+len(omitted), retained=retained, counted_once=len(omitted),
                  review_pairs=pairs, review_fids=sorted(pending), excluded_fids=sorted(omitted),
                  radius_m=radius, fields=mapping, examples=examples,
                  examples_truncated=pairs+len(omitted) > len(examples))
