@@ -1,0 +1,179 @@
+"""Opt-in Earth Engine Drive exports. Never retry a submission automatically."""
+import json
+import re
+from pathlib import Path
+from threading import Lock
+from time import monotonic, sleep
+
+from qgis.core import (QgsProcessingAlgorithm, QgsProcessingException,
+                       QgsProcessingOutputFile, QgsProcessingParameterEnum,
+                       QgsProcessingParameterFile, QgsProcessingParameterFolderDestination,
+                       QgsProcessingParameterNumber, QgsProcessingParameterString)
+
+from .earth_engine import DATASET, YEARS, prepare_task
+from .geo_resume import atomic
+from .geo_store import GeoError
+from .service_workflow import check_cancelled, label
+
+_LOCK = Lock()
+FINAL = {"COMPLETED", "FAILED", "CANCELLED"}
+
+
+def sdk():
+    try:
+        import ee
+    except ImportError:
+        raise GeoError("Install earthengine-api in QGIS Python / ثبّت مكتبة Earth Engine") from None
+    return ee
+
+
+def drive_task(ee, spec):
+    year = spec["year"]
+    images = ee.ImageCollection(DATASET).filterDate(f"{year}-01-01", f"{year+1}-01-01")
+    if images.size().getInfo() != 1:
+        raise GeoError("Expected one GPW epoch")
+    image = images.first().select("population_count")
+    native = image.projection().getInfo()
+    prefix = Path(spec["expected_file"]).stem
+    return ee.batch.Export.image.toDrive(
+        image=image.toFloat().unmask(value=-9999, sameFootprint=False),
+        description=prefix, fileNamePrefix=prefix,
+        region=ee.Geometry.Rectangle(spec["bounds"], "EPSG:4326", False),
+        crs=native["crs"], crsTransform=native["transform"], maxPixels=100000000,
+        fileFormat="GeoTIFF", formatOptions={"noData": -9999})
+
+
+def track(ee, path, record, seconds, feedback):
+    deadline = monotonic() + seconds
+    failures = 0
+    while True:
+        check_cancelled(feedback)
+        try:
+            state = ee.data.getTaskStatus(record["task_id"])[0]["state"]
+        except Exception:
+            failures += 1
+            if failures >= 3:
+                raise GeoError("Status unavailable. Resume by task ID / استأنف برقم المهمة") from None
+        else:
+            failures = 0
+            if state not in FINAL | {"READY", "RUNNING", "CANCEL_REQUESTED"}:
+                raise GeoError("Unknown task. Check the project and task ID")
+            if state != record["state"]:
+                record["state"] = state
+                atomic(path, record)
+                feedback.pushInfo(state)
+            if state in FINAL:
+                if state != "COMPLETED":
+                    raise GeoError("Earth Engine " + state + ". Inspect the Tasks panel.")
+                return
+        if monotonic() >= deadline:
+            feedback.pushWarning("Monitoring paused. Resume by task ID / استأنف برقم المهمة")
+            return
+        until = min(deadline, monotonic() + 10)
+        while monotonic() < until:
+            check_cancelled(feedback)
+            sleep(max(0, min(.25, until-monotonic())))
+
+
+def execute(mode, project, areas, year, task_id, dest, seconds, context, feedback):
+    if not re.fullmatch(r"[a-z][a-z0-9-]{4,28}[a-z0-9]", project):
+        raise GeoError("Enter a Google Cloud project ID / أدخل معرّف المشروع")
+    if (mode == 3 and not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", task_id)) or (mode != 3 and task_id):
+        raise GeoError("Use a task ID only for monitoring")
+    if dest.exists():
+        raise GeoError("Choose a new output folder / اختر مجلدًا جديدًا")
+    check_cancelled(feedback)
+    ee = sdk()
+    if mode == 1:
+        ee.Authenticate(auth_mode="localhost:0", quiet=False)
+    ee.Initialize(project=project)
+    check_cancelled(feedback)
+    path = dest/"status.json"
+    record = dict(project=project, state="CONNECTED", task_id=task_id)
+    if mode == 2:
+        prepare_task(areas, dest, year, context, lambda: check_cancelled(feedback))
+        manifest = dest/"task.json"
+        spec = json.loads(manifest.read_text(encoding="utf-8"))
+        task = drive_task(ee, spec)
+        check_cancelled(feedback)
+        record.update(state="SUBMITTING", expected_file=spec["expected_file"])
+        atomic(path, record)
+        spec["submitted"] = None
+        atomic(manifest, spec)
+        try:
+            task.start()
+        except Exception:
+            record["state"] = "SUBMISSION_UNCONFIRMED"
+            atomic(path, record)
+            raise GeoError("Submission unconfirmed. Check Earth Engine Tasks before retrying.") from None
+        feedback.pushInfo("Earth Engine task ID " + task.id)
+        record.update(task_id=task.id, state="SUBMITTED")
+        atomic(path, record)
+        spec.update(submitted=True, task_id=task.id)
+        atomic(manifest, spec)
+    else:
+        dest.mkdir()
+        record["state"] = "MONITORING" if mode == 3 else "CONNECTED"
+        atomic(path, record)
+    if mode in (2, 3):
+        track(ee, path, record, seconds, feedback)
+    return dict(OUTPUT=str(dest), STATUS=str(path))
+
+
+class EarthEngineCloud(QgsProcessingAlgorithm):
+    def name(self):
+        return "earth_engine_cloud"
+
+    def displayName(self):
+        return label("Earth Engine GPW to Drive and task monitor", "تصدير GPW ومتابعة مهام Earth Engine")
+
+    def groupId(self):
+        return "globalatlas"
+
+    def group(self):
+        return label("Global atlas data", "بيانات الأطلس العالمي")
+
+    def createInstance(self):
+        return EarthEngineCloud()
+
+    def shortHelpString(self):
+        return label("Sign in once on the desktop. Submit sends the snapped extent and epoch to Google. "
+                     "Cancel stops local monitoring only. Resume with the ID from status.json in a new folder.",
+                     "سجّل الدخول مرة واحدة. الإرسال يشارك النطاق والسنة مع Google. الإلغاء يوقف المتابعة المحلية فقط. استأنف بالمعرّف في مجلد جديد.")
+
+    def initAlgorithm(self, config=None):
+        self.addParameter(QgsProcessingParameterEnum("MODE", label("Action", "الإجراء"), options=[
+            "Check connection / فحص الاتصال", "Google sign-in / تسجيل الدخول",
+            "Submit to Drive and monitor / تصدير ومتابعة", "Monitor existing ID / متابعة مهمة"], defaultValue=0))
+        self.addParameter(QgsProcessingParameterString("PROJECT", label("Google Cloud project ID", "معرّف المشروع")))
+        self.addParameter(QgsProcessingParameterFile("AREAS", label("4B polygons for submission", "مضلعات التصدير"), optional=True))
+        self.addParameter(QgsProcessingParameterEnum("YEAR", label("Year", "السنة"), options=list(map(str, YEARS)), defaultValue=4))
+        self.addParameter(QgsProcessingParameterString("TASK_ID", label("Existing task ID", "رقم المهمة السابقة"), optional=True))
+        self.addParameter(QgsProcessingParameterNumber("WAIT", label("Monitor seconds", "مدة المتابعة بالثواني"),
+                          type=QgsProcessingParameterNumber.Integer, defaultValue=600, minValue=0, maxValue=86400))
+        self.addParameter(QgsProcessingParameterFolderDestination("OUTPUT", label("New folder", "مجلد جديد")))
+        self.addOutput(QgsProcessingOutputFile("STATUS", "JSON"))
+
+    def processAlgorithm(self, parameters, context, feedback):
+        def value(name):
+            return self.parameterAsString(parameters, name, context).strip()
+        if not _LOCK.acquire(blocking=False):
+            raise QgsProcessingException("An Earth Engine action is already running")
+        try:
+            mode = self.parameterAsEnum(parameters, "MODE", context)
+            source = self.parameterAsFile(parameters, "AREAS", context)
+            if mode == 2 and not source:
+                raise GeoError("Select 4B polygons for submission")
+            return execute(mode, value("PROJECT"), Path(source),
+                           YEARS[self.parameterAsEnum(parameters, "YEAR", context)], value("TASK_ID"),
+                           Path(self.parameterAsString(parameters, "OUTPUT", context)),
+                           self.parameterAsInt(parameters, "WAIT", context), context.transformContext(), feedback)
+        except QgsProcessingException:
+            raise
+        except GeoError as exc:
+            message = str(exc)
+        except Exception:
+            message = "Check Earth Engine authentication, project permissions and output folder / راجع المصادقة والصلاحيات والمجلد"
+        finally:
+            _LOCK.release()
+        raise QgsProcessingException(message)

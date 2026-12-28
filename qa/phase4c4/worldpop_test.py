@@ -141,6 +141,8 @@ def world(tmp):
             international(tmp, code, row, cache, opts, base)
             import count_grids
             count_grids.international(tmp, base, code, geom(row))
+            import cloud
+            cloud.international(base, tmp/(code+"-cloud"), code)
         print("4C.4-B real boundaries, synthetic grid", level, sorted(chosen), flush=True)
 
     successes = []

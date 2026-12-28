@@ -144,6 +144,8 @@ class SurveyProvider(QgsProcessingProvider):
         self.addAlgorithm(PopulationServices())
         from .earth_engine import EarthEngineTask
         self.addAlgorithm(EarthEngineTask())
+        from .earth_engine_cloud import EarthEngineCloud
+        self.addAlgorithm(EarthEngineCloud())
         for name in TITLES:
             self.addAlgorithm(AtlasData(name))
         self.addAlgorithm(ServiceAnalysis())

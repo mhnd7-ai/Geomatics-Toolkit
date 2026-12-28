@@ -320,3 +320,40 @@ task was submitted during development.
 راجع نطاق التصدير في export.js قبل تشغيله في محرر Google Earth Engine.
 ابدأ المهمة من Tasks ثم أعد استيراد ملف Drive بنفس اسمه في COUNT_GRID.
 الإضافة لا تسجّل الدخول ولا ترفع أي بيانات تلقائيًا.
+
+### 4C.4-F4.1 · Direct Earth Engine export and monitoring
+
+**Earth Engine GPW to Drive and task monitor** (`surveytools:earth_engine_cloud`)
+requires the optional [earthengine-api](https://developers.google.com/earth-engine/guides/python_install)
+package in the QGIS Python environment. Other workflows, including offline
+script preparation, work without it. Use a [registered Cloud project](https://developers.google.com/earth-engine/guides/auth)
+with Earth Engine enabled, authorized access and Drive export permissions.
+
+1. Enter your project ID and choose Google sign-in on the desktop. Complete
+   OAuth in the browser on the same machine. The SDK manages credentials.
+   Never put secrets in the project field. Check connection uses existing
+   credentials without starting an export.
+2. Select Submit, audited 4B polygons, a GPW year and a new output folder.
+   The SDK submits one unadjusted GPW count export to Google Drive. Google
+   receives the snapped rectangle and year. Local features and service
+   records stay on the machine. The local export.js is for inspection only.
+   Running it separately would create another job.
+3. The tool checks the task every ten seconds while running, up to the
+   selected wait budget (default 600 seconds, zero checks once). Inspect
+   status.json for task_id and state. The SDK can spend additional time in
+   network calls. A finished local process does not imply a completed job.
+4. To continue after a timeout, cancellation or status outage, choose Monitor
+   existing ID with the same project, task ID and a fresh folder. This never
+   submits. Local cancellation stops polling only. To cancel the cloud task
+   use Google Earth Engine Tasks. For SUBMITTING or SUBMISSION_UNCONFIRMED,
+   check Tasks before retrying and recover the ID there.
+5. After COMPLETED, download the matching GeoTIFF from Drive and use COUNT_GRID.
+   Drive retrieval is manual. Keep the expected filename and verify the region
+   when multiple exports share a year.
+
+اختر «تصدير GPW ومتابعة مهام Earth Engine» وسجّل الدخول من المتصفح على
+الجهاز نفسه. أدخل معرّف مشروع Google Cloud فقط. اختر الإرسال وحدد السنة
+والمناطق ومجلدًا جديدًا. راجع حالة المهمة في status.json واستأنف برقم المهمة
+في مجلد جديد. إيقاف المتابعة لا يلغي التصدير السحابي. عند عدم تأكيد الإرسال
+راجع قائمة مهام Google قبل إعادة المحاولة. بعد الاكتمال نزّل الملف من Drive
+واستورده بنفس اسمه.
