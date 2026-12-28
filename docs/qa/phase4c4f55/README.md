@@ -46,3 +46,9 @@ python qa/phase4c4/official55.py INPUT docs/qa/phase4c4f54/boroughs.csv OUTPUT
 CI remeasures GPW using the official polygons, checks the three paired CSV
 results and tests a projected window. The other country and regional checks
 exercise software behavior, not a new census boundary audit.
+
+The first QGIS 3.44 run differed by more than the one-person reproducibility
+threshold for GPW. The test now pins the PROJ pipeline observed on the
+Debian 13 build for INEGI 09mun to EPSG:4326 and checks a reference point.
+This is a fixture-specific convention for reproducibility. It does not
+establish survey-grade datum accuracy or override user project transforms.

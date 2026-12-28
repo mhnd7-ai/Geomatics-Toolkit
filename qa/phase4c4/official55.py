@@ -26,7 +26,24 @@ def measure(root, reference, output, old=False, models=("wp","gh","gp")):
         grid.transform = None
         target = grid.dataset.GetSpatialRef()
         target.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
-        op = osr.CoordinateTransformation(layer.GetSpatialRef(),target)
+        source_crs = layer.GetSpatialRef()
+        if not old and key in ("wp","gp"):
+            # Pin the operation actually used by PROJ for this INEGI .prj on Debian 13.
+            assert source_crs.GetAttrValue("PROJECTION").startswith("Lambert_Conformal_Conic")
+            options = osr.CoordinateTransformationOptions()
+            options.SetOperation(
+                "+proj=pipeline +step +inv +proj=lcc +lat_0=12 +lon_0=-102 +lat_1=17.5 +lat_2=29.5 "
+                "+x_0=2500000 +y_0=0 +ellps=GRS80 +step +proj=cart +ellps=GRS80 "
+                "+step +proj=helmert +x=0.99343 +y=-1.90331 +z=-0.52655 +rx=0.02591467 "
+                "+ry=0.00942645 +rz=0.01159935 +s=0.00171504 +dx=0.00079 +dy=-0.0006 "
+                "+dz=-0.00134 +drx=6.667e-05 +dry=-0.00075744 +drz=-5.133e-05 +ds=-0.00010201 "
+                "+t_epoch=1997 +convention=coordinate_frame +step +inv +proj=cart +ellps=GRS80 "
+                "+step +proj=unitconvert +xy_in=rad +xy_out=deg +step +proj=axisswap +order=2,1")
+            op = osr.CreateCoordinateTransformation(source_crs,target,options)
+            x,y,_ = op.TransformPoint(2800000,800000)
+            assert abs(x+99.14028470247)<1e-8 and abs(y-19.16945465199)<1e-8, (x,y)
+        else:
+            op = osr.CoordinateTransformation(source_crs,target)
         layer.ResetReading()
         seen = set()
         for feature in layer:
@@ -81,7 +98,8 @@ def verify55(tmp, folder):
             return {r["code"]:float(r["gpw"]) for r in csv.DictReader(stream)}
     expected, actual = keyed(folder/"inegi.csv"),keyed(sample)
     assert expected.keys() == actual.keys()
-    assert max(abs(expected[k]-actual[k]) for k in expected) < 1
+    maximum = max(abs(expected[k]-actual[k]) for k in expected)
+    assert maximum < 1, maximum
     grid = PopulationGrid.__new__(PopulationGrid)
     grid.dataset = gdal.GetDriverByName("MEM").Create("",4,2,1,gdal.GDT_Float32)
     grid.dataset.SetProjection("ESRI:54009")
