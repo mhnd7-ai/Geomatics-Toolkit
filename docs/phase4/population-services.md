@@ -194,3 +194,29 @@ can use extra memory. Boundary and overlap ties still require review.
 
 تُجهّز حدود كل منطقة عند أول استخدام لتسريع إسناد النقاط. تظل النقاط
 على الحدود أو داخل مناطق متداخلة بحاجة إلى مراجعة.
+
+### 4C.4-F · Local census tables / جداول التعداد المحلية
+
+Use audited 4B polygons and select **Census CSV** instead of a population
+field or WorldPop. Choose the polygon key (default `code`). Example UTF-8
+file with invented values:
+
+```csv
+code,population,year,source
+001,12500,2020,Example
+002,0,2020,Example
+```
+
+Supply exactly one integer count per region, one year and one source.
+Codes match exactly, including leading zeros. Verify boundary editions,
+units and source independently. This is a local import with no provider
+authentication or remote lookup. For population density alone omit services.
+For service rates or gaps supply points or a count field. Inspect
+`census_total` and the `census` entry of map.json (source, year, SHA-256,
+key and match count). Clipped totals are withheld. Zero is distinct from
+missing and cannot be a rate denominator.
+
+اختر جدول تعداد بصيغة CSV وترميز UTF-8 واترك حقل السكان وملف WorldPop
+فارغين. طابق كود كل منطقة حرفيًا بما فيه الأصفار في البداية. استخدم سنة
+ومصدرًا واحدًا وتأكد من تطابق إصدار الحدود مع التعداد. المثال افتراضي.
+للكثافة وحدها اترك الخدمات فارغة. لا تُستخدم مجاميع المناطق المقصوصة.

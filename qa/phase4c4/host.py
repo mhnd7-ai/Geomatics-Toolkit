@@ -45,6 +45,30 @@ def verify(tmp):
         params.update(overrides)
         return processing.run("surveytools:population_services", params, context=QgsProcessingContext(), feedback=QgsProcessingFeedback())
 
+    table = tmp / "census.csv"
+    header = "code,population,year,source\n"
+    records = [f"{i},{i * 10000},2020,تجريبي\n" for i in reversed(range(6))]
+    params = dict(CENSUS=str(table), POPULATION="", REGION_KEY="region", METRIC=6)
+    table.write_text(header + "".join(records), encoding="utf-8-sig")
+    out = run("census", **params)
+    data = json.loads(Path(out["JSON"]).read_text())
+    assert data["census"]["matched"] == 6 and data["census"]["year"] == 2020
+    layer = QgsVectorLayer(out["GPKG"], "census", "ogr")
+    joined = {f["region"]: f for f in layer.getFeatures()}
+    assert joined[0]["census_total"] == 0 and QgsVariantUtils.isNull(joined[0]["svc_gap"])
+    assert joined[1]["svc_gap"] == 2 and joined[3]["census_total"] == 30000
+    del layer
+    for i, bad in enumerate(["", records[0], "00,0,2020,x", "0,-1,2020,x",
+                             "0,1,2021,تجريبي", "0,1,2020,x", "0,1.5,2020,تجريبي"]):
+        table.write_text(header + "".join(records[:-1]) + bad, encoding="utf-8")
+        name = f"invalid-census-{i}"
+        try:
+            run(name, **params)
+        except QgsProcessingException:
+            assert not (tmp / name).exists()
+        else:
+            raise AssertionError(name)
+    print("4C.4-F census totals, gap, zero and rejection cases passed", flush=True)
     for metric in (*range(5), 6):
         out = run(str(metric), METRIC=metric)
         data = json.loads(Path(out["JSON"]).read_text())

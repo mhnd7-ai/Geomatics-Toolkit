@@ -75,6 +75,12 @@ def verify_duplicates(tmp, build, run):
 def international(tmp, code, row, cache, opts, base):
     from survey_tools.globe_data import geom
     from worldpop_test import density
+    table = tmp / (code + "-census.csv")
+    table.write_text(f"code,population,year,source\n{row['id']},12345,2020,fixture\n", encoding="utf-8")
+    summary, joined = density(base, tmp/(code+"-census"), WORLDPOP="", CENSUS=str(table))
+    assert summary["census"]["matched"] == 1 and joined[0]["census_total"] == 12345
+    assert math.isclose(joined[0]["pop_km2"] * joined[0]["area_km2"], 12345)
+    print("4C.4-F census passed", code, flush=True)
     p = geom(row).pointOnSurface().asPoint()
     path = tmp/(code + "-services.geojson")
     src = tmp/(code + "-services")

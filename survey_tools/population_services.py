@@ -113,7 +113,7 @@ def service_requirement(pop, multiplier, raster):
     return raw
 
 
-def calculate(areas, population, count, points, threshold, transform, check, grid=None, coverage=False, matching=None):
+def calculate(areas, population, count, points, threshold, transform, check, grid=None, coverage=False, matching=None, census=None, region_key=None):
     if int(areas.geometryType()) != 2 or not math.isfinite(threshold) or threshold <= 0:
         raise GeoError("Choose polygons and a positive threshold / اختر مضلعات وحدًا موجبًا")
     for name in filter(None, (population, count)):
@@ -121,6 +121,8 @@ def calculate(areas, population, count, points, threshold, transform, check, gri
     if population and population == count:
         raise GeoError("Choose distinct population and service fields")
     names = ["area_km2", "pop_km2", "svc_capita", "svc_10k", "svc_km2", "low_cover", "needs_review"]
+    if census is not None:
+        names.append("census_total")
     has_services = bool(count or points is not None)
     if has_services:
         names.extend(["svc_target", "svc_gap"])
@@ -160,6 +162,8 @@ def calculate(areas, population, count, points, threshold, transform, check, gri
             partial_count += int(partial)
             if grid:
                 pop, observed, fraction = grid.estimate(f.geometry(), check)
+            elif census is not None:
+                pop = None if partial else census[str(f[region_key])]
             else:
                 pop = None if partial else quantity(f[population])
             unsafe = f.id() in review or (partial and (not grid or bool(count)))
@@ -188,6 +192,8 @@ def calculate(areas, population, count, points, threshold, transform, check, gri
             totals["unknown" if low is None else "low" if low else "adequate"] += 1
             values = [area, pop / area if pop is not None else None, rate, per10k,
                       services / area if services is not None else None, low, int(flagged)]
+            if census is not None:
+                values.append(pop)
             if has_services:
                 values.extend([target, gap])
             if not count:
@@ -203,12 +209,12 @@ def calculate(areas, population, count, points, threshold, transform, check, gri
     return result, totals, assignment, partial_count, audit
 
 
-def export(areas, population, count, points, threshold, metric, dest, transform, check, worldpop=None, matching=None):
-    if bool(population) == bool(worldpop):
-        raise GeoError("Choose a population field OR WorldPop / اختر حقل السكان أو ملف WorldPop فقط")
+def export(areas, population, count, points, threshold, metric, dest, transform, check, worldpop=None, matching=None, census_path=None, region_key=None):
+    if sum(map(bool, (population, worldpop, census_path))) != 1:
+        raise GeoError("Choose one population source: field, WorldPop or CSV / اختر مصدر سكان واحدًا")
     if metric == "wp_fraction" and not worldpop:
         raise GeoError("WorldPop coverage requires a WorldPop raster / اختر ملف WorldPop")
-    density_only = worldpop and metric in ("pop_km2", "wp_fraction") and not count and not points
+    density_only = (worldpop or census_path) and metric in ("pop_km2", "wp_fraction") and not count and not points
     if (not density_only and bool(count) == bool(points)) or metric not in METRICS or dest.exists():
         raise GeoError("Select either service points or a count field and a new folder")
     inputs = [areas] + ([points] if points else [])
@@ -218,7 +224,11 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
         raise GeoError("Expected polygons and matching service coverage")
     layers = [vector(path, {}, check) for path in inputs]
     grid = None
-    coverage = bool(worldpop and areas.parent.name == "coverage")
+    census = None
+    if census_path:
+        from .census_table import census_table
+        census, provenance = census_table(census_path, layers[0], region_key or "code", check)
+    coverage = bool((worldpop or census_path) and areas.parent.name == "coverage")
     if worldpop:
         from .worldpop_zones import PopulationGrid
         inputs.append(worldpop)
@@ -228,13 +238,16 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
             or layers[0].fields().indexOf(PARTIAL_FIELD) < 0):
         raise GeoError("Rebuild 4B polygons from original data to verify clipping / أعد تجهيز المضلعات من المصدر الأصلي للتحقق من القص")
     result, totals, assignment, partial_count, audit = calculate(layers[0], population, count,
-        layers[1] if points else None, threshold, transform, check, grid, coverage, matching)
+        layers[1] if points else None, threshold, transform, check, grid, coverage, matching, census, region_key or "code")
     del layers
     report = dict(schema="population-services/1", regions=reports[0]["regions"],
-                  input_hashes=[r["sha256"] for r in reports], population=population or "wp_total",
+                  input_hashes=[r["sha256"] for r in reports], population=population or ("census_total" if census_path else "wp_total"),
                   services=None if density_only else (count or "service_count"), threshold_per_10000=None if density_only else threshold,
                   coverage=totals, assignment=assignment, ellipsoid="WGS84",
                   metric=metric, unit=UNITS[METRICS.index(metric)], **manifest(reports))
+    if census_path:
+        report["census"] = provenance
+        report["input_hashes"].append(provenance["sha256"])
     report["partial_polygons"] = partial_count
     if not density_only:
         report["service_gap"] = dict(target="ceil(population * threshold_per_10000 / 10000)",
@@ -329,13 +342,15 @@ class PopulationServices(QgsProcessingAlgorithm):
 
     def shortHelpString(self):
         return label("Use audited 4B polygons with population and either a count field or matching "
-                     "4B single points. Below the threshold is low. For population density alone choose WorldPop with matching coverage polygons and no services.",
+                     "4B single points. Below the threshold is low. For population density alone choose census CSV (match polygon codes) or WorldPop with matching coverage polygons and no services.",
                      "اختر مضلعات 4B وحقل السكان ثم حقل عدد الخدمات أو نقاط 4B متطابقة. "
-                     "التغطية منخفضة تحت الحد المحدد. للكثافة وحدها اختر WorldPop والمناطق المطابقة دون خدمات.")
+                     "التغطية منخفضة تحت الحد المحدد. للكثافة وحدها اختر جدول التعداد CSV بكود المنطقة أو WorldPop والمناطق المطابقة دون خدمات.")
 
     def initAlgorithm(self, config=None):
         self.addParameter(QgsProcessingParameterFile("AREAS", label("4B polygons", "مضلعات 4B")))
         self.addParameter(QgsProcessingParameterString("POPULATION", label("Population field", "حقل السكان"), optional=True))
+        self.addParameter(QgsProcessingParameterFile("CENSUS", label("Census CSV (code,population,year,source)", "جدول التعداد CSV (code,population,year,source)"), optional=True))
+        self.addParameter(QgsProcessingParameterString("REGION_KEY", label("Polygon code field for census CSV", "حقل كود المنطقة لجدول التعداد"), defaultValue="code", optional=True))
         self.addParameter(QgsProcessingParameterFile("WORLDPOP", label("4B WorldPop data.tif instead of population field", "ملف WorldPop من 4B بدل حقل السكان"), optional=True))
         self.addParameter(QgsProcessingParameterString("COUNT", label("Service count field", "حقل عدد الخدمات"), optional=True))
         self.addParameter(QgsProcessingParameterFile("POINTS", label("4B service points", "نقاط الخدمات 4B"), optional=True))
@@ -366,7 +381,8 @@ class PopulationServices(QgsProcessingAlgorithm):
         try:
             index = self.parameterAsEnum(parameters, "METRIC", context)
             count = self.parameterAsString(parameters, "COUNT", context)
-            standalone = raster and not points and not count and METRICS[index] in ("pop_km2", "wp_fraction")
+            census = self.parameterAsFile(parameters, "CENSUS", context)
+            standalone = (raster or census) and not points and not count and METRICS[index] in ("pop_km2", "wp_fraction")
             report = export(Path(self.parameterAsFile(parameters, "AREAS", context)),
                             self.parameterAsString(parameters, "POPULATION", context),
                             count,
@@ -378,7 +394,9 @@ class PopulationServices(QgsProcessingAlgorithm):
                             dict(id=self.parameterAsString(parameters, "MATCH_ID", context),
                                  name=self.parameterAsString(parameters, "MATCH_NAME", context),
                                  category=self.parameterAsString(parameters, "MATCH_CATEGORY", context),
-                                 radius_m=self.parameterAsDouble(parameters, "MATCH_RADIUS", context)))
+                                 radius_m=self.parameterAsDouble(parameters, "MATCH_RADIUS", context)),
+                            Path(census) if census else None,
+                            self.parameterAsString(parameters, "REGION_KEY", context))
         except (ValueError, KeyError, TypeError, IndexError, OSError, RuntimeError, ArithmeticError) as exc:
             # Release Python exception frames holding QGIS objects before crossing SIP.
             message = str(exc)
