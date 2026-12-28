@@ -43,3 +43,17 @@ class Accuracy(unittest.TestCase):
             self.assertEqual(year["common_pairs"]["ghsl_minus_worldpop"]["bias"],1)
             self.assertEqual(year["masked_as_zero_scenario"]["scores"]["worldpop"]["mae"],6)
             self.assertEqual(result["2025"]["masked_as_zero_scenario"]["codes"],[])
+
+    def test_native_weight_pairs(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder)/"weights.csv"
+            header = ("code,year,official,worldpop,ghsl,gpw,worldpop_valid,worldpop_all,"
+                      "ghsl_valid,ghsl_all,gpw_valid,gpw_all\n")
+            for pair in ("0,0", "2,1", "1,inf", "nan,1", ",1", "1,", ","):
+                path.write_text(header+"A,2020,0,,0,,,,"+pair+",,")
+                with self.assertRaises(ValueError):
+                    compare(path, lambda:None)
+            path.write_text(header+"A,2020,0,,0,,,,1.25,1.25,,\nB,2020,5,,2,,,,1.24,1.25,,")
+            result = compare(path, lambda:None)["2020"]
+            self.assertEqual(result["complete_counts"], {"A":{"ghsl":0}, "B":{}})
+            self.assertEqual(result["against_official"]["ghsl"]["n"],1)

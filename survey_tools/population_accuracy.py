@@ -30,6 +30,18 @@ def matched(regions):
                        for a,b in combinations(SOURCES[1:],2)})
 
 
+def weights(row):
+    for index in range(3):
+        valid, total = row[6+2*index:8+2*index]
+        if not valid and not total:
+            yield ""
+            continue
+        valid, total = float(valid), float(total)
+        if not 0 < valid <= total or not math.isfinite(total):
+            raise ValueError("Invalid native pixel weights")
+        yield valid / total
+
+
 def compare(path, check):
     groups, observed, fractions = {}, {}, {}
     with path.open(encoding="utf-8-sig", newline="") as stream:
@@ -37,7 +49,8 @@ def compare(path, check):
         header = next(rows, None)
         base = ["code","year",*SOURCES]
         extended = base + [s+"_coverage" for s in SOURCES[1:]]
-        if header not in (base, extended):
+        weighted = base + [s+suffix for s in SOURCES[1:] for suffix in ("_valid", "_all")]
+        if header not in (base, extended, weighted):
             raise ValueError("Expected code,year,official,worldpop,ghsl,gpw")
         for row in rows:
             check()
@@ -59,7 +72,8 @@ def compare(path, check):
                 raise ValueError("Empty population row")
             observed.setdefault(year, {})[code] = values.copy()
             coverage = fractions.setdefault(year, {})[code] = {}
-            for name, raw in zip(SOURCES[1:], row[6:]):
+            fractions_input = weights(row) if header == weighted else row[6:]
+            for name, raw in zip(SOURCES[1:], fractions_input):
                 if not raw and name not in values:
                     continue
                 fraction = float(raw)
@@ -89,7 +103,11 @@ def compare(path, check):
             model_pairs={b+"_minus_"+a: {k:x for k,x in score([(v[a],v[b]) for v in regions.values()
                          if a in v and b in v]).items() if k in ("n","bias","mae","rmse")}
                          for a,b in combinations(SOURCES[1:],2)})
-        if header == extended:
+        if header == weighted:
+            output[year]["complete_counts"] = {
+                code: {s:v[s] for s in SOURCES[1:] if s in v} for code,v in regions.items()
+            }
+        if header in (extended, weighted):
             output[year]["partial_sources"] = {
                 code: sorted(name for name, fraction in row.items() if fraction < 1)
                 for code, row in fractions[year].items() if any(f < 1 for f in row.values())

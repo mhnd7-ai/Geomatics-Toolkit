@@ -119,6 +119,20 @@ def international(tmp, base, code, polygon):
         for source, pct in (("worldpop",18.27093), ("ghsl",1.84114), ("gpw",9.63199)):
             assert abs(scenario["scores"][source]["mape_pct"]-pct) < 0.00001
         print("F5.2 mask and national scenarios passed",flush=True)
+        for group, size, pct in (("countries",3,2.20745), ("mexico",5,10.90880), ("regions",6,None)):
+            path = real.parents[1]/"phase4c4f53"/(group+".csv")
+            result53 = processing.run("surveytools:population_accuracy", dict(
+                TABLE=str(path), OUTPUT=str(tmp/("native-"+group))))
+            year = json.loads(Path(result53["JSON"]).read_text())["years"]["2020"]
+            assert len(year["complete_counts"]) == size and not year["common_codes"]
+            assert all("ghsl" in row and "worldpop" not in row for row in year["complete_counts"].values())
+            score53 = year["against_official"]["ghsl"]
+            if pct is None:
+                assert score53["n"] == 0
+                assert round(year["complete_counts"]["EG-Alexandria"]["ghsl"]) == 6275290
+            else:
+                assert score53["n"] == size and abs(score53["mape_pct"]-pct) < .00001
+            print("F5.3 Earth Engine replay passed",group,size,flush=True)
     print("F5.1 coverage passed",code,flush=True)
     print("F5 paired counts passed",code,flush=True)
     assert expected > 0
