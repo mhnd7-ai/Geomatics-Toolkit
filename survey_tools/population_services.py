@@ -3,6 +3,7 @@ import json
 import math
 import re
 import unicodedata
+from tempfile import TemporaryDirectory
 from fractions import Fraction
 from pathlib import Path
 
@@ -209,13 +210,14 @@ def calculate(areas, population, count, points, threshold, transform, check, gri
     return result, totals, assignment, partial_count, audit
 
 
-def export(areas, population, count, points, threshold, metric, dest, transform, check, worldpop=None, matching=None, census_path=None, region_key=None, count_grid=None):
-    raster = worldpop or count_grid
-    if sum(map(bool, (population, worldpop, census_path, count_grid))) != 1:
+def export(areas, population, count, points, threshold, metric, dest, transform, check, worldpop=None, matching=None, census_path=None, region_key=None, count_grid=None, provider=0, workspace=None):
+    egyptian = provider == 3
+    raster = worldpop or count_grid or provider in (1, 2)
+    if sum(map(bool, (population, worldpop, census_path, count_grid, provider))) != 1:
         raise GeoError("Choose one population source: field, WorldPop, count grid or CSV / اختر مصدر سكان واحدًا")
     if metric == "wp_fraction" and not raster:
         raise GeoError("Coverage requires a population raster / اختر شبكة سكان")
-    density_only = (raster or census_path) and metric in ("pop_km2", "wp_fraction") and not count and not points
+    density_only = (raster or census_path or egyptian) and metric in ("pop_km2", "wp_fraction") and not count and not points
     if (not density_only and bool(count) == bool(points)) or metric not in METRICS or dest.exists():
         raise GeoError("Select either service points or a count field and a new folder")
     inputs = [areas] + ([points] if points else [])
@@ -229,12 +231,23 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
     if census_path:
         from .census_table import census_table
         census, provenance = census_table(census_path, layers[0], region_key or "code", check)
-    coverage = bool((raster or census_path) and areas.parent.name == "coverage")
-    if count_grid:
-        from .count_grid import CountGrid
-        grid = CountGrid(count_grid, layers[0].crs(), transform, check)
-        inputs.append(count_grid)
-        reports.append(grid.info)
+    coverage = bool((raster or census_path or egyptian) and areas.parent.name == "coverage")
+    if egyptian:
+        from .census_table import egypt
+        if coverage and any(str(r[2]) != "1" for r in reports[0]["regions"]):
+            raise GeoError("CAPMAS requires governorates")
+        census, provenance = egypt(layers[0], region_key or "code", reports[0]["regions"], check)
+    if count_grid or provider in (1, 2):
+        from .population_sources import assemble, download
+        if provider:
+            entries = download(layers[0], provider, workspace, transform, check)
+        elif count_grid.is_dir():
+            entries = [(p, None, None) for p in sorted(count_grid.iterdir()) if p.suffix.lower() == ".tif"]
+        else:
+            entries = [(count_grid, None, None)]
+        grid, receipts = assemble(entries, layers[0].crs(), transform, check)
+        inputs.extend(item[0] for item in entries)
+        reports.extend(receipts)
     if worldpop:
         from .worldpop_zones import PopulationGrid
         inputs.append(worldpop)
@@ -247,7 +260,7 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
         layers[1] if points else None, threshold, transform, check, grid, coverage, matching, census, region_key or "code")
     del layers
     report = dict(schema="population-services/1", regions=reports[0]["regions"],
-                  input_hashes=[r["sha256"] for r in reports], population=population or ("census_total" if census_path else "wp_total"),
+                  input_hashes=[r["sha256"] for r in reports], population=population or ("census_total" if census is not None else "wp_total"),
                   services=None if density_only else (count or "service_count"), threshold_per_10000=None if density_only else threshold,
                   coverage=totals, assignment=assignment, ellipsoid="WGS84",
                   metric=metric, unit=UNITS[METRICS.index(metric)], **manifest(reports))
@@ -258,6 +271,10 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
             report["sources"].append(dict(name=provenance["source"], url=provenance["url"],
                                           dataset="CENSUS2010POP", version="NST-EST2019-ALLDATA"))
             report["warnings"].append("Check US state FIPS and 2010 boundaries / راجع أكواد وحدود الولايات لعام 2010")
+    if egyptian:
+        report["census"] = provenance
+        report["sources"].append(dict(name="CAPMAS", url=provenance["url"], dataset="Census", version="2017"))
+        report["warnings"].append("Verify 2017 governorate boundaries / راجع حدود المحافظات لعام 2017")
     report["partial_polygons"] = partial_count
     if not density_only:
         report["service_gap"] = dict(target="ceil(population * threshold_per_10000 / 10000)",
@@ -273,8 +290,9 @@ def export(areas, population, count, points, threshold, metric, dest, transform,
             report["warnings"].append("Possible duplicates: inspect duplicates.json / راجع التكرارات المحتملة")
     if grid:
         report["worldpop" if worldpop else "count_grid"] = grid.info
-        if count_grid:
-            report["warnings"].append("Verify local grid provenance / تحقق من مصدر الشبكة المحلية")
+        if not worldpop:
+            if count_grid:
+                report["warnings"].append("Verify local grid provenance / تحقق من مصدر الشبكة المحلية")
             if grid.info["nodata"] is None:
                 report["warnings"].append("No NoData sentinel. Zeros treated as counts / الصفر قيمة فعلية وفق الملف")
             if grid.info["projection"]:
@@ -369,6 +387,12 @@ class PopulationServices(QgsProcessingAlgorithm):
         self.addParameter(QgsProcessingParameterString("POPULATION", label("Population field", "حقل السكان"), optional=True))
         self.addParameter(QgsProcessingParameterFile("CENSUS", label("Census CSV (code,population,year,source or US NST-EST2019-ALLDATA)", "جدول التعداد CSV أو ملف الولايات الأمريكي 2010"), optional=True))
         self.addParameter(QgsProcessingParameterString("REGION_KEY", label("Polygon code field for census CSV", "حقل كود المنطقة لجدول التعداد"), defaultValue="code", optional=True))
+        self.addParameter(QgsProcessingParameterEnum("POP_SOURCE", label("Population source", "مصدر السكان"),
+                          options=["Local inputs / المدخلات المحلية", "Download GHSL 2025 / تحميل إسقاطات السكان",
+                                   "Download GPW 2020 UN-adjusted / تحميل السكان المعدلة",
+                                   "CAPMAS 2017 Egypt ADM1 / تعداد محافظات مصر"], defaultValue=0))
+        self.addParameter(QgsProcessingParameterFile("TILES", label("Local count tile folder", "مجلد بلاطات السكان"),
+                          behavior=QgsProcessingParameterFile.Folder, optional=True))
         self.addParameter(QgsProcessingParameterFile("COUNT_GRID", label("Local GHS-POP or GPW counts (native WGS84 GeoTIFF)", "أعداد السكان GHS-POP أو GPW المحلية بصيغة GeoTIFF"), optional=True))
         self.addParameter(QgsProcessingParameterFile("WORLDPOP", label("4B WorldPop data.tif instead of population field", "ملف WorldPop من 4B بدل حقل السكان"), optional=True))
         self.addParameter(QgsProcessingParameterString("COUNT", label("Service count field", "حقل عدد الخدمات"), optional=True))
@@ -402,22 +426,28 @@ class PopulationServices(QgsProcessingAlgorithm):
             count = self.parameterAsString(parameters, "COUNT", context)
             census = self.parameterAsFile(parameters, "CENSUS", context)
             local = self.parameterAsFile(parameters, "COUNT_GRID", context)
-            standalone = (raster or census or local) and not points and not count and METRICS[index] in ("pop_km2", "wp_fraction")
-            report = export(Path(self.parameterAsFile(parameters, "AREAS", context)),
-                            self.parameterAsString(parameters, "POPULATION", context),
-                            count,
-                            Path(points) if points else None,
-                            1 if standalone else self.parameterAsDouble(parameters, "THRESHOLD", context),
-                            METRICS[index],
-                            dest, context.transformContext(), lambda: check_cancelled(feedback),
-                            Path(raster) if raster else None,
-                            dict(id=self.parameterAsString(parameters, "MATCH_ID", context),
-                                 name=self.parameterAsString(parameters, "MATCH_NAME", context),
-                                 category=self.parameterAsString(parameters, "MATCH_CATEGORY", context),
-                                 radius_m=self.parameterAsDouble(parameters, "MATCH_RADIUS", context)),
-                            Path(census) if census else None,
-                            self.parameterAsString(parameters, "REGION_KEY", context),
-                            Path(local) if local else None)
+            provider = self.parameterAsEnum(parameters, "POP_SOURCE", context)
+            tiles = self.parameterAsFile(parameters, "TILES", context)
+            if tiles and local:
+                raise GeoError("Choose a tile folder or one file")
+            local = local or tiles
+            standalone = (raster or census or local or provider) and not points and not count and METRICS[index] in ("pop_km2", "wp_fraction")
+            with TemporaryDirectory() as workspace:
+                report = export(Path(self.parameterAsFile(parameters, "AREAS", context)),
+                                self.parameterAsString(parameters, "POPULATION", context),
+                                count,
+                                Path(points) if points else None,
+                                1 if standalone else self.parameterAsDouble(parameters, "THRESHOLD", context),
+                                METRICS[index],
+                                dest, context.transformContext(), lambda: check_cancelled(feedback),
+                                Path(raster) if raster else None,
+                                dict(id=self.parameterAsString(parameters, "MATCH_ID", context),
+                                     name=self.parameterAsString(parameters, "MATCH_NAME", context),
+                                     category=self.parameterAsString(parameters, "MATCH_CATEGORY", context),
+                                     radius_m=self.parameterAsDouble(parameters, "MATCH_RADIUS", context)),
+                                Path(census) if census else None,
+                                self.parameterAsString(parameters, "REGION_KEY", context),
+                                Path(local) if local else None, provider, workspace)
         except (ValueError, KeyError, TypeError, IndexError, OSError, RuntimeError, ArithmeticError) as exc:
             # Release Python exception frames holding QGIS objects before crossing SIP.
             message = str(exc)

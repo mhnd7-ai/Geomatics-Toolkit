@@ -270,3 +270,28 @@ Other jurisdictions can use the four-column CSV workflow.
 استخدم ملف GPW لأعداد السكان غير المعدلة بدقة 30 ثانية قوسية.
 يدعم حقل التعداد أيضًا ملف الولايات الأمريكي الأصلي الموضح أعلاه.
 اختر كود الولاية النصي من رقمين. القراءة من تعداد 2010 وليست من التقديرات السنوية.
+
+### 4C.4-F3.1 · Online windows, mosaics and Egypt
+
+Choose exactly one population input. With POP_SOURCE set to local (default)
+use TILES for a folder of 1–64 original .tif files of the same count product,
+epoch, resolution and NoData convention. Overlap and subpixel shifts fail.
+A virtual mosaic preserves native cells. Holes remain unknown. Alternatively
+choose an online source and leave the local inputs empty.
+
+- GHSL requests up to eight WFP 2025 projected 3ss tiles covering the layer
+  extent. GPW requests the NASA Earthdata GPWv4.11 **2015 UN WPP adjusted**
+  2020 count image at 30ss with nearest-neighbour sampling. This differs from
+  local unadjusted GPW. GPW requests are limited to 15,000 × 4,100 and 32M
+  cells north of 60°S. Transfers are temporary (384 MiB/file, 1 GiB total).
+  The provider receives tile IDs or the snapped bounding box. No point
+  records are sent. map.json records requests, hashes and grid metadata.
+- CAPMAS is an offline snapshot of [2017 final census counts](https://capmas.gov.eg/pdf/new_Pdf/201992611026_pop_e.pdf#page=21)
+  for all 27 governorates (94,798,827). Use one Egyptian governorate per row
+  and REGION_KEY pointing to ISO 3166-2 codes such as EG-ALX. No district
+  estimates or current projections. Check the boundary vintage.
+
+اختر مصدرًا واحدًا فقط. التحميل يرسل حدود النطاق أو أرقام البلاطات، ولا يرسل
+نقاط الخدمات. خيار GPW المباشر معدّل وفق تقديرات الأمم المتحدة. للتجميع
+اختر مجلد ملفات متوافقة دون تداخل. خيار الجهاز المركزي يعتمد نتائج تعداد
+2017 للمحافظات، ويحتاج كود المحافظة مثل EG-ALX.

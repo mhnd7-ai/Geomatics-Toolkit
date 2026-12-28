@@ -207,9 +207,10 @@ def verify(tmp):
     print("US state census passed", digest, flush=True)
     import count_grids
     count_grids.verify(tmp)
+    import sys
+    count_grids.sources(tmp, bool(os.environ.get("POP_LIVE")) or "--world" in sys.argv)
     if os.environ.get("GHSL_TEST_DIR"):
         count_grids.real_tiles(tmp, Path(os.environ["GHSL_TEST_DIR"]))
-    import sys
     if "--world" in sys.argv:
         if not os.environ.get("GHSL_TEST_DIR"):
             count_grids.live_sample(tmp)

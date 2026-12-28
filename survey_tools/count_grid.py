@@ -33,8 +33,13 @@ def product(filename):
 
 
 class CountGrid(PopulationGrid):
-    def __init__(self, path, source_crs, context, check):
-        info = product(path.name)
+    def __init__(self, path, source_crs, context, check, adjusted=False):
+        if adjusted:
+            info = dict(name="GPW", dataset="GPWv4 count adjusted to 2015 UN WPP",
+                        version="Revision 11 adjusted", year=2020, projection=False, arcseconds=30,
+                        attribution="NASA Earthdata / CIESIN", url="https://gis.earthdata.nasa.gov/")
+        else:
+            info = product(path.name)
         if not path.is_file() or not path.is_absolute():
             raise GeoError("Local GeoTIFF required")
         digest = filehash(path, check)

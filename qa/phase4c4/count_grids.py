@@ -133,3 +133,59 @@ def live_sample(tmp):
     path.write_bytes(data)
     del data
     real_tiles(tmp, folder)
+
+
+def sources(tmp, live):
+    from survey_tools.census_table import CAPMAS
+    from survey_tools.population_sources import requests_for
+    from worldpop_test import density
+    cache, opts = options(tmp)
+
+    def area(name, boxes):
+        rows = [record(QgsGeometry.fromRect(QgsRectangle(*box)), "local", "EGY", 1,
+                       "test", code, code) for code, box in boxes]
+        base = tmp/name
+        prepare(cache, check, check, rows, dict(opts, source="coverage"), base)
+        return base
+
+    assert len(CAPMAS) == 27 and sum(CAPMAS.values()) == 94798827
+    base = area("egy", [("EG-ALX", (29.90,31.18,29.95,31.22)), ("EG-C", (31.2,30,31.3,30.1))])
+    info, fs = density(base, tmp/"capmas", WORLDPOP="", POP_SOURCE=3)
+    assert {f["code"]: f["census_total"] for f in fs} == {"EG-ALX":5163750, "EG-C":9539673}
+    assert info["census"]["year"] == 2017
+    base = area("seam", [("A", (0,0,4/120,1/120))])
+    folder = tmp/"tiles"
+    folder.mkdir()
+    for col in (1, 2):
+        path = folder/f"GHS_POP_E2020_GLOBE_R2023A_4326_30ss_V1_0_R1_C{col}.tif"
+        write(path, (col-1)*2/120, 1/120, np.full((1,2), col), -200)
+    info, fs = density(base, tmp/"mosaic", WORLDPOP="", TILES=str(folder))
+    assert math.isclose(fs[0]["wp_total"], 6) and len(info["count_grid"]["tiles"]) == 2
+    for i, offset in enumerate([0, 1.5, 3]):
+        write(path, offset/120, 1/120, np.full((1,2), 2), -200)
+        try:
+            _, fs = density(base, tmp/f"shift{i}", WORLDPOP="", TILES=str(folder))
+        except QgsProcessingException:
+            assert i < 2
+        else:
+            assert i == 2 and QgsVariantUtils.isNull(fs[0]["wp_total"])
+            assert math.isclose(fs[0]["wp_fraction"], .75)
+    print("CAPMAS, seam, overlap, alignment and gap passed", flush=True)
+    bounds = (29.98,31.18,30.01,31.20)
+    assert len(requests_for(bounds, 1)) == 2
+    if live:
+        base = area("alexandria", [("A", bounds)])
+        for provider in (2, 1):
+            try:
+                info, fs = density(base, tmp/f"remote{provider}", WORLDPOP="", POP_SOURCE=provider)
+            except QgsProcessingException as exc:
+                if not any(m in str(exc) for m in ("Provider HTTP", "Network unavailable", "Provider cooldown")):
+                    raise
+                print("::warning::Remote sample unavailable", provider, flush=True)
+                continue
+            if provider == 1:
+                assert len(info["count_grid"]["tiles"]) == 2
+            else:
+                assert info["count_grid"]["version"] == "Revision 11 adjusted"
+            assert fs[0]["wp_total"] > 0
+            print("Auto population", info["count_grid"]["name"], fs[0]["wp_total"], flush=True)

@@ -71,3 +71,28 @@ def census_table(path, layer, key, check):
     if not values or values.keys() != codes or filehash(path, check) != digest:
         raise GeoError("Incomplete or changed census table / جدول غير مكتمل أو تغير أثناء القراءة")
     return values, dict(key=key, year=int(year), source=source, sha256=digest, matched=len(values))
+
+
+# CAPMAS 2017 final census totals, Statistical Yearbook, population table 2-13.
+CAPMAS = dict(zip(
+    "C ALX PTS SUZ DT DK SHR KB KFS GH MNF BH IS GZ BNS FYM MN AST SHG KN ASN LX BA WAD MT SIN JS".split(),
+    (9539673, 5163750, 749371, 728180, 1496765, 6492381, 7163824, 5627420, 3362185,
+     4999633, 4301601, 6171613, 1303993, 8632021, 3154100, 3596954, 5497095, 4383289,
+     4967409, 3164281, 1473975, 1250209, 359888, 241247, 425624, 450328, 102018)))
+CAPMAS_URL = "https://capmas.gov.eg/pdf/new_Pdf/201992611026_pop_e.pdf#page=21"
+
+
+def egypt(layer, key, regions, check):
+    if not regions or any(r[1] != "EGY" for r in regions) or layer.fields().indexOf(key) < 0:
+        raise GeoError("Select Egyptian governorates and their ISO 3166-2 field / اختر كود المحافظات")
+    values = {}
+    for f in layer.getFeatures(QgsFeatureRequest().setFlags(QgsFeatureRequest.NoGeometry)):
+        check()
+        code = str(f[key])
+        if code in values or not code.startswith("EG-") or code[3:] not in CAPMAS:
+            raise GeoError("Expected unique governorate codes such as EG-ALX")
+        values[code] = CAPMAS[code[3:]]
+    if not values:
+        raise GeoError("Empty governorate layer")
+    return values, dict(key=key, year=2017, source="CAPMAS", url=CAPMAS_URL,
+                        matched=len(values), column="2017 final census", level="ADM1")
