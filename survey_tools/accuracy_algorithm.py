@@ -45,6 +45,10 @@ class PopulationAccuracy(QgsProcessingAlgorithm):
         try:
             digest = filehash(path, check)
             results = compare(path, check)
+            if any(group.get("partial_sources") for group in results.values()):
+                feedback.pushWarning(label(
+                    "Masked cells may contain positive counts. Zero-fill results are hypothetical.",
+                    "قد تحتوي الخلايا المحجوبة على سكان. نتائج افتراض الصفر تقديرية فقط."))
             with collection(dest, check) as stage:
                 if digest != filehash(path, check):
                     raise ValueError("Table changed")

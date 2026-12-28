@@ -64,3 +64,40 @@ Bounds allow any nonnegative missing population, holding valid sums fixed.
 
 Same nominal year does not ensure identical enumeration dates. The
 scenario is sensitive to masks and the metric, with no definitive winner.
+
+## F5.2 · Testing the mask assumption
+
+The [2025 GHSL tile distributed by WFP](https://data.source.coop/wfp/jrc-ghsl-pop/r2023/GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0_R4_C19.tif)
+and the [2025 ArcGIS mirror](https://www.arcgis.com/home/item.html?id=9778e7bddfdc4b7889fd2f385e8346f0)
+differ around Luxembourg. Decode native LERC level 10 rows 182–185,
+columns 870–874 with validity flags, mosaic without interpolation and run
+`python qa/phase4c4/mask_audit.py reference.tif mirror.vrt`. Match product,
+units and epoch before running. The script checks grid registration.
+
+Of 1,310,720 cells, 1,151,426 were masked in the mirror. The reference
+contained 989,091 zeros and **162,335 positive fractions** in those cells,
+with maximum 0.999978 and sum 44,196.90 people across the full rectangle.
+All shared cells matched to relative tolerance 1e-6 and absolute tolerance
+1e-7. Within the Natural Earth country polygon alone, the reference sum
+was 665,487.73 versus 649,667.31 observed in the mirror, a gap of 15,820.42.
+Do not apply this difference to other grids or epochs. The direct JRC
+2020 endpoint redirected to maintenance. This test does not establish
+2020 mask semantics. No automatic zero replacement or correction is applied.
+
+### National comparisons for 2020
+
+[countries2020.csv](countries2020.csv) uses the F5 extraction method with
+Natural Earth ADM0_A3 and the F5.1 2020 GHSL mirror. WorldPop uses the
+country directory and lowercase country filename for each ISO3 code.
+NASA GPW requests use 120 pixels per degree, with west/south/east/north
+bounds 5/49/7/51 for LUX, 9/47/10/48 for LIE and 103/1/105/3 for SGP.
+References are [Eurostat January totals](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?lang=en&sex=T&age=TOTAL&geo=LU&geo=LI&time=2020)
+and [SingStat total population](https://tablebuilder.singstat.gov.sg/api/table/tabledata/M810001?timeFilter=2020).
+Keep these national series separate from Mexican states. Reference dates,
+country sizes, shorelines and boundaries can affect discrepancies.
+
+Strict four-way n = 0. GPW alone has two complete national observations.
+If masked cells are assigned zero, n = 3 and MAPE is 18.2709% WorldPop,
+1.8411% GHSL and 9.6320% adjusted GPW. These scenario errors do not
+support a ranking. Both QGIS jobs replay the measured CSV and synthetic
+mask tests. The raster downloads and real cell audit ran locally.

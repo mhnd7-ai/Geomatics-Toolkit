@@ -94,6 +94,31 @@ def international(tmp, base, code, polygon):
             assert abs(scores[source]["mape_pct"]-expected_pct) < 0.00001
         assert measured["absolute_error_lower_bounds"]["worldpop"]["mape_pct"] < 4.70
         print("F5.1 Mexico 2020 measured scenario passed",flush=True)
+        from mask_audit import audit
+        source, mirror = tmp/"original.tif", tmp/"masked.tif"
+        write(source, 0, 1, np.array([[0., .75, 10., -9999.]]), -9999)
+        write(mirror, 0, 1, np.array([[-9999., -9999., 10., -9999.]]), -9999)
+        report = audit(source, mirror)
+        assert report["masked_positive"] == report["masked_zero"] == report["masked_unknown"] == 1
+        assert report["omitted_sum"] == .75
+        write(mirror, 1/240, 1, np.zeros((1,3)), -9999)
+        try:
+            audit(source, mirror)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Accepted half-cell shift")
+        run = processing.run("surveytools:population_accuracy", dict(
+            TABLE=str(real.with_name("countries2020.csv")), OUTPUT=str(tmp/"countries-real")))
+        nation = json.loads(Path(run["JSON"]).read_text())["years"]["2020"]
+        assert nation["common_codes"] == []
+        assert nation["partial_sources"]["LIE"] == ["ghsl","worldpop"]
+        assert nation["partial_sources"]["SGP"] == ["ghsl","gpw","worldpop"]
+        scenario = nation["masked_as_zero_scenario"]
+        assert scenario["codes"] == ["LIE","LUX","SGP"]
+        for source, pct in (("worldpop",18.27093), ("ghsl",1.84114), ("gpw",9.63199)):
+            assert abs(scenario["scores"][source]["mape_pct"]-pct) < 0.00001
+        print("F5.2 mask and national scenarios passed",flush=True)
     print("F5.1 coverage passed",code,flush=True)
     print("F5 paired counts passed",code,flush=True)
     assert expected > 0

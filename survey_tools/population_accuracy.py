@@ -42,7 +42,7 @@ def compare(path, check):
         for row in rows:
             check()
             if len(row) != len(header):
-                raise ValueError("Expected six columns")
+                raise ValueError(f"Expected {len(header)} columns")
             code, year = row[:2]
             group = groups.setdefault(year, {})
             if (not code or code.strip() != code or code in group or len(year) != 4
@@ -90,6 +90,10 @@ def compare(path, check):
                          if a in v and b in v]).items() if k in ("n","bias","mae","rmse")}
                          for a,b in combinations(SOURCES[1:],2)})
         if header == extended:
+            output[year]["partial_sources"] = {
+                code: sorted(name for name, fraction in row.items() if fraction < 1)
+                for code, row in fractions[year].items() if any(f < 1 for f in row.values())
+            }
             output[year]["coverage"] = fractions[year]
             scenario = matched(observed[year])
             output[year]["masked_as_zero_scenario"] = scenario
