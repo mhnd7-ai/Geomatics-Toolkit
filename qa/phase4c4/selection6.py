@@ -68,3 +68,46 @@ def international(tmp,base,code,row):
     assert report["selected"]["source"] == "official" and len(report["rejected"]) == 3
     assert values == {str(row["id"]):42}
     print("F6 international passed",code,flush=True)
+
+
+def national(tmp):
+    from checks import check, options, prepare, record
+    from qgis.core import QgsGeometry, QgsRectangle
+    from survey_tools.national import EDITIONS
+    from survey_tools.population_accuracy import read_counts
+    cache, opts = options(tmp)
+    algo = "surveytools:national_census"
+    damaged = tmp/"damaged.csv"
+    damaged.write_bytes(b"<html>error</html>")
+    try:
+        processing.run(algo,dict(EDITION=0,LOCAL=str(damaged),OUTPUT=str(tmp/"refused")))
+    except QgsProcessingException:
+        assert not (tmp/"refused").exists()
+    else:
+        raise AssertionError("Accepted damaged file")
+    for i,(iso,level,year) in enumerate(EDITIONS):
+        params = dict(EDITION=i,OUTPUT=str(tmp/("national-"+iso)))
+        fixture = Path(__file__).parent/"f7"/EDITIONS[(iso,level,year)][3]
+        mode = "live and offline"
+        try:
+            out = processing.run(algo,params)
+        except QgsProcessingException as exc:
+            print("F7 unavailable",iso,str(exc)[:160],flush=True)
+            mode = "fixture only"
+            out = processing.run(algo,dict(params,LOCAL=str(fixture)))
+        raw = Path(out["RAW"])
+        assert raw.read_bytes() == fixture.read_bytes()
+        replay = processing.run(algo,dict(EDITION=i,LOCAL=str(raw),OUTPUT=str(tmp/("offline-"+iso))))
+        assert Path(out["CSV"]).read_bytes() == Path(replay["CSV"]).read_bytes()
+        rows = read_counts(Path(out["CSV"]),check)[0][str(year)]
+        assert len(rows) == [52,27,16][i]
+        expected = [{"06":37253956,"36":19378102},{"35":44411238},{"09012":699928}][i]
+        base = tmp/("areas-"+iso)
+        polygons = [record(QgsGeometry.fromRect(QgsRectangle(j,0,j+1,1)), "local",iso,level,
+                           "test",code,code) for j,code in enumerate(expected)]
+        prepare(cache,check,check,polygons,dict(opts,source="coverage"),base)
+        item = entry(tmp,base,iso,level,year)
+        item.update(national=raw.relative_to(tmp).as_posix())
+        report,values = run(tmp,"join-"+iso,iso,level,year,[item])
+        assert values == expected and report["selected"]["table_sha256"] == EDITIONS[(iso,level,year)][2]
+        print("F7",mode,"passed",iso,len(rows),values,flush=True)

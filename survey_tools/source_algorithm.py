@@ -74,6 +74,14 @@ def inspect(root, item, scope, trust, check):
     if pinned:
         rows = {k:dict(official=v) for k,v in INEGI.items()}
         info.update(reference=ITER)
+    elif "national" in item:
+        from .national import counts, EDITIONS
+        raw = local(root,item["national"])
+        national = counts(raw,scope,check)
+        if not codes <= national.keys() or "table" in item:
+            raise ValueError("Use matching official codes and one national source")
+        rows = {k:dict(official=national[k]) for k in codes}
+        info.update(reference=EDITIONS[scope][1],table=str(raw),table_sha256=EDITIONS[scope][2])
     elif scope == ("EGY",1,2017) and codes <= {"EG-"+k for k in CAPMAS}:
         rows = {k:dict(official=CAPMAS[k[3:]]) for k in codes}
         info.update(reference=CAPMAS_URL)

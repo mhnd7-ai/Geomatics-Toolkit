@@ -219,6 +219,8 @@ def verify(tmp):
             count_grids.live_sample(tmp)
         from worldpop_test import world
         world(tmp)
+        from selection6 import national
+        national(tmp)
     registry.removeProvider(provider)
     print("4C.4 passed: five metrics, rates, NULL, zeros, thresholds, spatial assignment and protections")
 

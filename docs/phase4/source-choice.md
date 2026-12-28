@@ -49,3 +49,30 @@ otherwise unresolved edition ties require manual review.
 Open data.gpkg and use f6_people. Inspect selection.json for candidate
 decisions, hashes, local file paths and scores. A failed selection returns
 a Processing error without publishing a layer.
+
+## F7 · Official downloads
+
+Run **Retrieve official census counts** (`surveytools:national_census`).
+Select one edition and a new folder. Leave LOCAL empty for HTTPS or
+supply the matching original file to work offline.
+
+| Edition | Coverage | Join key |
+|---|---|---|
+| [US Census Bureau](https://www2.census.gov/programs-surveys/popest/datasets/2010-2019/national/totals/nst-est2019-alldata.csv) | 2010 census, 50 states, DC and Puerto Rico separately | two-digit STATE, e.g. 06 |
+| [IBGE SIDRA](https://apisidra.ibge.gov.br/values/t/4714/n3/all/v/93/p/2022) | Brazil 2022, 27 federation units | two-digit D1C, e.g. 35 |
+| [INEGI ITER](https://www.inegi.org.mx/contenidos/programas/ccpv/2020/datosabiertos/iter/iter_09_cpv2020_csv.zip) | Mexico City 2020, 16 boroughs | ENTIDAD + MUN, e.g. 09012 |
+
+Outputs include the original file, counts.csv for F5, and source.json
+with the publisher, URL, scope, offline flag and checksums. The US table
+uses CENSUS2010POP, regardless of the estimates in later columns.
+The QA directory qa/phase4c4/f7 contains unchanged copies from the
+three publishers above. Acceptance logs distinguish live downloads from
+fixture-only runs. File changes require review before a new digest is accepted.
+
+To use with F6, keep the downloaded folder below the catalogue directory.
+For reviewed boundaries replace table, table_sha256 and reference with
+`"national":"download/states.csv"` (or download/ibge.json or download/iter.zip).
+F6 verifies the raw file against the selected scope and allows subsets
+with exact official codes. Preserve leading zeros. The built-in Mexico City
+boundary ZIP still uses its bundled counts. F7 retrieves counts only.
+Egypt remains on the existing local CAPMAS series.
