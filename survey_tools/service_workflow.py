@@ -142,6 +142,8 @@ class SurveyProvider(QgsProcessingProvider):
         self.addAlgorithm(ThematicStyle())
         from .population_services import PopulationServices
         self.addAlgorithm(PopulationServices())
+        from .accuracy_algorithm import PopulationAccuracy
+        self.addAlgorithm(PopulationAccuracy())
         from .earth_engine import EarthEngineTask
         self.addAlgorithm(EarthEngineTask())
         from .earth_engine_cloud import EarthEngineCloud

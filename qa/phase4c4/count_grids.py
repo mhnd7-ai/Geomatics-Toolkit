@@ -68,6 +68,20 @@ def international(tmp, base, code, polygon):
     x, y = math.floor(p.x()*120)/120, math.ceil(p.y()*120)/120
     box = QgsGeometry.fromRect(QgsRectangle(x, y-3/120, x+3/120, y))
     expected = polygon.intersection(box).area() * 14400 * 10
+    import processing
+    table = tmp/(code+"-comparison.csv")
+    value = round(expected)+100
+    table.write_text("code,year,official,worldpop,ghsl,gpw\n"
+                     f"{code},2020,{value},{value+5},{value-5},{value+10}\n"
+                     f"{code},2025,,,20,\n", encoding="utf-8")
+    result = processing.run("surveytools:population_accuracy", dict(TABLE=str(table), OUTPUT=str(tmp/(code+"-accuracy"))))
+    import json
+    from pathlib import Path
+    years = json.loads(Path(result["JSON"]).read_text())["years"]
+    assert years["2020"]["common_sample"]["ghsl"]["bias"] == -5
+    assert years["2020"]["model_pairs"]["gpw_minus_ghsl"]["rmse"] == 15
+    assert years["2025"]["against_official"]["ghsl"]["n"] == 0
+    print("F5 paired counts passed",code,flush=True)
     assert expected > 0
     from cloud import verify_drive
     local = verify_drive(tmp, (x,y,code))

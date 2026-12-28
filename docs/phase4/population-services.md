@@ -383,3 +383,22 @@ Older tasks and split exports require manual retrieval.
 والمشروع نفسه، وحدد ملف task.json الأصلي مع مجلد جديد وفعّل التنزيل.
 ظهور COMPLETED يعني انتهاء التصدير فقط. تأكد من وجود download في status.json
 للتحقق من نجاح التنزيل. تظل نسخة Drive محفوظة.
+
+### 4C.4-F5 · Compare population counts by year
+
+Use surveytools:population_accuracy with [this example](../qa/phase4c4f5/README.md).
+UTF-8 CSV columns in order: code,year,official,worldpop,ghsl,gpw.
+Supply one row per region and year, one geographic level per analysis, and
+one consistent product per column. Use full counts on matching boundaries.
+Leave missing and partial totals blank. Zero is a valid observation.
+The tool cannot verify boundary vintage or source independence from a CSV.
+
+accuracy.json groups by year. Differences and bias are model minus reference
+(or second minus first). MAE and RMSE are in people. MAPE averages absolute
+percentage errors for positive references only. WAPE divides total absolute
+error by total reference population. Each comparison reports its sample size.
+Compare model performance using common_sample only. Empty groups have n=0.
+Model-to-model differences measure agreement, not truth.
+
+اختر جدولًا لنفس المستوى الإداري والحدود. اترك الإجماليات الناقصة فارغة.
+قارن النماذج على العينة المشتركة فقط. لا تقارن نسب الخطأ لسنوات أو مناطق مختلفة.
