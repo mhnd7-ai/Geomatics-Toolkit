@@ -20,15 +20,28 @@ def score(pairs):
                 wape_pct=100*math.fsum(absolute)/total if total else None)
 
 
+def matched(regions):
+    common = {k:v for k,v in regions.items() if len(v) == len(SOURCES)}
+    return dict(codes=sorted(common),
+                scores={s: score([(v["official"], v[s]) for v in common.values()])
+                        for s in SOURCES[1:]},
+                pairs={b+"_minus_"+a: {k:x for k,x in score([(v[a],v[b]) for v in common.values()]).items()
+                                       if k in ("n","bias","mae","rmse")}
+                       for a,b in combinations(SOURCES[1:],2)})
+
+
 def compare(path, check):
-    groups = {}
+    groups, observed, fractions = {}, {}, {}
     with path.open(encoding="utf-8-sig", newline="") as stream:
         rows = csv.reader(stream, strict=True)
-        if next(rows, None) != ["code","year",*SOURCES]:
+        header = next(rows, None)
+        base = ["code","year",*SOURCES]
+        extended = base + [s+"_coverage" for s in SOURCES[1:]]
+        if header not in (base, extended):
             raise ValueError("Expected code,year,official,worldpop,ghsl,gpw")
         for row in rows:
             check()
-            if len(row) != 6:
+            if len(row) != len(header):
                 raise ValueError("Expected six columns")
             code, year = row[:2]
             group = groups.setdefault(year, {})
@@ -44,13 +57,24 @@ def compare(path, check):
                     values[name] = value
             if not values:
                 raise ValueError("Empty population row")
+            observed.setdefault(year, {})[code] = values.copy()
+            coverage = fractions.setdefault(year, {})[code] = {}
+            for name, raw in zip(SOURCES[1:], row[6:]):
+                if not raw and name not in values:
+                    continue
+                fraction = float(raw)
+                if name not in values or not 0 < fraction <= 1:
+                    raise ValueError("Each observed count requires coverage in (0,1]")
+                coverage[name] = fraction
+                if fraction < 1:
+                    del values[name]
             group[code] = values
     if not groups:
         raise ValueError("Empty table")
     output = {}
     for year, regions in groups.items():
         check()
-        common = [v for v in regions.values() if len(v) == 4]
+        common = matched(regions)
         differences = {}
         for code, values in regions.items():
             check()
@@ -60,8 +84,26 @@ def compare(path, check):
             regions=len(regions), differences=differences,
             against_official={s: score([(v["official"], v[s]) for v in regions.values()
                                         if "official" in v and s in v]) for s in SOURCES[1:]},
-            common_sample={s: score([(v["official"], v[s]) for v in common]) for s in SOURCES[1:]},
+            common_sample=common["scores"], common_codes=common["codes"],
+            common_pairs=common["pairs"],
             model_pairs={b+"_minus_"+a: {k:x for k,x in score([(v[a],v[b]) for v in regions.values()
                          if a in v and b in v]).items() if k in ("n","bias","mae","rmse")}
                          for a,b in combinations(SOURCES[1:],2)})
+        if header == extended:
+            output[year]["coverage"] = fractions[year]
+            scenario = matched(observed[year])
+            output[year]["masked_as_zero_scenario"] = scenario
+            # A nonnegative missing population can erase a shortfall but never an excess.
+            bounds = {}
+            for source in SOURCES[1:]:
+                pairs = []
+                for code in scenario["codes"]:
+                    check()
+                    values = observed[year][code]
+                    reference, count = values["official"], values[source]
+                    if fractions[year][code][source] < 1:
+                        count = max(reference, count)
+                    pairs.append((reference, count))
+                bounds[source] = {k:v for k,v in score(pairs).items() if k != "bias"}
+            output[year]["absolute_error_lower_bounds"] = bounds
     return output

@@ -39,3 +39,28 @@ grids with fractional edge weighting. No interpolation of missing cells.
 
 Reference dates and boundary editions can differ. Shared census inputs
 mean these comparisons do not independently validate model accuracy.
+
+## F5.1 · Same-year sensitivity check
+
+Run matched2020.csv on both QGIS builds. The five inland entities use
+the same Natural Earth geometries for all three grids and INEGI references
+as above. Reuse the corresponding observed 2020 totals in coverage.csv.
+For GHSL use [ArcGIS GHSL 2020](https://www.arcgis.com/home/item.html?id=43f0081dde58442b9da8cd03fc53b72d)
+at native level 10, ImageServer/tile/10/row/column. Mosaic the union of
+the five bounding box tile sets (153 LERC tiles, 256 px each), retain
+validity masks and apply the same fractional cells method. This is a
+third-party mirror. All tiles retrieved, but valid cells occupy only
+8.81–49.70% of polygon area. The mask may encode uninhabited land.
+It cannot independently establish that all masked counts are zero.
+
+Strict four-way n = 0. Scenario n = 5 assumes zero outside valid cells.
+Bounds allow any nonnegative missing population, holding valid sums fixed.
+
+| Model | Scenario MAPE | Scenario WAPE | Minimum possible MAPE |
+|---|---:|---:|---:|
+| WorldPop | 6.9131% | 8.9180% | 4.6981% |
+| GHSL | 8.5496% | 14.8395% | 0.5748% |
+| GPW adjusted | 4.7188% | 9.2131% | 4.7188% |
+
+Same nominal year does not ensure identical enumeration dates. The
+scenario is sensitive to masks and the metric, with no definitive winner.

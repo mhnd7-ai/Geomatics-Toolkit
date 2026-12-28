@@ -27,8 +27,8 @@ class PopulationAccuracy(QgsProcessingAlgorithm):
         return PopulationAccuracy()
 
     def shortHelpString(self):
-        return label("CSV: code,year,official,worldpop,ghsl,gpw. Use identical boundaries and complete counts. Leave missing totals blank.",
-                     "استخدم حدودًا متطابقة ومجاميع كاملة واترك القيم المفقودة فارغة. افصل السنوات والمنتجات المختلفة.")
+        return label("CSV: code,year,official,worldpop,ghsl,gpw. For partial sums append worldpop_coverage,ghsl_coverage,gpw_coverage (fractions). Partial rows enter a separate zero-fill scenario only. Leave missing totals blank.",
+                     "أضف نسب التغطية للمجاميع الجزئية لتحليلها منفصلة بافتراض صفر للخلايا المفقودة واترك القيم المفقودة فارغة. افصل السنوات والمنتجات المختلفة.")
 
     def initAlgorithm(self, config=None):
         self.addParameter(QgsProcessingParameterFile("TABLE", label("Population CSV", "جدول السكان")))

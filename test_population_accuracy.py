@@ -24,3 +24,22 @@ class Accuracy(unittest.TestCase):
         for row in ["A,2020,1,-1,,", "A,2020,2,nan,,", "A,2020,2,,,\nA,2020,2,,,", "A,2020,,,,"]:
             with self.assertRaises(ValueError):
                 self.evaluate(row)
+
+    def test_coverage_scenario(self):
+        with TemporaryDirectory() as folder:
+            p = Path(folder)/"input.csv"
+            header = "code,year,official,worldpop,ghsl,gpw,worldpop_coverage,ghsl_coverage,gpw_coverage\n"
+            for invalid in ["0", "-1", "1.1", "nan", "", "inf"]:
+                p.write_text(header+f"A,2020,1,1,1,1,{invalid},1,1")
+                with self.assertRaises(ValueError):
+                    compare(p, lambda:None)
+            p.write_text(header+"A,2020,10,0,8,5,0.9,1,1\nB,2020,20,22,23,24,1,1,1\nA,2025,10,,8,9,,1,1")
+            result = compare(p, lambda:None)
+            year = result["2020"]
+            self.assertEqual(year["common_codes"],["B"])
+            self.assertEqual(year["absolute_error_lower_bounds"]["worldpop"]["mae"],1)
+            self.assertEqual(year["absolute_error_lower_bounds"]["ghsl"]["mae"],2.5)
+            self.assertEqual(year["against_official"]["worldpop"]["n"],1)
+            self.assertEqual(year["common_pairs"]["ghsl_minus_worldpop"]["bias"],1)
+            self.assertEqual(year["masked_as_zero_scenario"]["scores"]["worldpop"]["mae"],6)
+            self.assertEqual(result["2025"]["masked_as_zero_scenario"]["codes"],[])

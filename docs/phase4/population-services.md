@@ -402,3 +402,16 @@ Model-to-model differences measure agreement, not truth.
 
 اختر جدولًا لنفس المستوى الإداري والحدود. اترك الإجماليات الناقصة فارغة.
 قارن النماذج على العينة المشتركة فقط. لا تقارن نسب الخطأ لسنوات أو مناطق مختلفة.
+
+### F5.1 · Coverage-aware comparison
+
+For partial sums use the [extended table](../qa/phase4c4f5/matched2020.csv).
+Append worldpop_coverage,ghsl_coverage,gpw_coverage to the original header.
+Enter the observed sum with its valid area fraction in (0,1], or leave both
+blank. Use 1 only for confirmed complete totals. Keep one boundary edition
+and administrative level per file. Years are never interpolated or pooled.
+Only complete counts enter strict scores. common_pairs uses exactly the
+same four-way sample for each pair. masked_as_zero_scenario reports a
+separate hypothetical comparison on rows with all four observations.
+absolute_error_lower_bounds allows nonnegative additions to partial sums.
+These minima are not estimates or confidence intervals.

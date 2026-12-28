@@ -71,16 +71,30 @@ def international(tmp, base, code, polygon):
     import processing
     table = tmp/(code+"-comparison.csv")
     value = round(expected)+100
-    table.write_text("code,year,official,worldpop,ghsl,gpw\n"
-                     f"{code},2020,{value},{value+5},{value-5},{value+10}\n"
-                     f"{code},2025,,,20,\n", encoding="utf-8")
+    table.write_text("code,year,official,worldpop,ghsl,gpw,worldpop_coverage,ghsl_coverage,gpw_coverage\n"
+                     f"{code},2020,{value},{value+5},{value-5},{value+10},1,1,1\n"
+                     f"{code},2025,{value},10,20,30,0.99,1,1\n", encoding="utf-8")
     result = processing.run("surveytools:population_accuracy", dict(TABLE=str(table), OUTPUT=str(tmp/(code+"-accuracy"))))
     import json
     from pathlib import Path
     years = json.loads(Path(result["JSON"]).read_text())["years"]
     assert years["2020"]["common_sample"]["ghsl"]["bias"] == -5
     assert years["2020"]["model_pairs"]["gpw_minus_ghsl"]["rmse"] == 15
-    assert years["2025"]["against_official"]["ghsl"]["n"] == 0
+    assert years["2025"]["against_official"]["worldpop"]["n"] == 0
+    assert years["2025"]["common_codes"] == []
+    assert years["2025"]["masked_as_zero_scenario"]["pairs"]["gpw_minus_ghsl"]["bias"] == 10
+    if code == "MEX":
+        real = Path(__file__).resolve().parents[2]/"docs/qa/phase4c4f5/matched2020.csv"
+        run = processing.run("surveytools:population_accuracy", dict(TABLE=str(real), OUTPUT=str(tmp/"mex-real")))
+        measured = json.loads(Path(run["JSON"]).read_text())["years"]["2020"]
+        assert measured["common_codes"] == []
+        scores = measured["masked_as_zero_scenario"]["scores"]
+        for source, expected_pct in (("gpw",4.71876), ("worldpop",6.91312), ("ghsl",8.54964)):
+            assert scores[source]["n"] == 5
+            assert abs(scores[source]["mape_pct"]-expected_pct) < 0.00001
+        assert measured["absolute_error_lower_bounds"]["worldpop"]["mape_pct"] < 4.70
+        print("F5.1 Mexico 2020 measured scenario passed",flush=True)
+    print("F5.1 coverage passed",code,flush=True)
     print("F5 paired counts passed",code,flush=True)
     assert expected > 0
     from cloud import verify_drive
