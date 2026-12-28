@@ -153,7 +153,20 @@ def sources(tmp, live):
     info, fs = density(base, tmp/"capmas", WORLDPOP="", POP_SOURCE=3)
     assert {f["code"]: f["census_total"] for f in fs} == {"EG-ALX":5163750, "EG-C":9539673}
     assert info["census"]["year"] == 2017
+    import processing
+    import json
+    task = processing.run("surveytools:earth_engine_gpw", dict(
+        AREAS=str(base/"coverage/data.gpkg"), YEAR=4, OUTPUT=str(tmp/"ee")))
+    script = (tmp/"ee/export.js").read_text()
+    receipt = json.loads((tmp/"ee/task.json").read_text())
+    assert "crsTransform: nativeGrid.transform" in script and "EG-ALX" not in script
+    assert not receipt["submitted"] and receipt["year"] == 2020 and task["SCRIPT"]
     base = area("seam", [("A", (0,0,4/120,1/120))])
+    ee_path = tmp/receipt["expected_file"]
+    write(ee_path, 0, 1/120, np.full((1,4), 5.), -9999)
+    info, fs = density(base, tmp/"ee-return", WORLDPOP="", COUNT_GRID=str(ee_path))
+    assert info["count_grid"]["distribution"] == "Earth Engine" and math.isclose(fs[0]["wp_total"], 20)
+    print("Earth Engine local task and simulated return passed", flush=True)
     folder = tmp/"tiles"
     folder.mkdir()
     for col in (1, 2):

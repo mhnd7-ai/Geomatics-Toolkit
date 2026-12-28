@@ -142,6 +142,8 @@ class SurveyProvider(QgsProcessingProvider):
         self.addAlgorithm(ThematicStyle())
         from .population_services import PopulationServices
         self.addAlgorithm(PopulationServices())
+        from .earth_engine import EarthEngineTask
+        self.addAlgorithm(EarthEngineTask())
         for name in TITLES:
             self.addAlgorithm(AtlasData(name))
         self.addAlgorithm(ServiceAnalysis())

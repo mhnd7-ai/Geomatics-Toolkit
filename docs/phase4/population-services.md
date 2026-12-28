@@ -295,3 +295,28 @@ choose an online source and leave the local inputs empty.
 نقاط الخدمات. خيار GPW المباشر معدّل وفق تقديرات الأمم المتحدة. للتجميع
 اختر مجلد ملفات متوافقة دون تداخل. خيار الجهاز المركزي يعتمد نتائج تعداد
 2017 للمحافظات، ويحتاج كود المحافظة مثل EG-ALX.
+
+### 4C.4-F4 · Prepare Earth Engine GPW exports
+
+In QGIS Processing use **Prepare Earth Engine GPW export**
+(`surveytools:earth_engine_gpw`). Choose audited 4B polygons, a five-year
+epoch between 2000 and 2020 and a fresh folder. Inspect task.json and
+export.js. The JavaScript contains the snapped WGS84 bounding rectangle,
+not polygon attributes or service locations. It is generated offline.
+Review the extent before using the [Code Editor](https://code.earthengine.google.com/)
+with your authorized Earth Engine project. Run the script, then review
+and start the proposed task in Tasks. Download the Drive GeoTIFF, keeping
+its filename, and choose COUNT_GRID in Population and service coverage maps.
+Use the same boundaries. No account, credential or task submission is
+handled by the plugin. The manifest records preparation only.
+
+The [unadjusted count collection](https://developers.google.com/earth-engine/datasets/catalog/CIESIN_GPWv411_GPW_Population_Count)
+is exported using its native projection and affine transform. Missing
+values use -9999. The plugin checks returned grid metadata but cannot
+authenticate a local file or guarantee the cloud job ran. No live cloud
+task was submitted during development.
+
+اختر «تجهيز تصدير GPW من Earth Engine» وحدد المناطق والسنة ومجلدًا جديدًا.
+راجع نطاق التصدير في export.js قبل تشغيله في محرر Google Earth Engine.
+ابدأ المهمة من Tasks ثم أعد استيراد ملف Drive بنفس اسمه في COUNT_GRID.
+الإضافة لا تسجّل الدخول ولا ترفع أي بيانات تلقائيًا.

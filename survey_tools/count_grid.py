@@ -12,6 +12,10 @@ from .worldpop_zones import PopulationGrid
 
 
 def product(filename):
+    if re.fullmatch(r"ee_gpw_v4_population_count_rev11_(2000|2005|2010|2015|2020)_30_sec\.tif", filename):
+        info = product(filename[3:])
+        info.update(distribution="Earth Engine", collection="CIESIN/GPWv411/GPW_Population_Count")
+        return info
     match = re.fullmatch(
         r"GHS_POP_E([0-9]{4})_GLOBE_R2023A_4326_(30|3)ss_V1_0(?:_R[0-9]+_C[0-9]+)?\.tif",
         filename, re.I)
