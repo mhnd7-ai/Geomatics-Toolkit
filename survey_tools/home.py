@@ -34,30 +34,30 @@ GROUPS = [
     ("Settings", "الإعدادات"),
     ("Help and documentation", "المساعدة والدليل"),
 ]
-EXTRA = [
-    ("Workflow builder", "الباني المرئي"),
-    ("Batch processing", "المعالجة بالدفعات"),
-    ("Atlas generator", "إنشاء الأطلس"),
-    ("Reports", "التقارير"),
-]
-HINTS = [
-    (
+EXTRA = {
+    "workflow": ("Workflow builder", "الباني المرئي"),
+    "batch": ("Batch processing", "المعالجة بالدفعات"),
+    "atlas": ("Atlas generator", "إنشاء الأطلس"),
+    "reports": ("Reports", "التقارير"),
+}
+HINTS = {
+    "workflow": (
         "Drag operations onto the canvas. Save as JSON before running.",
         "اسحب العمليات للوحة واحفظ ملف JSON قبل التشغيل.",
     ),
-    (
+    "batch": (
         "Open a workflow with $input and select files or a folder.",
         "افتح سير عمل فيه ‎$input واختر ملفات أو مجلدًا.",
     ),
-    (
+    "atlas": (
         "Use polygons and service points on one projected metre grid.",
         "اختر مضلعات ونقط خدمات بنفس النظام المسقط بالمتر.",
     ),
-    (
+    "reports": (
         "In the builder, add a report operation and select an unused directory.",
         "أضف عملية تقرير في الباني واختر مجلدًا جديدًا غير مستخدم.",
     ),
-]
+}
 
 
 LEGACY = tuple("import_xy export_xy reproject measure count_layers pdf inspect resection dem repeat traverse "
@@ -124,7 +124,7 @@ class Home(QDialog):
         self.setWindowTitle(plugin.menu)
         self.tools = SurveyDialog(plugin.iface)
         self.tools.setParent(self, Qt.Dialog)
-        self.names = {**self.tools.registry, **dict(zip(("workflow","batch","atlas","reports"), EXTRA, strict=True))}
+        self.names = {**self.tools.registry, **EXTRA}
         self.groups = dict(zip(LEGACY, [
             2,
             2,
@@ -327,7 +327,7 @@ class Home(QDialog):
             self.tools.task.setCurrentIndex(self.tools.task.findData(i))
             self.detail.setText(self.tools.hint.text())
         else:
-            self.detail.setText(self.t(*HINTS[("workflow","batch","atlas","reports").index(i)]))
+            self.detail.setText(self.t(*HINTS[i]))
 
     def toggle(self):
         stars = load("stars")

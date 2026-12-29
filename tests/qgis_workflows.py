@@ -2326,6 +2326,16 @@ class DialogTests(unittest.TestCase):
         d.language.setCurrentIndex(0)
         self.assertEqual(d.task.currentData(), "count_layers")
         self.assertTrue(d.execute())
+        from survey_tools.field_geometry import field_key
+        self.assertEqual(field_key(4), "locate")
+        with self.assertRaises(ValueError):
+            field_key(-1)
+        d.task.insertItem(0, "Locate", "locate")
+        d.task.setCurrentIndex(0)
+        d.layer.setEnabled(False)
+        with patch("survey_tools.plugin.run_field_tool") as run:
+            d.execute()
+            self.assertEqual(run.call_args.args[1], "locate")
         d.task.addItem("Unknown", "unregistered")
         d.task.setCurrentIndex(d.task.findData("unregistered"))
         with self.assertRaises(ValueError):

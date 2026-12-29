@@ -7,10 +7,11 @@ from qgis.core import (
     NULL, Qgis, QgsDistanceArea, QgsFeatureRequest, QgsField, QgsProject, edit,
 )
 
-ACTIONS = [
-    ("Service distribution by neighborhood", "توزيع الخدمات حسب الحي"),
-    ("Population and service indicators", "مؤشرات السكان والخدمات"),
-]
+COMMUNITY = {
+    "services": ("Service distribution by neighborhood", "توزيع الخدمات حسب الحي"),
+    "indicators": ("Population and service indicators", "مؤشرات السكان والخدمات"),
+}
+ACTIONS = [COMMUNITY["services"], COMMUNITY["indicators"]]
 
 
 def check_neighborhoods(layer, t):

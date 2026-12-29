@@ -14,9 +14,9 @@ from qgis.core import QgsFieldProxyModel
 from qgis.gui import QgsFieldComboBox
 
 from .service_workflow import SurveyProvider
-from .community import ACTIONS, count_services, indicators
+from .community import COMMUNITY, count_services, indicators
 from .field_tools import dem_dialog, resection_dialog
-from .field_geometry import TOOLS, run_field_tool
+from .field_geometry import FIELD_ACTIONS, run_field_tool
 from .survey_dialogs import compare_dialog, traverse_dialog
 from .operations import export_pdf, export_points, import_points, inspect, measure
 
@@ -150,8 +150,8 @@ class SurveyTools:
 
 
 class SurveyDialog(QDialog):
-    field_ids = ("stations", "segments", "corners", "stake", "locate", "grades")
-    community_ids = ("services", "indicators")
+    field_ids = tuple(FIELD_ACTIONS)
+    community_ids = tuple(COMMUNITY)
     registry = {
         "import_xy": ("Import CSV points", "استيراد نقاط CSV"),
         "export_xy": ("Export XY points to CSV", "تصدير إحداثيات النقاط إلى CSV"),
@@ -164,8 +164,8 @@ class SurveyDialog(QDialog):
         "dem": ("Compare two DEMs", "مقارنة نموذجي ارتفاعات"),
         "repeat": ("Compare repeat surveys", "مقارنة رفعتين مساحيتين"),
         "traverse": ("Adjust closed traverse", "ضبط الترافيرس المغلق"),
-        **dict(zip(field_ids, (tool[0] for tool in TOOLS), strict=True)),
-        **dict(zip(community_ids, ACTIONS, strict=True)),
+        **{key: tool[0] for key, tool in FIELD_ACTIONS.items()},
+        **COMMUNITY,
     }
     actions = list(registry.values())
 
@@ -274,7 +274,7 @@ class SurveyDialog(QDialog):
                               self.t("Use the counted neighborhoods. Rates are per 10,000 residents.",
                                      "اختر طبقة الأحياء الناتجة عن العدّ. المعدل لكل ١٠ آلاف نسمة."))
         elif key in self.field_ids:
-            instruction = self.t(*TOOLS[self.field_ids.index(key)][1])
+            instruction = self.t(*FIELD_ACTIONS[key][1])
             self.hint.setText(instruction + " " + self.t(
                 "Uses selected features, or the whole layer. Choose a projected metre CRS.",
                 "تُستخدم المعالم المحددة أو الطبقة كلها. اختر طبقة بنظام مسقط بالمتر."))
@@ -329,7 +329,7 @@ class SurveyDialog(QDialog):
             "indicators": lambda: self.community_result(project, layer, key),
         }
         if key in self.field_ids:
-            return run_field_tool(self, self.field_ids.index(key), layer)
+            return run_field_tool(self, key, layer)
         if key not in handlers:
             raise ValueError(self.t("Unknown survey action", "أداة غير معروفة"))
         return handlers[key]()
