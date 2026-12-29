@@ -1,0 +1,162 @@
+"""One bulk query per indicator. No interpolation of missing country data."""
+import csv
+from datetime import date
+import json
+from .health_data import ISO, WHO, BANK, retrieve, series, number
+from .global_check import WPP, wpp
+from .stat_offices import OFFICES
+from .facility_sources import STATS, bulletin
+from .health_validation import egypt, medicare
+
+# UN members plus Palestine and Holy See. Leave other ISO areas available elsewhere.
+COUNTRIES = sorted(ISO-set("""ABW AIA ALA ASM ATA ATF BES BLM BMU BVT CCK COK CUW CXR CYM ESH FLK
+FRO GGY GIB GLP GRL GUF GUM HKG HMD IMN IOT JEY MAC MAF MNP MSR MTQ MYT NCL NFK NIU PCN PRI PYF
+REU SGS SHN SJM SPM SXM TCA TKL TWN UMI VGB VIR WLF""".split()))
+OECD = ("https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,"
+        "DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile")
+UIS = "https://api.uis.unesco.org/api/public/data/indicators?indicator=GER.1&start=2020"
+
+
+def parse_bulk_indicator(path, school):
+    data = {}
+    with path.open(encoding="utf-8-sig") as stream:
+        rows = json.load(stream)["records"] if school else csv.DictReader(stream)
+        for r in rows:
+            if school:
+                if r.get("magnitude")=="NA":
+                    continue
+                if r["indicatorId"]!="GER.1" or r["magnitude"]:
+                    raise ValueError("Unexpected education series")
+                iso, year, value = r["geoUnit"], r["year"], r["value"]
+            else:
+                if (r["MEASURE"]!="H" or r["UNIT_MEASURE"]!="HSPTL" or r["OWNERSHIP_TYPE"]!="_T"
+                        or r["UNIT_MULT"] not in ("","0") or any(r[k]!="_Z" for k in
+                        ("STATISTICAL_OPERATION","HEALTH_FUNCTION","CARE_TYPE","MEDICAL_TECH","HEALTH_CARE_PROVIDER"))):
+                    raise ValueError("Unexpected hospital series")
+                iso, year, value = r["REF_AREA"], r["TIME_PERIOD"], r["OBS_VALUE"]
+            if iso not in COUNTRIES or value in (None,""):
+                continue
+            key = iso,int(year)
+            if key in data:
+                raise ValueError("Duplicate indicator")
+            data[key] = number(value if school else int(value),not school)
+    return data
+
+
+def collect(cache, check, reports=False):
+    year = date.today().year
+    results = {c:dict(iso=c,office_reference=OFFICES.get(c)) for c in COUNTRIES}
+    audit = dict(receipts={},failures=[],references={},national={})
+    indicators = ("population","beds_per_10000","doctors","nurses_midwives","primary_ger_pct","hospitals")
+
+    def load(name,url,kind,parse):
+        values, receipt = retrieve(cache,[(url,kind,parse)],audit["failures"],check)
+        if receipt:
+            audit["receipts"][name] = receipt
+        return values or {}
+
+    def put(name, source, data):
+        for (iso,y),v in data.items():
+            if iso in results and 1900 <= y <= year and y > results[iso].get(name+"_year",0):
+                results[iso].update({name:v,name+"_year":y,name+"_source":source})
+
+    for name, code in zip(indicators,("SP.POP.TOTL","WHS6_102","HWF_0002","HWF_0007")):
+        bank = name=="population"
+        url = BANK.format(code) if bank else WHO+code
+        values = load(code,url,"json",lambda p:series(p,code,COUNTRIES,0,bank,name!="beds_per_10000",check))
+        put(name,code,values)
+    un = load("WPP2024",WPP,"wpp",lambda p:wpp(p,None,check))
+    put("un_population_2023","WPP2024",{k:v for k,v in un.items() if k[1]==2023})
+    put("population","WPP2024",{k:v for k,v in un.items() if k[1]<=2023 and k[0] in results
+                                 and "population" not in results[k[0]]})
+    put(indicators[4],"UIS",load("UIS",UIS,"json",lambda p:parse_bulk_indicator(p,True)))
+    put("hospitals","OECD",load("OECD",OECD,"hospitals",lambda p:parse_bulk_indicator(p,False)))
+    audit["references"]["CAPMAS"] = load("CAPMAS",STATS,"json",bulletin)
+    egypt(cache,audit,check)
+    totals = audit["national"].get("capmas_hospitals")
+    if totals:
+        results["EGY"]["capmas_origin"] = totals.get("origin","parsed_pdf")
+        put("hospitals","CAPMAS hospitals",{("EGY",totals["year"]):totals["value"]})
+    medicare(cache,audit,check)
+    index = load("HDX","https://data.humdata.org/api/3/action/package_search?q=title%3A%22Health%20Facilities%22&rows=1000",
+                 "json",directory)
+    for iso, info in index.items():
+        results[iso].update(info)
+        if reports:
+            url = info["osm_extract"].replace("_osm_geojson.zip","_report.html")
+            results[iso]["osm_report"] = url
+            results[iso].update(load("HOT "+iso,url,"hot_summary",summary))
+    audit["mapped_scope"] = "© OpenStreetMap contributors, HOT, ODbL. Feature counts include non-hospitals. Absent top tags unknown."
+    for row in results.values():
+        row["available_of_6"] = sum(k in row for k in indicators)
+        row["missing"] = "|".join(k for k in indicators if k not in row)
+    audit["coverage"] = {k:sum(k in r for r in results.values()) for k in indicators}
+    audit["as_of"] = date.today().isoformat()
+    audit["scope"] = "Availability, not accuracy. Years vary. Medicare excluded from national totals."
+    audit["countries"] = list(results.values())
+    return audit
+
+
+def write_report(stage, report):
+    regions = report["national"].get("capmas_hospitals",{})
+    if regions.get("governorates"):
+        with (stage/"egypt_hospitals.csv").open("w",encoding="utf-8-sig",newline="") as stream:
+            writer = csv.writer(stream)
+            writer.writerow(["governorate","year","government","private","total","origin","CAPMAS_PDF"])
+            for name, counts in regions["governorates"].items():
+                writer.writerow([name,regions["year"],counts["government"],counts["private"],counts["total"],regions.get("origin","parsed_pdf"),
+                                 report["receipts"]["CAPMAS hospitals"]["url"]])
+    cms = report["national"].get("medicare")
+    if cms:
+        with (stage/"medicare.csv").open("w",encoding="utf-8-sig",newline="") as stream:
+            writer = csv.writer(stream)
+            writer.writerow(["state_or_territory","release","Medicare_registered_ids","CMS_CSV"])
+            for state, count in sorted(cms["by_state"].items()):
+                writer.writerow([state,cms["released"],count,cms["url"]])
+    rows = report["countries"]
+    with (stage/"countries.csv").open("w",encoding="utf-8-sig",newline="") as stream:
+        fields = ["iso"]+sorted(set().union(*(r.keys() for r in rows))-{"iso"})
+        writer = csv.DictWriter(stream,fields)
+        writer.writeheader()
+        writer.writerows(rows)
+    (stage/"coverage.json").write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf8")
+
+
+def directory(path):
+    from .facility_sources import hot_url
+    data = json.loads(path.read_bytes())["result"]
+    if data["count"] != len(data["results"]):
+        raise ValueError("Partial HDX catalogue")
+    sites = {}
+    for item in data["results"]:
+        name = item.get("name","")
+        iso = name[7:10].upper()
+        if iso not in COUNTRIES or name != "hotosm_"+iso.lower()+"_health_facilities":
+            continue
+        if (item["organization"]["name"]=="hot" and iso.lower() in [g["name"] for g in item["groups"]]
+                and any(r["url"]==hot_url(iso) and r["format"]=="GeoJSON" for r in item["resources"])):
+            sites[iso] = dict(osm_extract=hot_url(iso),osm_license=item.get("license_title"),
+                              osm_release=item.get("dataset_date"))
+    if not sites:
+        raise ValueError("No HOT resources")
+    return sites
+
+
+def summary(path):
+    import re
+    if path.stat().st_size>1000000:
+        raise ValueError("Oversized HOT report")
+    text = path.read_text(encoding="utf8")
+    head = re.search(r'<h1>Health Facilities of [^<]+</h1><p class="ds-meta"><b>([0-9,]+)</b> features? &middot; OpenStreetMap ([0-9-]+)',text)
+    if not head:
+        raise ValueError("Unknown HOT report")
+    result = dict(osm_features=int(head[1].replace(",","")),osm_date=date.fromisoformat(head[2]).isoformat())
+    for line in text.split("</tr>"):
+        if 'class="col-name">amenity</span>' in line:
+            match = re.search(r'<code>hospital</code> <span class="count">([0-9,]+)</span>',line)
+            if match:
+                count = int(match[1].replace(",",""))
+                if count>result["osm_features"]:
+                    raise ValueError("Impossible mapped count")
+                result["osm_amenity_hospital"] = count
+    return result

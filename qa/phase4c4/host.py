@@ -22,6 +22,8 @@ def verify(tmp):
     provider = SurveyProvider()
     registry = QgsApplication.processingRegistry()
     assert registry.addProvider(provider)
+    from check822 import exercise
+    exercise(tmp)
     cache, opts = options(tmp)
     cache.offline = True
     rows = [record(QgsGeometry.fromRect(QgsRectangle(0, 0, 8, 2)), "local", "TEST", 1, "v", "1", "Test")]
@@ -229,6 +231,11 @@ def verify(tmp):
         verify_recovery(tmp)
         from monitor75 import verify as verify_monitor
         verify_monitor(tmp)
+        from health82 import tables, recovery
+        tables(tmp)
+        recovery()
+        from access821 import acceptance
+        acceptance(tmp)
     registry.removeProvider(provider)
     print("4C.4 passed: five metrics, rates, NULL, zeros, thresholds, spatial assignment and protections")
 

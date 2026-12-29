@@ -2,6 +2,8 @@
 
 # Geomatics Toolkit
 
+**QGIS 3.44.16 is recommended.** QGIS 3.40.6 remains supported and monitored. See [multi-domain indicators](docs/phase4/indicators.md) and [health services](docs/phase4/health.md).
+
 Import field points, check repeat surveys and prepare GIS or CAD deliverables. The **Survey Tools** plugin puts nineteen workflows inside QGIS, with an Arabic or English interface. The toolkit also includes Python, ArcPy and AutoLISP tools for survey records and drawing layouts.
 
 [![Tests](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml) · [MIT license](LICENSE) · [English and Arabic usage guide](USAGE.md)
@@ -181,3 +183,7 @@ QT_QPA_PLATFORM=offscreen /usr/bin/python3 tests/qgis_workflows.py
 The integration tests exercise CSV exchange, reprojection, measurements, counts, PDF creation, validation and both interface languages. ArcGIS Pro, AutoCAD and Civil 3D require their respective desktop environments for end-to-end verification.
 
 See the [usage guide](USAGE.md) for application-specific examples and [contributing guide](CONTRIBUTING.md) to report a bug or propose a workflow.
+
+[Health facility discovery and access atlas](docs/phase4/health-access.md)
+
+[National indicators and validation for health atlases](docs/phase4/verification822.md)

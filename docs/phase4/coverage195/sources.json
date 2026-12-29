@@ -1,0 +1,338 @@
+{
+  "receipts": {
+    "SP.POP.TOTL": {
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=20000",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-29T18:50:06.095636+00:00",
+      "sha256": "9af01a1f8d55d87596cdef282401e700d3b59bda1a110f8a0c65f8c8f48385a9",
+      "stale": false
+    },
+    "WHS6_102": {
+      "url": "https://ghoapi.azureedge.net/api/WHS6_102",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-29T18:50:10.488385+00:00",
+      "sha256": "5c53b1a70cd07681c35eff9dd3418bc527b806a00af5d1c51ca4c93483cd35be",
+      "stale": false
+    },
+    "HWF_0002": {
+      "url": "https://ghoapi.azureedge.net/api/HWF_0002",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-29T18:50:12.589218+00:00",
+      "sha256": "4f3854ae6f25a20ee632eb4a3d414094638dd918d435e17ebc31e4b44ec45e15",
+      "stale": false
+    },
+    "HWF_0007": {
+      "url": "https://ghoapi.azureedge.net/api/HWF_0007",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-29T18:50:14.879123+00:00",
+      "sha256": "9a3831962a9aab7a8951422ab2edc773b3deb4cc5890f3c32ace8e0321489f00",
+      "stale": false
+    },
+    "WPP2024": {
+      "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-29T18:17:05.745567+00:00",
+      "sha256": "66b84489fd7875b62de9b40d960b803b8c8439367c98deab89c2f770970925b9",
+      "stale": false
+    },
+    "UIS": {
+      "url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=GER.1&start=2020",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-29T18:50:30.186707+00:00",
+      "sha256": "dfd19c83e2e1cf514b90f299ab1592e4b72026236cb1cf988d5f10ba18b2b396",
+      "stale": false
+    },
+    "OECD": {
+      "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-29T18:50:20.548736+00:00",
+      "sha256": "b22184d7185f88115d6f907bca4855f542d83b06a49abf22bdfce4d99f9ecabc",
+      "stale": false
+    },
+    "CAPMAS": {
+      "url": "https://www.capmas.gov.eg:8080/api/Publication/Search?keyWord=%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9&PageSize=50&CurrentPage=1",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-29T18:33:00.164156+00:00",
+      "sha256": "531ac42304a9fc705e7ce12bea90a476ece11088ff148362369afa87aacae900",
+      "stale": false
+    },
+    "CAPMAS hospitals": {
+      "url": "https://www.capmas.gov.eg:8080/Publication/Pdf/fe3d253e-f2bd-4333-ab12-c041bad1738c.pdf",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-29T18:33:15.546210+00:00",
+      "sha256": "0cb5f690c7072273f54c5c5ffcce1a6b40a33b0e0a876110e16ef7b32183b3a9",
+      "stale": false
+    },
+    "CMS catalogue": {
+      "url": "https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items/xubh-q36u",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-29T18:34:24.536502+00:00",
+      "sha256": "2d0794a0fb6dd2b0cef0db0c9bc0337b83464e097e84b44b425b1b02d63afa0e",
+      "stale": false
+    },
+    "CMS records": {
+      "url": "https://data.cms.gov/provider-data/sites/default/files/resources/d3bf87c5505155f549d603688414f3c6_1793059553/Hospital_General_Information_2.csv",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-29T18:34:29.328265+00:00",
+      "sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559",
+      "stale": false
+    },
+    "HDX": {
+      "url": "https://data.humdata.org/api/3/action/package_search?q=title%3A%22Health%20Facilities%22&rows=1000",
+      "alternative": false,
+      "cache": "download",
+      "retrieved": "2026-12-29T18:52:42.866074+00:00",
+      "sha256": "19620e39f8e7cdf1546aa60a7325e01d34ccc343d1349b4157110d0968d2d178",
+      "stale": false
+    }
+  },
+  "failures": [],
+  "references": {
+    "CAPMAS": {
+      "year": 2024,
+      "publication": "https://www.capmas.gov.eg:8080/Publication/Pdf/fe3d253e-f2bd-4333-ab12-c041bad1738c.pdf",
+      "use": "reference only"
+    }
+  },
+  "national": {
+    "capmas_hospitals": {
+      "year": 2024,
+      "sectors": {
+        "government": {
+          "page": 22,
+          "hospitals": 677
+        },
+        "private": {
+          "page": 23,
+          "hospitals": 1153
+        }
+      },
+      "unit": "hospitals",
+      "value": 1830,
+      "governorates": {
+        "Cairo": {
+          "government": 105,
+          "private": 266,
+          "total": 371
+        },
+        "Alexandria": {
+          "government": 37,
+          "private": 100,
+          "total": 137
+        },
+        "Port Said": {
+          "government": 6,
+          "private": 13,
+          "total": 19
+        },
+        "Suez": {
+          "government": 9,
+          "private": 12,
+          "total": 21
+        },
+        "Ismailia": {
+          "government": 14,
+          "private": 33,
+          "total": 47
+        },
+        "Damietta": {
+          "government": 23,
+          "private": 11,
+          "total": 34
+        },
+        "Dakahlia": {
+          "government": 45,
+          "private": 143,
+          "total": 188
+        },
+        "Sharkia": {
+          "government": 40,
+          "private": 43,
+          "total": 83
+        },
+        "Kalyoubia": {
+          "government": 29,
+          "private": 43,
+          "total": 72
+        },
+        "Kafr El Sheikh": {
+          "government": 30,
+          "private": 24,
+          "total": 54
+        },
+        "Gharbia": {
+          "government": 37,
+          "private": 75,
+          "total": 112
+        },
+        "Menoufia": {
+          "government": 32,
+          "private": 47,
+          "total": 79
+        },
+        "Behera": {
+          "government": 30,
+          "private": 43,
+          "total": 73
+        },
+        "Giza": {
+          "government": 38,
+          "private": 128,
+          "total": 166
+        },
+        "Beni Suef": {
+          "government": 13,
+          "private": 14,
+          "total": 27
+        },
+        "Fayoum": {
+          "government": 13,
+          "private": 11,
+          "total": 24
+        },
+        "Menia": {
+          "government": 40,
+          "private": 14,
+          "total": 54
+        },
+        "Asyut": {
+          "government": 34,
+          "private": 41,
+          "total": 75
+        },
+        "Sohag": {
+          "government": 28,
+          "private": 27,
+          "total": 55
+        },
+        "Qena": {
+          "government": 19,
+          "private": 10,
+          "total": 29
+        },
+        "Aswan": {
+          "government": 13,
+          "private": 12,
+          "total": 25
+        },
+        "Red Sea": {
+          "government": 8,
+          "private": 15,
+          "total": 23
+        },
+        "El Wadi El Gidid": {
+          "government": 7,
+          "private": 8,
+          "total": 15
+        },
+        "Matrouh": {
+          "government": 15,
+          "private": 4,
+          "total": 19
+        },
+        "North Sinai": {
+          "government": 5,
+          "private": 8,
+          "total": 13
+        },
+        "South Sinai": {
+          "government": 5,
+          "private": 3,
+          "total": 8
+        },
+        "Luxor": {
+          "government": 2,
+          "private": 5,
+          "total": 7
+        }
+      }
+    },
+    "medicare": {
+      "url": "https://data.cms.gov/provider-data/sites/default/files/resources/d3bf87c5505155f549d603688414f3c6_1793059553/Hospital_General_Information_2.csv",
+      "released": "2026-11-12",
+      "license": null,
+      "records": 5435,
+      "by_state": {
+        "AL": 99,
+        "AK": 25,
+        "AZ": 108,
+        "AR": 90,
+        "CA": 378,
+        "CO": 96,
+        "CT": 36,
+        "DE": 13,
+        "DC": 11,
+        "FL": 223,
+        "GA": 148,
+        "HI": 23,
+        "ID": 49,
+        "IL": 193,
+        "IN": 145,
+        "IA": 118,
+        "KS": 139,
+        "KY": 103,
+        "LA": 162,
+        "ME": 36,
+        "MD": 56,
+        "MA": 85,
+        "MI": 150,
+        "MN": 136,
+        "MS": 109,
+        "MO": 119,
+        "MT": 63,
+        "NE": 93,
+        "NV": 46,
+        "NH": 27,
+        "NJ": 79,
+        "NM": 45,
+        "NY": 193,
+        "NC": 121,
+        "ND": 47,
+        "OH": 193,
+        "OK": 135,
+        "OR": 62,
+        "PA": 188,
+        "PR": 59,
+        "RI": 13,
+        "SC": 66,
+        "SD": 61,
+        "TN": 121,
+        "TX": 470,
+        "UT": 52,
+        "VT": 17,
+        "VI": 2,
+        "VA": 98,
+        "WA": 101,
+        "WV": 55,
+        "WI": 143,
+        "WY": 31,
+        "AS": 1,
+        "GU": 2,
+        "MP": 1
+      },
+      "scope": "Medicare registered hospital IDs only"
+    }
+  },
+  "mapped_scope": "© OpenStreetMap contributors, HOT, ODbL. Feature counts include non-hospitals. Absent top tags unknown.",
+  "coverage": {
+    "population": 195,
+    "beds_per_10000": 191,
+    "doctors": 192,
+    "nurses_midwives": 192,
+    "primary_ger_pct": 185,
+    "hospitals": 49
+  },
+  "as_of": "2026-12-29",
+  "scope": "Availability, not accuracy. Years vary. Medicare excluded from national totals."
+}

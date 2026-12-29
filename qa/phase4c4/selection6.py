@@ -144,6 +144,8 @@ def expanded(tmp):
         elif i==5:
             assert expected["06"]==39538223 and report["discovery"]["requested"]==2010
         if joined:
+            from multidomain81 import verify
+            verify(tmp, result)
             key = report["boundaries"]["key"]
             layer = QgsVectorLayer(result["GPKG"],iso,"ogr")
             assert layer.isValid() and layer.featureCount()==len(expected)
@@ -195,6 +197,8 @@ def extended(tmp):
         report = json.loads(Path(result["JSON"]).read_text())
         assert report["discovery"]["latest"]==year
         if paired:
+            from multidomain81 import verify
+            verify(tmp, result)
             layer = QgsVectorLayer(result["GPKG"],iso,"ogr")
             key = report["boundaries"]["key"]
             rows = read_counts(Path(result["CSV"]),check)[0][str(year)]
