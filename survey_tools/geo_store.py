@@ -26,7 +26,7 @@ from urllib.error import HTTPError, URLError
 
 
 HOSTS = set(
-    "ghoapi.azureedge.net api.worldbank.org storage.data.gov.my api.data.gov.my storage.dosm.gov.my www.scotlandscensus.gov.uk www.nisra.gov.uk services-eu1.arcgis.com unstats.un.org www.capmas.gov.eg:8080 api.census.gov services1.arcgis.com services5.arcgis.com ws.cso.ie servicodados.ibge.gov.br sis.gov.eg www.sis.gov.eg www.nomisweb.co.uk geoftp.ibge.gov.br www2.census.gov www.inegi.org.mx apisidra.ibge.gov.br gis.earthdata.nasa.gov data.source.coop data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de hub.worldpop.org data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
+    "www.mohp.gov.eg health.data.ny.gov www150.statcan.gc.ca www.opendata.nhs.scot production-raw-data-api.s3.amazonaws.com ghoapi.azureedge.net api.worldbank.org storage.data.gov.my api.data.gov.my storage.dosm.gov.my www.scotlandscensus.gov.uk www.nisra.gov.uk services-eu1.arcgis.com unstats.un.org www.capmas.gov.eg:8080 api.census.gov services1.arcgis.com services5.arcgis.com ws.cso.ie servicodados.ibge.gov.br sis.gov.eg www.sis.gov.eg www.nomisweb.co.uk geoftp.ibge.gov.br www2.census.gov www.inegi.org.mx apisidra.ibge.gov.br gis.earthdata.nasa.gov data.source.coop data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de hub.worldpop.org data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
 )
 AGENT = "Geomatics-Toolkit/1.10.1 (+https://github.com/mhnd7-ai/Geomatics-Toolkit)"
 MB = 1024**2
@@ -96,6 +96,12 @@ class Redirect(HTTPRedirectHandler):
             and target.path
             == "/hdx-production-filestore/resources/ed434b8a-450b-4bbe-b604-c731ca82a0d7/egy_admin_boundaries.geojson.zip"
         )
+        resource = re.fullmatch(r"/dataset/[a-f0-9-]{36}/resource/([a-f0-9-]{36})/download/([a-z0-9_-]+\.geojson)",
+                                urlsplit(req.full_url).path)
+        if (resource and safe_url(req.full_url) == "data.humdata.org" and
+                newurl.split("?", 1)[0] == "https://s3.us-east-1.amazonaws.com/hdx-production-filestore/resources/"
+                + resource[1] + "/" + resource[2]):
+            hdx = True
         if not hdx and safe_url(req.full_url) != safe_url(newurl):
             raise GeoError("Cross-provider redirect")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
@@ -199,7 +205,7 @@ def transfer(
                     raise GeoError("Download limit exceeded")
                 mime = h.get("Content-Type", "").split(";")[0].strip().lower()
                 from .publisher_routes import PAGES
-                calendar = mime=="text/html" and (url in PAGES or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
+                calendar = mime=="text/html" and (url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
                 pdf = mime=="application/pdf" and host in {"www.capmas.gov.eg","sis.gov.eg","www.sis.gov.eg"}
                 if not calendar and not pdf and mime not in {
                     "application/json",
@@ -317,8 +323,11 @@ def validate_file(path, kind):
     if kind == "zip":
         if not zipfile.is_zipfile(path):
             raise GeoError("Invalid archive")
+    elif kind == "moh_directory":
+        if b"<" not in head:
+            raise GeoError("Missing directory")
     elif kind == "health_csv":
-        if not head.startswith((b"date,state,district,type,beds", b"state,date,sex,age,ethnicity,population")):
+        if not head.startswith((b"HospitalCode,HospitalName,", b"date,state,district,type,beds", b"state,date,sex,age,ethnicity,population")):
             raise GeoError("Unexpected health dataset columns")
     elif kind == "json":
         with path.open(encoding="utf-8-sig") as stream:

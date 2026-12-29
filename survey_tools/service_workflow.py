@@ -155,6 +155,8 @@ class SurveyProvider(QgsProcessingProvider):
         from .health_algorithm import HealthMap, HealthTables
         self.addAlgorithm(HealthTables())
         self.addAlgorithm(HealthMap())
+        from .facility_atlas import FacilityAtlas
+        self.addAlgorithm(FacilityAtlas())
         from .earth_engine import EarthEngineTask
         self.addAlgorithm(EarthEngineTask())
         from .earth_engine_cloud import EarthEngineCloud

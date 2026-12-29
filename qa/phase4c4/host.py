@@ -232,6 +232,8 @@ def verify(tmp):
         from health82 import tables, recovery
         tables(tmp)
         recovery()
+        from access821 import acceptance
+        acceptance(tmp)
     registry.removeProvider(provider)
     print("4C.4 passed: five metrics, rates, NULL, zeros, thresholds, spatial assignment and protections")
 

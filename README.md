@@ -183,3 +183,5 @@ QT_QPA_PLATFORM=offscreen /usr/bin/python3 tests/qgis_workflows.py
 The integration tests exercise CSV exchange, reprojection, measurements, counts, PDF creation, validation and both interface languages. ArcGIS Pro, AutoCAD and Civil 3D require their respective desktop environments for end-to-end verification.
 
 See the [usage guide](USAGE.md) for application-specific examples and [contributing guide](CONTRIBUTING.md) to report a bug or propose a workflow.
+
+[Health facility discovery and access atlas](docs/phase4/health-access.md)
