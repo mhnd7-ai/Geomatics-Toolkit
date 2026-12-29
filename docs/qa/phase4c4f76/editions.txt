@@ -1,0 +1,13 @@
+3.40.6-Bratislava
+('EGY', 1, 2017) live catalogue match
+(2017, 27) 94798827
+('BRA', 1, 2022) live catalogue match
+(2022, 27) 203080756
+('IRL', 1, 2022) live catalogue match
+(2022, 26) 5149139
+('USA', 1, 2020) live catalogue match
+(2020, 52) 334735155
+('MEX', 2, 2020) live catalogue match
+(2020, 16) 9209944
+Simulated discovery outage BRA fixed-only unknown
+Simulated search failure, actual CAPMAS detail request {'latest': None, 'observed': 2017, 'catalog': 'https://www.capmas.gov.eg:8080/api/Publication/151', 'pages': [{'url': 'https://www.capmas.gov.eg:8080/api/Publication/151', 'sha256': '88bf520214718c3c00b233b0ee9daf7879d608071bfd87497b7016cbb735f146'}], 'status': 'alternative detail only', 'requested': 2017}

@@ -197,19 +197,45 @@ PROVIDERS = {
 }
 
 
-def catalog(cache, check, progress):
-    with cache.fetch(GB, "json", check, progress) as (p, receipt):
-        rows = json.loads(p.read_text(encoding="utf-8-sig"))
-    if not isinstance(rows, list) or not all(
-        isinstance(r, dict)
-        and all(
-            r.get(k)
-            for k in ("boundaryISO", "boundaryType", "gjDownloadURL", "boundaryID")
-        )
-        for r in rows
-    ):
+def boundary_rows(path):
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    wrapped = isinstance(data,dict) and set(data)=={"data"}
+    rows = data["data"] if wrapped else data
+    if not isinstance(rows,list) or not rows:
         raise GeoError("Invalid boundary catalog")
-    return rows, receipt
+    required = ("boundaryISO","boundaryType","gjDownloadURL","boundaryID","boundaryName")
+    normalized = wrapped
+    fields = {key.casefold():key for key in required+(
+        "boundarySource","boundaryLicense","boundaryYearRepresented","boundaryCanonical",
+        "sourceDataUpdateDate","licenseSource","admUnitCount")}
+    for row in rows:
+        if not isinstance(row,dict):
+            raise GeoError("Invalid boundary row")
+        for key in tuple(row):
+            canonical = fields.get(key.replace("_","").casefold())
+            if canonical and canonical!=key:
+                if canonical in row:
+                    raise GeoError("Ambiguous boundary columns")
+                row[canonical] = row.pop(key)
+                normalized = True
+        if not all(isinstance(row.get(k),str) and row[k].strip() for k in required):
+            raise GeoError("Incomplete boundary row")
+    return rows,normalized
+
+
+def catalog(cache, check, progress):
+    from .resilience import record
+    parsed = []
+
+    def validate(path):
+        parsed.append(boundary_rows(path))
+
+    with cache.fetch(GB,"json",check,progress,validate=validate) as (path,receipt):
+        rows,normalized = parsed[-1] if parsed else boundary_rows(path)
+        if normalized:
+            receipt = dict(receipt,normalized_columns=True)
+            record("geoboundaries","recovered_catalog_columns")
+    return rows,receipt
 
 
 def folded(s):
@@ -446,7 +472,7 @@ def validate(o):
             filters(o)
         elif k == "cache":
             if not isinstance(v, dict) or set(v) - set(
-                "days max_mb download_mb offline refresh connect read retries".split()
+                "days max_stale_days max_mb download_mb offline refresh connect read retries".split()
             ):
                 raise GeoError("Invalid cache option")
         elif k == "required":
@@ -456,3 +482,42 @@ def validate(o):
             raise GeoError("Expected nonempty text")
     if not 1 <= o.get("expanded_mb", 512) <= 4096:
         raise GeoError("Invalid archive limit")
+
+
+def worldpop_years(cache, iso, check, progress):
+    """Discover only country-specific, public WPGP unconstrained count files."""
+    if not isinstance(iso, str) or not re.fullmatch("[A-Z]{3}", iso):
+        raise GeoError("Choose one ISO3 country")
+    url = "https://hub.worldpop.org/rest/data/pop/wpgp?iso3=" + iso
+    products = {}
+
+    def validate(path):
+        products.clear()
+        if path.stat().st_size > 2 * 1024**2:
+            raise GeoError("WorldPop catalogue too large")
+        data = json.loads(path.read_bytes())
+        if not isinstance(data, dict) or not isinstance(data.get("data"), list):
+            raise GeoError("Invalid WorldPop catalogue")
+        for row in data["data"]:
+            check()
+            if not isinstance(row, dict):
+                raise GeoError("Invalid WorldPop record")
+            if (row.get("iso3") != iso or row.get("public") != "Y"
+                    or row.get("project") != "Population Counts"):
+                continue
+            token = str(row.get("popyear"))
+            if not re.fullmatch("[0-9]{4}", token) or not 2000 <= int(token) <= 2020:
+                continue
+            year = int(token)
+            expected, _ = specialized("worldpop", dict(iso=iso, year=year))
+            if not isinstance(row.get("files"), list) or expected not in row["files"]:
+                continue
+            if year in products:
+                raise GeoError("Ambiguous WorldPop country edition")
+            products[year] = dict(year=year, url=expected, doi=row.get("doi"), id=row.get("id"))
+        if not products:
+            raise GeoError("No verified WorldPop WPGP count files for this country")
+
+    with cache.fetch(url, "json", check, progress, validate=validate) as (_, receipt):
+        return dict(iso=iso, url=url, years=sorted(products), unit="people/cell",
+                    editions=[products[y] for y in sorted(products)], receipt=receipt)

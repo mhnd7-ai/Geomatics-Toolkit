@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from .resilience import monitored
 from qgis.core import (QgsProcessingAlgorithm, QgsProcessingException,
                        QgsProcessingParameterFile, QgsProcessingParameterString,
                        QgsProcessingParameterEnum, QgsProcessingParameterFileDestination)
@@ -38,6 +39,7 @@ class ThematicPlan(QgsProcessingAlgorithm):
             self.addParameter(QgsProcessingParameterEnum(name, title, options=list(choices), defaultValue=0))
         self.addParameter(QgsProcessingParameterFileDestination("OUTPUT", label("Plan", "الخطة"), "JSON (*.json)"))
 
+    @monitored
     def processAlgorithm(self, parameters, context, feedback):
         def check():
             check_cancelled(feedback)

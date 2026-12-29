@@ -1,5 +1,6 @@
 """Local, single-writer checkpoints. Never resolve filenames from checkpoint data."""
 
+from .resilience import replace
 import hashlib
 import time
 import json
@@ -135,7 +136,7 @@ class Journal:
                     name.unlink(missing_ok=True)
                     raise
             try:
-                os.replace(name, self.path)
+                replace(name, self.path)
             finally:
                 name.unlink(missing_ok=True)
         self.identity = digest(self.path)

@@ -14,7 +14,17 @@ LINKS = {
     "ESA": "https://esa-worldcover.org/en/data-access",
     "geoBoundaries": "https://www.geoboundaries.org/api.html",
 }
-FIELDS = "name dataset version url license_url license attribution retrieved published coverage operation conditions".split()
+STALE = "Expired cached data. Freshness unknown / بيانات منتهية الصلاحية، حداثتها غير مؤكدة"
+FIELDS = "freshness name dataset version url license_url license attribution retrieved published coverage operation conditions".split()
+
+
+def freshness(record):
+    receipts = [record, record.get("receipt"), record.get("catalog"),
+                *record.get("receipts", []), *(t.get("receipt") for t in record.get("tiles", []) if isinstance(t,dict))]
+    if any(isinstance(r, dict) and (r.get("stale") or r.get("freshness") == "stale")
+           for r in receipts):
+        return "stale"
+    return record.get("freshness")
 
 
 def manifest(records):
@@ -27,6 +37,9 @@ def manifest(records):
             row = {
                 k: item.get(k) if isinstance(item.get(k), str) else None for k in FIELDS
             }
+            if freshness(item) == "stale" or freshness(record) == "stale":
+                row["freshness"] = "stale"
+                warnings.add(STALE)
             name = row["name"] = row["name"] or "Local"
             row["license_url"] = row["license_url"] or LINKS.get(name)
             row["conditions"] = (
@@ -62,6 +75,8 @@ def credits(folder, layers, check):
         for value in [
             f"{i}. {r['name'] or 'Local'} · {r['dataset'] or ''}",
             r["attribution"],
+            r["retrieved"],
+            STALE if r["freshness"] == "stale" else None,
             r["version"],
             r["license"],
             r["license_url"],

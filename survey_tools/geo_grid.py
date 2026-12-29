@@ -115,7 +115,7 @@ def open_grid(p):
     return ds
 
 
-def grid(paths, folder, o, check, mask=None):
+def grid(paths, folder, o, check, mask=None, *, include_edges=False):
     """Optional trusted local polygon used for centre-of-pixel zoning."""
     mb, _ = budget(o)
     if not 1 <= len(paths) <= 9:
@@ -254,6 +254,11 @@ def grid(paths, folder, o, check, mask=None):
             xRes=dx,
             yRes=-dy,
         )
+        if include_edges:
+            # WorldPop zonal weighting needs every intersecting cell.
+            opts["outputBounds"] = (
+                x + math.floor((w-x)/dx)*dx, y + math.ceil((s-y)/dy)*dy,
+                x + math.ceil((e-x)/dx)*dx, y + math.floor((n-y)/dy)*dy)
         left, bottom, right, top = opts["outputBounds"]
         if left >= right or bottom >= top:
             raise GeoError("No pixel centres in zone envelope")
@@ -342,7 +347,7 @@ def remote(cache, key, folder, o, meta, check, progress):
         if key == "worldpop":
             meta.update(dataset=f"WorldPop population count {version}", url=url)
         meta.update(
-            units=units, quality=grid(paths, folder, dict(o, product=kind), check)
+            units=units, quality=grid(paths, folder, dict(o, product=kind), check, include_edges=key == "worldpop")
         )
         meta.update(
             {

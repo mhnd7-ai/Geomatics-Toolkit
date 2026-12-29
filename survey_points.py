@@ -3,6 +3,7 @@
 import argparse
 from decimal import Decimal
 from pathlib import Path
+from survey_tools.publication import new_text
 
 
 from survey_tools.survey_records import SurveyPoint as SurveyPoint, read_points
@@ -28,7 +29,7 @@ def write_cad_points(source, destination, target):
         else:
             lines.append(f"{x},{y},{z}")
     output = Path(destination)
-    with output.open("x", encoding="utf-8", newline="\r\n") as handle:
+    with new_text(output, newline="\r\n") as handle:
         handle.write("\n".join(lines) + "\n")
     return len(points)
 

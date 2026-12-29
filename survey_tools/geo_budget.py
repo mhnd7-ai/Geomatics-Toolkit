@@ -1,9 +1,10 @@
 """Memory profiles, disk-backed identities and bounded processed snapshot reuse."""
 
+from .resilience import replace
 from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import hashlib, json, os, shutil, sqlite3
+import hashlib, json, shutil, sqlite3
 from .geo_store import GeoError, filehash, MB
 from .geo_resume import space
 
@@ -141,7 +142,7 @@ def snapshot(cache, receipt, options, folder, check, build):
                 size += sum(f.stat().st_size for f in p.glob("*.gpkg"))
                 if size > cache.limit // 4 or p == target:
                     shutil.rmtree(p)
-            os.replace(stage, target)
+            replace(stage, target)
     except OSError:
         return dict(result, processed_cache="unavailable")
     return dict(result, processed_cache="built")

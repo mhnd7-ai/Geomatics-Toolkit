@@ -7,6 +7,8 @@ from qgis.core import (
     QgsProcessingFeedback,
     QgsProcessingContext,
     QgsFeature,
+    QgsField,
+    QgsFields,
     QgsVectorLayer,
     QgsGeometry,
     QgsFeatureRequest,
@@ -98,6 +100,9 @@ def coverage(rows, dissolve, check):
     return layer, union
 
 
+PARTIAL_FIELD = "atlas_partial"
+
+
 def clip(source, zone, o, ctx, check):
     """Coarse spatial prefilter, exact intersection, retain original columns."""
     if not source.crs().isValid():
@@ -120,6 +125,10 @@ def clip(source, zone, o, ctx, check):
 
     rule = predicate(o["conditions"]) if o.get("conditions") else None
     names = source.fields().names()
+    polygon = int(source.geometryType()) == 2
+    previous = source.fields().lookupField(PARTIAL_FIELD) if polygon else -1
+    if previous >= 0 and (names[previous] != PARTIAL_FIELD or not source.fields().at(previous).isNumeric()):
+        raise GeoError("Reserved field / حقل محجوز: " + PARTIAL_FIELD)
     field = o.get("field")
     if field and field not in source.fields().names():
         raise GeoError("Check attribute field")
@@ -149,18 +158,41 @@ def clip(source, zone, o, ctx, check):
                 continue
             if not engine.intersects(g.constGet()):
                 continue
+            partial = False
+            if polygon and previous >= 0:
+                prior = f[previous]
+                if QgsVariantUtils.isNull(prior) or prior not in (0, 1):
+                    raise GeoError("Invalid clipping history / سجل القص غير صالح")
+                partial = bool(prior)
             if not engine.contains(g.constGet()):
                 g = g.intersection(mask)
                 if g.lastError():
                     raise GeoError("Failed intersection")
                 if g.isEmpty() or g.type() != source.geometryType():
                     continue
+                # Topological equality ignores coordinate order and shared edges.
+                if polygon and not g.isGeosEqual(f.geometry()):
+                    partial = True
+            if polygon:
+                if previous < 0:
+                    attrs = f.attributes()
+                    f.setFields(stream.fields())
+                    f.setAttributes(attrs + [int(partial)])
+                else:
+                    f.setAttribute(previous, int(partial))
             if QgsWkbTypes.isMultiType(wkb):
                 g.convertToMultiType()
             f.setGeometry(g)
             yield f
 
-    return _Stream(source, wkb, features)
+    stream = _Stream(source, wkb, features)
+    if polygon and previous < 0:
+        from qgis.PyQt.QtCore import QMetaType
+        output_fields = QgsFields(source.fields())
+        if not output_fields.append(QgsField(PARTIAL_FIELD, QMetaType.Type.Int)):
+            raise GeoError("Cannot track polygon clipping")
+        stream.fields = lambda: output_fields
+    return stream
 
 
 class _Stream:
@@ -208,6 +240,10 @@ def prepare(cache, check, progress, rows, o, root):
             save(source, dest, dict(opts, target_epsg=o["epsg"]), meta, ctx, check)
             if hasattr(source, "excluded"):
                 extra["excluded"] = meta["excluded"] = source.excluded
+            if isinstance(source, _Stream) and int(source.geometryType()) == 2:
+                meta["clip_status_field"] = PARTIAL_FIELD
+            for warning in meta["warnings"]:
+                progress(warning, None)
             write(dest / "metadata.json", meta)
         outputs.append(
             dict(
@@ -247,6 +283,8 @@ def prepare(cache, check, progress, rows, o, root):
                 version=r["version"], coverage=r["iso"], url=r.get("url")
             )
         )
+        if r.get("stale"):
+            refs[-1].update(freshness="stale", retrieved=r.get("retrieved"))
     root.mkdir()
     write(
         root / "selection.json",
@@ -317,6 +355,7 @@ def prepare(cache, check, progress, rows, o, root):
                         src,
                         PROVIDERS["ne"].metadata(
                             dataset=name,
+                            stale=receipt.get("stale",False),
                             version=receipt["sha256"],
                             retrieved=receipt["retrieved"],
                             url=url,

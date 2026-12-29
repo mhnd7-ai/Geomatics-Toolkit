@@ -105,7 +105,7 @@ def selector(o, level):
     return match
 
 
-def boundary(cache, folder, o, meta, context, check, progress, *, consume=None):
+def boundary(cache, folder, o, meta, context, check, progress, *, consume=None, indexed_digest=None):
     key = o.get("provider", "gb")
     level = o.get("level", 0)
     if type(level) != int or not 0 <= level <= 5:
@@ -155,7 +155,8 @@ def boundary(cache, folder, o, meta, context, check, progress, *, consume=None):
         raise GeoError("Unsupported boundary source or level")
     meta.update(url=url, level=level if key != "hydro" else None)
     with (
-        cache.fetch(url, kind, check, progress, version=meta["version"]) as (
+        cache.fetch(url, kind, check, progress, version=meta["version"],
+                    **({"indexed_digest": indexed_digest} if indexed_digest else {})) as (
             path,
             receipt,
         ),
@@ -240,7 +241,20 @@ def osm(cache, folder, o, meta, context, check, progress):
     if "bbox" in o:
         cat.bounds(o["bbox"])
     if o.get("provider", "osm") == "osm":
-        with cache.fetch(cat.INDEX, "json", check, progress) as (path, receipt):
+        def validate_index(path):
+            index = json.loads(path.read_bytes())
+            rows = index.get("features") if isinstance(index,dict) else None
+            if not isinstance(rows,list) or not rows or not all(
+                    isinstance(row,dict) and isinstance(row.get("properties"),dict)
+                    and isinstance(row["properties"].get("id"),str) for row in rows):
+                raise GeoError("Invalid Geofabrik index")
+            for row in rows:
+                props = row["properties"]
+                if props["id"]==o.get("region") and (
+                        not isinstance(props.get("urls"),dict) or not isinstance(props["urls"].get("pbf"),str)):
+                    raise GeoError("Missing regional download URL")
+
+        with cache.fetch(cat.INDEX,"json",check,progress,validate=validate_index) as (path, receipt):
             rows = json.loads(path.read_bytes())["features"]
             urls = [
                 r["properties"]["urls"]["pbf"]
@@ -394,7 +408,7 @@ def run(
         places=("places",),
         boundary=("gb", "ne", "hdx"),
         osm=("osm", "overpass"),
-        discover=("gb",),
+        discover=("gb", "worldpop"),
         hydro=("hydro",),
         raster=("local", "dem", "cover", "worldpop"),
     )
@@ -437,19 +451,28 @@ def run(
         if action == "discover":
             meta["population_products"] = {
                 "unconstrained_counts": {
-                    "years": list(range(2000, 2021)),
+                    "years": list(range(2000, 2021)),  # legacy product range, not confirmed files
                     "unit": "people/cell",
                     "availability": "country specific",
                 }
             }
             meta["providers"] = {k: p.metadata() for k, p in cat.PROVIDERS.items()}
-            if not o.get("registry_only"):
+            if key == "worldpop" and not o.get("registry_only"):
+                result = cat.worldpop_years(cache, o.get("iso"), check, progress)
+                meta["population_products"]["unconstrained_counts"] = result
+                meta.update(catalog=result["receipt"], retrieved=result["receipt"]["retrieved"],
+                            url=result["url"], coverage=result["iso"])
+            elif not o.get("registry_only"):
                 rows, meta["catalog"] = cat.catalog(cache, check, progress)
                 meta["countries"] = cat.discover(
                     rows, o.get("query", ""), o.get("iso", "")
                 )
         elif action == "cache":
-            meta.update(entries=cache.manage(check, o.get("clear")))
+            from .resilience import summary
+            entries = cache.manage(check,o.get("clear"))
+            meta.update(entries=entries,session_health=summary(),cache_health=dict(
+                total=len(entries),corrupt=sum(bool(r.get("corrupt")) for r in entries),
+                stale=sum(bool(r.get("stale")) for r in entries)))
         elif action in ("boundary", "places", "hydro"):
             boundary(
                 cache, folder, dict(o, provider=key), meta, context, check, progress
@@ -581,6 +604,8 @@ def run(
         from .geo_credits import manifest
 
         meta.update(manifest(meta.get("inputs", [meta])))
+        for warning in meta["warnings"]:
+            host.feedback.pushWarning(warning)
         (folder / "metadata.json").write_text(
             json.dumps(meta, ensure_ascii=False, allow_nan=False, indent=2),
             encoding="utf8",

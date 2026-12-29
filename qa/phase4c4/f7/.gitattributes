@@ -1,0 +1,3 @@
+# Preserve the official files byte for byte for digest checks.
+* binary
+.gitattributes text diff

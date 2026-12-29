@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import processing
+from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtCore import Qt, QSettings
 from qgis.PyQt.QtWidgets import (
     QAction, QComboBox, QDialog, QFileDialog, QFormLayout, QLabel,
@@ -13,11 +14,16 @@ from qgis.core import QgsFieldProxyModel
 from qgis.gui import QgsFieldComboBox
 
 from .service_workflow import SurveyProvider
-from .community import ACTIONS, count_services, indicators
+from .community import COMMUNITY, count_services, indicators
 from .field_tools import dem_dialog, resection_dialog
-from .field_geometry import TOOLS, run_field_tool
+from .field_geometry import FIELD_ACTIONS, run_field_tool
 from .survey_dialogs import compare_dialog, traverse_dialog
 from .operations import export_pdf, export_points, import_points, inspect, measure
+
+
+def atlas_icon(resource="/mActionZoomFullExtent.svg"):
+    icon = QgsApplication.getThemeIcon(resource)
+    return QIcon(str(Path(__file__).with_name("icon.png"))) if icon.isNull() else icon
 
 
 def feature_count(layer):
@@ -44,6 +50,8 @@ class SurveyTools:
                 registry.addProvider(self.provider)
 
     def initGui(self):
+        from .health_panel import HealthPanel
+        self.health = HealthPanel(self.iface.mainWindow())
         self.initProcessing()
         self.action = QAction(self.menu, self.iface.mainWindow())
         self.action.triggered.connect(self.open)
@@ -56,8 +64,9 @@ class SurveyTools:
         self.navigator.triggered.connect(self.home)
         self.iface.addPluginToMenu(self.menu, self.navigator)
 
+        icon = atlas_icon()
         self.globe_action = QAction(
-            QgsApplication.getThemeIcon("/mActionZoomFullExtent.svg"),
+            icon,
             "Global Atlas Generator | مولد الأطلس العالمي",
             self.iface.mainWindow(),
         )
@@ -90,6 +99,9 @@ class SurveyTools:
         self.editor.raise_()
 
     def unload(self):
+        if hasattr(self,"health"):
+            self.health.unload()
+            del self.health
         if hasattr(self, "studio"):
             self.studio.unload()
             del self.studio
@@ -138,19 +150,24 @@ class SurveyTools:
 
 
 class SurveyDialog(QDialog):
-    actions = [
-        ("Import CSV points", "استيراد نقاط CSV"),
-        ("Export XY points to CSV", "تصدير إحداثيات النقاط إلى CSV"),
-        ("Transform layer coordinates", "تحويل إحداثيات الطبقة"),
-        ("Measure length or area", "حساب الأطوال أو المساحات"),
-        ("Count features by layer", "حصر المعالم حسب الطبقة"),
-        ("Export current map to PDF", "تصدير الخريطة الحالية إلى PDF"),
-        ("Check survey data", "فحص البيانات المساحية"),
-        ("Three-point resection", "التقاطع العكسي بثلاث نقاط"),
-        ("Compare two DEMs", "مقارنة نموذجي ارتفاعات"),
-        ("Compare repeat surveys", "مقارنة رفعتين مساحيتين"),
-        ("Adjust closed traverse", "ضبط الترافيرس المغلق"),
-    ] + [tool[0] for tool in TOOLS] + ACTIONS
+    field_ids = tuple(FIELD_ACTIONS)
+    community_ids = tuple(COMMUNITY)
+    registry = {
+        "import_xy": ("Import CSV points", "استيراد نقاط CSV"),
+        "export_xy": ("Export XY points to CSV", "تصدير إحداثيات النقاط إلى CSV"),
+        "reproject": ("Transform layer coordinates", "تحويل إحداثيات الطبقة"),
+        "measure": ("Measure length or area", "حساب الأطوال أو المساحات"),
+        "count_layers": ("Count features by layer", "حصر المعالم حسب الطبقة"),
+        "pdf": ("Export current map to PDF", "تصدير الخريطة الحالية إلى PDF"),
+        "inspect": ("Check survey data", "فحص البيانات المساحية"),
+        "resection": ("Three-point resection", "التقاطع العكسي بثلاث نقاط"),
+        "dem": ("Compare two DEMs", "مقارنة نموذجي ارتفاعات"),
+        "repeat": ("Compare repeat surveys", "مقارنة رفعتين مساحيتين"),
+        "traverse": ("Adjust closed traverse", "ضبط الترافيرس المغلق"),
+        **{key: tool[0] for key, tool in FIELD_ACTIONS.items()},
+        **COMMUNITY,
+    }
+    actions = list(registry.values())
 
     def __init__(self, iface):
         super().__init__(iface.mainWindow())
@@ -205,11 +222,12 @@ class SurveyDialog(QDialog):
     def translate(self):
         QSettings().setValue("SurveyTools/language", self.language.currentIndex())
         self.setLayoutDirection(self.t(Qt.LeftToRight, Qt.RightToLeft))
-        index = max(self.task.currentIndex(), 0)
+        key = self.task.currentData() or "import_xy"
         self.task.blockSignals(True)
         self.task.clear()
-        self.task.addItems([self.t(*pair) for pair in self.actions])
-        self.task.setCurrentIndex(index)
+        for action, pair in self.registry.items():
+            self.task.addItem(self.t(*pair), action)
+        self.task.setCurrentIndex(self.task.findData(key))
         self.task.blockSignals(False)
         self.task_label.setText(self.t("Tool", "الأداة"))
         self.layer_label.setText(self.t("Layer", "الطبقة"))
@@ -225,44 +243,43 @@ class SurveyDialog(QDialog):
             self.population.setField("population")
 
     def update_controls(self):
-        index = self.task.currentIndex()
-        self.layer.setEnabled(index in (1, 2, 3, 6) or index >= 11)
+        key = self.task.currentData()
+        self.layer.setEnabled(key in ("export_xy", "reproject", "measure", "inspect", *self.field_ids, *self.community_ids))
         self.layer_label.setText(self.t("Layer", "الطبقة"))
-        hints = [
-            ("UTF-8 CSV with id,x,y. Choose the source CRS. Imported points form a temporary layer.", "ملف CSV بترميز UTF-8 وأعمدة id,x,y. اختر نظام إحداثيات المصدر. تُضاف النقاط إلى طبقة مؤقتة."),
-            ("Writes id,x,y in the layer CRS. Only XY coordinates are exported.", "يكتب الأعمدة id,x,y بنظام الطبقة ويصدّر الإحداثيات الأفقية فقط."),
-            ("Creates a temporary layer in the target CRS.", "ينشئ طبقة مؤقتة بنظام الإحداثيات المستهدف."),
-            ("WGS84 ellipsoidal length in metres or area in square metres for every feature.", "قياسات إهليلجية على WGS84 لكل معلم، بالمتر للأطوال وبالمتر المربع للمساحات."),
-            ("Counts all features in each vector layer in the project.", "يحسب عدد المعالم في كل طبقة متجهة بالمشروع."),
-            ("Exports visible map layers at the current view.", "يصدّر الطبقات الظاهرة ضمن نطاق العرض الحالي."),
-            ("Checks the CRS, empty or invalid geometries, and coincident XY points.", "يفحص نظام الإحداثيات والهندسات الفارغة وغير الصالحة والنقاط المتطابقة أفقيًا."),
-            ("Enter three controls and horizontal circle readings.", "أدخل إحداثيات ثلاث نقاط ضبط وقراءات الدائرة الأفقية."),
-            ("Load two elevation rasters and zoom to your study area before comparing.", "أضف نموذجي ارتفاعات إلى المشروع وكبّر منطقة الدراسة قبل المقارنة."),
-            ("Match two survey CSVs by point number and map differences.", "طابق نقاط ملفي الرفع برقم النقطة واعرض الفروق على الخريطة."),
-            ("Balance interior angles and adjust horizontal legs by Bowditch.", "اضبط الزوايا الداخلية ووزّع خطأ القفل الخطي بطريقة بوديتش."),
-        ]
-        community_index = index - (len(self.actions) - len(ACTIONS))
+        hints = {
+            "import_xy": ("UTF-8 CSV with id,x,y. Choose the source CRS. Imported points form a temporary layer.", "ملف CSV بترميز UTF-8 وأعمدة id,x,y. اختر نظام إحداثيات المصدر. تُضاف النقاط إلى طبقة مؤقتة."),
+            "export_xy": ("Writes id,x,y in the layer CRS. Only XY coordinates are exported.", "يكتب الأعمدة id,x,y بنظام الطبقة ويصدّر الإحداثيات الأفقية فقط."),
+            "reproject": ("Creates a temporary layer in the target CRS.", "ينشئ طبقة مؤقتة بنظام الإحداثيات المستهدف."),
+            "measure": ("WGS84 ellipsoidal length in metres or area in square metres for every feature.", "قياسات إهليلجية على WGS84 لكل معلم، بالمتر للأطوال وبالمتر المربع للمساحات."),
+            "count_layers": ("Counts all features in each vector layer in the project.", "يحسب عدد المعالم في كل طبقة متجهة بالمشروع."),
+            "pdf": ("Exports visible map layers at the current view.", "يصدّر الطبقات الظاهرة ضمن نطاق العرض الحالي."),
+            "inspect": ("Checks the CRS, empty or invalid geometries, and coincident XY points.", "يفحص نظام الإحداثيات والهندسات الفارغة وغير الصالحة والنقاط المتطابقة أفقيًا."),
+            "resection": ("Enter three controls and horizontal circle readings.", "أدخل إحداثيات ثلاث نقاط ضبط وقراءات الدائرة الأفقية."),
+            "dem": ("Load two elevation rasters and zoom to your study area before comparing.", "أضف نموذجي ارتفاعات إلى المشروع وكبّر منطقة الدراسة قبل المقارنة."),
+            "repeat": ("Match two survey CSVs by point number and map differences.", "طابق نقاط ملفي الرفع برقم النقطة واعرض الفروق على الخريطة."),
+            "traverse": ("Balance interior angles and adjust horizontal legs by Bowditch.", "اضبط الزوايا الداخلية ووزّع خطأ القفل الخطي بطريقة بوديتش."),
+        }
         labels = [("Service points", "نقاط الخدمات"), ("Population field", "حقل السكان"),
                   ("Service count field", "حقل عدد الخدمات")]
         for i, (label, picker) in enumerate(self.extra_rows):
-            visible = community_index == (0 if i == 0 else 1)
+            visible = key == ("services" if i == 0 else "indicators")
             label.setText(self.t(*labels[i]))
             label.setVisible(visible)
             picker.setVisible(visible)
-        if community_index >= 0:
+        if key in self.community_ids:
             self.layer_label.setText(self.t("Neighborhood polygons", "مضلعات الأحياء"))
             self.hint.setText(self.t("Choose neighborhoods and service points; one point per facility.",
                                      "اختر الأحياء ونقاط الخدمات، بنقطة واحدة لكل منشأة.")
-                              if community_index == 0 else
+                              if key == "services" else
                               self.t("Use the counted neighborhoods. Rates are per 10,000 residents.",
                                      "اختر طبقة الأحياء الناتجة عن العدّ. المعدل لكل ١٠ آلاف نسمة."))
-        elif index >= 11:
-            instruction = self.t(*TOOLS[index - 11][1])
+        elif key in self.field_ids:
+            instruction = self.t(*FIELD_ACTIONS[key][1])
             self.hint.setText(instruction + " " + self.t(
                 "Uses selected features, or the whole layer. Choose a projected metre CRS.",
                 "تُستخدم المعالم المحددة أو الطبقة كلها. اختر طبقة بنظام مسقط بالمتر."))
         else:
-            self.hint.setText(self.t(*hints[index]))
+            self.hint.setText(self.t(*hints.get(key, self.registry.get(key, ("", "")))))
         self.report.clear()
 
     def choose_crs(self, initial):
@@ -282,70 +299,79 @@ class SurveyDialog(QDialog):
             lines = self.execute()
             if lines:
                 self.report.setPlainText("\n".join(lines))
-                remember(self.task.currentIndex(), "success")
+                remember(self.task.currentData(), "success")
         except Exception as error:
-            remember(self.task.currentIndex(), "failed")
+            remember(self.task.currentData(), "failed")
             self.report.setPlainText(self.t("Error", "خطأ") + " — " + str(error))
 
     def execute(self):
-        index = self.task.currentIndex()
+        key = self.task.currentData()
         project = QgsProject.instance()
         layer = self.layer.currentLayer()
         if self.layer.isEnabled() and layer is None:
             raise ValueError(self.t("Choose a vector layer", "اختر طبقة متجهة"))
-        if index == 0:
-            path, _ = QFileDialog.getOpenFileName(self, self.task.currentText(), "", "CSV (*.csv)")
-            if path:
-                crs = self.choose_crs(project.crs())
-                if crs:
-                    result = import_points(path, crs, self.t)
-                    project.addMapLayer(result)
-                    return [self.t("Imported points", "النقاط المستوردة") + f"   {result.featureCount()}"]
-        elif index in (1, 5):
-            suffix = "csv" if index == 1 else "pdf"
-            path, _ = QFileDialog.getSaveFileName(self, self.task.currentText(), "", f"{suffix.upper()} (*.{suffix})")
-            if path:
-                if Path(path).suffix.lower() != "." + suffix:
-                    raise ValueError(self.t("Include the filename extension", "أضف امتداد الملف") + " ." + suffix)
-                if index == 1:
-                    export_points(layer, path, self.t)
-                else:
-                    export_pdf(self.iface.mapCanvas(), path, self.t)
-                return [self.t("Saved", "تم الحفظ"), path]
-        elif index == 2:
-            if not layer.crs().isValid():
-                raise ValueError(self.t("Missing source CRS", "نظام إحداثيات المصدر غير محدد"))
-            target = self.choose_crs(layer.crs())
-            if target:
-                result = processing.run("native:reprojectlayer", {
-                    "INPUT": layer, "TARGET_CRS": target, "OUTPUT": "memory:"
-                })["OUTPUT"]
-                result.setName(f"{layer.name()} ({target.authid() or target.description()})")
+        handlers = {
+            "import_xy": lambda: self.import_xy(project),
+            "export_xy": lambda: self.save_output(key, layer),
+            "pdf": lambda: self.save_output(key, layer),
+            "reproject": lambda: self.reproject(project, layer),
+            "measure": lambda: measure(layer, self.t),
+            "count_layers": lambda: [
+                f"{item.name()}   {feature_count(item)}"
+                for item in project.mapLayers().values() if isinstance(item, QgsVectorLayer)
+            ] or [self.t("No vector layers", "لا توجد طبقات متجهة")],
+            "inspect": lambda: inspect(layer, self.t),
+            "resection": lambda: resection_dialog(self, self.t),
+            "dem": lambda: dem_dialog(self, self.iface.mapCanvas(), self.t),
+            "repeat": lambda: compare_dialog(self, self.t),
+            "traverse": lambda: traverse_dialog(self, self.t),
+            "services": lambda: self.community_result(project, layer, key),
+            "indicators": lambda: self.community_result(project, layer, key),
+        }
+        if key in self.field_ids:
+            return run_field_tool(self, key, layer)
+        if key not in handlers:
+            raise ValueError(self.t("Unknown survey action", "أداة غير معروفة"))
+        return handlers[key]()
+
+    def import_xy(self, project):
+        path, _ = QFileDialog.getOpenFileName(self, self.task.currentText(), "", "CSV (*.csv)")
+        if path:
+            crs = self.choose_crs(project.crs())
+            if crs:
+                result = import_points(path, crs, self.t)
                 project.addMapLayer(result)
-                return [result.name()]
-        elif index == 3:
-            return measure(layer, self.t)
-        elif index == 4:
-            return [f"{item.name()}   {feature_count(item)}"
-                    for item in project.mapLayers().values() if isinstance(item, QgsVectorLayer)
-                    ] or [self.t("No vector layers", "لا توجد طبقات متجهة")]
-        elif index == 6:
-            return inspect(layer, self.t)
-        elif index == 7:
-            return resection_dialog(self, self.t)
-        elif index == 8:
-            return dem_dialog(self, self.iface.mapCanvas(), self.t)
-        elif index == 9:
-            return compare_dialog(self, self.t)
-        elif index == 10:
-            return traverse_dialog(self, self.t)
-        elif index >= len(self.actions) - len(ACTIONS):
-            if index == len(self.actions) - 2:
-                result = count_services(layer, self.services.currentLayer(), self.t)
+                return [self.t("Imported points", "النقاط المستوردة") + f"   {result.featureCount()}"]
+
+    def save_output(self, key, layer):
+        suffix = "csv" if key == "export_xy" else "pdf"
+        path, _ = QFileDialog.getSaveFileName(self, self.task.currentText(), "", f"{suffix.upper()} (*.{suffix})")
+        if path:
+            if Path(path).suffix.lower() != "." + suffix:
+                raise ValueError(self.t("Include the filename extension", "أضف امتداد الملف") + " ." + suffix)
+            if key == "export_xy":
+                export_points(layer, path, self.t)
             else:
-                result = indicators(layer, self.population.currentField(), self.count.currentField(), self.t)
+                export_pdf(self.iface.mapCanvas(), path, self.t)
+            return [self.t("Saved", "تم الحفظ"), path]
+
+    def reproject(self, project, layer):
+        if not layer.crs().isValid():
+            raise ValueError(self.t("Missing source CRS", "نظام إحداثيات المصدر غير محدد"))
+        target = self.choose_crs(layer.crs())
+        if target:
+            result = processing.run("native:reprojectlayer", {
+                "INPUT": layer, "TARGET_CRS": target, "OUTPUT": "memory:"
+            })["OUTPUT"]
+            result.setName(f"{layer.name()} ({target.authid() or target.description()})")
             project.addMapLayer(result)
-            self.layer.setLayer(result)
-            return [result.name(), self.t("Neighborhoods", "عدد الأحياء") + f"   {result.featureCount()}"]
-        elif index >= 11:
-            return run_field_tool(self, index - 11, layer)
+            return [result.name()]
+
+    def community_result(self, project, layer, key):
+        if key == "services":
+            result = count_services(layer, self.services.currentLayer(), self.t)
+        else:
+            result = indicators(layer, self.population.currentField(), self.count.currentField(), self.t)
+        project.addMapLayer(result)
+        self.layer.setLayer(result)
+        return [result.name(), self.t("Neighborhoods", "عدد الأحياء") + f"   {result.featureCount()}"]

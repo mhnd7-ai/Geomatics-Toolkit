@@ -7,20 +7,15 @@ from decimal import Decimal
 from functools import reduce
 from operator import xor
 from pathlib import Path
+from survey_tools.publication import new_text
 
 from survey_points import read_points
 
 
 def export_rows(destination, rows):
     """Create a new file. Remove an incomplete report if parsing or writing fails."""
-    path = Path(destination)
-    stream = path.open("x", encoding="utf-8", newline="")
-    try:
-        with stream:
-            csv.writer(stream).writerows(rows)
-    except BaseException:
-        path.unlink(missing_ok=True)
-        raise
+    with new_text(destination) as stream:
+        csv.writer(stream).writerows(rows)
 
 
 def export_control(source, destination, metashape=False):

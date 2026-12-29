@@ -1,5 +1,6 @@
 """Bounded HTTPS transport, immutable cache generations and safe ZIP staging."""
 
+from .resilience import replace, record as recovery_event
 import secrets
 from .geo_resume import Partial, atomic, cleanup, space, proxy_handlers
 import hashlib
@@ -12,6 +13,7 @@ import shutil
 import ssl
 import stat
 import time
+import threading
 import zipfile
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -24,7 +26,7 @@ from urllib.error import HTTPError, URLError
 
 
 HOSTS = set(
-    "data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
+    "www.scotlandscensus.gov.uk www.nisra.gov.uk services-eu1.arcgis.com unstats.un.org www.capmas.gov.eg:8080 api.census.gov services1.arcgis.com services5.arcgis.com ws.cso.ie servicodados.ibge.gov.br sis.gov.eg www.sis.gov.eg www.nomisweb.co.uk geoftp.ibge.gov.br www2.census.gov www.inegi.org.mx apisidra.ibge.gov.br gis.earthdata.nasa.gov data.source.coop data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de hub.worldpop.org data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
 )
 AGENT = "Geomatics-Toolkit/1.10.1 (+https://github.com/mhnd7-ai/Geomatics-Toolkit)"
 MB = 1024**2
@@ -59,6 +61,14 @@ def safe_url(url):
 
 class CacheMiss(GeoError):
     """No validated entry exists for this offline request."""
+
+
+class PermanentError(GeoError):
+    """Do not retry this request without a URL, trust or permission change."""
+
+    def __init__(self, reason, http=None):
+        super().__init__(reason)
+        self.http = http
 
 
 class NetworkError(GeoError):
@@ -188,7 +198,10 @@ def transfer(
                 if total < 0 or total > limit:
                     raise GeoError("Download limit exceeded")
                 mime = h.get("Content-Type", "").split(";")[0].strip().lower()
-                if mime not in {
+                from .publisher_routes import PAGES
+                calendar = mime=="text/html" and (url in PAGES or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
+                pdf = mime=="application/pdf" and host in {"www.capmas.gov.eg","sis.gov.eg","www.sis.gov.eg"}
+                if not calendar and not pdf and mime not in {
                     "application/json",
                     "application/xml",
                     "text/xml",
@@ -202,6 +215,9 @@ def transfer(
                     "image/tiff",
                     "application/x-protobuf",
                     "text/plain",
+                    "text/csv",
+                    "application/vnd.ms-excel",
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                     "application/vnd.geo+json",
                     "application/x-pbf",
                     "application/vnd.openstreetmap.data+pbf",
@@ -263,9 +279,11 @@ def transfer(
                 partial.clear()
                 continue
             if exc.code not in (408, 429, 500, 502, 503, 504):
-                raise GeoError(f"Provider HTTP {exc.code}") from None
+                raise PermanentError(f"Provider HTTP {exc.code}", exc.code) from None
             pause = max(pause, delay(exc.headers.get("Retry-After")))
             reason = f"Provider HTTP {exc.code}"
+            if exc.code == 429:
+                raise Throttled(reason, max(pause, 60)) from None
             if exc.headers.get("Retry-After") and (
                 pause > 60
                 or attempt >= retries
@@ -274,6 +292,8 @@ def transfer(
             ):
                 raise Throttled(reason, pause) from None
         except (URLError, ConnectionError, TimeoutError, http.client.HTTPException) as exc:
+            if isinstance(getattr(exc, "reason", exc), ssl.SSLCertVerificationError):
+                raise PermanentError("Certificate verification failed") from None
             if (public_query and not attempt and retries and not offset
                     and isinstance(getattr(exc, "reason", exc), TimeoutError)
                     and not path.exists()):
@@ -347,6 +367,7 @@ class Cache:
         root=None,
         *,
         days=30,
+        max_stale_days=0,
         max_mb=1024,
         download_mb=256,
         offline=False,
@@ -366,6 +387,8 @@ class Cache:
                     (read, 300),
                 ]
             )
+            or type(max_stale_days) is not int
+            or not 0 <= max_stale_days <= 3650
             or type(retries) is not int
             or not 0 <= retries <= 4
             or type(offline) is not bool
@@ -377,6 +400,7 @@ class Cache:
         self.root = Path(root or default_root())
         self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.ttl = days * 86400
+        self.max_age = self.ttl + max_stale_days * 86400
         self.limit = max_mb * MB
         self.request = dict(
             limit=min(self.limit, download_mb * MB),
@@ -395,12 +419,15 @@ class Cache:
             try:
                 guard = acquire(self.root)
             except ValueError:
+                if threading.current_thread() is threading.main_thread():
+                    raise GeoError("Cache busy / ذاكرة التخزين مشغولة") from None
                 wait(0.1, check)
             else:
                 break
         else:
             raise GeoError("Cache busy")
         with guard:
+            self.reconcile(check)
             cleanup(self.root)
             for p in self.root.glob("stage-*"):
                 if p.is_dir() and not p.is_symlink():
@@ -412,6 +439,57 @@ class Cache:
                 ):
                     p.unlink()
             yield
+
+    def reconcile(self, check):
+        # The payload rename commits the generation. Finish the metadata
+        # rename only if both size and digest agree with that generation.
+        for pending in self.root.glob("*.pending"):
+            check()
+            if not re.fullmatch("[a-f0-9]{64}",pending.stem) or pending.is_symlink():
+                continue
+            blob = pending.with_suffix(".blob")
+            try:
+                if pending.stat().st_size>65536 or blob.is_symlink() or not blob.is_file():
+                    raise ValueError
+                data = json.loads(pending.read_bytes())
+                if (not isinstance(data,dict) or not isinstance(data.get("sha256"),str)
+                        or data["key"]!=pending.stem or data["bytes"]!=blob.stat().st_size
+                        or not 0<data["created"]<=time.time()):
+                    raise ValueError
+            except (TypeError,ValueError,KeyError):
+                pending.unlink()
+                recovery_event("atlas_cache","discarded_incomplete_update")
+                continue
+            if filehash(blob,check)==data["sha256"]:
+                replace(pending,pending.with_suffix(".json"),check)
+                recovery_event("atlas_cache","recovered_metadata")
+            else:
+                pending.unlink()
+                recovery_event("atlas_cache","discarded_incomplete_update")
+
+    def circuit_count(self, circuit):
+        if circuit.is_symlink():
+            raise GeoError("Unsafe circuit record")
+        if not circuit.exists():
+            return 0
+        try:
+            if circuit.stat().st_size>4096:
+                raise ValueError
+            state = json.loads(circuit.read_bytes())
+            age = time.time()-state["time"]
+            if not 0<=age<math.inf or type(state["count"])!=int or state["count"]<0:
+                raise ValueError
+            count = state["count"]
+            if age >= 120:
+                return 0
+            # Under the cache lock only one caller may probe after cooldown.
+            if count >= 3 and age >= min(120, 15 * 2 ** min(3, count - 3)):
+                return -count
+            return count
+        except (ValueError,KeyError,TypeError,OverflowError):
+            circuit.unlink()
+            recovery_event("atlas_cache","recovered_circuit")
+            return 0
 
     def inspect(self, key, check):
         if not re.fullmatch("[a-f0-9]{64}", key):
@@ -437,8 +515,8 @@ class Cache:
                 names = pin.read_text(encoding="utf8").splitlines()
                 data["collections"] = names
                 data["collection"] = ", ".join(names)
-            return dict(data, stale=age > self.ttl)
-        except (OSError, KeyError, TypeError, ValueError):
+            return dict(data, stale=age > self.ttl, expired=age > self.max_age, age_days=age / 86400)
+        except (OSError, KeyError, TypeError, ValueError, OverflowError):
             return dict(key=key, corrupt=True)
 
     def keys(self):
@@ -466,7 +544,7 @@ class Cache:
                 with TemporaryDirectory(dir=self.root, prefix="stage-") as tmp:
                     record = Path(tmp) / "pin"
                     record.write_bytes("\n".join(names).encode())
-                    os.replace(record, target)
+                    replace(record, target)
             else:
                 target.unlink(missing_ok=True)
 
@@ -527,71 +605,86 @@ class Cache:
             return [self.inspect(k, check) for k in self.keys()]
 
     @contextmanager
-    def fetch(self, url, kind, check, progress=lambda n, total: None, *, version=None):
+    def fetch(self, url, kind, check, progress=lambda n, total: None, *, version=None, validate=None, indexed_digest=None):
         host = safe_url(url)
         key = hashlib.sha256((kind + " " + url).encode()).hexdigest()
         with self.locked(check):
             path = self.root / (key + ".blob")
             item = self.inspect(key, check)
+            if (not item.get("corrupt") and version is not None
+                    and item.get("version") != version
+                    and not (self.offline and item.get("version") is None
+                             and item["sha256"] == indexed_digest)):
+                if self.offline or item.get("collection"):
+                    raise CacheMiss("Cache version mismatch")
+                item = dict(item,stale=True)
             if not item.get("corrupt") and (
                 self.offline
                 or item.get("collection")
                 or not (item["stale"] or self.refresh)
             ):
+                if item["expired"]:
+                    raise CacheMiss("Expired cache exceeds permitted age / انتهت صلاحية البيانات")
                 if item["bytes"] > self.request["limit"]:
                     raise GeoError("Cached dataset exceeds size limit")
+                if validate:
+                    validate(path)
                 yield path, dict(item, cache="hit")
                 return
             if self.offline:
                 raise CacheMiss("Offline cache miss or corruption")
+            if item.get("corrupt") and path.with_suffix(".pin").exists():
+                raise GeoError("Corrupt pinned collection. Restore the original before reuse.")
             circuit = self.root / (host + ".circuit")
-            failures = 0
-            if circuit.is_file() and not circuit.is_symlink():
-                data = json.loads(circuit.read_bytes())
-                if time.time() - data["time"] < 120:
-                    failures = data["count"]
-                    if failures >= 3:
-                        raise NetworkError("Provider circuit open")
+            failures = self.circuit_count(circuit)
             stamp = self.root / (host + ".rate")
             if stamp.is_symlink():
                 raise GeoError("Unsafe rate record")
-            if stamp.exists() and stamp.stat().st_mtime > time.time():
-                raise NetworkError("Provider cooldown. Retry later")
-            if stamp.exists():
-                wait(
-                    min(
-                        5,
-                        max(
-                            0,
-                            stamp.stat().st_mtime
-                            + (
-                                5
-                                if host == "overpass-api.de" or host not in HOSTS
-                                else 0.5
-                            )
-                            - time.time(),
-                        ),
-                    ),
-                    check,
-                )
-            stamp.touch()
-            with TemporaryDirectory(prefix="stage-", dir=self.root) as tmp:
-                p = self.root / (key + ".part")
+            p = self.root / (key + ".part")
+            try:
+                if failures>=3:
+                    raise NetworkError("Provider circuit open")
+                if stamp.exists() and stamp.stat().st_mtime>time.time():
+                    raise NetworkError("Provider cooldown. Retry later")
+                if stamp.exists():
+                    interval = 5 if host=="overpass-api.de" or host not in HOSTS else 0.5
+                    wait(max(0,min(interval,stamp.stat().st_mtime+interval-time.time())),check)
+                stamp.touch()
                 try:
-                    info = transfer(url, p, check, progress, **self.request)
+                    info = transfer(url,p,check,progress,**self.request)
                 except Throttled as exc:
-                    until = time.time() + min(exc.seconds, 315360000)
-                    os.utime(stamp, (until, until))
+                    until = time.time()+min(exc.seconds,315360000)
+                    os.utime(stamp,(until,until))
                     raise
                 except NetworkError:
-                    atomic(circuit, dict(time=time.time(), count=failures + 1))
+                    atomic(circuit,dict(time=time.time(),count=abs(failures)+1))
                     raise
-                circuit.unlink(missing_ok=True)
                 try:
-                    validate_file(p, kind)
+                    validate_file(p,kind)
+                    if validate:
+                        validate(p)
                 except Exception:
                     Partial(p).clear()
                     raise
+            except (GeoError,json.JSONDecodeError,UnicodeError) as exc:
+                # Do not mask explicit refresh, user cancellation, unsafe paths
+                # or route selection handled by the OSM provider.
+                if (self.refresh or item.get("corrupt") or item["expired"] or item.get("version")!=version
+                        or item["bytes"]>self.request["limit"] or kind in ("osm","pbf")
+                        or path.with_suffix(".pin").exists()):
+                    raise
+                check()
+                validate_file(path,kind)
+                if validate:
+                    validate(path)
+                reason = "network" if isinstance(exc,NetworkError) else "invalid_response"
+                recovery_event("atlas_cache","recovered_stale_"+reason)
+                yield path,dict(item,cache="verified_fallback",stale=True,recovery=reason)
+                return
+            if failures < 0:
+                recovery_event("atlas_cache","recovered_probe")
+            circuit.unlink(missing_ok=True)
+            with TemporaryDirectory(prefix="stage-",dir=self.root) as tmp:
                 item = dict(
                     info,
                     key=key,
@@ -616,8 +709,10 @@ class Cache:
                         break
                     size -= other.stat().st_size
                     self.remove(other.stem)
-                os.replace(p, path)
-                os.replace(record, path.with_suffix(".json"))
+                pending = path.with_suffix(".pending")
+                replace(record,pending,check)
+                replace(p,path,check)
+                replace(pending,path.with_suffix(".json"),check)
             yield path, dict(item, cache="download")
 
 

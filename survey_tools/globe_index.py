@@ -9,7 +9,7 @@ import re
 import sqlite3
 from tempfile import TemporaryDirectory
 
-from .geo_catalog import GB, HDX, NE, REGIONS, PROVIDERS
+from .geo_catalog import GB, HDX, NE, REGIONS, PROVIDERS, boundary_rows
 from .geo_resume import atomic
 from .geo_store import GeoError
 from .globe import fold
@@ -110,13 +110,7 @@ def sources(cache, check):
     cat = source_key("json", GB)
     info = cache.inspect(cat, check)
     if not info.get("corrupt") and info["bytes"] <= cache.request["limit"]:
-        rows = json.loads((cache.root / (cat + ".blob")).read_text(encoding="utf-8-sig"))
-        if not isinstance(rows, list) or not all(
-            isinstance(r, dict) and all(isinstance(r.get(k), str) and r[k]
-                for k in ("boundaryISO", "boundaryType", "boundaryID", "gjDownloadURL"))
-            for r in rows
-        ):
-            raise GeoError("Invalid cached catalog")
+        rows,_ = boundary_rows(cache.root / (cat + ".blob"))
         counts = Counter((r["boundaryISO"], r["boundaryType"]) for r in rows)
         ids = Counter(r["boundaryID"] for r in rows)
         for r in rows:
@@ -278,10 +272,11 @@ def resolve(cache, hit, check, progress):
             matches.append(record(
                 g, provider, iso, level, info["version"] or digest, ident, name, aliases,
                 ar=v.get("name_ar"), url=info["url"], _source_hash=digest,
+                stale=bool(info["receipt"].get("stale") or info.get("catalog", {}).get("stale")),
                 **{k: info[k] for k in ("license", "attribution", "published", "retrieved")}
             ))
         if len(matches) != 1 or matches[0]["name"] != title:
             raise GeoError("Index changed or ambiguous. Search again / أعد البحث")
         return matches
 
-    return boundary(local, None, options, info, None, check, progress, consume=read)
+    return boundary(local, None, options, info, None, check, progress, consume=read, indexed_digest=digest)

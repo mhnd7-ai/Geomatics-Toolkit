@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from qgis.PyQt.QtCore import QMetaType
+from .resilience import monitored
 from qgis.core import (
     Qgis, QgsFeatureRequest, QgsField, QgsProcessing, QgsProcessingAlgorithm,
     QgsProcessingException, QgsProcessingParameterField, QgsProcessingParameterFileDestination,
@@ -87,6 +88,7 @@ class ServiceAnalysis(QgsProcessingAlgorithm):
         self.addParameter(QgsProcessingParameterFileDestination(
             "OUTPUT", label("New GeoPackage", "ملف GeoPackage جديد"), "GeoPackage (*.gpkg)"))
 
+    @monitored
     def processAlgorithm(self, parameters, context, feedback):
         path = Path(self.parameterAsFileOutput(parameters, "OUTPUT", context))
         if path.suffix.lower() != ".gpkg" or not path.parent.is_dir() or os.path.lexists(path):
@@ -140,6 +142,18 @@ class SurveyProvider(QgsProcessingProvider):
         self.addAlgorithm(ThematicPlan())
         from .thematic_style_algorithm import ThematicStyle
         self.addAlgorithm(ThematicStyle())
+        from .population_services import PopulationServices
+        self.addAlgorithm(PopulationServices())
+        from .accuracy_algorithm import PopulationAccuracy
+        self.addAlgorithm(PopulationAccuracy())
+        from .source_algorithm import SourceChoice
+        self.addAlgorithm(SourceChoice())
+        from .national import National
+        self.addAlgorithm(National())
+        from .earth_engine import EarthEngineTask
+        self.addAlgorithm(EarthEngineTask())
+        from .earth_engine_cloud import EarthEngineCloud
+        self.addAlgorithm(EarthEngineCloud())
         for name in TITLES:
             self.addAlgorithm(AtlasData(name))
         self.addAlgorithm(ServiceAnalysis())

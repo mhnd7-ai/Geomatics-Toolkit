@@ -21,7 +21,7 @@ def diagnose(source, destination, mode, check):
         if (
             not {"point_number", "easting", "northing", "elevation"} <= set(fields)
             or len(set(fields)) != len(fields)
-            or "" in fields
+            or any(not name.strip() for name in fields)
         ):
             raise ValueError("Invalid survey headers")
         from contextlib import ExitStack

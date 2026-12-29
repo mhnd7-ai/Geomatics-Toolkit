@@ -8,36 +8,49 @@ from qgis.core import Qgis, QgsGeometry, QgsPointXY, QgsWkbTypes
 from .survey_dialogs import add_feature, output_layer, publish
 
 
-# Labels, input instructions and output schemas in menu order.
-TOOLS = [
-    (("Station points along lines", "توزيع محطات على خط"),
+# Labels, input instructions and output schemas by stable action ID.
+FIELD_ACTIONS = {
+    "stations": (("Station points along lines", "توزيع محطات على خط"),
      ("Create points at a fixed interval including both ends.", "أنشئ نقاطًا بفاصل ثابت مع تضمين البداية والنهاية."),
      "Point", ("chain_m",)),
-    (("Segment distances and azimuths", "أطوال الأضلاع وسموتها"),
+    "segments": (("Segment distances and azimuths", "أطوال الأضلاع وسموتها"),
      ("Measure each straight segment from grid north.", "احسب طول كل ضلع وسمته من الشمال الشبكي."),
      "LineString", ("length_m", "azimuth_deg")),
-    (("Parcel corner schedule", "جدول إحداثيات أركان القطع"),
+    "corners": (("Parcel corner schedule", "جدول إحداثيات أركان القطع"),
      ("Number the vertices of each polygon ring.", "رقّم أركان كل حلقة في المضلع واستخرج إحداثياتها."),
      "Point", ("easting", "northing")),
-    (("Stake out by azimuth and distance", "توقيع نقطة بالسمت والمسافة"),
+    "stake": (("Stake out by azimuth and distance", "توقيع نقطة بالسمت والمسافة"),
      ("Create a target from each input point.", "أنشئ نقطة توقيع من كل نقطة بداية."),
      "Point", ("azimuth_deg", "distance_m", "easting", "northing")),
-    (("Locate a point along a line", "حساب المحطة وبُعد النقطة عن المحور"),
+    "locate": (("Locate a point along a line", "حساب المحطة وبُعد النقطة عن المحور"),
      ("Find the nearest position on each input line part.", "حدّد أقرب موضع على كل جزء من المحور إلى إحداثيات نقطة معلومة."),
      "Point", ("chain_m", "offset_m", "easting", "northing")),
-    (("Segment grades from 3D lines", "ميول أضلاع الخطوط ثلاثية الأبعاد"),
+    "grades": (("Segment grades from 3D lines", "ميول أضلاع الخطوط ثلاثية الأبعاد"),
      ("Compute signed grades from vertex Z values in metres.", "احسب الميل الموقّع من مناسيب الرؤوس بالمتر."),
      "LineString", ("start_z", "end_z", "run_m", "rise_m", "grade_pct")),
-]
+}
+
+# Public legacy API: keep numeric codes independent of display order.
+LEGACY_FIELDS = ("stations", "segments", "corners", "stake", "locate", "grades")
+TOOLS = [FIELD_ACTIONS[key] for key in LEGACY_FIELDS]
+
+
+def field_key(tool):
+    if type(tool) is int and 0 <= tool < len(LEGACY_FIELDS):
+        return LEGACY_FIELDS[tool]
+    if tool not in FIELD_ACTIONS:
+        raise ValueError("Unknown field operation")
+    return tool
 
 
 def numeric_inputs(parent, tool):
+    tool = field_key(tool)
     t = parent.t
     fields_by_tool = {
-        0: [(t("Interval (m)", "الفاصل (م)"), 10, .000001, 1e9)],
-        3: [(t("Grid azimuth (°)", "السمت الشبكي (°)"), 0, 0, 359.999999),
+        "stations": [(t("Interval (m)", "الفاصل (م)"), 10, .000001, 1e9)],
+        "stake": [(t("Grid azimuth (°)", "السمت الشبكي (°)"), 0, 0, 359.999999),
             (t("Horizontal distance (m)", "المسافة الأفقية (م)"), 10, .000001, 1e9)],
-        4: [(t("Point easting (m)", "شرقيات النقطة (م)"), 0, -1e9, 1e9),
+        "locate": [(t("Point easting (m)", "شرقيات النقطة (م)"), 0, -1e9, 1e9),
             (t("Point northing (m)", "شماليات النقطة (م)"), 0, -1e9, 1e9)],
     }
     values = []
@@ -74,14 +87,15 @@ def stations(line, interval):
 
 
 def line_rows(tool, part, values, t):
+    tool = field_key(tool)
     vertices = list(part.vertices())
     line = [QgsPointXY(p) for p in vertices]
     if len(line) < 2 or not any(p != line[0] for p in line[1:]):
         raise ValueError(t("Line has zero horizontal length.", "الطول الأفقي للخط يساوي صفرًا."))
-    if tool == 0:
+    if tool == "stations":
         for p, chain in stations(line, values[0]):
             yield QgsGeometry.fromPointXY(p), (chain,)
-    elif tool == 4:
+    elif tool == "locate":
         geometry = QgsGeometry.fromPolylineXY(line)
         query = QgsGeometry.fromPointXY(QgsPointXY(*values))
         nearest = geometry.nearestPoint(query)
@@ -94,7 +108,7 @@ def line_rows(tool, part, values, t):
             if length == 0:
                 raise ValueError(t("Adjacent vertices have identical XY.", "يوجد رأسان متتاليان لهما نفس الإحداثيات الأفقية."))
             segment = QgsGeometry.fromPolylineXY([QgsPointXY(a), QgsPointXY(b)])
-            if tool == 1:
+            if tool == "segments":
                 yield segment, (length, math.degrees(math.atan2(dx, dy)) % 360)
             else:
                 if not all(math.isfinite(z) for z in (a.z(), b.z())):
@@ -104,12 +118,13 @@ def line_rows(tool, part, values, t):
 
 
 def field_layer(tool, source, values, t):
-    expected = {2: Qgis.GeometryType.Polygon, 3: Qgis.GeometryType.Point}.get(tool, Qgis.GeometryType.Line)
+    tool = field_key(tool)
+    expected = {"corners": Qgis.GeometryType.Polygon, "stake": Qgis.GeometryType.Point}.get(tool, Qgis.GeometryType.Line)
     if source.geometryType() != expected:
         kind = {Qgis.GeometryType.Line: t("lines", "خطوط"), Qgis.GeometryType.Point: t("points", "نقاط"),
                 Qgis.GeometryType.Polygon: t("polygons", "مضلعات")}[expected]
         raise ValueError(t("Required layer", "نوع الطبقة المطلوب") + ": " + kind)
-    name, _, output_type, columns = TOOLS[tool]
+    name, _, output_type, columns = FIELD_ACTIONS[tool]
     fields = [("source_fid", QMetaType.Type.LongLong), ("part_no", QMetaType.Type.Int),
               ("ring_no", QMetaType.Type.Int), ("item_no", QMetaType.Type.Int)]
     target = output_layer(output_type, t(*name), source.crs(),
@@ -119,16 +134,16 @@ def field_layer(tool, source, values, t):
         geom = feature.geometry()
         if geom.isEmpty() or QgsWkbTypes.isCurvedType(geom.wkbType()):
             raise ValueError(t("Empty or curved geometry", "هندسة فارغة أو منحنية") + f" #{feature.id()}")
-        if tool == 2 and not geom.isGeosValid():
+        if tool == "corners" and not geom.isGeosValid():
             raise ValueError(t("Invalid parcel geometry", "حدود القطعة غير صالحة") + f" #{feature.id()}")
         for part_no, part in enumerate(geom.constParts(), 1):
             prefix = (feature.id(), part_no)
-            if tool == 2:
+            if tool == "corners":
                 polygon = QgsGeometry(part.clone()).asPolygon()
                 for ring_no, ring in enumerate(polygon, 1):
                     for corner, p in enumerate(ring[:-1], 1):
                         add_feature(target, QgsGeometry.fromPointXY(p), (*prefix, ring_no, corner, p.x(), p.y()))
-            elif tool == 3:
+            elif tool == "stake":
                 azimuth, distance = values
                 angle = math.radians(azimuth)
                 p = QgsPointXY(part.x() + distance * math.sin(angle), part.y() + distance * math.cos(angle))

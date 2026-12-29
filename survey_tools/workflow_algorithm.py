@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from .resilience import monitored
 from qgis.core import (
     QgsProcessingAlgorithm,
     QgsProcessingContext,
@@ -78,6 +79,7 @@ class WorkflowAlgorithm(QgsProcessingAlgorithm):
             )
         )
 
+    @monitored
     def processAlgorithm(self, parameters, context, feedback):
         path = Path(self.parameterAsFile(parameters, "WORKFLOW", context)).resolve()
         destination = self.parameterAsString(parameters, "OUTPUT", context)

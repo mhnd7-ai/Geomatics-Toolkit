@@ -274,6 +274,8 @@ def build(d):
     )
     line(QLabel(t("On outage", "عند الانقطاع")), d.fallback)
     d.year = spin("WorldPop year", "سنة السكان", 2000, 2020, 2020)
+    d.lookup_years = action("Discover country years", "عرض السنوات المتاحة للدولة", d.find_years)
+    box.addWidget(d.lookup_years)
     d.member = edit("HydroBASINS .shp member", "ملف shp داخل الأرشيف")
     box.addWidget(d.member)
     d.terms = check("I accept HydroBASINS terms", "أوافق على ترخيص الأحواض")
@@ -378,6 +380,7 @@ def build(d):
     )
     d.download_mb = spin("Download limit (MiB)", "حد التنزيل (MiB)", 1, 4096, 256)
     d.max_mb = spin("Cache (MiB)", "التخزين (MiB)", 1, 65536, 1024)
+    d.max_stale_days = spin("Allow expired cache (extra days, 0 = never)", "السماح بعد انتهاء الصلاحية (أيام إضافية، صفر للرفض)", 0, 3650, 0)
     d.days = spin("Expiry (days)", "الصلاحية بالأيام", 1, 3650, 30)
     d.limit_history = spin(
         "Recent items", "عدد العناصر الأخيرة", 1, 100, d.settings("limit", 15)

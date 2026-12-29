@@ -151,8 +151,8 @@ class AtlasTests(TestCase):
                             pass
             self.assertEqual(len(calls), 1)
         path = p.with_suffix(".json")
-        path.write_text(json.dumps(dict(m, created=1)))
-        offline = s.Cache(self.root, offline=True)
+        path.write_text(json.dumps(dict(m, created=m["created"]-31*86400)))
+        offline = s.Cache(self.root, offline=True, max_stale_days=2)
         with offline.fetch(c.GB, "json", check) as (_, m):
             self.assertTrue(m["stale"])
         p.write_bytes(b"[2]")
