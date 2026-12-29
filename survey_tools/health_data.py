@@ -107,7 +107,7 @@ def series(path, code, countries, year, bank, count, check):
         value = number(value, count)
         if (iso,date) in result:
             raise ValueError("Ambiguous series")
-        result[iso,date] = value * (10 if bank else 1)
+        result[iso,date] = value * (10 if bank and not count else 1)
     if not rows:
         raise ValueError("Empty series")
     return result

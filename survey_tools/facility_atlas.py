@@ -8,7 +8,7 @@ from qgis.PyQt.QtCore import QRectF
 from qgis.PyQt.QtGui import QColor, QPen
 from qgis.core import (QgsCoordinateReferenceSystem, QgsCoordinateTransform, QgsDistanceArea,
     QgsFeature, QgsGeometry, QgsPointXY, QgsProcessing, QgsProcessingAlgorithm, QgsProcessingException,
-    QgsProcessingOutputFile, QgsProcessingParameterBoolean, QgsProcessingParameterField,
+    QgsProcessingParameterFile, QgsProcessingOutputFile, QgsProcessingParameterBoolean, QgsProcessingParameterField,
     QgsProcessingParameterFolderDestination, QgsProcessingParameterNumber, QgsProcessingParameterRasterLayer,
     QgsProcessingParameterString, QgsProcessingParameterVectorLayer, QgsRectangle, QgsSpatialIndex, QgsVariantUtils)
 
@@ -16,6 +16,7 @@ from .atlas import frame, extent_for
 from .facility_sources import discover, deduplicate, TYPES
 from .geo_store import Cache
 from .health_data import ISO
+from .global_check import verify, reconcile, OFFICES
 from .pages import collection, pdf, paint, text, INK, PAPER
 from .resilience import monitored
 from .service_workflow import check_cancelled, label
@@ -116,7 +117,7 @@ def feature(geom, properties):
     return dict(type="Feature",geometry=json.loads(geom.asJson(10)),properties=properties)
 
 
-def export(areas, field, records, audit, dest, radius, speed, raster, ar, context, check, progress):
+def export(areas, field, records, audit, dest, radius, speed, raster, ar, context, check, progress, built=None):
     ref = QgsCoordinateReferenceSystem("EPSG:4326")
     transform = QgsCoordinateTransform(areas.crs(),ref,context)
     transform.setAllowFallbackTransforms(False)
@@ -127,6 +128,12 @@ def export(areas, field, records, audit, dest, radius, speed, raster, ar, contex
         if not raster.isValid() or not raster.crs().isValid() or raster.bandCount()!=1:
             raise ValueError("Expected a single band travel time raster in seconds")
         raster_transform = QgsCoordinateTransform(ref,raster.crs(),context)
+    if built:
+        if not built.isValid() or not built.crs().isValid() or built.bandCount()!=1:
+            raise ValueError("Expected one built-up fraction band")
+        to_built = QgsCoordinateTransform(ref,built.crs(),context)
+        to_built.setAllowFallbackTransforms(False)
+        audit["built_up"] = dict(layer=built.name(), meaning="0–1 built-up fraction, not facility type")
     index, points = QgsSpatialIndex(), {}
     for i,row in enumerate(records):
         check()
@@ -177,6 +184,17 @@ def export(areas, field, records, audit, dest, radius, speed, raster, ar, contex
                              categories=dict(Counter(r["category"] for r in inside)), nearest=records[j]["uid"],
                              meters=meters, minutes=meters*.06/speed, speed_kmh=speed, model_minutes=model,
                              radius_m=radius, within_radius=meters<=radius, credit=credit)
+                if built:
+                    samples = []
+                    for row in inside:
+                        check()
+                        pt = QgsPointXY(row["lon"], row["lat"])
+                        v, ok = built.dataProvider().sample(to_built.transform(pt), 1)
+                        if ok and math.isfinite(v) and 0 <= v <= 1:
+                            samples.append(v)
+                    stats["built_up"] = dict(valid=len(samples), missing=len(inside)-len(samples),
+                        coverage_pct=100*len(samples)/len(inside) if inside else None,
+                        mean_fraction=sum(samples)/len(samples) if samples else None)
                 summaries.append(stats)
                 if n>1 and not writer.newPage():
                     raise OSError("Cannot create atlas page")
@@ -240,6 +258,9 @@ class FacilityAtlas(QgsProcessingAlgorithm):
         for key,en,ar,default in (("OSM","Include OpenStreetMap","تضمين خريطة الشارع المفتوح",True),
                                   ("ARABIC","Arabic PDF","أطلس عربي",True),("OFFLINE","Cache only","دون إنترنت",False)):
             add(QgsProcessingParameterBoolean(key,label(en,ar),default))
+        add(QgsProcessingParameterBoolean("GLOBAL_CHECK",label("Fetch national indicators","جلب مؤشرات الدولة"),False))
+        add(QgsProcessingParameterFile("REFERENCE",label("National totals CSV/XLSX/PDF","الإجماليات القومية"),optional=True))
+        add(QgsProcessingParameterRasterLayer("BUILT",label("Built-up fraction 0–1","نسبة العمران من صفر إلى واحد"),optional=True))
         add(QgsProcessingParameterFolderDestination("OUTPUT",label("New folder","مجلد جديد")))
         for key in ("PDF","POINTS","RADII","JSON"):
             self.addOutput(QgsProcessingOutputFile(key,key))
@@ -268,11 +289,18 @@ class FacilityAtlas(QgsProcessingAlgorithm):
                 feedback.pushWarning(label("OSM locations are supplementary","مواقع خريطة الشارع المفتوح مساعدة"))
             rows,merged = deduplicate([r for r in rows if r["category"] in kinds],check)
             audit.update(duplicates=merged, categories=sorted(kinds), retained_country_extract=len(rows))
+            audit["statistical_office_reference"] = OFFICES.get(iso)
+            audit["national"] = verify(cache,iso,check) if flag("GLOBAL_CHECK") else {}
+            if audit["national"].get("failures"):
+                feedback.pushWarning(label("Partial national coverage","تغطية المؤشرات القومية جزئية"))
+            reference = self.parameterAsFile(parameters,"REFERENCE",context)
+            if reference:
+                audit["reference"] = reconcile(Path(reference),iso,audit["national"],check)
             export(areas,field,rows,audit,dest,self.parameterAsDouble(parameters,"RADIUS",context),
                    self.parameterAsDouble(parameters,"SPEED",context),
                    self.parameterAsRasterLayer(parameters,"SECONDS",context),flag("ARABIC"),
-                   context.transformContext(),check,feedback.setProgress)
-        except (ValueError, OSError, KeyError, TypeError, RuntimeError) as exc:
+                   context.transformContext(),check,feedback.setProgress,self.parameterAsRasterLayer(parameters,"BUILT",context))
+        except (ImportError, ValueError, OSError, KeyError, TypeError, RuntimeError) as exc:
             raise QgsProcessingException(str(exc)) from exc
         return dict(OUTPUT=str(dest),PDF=str(dest/"health.pdf"),POINTS=str(dest/"sites.geojson"),
                     RADII=str(dest/"radii.geojson"),JSON=str(dest/"access.json"))

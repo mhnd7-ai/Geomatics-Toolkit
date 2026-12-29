@@ -185,3 +185,5 @@ The integration tests exercise CSV exchange, reprojection, measurements, counts,
 See the [usage guide](USAGE.md) for application-specific examples and [contributing guide](CONTRIBUTING.md) to report a bug or propose a workflow.
 
 [Health facility discovery and access atlas](docs/phase4/health-access.md)
+
+[National indicators and validation for health atlases](docs/phase4/verification822.md)

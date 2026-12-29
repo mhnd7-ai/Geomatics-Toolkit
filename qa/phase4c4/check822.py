@@ -1,0 +1,38 @@
+"""Offline synthetic windows, not administrative boundaries."""
+import json
+from pathlib import Path
+from unittest.mock import patch
+
+import processing
+from osgeo import gdal, osr
+from survey_tools.facility_sources import site
+from access821 import WINDOWS
+
+
+def exercise(root):
+    for iso, (a,b,c,d) in WINDOWS.items():
+        folder = root/("check822-"+iso)
+        folder.mkdir()
+        area = folder/"area.geojson"
+        ring = [[a,b],[c,b],[c,d],[a,d],[a,b]]
+        area.write_text(json.dumps(dict(type="FeatureCollection",features=[dict(type="Feature",
+            properties=dict(name=iso),geometry=dict(type="Polygon",coordinates=[ring]))])))
+        ref = folder/"table.csv"
+        ref.write_text("iso,year,unit,count,source,family,license\n"+iso+",2022,hospitals,9,test,A,fixture\n")
+        path = str(folder/"built.tif")
+        ds = gdal.GetDriverByName("GTiff").Create(path,10,10,1,gdal.GDT_Float32)
+        ds.SetGeoTransform((a,(c-a)/10,0,d,0,(b-d)/10))
+        crs = osr.SpatialReference()
+        crs.ImportFromEPSG(4326)
+        ds.SetProjection(crs.ExportToWkt())
+        ds.GetRasterBand(1).Fill(.25)
+        ds = None
+        rows = [site("sample","Test","hospital",(a+c)/2,(b+d)/2,"fixture")]
+        with patch("survey_tools.facility_atlas.discover",return_value=(rows,dict(failures=[]))):
+            out = processing.run("surveytools:health_access_atlas",dict(ISO=iso,AREAS=str(area),NAME="name",
+                GLOBAL_CHECK=True,REFERENCE=str(ref),BUILT=path,OFFLINE=True,OUTPUT=str(folder/"out")))
+        audit = json.loads(Path(out["JSON"]).read_text())
+        assert audit["national"]["iso"] == iso and audit["reference"]["rows"][0]["value"] == 9
+        assert audit["areas"][0]["count"] == 1
+        assert audit["areas"][0]["built_up"]["mean_fraction"] == .25
+        print("F8.2.2 offline",iso,flush=True)
