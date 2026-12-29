@@ -12,6 +12,7 @@ from qgis.core import (QgsCoordinateReferenceSystem, QgsCoordinateTransform, Qgs
     QgsProcessingParameterFolderDestination, QgsProcessingParameterNumber, QgsProcessingParameterRasterLayer,
     QgsProcessingParameterString, QgsProcessingParameterVectorLayer, QgsRectangle, QgsSpatialIndex, QgsVariantUtils)
 
+from .health_validation import coverage, egypt, medicare, provenance, satellite, scan
 from .atlas import frame, extent_for
 from .facility_sources import discover, deduplicate, TYPES
 from .geo_store import Cache
@@ -117,7 +118,7 @@ def feature(geom, properties):
     return dict(type="Feature",geometry=json.loads(geom.asJson(10)),properties=properties)
 
 
-def export(areas, field, records, audit, dest, radius, speed, raster, ar, context, check, progress, built=None):
+def export(areas, field, records, audit, dest, radius, speed, raster, ar, context, check, progress, built=None, roster=None, cover_cache=None):
     ref = QgsCoordinateReferenceSystem("EPSG:4326")
     transform = QgsCoordinateTransform(areas.crs(),ref,context)
     transform.setAllowFallbackTransforms(False)
@@ -150,6 +151,7 @@ def export(areas, field, records, audit, dest, radius, speed, raster, ar, contex
     total = areas.featureCount()
     if total<=0:
         raise ValueError("No polygons")
+    interior, hospitals = set(), {}
     ids, names, summaries = set(), set(), []
     with collection(dest,check) as stage:
         with pdf(stage/"health.pdf",144,True) as (writer,painter):
@@ -171,7 +173,10 @@ def export(areas, field, records, audit, dest, radius, speed, raster, ar, contex
                     point_geometry = QgsGeometry.fromPointXY(points[i])
                     if prepared.contains(point_geometry.constGet()):
                         inside.append(records[i])
+                        interior.add(i)
                         ids.add(i)
+                if roster:
+                    hospitals[name] = {r["uid"] for r in inside if r["category"] == "hospital"}
                 origin = geom.pointOnSurface().asPoint()
                 meters,j = nearest(origin,index,points,measure,check)
                 ids.add(j)
@@ -212,6 +217,10 @@ def export(areas, field, records, audit, dest, radius, speed, raster, ar, contex
                     geometry = ring(measure,points[i],radius) if buffers else QgsGeometry.fromPointXY(points[i])
                     json.dump(feature(geometry,records[i]),stream,ensure_ascii=False,allow_nan=False)
                 stream.write("]}")
+        if roster:
+            audit["hospital_coverage"] = coverage(Path(roster), audit["country"], hospitals, check)
+        if cover_cache:
+            audit["worldcover"] = satellite(cover_cache, [points[i] for i in sorted(interior)], check)
         audit.update(areas=summaries, scope="Interior points plus nearest references. Not a census of all sites.",
                      coverage="strict containment; overlapping polygons counted separately",sites=len(ids),
                      timing="straight line at user speed, not routing. Optional raster sampled independently.",
@@ -258,6 +267,9 @@ class FacilityAtlas(QgsProcessingAlgorithm):
         for key,en,ar,default in (("OSM","Include OpenStreetMap","تضمين خريطة الشارع المفتوح",True),
                                   ("ARABIC","Arabic PDF","أطلس عربي",True),("OFFLINE","Cache only","دون إنترنت",False)):
             add(QgsProcessingParameterBoolean(key,label(en,ar),default))
+        add(QgsProcessingParameterFile("SCAN",label("Local PDF for OCR review","ملف ممسوح للمراجعة"),optional=True))
+        add(QgsProcessingParameterFile("ROSTER",label("Hospital ID crosswalk CSV","جدول مطابقة المستشفيات"),optional=True))
+        add(QgsProcessingParameterBoolean("COVER_CHECK",label("ESA WorldCover, up to three tiles","فحص العمران حتى ثلاث بلاطات"),False))
         add(QgsProcessingParameterBoolean("GLOBAL_CHECK",label("Fetch national indicators","جلب مؤشرات الدولة"),False))
         add(QgsProcessingParameterFile("REFERENCE",label("National totals CSV/XLSX/PDF","الإجماليات القومية"),optional=True))
         add(QgsProcessingParameterRasterLayer("BUILT",label("Built-up fraction 0–1","نسبة العمران من صفر إلى واحد"),optional=True))
@@ -291,15 +303,29 @@ class FacilityAtlas(QgsProcessingAlgorithm):
             audit.update(duplicates=merged, categories=sorted(kinds), retained_country_extract=len(rows))
             audit["statistical_office_reference"] = OFFICES.get(iso)
             audit["national"] = verify(cache,iso,check) if flag("GLOBAL_CHECK") else {}
+            if iso == "USA" and flag("GLOBAL_CHECK"):
+                medicare(cache,audit,check)
+            if iso == "EGY" and flag("GLOBAL_CHECK"):
+                egypt(cache,audit,check)
+                if "capmas_hospitals" not in audit["national"]:
+                    feedback.pushWarning(label("CAPMAS totals unavailable","إجمالي مستشفيات الجهاز غير متاح"))
             if audit["national"].get("failures"):
                 feedback.pushWarning(label("Partial national coverage","تغطية المؤشرات القومية جزئية"))
             reference = self.parameterAsFile(parameters,"REFERENCE",context)
             if reference:
                 audit["reference"] = reconcile(Path(reference),iso,audit["national"],check)
+            scanned = self.parameterAsFile(parameters,"SCAN",context)
+            if scanned:
+                audit["ocr"] = scan(Path(scanned),check)
+            audit["provenance"] = provenance(audit)
+            roster = self.parameterAsFile(parameters,"ROSTER",context)
+            if roster and "hospital" not in kinds:
+                raise ValueError("Include hospitals to assess coverage")
             export(areas,field,rows,audit,dest,self.parameterAsDouble(parameters,"RADIUS",context),
                    self.parameterAsDouble(parameters,"SPEED",context),
                    self.parameterAsRasterLayer(parameters,"SECONDS",context),flag("ARABIC"),
-                   context.transformContext(),check,feedback.setProgress,self.parameterAsRasterLayer(parameters,"BUILT",context))
+                   context.transformContext(),check,feedback.setProgress,self.parameterAsRasterLayer(parameters,"BUILT",context),
+                   roster, Cache(offline=flag("OFFLINE"),download_mb=180,retries=1) if flag("COVER_CHECK") else None)
         except (ImportError, ValueError, OSError, KeyError, TypeError, RuntimeError) as exc:
             raise QgsProcessingException(str(exc)) from exc
         return dict(OUTPUT=str(dest),PDF=str(dest/"health.pdf"),POINTS=str(dest/"sites.geojson"),

@@ -37,3 +37,27 @@ The world matrix additionally runs the existing administrative atlas replay.
 EU countries also request Eurostat demo_pjan (January 1, last five periods).
 Keep this separate from mid-year estimates. reference_only lists discovery
 portals, not evidence of a download or a licence. Inspect the actual receipts.
+
+## F8.2.3
+
+Enable GLOBAL_CHECK on the health access atlas to look up Egypt's latest
+CAPMAS health bulletin (Poppler pdftotext on PATH, matching ten-year sector
+tables within the first 40 pages) or the US CMS Hospital General Information
+release (Medicare IDs by state only). Failed validation leaves the total
+absent. Consult access.json for the release, page numbers and failures.
+The existing office directory remains reference-only outside implemented adapters.
+
+- SCAN extracts numeric lines from the first five pages of a trusted local
+  PDF using pdftoppm and Tesseract with English and optionally Arabic.
+  OCR candidates go to the JSON for manual review, never into official totals.
+- ROSTER accepts a complete user-supplied UTF-8 CSV with columns
+  iso,area,official_id,uid. Use one row per official hospital. Give the
+  polygon label and leave uid empty if unmatched. Supply exact mapped hospital
+  UIDs from sites.geojson after reviewing matches for the same date and scope.
+  The percentage depends on this denominator. It excludes nearest-only sites.
+- COVER_CHECK fetches at most three ESA WorldCover 2021 tiles (180 MiB
+  limit each) prioritising those with most interior points. Missing pixels
+  and skipped tiles are explicit. Class 50 indicates built land only.
+  Offline mode never downloads tiles.
+- Provenance flags related labels and four known declared licence IDs.
+  This cannot establish independence or permission to redistribute.

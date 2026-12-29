@@ -26,7 +26,7 @@ from urllib.error import HTTPError, URLError
 
 
 HOSTS = set(
-    "ec.europa.eu population.un.org api.uis.unesco.org sdmx.oecd.org www.mohp.gov.eg health.data.ny.gov www150.statcan.gc.ca www.opendata.nhs.scot production-raw-data-api.s3.amazonaws.com ghoapi.azureedge.net api.worldbank.org storage.data.gov.my api.data.gov.my storage.dosm.gov.my www.scotlandscensus.gov.uk www.nisra.gov.uk services-eu1.arcgis.com unstats.un.org www.capmas.gov.eg:8080 api.census.gov services1.arcgis.com services5.arcgis.com ws.cso.ie servicodados.ibge.gov.br sis.gov.eg www.sis.gov.eg www.nomisweb.co.uk geoftp.ibge.gov.br www2.census.gov www.inegi.org.mx apisidra.ibge.gov.br gis.earthdata.nasa.gov data.source.coop data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de hub.worldpop.org data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
+    "data.cms.gov ec.europa.eu population.un.org api.uis.unesco.org sdmx.oecd.org www.mohp.gov.eg health.data.ny.gov www150.statcan.gc.ca www.opendata.nhs.scot production-raw-data-api.s3.amazonaws.com ghoapi.azureedge.net api.worldbank.org storage.data.gov.my api.data.gov.my storage.dosm.gov.my www.scotlandscensus.gov.uk www.nisra.gov.uk services-eu1.arcgis.com unstats.un.org www.capmas.gov.eg:8080 api.census.gov services1.arcgis.com services5.arcgis.com ws.cso.ie servicodados.ibge.gov.br sis.gov.eg www.sis.gov.eg www.nomisweb.co.uk geoftp.ibge.gov.br www2.census.gov www.inegi.org.mx apisidra.ibge.gov.br gis.earthdata.nasa.gov data.source.coop data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de hub.worldpop.org data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
 )
 AGENT = "Geomatics-Toolkit/1.10.1 (+https://github.com/mhnd7-ai/Geomatics-Toolkit)"
 MB = 1024**2
@@ -327,6 +327,12 @@ def validate_file(path, kind):
     elif kind == "moh_directory":
         if b"<" not in head:
             raise GeoError("Missing directory")
+    elif kind == "cms_hospitals":
+        if not head.startswith(b'"Facility ID","Facility Name",'):
+            raise GeoError("Unexpected CMS CSV")
+    elif kind == "capmas_health":
+        if not head.startswith(b"%PDF-"):
+            raise GeoError("Expected CAPMAS PDF")
     elif kind == "wpp":
         if not head.startswith(b"\x1f\x8b"):
             raise GeoError("Expected compressed population table")

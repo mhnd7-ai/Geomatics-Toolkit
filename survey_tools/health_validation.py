@@ -1,0 +1,210 @@
+"""Publisher-specific evidence, optional satellite checks and registry matching."""
+import csv
+from datetime import date
+import math
+from pathlib import Path
+import re
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+
+from .geo_store import GeoError, filehash
+from .geo_catalog import specialized
+from .health_data import retrieve
+
+
+def run_tool(name, *args):
+    executable = shutil.which(name)
+    if not executable:
+        raise ValueError("Missing " + name)
+    try:
+        return subprocess.run([executable, *args], check=True, timeout=45,
+                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout.decode("utf8")
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise ValueError("Cannot read PDF evidence") from exc
+
+
+def sectors(text, year):
+    """Recognise the two CAPMAS time series, including embedded Symbol digits."""
+    pages = text.translate({0xf030+i:str(i) for i in range(10)}).split("\f")
+    counts = {}
+    for index, page in enumerate(pages, 1):
+        flat = " ".join(page.lower().split())
+        if "total number of hospitals, beds" not in flat or "beds hospitals" not in flat:
+            continue
+        for sector in ("government", "private"):
+            if "in the "+sector+" sector" not in flat:
+                continue
+            series = {}
+            for line in page.splitlines():
+                digits = re.findall(r"\d+", line)
+                if len(digits) == 10 and int(digits[0]) == int(digits[-1]):
+                    y = int(digits[0])
+                    if y in series or not 0 < int(digits[8]) <= int(digits[7]):
+                        raise ValueError("Ambiguous hospital column")
+                    series[y] = int(digits[8])
+            if sector in counts or sorted(series) != list(range(year-9, year+1)):
+                raise ValueError("Unexpected CAPMAS series")
+            counts[sector] = dict(page=index, hospitals=series[year])
+    if len(counts) != 2:
+        raise ValueError("Missing sector")
+    return dict(year=year, sectors=counts, unit="hospitals",
+                value=sum(v["hospitals"] for v in counts.values()))
+
+
+def egypt(cache, audit, check):
+    ref = audit["references"].get("CAPMAS")
+    if not ref or ref["year"] > date.today().year:
+        return
+    def parse(path):
+        return sectors(run_tool("pdftotext","-layout","-f","1","-l","40",str(path),"-"),ref["year"])
+    totals, receipt = retrieve(cache,[(ref["publication"],"capmas_health",parse)],audit["failures"],check)
+    if totals:
+        audit["national"]["capmas_hospitals"] = totals
+        audit["receipts"]["CAPMAS hospitals"] = receipt
+
+
+def scan(path, check):
+    """Trusted local scans. OCR results require review and never enter counts."""
+    if path.suffix.lower() != ".pdf" or path.stat().st_size > 32*1024**2:
+        raise ValueError("Expected a local PDF up to 32 MiB")
+    langs = run_tool("tesseract","--list-langs").splitlines()
+    lang = "ara+eng" if "ara" in langs else "eng"
+    pages = []
+    with TemporaryDirectory() as tmp:
+        run_tool("pdftoppm","-f","1","-l","5","-scale-to","2400","-png",str(path.resolve()),str(Path(tmp)/"scan"))
+        for image in sorted(Path(tmp).glob("scan-*.png")):
+            check()
+            text = run_tool("tesseract",str(image),"stdout","-l",lang,"--psm","6")
+            pages.append([line[:300] for line in text.splitlines() if re.search(r"\d",line)][:100])
+    if not any(pages):
+        raise ValueError("No numeric candidates in first five pages")
+    return dict(language=lang,review_required=True,first_five_pages=pages,sha256=filehash(path,check))
+
+
+def coverage(path, country, areas, check):
+    """User supplies the official roster and a reviewed crosswalk, one row per facility."""
+    expected, matched, assigned = set(), set(), set()
+    with path.open(encoding="utf-8-sig",newline="") as stream:
+        for row in csv.DictReader(stream):
+            check()
+            key = row["area"]
+            official, uid = row["official_id"].strip(), row["uid"].strip()
+            if (row["iso"] != country or key not in areas or not official or
+                    official in expected or (uid and (uid not in areas[key] or uid in assigned))):
+                raise ValueError("Wrong scope, unknown hospital or duplicate crosswalk entry")
+            expected.add(official)
+            if uid:
+                assigned.add(uid)
+                matched.add(official)
+    if not expected:
+        raise ValueError("Empty roster")
+    return dict(expected=len(expected),matched=len(matched),missing=len(expected-matched),
+                pct=100*len(matched)/len(expected),sha256=filehash(path,check),
+                scope="User-supplied hospital roster only. Completeness of roster not established.")
+
+
+def satellite(cache, points, check):
+    """Sample a bounded number of ESA tiles. Class 50 means built up."""
+    from osgeo import gdal
+    grouped = {}
+    for x,y in points:
+        check()
+        if -180 <= x < 180 and -60 <= y < 84:
+            grouped.setdefault((3*math.floor(x/3),3*math.floor(y/3)),[]).append((x,y))
+    valid = built = 0
+    receipts, failures = [], []
+    for x,y in sorted(grouped,key=lambda k:(-len(grouped[k]),k))[:3]:
+        url,version = specialized("cover",dict(lon=x,lat=y))
+        try:
+            with cache.fetch(url,"tif",check,version=version) as (path,info):
+                ds = gdal.OpenEx(str(path),gdal.OF_RASTER,allowed_drivers=["GTiff"])
+                if not ds:
+                    raise GeoError("Invalid tile")
+                try:
+                    if (ds.RasterCount!=1 or ds.RasterXSize!=36000 or ds.RasterYSize!=36000
+                            or not ds.GetSpatialRef() or ds.GetSpatialRef().GetAuthorityCode(None)!="4326"
+                            or any(abs(a-b)>1e-9 for a,b in zip(ds.GetGeoTransform(),(x,1/12000,0,y+3,0,-1/12000)))):
+                        raise GeoError("Unexpected WorldCover grid")
+                    for lon,lat in grouped[x,y]:
+                        check()
+                        pixel = ds.ReadRaster(min(35999,int((lon-x)*12000)),35999-int((lat-y)*12000),1,1)
+                        if pixel and pixel[0] in (10,20,30,40,50,60,70,80,90,95,100):
+                            valid += 1
+                            built += int(pixel[0]==50)
+                    receipts.append(dict(url=url,sha256=info["sha256"],retrieved=info.get("retrieved")))
+                finally:
+                    ds = None
+        except (GeoError, RuntimeError):
+            failures.append(url)
+    return dict(valid=valid,built=built,missing=len(points)-valid,receipts=receipts,failed=failures,
+                skipped_tiles=max(0,len(grouped)-3),credit="ESA WorldCover 2021 v200 CC BY 4.0, modified Copernicus Sentinel data",
+                scope="Land cover at interior points only, not facility classification")
+
+
+def provenance(audit):
+    """Screen known mirrors. A pass never confers redistribution rights."""
+    families = {}
+    aliases = {"healthsites":"osm","openstreetmap":"osm","hot":"osm","osmhot":"osm",
+               "osmhealthsites":"osm","worldbank":"wpp-bank","unwpp2024":"wpp-bank",
+               "wpp":"wpp-bank","unwpp":"wpp-bank","wb":"wpp-bank"}
+    def add(name):
+        key = "".join(c for c in name.casefold() if c.isalnum())
+        families.setdefault(aliases.get(key,key),set()).add(name)
+    for name in audit.get("receipts",{}):
+        add(name)
+    for name in audit.get("national",{}).get("latest",{}):
+        add(name)
+    checks = []
+    for row in audit.get("reference",{}).get("rows",[]):
+        add(row["family"])
+        license_id = str(row["license"]).strip().upper()
+        checks.append(dict(source=row["source"], license=license_id,
+                           recognized=license_id in {"CC-BY-4.0","CC0-1.0","ODBL-1.0","OGL-UK-3.0"}))
+    return dict(shared_or_related=[sorted(v) for v in families.values() if len(v)>1],
+                declared_licenses=checks,independence_verified=False,redistribution="review publisher terms")
+
+
+CMS = "https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items/xubh-q36u"
+
+
+def cms_release(path):
+    import json
+    meta = json.loads(path.read_bytes())
+    urls = [d["downloadURL"] for d in meta["distribution"] if d["mediaType"]=="text/csv"]
+    if (meta["identifier"]!="xubh-q36u" or meta["title"]!="Hospital General Information"
+            or len(urls)!=1 or not re.fullmatch(
+                r"https://data\.cms\.gov/provider-data/sites/default/files/resources/[a-zA-Z0-9_-]+/"
+                r"Hospital_General_Information(?:_\d+)?\.csv",urls[0])):
+        raise ValueError("Unexpected CMS catalogue")
+    released = date.fromisoformat(meta["released"])
+    if released > date.today():
+        raise ValueError("Future release")
+    return dict(url=urls[0], released=released.isoformat(),license=meta.get("license"))
+
+
+def cms_counts(path):
+    from collections import Counter
+    ids, states = set(), Counter()
+    with path.open(encoding="utf-8-sig",newline="") as stream:
+        for row in csv.DictReader(stream,strict=True):
+            uid, state = row["Facility ID"], row["State"]
+            if (uid in ids or not re.fullmatch("[A-Z0-9]{6}",uid) or
+                    not re.fullmatch("[A-Z]{2}",state) or not row["Hospital Type"]):
+                raise ValueError("Invalid CMS record")
+            ids.add(uid)
+            states[state] += 1
+    if not ids:
+        raise ValueError("Missing CMS records")
+    return dict(records=len(ids),by_state=dict(states),scope="Medicare registered hospital IDs only")
+
+
+def medicare(cache, audit, check):
+    failures = audit["failures"]
+    release, meta = retrieve(cache,[(CMS,"json",cms_release)],failures,check)
+    if release:
+        audit["receipts"]["CMS catalogue"] = meta
+        counts, receipt = retrieve(cache,[(release["url"],"cms_hospitals",cms_counts)],failures,check)
+        if counts:
+            audit["receipts"]["CMS records"] = receipt
+            audit["national"]["medicare"] = dict(**release,**counts)
