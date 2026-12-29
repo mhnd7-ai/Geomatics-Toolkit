@@ -45,7 +45,7 @@ jobs:
           retention-days: 14
 
   shutdown:
-    if: github.event_name == 'pull_request' && github.event.pull_request.number == 47
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
