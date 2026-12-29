@@ -21,7 +21,7 @@ def verify(tmp):
         return dict(bytes=path.stat().st_size)
 
     def run(name,action="discover"):
-        result = processing.run("surveytools:geo_"+action,dict(OPTIONS="{}",OUTPUT=str(tmp/name)))
+        result = processing.run("surveytools:geo_"+action,dict(OPTIONS=json.dumps({"cache":{"max_stale_days":2}}),OUTPUT=str(tmp/name)))
         return json.loads(Path(result["METADATA"]).read_text())
 
     with patch.object(geo_store,"default_root",return_value=root),patch.object(geo_store,"wait"):
@@ -31,7 +31,7 @@ def verify(tmp):
         assert first["catalog"]["normalized_columns"]
         meta = root/(first["catalog"]["key"]+".json")
         data = json.loads(meta.read_text())
-        data["created"] = 1
+        data["created"] -= 31 * 86400
         meta.write_text(json.dumps(data))
         with patch.object(geo_store,"transfer",side_effect=geo_store.NetworkError("offline")):
             second = run("outage74")

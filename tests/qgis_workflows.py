@@ -2315,6 +2315,42 @@ class DialogTests(unittest.TestCase):
         self.assertFalse(self.project.mapLayersByName(self.dialog.task.currentText()))
         self.assertIn("Invalid", self.dialog.report.toPlainText())
 
+    def test_stable_actions_and_missing_icon(self):
+        from survey_tools.plugin import atlas_icon
+        from qgis.PyQt.QtGui import QIcon
+        d = self.dialog
+        d.task.insertItem(0, "Extra", "future_action")
+        d.task.removeItem(d.task.findData("import_xy"))
+        d.task.setCurrentIndex(d.task.findData("count_layers"))
+        self.assertTrue(d.execute())
+        d.language.setCurrentIndex(0)
+        self.assertEqual(d.task.currentData(), "count_layers")
+        self.assertTrue(d.execute())
+        d.task.addItem("Unknown", "unregistered")
+        d.task.setCurrentIndex(d.task.findData("unregistered"))
+        with self.assertRaises(ValueError):
+            d.execute()
+        with patch("survey_tools.plugin.QgsApplication.getThemeIcon", return_value=QIcon()):
+            self.assertFalse(atlas_icon().isNull())
+
+    def test_batch_insert_receipts(self):
+        from survey_tools.operations import write_batch
+        from survey_tools.point_import import survey_layer, insert
+        from unittest.mock import Mock
+        for response in [(False, []), (True, [1])]:
+            provider = Mock()
+            provider.addFeatures.return_value = response
+            with self.assertRaisesRegex(ValueError,"8–10"):
+                write_batch(provider, [1,2], [8,10], self.dialog.t)
+            with self.assertRaisesRegex(RuntimeError,"2049–2050"):
+                insert(provider, [1,2], 2050)
+        path = self.directory / "numbered.csv"
+        path.write_text("point_number,easting,northing,elevation\n" +
+                        "".join(f"{i:05d},10,20,0\n" for i in range(1,2051)))
+        layer = survey_layer(path,32636,preserve_text=True)
+        self.assertEqual(layer.featureCount(),2050)
+        self.assertEqual(next(layer.getFeatures())["point_number"],"00001")
+
     def test_all_labels_and_direction(self):
         for language, direction in ((0, Qt.RightToLeft), (1, Qt.LeftToRight)):
             self.dialog.language.setCurrentIndex(language)

@@ -7,14 +7,14 @@ from .publisher_routes import alternatives
 from .geo_store import GeoError, Throttled, default_root, filehash, transfer, MB
 
 
-def verified(url,path,digest,check,limit,root=None):
+def verified(url,path,digest,check,limit,root=None,*,cache_only=False):
     root = root if root is not None else default_root()/"census"
     cached = root/digest
     if path.exists() or path.is_symlink():
         raise FileExistsError("Staging file already exists")
     report = dict(mode="live")
-    failure = None
-    routes = [url]
+    failure = GeoError("Catalogue throttled. No verified archive available.") if cache_only else None
+    routes = [] if cache_only else [url]
     obtained = False
     for index,route in enumerate(routes):
         check()

@@ -242,6 +242,8 @@ def prepare(cache, check, progress, rows, o, root):
                 extra["excluded"] = meta["excluded"] = source.excluded
             if isinstance(source, _Stream) and int(source.geometryType()) == 2:
                 meta["clip_status_field"] = PARTIAL_FIELD
+            for warning in meta["warnings"]:
+                progress(warning, None)
             write(dest / "metadata.json", meta)
         outputs.append(
             dict(
@@ -281,6 +283,8 @@ def prepare(cache, check, progress, rows, o, root):
                 version=r["version"], coverage=r["iso"], url=r.get("url")
             )
         )
+        if r.get("stale"):
+            refs[-1].update(freshness="stale", retrieved=r.get("retrieved"))
     root.mkdir()
     write(
         root / "selection.json",
@@ -351,6 +355,7 @@ def prepare(cache, check, progress, rows, o, root):
                         src,
                         PROVIDERS["ne"].metadata(
                             dataset=name,
+                            stale=receipt.get("stale",False),
                             version=receipt["sha256"],
                             retrieved=receipt["retrieved"],
                             url=url,

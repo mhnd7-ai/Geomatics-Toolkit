@@ -94,11 +94,15 @@ def contacts(cache, check, progress):
     try:
         entries, receipt = catalog(cache, check, progress)
         countries = discover(entries)
+        if receipt.get("stale"):
+            errors.append("Expired geoBoundaries catalog / فهرس منتهي الصلاحية")
     except (GeoError, OSError) as e:
         errors.append(str(e))
     world = []
     try:
         with archive(cache, NE, check, progress) as (layer, receipt):
+            if receipt.get("stale"):
+                errors.append("Expired Natural Earth / بيانات منتهية الصلاحية")
             for f in layer.getFeatures():
                 check()
                 v = fields(f)
@@ -129,6 +133,7 @@ def contacts(cache, check, progress):
                         v["admin"],
                         item["aliases"],
                         ar=item["ar"],
+                        retrieved=receipt["retrieved"], stale=receipt.get("stale", False),
                         url=NE,
                     )
                 )
@@ -189,6 +194,7 @@ def regions(cache, check, progress, iso, level, provider, parent=None, local=Non
                     parent,
                 )
                 for r in result:
+                    r["stale"] = bool(info["receipt"].get("stale") or info.get("catalog", {}).get("stale"))
                     r["_source_hash"] = info["receipt"]["sha256"]
                     r.update(
                         {

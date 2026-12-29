@@ -272,10 +272,11 @@ def resolve(cache, hit, check, progress):
             matches.append(record(
                 g, provider, iso, level, info["version"] or digest, ident, name, aliases,
                 ar=v.get("name_ar"), url=info["url"], _source_hash=digest,
+                stale=bool(info["receipt"].get("stale") or info.get("catalog", {}).get("stale")),
                 **{k: info[k] for k in ("license", "attribution", "published", "retrieved")}
             ))
         if len(matches) != 1 or matches[0]["name"] != title:
             raise GeoError("Index changed or ambiguous. Search again / أعد البحث")
         return matches
 
-    return boundary(local, None, options, info, None, check, progress, consume=read)
+    return boundary(local, None, options, info, None, check, progress, consume=read, indexed_digest=digest)

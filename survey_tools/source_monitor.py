@@ -86,7 +86,7 @@ def update(root,requested,check):
 def _update(folder,requested,check):
     history = sorted((p for p in folder.iterdir() if re.fullmatch(r"v[0-9]{19}",p.name)
                       and not p.is_symlink() and p.is_dir()),reverse=True)
-    state = dict(checked=int(time.time()),status="failed",active=None)
+    state = dict(checked=int(time.time()),status="failed",active=None,freshness="unknown")
     valid = []
     for entry in history:
         try:
@@ -105,14 +105,17 @@ def _update(folder,requested,check):
             scope,discovery = discover(requested,EDITIONS,stage,check)
             state["signal"] = discovery.get("observed",discovery["latest"])
             unconfirmed = discovery.get("latest") is None
-            if unconfirmed and (valid or scope!=requested or scope[0]=="IRL"):
+            if discovery.get("status") == "throttled" or (unconfirmed and (valid or scope!=requested)):
+                raise ValueError("Unconfirmed census date")
+            dynamic = scope[0]=="IRL" and not unconfirmed
+            if dynamic and scope[2] < requested[2]:
                 raise ValueError("Unconfirmed census date")
             if state.get("year",0)>scope[2]:
                 raise ValueError("Refusing an older year")
             raw = stage/"raw"
             mode = "live"
             _,url,digest,_ = EDITIONS[requested if scope[0]=="IRL" else scope]
-            if scope[0]=="IRL":
+            if dynamic:
                 replace(stage/"cso.json",raw,check)
                 _,values = irish(json.loads(raw.read_bytes()),scope[2])
             else:
@@ -136,7 +139,8 @@ def _update(folder,requested,check):
                 discovery["retrieval"] = mode
                 mode = "fixed-only"
                 state["fault"] = "unconfirmed year"
-            atomic(stage/"source.json",dict(scope=scope,url=url,mode=mode,discovery=discovery,
+            freshness = "unknown" if unconfirmed else "historical" if mode=="verified-cache" else "catalogue match"
+            atomic(stage/"source.json",dict(scope=scope,url=url,mode=mode,discovery=discovery,freshness=freshness,
                                              sha256=filehash(raw,check)))
             year,n = validate(stage,requested,check)
             check()
@@ -147,7 +151,7 @@ def _update(folder,requested,check):
             except Exception:
                 shutil.rmtree(target,ignore_errors=True)
                 raise
-            state.update(status=mode,active=target.name,year=year,regions=n)
+            state.update(status=mode,freshness=freshness,active=target.name,year=year,regions=n)
             valid.insert(0,target)
     except InterruptedError:
         raise

@@ -4,16 +4,16 @@ import re
 import zipfile
 from tempfile import TemporaryDirectory
 from pathlib import Path
-from urllib.parse import quote
+from .capmas_catalog import SEARCH, catalogue
 
 from .census_global import CALENDAR, NOMIS, NRS, COUNTRIES, catalogue_year
-from .geo_store import filehash, transfer, MB
+from .geo_store import filehash, transfer, MB, Throttled
 
 IRELAND = "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/F1001/JSON-stat/2.0/en"
 CATALOGS = {
     "USA":"https://api.census.gov/data.json",
     "BRA":"https://servicodados.ibge.gov.br/api/v3/agregados/4714/periodos",
-    "EGY":"https://www.capmas.gov.eg:8080/api/Publication/Search?keyWord="+quote("تعداد السكان")+"&PageSize=50&CurrentPage=1",
+    "EGY":SEARCH+"1",
     "IRL":IRELAND,
     "GBR":NOMIS, "GB-NIR":CALENDAR, "GB-SCT":NRS, "MEX":CALENDAR,
     **{iso:CALENDAR for iso in COUNTRIES},
@@ -57,12 +57,28 @@ def us2020(path):
     return values
 
 
-def discover(scope,editions,stage,check):
+def discover(scope, editions, stage, check):
+    """Recover the explicitly selected scope only. Never guess a replacement year."""
+    try:
+        return _discover(scope, editions, stage, check)
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError, OverflowError, RecursionError) as exc:
+        check()
+        return scope, dict(requested=scope[2], latest=None, catalog=CATALOGS.get(scope[0]),
+                           status="throttled" if isinstance(exc, Throttled) else "catalogue unavailable")
+
+
+def _discover(scope,editions,stage,check):
     iso,level,year = scope
     url = CATALOGS.get(iso)
     if not url:
         raise ValueError("No live edition catalogue for this country. Select a fixed edition.")
     with TemporaryDirectory(dir=stage) as folder:
+        if iso == "EGY":
+            result = catalogue(Path(folder), transfer, check)
+            result["requested"] = year
+            if result["latest"] != year:
+                result["latest"] = None
+            return scope, result
         path = Path(folder)/"catalog.json"
         transfer(url,path,check,lambda *_:check(),limit=16*MB)
         if url in (CALENDAR,NOMIS,NRS):
@@ -80,16 +96,14 @@ def discover(scope,editions,stage,check):
             latest = max(int(r["c_vintage"]) for r in data["dataset"] if r.get("c_dataset")==["dec","pl"])
         elif iso=="BRA":
             latest = max(int(row["id"]) for row in data)
-        elif iso=="EGY":
-            if data["page"]["totalPages"]!=1:
-                raise ValueError("CAPMAS search incomplete")
-            latest = max(int(r["publicationDetail"]["year"]) for r in data["data"]
-                         if "النتائج النهائية لتعداد السكان" in r["name"])
         else:
             latest,_ = irish(data)
-            path.rename(stage/"cso.json")
-            path = stage/"cso.json"
+
         target = (iso,level,latest)
         if latest<year or not 1800<=latest<=9999 or (target not in editions and iso!="IRL"):
-            raise ValueError(f"Publisher reports {latest}. Edition review required.")
-        return target,dict(requested=year,latest=latest,catalog=url,sha256=filehash(path,check))
+            return scope, dict(requested=year, latest=None, observed=latest, catalog=url,
+                               status="edition review required", sha256=filehash(path,check))
+        receipt = dict(requested=year,latest=latest,catalog=url,sha256=filehash(path,check))
+        if iso == "IRL":
+            path.rename(stage/"cso.json")
+        return target,receipt

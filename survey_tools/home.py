@@ -60,10 +60,24 @@ HINTS = [
 ]
 
 
+LEGACY = tuple("import_xy export_xy reproject measure count_layers pdf inspect resection dem repeat traverse "
+               "stations segments corners stake locate grades services indicators workflow batch atlas reports".split())
+
+
+def stable(value):
+    if type(value) is int and 0 <= value < len(LEGACY):
+        return LEGACY[value]
+    return value
+
+
 def load(key):
     try:
         result = json.loads(QSettings().value(KEY + key, "[]"))
-        return result if isinstance(result, list) else []
+        if not isinstance(result, list):
+            return []
+        if key == "history":
+            return [[stable(r[0]), r[1]] for r in result if isinstance(r, list) and len(r) == 2]
+        return [stable(i) for i in result] if key in ("stars", "recent") else result
     except (ValueError, TypeError):
         return []
 
@@ -72,6 +86,7 @@ def remember(index, status):
     settings = QSettings()
     if not settings.value(KEY + "enabled", False, type=bool):
         return
+    index = stable(index)
     recent = [index] + [i for i in load("recent") if i != index]
     settings.setValue(KEY + "recent", json.dumps(recent[:8]))
     if status:
@@ -109,8 +124,8 @@ class Home(QDialog):
         self.setWindowTitle(plugin.menu)
         self.tools = SurveyDialog(plugin.iface)
         self.tools.setParent(self, Qt.Dialog)
-        self.names = self.tools.actions + EXTRA
-        self.groups = [
+        self.names = {**self.tools.registry, **dict(zip(("workflow","batch","atlas","reports"), EXTRA, strict=True))}
+        self.groups = dict(zip(LEGACY, [
             2,
             2,
             2,
@@ -134,7 +149,7 @@ class Home(QDialog):
             5,
             5,
             5,
-        ]
+        ], strict=True))
         layout = QVBoxLayout(self)
         layout.setContentsMargins(18, 18, 18, 18)
         top = QHBoxLayout()
@@ -259,7 +274,7 @@ class Home(QDialog):
         ids = (
             load({6: "stars", 7: "recent", 8: "history"}[group])
             if group >= 6
-            else range(len(self.names))
+            else self.names
         )
         for i in ids:
             status = ""
@@ -267,9 +282,9 @@ class Home(QDialog):
                 if not isinstance(i, list) or len(i) != 2:
                     continue
                 i, status = i
-            if type(i) != int or not 0 <= i < len(self.names):
+            if not isinstance(i, str) or i not in self.names:
                 continue
-            category = self.groups[i]
+            category = self.groups.get(i, 1)
             if 0 < group < 6 and category != group:
                 continue
             if self.query.text().casefold() not in " ".join(self.names[i]).casefold():
@@ -284,11 +299,16 @@ class Home(QDialog):
         self.describe()
 
     def index(self):
+        """Compatibility for callers using the original 23 positions."""
+        key = self.action_id()
+        return LEGACY.index(key) if key in LEGACY else None
+
+    def action_id(self):
         item = self.list.currentItem()
         return item.data(Qt.UserRole) if item else None
 
     def describe(self):
-        i = self.index()
+        i = self.action_id()
         for w in (self.open, self.star):
             w.setEnabled(i is not None)
         self.star.setText(
@@ -303,15 +323,15 @@ class Home(QDialog):
                     "لا توجد نتائج. راجع البحث أو إعدادات السجل.",
                 )
             )
-        elif i < 19:
-            self.tools.task.setCurrentIndex(i)
+        elif i in self.tools.registry:
+            self.tools.task.setCurrentIndex(self.tools.task.findData(i))
             self.detail.setText(self.tools.hint.text())
         else:
-            self.detail.setText(self.t(*HINTS[i - 19]))
+            self.detail.setText(self.t(*HINTS[("workflow","batch","atlas","reports").index(i)]))
 
     def toggle(self):
         stars = load("stars")
-        i = self.index()
+        i = self.action_id()
         if i in stars:
             stars.remove(i)
         else:
@@ -323,14 +343,14 @@ class Home(QDialog):
             self.describe()
 
     def launch(self):
-        i = self.index()
+        i = self.action_id()
         if i is None:
             return
         remember(i, None)
-        if i < 19:
+        if i in self.tools.registry:
             self.tools.report.clear()
             self.tools.exec_()
-        elif i == 21:
+        elif i == "atlas":
             import processing
 
             try:
@@ -346,4 +366,4 @@ class Home(QDialog):
             editor = self.plugin.editor
             editor.language.setCurrentIndex(1 - self.lang.currentIndex())
             editor.tabs.setCurrentIndex(0)
-            editor.builder.search.setText("report" if i == 22 else "")
+            editor.builder.search.setText("report" if i == "reports" else "")

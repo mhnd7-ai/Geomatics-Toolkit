@@ -16,6 +16,13 @@ from qgis.core import (
 from .survey_records import iter_points
 
 
+def insert(provider, features, total):
+    expected = len(features)
+    ok, added = provider.addFeatures(features)
+    if not ok or len(added) != expected:
+        raise RuntimeError(f"Unpublished PointZ records {total-expected+1}–{total} ({len(added)}/{expected})")
+
+
 def survey_layer(csv_path, epsg, check=lambda: None, *, preserve_text=False):
     """Add a memory PointZ layer. The EPSG code describes the input coordinates."""
     crs = QgsCoordinateReferenceSystem(f"EPSG:{int(epsg)}")
@@ -43,6 +50,7 @@ def survey_layer(csv_path, epsg, check=lambda: None, *, preserve_text=False):
     layer.updateFields()
 
     features = []
+    total = 0
     for point in points:
         check()
         feature = QgsFeature(layer.fields())
@@ -51,12 +59,14 @@ def survey_layer(csv_path, epsg, check=lambda: None, *, preserve_text=False):
         )
         feature.setAttributes([point.number, point.elevation, point.description])
         features.append(feature)
+        total += 1
 
         if len(features) == 2048:
-            if not provider.addFeatures(features)[0]:
-                raise RuntimeError("Could not write points")
+            insert(provider, features, total)
             features.clear()
-    if features and not provider.addFeatures(features)[0]:
-        raise RuntimeError("Could not write points to the QGIS memory layer")
+    if features:
+        insert(provider, features, total)
+    if layer.featureCount() != total:
+        raise RuntimeError("Incomplete PointZ layer")
     layer.updateExtents()
     return layer

@@ -268,6 +268,7 @@ class Dialog(QDialog):
             offline=self.offline.isChecked(),
             refresh=self.refresh.isChecked() and not self.offline.isChecked(),
             days=self.days.value(),
+            max_stale_days=self.max_stale_days.value(),
             max_mb=self.max_mb.value(),
             download_mb=self.download_mb.value(),
         )
@@ -1077,6 +1078,30 @@ class Dialog(QDialog):
     def source_key(self):
         return SOURCES[self.source.currentIndex()]
 
+    def find_years(self):
+        from .geo_catalog import worldpop_years
+        countries = {row["iso"] for row in self.rows}
+        if len(countries) != 1:
+            self.message(self.t("Select regions in one country", "حدد مناطق في دولة واحدة"))
+            return
+        iso = countries.pop()
+        cache = self.cache()
+
+        def show(result):
+            if self.source_key() != "worldpop" or {row["iso"] for row in self.rows} != {iso}:
+                return
+            years = list(map(str, result["years"]))
+            receipt = result["receipt"]
+            status = self.t("Expired cache", "بيانات منتهية الصلاحية") if receipt["stale"] else receipt["cache"]
+            title = f"WorldPop WPGP · {iso} · {status} · {receipt['retrieved']}"
+            selected, ok = QInputDialog.getItem(self, "WorldPop", title, years,
+                                                len(years)-1, False)
+            if ok and selected in years:
+                self.year.setValue(int(selected))
+
+        self.submit("WorldPop", lambda check, progress: worldpop_years(cache, iso, check, progress),
+                    self.deferred(show))
+
     def sources(self):
         src = self.source_key()
         p = PROVIDERS[
@@ -1111,6 +1136,7 @@ class Dialog(QDialog):
         self.member.setEnabled(src == "hydro")
         self.fallback.setEnabled(src == "overpass")
         self.year.setEnabled(src == "worldpop")
+        self.lookup_years.setVisible(src == "worldpop")
         old = self.chosen()
         self.categories.clear()
         allowed = (
@@ -1303,7 +1329,7 @@ class Dialog(QDialog):
     def defaults(self):
         self.profile.setCurrentIndex(0)
         self.set_profile()
-        for k, v in dict(max_mb=1024, days=30, download_mb=256, preview=500).items():
+        for k, v in dict(max_mb=1024, days=30, max_stale_days=0, download_mb=256, preview=500).items():
             getattr(self, k).setValue(v)
 
     def browse(self):

@@ -35,7 +35,7 @@ def iter_points(path, *, check=None, ordered=False, preserve_text=False):
             fields = reader.fieldnames
             if not fields or not required.issubset(fields):
                 raise ValueError("Required CSV headers: " + ", ".join(sorted(required)))
-            if len(set(fields)) != len(fields) or "" in fields:
+            if len(set(fields)) != len(fields) or any(not name.strip() for name in fields):
                 raise ValueError("CSV headers must be nonempty and unique")
             for row in reader:
                 if check:
@@ -68,7 +68,8 @@ def _coordinate(value, field, line):
 
 
 def parse_record(row, line, previous, used_numbers, ordered, preserve_text):
-    if None in row or any(value is None for value in row.values()):
+    required = ("point_number", "easting", "northing", "elevation")
+    if None in row or not all(k in row for k in required) or any(not isinstance(v, str) for v in row.values()):
         raise ValueError(f"CSV line {line}: incorrect number of columns")
     raw_number = row["point_number"].strip()
     if not re.fullmatch(r"[0-9]{1,10}", raw_number):

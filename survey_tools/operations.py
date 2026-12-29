@@ -27,6 +27,16 @@ def output_file(destination):
         Path(temp).unlink(missing_ok=True)
 
 
+def write_batch(provider, batch, lines, tr):
+    """The provider owns a private, unpublished memory layer until all rows succeed."""
+    expected = len(lines)
+    ok, added = provider.addFeatures(batch)
+    if not ok or len(added) != expected:
+        raise ValueError(tr("Unpublished batch, CSV lines", "دفعة لم تُنشر، أسطر الملف") +
+                         f" {lines[0]}–{lines[-1]} ({len(added)}/{expected})")
+    return expected
+
+
 def import_points(path, crs, tr, check=lambda: None):
     if not crs.isValid():
         raise ValueError(tr("Choose a valid CRS", "اختر نظام إحداثيات صالحًا"))
@@ -34,7 +44,8 @@ def import_points(path, crs, tr, check=lambda: None):
     layer = QgsVectorLayer("Point", Path(path).stem, "memory")
     layer.setCrs(crs)
     provider = layer.dataProvider()
-    provider.addAttributes([QgsField("id", QMetaType.Type.QString)])
+    if not layer.isValid() or not provider.addAttributes([QgsField("id", QMetaType.Type.QString)]):
+        raise ValueError(tr("Cannot create point fields", "تعذر إنشاء حقول النقاط"))
     layer.updateFields()
     with open(path, encoding="utf-8-sig", newline="") as stream:
         reader = csv.reader(stream, strict=True)
@@ -44,6 +55,8 @@ def import_points(path, crs, tr, check=lambda: None):
         fields = layer.fields()
         identifier, east, north = map(headers.index, ("id","x","y"))
         batch = []
+        lines = []
+        written = 0
         for row in reader:
             if not row:
                 continue
@@ -62,13 +75,16 @@ def import_points(path, crs, tr, check=lambda: None):
             feature.setAttributes([row[identifier]])
             feature.setGeometry(QgsGeometry.fromPointXY(QgsPointXY(x, y)))
             batch.append(feature)
+            lines.append(reader.line_num)
             if len(batch) < 1024:
                 continue
-            if not provider.addFeatures(batch)[0]:
-                raise ValueError(tr("Cannot add point", "تعذرت إضافة النقطة"))
+            written += write_batch(provider, batch, lines, tr)
             batch.clear()
-        if batch and not provider.addFeatures(batch)[0]:
-            raise ValueError(tr("Cannot add point", "تعذرت إضافة النقطة"))
+            lines.clear()
+        if batch:
+            written += write_batch(provider, batch, lines, tr)
+    if layer.featureCount() != written:
+        raise ValueError(tr("Incomplete point layer", "طبقة النقاط غير مكتملة"))
     if not layer.featureCount():
         raise ValueError(tr("Empty file", "الملف فارغ"))
     layer.updateExtents()

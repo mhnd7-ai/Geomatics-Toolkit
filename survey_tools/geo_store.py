@@ -13,6 +13,7 @@ import shutil
 import ssl
 import stat
 import time
+import threading
 import zipfile
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -25,7 +26,7 @@ from urllib.error import HTTPError, URLError
 
 
 HOSTS = set(
-    "www.scotlandscensus.gov.uk www.nisra.gov.uk services-eu1.arcgis.com unstats.un.org www.capmas.gov.eg:8080 api.census.gov services1.arcgis.com services5.arcgis.com ws.cso.ie servicodados.ibge.gov.br sis.gov.eg www.sis.gov.eg www.nomisweb.co.uk geoftp.ibge.gov.br www2.census.gov www.inegi.org.mx apisidra.ibge.gov.br gis.earthdata.nasa.gov data.source.coop data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
+    "www.scotlandscensus.gov.uk www.nisra.gov.uk services-eu1.arcgis.com unstats.un.org www.capmas.gov.eg:8080 api.census.gov services1.arcgis.com services5.arcgis.com ws.cso.ie servicodados.ibge.gov.br sis.gov.eg www.sis.gov.eg www.nomisweb.co.uk geoftp.ibge.gov.br www2.census.gov www.inegi.org.mx apisidra.ibge.gov.br gis.earthdata.nasa.gov data.source.coop data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de hub.worldpop.org data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
 )
 AGENT = "Geomatics-Toolkit/1.10.1 (+https://github.com/mhnd7-ai/Geomatics-Toolkit)"
 MB = 1024**2
@@ -354,6 +355,7 @@ class Cache:
         root=None,
         *,
         days=30,
+        max_stale_days=0,
         max_mb=1024,
         download_mb=256,
         offline=False,
@@ -373,6 +375,8 @@ class Cache:
                     (read, 300),
                 ]
             )
+            or type(max_stale_days) is not int
+            or not 0 <= max_stale_days <= 3650
             or type(retries) is not int
             or not 0 <= retries <= 4
             or type(offline) is not bool
@@ -384,6 +388,7 @@ class Cache:
         self.root = Path(root or default_root())
         self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.ttl = days * 86400
+        self.max_age = self.ttl + max_stale_days * 86400
         self.limit = max_mb * MB
         self.request = dict(
             limit=min(self.limit, download_mb * MB),
@@ -402,6 +407,8 @@ class Cache:
             try:
                 guard = acquire(self.root)
             except ValueError:
+                if threading.current_thread() is threading.main_thread():
+                    raise GeoError("Cache busy / ذاكرة التخزين مشغولة") from None
                 wait(0.1, check)
             else:
                 break
@@ -460,7 +467,13 @@ class Cache:
             age = time.time()-state["time"]
             if not 0<=age<math.inf or type(state["count"])!=int or state["count"]<0:
                 raise ValueError
-            return state["count"] if age<120 else 0
+            count = state["count"]
+            if age >= 120:
+                return 0
+            # Under the cache lock only one caller may probe after cooldown.
+            if count >= 3 and age >= min(120, 15 * 2 ** min(3, count - 3)):
+                return -count
+            return count
         except (ValueError,KeyError,TypeError,OverflowError):
             circuit.unlink()
             recovery_event("atlas_cache","recovered_circuit")
@@ -490,7 +503,7 @@ class Cache:
                 names = pin.read_text(encoding="utf8").splitlines()
                 data["collections"] = names
                 data["collection"] = ", ".join(names)
-            return dict(data, stale=age > self.ttl)
+            return dict(data, stale=age > self.ttl, expired=age > self.max_age, age_days=age / 86400)
         except (OSError, KeyError, TypeError, ValueError, OverflowError):
             return dict(key=key, corrupt=True)
 
@@ -580,14 +593,16 @@ class Cache:
             return [self.inspect(k, check) for k in self.keys()]
 
     @contextmanager
-    def fetch(self, url, kind, check, progress=lambda n, total: None, *, version=None, validate=None):
+    def fetch(self, url, kind, check, progress=lambda n, total: None, *, version=None, validate=None, indexed_digest=None):
         host = safe_url(url)
         key = hashlib.sha256((kind + " " + url).encode()).hexdigest()
         with self.locked(check):
             path = self.root / (key + ".blob")
             item = self.inspect(key, check)
             if (not item.get("corrupt") and version is not None
-                    and item.get("version") not in (None,version)):
+                    and item.get("version") != version
+                    and not (self.offline and item.get("version") is None
+                             and item["sha256"] == indexed_digest)):
                 if self.offline or item.get("collection"):
                     raise CacheMiss("Cache version mismatch")
                 item = dict(item,stale=True)
@@ -596,6 +611,8 @@ class Cache:
                 or item.get("collection")
                 or not (item["stale"] or self.refresh)
             ):
+                if item["expired"]:
+                    raise CacheMiss("Expired cache exceeds permitted age / انتهت صلاحية البيانات")
                 if item["bytes"] > self.request["limit"]:
                     raise GeoError("Cached dataset exceeds size limit")
                 if validate:
@@ -628,7 +645,7 @@ class Cache:
                     os.utime(stamp,(until,until))
                     raise
                 except NetworkError:
-                    atomic(circuit,dict(time=time.time(),count=failures+1))
+                    atomic(circuit,dict(time=time.time(),count=abs(failures)+1))
                     raise
                 try:
                     validate_file(p,kind)
@@ -640,7 +657,7 @@ class Cache:
             except (GeoError,json.JSONDecodeError,UnicodeError) as exc:
                 # Do not mask explicit refresh, user cancellation, unsafe paths
                 # or route selection handled by the OSM provider.
-                if (self.refresh or item.get("corrupt") or item.get("version")!=version
+                if (self.refresh or item.get("corrupt") or item["expired"] or item.get("version")!=version
                         or item["bytes"]>self.request["limit"] or kind in ("osm","pbf")
                         or path.with_suffix(".pin").exists()):
                     raise
@@ -652,6 +669,8 @@ class Cache:
                 recovery_event("atlas_cache","recovered_stale_"+reason)
                 yield path,dict(item,cache="verified_fallback",stale=True,recovery=reason)
                 return
+            if failures < 0:
+                recovery_event("atlas_cache","recovered_probe")
             circuit.unlink(missing_ok=True)
             with TemporaryDirectory(prefix="stage-",dir=self.root) as tmp:
                 item = dict(

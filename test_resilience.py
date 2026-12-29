@@ -1,3 +1,4 @@
+import time
 import errno
 import json
 import os
@@ -21,7 +22,7 @@ class RecoveryTests(unittest.TestCase):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        self.cache = store.Cache(self.root)
+        self.cache = store.Cache(self.root, max_stale_days=2)
         pause = patch.object(store,"wait")
         pause.start()
         self.addCleanup(pause.stop)
@@ -33,7 +34,7 @@ class RecoveryTests(unittest.TestCase):
         with patch.object(store,"transfer",fake):
             with self.cache.fetch(GB,"json",check,version="v1") as (path,receipt):
                 meta = path.with_suffix(".json")
-                meta.write_text(json.dumps(dict(receipt,created=1)))
+                meta.write_text(json.dumps(dict(receipt,created=time.time()-31*86400)))
         return path
 
     def test_stale_guards(self):
@@ -92,7 +93,7 @@ class RecoveryTests(unittest.TestCase):
         with patch.object(store,"transfer",publish):
             _,info = catalog(self.cache,check,check)
             meta = self.root/(info["key"]+".json")
-            meta.write_text(json.dumps(dict(info,created=1)))
+            meta.write_text(json.dumps(dict(info,created=time.time()-31*86400)))
             row["boundary_iso"]="BRA"
             rows,report = catalog(self.cache,check,check)
             self.assertEqual(report["cache"],"verified_fallback")

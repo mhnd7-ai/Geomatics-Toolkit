@@ -6,7 +6,7 @@
 
 - Start with [CONTRIBUTING.md](CONTRIBUTING.md), [usage examples](USAGE.md) and the relevant tests. Check the current branch and local changes before editing. Keep unrelated work intact.
 - Survey Tools lives in `survey_tools/`. Keep QGIS imports behind the host boundary. The lazy import in `survey_tools/__init__.py` lets ordinary Python tests import survey calculations without Qt or QGIS.
-- Reuse `survey_tools/survey_records.py`, `repeat_survey.py` and `traverse.py` for survey logic. The plugin dialog in `survey_tools/plugin.py` dispatches by index. Check field visibility, labels and action order in both languages after UI changes.
+- Reuse `survey_tools/survey_records.py`, `repeat_survey.py` and `traverse.py` for survey logic. The plugin dialog in `survey_tools/plugin.py` dispatches by stable tool ID. Keep historical Home IDs compatible. Check field visibility, labels and action order in both languages after UI changes.
 - Standalone QGIS console scripts live under `qgis/`. They can import root modules that are absent from the installed plugin. Test imports against the packaged plugin.
 - AutoCAD source, UI, help and the package manifest live in `autocad/`. Check `PackageContents.xml` before describing a command as bundled. Follow [the review checklist](autocad/MARKETPLACE.md) for installation, ribbon and F1 checks.
 - For automation work, use [ROADMAP.md](ROADMAP.md) to identify the requested milestone. Future items are proposals.

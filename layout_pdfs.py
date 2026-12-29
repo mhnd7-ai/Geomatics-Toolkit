@@ -1,7 +1,7 @@
 """Common output naming for desktop GIS layout exporters."""
 import re
 from pathlib import Path
-from tempfile import mkdtemp
+from tempfile import TemporaryDirectory, mkdtemp
 from survey_tools.publication import publish
 
 
@@ -16,14 +16,19 @@ def export_batch(layouts, output_folder, write_pdf):
     for number, (name, layout) in enumerate(layouts, 1):
         label = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", name)[:80].strip(" .")
         path = folder / f"{number:03d}-{label or 'Layout'}.pdf"
-        partial = path.with_suffix(".partial.pdf")
+
         try:
-            write_pdf(layout, str(partial))
-            if not partial.is_file() or not partial.stat().st_size:
-                raise OSError("Exporter produced no PDF data")
-            publish(partial,path)
-            partial.unlink(missing_ok=True)
-        except Exception as exc:
-            partial.unlink(missing_ok=True)
+            with TemporaryDirectory(dir=folder) as staging:
+                partial = Path(staging) / path.name
+                write_pdf(layout, str(partial))
+                if not partial.is_file() or not partial.stat().st_size:
+                    raise OSError("Exporter produced no PDF data")
+                publish(partial,path)
+        except BaseException as exc:
+            # The directory holds deliverables, including any earlier successes.
+            if not any(folder.iterdir()):
+                folder.rmdir()
+            if not isinstance(exc, Exception) or isinstance(exc, InterruptedError):
+                raise
             raise RuntimeError(f"Export failed for {name!r} in {folder}: {exc}") from exc
     return folder

@@ -51,6 +51,7 @@ class HealthPanel(QDialog):
         self.root = root if root is not None else default_root().parent/"census-monitor-v1"
         self.settings = settings if settings is not None else QSettings()
         self.job = None
+        self.next_scope = 0
         self.scopes = list(EDITIONS)
         self.setWindowTitle("Source health | حالة المصادر")
         self.resize(1020,580)
@@ -103,6 +104,8 @@ class HealthPanel(QDialog):
         for i,s in enumerate(self.scopes):
             state = read_state(self.root/key(s))
             status = state.get("status","—")
+            if state.get("active") and state.get("freshness") != "catalogue match":
+                status += " · freshness unknown / حداثة غير مؤكدة"
             if self.job and self.job.scope==s:
                 status = "Updating / تحديث"
             stamp = state.get("checked")
@@ -119,9 +122,12 @@ class HealthPanel(QDialog):
         if self.job:
             return
         now = time.time()
-        for i,s in enumerate(self.scopes):
+        for offset in range(len(self.scopes)):
+            i = (self.next_scope + offset) % len(self.scopes)
+            s = self.scopes[i]
             hours = HOURS[self.table.cellWidget(i,5).currentIndex()]
             if hours and due(read_state(self.root/key(s)),hours,now):
+                self.next_scope = (i+1) % len(self.scopes)
                 self.launch(i)
                 return
         if self.isVisible():

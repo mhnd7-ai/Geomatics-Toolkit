@@ -472,7 +472,7 @@ def validate(o):
             filters(o)
         elif k == "cache":
             if not isinstance(v, dict) or set(v) - set(
-                "days max_mb download_mb offline refresh connect read retries".split()
+                "days max_stale_days max_mb download_mb offline refresh connect read retries".split()
             ):
                 raise GeoError("Invalid cache option")
         elif k == "required":
@@ -482,3 +482,42 @@ def validate(o):
             raise GeoError("Expected nonempty text")
     if not 1 <= o.get("expanded_mb", 512) <= 4096:
         raise GeoError("Invalid archive limit")
+
+
+def worldpop_years(cache, iso, check, progress):
+    """Discover only country-specific, public WPGP unconstrained count files."""
+    if not isinstance(iso, str) or not re.fullmatch("[A-Z]{3}", iso):
+        raise GeoError("Choose one ISO3 country")
+    url = "https://hub.worldpop.org/rest/data/pop/wpgp?iso3=" + iso
+    products = {}
+
+    def validate(path):
+        products.clear()
+        if path.stat().st_size > 2 * 1024**2:
+            raise GeoError("WorldPop catalogue too large")
+        data = json.loads(path.read_bytes())
+        if not isinstance(data, dict) or not isinstance(data.get("data"), list):
+            raise GeoError("Invalid WorldPop catalogue")
+        for row in data["data"]:
+            check()
+            if not isinstance(row, dict):
+                raise GeoError("Invalid WorldPop record")
+            if (row.get("iso3") != iso or row.get("public") != "Y"
+                    or row.get("project") != "Population Counts"):
+                continue
+            token = str(row.get("popyear"))
+            if not re.fullmatch("[0-9]{4}", token) or not 2000 <= int(token) <= 2020:
+                continue
+            year = int(token)
+            expected, _ = specialized("worldpop", dict(iso=iso, year=year))
+            if not isinstance(row.get("files"), list) or expected not in row["files"]:
+                continue
+            if year in products:
+                raise GeoError("Ambiguous WorldPop country edition")
+            products[year] = dict(year=year, url=expected, doi=row.get("doi"), id=row.get("id"))
+        if not products:
+            raise GeoError("No verified WorldPop WPGP count files for this country")
+
+    with cache.fetch(url, "json", check, progress, validate=validate) as (_, receipt):
+        return dict(iso=iso, url=url, years=sorted(products), unit="people/cell",
+                    editions=[products[y] for y in sorted(products)], receipt=receipt)

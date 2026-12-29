@@ -190,7 +190,7 @@ class National(QgsProcessingAlgorithm):
                 if latest:
                     try:
                         scope,discovery = discover(scope,EDITIONS,stage,check)
-                        dynamic = scope[0]=="IRL"
+                        dynamic = scope[0]=="IRL" and discovery.get("latest") is not None
                     except (GeoError,json.JSONDecodeError,KeyError,TypeError,IndexError):
                         discovery = dict(status="unavailable",requested=scope[2],latest=None)
                         feedback.pushWarning("Catalogue unavailable or malformed. Using the selected fixed edition.")
@@ -208,7 +208,8 @@ class National(QgsProcessingAlgorithm):
                     feedback.pushWarning(label("Bundled CAPMAS counts. The PDF is a separate reference.",
                                                "الأرقام محفوظة محليًا وملف المرجع منفصل"))
                 elif not dynamic:
-                    retrieval = verified(url,raw,digest,check,4*MB)
+                    throttled = bool(discovery and discovery.get("status") == "throttled")
+                    retrieval = verified(url,raw,digest,check,4*MB,cache_only=throttled)
                 if dynamic:
                     digest = filehash(raw,check)
                     values = irish(json.loads(raw.read_bytes()),scope[2])[1]
@@ -233,12 +234,20 @@ class National(QgsProcessingAlgorithm):
                     feedback.pushWarning("Calendar predates verified census. Retained the selected edition.")
                 if discovery and discovery.get("status")=="newer signal requires review":
                     feedback.pushWarning("Newer calendar entry needs coverage review. Exported the dated archive only.")
+                report["freshness"] = "fixed edition"
                 if discovery:
+                    if discovery.get("latest") is None:
+                        report["freshness"] = "unknown"
+                        feedback.pushWarning(label(f"Freshness unknown. Selected archive only ({scope[2]}).",
+                                                   f"حداثة البيانات غير مؤكدة. نسخة مؤرخة فقط ({scope[2]})."))
+                    else:
+                        report["freshness"] = "publisher catalogue match"
                     report["discovery"] = discovery
                 if scope[0]=="EGY":
                     report.update(transcribed=True,publication="Egypt in Figures 2018 p.24")
                     if not local:
-                        report["document"] = egypt_publication(stage,check)
+                        report["document"] = (dict(status="unavailable") if
+                            discovery and discovery.get("status")=="throttled" else egypt_publication(stage,check))
                         if report["document"]["status"]=="unavailable":
                             feedback.pushWarning(label("Publication unavailable. Used verified local counts.",
                                                        "تعذّر تنزيل المرجع. استُخدمت أرقام التعداد المحلية المراجعة."))
@@ -249,7 +258,10 @@ class National(QgsProcessingAlgorithm):
                         feedback.pushWarning(label("Third-party mirror of 2017 boundaries. See repair log.",
                                                    "نسخة خارجية لحدود 2017. راجع سجل إصلاح الأشكال."))
                 for source in (report,report.get("boundaries",{})):
+                    if source.get("retrieval",{}).get("mode")=="alternative":
+                        feedback.pushWarning("Verified alternate publisher route / مسار بديل موثق")
                     if source.get("retrieval",{}).get("mode")=="verified-cache":
+                        report["freshness"] = "verified historical copy"
                         feedback.pushWarning("Live source unavailable or changed. Recovered verified fixed copy.")
                 (stage/"source.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
         except (ValueError,OSError,KeyError,TypeError,IndexError,csv.Error,zipfile.BadZipFile) as exc:
