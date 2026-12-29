@@ -75,5 +75,9 @@ def world_coverage(tmp):
     if cap["year"] == 2024:
         assert cap["value"] == 1830 and len(cap["governorates"]) == 27
         assert cap["governorates"]["Alexandria"]["total"] == 137
-    print("F8.2.4 Egypt",cap["year"],cap.get("origin","parsed_pdf"),flush=True)
-    print("F8.2.4 live",report["coverage"],"HDX",sum("osm_extract" in r for r in report["countries"]),flush=True)
+    from collections import Counter
+    assert all(r["recent_of_6"]<=r["documented_of_6"]<=6 for r in report["countries"])
+    assert all(r["office_reference"] or r["alternative_reference"] for r in report["countries"])
+    print("F8.2.5 regions",dict(Counter(r["iso"] for r in report["regional"])),flush=True)
+    print("F8.2.5 Egypt",cap["year"],cap.get("origin","parsed_pdf"),flush=True)
+    print("F8.2.5 live",report["coverage"],"HDX",sum("osm_extract" in r for r in report["countries"]),flush=True)

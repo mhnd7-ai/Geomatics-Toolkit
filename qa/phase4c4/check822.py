@@ -13,7 +13,7 @@ def exercise(root):
     output = processing.run("surveytools:country_coverage",dict(OFFLINE=True,OUTPUT=str(root/"audit195")))
     report = json.loads(Path(output["JSON"]).read_text())
     assert len({r["iso"] for r in report["countries"]}) == 195
-    print("F8.2.4 offline coverage 195",flush=True)
+    print("F8.2.5 offline coverage 195",flush=True)
     for iso, (a,b,c,d) in WINDOWS.items():
         folder = root/("check822-"+iso)
         folder.mkdir()
@@ -41,6 +41,7 @@ def exercise(root):
         assert audit["national"]["iso"] == iso and audit["reference"]["rows"][0]["value"] == 9
         assert audit["areas"][0]["count"] == 1
         assert audit["areas"][0]["built_up"]["mean_fraction"] == .25
+        assert (Path(out["JSON"]).parent/"mapped_regions.csv").is_file()
         assert audit["hospital_coverage"]["pct"] == 50
         assert audit["worldcover"]["valid"]+audit["worldcover"]["missing"] == 1
-        print("F8.2.4 offline",iso,flush=True)
+        print("F8.2.5 offline",iso,flush=True)

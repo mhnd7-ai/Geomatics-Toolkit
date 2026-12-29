@@ -216,3 +216,23 @@ PORTALS = {
     "environment": ["www.worldclim.org", "cds.climate.copernicus.eu", "power.larc.nasa.gov",
                     "www.hydrosheds.org", "www.fao.org/faostat", "soilgrids.org", "opentopography.org"],
 }
+
+# Reference-only links. No implicit network permissions are granted here.
+OFFICES.update({
+    "AFG":"https://afg.gov.af/ministry/nsia",
+    "ATG":"https://statistics.gov.ag/about-us/",
+    "COD":"https://www.ins.gouv.cd/",
+    "DMA":"https://stats.gov.dm/welcome/",
+    "GRD":"https://stats.gov.gd/",
+    "KNA":"https://www.stats.gov.kn/",
+    "SOM":"https://nbs.gov.so/about-us/",
+    "TKM":"https://stat.gov.tm/en/about-us",
+    "VCT":"https://stats.gov.vc/about-us/",
+})
+INDIRECT = {
+    "COM":"https://www.oicstatcom.org/databases-nso-detail.php?c_code=14",
+    "ERI":"https://www.undp.org/eritrea/news/driving-data-digital-technology-eritrea-strengthens-data-systems-landmark-survey",
+    "PRK":"https://dprk.un.org/en/315092-rc-address-dprk-delegation-visiting-central-bureau-statistics-pyongyang",
+    "YEM":"https://oicnso.sesric.org/heads-of-nsos/58",
+    "VAT":"https://www.vaticanstate.va/en/state-and-government/general-informations/population.html",
+}

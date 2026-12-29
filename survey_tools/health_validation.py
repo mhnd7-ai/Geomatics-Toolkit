@@ -275,9 +275,14 @@ def match_sites(rows, check):
     from collections import defaultdict
     import unicodedata
 
-    def key(r):
-        text = unicodedata.normalize("NFKC",r["name"]).casefold()
-        return r["category"],"".join(c for c in text if c.isalnum())
+    def normalize(value):
+        text = unicodedata.normalize("NFKD",value).casefold()
+        text = text.translate(str.maketrans("ى٠١٢٣٤٥٦٧٨٩","ي0123456789"))
+        return "".join(c for c in text if c.isalnum() and c!="ـ")
+
+    def keys(r):
+        names = [r["name"],*r.get("aliases",[])]
+        return {(r["category"],n) for n in map(normalize,names) if n}
 
     def distance(a,b):
         lat1,lat2 = map(math.radians,(a["lat"],b["lat"]))
@@ -287,21 +292,27 @@ def match_sites(rows, check):
     by_name, officials = defaultdict(list), {}
     for r in rows:
         if r["provider"].startswith("OSM"):
-            if key(r)[1]:
-                by_name[key(r)].append(r)
+            for key in keys(r):
+                by_name[key].append(r)
         else:
             officials[r["uid"]] = r
+    conflicts = []
     hits, reverse = {},defaultdict(list)
     for uid,r in officials.items():
         check()
         hits[uid] = []
-        for candidate in by_name.get(key(r),()):
+        candidates = {c["uid"]:c for k in keys(r) for c in by_name.get(k,())}
+        for candidate in candidates.values():
             d = distance(r,candidate)
             if d <= 100:
+                if any(r.get(k) and candidate.get(k) and normalize(r[k])!=normalize(candidate[k])
+                       for k in ("address","postcode")):
+                    conflicts.append([uid,candidate["uid"]])
+                    continue
                 hits[uid].append((candidate["uid"],round(d,2)))
                 reverse[candidate["uid"]].append(uid)
     pairs = {uid:v[0] for uid,v in hits.items() if len(v)==1 and len(reverse[v[0][0]])==1}
-    return dict(official_records=len(officials),suggested=pairs,
+    return dict(official_records=len(officials),suggested=pairs,address_conflicts=conflicts,
                 ambiguous=[k for k,v in hits.items() if v and k not in pairs],
                 unmatched=[k for k,v in hits.items() if not v] if by_name else None,
-                scope="Same category, normalized name and within 100 m. Review before use. Not national coverage.")
+                scope="Same category, normalized names or local aliases within 100 m. Conflicting addresses held back. Review before use. Not national coverage.")

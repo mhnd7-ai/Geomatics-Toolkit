@@ -26,7 +26,7 @@ from urllib.error import HTTPError, URLError
 
 
 HOSTS = set(
-    "data.cms.gov ec.europa.eu population.un.org api.uis.unesco.org sdmx.oecd.org www.mohp.gov.eg health.data.ny.gov www150.statcan.gc.ca www.opendata.nhs.scot production-raw-data-api.s3.amazonaws.com ghoapi.azureedge.net api.worldbank.org storage.data.gov.my api.data.gov.my storage.dosm.gov.my www.scotlandscensus.gov.uk www.nisra.gov.uk services-eu1.arcgis.com unstats.un.org www.capmas.gov.eg:8080 api.census.gov services1.arcgis.com services5.arcgis.com ws.cso.ie servicodados.ibge.gov.br sis.gov.eg www.sis.gov.eg www.nomisweb.co.uk geoftp.ibge.gov.br www2.census.gov www.inegi.org.mx apisidra.ibge.gov.br gis.earthdata.nasa.gov data.source.coop data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de hub.worldpop.org data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
+    "services.ga.gov.au gateway.euro.who.int nhm.tn.gov.in data.cms.gov ec.europa.eu population.un.org api.uis.unesco.org sdmx.oecd.org www.mohp.gov.eg health.data.ny.gov www150.statcan.gc.ca www.opendata.nhs.scot production-raw-data-api.s3.amazonaws.com ghoapi.azureedge.net api.worldbank.org storage.data.gov.my api.data.gov.my storage.dosm.gov.my www.scotlandscensus.gov.uk www.nisra.gov.uk services-eu1.arcgis.com unstats.un.org www.capmas.gov.eg:8080 api.census.gov services1.arcgis.com services5.arcgis.com ws.cso.ie servicodados.ibge.gov.br sis.gov.eg www.sis.gov.eg www.nomisweb.co.uk geoftp.ibge.gov.br www2.census.gov www.inegi.org.mx apisidra.ibge.gov.br gis.earthdata.nasa.gov data.source.coop data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de hub.worldpop.org data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
 )
 AGENT = "Geomatics-Toolkit/1.10.1 (+https://github.com/mhnd7-ai/Geomatics-Toolkit)"
 MB = 1024**2
@@ -206,8 +206,9 @@ def transfer(
                 mime = h.get("Content-Type", "").split(";")[0].strip().lower()
                 from .publisher_routes import PAGES
                 hot_report = re.fullmatch(r"https://production-raw-data-api\.s3\.amazonaws\.com/ISO3/[A-Z]{3}/health_facilities/hotosm_[a-z]{3}_health_facilities_report\.html",url)
-                calendar = mime=="text/html" and (hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
-                pdf = mime=="application/pdf" and host in {"www.capmas.gov.eg","sis.gov.eg","www.sis.gov.eg"}
+                from .coverage_expansion import EURO, INDIA
+                calendar = mime=="text/html" and (url==EURO or hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
+                pdf = mime=="application/pdf" and (url==INDIA or host in {"www.capmas.gov.eg","sis.gov.eg","www.sis.gov.eg"})
                 if not calendar and not pdf and mime not in {
                     "application/json",
                     "application/xml",
@@ -325,7 +326,7 @@ def validate_file(path, kind):
     if kind == "zip":
         if not zipfile.is_zipfile(path):
             raise GeoError("Invalid archive")
-    elif kind == "moh_directory":
+    elif kind in ("moh_directory","who_euro"):
         if b"<" not in head:
             raise GeoError("Missing directory")
     elif kind == "hot_summary":
@@ -334,7 +335,7 @@ def validate_file(path, kind):
     elif kind == "cms_hospitals":
         if not head.startswith(b'"Facility ID","Facility Name",'):
             raise GeoError("Unexpected CMS CSV")
-    elif kind == "capmas_health":
+    elif kind in ("capmas_health","india_pdf"):
         if not head.startswith(b"%PDF-"):
             raise GeoError("Expected CAPMAS PDF")
     elif kind == "wpp":

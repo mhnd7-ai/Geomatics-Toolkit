@@ -4,7 +4,8 @@ from datetime import date
 import json
 from .health_data import ISO, WHO, BANK, retrieve, series, number
 from .global_check import WPP, wpp
-from .stat_offices import OFFICES
+from .stat_offices import OFFICES, INDIRECT
+from .coverage_expansion import EURO, european_hospitals, METRICS, assess, region_data
 from .facility_sources import STATS, bulletin
 from .health_validation import egypt, medicare
 
@@ -45,9 +46,10 @@ def parse_bulk_indicator(path, school):
 
 def collect(cache, check, reports=False):
     year = date.today().year
-    results = {c:dict(iso=c,office_reference=OFFICES.get(c)) for c in COUNTRIES}
+    results = {c:dict(iso=c,office_reference=OFFICES.get(c),alternative_reference=INDIRECT.get(c)) for c in COUNTRIES}
     audit = dict(receipts={},failures=[],references={},national={})
-    indicators = ("population","beds_per_10000","doctors","nurses_midwives","primary_ger_pct","hospitals")
+    indicators = METRICS
+    audit["replacements"] = []
 
     def load(name,url,kind,parse):
         values, receipt = retrieve(cache,[(url,kind,parse)],audit["failures"],check)
@@ -56,8 +58,11 @@ def collect(cache, check, reports=False):
         return values or {}
 
     def put(name, source, data):
-        for (iso,y),v in data.items():
+        for (iso,y),v in sorted(data.items(),reverse=True):
             if iso in results and 1900 <= y <= year and y > results[iso].get(name+"_year",0):
+                if name in results[iso]:
+                    audit["replacements"].append(dict(iso=iso,metric=name,previous_year=results[iso][name+"_year"],
+                        previous_value=results[iso][name],previous_source=results[iso][name+"_source"],new_year=y))
                 results[iso].update({name:v,name+"_year":y,name+"_source":source})
 
     for name, code in zip(indicators,("SP.POP.TOTL","WHS6_102","HWF_0002","HWF_0007")):
@@ -71,6 +76,7 @@ def collect(cache, check, reports=False):
                                  and "population" not in results[k[0]]})
     put(indicators[4],"UIS",load("UIS",UIS,"json",lambda p:parse_bulk_indicator(p,True)))
     put("hospitals","OECD",load("OECD",OECD,"hospitals",lambda p:parse_bulk_indicator(p,False)))
+    put("hospitals","WHO Europe HFA_471",load("WHO Europe HFA_471",EURO,"who_euro",european_hospitals))
     audit["references"]["CAPMAS"] = load("CAPMAS",STATS,"json",bulletin)
     egypt(cache,audit,check)
     totals = audit["national"].get("capmas_hospitals")
@@ -78,6 +84,9 @@ def collect(cache, check, reports=False):
         results["EGY"]["capmas_origin"] = totals.get("origin","parsed_pdf")
         put("hospitals","CAPMAS hospitals",{("EGY",totals["year"]):totals["value"]})
     medicare(cache,audit,check)
+    audit["regional"] = region_data(load,audit,check)
+    if "australia_ambulance_records" in audit["national"]:
+        results["AUS"]["ga_operational_ambulance_records"] = audit["national"]["australia_ambulance_records"]
     index = load("HDX","https://data.humdata.org/api/3/action/package_search?q=title%3A%22Health%20Facilities%22&rows=1000",
                  "json",directory)
     for iso, info in index.items():
@@ -88,8 +97,8 @@ def collect(cache, check, reports=False):
             results[iso].update(load("HOT "+iso,url,"hot_summary",summary))
     audit["mapped_scope"] = "© OpenStreetMap contributors, HOT, ODbL. Feature counts include non-hospitals. Absent top tags unknown."
     for row in results.values():
-        row["available_of_6"] = sum(k in row for k in indicators)
-        row["missing"] = "|".join(k for k in indicators if k not in row)
+        assess(row,year)
+        row["regional_rows"] = sum(r["iso"]==row["iso"] for r in audit["regional"])
     audit["coverage"] = {k:sum(k in r for r in results.values()) for k in indicators}
     audit["as_of"] = date.today().isoformat()
     audit["scope"] = "Availability, not accuracy. Years vary. Medicare excluded from national totals."
@@ -113,6 +122,10 @@ def write_report(stage, report):
             writer.writerow(["state_or_territory","release","Medicare_registered_ids","CMS_CSV"])
             for state, count in sorted(cms["by_state"].items()):
                 writer.writerow([state,cms["released"],count,cms["url"]])
+    with (stage/"regions.csv").open("w",encoding="utf-8-sig",newline="") as stream:
+        writer = csv.DictWriter(stream,["iso","area","indicator","year","value","source"])
+        writer.writeheader()
+        writer.writerows(report["regional"])
     rows = report["countries"]
     with (stage/"countries.csv").open("w",encoding="utf-8-sig",newline="") as stream:
         fields = ["iso"]+sorted(set().union(*(r.keys() for r in rows))-{"iso"})
@@ -151,12 +164,15 @@ def summary(path):
     if not head:
         raise ValueError("Unknown HOT report")
     result = dict(osm_features=int(head[1].replace(",","")),osm_date=date.fromisoformat(head[2]).isoformat())
+    fields = {"amenity":{"hospital","clinic","pharmacy"},"healthcare":{"laboratory"},
+              "emergency":{"ambulance_station"}}
     for line in text.split("</tr>"):
-        if 'class="col-name">amenity</span>' in line:
-            match = re.search(r'<code>hospital</code> <span class="count">([0-9,]+)</span>',line)
-            if match:
-                count = int(match[1].replace(",",""))
-                if count>result["osm_features"]:
-                    raise ValueError("Impossible mapped count")
-                result["osm_amenity_hospital"] = count
+        column = re.search(r'class="col-name">([^<]+)</span>',line)
+        if column:
+            for tag,count in re.findall(r'<code>([^<]+)</code> <span class="count">([0-9,]+)</span>',line):
+                if tag in fields.get(column[1],()):
+                    value = int(count.replace(",",""))
+                    if value>result["osm_features"]:
+                        raise ValueError("Impossible mapped count")
+                    result["osm_"+column[1]+"_"+tag] = value
     return result

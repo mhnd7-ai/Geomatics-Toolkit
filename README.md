@@ -187,3 +187,5 @@ See the [usage guide](USAGE.md) for application-specific examples and [contribut
 [Health facility discovery and access atlas](docs/phase4/health-access.md)
 
 [National indicators and validation for health atlases](docs/phase4/verification822.md)
+
+[Global coverage and regional data (F8.2.5)](docs/phase4/coverage825.md)

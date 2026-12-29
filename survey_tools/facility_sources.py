@@ -19,7 +19,7 @@ NY = "https://health.data.ny.gov/"
 CA = "https://www150.statcan.gc.ca/n1/en/pub/13-26-0001/2020001/ODHF_v1.1.zip"
 NHS = "https://www.opendata.nhs.scot/"
 HDX = "https://data.humdata.org/api/3/action/"
-TYPES = {"hospital", "clinic", "pharmacy", "doctors", "dentist", "health_post",
+TYPES = {"laboratory", "ambulance_station", "hospital", "clinic", "pharmacy", "doctors", "dentist", "health_post",
          "ambulatory", "residential", "treatment_center"}
 
 
@@ -107,8 +107,12 @@ def government(path, iso, check):
         category = classes.get(str(row.get(field)).lower())
         if not category or not row.get("longitude") or not row.get("latitude"):
             continue
-        data.append(site(iso+":"+row[ident],row["facility_name"],category,row["longitude"],
-                         row["latitude"],"StatCan ODHF 1.1" if iso=="CAN" else "NYS DOH"))
+        entry = site(iso+":"+row[ident],row["facility_name"],category,row["longitude"],
+                         row["latitude"],"StatCan ODHF 1.1" if iso=="CAN" else "NYS DOH")
+        entry["address"] = (row.get("address1") or row.get("source_format_str_address")
+                            or " ".join(filter(None,[row.get("street_no"),row.get("street_name")]))).strip()[:250]
+        entry["postcode"] = (row.get("postal_code") or row.get("fac_zip") or "").strip()[:12]
+        data.append(entry)
     if not data:
         raise ValueError("No facilities")
     return data
@@ -159,7 +163,7 @@ def osm_sites(path, iso, second, check, closed=None):
     for f in obj["features"]:
         check()
         tags = f["properties"]
-        kind = next((tags.get(k) for k in ("amenity","healthcare") if tags.get(k) in TYPES), None)
+        kind = next((tags.get(k) for k in ("amenity","healthcare","emergency") if tags.get(k) in TYPES), None)
         geom = f.get("geometry")
         if not kind or not geom:
             continue
@@ -187,8 +191,14 @@ def osm_sites(path, iso, second, check, closed=None):
             method = "polygon interior"
         else:
             continue
-        result.append(site("osm:"+uid,tags.get("name") or tags.get("name_en") or "",kind,x,y,
-                           "OSM Healthsites" if second else "OSM HOT",method))
+        entry = site("osm:"+uid,tags.get("name") or tags.get("name_en") or "",kind,x,y,
+                     "OSM Healthsites" if second else "OSM HOT",method)
+        entry["aliases"] = sorted({v[:250] for k,v in tags.items() if isinstance(v,str) and v and
+                                   (k.startswith(("name:","name_")) or k in ("alt_name","official_name"))})[:12]
+        entry["address"] = " ".join(str(tags.get(k) or tags.get(k.replace(":","_")) or "")
+                                    for k in ("addr:housenumber","addr:street")).strip()[:250]
+        entry["postcode"] = str(tags.get("addr:postcode") or tags.get("addr_postcode") or "")[:12]
+        result.append(entry)
     if not result:
         raise ValueError("No OSM facilities")
     return result
@@ -294,7 +304,9 @@ def deduplicate(sites, check):
             reason = "same normalized name and type within 20 m"
             for key in product(*(range(v-1,v+2) for v in cell)):
                 for v,old in grid.get((name,s["category"],key),()):
-                    if old["provider"]!=s["provider"] and math.dist(v,xyz)*6371008.8<=20:
+                    conflict = any(old.get(k) and s.get(k) and old[k].casefold()!=s[k].casefold()
+                                   for k in ("address","postcode"))
+                    if not conflict and old["provider"]!=s["provider"] and math.dist(v,xyz)*6371008.8<=20:
                         other = old
                         break
                 if other:
