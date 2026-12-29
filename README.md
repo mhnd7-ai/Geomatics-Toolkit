@@ -2,6 +2,8 @@
 
 # Geomatics Toolkit
 
+**QGIS 3.44.16 is recommended.** QGIS 3.40.6 remains supported and monitored. See [multi-domain indicators](docs/phase4/indicators.md).
+
 Import field points, check repeat surveys and prepare GIS or CAD deliverables. The **Survey Tools** plugin puts nineteen workflows inside QGIS, with an Arabic or English interface. The toolkit also includes Python, ArcPy and AutoLISP tools for survey records and drawing layouts.
 
 [![Tests](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml) · [MIT license](LICENSE) · [English and Arabic usage guide](USAGE.md)

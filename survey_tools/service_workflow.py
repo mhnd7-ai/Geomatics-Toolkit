@@ -150,6 +150,8 @@ class SurveyProvider(QgsProcessingProvider):
         self.addAlgorithm(SourceChoice())
         from .national import National
         self.addAlgorithm(National())
+        from .indicator_algorithm import Indicators
+        self.addAlgorithm(Indicators())
         from .earth_engine import EarthEngineTask
         self.addAlgorithm(EarthEngineTask())
         from .earth_engine_cloud import EarthEngineCloud
