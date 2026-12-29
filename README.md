@@ -10,9 +10,9 @@ Import field points, check repeat surveys and prepare GIS or CAD deliverables. T
 
 [Six survey commands for Windows · إعلان الأدوات الستة](autocad/RELEASE.md) — [Download ZIP](autocad/Geomatics-Survey-1.0.0.zip?raw=true) · [دليل الاستخدام](autocad/SURVEY-AR.md)
 
-## Survey Tools video demo
+## Archived Survey Tools 1.1.1 video · فيديو تعليمي لإصدار سابق
 
-Import five CSV points, check the layer and export a PDF map in QGIS 3.40.6 with Survey Tools 1.1.1. Choose a 30-second walkthrough: [English](docs/media/survey-tools-1.1.1-en.mp4) · [العربية](docs/media/survey-tools-1.1.1-ar.mp4)
+The recording uses Survey Tools 1.1.1. For the current 1.10.1 Experimental build see [installation below](#qgis-1101-experimental-candidate). Choose a 30-second walkthrough: [English](docs/media/survey-tools-1.1.1-en.mp4) · [العربية](docs/media/survey-tools-1.1.1-ar.mp4)
 
 ## PIX4Dmapper, Metashape, Total Station and GNSS
 
@@ -57,7 +57,9 @@ Use AutoCAD for Windows with AutoLISP and ActiveX. In a blank drawing, open the 
 
 ## QGIS 1.10.1 experimental candidate
 
-**Review only.** [Linux QGIS 3.40.6 shutdown failures](docs/qa/phase4b1/crash-investigation.md) block merging. للمراجعة فقط بسبب عطل عند الإغلاق.
+**Experimental review.** [Historical Linux shutdown incidents](docs/qa/phase4b1/crash-investigation.md) predate subsequent lifecycle changes. Consult the [F7.7 paired Desktop checks](docs/qa/phase4c4f77/README.md) and the latest PR results before merging. The original cause remains unconfirmed.
+
+النسخة تجريبية. حصلت أعطال إغلاق في بناء سابق. راجع اختبارات الإغلاق الحالية قبل الدمج، لأن سبب العطل القديم لسه غير مؤكد.
 
 [Global Atlas Generator](docs/phase4/phase4b-user-guide-en.md) · [مولد الأطلس العالمي](docs/phase4/phase4b-user-guide-ar.md) · [Screenshots](docs/qa/phase4b1/screenshot-gallery.md)
 

@@ -1,5 +1,7 @@
 # Global Atlas Generator 1.10.1 Experimental
 
+> Historical results for the indicated revision. See [F7.7](../phase4c4f77/README.md) for the later package, audit and native exit protocol.
+
 [PR 44](https://github.com/mhnd7-ai/Geomatics-Toolkit/pull/44) · [Changes](implementation-report.md) · [Evidence index](evidence-index.md) · [Original evidence](../phase4b/README.md)
 
 Gate | Status | Reason

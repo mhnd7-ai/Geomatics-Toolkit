@@ -63,6 +63,14 @@ class CacheMiss(GeoError):
     """No validated entry exists for this offline request."""
 
 
+class PermanentError(GeoError):
+    """Do not retry this request without a URL, trust or permission change."""
+
+    def __init__(self, reason, http=None):
+        super().__init__(reason)
+        self.http = http
+
+
 class NetworkError(GeoError):
     def __init__(self, message):
         super().__init__(message)
@@ -271,9 +279,11 @@ def transfer(
                 partial.clear()
                 continue
             if exc.code not in (408, 429, 500, 502, 503, 504):
-                raise GeoError(f"Provider HTTP {exc.code}") from None
+                raise PermanentError(f"Provider HTTP {exc.code}", exc.code) from None
             pause = max(pause, delay(exc.headers.get("Retry-After")))
             reason = f"Provider HTTP {exc.code}"
+            if exc.code == 429:
+                raise Throttled(reason, max(pause, 60)) from None
             if exc.headers.get("Retry-After") and (
                 pause > 60
                 or attempt >= retries
@@ -282,6 +292,8 @@ def transfer(
             ):
                 raise Throttled(reason, pause) from None
         except (URLError, ConnectionError, TimeoutError, http.client.HTTPException) as exc:
+            if isinstance(getattr(exc, "reason", exc), ssl.SSLCertVerificationError):
+                raise PermanentError("Certificate verification failed") from None
             if (public_query and not attempt and retries and not offset
                     and isinstance(getattr(exc, "reason", exc), TimeoutError)
                     and not path.exists()):

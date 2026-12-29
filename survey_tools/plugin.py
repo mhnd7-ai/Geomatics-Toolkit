@@ -21,8 +21,8 @@ from .survey_dialogs import compare_dialog, traverse_dialog
 from .operations import export_pdf, export_points, import_points, inspect, measure
 
 
-def atlas_icon():
-    icon = QgsApplication.getThemeIcon("/mActionZoomFullExtent.svg")
+def atlas_icon(resource="/mActionZoomFullExtent.svg"):
+    icon = QgsApplication.getThemeIcon(resource)
     return QIcon(str(Path(__file__).with_name("icon.png"))) if icon.isNull() else icon
 
 

@@ -43,3 +43,38 @@ jobs:
           path: /tmp/phase4c3e/
           if-no-files-found: error
           retention-days: 14
+
+  shutdown:
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 47
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [34006, 34416]
+        shard: [0, 1, 2, 3]
+    container: ${{ matrix.version == 34006 && 'debian:trixie' || 'qgis/qgis:3.44.16-noble' }}
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      QGIS_VERSION: ${{ matrix.version }}
+      SHARD: ${{ matrix.shard }}
+      EVIDENCE: /tmp/shutdown77
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install and verify exact Desktop host
+        run: |
+          apt-get update
+          extra=""
+          if [ "$QGIS_VERSION" = 34006 ]; then extra="qgis python3-qgis"; fi
+          apt-get install -y --no-install-recommends xvfb xauth fonts-dejavu-core $extra
+          /usr/bin/python3 -c 'from qgis.core import Qgis; print(Qgis.QGIS_VERSION)'
+          sha256sum dist/survey_tools-1.10.1.zip
+      - name: Measure 25 independent paired Desktop exits
+        run: xvfb-run -a /usr/bin/python3 qa/phase4c4/shutdown77.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shutdown-${{ matrix.version }}-${{ matrix.shard }}
+          path: /tmp/shutdown77
+          if-no-files-found: error
+          retention-days: 14

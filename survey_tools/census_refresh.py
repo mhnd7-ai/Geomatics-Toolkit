@@ -7,7 +7,7 @@ from pathlib import Path
 from .capmas_catalog import SEARCH, catalogue
 
 from .census_global import CALENDAR, NOMIS, NRS, COUNTRIES, catalogue_year
-from .geo_store import filehash, transfer, MB, Throttled
+from .geo_store import filehash, transfer, MB, NetworkError, PermanentError, Throttled
 
 IRELAND = "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/F1001/JSON-stat/2.0/en"
 CATALOGS = {
@@ -29,7 +29,7 @@ def irish(data,year=None):
             or sex!=["-","1","2"] or len(data["value"])!=81*len(years)
             or len(set(years))!=len(years)):
         raise ValueError("CSO census dimensions changed")
-    latest = max(map(int,years))
+    latest = max(map(study_year, years))
     year = latest if year is None else year
     offset = years.index(str(year))*81
     values = {}
@@ -57,6 +57,22 @@ def us2020(path):
     return values
 
 
+def failure_info(exc):
+    if isinstance(exc, Throttled):
+        return dict(status="throttled", http=exc.diagnostic["http"], retry_after=exc.seconds)
+    if isinstance(exc, PermanentError):
+        return dict(status="permanent", http=exc.http)
+    if isinstance(exc, NetworkError):
+        return dict(status="temporary", http=exc.diagnostic["http"])
+    return dict(status="catalogue unavailable")
+
+
+def study_year(value):
+    if type(value) not in (int, str) or not re.fullmatch("[0-9]{4}", str(value)) or int(value)<1800:
+        raise ValueError("Invalid census vintage")
+    return int(value)
+
+
 def discover(scope, editions, stage, check):
     """Recover the explicitly selected scope only. Never guess a replacement year."""
     try:
@@ -64,7 +80,7 @@ def discover(scope, editions, stage, check):
     except (ValueError, TypeError, KeyError, IndexError, AttributeError, OverflowError, RecursionError) as exc:
         check()
         return scope, dict(requested=scope[2], latest=None, catalog=CATALOGS.get(scope[0]),
-                           status="throttled" if isinstance(exc, Throttled) else "catalogue unavailable")
+                           **failure_info(exc))
 
 
 def _discover(scope,editions,stage,check):
@@ -74,7 +90,7 @@ def _discover(scope,editions,stage,check):
         raise ValueError("No live edition catalogue for this country. Select a fixed edition.")
     with TemporaryDirectory(dir=stage) as folder:
         if iso == "EGY":
-            result = catalogue(Path(folder), transfer, check)
+            result = catalogue(Path(folder), transfer, check, failure_info)
             result["requested"] = year
             if result["latest"] != year:
                 result["latest"] = None
@@ -93,9 +109,9 @@ def _discover(scope,editions,stage,check):
                               sha256=filehash(path,check))
         data = json.loads(path.read_bytes())
         if iso=="USA":
-            latest = max(int(r["c_vintage"]) for r in data["dataset"] if r.get("c_dataset")==["dec","pl"])
+            latest = max(study_year(r["c_vintage"]) for r in data["dataset"] if r.get("c_dataset")==["dec","pl"])
         elif iso=="BRA":
-            latest = max(int(row["id"]) for row in data)
+            latest = max(study_year(row["id"]) for row in data)
         else:
             latest,_ = irish(data)
 

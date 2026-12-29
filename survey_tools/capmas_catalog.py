@@ -17,7 +17,7 @@ def year_of(row):
     return year
 
 
-def catalogue(folder, transfer, check):
+def catalogue(folder, transfer, check, failure_info):
     receipts = []
 
     def read(url):
@@ -61,10 +61,17 @@ def catalogue(folder, transfer, check):
                     detail=DETAIL+str(publication), status="publisher search results")
     except Throttled:
         raise
-    except (ValueError, TypeError, KeyError, IndexError, AttributeError):
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError) as exc:
         # A detail record can corroborate a vintage but cannot prove recency.
-        row = read(DETAIL+"151")["data"]
+        primary = failure_info(exc)
+        try:
+            row = read(DETAIL+"151")["data"]
+        except Throttled:
+            raise
+        except (ValueError, TypeError, KeyError, IndexError, AttributeError) as secondary:
+            return dict(latest=None, observed=None, catalog=SEARCH+"1", pages=receipts,
+                        alternative_failure=failure_info(secondary), **primary)
         if row["id"] != 151 or TITLE not in row["name"]:
             raise ValueError("Unexpected CAPMAS publication")
         return dict(latest=None, observed=year_of(row), catalog=DETAIL+"151",
-                    pages=receipts, status="alternative detail only")
+                    pages=receipts, primary_failure=primary, status="alternative detail only")

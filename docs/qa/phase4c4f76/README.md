@@ -1,5 +1,7 @@
 # F7.6 independent remediation
 
+> Historical results for the indicated revision. See [F7.7](../phase4c4f77/README.md) for the later package, audit and native exit protocol.
+
 Compared with 46ab510611fb2e53610c946bd7ef4c88c5f6fbb1 on PR 47. The reconstructed audit is a lead, not a test log. Its 19 listed counts sum to 115. Local Python 3.12.14 discovery on the baseline found 103 across those modules and 142 overall. Differences (reported → observed) were resilience 7→6, classification 14→13, globe_rules 8→5, workflow 12→10, batch 13→9 and autocad_marketplace 5→4. The claimed 109 cannot be reconciled without original logs.
 
 |ID|Independent finding and response|Evidence or limit|

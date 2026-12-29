@@ -2315,6 +2315,17 @@ class DialogTests(unittest.TestCase):
         self.assertFalse(self.project.mapLayersByName(self.dialog.task.currentText()))
         self.assertIn("Invalid", self.dialog.report.toPlainText())
 
+    def test_real_missing_theme_resource(self):
+        from survey_tools import plugin
+        from qgis.PyQt.QtGui import QIcon
+        from qgis.core import QgsApplication
+        missing = "/survey_tools_no_such_theme_resource_f77.svg"
+        self.assertTrue(QgsApplication.getThemeIcon(missing).isNull())
+        actual = plugin.atlas_icon(missing).pixmap(32, 32)
+        expected = QIcon(str(Path(plugin.__file__).with_name("icon.png"))).pixmap(32, 32)
+        self.assertFalse(actual.isNull())
+        self.assertEqual(actual.toImage(), expected.toImage())
+
     def test_stable_actions_and_missing_icon(self):
         from survey_tools.plugin import atlas_icon
         from qgis.PyQt.QtGui import QIcon

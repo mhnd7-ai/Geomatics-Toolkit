@@ -67,7 +67,10 @@ def candidates(digest,page):
 
 def alternatives(original,digest,folder,fetch,check):
     if digest=="3bffd8eef8d0ca97edf33d3d46b55a672a019ec9a3b287ec73ad6da61d037a0a":
-        return [BR_SERIES+"last%201"]
+        # SIDRA table 4714, state units, resident population, fixed census year.
+        # Explicit formatting routes are eligible only under the same byte pin.
+        return [url for url in (BR_SERIES+"2022/f/a", BR_SERIES+"2022/d/v93%200")
+                if url != original]
     if digest not in POLICIES:
         return []
     index,_ = POLICIES[digest]

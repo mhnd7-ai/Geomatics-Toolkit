@@ -7,11 +7,14 @@ from survey_tools.publication import publish
 
 def export_batch(layouts, output_folder, write_pdf):
     """Write named layouts to a fresh directory and return its path."""
-    layouts = sorted(layouts, key=lambda pair: pair[0].casefold())
+    layouts = list(layouts)
     if not layouts:
         raise ValueError("No ordinary print layouts to export.")
     root = Path(output_folder).expanduser().resolve()
     root.mkdir(parents=True, exist_ok=True)
+    if any(not isinstance(name, str) for name, _ in layouts):
+        raise ValueError("Expected a layout name")
+    layouts.sort(key=lambda pair: pair[0].casefold())
     folder = Path(mkdtemp(prefix="layout-pdfs-", dir=root))
     for number, (name, layout) in enumerate(layouts, 1):
         label = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", name)[:80].strip(" .")
@@ -21,7 +24,7 @@ def export_batch(layouts, output_folder, write_pdf):
             with TemporaryDirectory(dir=folder) as staging:
                 partial = Path(staging) / path.name
                 write_pdf(layout, str(partial))
-                if not partial.is_file() or not partial.stat().st_size:
+                if partial.is_symlink() or not partial.is_file() or not partial.stat().st_size:
                     raise OSError("Exporter produced no PDF data")
                 publish(partial,path)
         except BaseException as exc:

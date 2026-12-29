@@ -103,6 +103,8 @@ def _update(folder,requested,check):
             stage = Path(work)/"candidate"
             stage.mkdir()
             scope,discovery = discover(requested,EDITIONS,stage,check)
+            if discovery.get("status") in ("temporary", "permanent", "throttled"):
+                state["discovery_error"] = discovery["status"]
             state["signal"] = discovery.get("observed",discovery["latest"])
             unconfirmed = discovery.get("latest") is None
             if discovery.get("status") == "throttled" or (unconfirmed and (valid or scope!=requested)):
@@ -157,6 +159,8 @@ def _update(folder,requested,check):
         raise
     except (ValueError,KeyError,IndexError,TypeError,AttributeError,csv.Error,OSError) as exc:
         state["fault"] = "transport" if isinstance(exc,GeoError) else "storage" if isinstance(exc,OSError) else "contract"
+        if state.get("discovery_error"):
+            state["fault"] = state["discovery_error"]
         record("monitor","recovered_snapshot" if valid else "failed")
     atomic(folder/"state.json",state)
     for obsolete in valid[2:]:
