@@ -20,7 +20,7 @@ jobs:
       SHARD: ${{ matrix.shard }}
       DEBIAN_FRONTEND: noninteractive
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - run: |
           apt-get update
           extra=""
@@ -48,7 +48,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/qgis.msi
@@ -118,7 +118,7 @@ jobs:
     timeout-minutes: 18
     container: qgis/qgis:3.44.16-noble
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - run: |
           apt-get update
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates
