@@ -19,7 +19,7 @@ jobs:
       DEBIAN_FRONTEND: noninteractive
       ACCEPTANCE_DIR: /tmp/phase4c3e
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - run: |
           apt-get update
           extra=""
@@ -60,7 +60,7 @@ jobs:
       SHARD: ${{ matrix.shard }}
       EVIDENCE: /tmp/shutdown77
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install and verify exact Desktop host
         run: |
           apt-get update

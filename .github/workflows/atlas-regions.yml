@@ -14,7 +14,7 @@ jobs:
     env:
       QT_QPA_PLATFORM: offscreen
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Verify build and run fresh downloads then offline replays
         run: |
           /usr/bin/python3 scripts/build_plugin.py /tmp/build
