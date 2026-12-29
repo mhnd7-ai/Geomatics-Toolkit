@@ -17,7 +17,7 @@ OECD = ("https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,"
 UIS = "https://api.uis.unesco.org/api/public/data/indicators?indicator=GER.1&start=2020"
 
 
-def extra(path, school):
+def parse_bulk_indicator(path, school):
     data = {}
     with path.open(encoding="utf-8-sig") as stream:
         rows = json.load(stream)["records"] if school else csv.DictReader(stream)
@@ -69,8 +69,8 @@ def collect(cache, check, reports=False):
     put("un_population_2023","WPP2024",{k:v for k,v in un.items() if k[1]==2023})
     put("population","WPP2024",{k:v for k,v in un.items() if k[1]<=2023 and k[0] in results
                                  and "population" not in results[k[0]]})
-    put(indicators[4],"UIS",load("UIS",UIS,"json",lambda p:extra(p,True)))
-    put("hospitals","OECD",load("OECD",OECD,"hospitals",lambda p:extra(p,False)))
+    put(indicators[4],"UIS",load("UIS",UIS,"json",lambda p:parse_bulk_indicator(p,True)))
+    put("hospitals","OECD",load("OECD",OECD,"hospitals",lambda p:parse_bulk_indicator(p,False)))
     audit["references"]["CAPMAS"] = load("CAPMAS",STATS,"json",bulletin)
     egypt(cache,audit,check)
     totals = audit["national"].get("capmas_hospitals")
