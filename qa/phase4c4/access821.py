@@ -81,3 +81,5 @@ def world_coverage(tmp):
     print("F8.2.5 regions",dict(Counter(r["iso"] for r in report["regional"])),flush=True)
     print("F8.2.5 Egypt",cap["year"],cap.get("origin","parsed_pdf"),flush=True)
     print("F8.2.5 live",report["coverage"],"HDX",sum("osm_extract" in r for r in report["countries"]),flush=True)
+    import check826
+    check826.verify(tmp/"world195", report)

@@ -182,8 +182,8 @@ class WorldCoverage(HealthTables):
         return label("Audit indicators for 195 countries", "تغطية المؤشرات في 195 دولة")
 
     def shortHelpString(self):
-        return label("Latest available year per indicator. Missing is not zero. See coverage.json for receipts.",
-                     "أحدث سنة متاحة لكل مؤشر. القيم المفقودة ليست صفراً. راجع تقرير المصادر.")
+        return label("Compare years and sources in matrix.csv. See gaps.csv for leads. Mapped features are not official totals. Missing is not zero.",
+                     "راجع السنوات والمصادر في matrix.csv والفجوات في gaps.csv. عناصر الخريطة ليست إحصاءات رسمية. المفقود ليس صفراً.")
 
     def initAlgorithm(self, config=None):
         self.addParameter(QgsProcessingParameterBoolean("REPORTS",label("Read up to 195 HOT summaries","قراءة تقارير الخرائط حتى 195 دولة"),False))

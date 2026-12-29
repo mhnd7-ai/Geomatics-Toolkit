@@ -28,6 +28,11 @@ from urllib.error import HTTPError, URLError
 HOSTS = set(
     "services.ga.gov.au gateway.euro.who.int nhm.tn.gov.in data.cms.gov ec.europa.eu population.un.org api.uis.unesco.org sdmx.oecd.org www.mohp.gov.eg health.data.ny.gov www150.statcan.gc.ca www.opendata.nhs.scot production-raw-data-api.s3.amazonaws.com ghoapi.azureedge.net api.worldbank.org storage.data.gov.my api.data.gov.my storage.dosm.gov.my www.scotlandscensus.gov.uk www.nisra.gov.uk services-eu1.arcgis.com unstats.un.org www.capmas.gov.eg:8080 api.census.gov services1.arcgis.com services5.arcgis.com ws.cso.ie servicodados.ibge.gov.br sis.gov.eg www.sis.gov.eg www.nomisweb.co.uk geoftp.ibge.gov.br www2.census.gov www.inegi.org.mx apisidra.ibge.gov.br gis.earthdata.nasa.gov data.source.coop data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de hub.worldpop.org data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
 )
+PUBLICATIONS = frozenset(
+    "hdc.gov.mn www.ecuadorencifras.gob.ec dosweb.dos.gov.jo www.nhc.gov.cn www.kemkes.go.id "
+    "fcsc.gov.ae www.stats.gov.sa www.dosm.gov.my www.pbs.gov.pk".split()
+)
+HOSTS.update(PUBLICATIONS, {"sdmx.data.unicef.org", "opendata.paho.org", "www.moh.gov.sg"})
 AGENT = "Geomatics-Toolkit/1.10.1 (+https://github.com/mhnd7-ai/Geomatics-Toolkit)"
 MB = 1024**2
 
@@ -102,6 +107,11 @@ class Redirect(HTTPRedirectHandler):
                 newurl.split("?", 1)[0] == "https://s3.us-east-1.amazonaws.com/hdx-production-filestore/resources/"
                 + resource[1] + "/" + resource[2]):
             hdx = True
+        if target.path.endswith("/nigeriahealthfacilities.csv"):
+            from .coverage_series import NIGERIA
+            hdx = (req.full_url == NIGERIA and target.scheme == "https"
+                   and target.netloc == "s3.us-east-1.amazonaws.com"
+                   and target.path == "/hdx-production-filestore/resources/4658aa59-0554-4fac-8473-377da4b7a0e9/nigeriahealthfacilities.csv")
         if not hdx and safe_url(req.full_url) != safe_url(newurl):
             raise GeoError("Cross-provider redirect")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
@@ -207,8 +217,8 @@ def transfer(
                 from .publisher_routes import PAGES
                 hot_report = re.fullmatch(r"https://production-raw-data-api\.s3\.amazonaws\.com/ISO3/[A-Z]{3}/health_facilities/hotosm_[a-z]{3}_health_facilities_report\.html",url)
                 from .coverage_expansion import EURO, INDIA
-                calendar = mime=="text/html" and (url==EURO or hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
-                pdf = mime=="application/pdf" and (url==INDIA or host in {"www.capmas.gov.eg","sis.gov.eg","www.sis.gov.eg"})
+                calendar = mime=="text/html" and (url=="https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/" or url==EURO or hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
+                pdf = mime=="application/pdf" and (url==INDIA or host in PUBLICATIONS or host in {"www.capmas.gov.eg","sis.gov.eg","www.sis.gov.eg"})
                 if not calendar and not pdf and mime not in {
                     "application/json",
                     "application/xml",
@@ -335,15 +345,21 @@ def validate_file(path, kind):
     elif kind == "cms_hospitals":
         if not head.startswith(b'"Facility ID","Facility Name",'):
             raise GeoError("Unexpected CMS CSV")
-    elif kind in ("capmas_health","india_pdf"):
+    elif kind in ("capmas_health","india_pdf","health_pdf"):
         if not head.startswith(b"%PDF-"):
-            raise GeoError("Expected CAPMAS PDF")
+            raise GeoError("Expected health PDF")
     elif kind == "wpp":
         if not head.startswith(b"\x1f\x8b"):
             raise GeoError("Expected compressed population table")
     elif kind == "hospitals":
         if not head.startswith(b"DATAFLOW,REF_AREA,MEASURE,UNIT_MEASURE,"):
             raise GeoError("Unexpected hospital columns")
+    elif kind == "unicef":
+        if not head.startswith(b"REF_AREA,INDICATOR,SEX,AGE,"):
+            raise GeoError("Unexpected UNICEF CSV")
+    elif kind == "nga_facilities":
+        if not head.startswith(b"id,name,global_id,"):
+            raise GeoError("Unexpected facility CSV")
     elif kind == "health_csv":
         if not head.startswith((b"HospitalCode,HospitalName,", b"date,state,district,type,beds", b"state,date,sex,age,ethnicity,population")):
             raise GeoError("Unexpected health dataset columns")

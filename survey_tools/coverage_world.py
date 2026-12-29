@@ -49,6 +49,7 @@ def collect(cache, check, reports=False):
     results = {c:dict(iso=c,office_reference=OFFICES.get(c),alternative_reference=INDIRECT.get(c)) for c in COUNTRIES}
     audit = dict(receipts={},failures=[],references={},national={})
     indicators = METRICS
+    audit["hospital_matches"] = {}
     audit["replacements"] = []
 
     def load(name,url,kind,parse):
@@ -58,6 +59,8 @@ def collect(cache, check, reports=False):
         return values or {}
 
     def put(name, source, data):
+        if name == "hospitals":
+            audit["hospital_matches"][source] = sorted({c for c, y in data if c in results and 1900 <= y <= year})
         for (iso,y),v in sorted(data.items(),reverse=True):
             if iso in results and 1900 <= y <= year and y > results[iso].get(name+"_year",0):
                 if name in results[iso]:
@@ -85,10 +88,16 @@ def collect(cache, check, reports=False):
         put("hospitals","CAPMAS hospitals",{("EGY",totals["year"]):totals["value"]})
     medicare(cache,audit,check)
     audit["regional"] = region_data(load,audit,check)
+    from .coverage_editions import publications
+    publications(load, put, audit, check)
+    from .coverage_series import supplemental
+    supplemental(load, put, audit, check)
+    historic = UIS.replace("start=2020", "start=1990&end=2019")
+    put(indicators[4], "UIS archive", load("UIS archive", historic, "json", lambda p: parse_bulk_indicator(p, True)))
     if "australia_ambulance_records" in audit["national"]:
         results["AUS"]["ga_operational_ambulance_records"] = audit["national"]["australia_ambulance_records"]
     index = load("HDX","https://data.humdata.org/api/3/action/package_search?q=title%3A%22Health%20Facilities%22&rows=1000",
-                 "json",directory)
+                 "json",lambda p:directory(p,audit))
     for iso, info in index.items():
         results[iso].update(info)
         if reports:
@@ -107,6 +116,8 @@ def collect(cache, check, reports=False):
 
 
 def write_report(stage, report):
+    from .coverage_matrix import write_matrix
+    write_matrix(stage, report)
     regions = report["national"].get("capmas_hospitals",{})
     if regions.get("governorates"):
         with (stage/"egypt_hospitals.csv").open("w",encoding="utf-8-sig",newline="") as stream:
@@ -135,11 +146,14 @@ def write_report(stage, report):
     (stage/"coverage.json").write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf8")
 
 
-def directory(path):
+def directory(path, audit=None):
     from .facility_sources import hot_url
     data = json.loads(path.read_bytes())["result"]
     if data["count"] != len(data["results"]):
         raise ValueError("Partial HDX catalogue")
+    if audit is not None:
+        from .coverage_matrix import candidates
+        audit["hdx_candidates"] = candidates(data["results"])
     sites = {}
     for item in data["results"]:
         name = item.get("name","")
