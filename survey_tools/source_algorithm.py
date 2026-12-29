@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 from qgis.PyQt.QtCore import QMetaType
+from .resilience import monitored
 from qgis.core import (QgsFeatureRequest, QgsField, QgsProcessingAlgorithm, QgsProcessingException,
                        QgsProcessingOutputFile, QgsProcessingParameterBoolean, QgsProcessingParameterFile,
                        QgsProcessingParameterFolderDestination, QgsProcessingParameterNumber,
@@ -192,6 +193,7 @@ class SourceChoice(QgsProcessingAlgorithm):
         self.addOutput(QgsProcessingOutputFile("GPKG","GeoPackage"))
         self.addOutput(QgsProcessingOutputFile("JSON","JSON"))
 
+    @monitored
     def processAlgorithm(self, parameters, context, feedback):
         iso = self.parameterAsString(parameters,"ISO",context).strip().upper()
         if not re.fullmatch("[A-Z]{3}",iso):

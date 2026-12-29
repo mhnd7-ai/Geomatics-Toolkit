@@ -4,6 +4,7 @@ import json
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
+from .resilience import monitored
 from qgis.core import (
     QgsProcessingAlgorithm,
     QgsProcessingException,
@@ -187,6 +188,7 @@ class ThematicStyle(QgsProcessingAlgorithm):
         for k in ("PNG", "QML", "JSON"):
             self.addOutput(QgsProcessingOutputFile(k, k))
 
+    @monitored
     def processAlgorithm(self, parameters, context, feedback):
         dest = Path(self.parameterAsString(parameters, "OUTPUT", context))
         try:

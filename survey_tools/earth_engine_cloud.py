@@ -6,6 +6,7 @@ from pathlib import Path
 from threading import Lock
 from time import monotonic, sleep
 
+from .resilience import monitored
 from qgis.core import (QgsProcessingAlgorithm, QgsProcessingException,
                        QgsProcessingOutputFile, QgsProcessingParameterBoolean, QgsProcessingContext, QgsProcessingParameterEnum,
                        QgsProcessingParameterFile, QgsProcessingParameterFolderDestination,
@@ -192,6 +193,7 @@ class EarthEngineCloud(QgsProcessingAlgorithm):
         self.addParameter(QgsProcessingParameterFolderDestination("OUTPUT", label("New folder", "مجلد جديد")))
         self.addOutput(QgsProcessingOutputFile("STATUS", "JSON"))
 
+    @monitored
     def processAlgorithm(self, parameters, context, feedback):
         def value(name):
             return self.parameterAsString(parameters, name, context).strip()

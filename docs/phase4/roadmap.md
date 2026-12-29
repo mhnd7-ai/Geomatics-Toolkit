@@ -13,6 +13,7 @@
 
 - F6 · [Local population and boundary selection](source-choice.md), experimental.
 - F7 · [National census connectors](source-choice.md#f7--official-downloads), [expanded editions and verified recovery](source-choice.md#f73--discovery-and-recovery).
+- F7.4 · [Processing diagnostics and recovery](recovery.md) for shared output, workflow and cache paths.
 - F8 · Planned health, education, economy, agriculture, industry and climate sources.
 - F9 · Planned discovery, normalization and quality checks.
 - F10 · Planned atlas integration with maps, charts, reports and references alongside 4D–4E.

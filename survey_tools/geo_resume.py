@@ -1,5 +1,6 @@
 """Process-safe when invoked under Cache.locked. Partial payloads are never cache hits."""
 
+from .resilience import replace
 import hashlib
 import json
 import os
@@ -23,7 +24,7 @@ def atomic(path, data):
             os.unlink(name)
             raise
     try:
-        os.replace(name, path)
+        replace(name, path)
     finally:
         if os.path.exists(name):
             os.unlink(name)

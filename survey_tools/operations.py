@@ -1,3 +1,4 @@
+from .resilience import replace
 import csv
 from struct import pack
 import math
@@ -21,7 +22,7 @@ def output_file(destination):
     os.close(fd)
     try:
         yield temp
-        os.replace(temp, path)
+        replace(temp, path)
     finally:
         Path(temp).unlink(missing_ok=True)
 

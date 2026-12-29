@@ -8,6 +8,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from qgis.PyQt.QtCore import QMetaType
+from .resilience import monitored
 from qgis.core import (
     NULL, QgsGeometry, QgsDistanceArea, QgsFeatureRequest, QgsField, QgsProcessingAlgorithm,
     QgsProcessingException, QgsProcessingOutputFile, QgsProcessingParameterEnum,
@@ -417,6 +418,7 @@ class PopulationServices(QgsProcessingAlgorithm):
         for key in ("GPKG", "PNG", "QML", "JSON"):
             self.addOutput(QgsProcessingOutputFile(key, key))
 
+    @monitored
     def processAlgorithm(self, parameters, context, feedback):
         dest = Path(self.parameterAsString(parameters, "OUTPUT", context))
         points = self.parameterAsFile(parameters, "POINTS", context)

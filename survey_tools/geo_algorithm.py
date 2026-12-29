@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from .resilience import monitored
 from qgis.core import (
     QgsProcessingAlgorithm,
     QgsProcessingParameterString,
@@ -31,7 +32,7 @@ TITLES = {
     "hydro": ("Import HydroBASINS", "استيراد الأحواض"),
     "quality": ("Assess vector quality", "فحص جودة الطبقة"),
     "spatial": ("Clip and analyse by region", "قص وتحليل حسب المنطقة"),
-    "cache": ("Inspect or clear cache entry", "إدارة التخزين المحلي"),
+    "cache": ("Inspect health and manage cache", "فحص الأعطال وإدارة التخزين المحلي"),
 }
 
 
@@ -121,6 +122,7 @@ class AtlasData(QgsProcessingAlgorithm):
                 )
             )
 
+    @monitored
     def processAlgorithm(self, parameters, context, feedback):
         def check():
             check_cancelled(feedback)

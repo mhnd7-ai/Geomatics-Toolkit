@@ -2,6 +2,7 @@
 import re
 from pathlib import Path
 from tempfile import mkdtemp
+from survey_tools.publication import publish
 
 
 def export_batch(layouts, output_folder, write_pdf):
@@ -20,7 +21,8 @@ def export_batch(layouts, output_folder, write_pdf):
             write_pdf(layout, str(partial))
             if not partial.is_file() or not partial.stat().st_size:
                 raise OSError("Exporter produced no PDF data")
-            partial.rename(path)
+            publish(partial,path)
+            partial.unlink(missing_ok=True)
         except Exception as exc:
             partial.unlink(missing_ok=True)
             raise RuntimeError(f"Export failed for {name!r} in {folder}: {exc}") from exc

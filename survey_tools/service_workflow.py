@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from qgis.PyQt.QtCore import QMetaType
+from .resilience import monitored
 from qgis.core import (
     Qgis, QgsFeatureRequest, QgsField, QgsProcessing, QgsProcessingAlgorithm,
     QgsProcessingException, QgsProcessingParameterField, QgsProcessingParameterFileDestination,
@@ -87,6 +88,7 @@ class ServiceAnalysis(QgsProcessingAlgorithm):
         self.addParameter(QgsProcessingParameterFileDestination(
             "OUTPUT", label("New GeoPackage", "ملف GeoPackage جديد"), "GeoPackage (*.gpkg)"))
 
+    @monitored
     def processAlgorithm(self, parameters, context, feedback):
         path = Path(self.parameterAsFileOutput(parameters, "OUTPUT", context))
         if path.suffix.lower() != ".gpkg" or not path.parent.is_dir() or os.path.lexists(path):

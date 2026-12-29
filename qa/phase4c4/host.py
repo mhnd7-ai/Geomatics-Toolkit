@@ -225,6 +225,8 @@ def verify(tmp):
         expanded(tmp)
         from selection6 import extended
         extended(tmp)
+        from resilience74 import verify as verify_recovery
+        verify_recovery(tmp)
     registry.removeProvider(provider)
     print("4C.4 passed: five metrics, rates, NULL, zeros, thresholds, spatial assignment and protections")
 

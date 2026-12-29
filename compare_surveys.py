@@ -1,13 +1,13 @@
 """Compare two metre-based survey CSVs by point number."""
 import argparse
-from pathlib import Path
+from survey_tools.publication import new_text
 
 from survey_tools.repeat_survey import compare_points, write_report
 
 
 def compare_surveys(reference, observed, report, horizontal, vertical):
     rows = list(compare_points(reference, observed, horizontal, vertical))
-    with Path(report).open("x", encoding="utf-8", newline="") as output:
+    with new_text(report) as output:
         write_report(output, rows)
 
 

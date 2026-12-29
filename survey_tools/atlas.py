@@ -28,6 +28,7 @@ from qgis.core import (
     QgsProcessingParameterEnum,
 )
 from qgis.PyQt.QtCore import QPointF, QRectF, Qt
+from .resilience import monitored
 from qgis.PyQt.QtGui import QColor, QPen, QPainterPath, QPolygonF
 
 from .excel import workbook
@@ -474,6 +475,7 @@ class AtlasAlgorithm(QgsProcessingAlgorithm):
             )
         )
 
+    @monitored
     def processAlgorithm(self, parameters, context, feedback):
         def string(key):
             return self.parameterAsString(parameters, key, context)

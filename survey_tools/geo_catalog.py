@@ -197,19 +197,45 @@ PROVIDERS = {
 }
 
 
-def catalog(cache, check, progress):
-    with cache.fetch(GB, "json", check, progress) as (p, receipt):
-        rows = json.loads(p.read_text(encoding="utf-8-sig"))
-    if not isinstance(rows, list) or not all(
-        isinstance(r, dict)
-        and all(
-            r.get(k)
-            for k in ("boundaryISO", "boundaryType", "gjDownloadURL", "boundaryID")
-        )
-        for r in rows
-    ):
+def boundary_rows(path):
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    wrapped = isinstance(data,dict) and set(data)=={"data"}
+    rows = data["data"] if wrapped else data
+    if not isinstance(rows,list) or not rows:
         raise GeoError("Invalid boundary catalog")
-    return rows, receipt
+    required = ("boundaryISO","boundaryType","gjDownloadURL","boundaryID","boundaryName")
+    normalized = wrapped
+    fields = {key.casefold():key for key in required+(
+        "boundarySource","boundaryLicense","boundaryYearRepresented","boundaryCanonical",
+        "sourceDataUpdateDate","licenseSource","admUnitCount")}
+    for row in rows:
+        if not isinstance(row,dict):
+            raise GeoError("Invalid boundary row")
+        for key in tuple(row):
+            canonical = fields.get(key.replace("_","").casefold())
+            if canonical and canonical!=key:
+                if canonical in row:
+                    raise GeoError("Ambiguous boundary columns")
+                row[canonical] = row.pop(key)
+                normalized = True
+        if not all(isinstance(row.get(k),str) and row[k].strip() for k in required):
+            raise GeoError("Incomplete boundary row")
+    return rows,normalized
+
+
+def catalog(cache, check, progress):
+    from .resilience import record
+    parsed = []
+
+    def validate(path):
+        parsed.append(boundary_rows(path))
+
+    with cache.fetch(GB,"json",check,progress,validate=validate) as (path,receipt):
+        rows,normalized = parsed[-1] if parsed else boundary_rows(path)
+        if normalized:
+            receipt = dict(receipt,normalized_columns=True)
+            record("geoboundaries","recovered_catalog_columns")
+    return rows,receipt
 
 
 def folded(s):

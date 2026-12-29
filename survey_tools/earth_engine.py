@@ -3,6 +3,7 @@ import json
 import math
 from pathlib import Path
 
+from .resilience import monitored
 from qgis.core import (QgsProcessingAlgorithm, QgsProcessingException,
                        QgsProcessingOutputFile, QgsProcessingParameterEnum,
                        QgsProcessingParameterFile, QgsProcessingParameterFolderDestination)
@@ -83,6 +84,7 @@ class EarthEngineTask(QgsProcessingAlgorithm):
         self.addOutput(QgsProcessingOutputFile("SCRIPT", "JavaScript"))
         self.addOutput(QgsProcessingOutputFile("JSON", "JSON"))
 
+    @monitored
     def processAlgorithm(self, parameters, context, feedback):
         dest = Path(self.parameterAsString(parameters, "OUTPUT", context))
         try:

@@ -2,6 +2,7 @@
 import csv
 import json
 from pathlib import Path
+from .resilience import monitored
 from qgis.core import (QgsProcessingAlgorithm, QgsProcessingException, QgsProcessingOutputFile,
                        QgsProcessingParameterFile, QgsProcessingParameterFolderDestination)
 from .geo_store import filehash
@@ -38,6 +39,7 @@ class PopulationAccuracy(QgsProcessingAlgorithm):
         self.addParameter(QgsProcessingParameterFolderDestination("OUTPUT", label("New folder", "مجلد جديد")))
         self.addOutput(QgsProcessingOutputFile("JSON", "JSON"))
 
+    @monitored
     def processAlgorithm(self, parameters, context, feedback):
         path = Path(self.parameterAsFile(parameters,"TABLE",context))
         dest = Path(self.parameterAsString(parameters,"OUTPUT",context))

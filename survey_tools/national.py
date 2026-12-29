@@ -6,6 +6,7 @@ import zipfile
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
+from .resilience import monitored
 from qgis.core import (QgsProcessingAlgorithm, QgsProcessingException, QgsProcessingOutputFile,
                        QgsProcessingParameterBoolean, QgsProcessingParameterEnum, QgsProcessingParameterFile,
                        QgsProcessingParameterFolderDestination)
@@ -156,6 +157,7 @@ class National(QgsProcessingAlgorithm):
         for key in ("RAW","CSV","JSON","GPKG"):
             self.addOutput(QgsProcessingOutputFile(key,key))
 
+    @monitored
     def processAlgorithm(self, parameters, context, feedback):
         scope = list(EDITIONS)[self.parameterAsEnum(parameters,"EDITION",context)]
         publisher,url,digest,name = EDITIONS[scope]

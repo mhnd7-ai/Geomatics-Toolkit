@@ -7,6 +7,7 @@ from .survey_records import OutOfOrder
 import json
 import os
 from .publication import publish
+from .resilience import record as recovery_event, classify
 from .geo_store import GeoError
 import re
 import sys
@@ -553,6 +554,7 @@ def execute(
                 result.status = "cancelled"
                 stopped = True
                 continue
+            recovery_event("workflow_step",classify(exc))
             # Host and parser exceptions may contain paths, IDs or coordinates.
             result.status = "failed"
             if isinstance(exc, UnsafeData) or steps[0][0] in (

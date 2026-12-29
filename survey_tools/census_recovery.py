@@ -1,5 +1,5 @@
 """Recover verified fixed editions only. Never cache a failed transfer."""
-import os
+from .resilience import replace, record as recovery_event
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -23,14 +23,15 @@ def verified(url,path,digest,check,limit,root=None):
             if filehash(path,check)!=digest:
                 path.unlink()
                 raise GeoError("Provider and cached copies failed verification") from failure
+            recovery_event("census","recovered_verified_cache")
             return dict(mode="verified-cache",reason=str(failure))
-        candidate.replace(path)
+        replace(candidate,path,check)
     try:
         root.mkdir(parents=True,exist_ok=True)
         with TemporaryDirectory(dir=root) as work:
             tmp = Path(work)/"verified"
             copy(path,tmp,check,limit)
-            os.replace(tmp,cached)
+            replace(tmp,cached)
     except OSError:
         return dict(mode="live",cache_write=False)
     return dict(mode="live",cache_write=True)

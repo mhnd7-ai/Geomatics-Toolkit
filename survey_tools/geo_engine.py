@@ -240,7 +240,20 @@ def osm(cache, folder, o, meta, context, check, progress):
     if "bbox" in o:
         cat.bounds(o["bbox"])
     if o.get("provider", "osm") == "osm":
-        with cache.fetch(cat.INDEX, "json", check, progress) as (path, receipt):
+        def validate_index(path):
+            index = json.loads(path.read_bytes())
+            rows = index.get("features") if isinstance(index,dict) else None
+            if not isinstance(rows,list) or not rows or not all(
+                    isinstance(row,dict) and isinstance(row.get("properties"),dict)
+                    and isinstance(row["properties"].get("id"),str) for row in rows):
+                raise GeoError("Invalid Geofabrik index")
+            for row in rows:
+                props = row["properties"]
+                if props["id"]==o.get("region") and (
+                        not isinstance(props.get("urls"),dict) or not isinstance(props["urls"].get("pbf"),str)):
+                    raise GeoError("Missing regional download URL")
+
+        with cache.fetch(cat.INDEX,"json",check,progress,validate=validate_index) as (path, receipt):
             rows = json.loads(path.read_bytes())["features"]
             urls = [
                 r["properties"]["urls"]["pbf"]
@@ -449,7 +462,11 @@ def run(
                     rows, o.get("query", ""), o.get("iso", "")
                 )
         elif action == "cache":
-            meta.update(entries=cache.manage(check, o.get("clear")))
+            from .resilience import summary
+            entries = cache.manage(check,o.get("clear"))
+            meta.update(entries=entries,session_health=summary(),cache_health=dict(
+                total=len(entries),corrupt=sum(bool(r.get("corrupt")) for r in entries),
+                stale=sum(bool(r.get("stale")) for r in entries)))
         elif action in ("boundary", "places", "hydro"):
             boundary(
                 cache, folder, dict(o, provider=key), meta, context, check, progress
