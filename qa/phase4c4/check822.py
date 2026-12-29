@@ -34,7 +34,7 @@ def exercise(root):
         rows = [site("sample","Test","hospital",(a+c)/2,(b+d)/2,"fixture")]
         roster = folder/"roster.csv"
         roster.write_text(f"iso,area,official_id,uid\n{iso},{iso},1,sample\n{iso},{iso},2,\n")
-        with patch("survey_tools.facility_atlas.discover",return_value=(rows,dict(failures=[],country=iso,references={}))):
+        with patch("survey_tools.facility_atlas.discover",return_value=(rows,dict(failures=[],country=iso,references={},receipts={}))):
             out = processing.run("surveytools:health_access_atlas",dict(ISO=iso,AREAS=str(area),NAME="name",
                 GLOBAL_CHECK=True,ROSTER=str(roster),COVER_CHECK=True,TILE_LIMIT=6,REFERENCE=str(ref),BUILT=path,OFFLINE=True,OUTPUT=str(folder/"out")))
         audit = json.loads(Path(out["JSON"]).read_text())

@@ -311,8 +311,8 @@ class FacilityAtlas(QgsProcessingAlgorithm):
                 medicare(cache,audit,check)
             if iso == "EGY" and flag("GLOBAL_CHECK"):
                 egypt(cache,audit,check)
-                if "capmas_hospitals" not in audit["national"]:
-                    feedback.pushWarning(label("CAPMAS totals unavailable","إجمالي مستشفيات الجهاز غير متاح"))
+                if audit["national"]["capmas_hospitals"].get("origin")=="bundled_snapshot":
+                    feedback.pushWarning(label("Archived CAPMAS 2024 totals","تم استخدام نسخة أرشيفية من بيانات الجهاز لعام 2024"))
             if audit["national"].get("failures"):
                 feedback.pushWarning(label("Partial national coverage","تغطية المؤشرات القومية جزئية"))
             reference = self.parameterAsFile(parameters,"REFERENCE",context)

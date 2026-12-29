@@ -71,4 +71,9 @@ def world_coverage(tmp):
     report = json.loads(Path(output["JSON"]).read_text())
     assert len(report["countries"]) == 195
     assert all(row["available_of_6"] <= 6 for row in report["countries"])
+    cap = report["national"]["capmas_hospitals"]
+    if cap["year"] == 2024:
+        assert cap["value"] == 1830 and len(cap["governorates"]) == 27
+        assert cap["governorates"]["Alexandria"]["total"] == 137
+    print("F8.2.4 Egypt",cap["year"],cap.get("origin","parsed_pdf"),flush=True)
     print("F8.2.4 live",report["coverage"],"HDX",sum("osm_extract" in r for r in report["countries"]),flush=True)

@@ -75,6 +75,7 @@ def collect(cache, check, reports=False):
     egypt(cache,audit,check)
     totals = audit["national"].get("capmas_hospitals")
     if totals:
+        results["EGY"]["capmas_origin"] = totals.get("origin","parsed_pdf")
         put("hospitals","CAPMAS hospitals",{("EGY",totals["year"]):totals["value"]})
     medicare(cache,audit,check)
     index = load("HDX","https://data.humdata.org/api/3/action/package_search?q=title%3A%22Health%20Facilities%22&rows=1000",
@@ -101,9 +102,9 @@ def write_report(stage, report):
     if regions.get("governorates"):
         with (stage/"egypt_hospitals.csv").open("w",encoding="utf-8-sig",newline="") as stream:
             writer = csv.writer(stream)
-            writer.writerow(["governorate","year","government","private","total","CAPMAS_PDF"])
+            writer.writerow(["governorate","year","government","private","total","origin","CAPMAS_PDF"])
             for name, counts in regions["governorates"].items():
-                writer.writerow([name,regions["year"],counts["government"],counts["private"],counts["total"],
+                writer.writerow([name,regions["year"],counts["government"],counts["private"],counts["total"],regions.get("origin","parsed_pdf"),
                                  report["receipts"]["CAPMAS hospitals"]["url"]])
     cms = report["national"].get("medicare")
     if cms:

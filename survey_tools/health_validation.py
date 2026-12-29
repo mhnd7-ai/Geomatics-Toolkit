@@ -53,6 +53,18 @@ def sectors(text, year):
 
 
 def egypt(cache, audit, check):
+    from copy import deepcopy
+    from .capmas_health_2024 import OBSERVATIONS, SOURCE
+    _latest_egypt(cache,audit,check)
+    if "capmas_hospitals" in audit["national"]:
+        return
+    archived = deepcopy(OBSERVATIONS)
+    archived["origin"] = "bundled_snapshot"
+    audit["national"]["capmas_hospitals"] = archived
+    audit["receipts"]["CAPMAS hospitals"] = dict(SOURCE)
+
+
+def _latest_egypt(cache, audit, check):
     ref = audit["references"].get("CAPMAS")
     if not ref or ref["year"] > date.today().year:
         return

@@ -43,7 +43,7 @@ portals, not evidence of a download or a licence. Inspect the actual receipts.
 Enable GLOBAL_CHECK on the health access atlas to look up Egypt's latest
 CAPMAS health bulletin (Poppler pdftotext on PATH, matching ten-year sector
 tables within the first 40 pages) or the US CMS Hospital General Information
-release (Medicare IDs by state only). Failed validation leaves the total
+release (Medicare IDs by state only). Failed CMS validation leaves the total
 absent. Consult access.json for the release, page numbers and failures.
 The existing office directory remains reference-only outside implemented adapters.
 
@@ -96,3 +96,8 @@ respective sources validate. See [country snapshot](coverage195/countries.csv),
 [Egypt](coverage195/egypt_hospitals.csv) and [US Medicare](coverage195/medicare.csv).
 Snapshots are QA observations, not bundled plugin inputs. Check source URLs in
 [sources](coverage195/sources.json) and the observation years before reuse.
+
+If the CAPMAS catalogue, download or PDF parser is unavailable, the plugin
+uses archived 2024 observations (including all 27 governorates). The receipt
+retains the original PDF digest and retrieval date. Check capmas_origin for
+parsed_pdf versus bundled_snapshot. Archived values do not verify a new release.

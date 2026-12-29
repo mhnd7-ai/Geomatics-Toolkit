@@ -35,3 +35,15 @@ class World(unittest.TestCase):
     def test_incomplete_region(self):
         with self.assertRaises(ValueError):
             governorates("\f"*100,{"year":2024})
+
+    def test_archived_egypt(self):
+        from survey_tools.health_validation import egypt
+        audit = dict(references={},national={},receipts={})
+        egypt(None,audit,lambda:None)
+        totals = audit["national"]["capmas_hospitals"]
+        self.assertEqual(totals["origin"],"bundled_snapshot")
+        self.assertEqual(len(totals["governorates"]),27)
+        for key in ("government","private"):
+            self.assertEqual(sum(v[key] for v in totals["governorates"].values()),totals["sectors"][key]["hospitals"])
+        self.assertEqual(totals["value"],1830)
+        self.assertTrue(audit["receipts"]["CAPMAS hospitals"]["alternative"])
