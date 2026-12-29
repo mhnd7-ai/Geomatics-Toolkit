@@ -18,3 +18,5 @@
 - F9 · Planned discovery, normalization and quality checks.
 - F10 · Planned atlas integration with maps, charts, reports and references alongside 4D–4E.
 - F11 · Planned optional natural language requests inside QGIS alongside 4F.
+
+See [F7.5 census source monitoring and recovery](monitor.md).

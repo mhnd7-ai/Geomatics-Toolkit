@@ -189,7 +189,8 @@ def transfer(
                 if total < 0 or total > limit:
                     raise GeoError("Download limit exceeded")
                 mime = h.get("Content-Type", "").split(";")[0].strip().lower()
-                calendar = mime=="text/html" and url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/"
+                from .publisher_routes import PAGES
+                calendar = mime=="text/html" and (url in PAGES or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
                 pdf = mime=="application/pdf" and host in {"www.capmas.gov.eg","sis.gov.eg","www.sis.gov.eg"}
                 if not calendar and not pdf and mime not in {
                     "application/json",

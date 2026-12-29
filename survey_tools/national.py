@@ -12,7 +12,7 @@ from qgis.core import (QgsProcessingAlgorithm, QgsProcessingException, QgsProces
                        QgsProcessingParameterFolderDestination)
 
 from .census_table import US_URL, US_TABLE, CAPMAS, CAPMAS_URL
-from .geo_store import MB, filehash, transfer
+from .geo_store import MB, filehash
 from .pages import collection
 from .service_workflow import check_cancelled, label
 from .source_algorithm import ITER, INEGI
@@ -107,14 +107,17 @@ def egypt_publication(stage,check):
     with TemporaryDirectory(dir=stage) as folder:
         paper = Path(folder)/"egypt-in-numbers2018.pdf"
         try:
-            transfer(url,paper,check,lambda *_:check(),limit=16*MB,connect=12,read=45,retries=1)
+            retrieval = verified(url,paper,"aecf49bb0dfc603fabe347bfbad160c093380978fa985bf432ed57f958e0c90f",check,16*MB)
             digest = filehash(paper,check)
             if digest!="aecf49bb0dfc603fabe347bfbad160c093380978fa985bf432ed57f958e0c90f":
                 raise ValueError("Publication digest differs")
+        except InterruptedError:
+            raise
         except (ValueError,OSError) as exc:
             return dict(url=url,status="unavailable",errors=[str(exc)])
         paper.rename(stage/paper.name)
-        return dict(url=url,sha256=digest,file=paper.name,status="downloaded")
+        return dict(url=url,sha256=digest,file=paper.name,retrieval=retrieval,
+                    status="cached" if retrieval["mode"]=="verified-cache" else "downloaded")
 
 
 class National(QgsProcessingAlgorithm):

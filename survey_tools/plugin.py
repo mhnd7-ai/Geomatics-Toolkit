@@ -44,6 +44,8 @@ class SurveyTools:
                 registry.addProvider(self.provider)
 
     def initGui(self):
+        from .health_panel import HealthPanel
+        self.health = HealthPanel(self.iface.mainWindow())
         self.initProcessing()
         self.action = QAction(self.menu, self.iface.mainWindow())
         self.action.triggered.connect(self.open)
@@ -90,6 +92,9 @@ class SurveyTools:
         self.editor.raise_()
 
     def unload(self):
+        if hasattr(self,"health"):
+            self.health.unload()
+            del self.health
         if hasattr(self, "studio"):
             self.studio.unload()
             del self.studio

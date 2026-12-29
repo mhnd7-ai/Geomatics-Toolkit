@@ -151,6 +151,9 @@ class Home(QDialog):
         self.world = QPushButton()
         self.world.clicked.connect(lambda: plugin.global_atlas())
         top.addWidget(self.world)
+        self.health = QPushButton()
+        self.health.clicked.connect(self.show_health)
+        top.addWidget(self.health)
         top.addWidget(self.lang)
         split = QSplitter()
         self.nav = QListWidget()
@@ -196,10 +199,17 @@ class Home(QDialog):
     def t(self, en, ar):
         return en if self.lang.currentIndex() else ar
 
+    def show_health(self):
+        panel = self.plugin.health
+        panel.refresh()
+        panel.show()
+        panel.raise_()
+
     def translate(self):
         self.setLayoutDirection(self.t(Qt.LeftToRight, Qt.RightToLeft))
         self.tools.language.setCurrentIndex(self.lang.currentIndex())
         self.world.setText(self.t("Global Atlas Generator", "مولد الأطلس العالمي"))
+        self.health.setText(self.t("Source health", "حالة المصادر"))
         self.nav.clear()
         self.nav.addItems([self.t(*g) for g in GROUPS])
         self.query.setPlaceholderText(
