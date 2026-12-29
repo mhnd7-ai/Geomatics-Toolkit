@@ -16,7 +16,7 @@ evidence.mkdir(parents=True, exist_ok=True)
 shard = int(os.environ["SHARD"])
 version = Qgis.QGIS_VERSION_INT
 assert version == int(os.environ["QGIS_VERSION"]) and 0 <= shard < 4
-probe = root / "qa/phase4b1/probe.py"
+probe = root / "qa/phase4c4/close77.py"
 
 
 def trial(i, plugin):
@@ -27,7 +27,8 @@ def trial(i, plugin):
         if plugin:
             with zipfile.ZipFile(root / "dist/survey_tools-1.10.1.zip") as package:
                 package.extractall(Path(tmp) / "profiles/default/python/plugins")
-        env = dict(os.environ, HOME=tmp, XDG_CONFIG_HOME=tmp+"/config", XDG_CACHE_HOME=tmp+"/cache",
+        env = dict(os.environ, ATLAS_PROBE=str(root / "qa/phase4b1/probe.py"),
+                   HOME=tmp, XDG_CONFIG_HOME=tmp+"/config", XDG_CACHE_HOME=tmp+"/cache",
                    XDG_DATA_HOME=tmp+"/data", OPENBLAS_NUM_THREADS="1", QT_QPA_PLATFORM="xcb",
                    VERSION="1.10.1" if plugin else "none", PYTHONFAULTHANDLER="1",
                    MODE={"normal":"0", "stress":"5", "concurrent":"2"}[mode])
@@ -45,8 +46,12 @@ def trial(i, plugin):
     valid = end is not None and "Traceback (most recent call last)" not in data
     if plugin and mode != "normal":
         valid = valid and "drawing " in data
+    prompts = data.count("EXIT77_PROMPT")
+    if prompts:
+        print("PROMPT77", name, [s[:250] for s in data.splitlines() if "EXIT77_PROMPT" in s], flush=True)
+        valid = valid and data.count("EXIT77_RETRY idle") == prompts
     print("EXIT77", name, code, "tasks", end[1] if end else "?", "seconds", round(elapsed,3),
-          "complete", int(valid), flush=True)
+          "complete", int(valid), "prompts", prompts, flush=True)
     return code == 0 and valid
 
 
