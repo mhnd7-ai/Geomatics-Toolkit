@@ -49,10 +49,11 @@ def run(tmp,iso,offline=False):
 def administrative(tmp, iso, folder, expected):
     field = json.loads((folder/"source.json").read_text())["boundaries"]["key"]
     result = processing.run("surveytools:health_access_atlas",dict(
-        ISO=iso, AREAS=str(folder/"data.gpkg"), NAME=field, OSM=True, OFFLINE=True,
+        ISO=iso, AREAS=str(folder/"data.gpkg"), NAME=field, OSM=True, OFFLINE=True, GLOBAL_CHECK=True,
         ARABIC=iso=="EGY", OUTPUT=str(tmp/(iso+"-admin"))))
     report = json.loads(Path(result["JSON"]).read_text())
     assert len(report["areas"]) == expected and report["sites"] > 0
+    assert report["national"]["iso"] == iso and report["national"]["national_only"]
     assert Path(result["PDF"]).read_bytes().rstrip().endswith(b"%%EOF")
     print("F8.2.1 administrative",iso,expected,report["sites"],flush=True)
 

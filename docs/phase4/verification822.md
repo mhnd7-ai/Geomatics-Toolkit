@@ -10,7 +10,7 @@ Read access.json beside the PDF. National totals are never divided among distric
   Uses the latest observation through the current year within each configured series.
   New dataset editions require review. World Bank preferred, WPP fallback.
   Shared upstream data means agreement does not prove accuracy.
-  Availability measures responding series out of five, never facility completeness.
+  Availability measures responding series out of five (six for EU countries), never facility completeness.
   OFFLINE replays validated cache entries. Missing indicators stay absent.
   The UN statistics office directory is a reference snapshot with selected
   updated links. Some domains are historical. Never automatically follow them.
@@ -33,3 +33,7 @@ Read access.json beside the PDF. National totals are never divided among distric
 Offline packaged test: qa/phase4c4/host.py invokes check822.py. It substitutes
 synthetic sites in six geographic windows and checks CSV and raster handling.
 The world matrix additionally runs the existing administrative atlas replay.
+
+EU countries also request Eurostat demo_pjan (January 1, last five periods).
+Keep this separate from mid-year estimates. reference_only lists discovery
+portals, not evidence of a download or a licence. Inspect the actual receipts.

@@ -1,15 +1,33 @@
 """Optional national context for a health atlas. No allocation to local areas."""
 import csv
 import gzip
+import zlib
 import json
 from datetime import date
 from decimal import Decimal, InvalidOperation
 
 from .health_data import ISO, number, retrieve, series, WHO
-from .stat_offices import OFFICES
+from .stat_offices import OFFICES, PORTALS
 
 WPP = ("https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/"
        "CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz")
+
+
+EU = dict(zip("AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE".split(),
+              "AT BE BG HR CY CZ DK EE FI FR DE EL HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split()))
+
+
+def january(path, geo):
+    data = json.loads(path.read_bytes())
+    dims = data["dimension"]
+    filters = dict(freq="A", unit="NR", age="TOTAL", sex="T", geo=geo)
+    times = dims["time"]["category"]["index"]
+    if (data["source"] != "ESTAT" or data["id"] != [*filters, "time"] or
+            data["size"] != [1]*5+[len(times)] or sorted(times.values()) != list(range(len(times))) or
+            any(dims[k]["category"]["index"] != {v:0} for k,v in filters.items())):
+        raise ValueError("Unexpected January population slice")
+    return {int(y): number(data["value"][str(i)], True)
+            for y,i in times.items() if str(i) in data["value"]}
 
 
 def wpp(path, iso, check):
@@ -27,7 +45,7 @@ def wpp(path, iso, check):
                     if count != count.to_integral_value() or year in result:
                         raise ValueError("Invalid population")
                     result[year] = number(int(count), True)
-    except (OSError, EOFError, InvalidOperation) as exc:
+    except (OSError, zlib.error, EOFError, InvalidOperation) as exc:
         raise ValueError("Invalid compressed population table") from exc
     return result
 
@@ -97,6 +115,10 @@ def verify(cache, iso, check, through=None):
          "hospitals", lambda p: hospitals(p, iso))
     load("UIS", "primary gross enrolment %", "https://api.uis.unesco.org/api/public/data/"
          f"indicators?indicator=GER.1&geoUnit={iso}&start=2020", "json", lambda p: education(p, iso))
+    if iso in EU:
+        load("Eurostat", "people on 1 January", "https://ec.europa.eu/eurostat/api/dissemination/"
+             f"statistics/1.0/data/demo_pjan?lang=en&age=TOTAL&sex=T&geo={EU[iso]}&lastTimePeriod=5",
+             "json", lambda p: january(p, EU[iso]))
     if "UN_WPP2024" in latest:
         latest["UN_WPP2024"]["projection"] = latest["UN_WPP2024"]["year"] >= 2024
     common = history.get("WorldBank", {}).keys() & history.get("UN_WPP2024", {}).keys()
@@ -109,7 +131,8 @@ def verify(cache, iso, check, through=None):
                           difference_pct_of_wpp=100*abs(a-b)/b if b else None)
     return dict(iso=iso, through=through, national_only=True, latest=latest, failures=failures,
                 population_source=next((k for k in ("WorldBank","UN_WPP2024") if k in latest), None),
-                population_comparison=comparison, provider_availability_pct=len(latest)*20)
+                population_comparison=comparison, provider_availability_pct=100*len(latest)/(5+int(iso in EU)),
+                reference_only={k:["https://"+v for v in values] for k,values in PORTALS.items()})
 
 
 def tables(path, check):
