@@ -104,7 +104,8 @@ def _update(folder,requested,check):
             stage.mkdir()
             scope,discovery = discover(requested,EDITIONS,stage,check)
             state["signal"] = discovery.get("observed",discovery["latest"])
-            if discovery.get("latest") is None:
+            unconfirmed = discovery.get("latest") is None
+            if unconfirmed and (valid or scope!=requested or scope[0]=="IRL"):
                 raise ValueError("Unconfirmed census date")
             if state.get("year",0)>scope[2]:
                 raise ValueError("Refusing an older year")
@@ -131,6 +132,10 @@ def _update(folder,requested,check):
                 writer.writerow(["code","year","official","worldpop","ghsl","gpw"])
                 for code,n in sorted(values.items()):
                     writer.writerow([code,scope[2],n,"","",""])
+            if unconfirmed:
+                discovery["retrieval"] = mode
+                mode = "fixed-only"
+                state["fault"] = "unconfirmed year"
             atomic(stage/"source.json",dict(scope=scope,url=url,mode=mode,discovery=discovery,
                                              sha256=filehash(raw,check)))
             year,n = validate(stage,requested,check)

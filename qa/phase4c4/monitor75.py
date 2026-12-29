@@ -46,4 +46,8 @@ def verify(tmp):
         assert restored["active"]==first["active"]
         assert validate(folder/restored["active"],scope,lambda:None)==(2022,27)
         assert update(tmp/"empty",scope,lambda:None)["status"]=="failed"
+    with patch("survey_tools.source_monitor.discover",return_value=(scope,dict(latest=None,observed=2025))):
+        with patch.object(recovery,"transfer",side_effect=NetworkError("offline")):
+            fixed = update(tmp/"fixed",scope,lambda:None)
+            assert fixed["status"]=="fixed-only" and fixed["year"]==2022 and fixed["signal"]==2025
     print("F7.5 scheduled IBGE alternate 27 areas, corruption + schema rollback OK",flush=True)
