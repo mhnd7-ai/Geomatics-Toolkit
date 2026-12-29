@@ -29,7 +29,7 @@ def regions(layer, key, check):
     return codes
 
 
-def prepare(source, catalog, partial, check, verify_hash):
+def census_layer(source, check, verify_hash):
     report, source_hash = read(source)
     scope = report["scope"]
     boundary = report["boundaries"]
@@ -47,6 +47,12 @@ def prepare(source, catalog, partial, check, verify_hash):
     codes = regions(base, key, check)
     if len(codes) != boundary["matched"] or len(codes) != report["regions"]:
         raise ValueError("Incomplete census package")
+    return report, source_hash, base, key, codes
+
+
+def prepare(source, catalog, partial, check, verify_hash):
+    report, source_hash, base, key, codes = census_layer(source, check, verify_hash)
+    scope = report["scope"]
     data, digest = read(catalog)
     columns, details = select(data, scope, codes, partial, check)
     return report, source_hash, base, key, codes, digest, columns, details
@@ -61,6 +67,13 @@ def combine(source, catalog, dest, partial, context, feedback):
     for name, info in details.items():
         if info["missing"] or info["selected"] or info["declared_kind"] != "official":
             feedback.pushWarning(f"{name}: {info['declared_kind']} #{info['selected'] + 1}, {info['matched']}/{len(codes)}")
+    audit = dict(census=report, source_sha256=source_hash, catalogue_sha256=digest,
+                 indicators=details, classifications="user declared")
+    write_indicators(base, key, codes, columns, audit, dest, context, check)
+
+
+def write_indicators(base, key, codes, columns, audit, dest, context, check):
+    details = audit["indicators"]
     result = base.materialize(QgsFeatureRequest())
     with edit(result):
         indices = {}
@@ -91,8 +104,7 @@ def combine(source, catalog, dest, partial, context, feedback):
                 if (None if QgsVariantUtils.isNull(v) else v) != values.get(str(row[key])):
                     raise ValueError("Indicator verification failed")
         del saved
-        audit = dict(census=report, source_sha256=source_hash, catalogue_sha256=digest,
-                     indicators=details, classifications="user declared", output_sha256=meta["sha256"])
+        audit["output_sha256"] = meta["sha256"]
         (stage / "indicators.json").write_text(json.dumps(audit, ensure_ascii=False, indent=2, allow_nan=False),
                                                 encoding="utf-8")
 

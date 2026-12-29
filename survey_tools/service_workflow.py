@@ -152,6 +152,9 @@ class SurveyProvider(QgsProcessingProvider):
         self.addAlgorithm(National())
         from .indicator_algorithm import Indicators
         self.addAlgorithm(Indicators())
+        from .health_algorithm import HealthMap, HealthTables
+        self.addAlgorithm(HealthTables())
+        self.addAlgorithm(HealthMap())
         from .earth_engine import EarthEngineTask
         self.addAlgorithm(EarthEngineTask())
         from .earth_engine_cloud import EarthEngineCloud

@@ -229,6 +229,9 @@ def verify(tmp):
         verify_recovery(tmp)
         from monitor75 import verify as verify_monitor
         verify_monitor(tmp)
+        from health82 import tables, recovery
+        tables(tmp)
+        recovery()
     registry.removeProvider(provider)
     print("4C.4 passed: five metrics, rates, NULL, zeros, thresholds, spatial assignment and protections")
 

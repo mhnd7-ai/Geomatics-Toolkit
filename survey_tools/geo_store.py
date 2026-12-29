@@ -26,7 +26,7 @@ from urllib.error import HTTPError, URLError
 
 
 HOSTS = set(
-    "www.scotlandscensus.gov.uk www.nisra.gov.uk services-eu1.arcgis.com unstats.un.org www.capmas.gov.eg:8080 api.census.gov services1.arcgis.com services5.arcgis.com ws.cso.ie servicodados.ibge.gov.br sis.gov.eg www.sis.gov.eg www.nomisweb.co.uk geoftp.ibge.gov.br www2.census.gov www.inegi.org.mx apisidra.ibge.gov.br gis.earthdata.nasa.gov data.source.coop data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de hub.worldpop.org data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
+    "ghoapi.azureedge.net api.worldbank.org storage.data.gov.my api.data.gov.my storage.dosm.gov.my www.scotlandscensus.gov.uk www.nisra.gov.uk services-eu1.arcgis.com unstats.un.org www.capmas.gov.eg:8080 api.census.gov services1.arcgis.com services5.arcgis.com ws.cso.ie servicodados.ibge.gov.br sis.gov.eg www.sis.gov.eg www.nomisweb.co.uk geoftp.ibge.gov.br www2.census.gov www.inegi.org.mx apisidra.ibge.gov.br gis.earthdata.nasa.gov data.source.coop data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de hub.worldpop.org data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
 )
 AGENT = "Geomatics-Toolkit/1.10.1 (+https://github.com/mhnd7-ai/Geomatics-Toolkit)"
 MB = 1024**2
@@ -317,6 +317,9 @@ def validate_file(path, kind):
     if kind == "zip":
         if not zipfile.is_zipfile(path):
             raise GeoError("Invalid archive")
+    elif kind == "health_csv":
+        if not head.startswith((b"date,state,district,type,beds", b"state,date,sex,age,ethnicity,population")):
+            raise GeoError("Unexpected health dataset columns")
     elif kind == "json":
         with path.open(encoding="utf-8-sig") as stream:
             obj = json.load(stream)

@@ -43,4 +43,6 @@ def verify(tmp, result):
     for i,code in enumerate(codes):
         assert rows[code]["f6_people"]==people[code] and rows[code]["f8_clinics"]==i
         assert (rows[code]["f8_schools"]==3 if i else QgsVariantUtils.isNull(rows[code]["f8_schools"]))
+    from health82 import regional
+    regional(tmp,result,scope,people,key,items[0])
     print("F8.1",tag,len(codes),"real census + synthetic health and education OK",flush=True)
