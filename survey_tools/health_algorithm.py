@@ -172,3 +172,35 @@ class HealthMap(HealthTables):
         except (OSError,ValueError,TypeError,KeyError,RecursionError) as exc:
             raise QgsProcessingException(str(exc)) from exc
         return dict(OUTPUT=str(dest),GPKG=str(dest/"data.gpkg"),JSON=str(dest/"indicators.json"))
+
+
+class WorldCoverage(HealthTables):
+    def name(self):
+        return "country_coverage"
+
+    def displayName(self):
+        return label("Audit indicators for 195 countries", "تغطية المؤشرات في 195 دولة")
+
+    def shortHelpString(self):
+        return label("Latest available year per indicator. Missing is not zero. See coverage.json for receipts.",
+                     "أحدث سنة متاحة لكل مؤشر. القيم المفقودة ليست صفراً. راجع تقرير المصادر.")
+
+    def initAlgorithm(self, config=None):
+        self.addParameter(QgsProcessingParameterBoolean("REPORTS",label("Read up to 195 HOT summaries","قراءة تقارير الخرائط حتى 195 دولة"),False))
+        self.common(("CSV","JSON"))
+
+    @monitored
+    def processAlgorithm(self, parameters, context, feedback):
+        from .coverage_world import collect, write_report
+        def check():
+            check_cancelled(feedback)
+        dest = Path(self.parameterAsString(parameters,"OUTPUT",context))
+        if dest.exists():
+            raise QgsProcessingException("Use a new output folder")
+        cache = Cache(offline=self.parameterAsBool(parameters,"OFFLINE",context),download_mb=50,retries=1)
+        report = collect(cache,check,self.parameterAsBool(parameters,"REPORTS",context))
+        if report["failures"]:
+            feedback.pushWarning(label("Some providers unavailable","بعض المصادر غير متاحة"))
+        with collection(dest,check) as stage:
+            write_report(stage,report)
+        return dict(OUTPUT=str(dest),CSV=str(dest/"countries.csv"),JSON=str(dest/"coverage.json"))

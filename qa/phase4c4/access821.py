@@ -59,7 +59,16 @@ def administrative(tmp, iso, folder, expected):
 
 
 def acceptance(tmp):
+    world_coverage(tmp)
     for iso in WINDOWS:
         run(tmp,iso)
     for iso,folder,n in [("EGY","expanded-EGY2017",27),("IRL","f73-IRL",26),("GBR","f73-GB-SCT",32)]:
         administrative(tmp,iso,tmp/folder,n)
+
+
+def world_coverage(tmp):
+    output = processing.run("surveytools:country_coverage",dict(OUTPUT=str(tmp/"world195")))
+    report = json.loads(Path(output["JSON"]).read_text())
+    assert len(report["countries"]) == 195
+    assert all(row["available_of_6"] <= 6 for row in report["countries"])
+    print("F8.2.4 live",report["coverage"],"HDX",sum("osm_extract" in r for r in report["countries"]),flush=True)

@@ -57,7 +57,13 @@ def egypt(cache, audit, check):
     if not ref or ref["year"] > date.today().year:
         return
     def parse(path):
-        return sectors(run_tool("pdftotext","-layout","-f","1","-l","40",str(path),"-"),ref["year"])
+        text = run_tool("pdftotext","-layout","-f","1","-l","100",str(path),"-")
+        totals = sectors(text,ref["year"])
+        try:
+            totals["governorates"] = governorates(text,totals)
+        except (ValueError,KeyError,IndexError):
+            totals["governorates"] = None
+        return totals
     totals, receipt = retrieve(cache,[(ref["publication"],"capmas_health",parse)],audit["failures"],check)
     if totals:
         audit["national"]["capmas_hospitals"] = totals
@@ -70,20 +76,26 @@ def scan(path, check):
         raise ValueError("Expected a local PDF up to 32 MiB")
     langs = run_tool("tesseract","--list-langs").splitlines()
     lang = "ara+eng" if "ara" in langs else "eng"
-    pages = []
+    pages, alternate = [], []
     with TemporaryDirectory() as tmp:
         run_tool("pdftoppm","-f","1","-l","5","-scale-to","2400","-png",str(path.resolve()),str(Path(tmp)/"scan"))
         for image in sorted(Path(tmp).glob("scan-*.png")):
             check()
             text = run_tool("tesseract",str(image),"stdout","-l",lang,"--psm","6")
+            check()
+            other = run_tool("tesseract",str(image),"stdout","-l",lang,"--psm","4",
+                             "-c","preserve_interword_spaces=1")
+            digits = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹","01234567890123456789")
+            alternate.append([line.translate(digits)[:300] for line in other.splitlines() if re.search(r"\d",line)][:100])
             pages.append([line[:300] for line in text.splitlines() if re.search(r"\d",line)][:100])
-    if not any(pages):
+    if not any(pages+alternate):
         raise ValueError("No numeric candidates in first five pages")
-    return dict(language=lang,review_required=True,first_five_pages=pages,sha256=filehash(path,check))
+    return dict(language=lang,review_required=True,first_five_pages=pages,column_pass=alternate,sha256=filehash(path,check))
 
 
 def coverage(path, country, areas, check):
     """User supplies the official roster and a reviewed crosswalk, one row per facility."""
+    breakdown = {k:dict(expected=0,matched=0,pct=None) for k in areas}
     expected, matched, assigned = set(), set(), set()
     with path.open(encoding="utf-8-sig",newline="") as stream:
         for row in csv.DictReader(stream):
@@ -93,20 +105,26 @@ def coverage(path, country, areas, check):
             if (row["iso"] != country or key not in areas or not official or
                     official in expected or (uid and (uid not in areas[key] or uid in assigned))):
                 raise ValueError("Wrong scope, unknown hospital or duplicate crosswalk entry")
+            entry = breakdown[key]
+            entry["expected"] += 1
+            entry["matched"] += int(bool(uid))
+            entry["pct"] = 100*entry["matched"]/entry["expected"]
             expected.add(official)
             if uid:
                 assigned.add(uid)
                 matched.add(official)
     if not expected:
         raise ValueError("Empty roster")
-    return dict(expected=len(expected),matched=len(matched),missing=len(expected-matched),
+    return dict(by_area=breakdown,expected=len(expected),matched=len(matched),missing=len(expected-matched),
                 pct=100*len(matched)/len(expected),sha256=filehash(path,check),
                 scope="User-supplied hospital roster only. Completeness of roster not established.")
 
 
-def satellite(cache, points, check):
+def satellite(cache, points, check, limit=3):
     """Sample a bounded number of ESA tiles. Class 50 means built up."""
     from osgeo import gdal
+    if not 1 <= limit <= 100:
+        raise ValueError("Invalid tile budget")
     grouped = {}
     for x,y in points:
         check()
@@ -114,7 +132,7 @@ def satellite(cache, points, check):
             grouped.setdefault((3*math.floor(x/3),3*math.floor(y/3)),[]).append((x,y))
     valid = built = 0
     receipts, failures = [], []
-    for x,y in sorted(grouped,key=lambda k:(-len(grouped[k]),k))[:3]:
+    for x,y in sorted(grouped,key=lambda k:(-len(grouped[k]),k))[:limit]:
         url,version = specialized("cover",dict(lon=x,lat=y))
         try:
             with cache.fetch(url,"tif",check,version=version) as (path,info):
@@ -128,7 +146,7 @@ def satellite(cache, points, check):
                         raise GeoError("Unexpected WorldCover grid")
                     for lon,lat in grouped[x,y]:
                         check()
-                        pixel = ds.ReadRaster(min(35999,int((lon-x)*12000)),35999-int((lat-y)*12000),1,1)
+                        pixel = ds.ReadRaster(min(35999,int((lon-x)*12000)),35999-min(35999,int((lat-y)*12000)),1,1)
                         if pixel and pixel[0] in (10,20,30,40,50,60,70,80,90,95,100):
                             valid += 1
                             built += int(pixel[0]==50)
@@ -138,7 +156,7 @@ def satellite(cache, points, check):
         except (GeoError, RuntimeError):
             failures.append(url)
     return dict(valid=valid,built=built,missing=len(points)-valid,receipts=receipts,failed=failures,
-                skipped_tiles=max(0,len(grouped)-3),credit="ESA WorldCover 2021 v200 CC BY 4.0, modified Copernicus Sentinel data",
+                skipped_tiles=max(0,len(grouped)-limit),credit="ESA WorldCover 2021 v200 CC BY 4.0, modified Copernicus Sentinel data",
                 scope="Land cover at interior points only, not facility classification")
 
 
@@ -208,3 +226,70 @@ def medicare(cache, audit, check):
         if counts:
             audit["receipts"]["CMS records"] = receipt
             audit["national"]["medicare"] = dict(**release,**counts)
+
+
+def governorates(text, totals):
+    """Match CAPMAS tables 2 and 32 by label rather than row order."""
+    labels = ("Cairo|Alexandria|Port Said|Suez|Ismailia|Damietta|Dakahlia|Sharkia|Kalyoubia|"
+              "Kafr El Sheikh|Gharbia|Menoufia|Behera|Giza|Beni Suef|Fayoum|Menia|Asyut|"
+              "Sohag|Qena|Aswan|Red Sea|El Wadi El Gidid|Matrouh|North Sinai|South Sinai|Luxor").split("|")
+    aliases = dict(zip(("Alsharqia","Kaliobeya","Algharbia","Monoufia","Albuhayra","Bani Sweif",
+                       "Assuit","Elwady El Geded","South of Sinaa","Luxour","Luxur"),
+                      ("Sharkia","Kalyoubia","Gharbia","Menoufia","Behera","Beni Suef","Asyut",
+                       "El Wadi El Gidid","South Sinai","Luxor","Luxor")))
+    rows = {name:{} for name in labels}
+    pages = text.translate({0xf030+k:str(k) for k in range(10)}).split("\f")
+    for i,sector in [(30,"government"),(96,"private"),(97,"private")]:
+        page = pages[i-1]
+        header = " ".join(page.lower().split())
+        if str(totals["year"]) not in header or sector+" sector" not in header or "hospital" not in header:
+            raise ValueError("Unexpected CAPMAS page")
+        for line in page.splitlines():
+            parts = re.findall("[A-Za-z]+|[0-9]+",line)
+            name = " ".join(s for s in parts if s.isalpha())
+            name = aliases.get(name,name)
+            if name in rows:
+                if sector in rows[name] or not parts[-1].isdigit():
+                    raise ValueError("Ambiguous governorate")
+                rows[name][sector] = int(parts[-1])
+    for sector in ("government","private"):
+        if sum(r[sector] for r in rows.values()) != totals["sectors"][sector]["hospitals"]:
+            raise ValueError("Governorates disagree with national series")
+    return {k:dict(**r,total=sum(r.values())) for k,r in rows.items()}
+
+
+def match_sites(rows, check):
+    """Conservative one-to-one suggestions for government and OSM records."""
+    from collections import defaultdict
+    import unicodedata
+
+    def key(r):
+        text = unicodedata.normalize("NFKC",r["name"]).casefold()
+        return r["category"],"".join(c for c in text if c.isalnum())
+
+    def distance(a,b):
+        lat1,lat2 = map(math.radians,(a["lat"],b["lat"]))
+        h = math.sin((lat1-lat2)/2)**2+math.cos(lat1)*math.cos(lat2)*math.sin(math.radians(a["lon"]-b["lon"])/2)**2
+        return 12742017.6*math.asin(min(1,math.sqrt(h)))
+
+    by_name, officials = defaultdict(list), {}
+    for r in rows:
+        if r["provider"].startswith("OSM"):
+            if key(r)[1]:
+                by_name[key(r)].append(r)
+        else:
+            officials[r["uid"]] = r
+    hits, reverse = {},defaultdict(list)
+    for uid,r in officials.items():
+        check()
+        hits[uid] = []
+        for candidate in by_name.get(key(r),()):
+            d = distance(r,candidate)
+            if d <= 100:
+                hits[uid].append((candidate["uid"],round(d,2)))
+                reverse[candidate["uid"]].append(uid)
+    pairs = {uid:v[0] for uid,v in hits.items() if len(v)==1 and len(reverse[v[0][0]])==1}
+    return dict(official_records=len(officials),suggested=pairs,
+                ambiguous=[k for k,v in hits.items() if v and k not in pairs],
+                unmatched=[k for k,v in hits.items() if not v] if by_name else None,
+                scope="Same category, normalized name and within 100 m. Review before use. Not national coverage.")

@@ -39,8 +39,10 @@ def wpp(path, iso, check):
                     check()
                 if i > 1000000:
                     raise ValueError("Oversized WPP extract")
-                if row["ISO3_code"] == iso and row["Variant"] == "Medium":
+                if (row["ISO3_code"] == iso if iso else row["ISO3_code"] in ISO) and row["Variant"] == "Medium":
                     year = int(row["Time"])
+                    if iso is None:
+                        year = (row["ISO3_code"], year)
                     count = Decimal(row["PopTotal"]) * 1000
                     if count != count.to_integral_value() or year in result:
                         raise ValueError("Invalid population")

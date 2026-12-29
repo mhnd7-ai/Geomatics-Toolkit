@@ -61,3 +61,38 @@ The existing office directory remains reference-only outside implemented adapter
   Offline mode never downloads tiles.
 - Provenance flags related labels and four known declared licence IDs.
   This cannot establish independence or permission to redistribute.
+
+## F8.2.4 — Global coverage
+
+Run surveytools:country_coverage for the 193 UN members plus Palestine and
+Holy See. countries.csv uses ISO3, one year and source per metric. coverage.json
+includes receipts, provider failures and available subnational tables.
+Count the six indicators separately: population (World Bank or WPP 2023),
+WHO hospital beds per 10,000, doctors and nursing/midwifery personnel counts,
+UIS gross primary enrolment percent and national hospital counts from OECD or
+CAPMAS. Years and national definitions vary. Availability is not accuracy.
+Blank cells are unknown. CMS only covers Medicare and is listed separately.
+A directory entry does not establish that its government site is operational.
+
+HDX publishes HOT health extracts. Enable REPORTS for up to 195 extra requests.
+© OpenStreetMap contributors, ODbL https://www.openstreetmap.org/copyright
+The feature count includes many categories. amenity=hospital counts are shown
+only when present in the common-values table, with no addition of healthcare or
+building tags. These are mapped objects, not a hospital census.
+
+Egypt 2024: CAPMAS PDF pages 30 and 96–97 are linked by names and aliases.
+Both sectors must reconcile independently. Changed layouts leave local data
+absent. State totals for the US are Medicare IDs only.
+
+The atlas compares government and OSM data when both are available. Review
+unique name/category candidates within 100 metres before crosswalking. Inspect
+ambiguous, unmatched, duplicate and explicit inactive flags. No inference of
+closure from absence. ROSTER adds per-area denominators and percentages.
+TILE_LIMIT is 1–100 (default 3, up to 180 MiB each). SCAN adds a column pass
+with normalized digits. Check OCR against originals.
+
+The export also writes egypt_hospitals.csv and medicare.csv when their
+respective sources validate. See [country snapshot](coverage195/countries.csv),
+[Egypt](coverage195/egypt_hospitals.csv) and [US Medicare](coverage195/medicare.csv).
+Snapshots are QA observations, not bundled plugin inputs. Check source URLs in
+[sources](coverage195/sources.json) and the observation years before reuse.

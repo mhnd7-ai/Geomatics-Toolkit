@@ -152,7 +152,8 @@ class SurveyProvider(QgsProcessingProvider):
         self.addAlgorithm(National())
         from .indicator_algorithm import Indicators
         self.addAlgorithm(Indicators())
-        from .health_algorithm import HealthMap, HealthTables
+        from .health_algorithm import HealthMap, HealthTables, WorldCoverage
+        self.addAlgorithm(WorldCoverage())
         self.addAlgorithm(HealthTables())
         self.addAlgorithm(HealthMap())
         from .facility_atlas import FacilityAtlas

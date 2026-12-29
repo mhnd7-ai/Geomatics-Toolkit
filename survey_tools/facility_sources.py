@@ -136,7 +136,13 @@ def locate(path,iso,second):
     raise ValueError("No reviewed route")
 
 
-def osm_sites(path, iso, second, check):
+def inactive(tags):
+    return (str(tags.get("operational_status","")).lower() in {"closed","abandoned","disused"}
+            or any(str(tags.get(k,"")).lower()=="yes" for k in ("disused","abandoned","demolished","closed"))
+            or str(tags.get("opening_hours","")).lower()=="closed")
+
+
+def osm_sites(path, iso, second, check, closed=None):
     from qgis.core import QgsGeometry
     if second:
         obj = json_data(path)
@@ -159,6 +165,10 @@ def osm_sites(path, iso, second, check):
             continue
         uid = str(tags["osm_type"])+"/"+str(tags["osm_id"]) if second else tags["id"]
         if not re.fullmatch(r"(node|way|relation)/[0-9]+",uid):
+            continue
+        if inactive(tags):
+            if closed is not None:
+                closed.append("osm:"+uid)
             continue
         method = "point"
         if geom["type"]=="Point":
@@ -221,7 +231,7 @@ def surface(path):
 def discover(cache, iso, supplemental, check):
     if iso not in ISO:
         raise ValueError("Expected ISO alpha-3")
-    audit = dict(country=iso, receipts={}, failures=[], references={})
+    audit = dict(country=iso,closed_ids=[], receipts={}, failures=[], references={})
     def load(tag,url,kind,parse):
         value, receipt = retrieve(cache,[(url,kind,parse)],audit["failures"],check)
         if receipt:
@@ -255,7 +265,7 @@ def discover(cache, iso, supplemental, check):
                 continue
             refs[tag] = resource
             url = resource["link"] if resource else hot_url(iso)
-            points = load(tag,url,"json" if second else "zip",lambda p: osm_sites(p,iso,second,check))
+            points = load(tag,url,"json" if second else "zip",lambda p: osm_sites(p,iso,second,check,audit["closed_ids"]))
             if points:
                 sites.extend(points)
                 audit["osm_route"] = tag

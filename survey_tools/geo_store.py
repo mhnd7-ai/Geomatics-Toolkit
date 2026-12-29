@@ -205,7 +205,8 @@ def transfer(
                     raise GeoError("Download limit exceeded")
                 mime = h.get("Content-Type", "").split(";")[0].strip().lower()
                 from .publisher_routes import PAGES
-                calendar = mime=="text/html" and (url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
+                hot_report = re.fullmatch(r"https://production-raw-data-api\.s3\.amazonaws\.com/ISO3/[A-Z]{3}/health_facilities/hotosm_[a-z]{3}_health_facilities_report\.html",url)
+                calendar = mime=="text/html" and (hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
                 pdf = mime=="application/pdf" and host in {"www.capmas.gov.eg","sis.gov.eg","www.sis.gov.eg"}
                 if not calendar and not pdf and mime not in {
                     "application/json",
@@ -327,6 +328,9 @@ def validate_file(path, kind):
     elif kind == "moh_directory":
         if b"<" not in head:
             raise GeoError("Missing directory")
+    elif kind == "hot_summary":
+        if b"<html" not in head.lower():
+            raise GeoError("Not a HOT summary")
     elif kind == "cms_hospitals":
         if not head.startswith(b'"Facility ID","Facility Name",'):
             raise GeoError("Unexpected CMS CSV")
