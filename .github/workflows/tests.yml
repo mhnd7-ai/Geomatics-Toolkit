@@ -31,7 +31,7 @@ jobs:
           python -m coverage run --omit='test_*.py,*/test_*.py,tests/*' -m unittest discover -v
           python -m coverage report --show-missing
           python -m coverage xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: matrix.python-version == '3.12'
         with:
           name: python-unit-coverage
@@ -63,12 +63,12 @@ jobs:
           timeout 90 xvfb-run -a qgis --nologo --noversioncheck --profiles-path /tmp/qa-profile --code "$QA_ROOT/tests/qgis_desktop.py"
           cat "$QA_EVIDENCE/desktop.txt"
           grep -F "Unloaded plugin. PASSED" "$QA_EVIDENCE/desktop.txt"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: qgis-desktop-evidence
           path: /tmp/qa-evidence/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: survey-tools-plugin
           path: /tmp/qa-package/*.zip

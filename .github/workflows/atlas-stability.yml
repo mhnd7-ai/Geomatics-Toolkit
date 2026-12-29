@@ -39,7 +39,7 @@ jobs:
           HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH="/tmp/e3-package:/usr/share/qgis/python/plugins" /usr/bin/python3 qa/phase4e6/host.py
           HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH="/tmp/e3-package:/usr/share/qgis/python/plugins" /usr/bin/python3 qa/phase4f1/host.py
       - run: bash qa/phase4b2/desktop.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: desktop-${{ matrix.version }}-${{ matrix.shard }}
