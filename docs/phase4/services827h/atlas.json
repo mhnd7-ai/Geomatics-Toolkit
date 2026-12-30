@@ -1,0 +1,238 @@
+{
+  "iso3": "",
+  "level": "",
+  "areas": [
+    {
+      "area": "Alexandria",
+      "km2": 2304.378159,
+      "layers": [
+        {
+          "layer": "ne_10m_roads",
+          "records": 13,
+          "km": 139.457719
+        },
+        {
+          "layer": "ne_10m_railroads",
+          "records": 7,
+          "km": 89.990889
+        },
+        {
+          "layer": "OurAirports",
+          "records": 1
+        }
+      ],
+      "observations": []
+    },
+    {
+      "area": "Berlin",
+      "km2": 889.255449,
+      "layers": [
+        {
+          "layer": "ne_10m_roads",
+          "records": 26,
+          "km": 192.544128
+        },
+        {
+          "layer": "ne_10m_railroads",
+          "records": 53,
+          "km": 222.390688
+        },
+        {
+          "layer": "OurAirports",
+          "records": 0
+        }
+      ],
+      "observations": []
+    },
+    {
+      "area": "Cairo",
+      "km2": 3132.75885,
+      "layers": [
+        {
+          "layer": "ne_10m_roads",
+          "records": 20,
+          "km": 293.184366
+        },
+        {
+          "layer": "ne_10m_railroads",
+          "records": 9,
+          "km": 131.083396
+        },
+        {
+          "layer": "OurAirports",
+          "records": 2
+        }
+      ],
+      "observations": []
+    },
+    {
+      "area": "California",
+      "km2": 409742.727057,
+      "layers": [
+        {
+          "layer": "ne_10m_roads",
+          "records": 399,
+          "km": 16383.933181
+        },
+        {
+          "layer": "ne_10m_railroads",
+          "records": 47,
+          "km": 5112.587863
+        },
+        {
+          "layer": "OurAirports",
+          "records": 32
+        }
+      ],
+      "observations": []
+    },
+    {
+      "area": "Community of Madrid",
+      "km2": 8000.803359,
+      "layers": [
+        {
+          "layer": "ne_10m_roads",
+          "records": 33,
+          "km": 801.494714
+        },
+        {
+          "layer": "ne_10m_railroads",
+          "records": 29,
+          "km": 438.409868
+        },
+        {
+          "layer": "OurAirports",
+          "records": 1
+        }
+      ],
+      "observations": []
+    },
+    {
+      "area": "Lord Howe Island",
+      "km2": 14.249632,
+      "layers": [
+        {
+          "layer": "ne_10m_roads",
+          "records": 0,
+          "km": 0.0
+        },
+        {
+          "layer": "ne_10m_railroads",
+          "records": 0,
+          "km": 0.0
+        },
+        {
+          "layer": "OurAirports",
+          "records": 1
+        }
+      ],
+      "observations": []
+    },
+    {
+      "area": "Maharashtra",
+      "km2": 306563.312763,
+      "layers": [
+        {
+          "layer": "ne_10m_roads",
+          "records": 42,
+          "km": 3985.164301
+        },
+        {
+          "layer": "ne_10m_railroads",
+          "records": 39,
+          "km": 3870.098066
+        },
+        {
+          "layer": "OurAirports",
+          "records": 16
+        }
+      ],
+      "observations": []
+    },
+    {
+      "area": "New South Wales",
+      "km2": 801923.902614,
+      "layers": [
+        {
+          "layer": "ne_10m_roads",
+          "records": 81,
+          "km": 9428.848566
+        },
+        {
+          "layer": "ne_10m_railroads",
+          "records": 119,
+          "km": 9362.649099
+        },
+        {
+          "layer": "OurAirports",
+          "records": 28
+        }
+      ],
+      "observations": []
+    },
+    {
+      "area": "São Paulo",
+      "km2": 248638.315073,
+      "layers": [
+        {
+          "layer": "ne_10m_roads",
+          "records": 229,
+          "km": 8285.216467
+        },
+        {
+          "layer": "ne_10m_railroads",
+          "records": 69,
+          "km": 4930.685435
+        },
+        {
+          "layer": "OurAirports",
+          "records": 12
+        }
+      ],
+      "observations": []
+    },
+    {
+      "area": "Tokyo",
+      "km2": 2183.308752,
+      "layers": [
+        {
+          "layer": "ne_10m_roads",
+          "records": 20,
+          "km": 179.280202
+        },
+        {
+          "layer": "ne_10m_railroads",
+          "records": 18,
+          "km": 160.90358
+        },
+        {
+          "layer": "OurAirports",
+          "records": 6
+        }
+      ],
+      "observations": []
+    },
+    {
+      "area": "Western Cape",
+      "km2": 129675.587705,
+      "layers": [
+        {
+          "layer": "ne_10m_roads",
+          "records": 117,
+          "km": 4126.902899
+        },
+        {
+          "layer": "ne_10m_railroads",
+          "records": 33,
+          "km": 2329.147216
+        },
+        {
+          "layer": "OurAirports",
+          "records": 2
+        }
+      ],
+      "observations": []
+    }
+  ],
+  "scope": "Intersections within each area. Never sum across shared boundaries."
+}

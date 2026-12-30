@@ -109,6 +109,8 @@ def collect(cache, check, reports=False, *, history=None, include=lambda source:
     if include("Jordan DOS 2025"):
         from .service_publications import jordan
         jordan(put,audit)
+    from .infrastructure_data import hospital_tables
+    hospital_tables(include,put,audit)
     from .coverage_series import supplemental
     supplemental(load, put, audit, check)
     from .hospital_updates import modernize

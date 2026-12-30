@@ -54,6 +54,10 @@ def managed():
 
 
 def safe_url(url):
+    if url.startswith(("https://www.ugc.gov.bd/","https://www.moh.gov.rw/","https://www.pcbs.gov.ps/")):
+        from .infrastructure_data import UGC,PCBS,RWA
+        if url in (*UGC.values(),PCBS,RWA):
+            return urlsplit(url).hostname
     if url.startswith(("https://davidmegginson.github.io/","https://mohesr.gov.eg/","https://internationalschools.edb.gov.hk/")):
         from .civic_services import AIR, EGY, HK
         if url in (AIR, EGY, HK):
@@ -253,7 +257,7 @@ def transfer(
                 from .publisher_routes import PAGES
                 hot_report = re.fullmatch(r"https://production-raw-data-api\.s3\.amazonaws\.com/ISO3/[A-Z]{3}/(health|education)_facilities/hotosm_[a-z]{3}_\1_facilities_report\.html",url)
                 from .coverage_expansion import EURO, INDIA
-                calendar = mime=="text/html" and (host in {"mohesr.gov.eg","internationalschools.edb.gov.hk","laichau.gov.vn","www.ugc.gov.in","www.pib.gov.in"} or url in {"https://unstats.un.org/home/nso_sites/","https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/","https://opendata.paho.org/en/core-indicators/download-dataset"} or url==EURO or hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
+                calendar = mime=="text/html" and (host in {"www.ugc.gov.bd","mohesr.gov.eg","internationalschools.edb.gov.hk","laichau.gov.vn","www.ugc.gov.in","www.pib.gov.in"} or url in {"https://unstats.un.org/home/nso_sites/","https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/","https://opendata.paho.org/en/core-indicators/download-dataset"} or url==EURO or hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
                 pdf = mime=="application/pdf" and (url==INDIA or host in PUBLICATIONS or host in {"www.capmas.gov.eg","sis.gov.eg","www.sis.gov.eg"})
                 if not calendar and not pdf and mime not in {
                     "application/json",

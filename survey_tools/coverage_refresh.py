@@ -28,6 +28,8 @@ ROUTES = {
     "HWF_0007": ("", "nurses_midwives"),
     "UIS": ("", "primary_ger_pct"),
     "UIS archive": ("", "primary_ger_pct"),
+    "Rwanda MOH": ("RWA","hospitals"),
+    "Palestine PCBS": ("PSE","hospitals"),
     "OECD": ("", "hospitals"),
     "WHO Europe HFA_471": ("", "hospitals"),
     "CAPMAS": ("EGY", "hospitals"),
@@ -359,7 +361,7 @@ def update(
     if "services" in audit:
         from .geo_resume import atomic
         target="services-"+(country or "world")+("-partial" if audit["failures"] else "")+".json"
-        atomic(root / target, {k:audit[k] for k in ("as_of","services","service_review","receipts","failures")})
+        atomic(root / target, {k:audit[k] for k in ("as_of","services","service_review","refresh_priorities","receipts","failures")})
         result["service_report"]=target
     if "official_watch" in audit:
         from .geo_resume import atomic

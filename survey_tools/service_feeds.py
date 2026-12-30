@@ -34,6 +34,23 @@ CIVIC = {
     "wd_research_universities": "Q15936437",
     "wd_art_museums": "Q207694",
 }
+INFRASTRUCTURE = {
+    "wd_mosques": "Q32815",
+    "wd_church_buildings": "Q16970",
+    "wd_hotels": "Q27686",
+    "wd_restaurants": "Q11707",
+    "wd_factories": "Q83405",
+    "wd_industrial_parks": "Q1662100",
+    "wd_power_stations": "Q159719",
+    "wd_water_towers": "Q274153",
+    "wd_wastewater_plants": "Q15242449",
+    "wd_roads": "Q34442",
+    "wd_bus_stations": "Q494829",
+    "wd_bus_stops": "Q953806",
+    "wd_tram_stops": "Q2175765",
+    "wd_bridges": "Q12280",
+}
+CIVIC.update(INFRASTRUCTURE)
 QUERIES.update({k: "?item wdt:P31 wd:" + q for k, q in CIVIC.items()})
 WD = {
     k: "https://query.wikidata.org/sparql?format=json&query="

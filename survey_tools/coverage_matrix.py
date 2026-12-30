@@ -4,6 +4,7 @@ import csv
 import re
 
 from .hospital_updates import NATIONAL, PDF
+from .infrastructure_data import ACCESS
 from .coverage_editions import EDITIONS
 from .facility_indicators import FIELDS
 from .coverage_expansion import METRICS
@@ -267,6 +268,7 @@ PUBLISHERS = {
     "MY MOH": "Malaysia MOH",
 }
 UNITS = {
+    **{metric:"percent" for metric in ACCESS.values()},
     "hospitals_per_100000":"per 100000 people",
     **{m:"percent" for m in FIELDS.values() if m.endswith("_pct")},
     "institutional_deliveries_pct": "% of deliveries",
@@ -334,7 +336,7 @@ def scope(key, region):
         )
     if key in ("WPP2024", "SP.POP.TOTL"):
         return "international estimate"
-    if key in (MOE, "PSA beds", "PSA hospitals", "PSA schools") or key in NATIONAL or key in EDITIONS or key in ("CAPMAS hospitals", "Singapore MOH", "Jordan DOS 2025"):
+    if key in ("Palestine PCBS", "Rwanda MOH",MOE, "PSA beds", "PSA hospitals", "PSA schools") or key in NATIONAL or key in EDITIONS or key in ("CAPMAS hospitals", "Singapore MOH", "Jordan DOS 2025"):
         return "official national statistics"
     return "international compilation"
 

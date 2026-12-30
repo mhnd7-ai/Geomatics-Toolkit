@@ -1,0 +1,196 @@
+﻿iso3,country,reference,direct_office,hospitals,schools,universities,electricity_access_pct,basic_drinking_water_pct,basic_sanitation_pct
+AFG,Afghanistan,https://afg.gov.af/ministry/nsia,True,missing,missing,missing,dated,dated,dated
+AGO,Angola,https://www.ine.gov.ao/,True,missing,missing,missing,dated,dated,dated
+ALB,Albania,http://www.instat.gov.al/,True,dated,missing,missing,dated,dated,dated
+AND,Andorra,http://www.estadistica.ad,True,over five years,missing,missing,dated,dated,dated
+ARE,United Arab Emirates,http://www.fcsa.gov.ae/,True,dated,missing,missing,dated,dated,dated
+ARG,Argentina,https://www.indec.gob.ar/,True,dated,missing,missing,dated,over five years,over five years
+ARM,Armenia,http://www.armstat.am,True,dated,missing,missing,dated,dated,dated
+ATG,Antigua and Barbuda,https://statistics.gov.ag/about-us/,True,missing,missing,missing,dated,dated,dated
+AUS,Australia,http://www.abs.gov.au/,True,dated,missing,missing,dated,dated,dated
+AUT,Austria,http://www.statistik.at,True,dated,missing,missing,dated,dated,dated
+AZE,Azerbaijan,https://www.stat.gov.az/?lang=en,True,dated,missing,missing,dated,dated,dated
+BDI,Burundi,http://www.isteebu.bi/,True,missing,missing,missing,dated,dated,dated
+BEL,Belgium,http://www.statbel.fgov.be/,True,dated,missing,missing,dated,dated,dated
+BEN,Benin,http://www.insae-bj.org/,True,missing,missing,missing,dated,dated,dated
+BFA,Burkina Faso,http://www.insd.bf/n/,True,missing,missing,missing,dated,dated,dated
+BGD,Bangladesh,http://www.bbs.gov.bd/,True,missing,missing,missing,dated,dated,dated
+BGR,Bulgaria,http://www.nsi.bg/,True,dated,missing,missing,dated,dated,dated
+BHR,Bahrain,http://www.cio.gov.bh/,True,dated,missing,missing,dated,dated,dated
+BHS,Bahamas,http://statistics.bahamas.gov.bs/,True,missing,missing,missing,dated,over five years,over five years
+BIH,Bosnia and Herzegovina,http://www.bhas.ba,True,over five years,missing,missing,dated,dated,over five years
+BLR,Belarus,http://belstat.gov.by,True,dated,missing,missing,dated,dated,dated
+BLZ,Belize,http://sib.org.bz/,True,missing,missing,missing,dated,dated,dated
+BOL,"Bolivia, Plurinational State of",http://www.ine.gob.bo/,True,missing,missing,missing,dated,dated,dated
+BRA,Brazil,https://www.ibge.gov.br/,True,missing,missing,missing,dated,dated,dated
+BRB,Barbados,http://www.barstats.gov.bb/,True,missing,missing,missing,dated,dated,dated
+BRN,Brunei Darussalam,http://www.depd.gov.bn/dept_dos.html,True,dated,dated,missing,dated,dated,dated
+BTN,Bhutan,http://www.nsb.gov.bt,True,dated,missing,missing,dated,dated,dated
+BWA,Botswana,http://www.cso.gov.bw/,True,missing,missing,missing,dated,dated,dated
+CAF,Central African Republic,http://www.stat-centrafrique.com/,True,missing,missing,missing,dated,dated,dated
+CAN,Canada,https://www.statcan.gc.ca/,True,dated,missing,missing,dated,dated,dated
+CHE,Switzerland,http://www.bfs.admin.ch,True,dated,missing,missing,dated,dated,dated
+CHL,Chile,http://www.ine.cl/,True,dated,missing,missing,dated,dated,dated
+CHN,China,http://www.stats.gov.cn,True,dated,missing,missing,dated,dated,dated
+CIV,Côte d'Ivoire,http://www.ins.ci/,True,missing,missing,missing,dated,dated,dated
+CMR,Cameroon,http://www.statistics-cameroon.org/,True,missing,missing,missing,dated,dated,dated
+COD,"Congo, The Democratic Republic of the",https://www.ins.gouv.cd/,True,missing,missing,missing,dated,dated,dated
+COG,Congo,http://www.cnsee.org/,True,missing,missing,missing,dated,dated,dated
+COL,Colombia,http://www.dane.gov.co/,True,dated,missing,missing,dated,dated,dated
+COM,Comoros,https://www.oicstatcom.org/databases-nso-detail.php?c_code=14,False,missing,missing,missing,dated,dated,dated
+CPV,Cabo Verde,http://www.ine.cv,True,missing,missing,missing,dated,dated,dated
+CRI,Costa Rica,http://www.inec.go.cr/,True,dated,missing,missing,dated,dated,dated
+CUB,Cuba,http://www.one.cu/,True,missing,missing,missing,dated,dated,dated
+CYP,Cyprus,http://www.mof.gov.cy/mof/cystat/statistics.nsf,True,dated,missing,missing,dated,dated,dated
+CZE,Czechia,http://www.czso.cz,True,dated,missing,missing,dated,dated,dated
+DEU,Germany,https://www.destatis.de/,True,dated,missing,missing,dated,dated,dated
+DJI,Djibouti,http://www.ministere-finances.dj/,True,missing,missing,missing,dated,dated,dated
+DMA,Dominica,https://stats.gov.dm/welcome/,True,missing,missing,missing,dated,dated,over five years
+DNK,Denmark,http://www.dst.dk/,True,missing,missing,missing,dated,dated,dated
+DOM,Dominican Republic,http://www.one.gob.do/,True,missing,missing,missing,dated,dated,dated
+DZA,Algeria,http://www.ons.dz,True,missing,missing,missing,dated,dated,dated
+ECU,Ecuador,http://www.ecuadorencifras.gob.ec/,True,missing,missing,missing,dated,dated,dated
+EGY,Egypt,https://www.capmas.gov.eg/,True,dated,missing,missing,dated,dated,dated
+ERI,Eritrea,https://www.undp.org/eritrea/news/driving-data-digital-technology-eritrea-strengthens-data-systems-landmark-survey,False,missing,missing,missing,dated,over five years,over five years
+ESP,Spain,http://www.ine.es/,True,dated,missing,missing,dated,dated,dated
+EST,Estonia,http://www.stat.ee/,True,dated,missing,missing,dated,dated,dated
+ETH,Ethiopia,http://www.csa.gov.et/,True,missing,missing,missing,dated,dated,dated
+FIN,Finland,http://www.stat.fi/,True,dated,missing,missing,dated,dated,dated
+FJI,Fiji,http://www.statsfiji.gov.fj,True,missing,missing,missing,dated,dated,dated
+FRA,France,https://www.insee.fr/,True,dated,missing,missing,dated,dated,dated
+FSM,"Micronesia, Federated States of",http://www.fsmgov.org/info/people.html,True,missing,missing,missing,dated,over five years,over five years
+GAB,Gabon,http://www.stat-gabon.org/,True,missing,missing,missing,dated,dated,dated
+GBR,United Kingdom,https://www.ons.gov.uk/,True,missing,missing,missing,dated,dated,dated
+GEO,Georgia,http://www.geostat.ge/index.php?lang=eng,True,dated,missing,missing,dated,dated,dated
+GHA,Ghana,http://www.statsghana.gov.gh/,True,missing,missing,missing,dated,dated,dated
+GIN,Guinea,http://www.stat-guinee.org/,True,missing,missing,missing,dated,dated,dated
+GMB,Gambia,http://www.gbos.gm/,True,missing,missing,missing,dated,dated,dated
+GNB,Guinea-Bissau,http://www.stat-guinebissau.com/,True,missing,missing,missing,dated,dated,dated
+GNQ,Equatorial Guinea,http://www.inege.gq/,True,missing,missing,missing,dated,over five years,over five years
+GRC,Greece,http://www.statistics.gr/,True,dated,missing,missing,dated,dated,dated
+GRD,Grenada,https://stats.gov.gd/,True,missing,missing,missing,dated,over five years,dated
+GTM,Guatemala,http://www.ine.gob.gt/,True,missing,missing,missing,dated,dated,dated
+GUY,Guyana,http://www.statisticsguyana.gov.gy/,True,missing,missing,missing,dated,dated,dated
+HND,Honduras,https://www.ine.gob.hn/V3/,True,missing,missing,missing,dated,dated,dated
+HRV,Croatia,http://www.dzs.hr/,True,dated,missing,missing,dated,dated,dated
+HTI,Haiti,http://www.ihsi.ht/,True,missing,missing,missing,dated,dated,dated
+HUN,Hungary,http://www.ksh.hu/?lang=en,True,dated,missing,missing,dated,dated,dated
+IDN,Indonesia,http://www.bps.go.id,True,dated,missing,missing,dated,dated,dated
+IND,India,http://www.mospi.gov.in,True,missing,missing,missing,dated,dated,dated
+IRL,Ireland,http://www.cso.ie,True,dated,missing,missing,dated,dated,dated
+IRN,"Iran, Islamic Republic of",http://www.amar.org.ir/,True,missing,missing,missing,dated,dated,dated
+IRQ,Iraq,http://cosit.gov.iq/english/index.php,True,missing,missing,missing,dated,dated,dated
+ISL,Iceland,http://www.hagstofa.is/,True,dated,missing,missing,dated,dated,dated
+ISR,Israel,http://www.cbs.gov.il,True,dated,missing,missing,dated,dated,dated
+ITA,Italy,https://www.istat.it/,True,dated,missing,missing,dated,dated,dated
+JAM,Jamaica,http://www.statinja.gov.jm/,True,missing,missing,missing,dated,dated,dated
+JOR,Jordan,http://www.dos.gov.jo,True,dated,dated,dated,dated,dated,dated
+JPN,Japan,http://www.soumu.go.jp/english/dgpp_ss/seido/guide/2011ver/07.htm,True,dated,missing,missing,dated,dated,dated
+KAZ,Kazakhstan,http://www.stat.gov.kz/,True,dated,missing,missing,dated,dated,dated
+KEN,Kenya,http://www.knbs.or.ke/,True,missing,missing,missing,dated,dated,dated
+KGZ,Kyrgyzstan,http://www.stat.kg,True,dated,missing,missing,dated,dated,dated
+KHM,Cambodia,http://www.nis.gov.kh,True,missing,missing,missing,dated,dated,dated
+KIR,Kiribati,http://www.spc.int/prism/Country/KI/Stats/,True,missing,missing,missing,dated,dated,dated
+KNA,Saint Kitts and Nevis,https://www.stats.gov.kn/,True,missing,missing,missing,dated,over five years,over five years
+KOR,"Korea, Republic of",http://kostat.go.kr,True,dated,missing,missing,dated,dated,dated
+KWT,Kuwait,http://www.csb.gov.kw/Default_EN.aspx,True,missing,missing,missing,dated,dated,dated
+LAO,Lao People's Democratic Republic,http://www.lsb.gov.la/,True,missing,missing,missing,dated,dated,dated
+LBN,Lebanon,http://www.cas.gov.lb/,True,missing,missing,missing,dated,dated,dated
+LBR,Liberia,http://www.tlcafrica.com/lisgis/lisgis.htm,True,missing,missing,missing,dated,dated,dated
+LBY,Libya,http://www.bsc.ly/,True,missing,missing,missing,dated,dated,dated
+LCA,Saint Lucia,http://www.stats.gov.lc/,True,missing,missing,missing,dated,dated,dated
+LIE,Liechtenstein,http://www.as.llv.li/,True,missing,missing,missing,dated,dated,dated
+LKA,Sri Lanka,http://www.statistics.gov.lk/,True,missing,missing,missing,dated,dated,dated
+LSO,Lesotho,http://www.bos.gov.ls/,True,missing,missing,missing,dated,dated,dated
+LTU,Lithuania,http://www.stat.gov.lt,True,dated,missing,missing,dated,dated,dated
+LUX,Luxembourg,http://www.statec.lu/,True,dated,missing,missing,dated,dated,dated
+LVA,Latvia,http://www.csb.lv/,True,dated,missing,missing,dated,dated,dated
+MAR,Morocco,http://www.hcp.ma/,True,missing,missing,missing,dated,dated,dated
+MCO,Monaco,http://www.gouv.mc,True,over five years,missing,missing,dated,dated,dated
+MDA,"Moldova, Republic of",http://www.statistica.md/?lang=en,True,dated,missing,missing,dated,dated,dated
+MDG,Madagascar,http://www.instat.mg/,True,missing,missing,missing,dated,dated,dated
+MDV,Maldives,http://www.planning.gov.mv/,True,missing,missing,missing,dated,dated,dated
+MEX,Mexico,http://www.inegi.org.mx/,True,dated,missing,missing,dated,dated,dated
+MHL,Marshall Islands,http://www.rmiembassyus.org/,True,missing,missing,missing,dated,dated,dated
+MKD,North Macedonia,http://www.stat.gov.mk,True,over five years,missing,missing,dated,dated,dated
+MLI,Mali,http://www.instat-mali.org/,True,missing,missing,missing,dated,dated,dated
+MLT,Malta,http://www.nso.gov.mt,True,dated,missing,missing,dated,dated,dated
+MMR,Myanmar,http://www.csostat.gov.mm/,True,missing,missing,missing,dated,dated,dated
+MNE,Montenegro,http://www.monstat.org/,True,dated,missing,missing,dated,dated,dated
+MNG,Mongolia,http://www.nso.mn,True,missing,missing,missing,dated,dated,dated
+MOZ,Mozambique,http://www.ine.gov.mz/,True,missing,missing,missing,dated,dated,dated
+MRT,Mauritania,http://www.ons.mr,True,missing,missing,missing,dated,dated,dated
+MUS,Mauritius,http://statsmauritius.govmu.org/English/Pages/default.aspx,True,missing,missing,missing,dated,dated,dated
+MWI,Malawi,http://www.nsomalawi.mw/,True,missing,missing,missing,dated,dated,dated
+MYS,Malaysia,https://www.dosm.gov.my/v1/,True,missing,missing,missing,dated,dated,dated
+NAM,Namibia,http://www.npc.gov.na/cbs/index.htm,True,missing,missing,missing,dated,dated,dated
+NER,Niger,http://www.stat-niger.org/,True,missing,missing,missing,dated,dated,dated
+NGA,Nigeria,http://www.nigerianstat.gov.ng,True,missing,missing,missing,dated,dated,dated
+NIC,Nicaragua,http://www.inide.gob.ni/,True,missing,missing,missing,dated,missing,missing
+NLD,Netherlands,http://www.cbs.nl/,True,dated,missing,missing,dated,dated,dated
+NOR,Norway,http://www.ssb.no,True,missing,missing,missing,dated,dated,dated
+NPL,Nepal,http://www.cbs.gov.np/,True,missing,missing,missing,dated,dated,dated
+NRU,Nauru,http://www.spc.int/prism/country/nr/stats/,True,missing,missing,missing,dated,dated,dated
+NZL,New Zealand,http://www.stats.govt.nz/,True,dated,missing,missing,dated,dated,dated
+OMN,Oman,http://www.ncsi.gov.om/NCSI_website/NCSI_EN.aspx,True,dated,missing,missing,dated,dated,dated
+PAK,Pakistan,http://www.pbs.gov.pk/,True,missing,missing,missing,dated,dated,dated
+PAN,Panama,http://www.contraloria.gob.pa/inec/,True,missing,missing,missing,dated,dated,dated
+PER,Peru,http://www.inei.gob.pe/,True,dated,missing,missing,dated,dated,dated
+PHL,Philippines,http://www.psa.gov.ph/,True,dated,missing,missing,dated,dated,dated
+PLW,Palau,http://www.palaugov.net/stats/,True,missing,missing,missing,dated,dated,dated
+PNG,Papua New Guinea,http://www.nso.gov.pg/,True,missing,missing,missing,dated,dated,dated
+POL,Poland,http://www.stat.gov.pl/,True,dated,missing,missing,dated,dated,dated
+PRK,"Korea, Democratic People's Republic of",https://dprk.un.org/en/315092-rc-address-dprk-delegation-visiting-central-bureau-statistics-pyongyang,False,missing,missing,missing,dated,dated,dated
+PRT,Portugal,http://www.ine.pt/,True,dated,missing,missing,dated,dated,dated
+PRY,Paraguay,http://www.dgeec.gov.py/,True,missing,missing,missing,dated,dated,dated
+PSE,"Palestine, State of",http://www.pcbs.gov.ps,True,dated,dated,missing,dated,dated,dated
+QAT,Qatar,http://www.qsa.gov.qa/eng/index.htm,True,dated,missing,missing,dated,dated,dated
+ROU,Romania,http://www.insse.ro/,True,dated,missing,missing,dated,dated,dated
+RUS,Russian Federation,http://www.gks.ru,True,dated,missing,missing,dated,dated,dated
+RWA,Rwanda,http://www.statistics.gov.rw/,True,dated,missing,missing,dated,dated,dated
+SAU,Saudi Arabia,https://www.stats.gov.sa/,True,dated,missing,missing,dated,dated,dated
+SDN,Sudan,http://www.cbs.gov.sd,True,missing,missing,missing,dated,dated,dated
+SEN,Senegal,http://www.ansd.sn/,True,missing,missing,missing,dated,dated,dated
+SGP,Singapore,http://www.singstat.gov.sg/,True,missing,dated,missing,dated,dated,dated
+SLB,Solomon Islands,http://www.spc.int/prism/country/sb/stats/,True,missing,missing,missing,dated,dated,dated
+SLE,Sierra Leone,http://www.statistics.sl/,True,missing,missing,missing,dated,dated,dated
+SLV,El Salvador,http://www.digestyc.gob.sv/,True,missing,missing,missing,dated,dated,dated
+SMR,San Marino,http://www.upeceds.sm/,True,over five years,missing,missing,dated,dated,dated
+SOM,Somalia,https://nbs.gov.so/about-us/,True,missing,missing,missing,dated,dated,dated
+SRB,Serbia,http://webrzs.stat.gov.rs/WebSite/,True,dated,missing,missing,dated,dated,dated
+SSD,South Sudan,http://ssnbs.org/,True,missing,missing,missing,dated,dated,dated
+STP,Sao Tome and Principe,http://www.ine.st/,True,missing,missing,missing,dated,dated,dated
+SUR,Suriname,http://www.statistics-suriname.org,True,missing,missing,missing,dated,dated,dated
+SVK,Slovakia,http://www.statistics.sk,True,dated,missing,missing,dated,dated,dated
+SVN,Slovenia,http://www.stat.si,True,dated,missing,missing,dated,dated,dated
+SWE,Sweden,http://www.scb.se/,True,over five years,missing,missing,dated,dated,dated
+SWZ,Eswatini,http://www.swazistats.org.sz/,True,missing,missing,missing,dated,dated,dated
+SYC,Seychelles,http://www.nsb.gov.sc/,True,missing,missing,missing,dated,dated,dated
+SYR,Syrian Arab Republic,http://www.cbssyr.org,True,missing,missing,missing,dated,dated,dated
+TCD,Chad,http://www.inseed-tchad.org/,True,missing,missing,missing,dated,dated,dated
+TGO,Togo,http://www.stat-togo.org/,True,missing,missing,missing,dated,dated,dated
+THA,Thailand,http://www.nso.go.th,True,missing,missing,missing,dated,dated,dated
+TJK,Tajikistan,http://www.stat.tj/,True,dated,missing,missing,dated,dated,dated
+TKM,Turkmenistan,https://stat.gov.tm/en/about-us,True,over five years,missing,missing,dated,dated,dated
+TLS,Timor-Leste,http://dne.mof.gov.tl/index.htm,True,missing,missing,missing,dated,dated,dated
+TON,Tonga,http://www.spc.int/prism/Country/TO/stats/,True,missing,missing,missing,dated,dated,dated
+TTO,Trinidad and Tobago,http://www.cso.gov.tt/,True,missing,missing,missing,dated,dated,dated
+TUN,Tunisia,http://www.ins.nat.tn,True,missing,missing,missing,dated,dated,dated
+TUR,Türkiye,http://www.turkstat.gov.tr/,True,dated,missing,missing,dated,dated,dated
+TUV,Tuvalu,http://www.spc.int/prism/country/tv/stats/,True,missing,missing,missing,dated,dated,dated
+TZA,"Tanzania, United Republic of",http://www.nbs.go.tz/,True,missing,missing,missing,dated,dated,dated
+UGA,Uganda,http://www.ubos.org/,True,missing,missing,missing,dated,dated,dated
+UKR,Ukraine,http://www.ukrstat.gov.ua/,True,dated,missing,missing,dated,dated,dated
+URY,Uruguay,http://www.ine.gub.uy/,True,missing,missing,missing,dated,dated,dated
+USA,United States,https://www.census.gov/,True,dated,dated,missing,dated,dated,dated
+UZB,Uzbekistan,http://www.stat.uz,True,dated,missing,missing,dated,dated,dated
+VAT,Holy See (Vatican City State),https://www.vaticanstate.va/en/state-and-government/general-informations/population.html,False,missing,missing,missing,missing,missing,missing
+VCT,Saint Vincent and the Grenadines,https://stats.gov.vc/about-us/,True,missing,missing,missing,dated,over five years,over five years
+VEN,"Venezuela, Bolivarian Republic of",http://www.ine.gov.ve/,True,missing,missing,missing,dated,dated,dated
+VNM,Viet Nam,http://www.gso.gov.vn,True,dated,missing,missing,dated,dated,dated
+VUT,Vanuatu,http://www.spc.int/prism/Country/VU/stats/,True,missing,missing,missing,dated,dated,dated
+WSM,Samoa,http://www.sbs.gov.ws/,True,missing,missing,missing,dated,dated,dated
+YEM,Yemen,https://oicnso.sesric.org/heads-of-nsos/58,False,missing,missing,missing,dated,dated,dated
+ZAF,South Africa,http://www.statssa.gov.za,True,missing,missing,missing,dated,dated,dated
+ZMB,Zambia,http://www.zamstats.gov.zm/,True,missing,missing,missing,dated,dated,dated
+ZWE,Zimbabwe,http://www.zimstat.co.zw/,True,missing,missing,missing,dated,dated,dated

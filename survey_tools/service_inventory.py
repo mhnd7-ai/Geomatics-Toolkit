@@ -300,6 +300,9 @@ def collect_services(cache, audit, check, country="", history=None):
     from .civic_services import collect_civic
 
     collect_civic(wanted, read, add, series, receipts, check)
+    from .infrastructure_data import collect
+
+    collect(wanted, read, add, series, receipts, check, reviews)
     if len(raw) == 2:
         verified = {}
         for year, n, areas, ok in check_years(
@@ -363,7 +366,7 @@ def collect_services(cache, audit, check, country="", history=None):
         if not area:
             line = index[iso]
             line[key] = n
-            if scope in (OFFICIAL, "official estimate"):
+            if scope in (OFFICIAL, "official estimate", "international estimate"):
                 line[key + "_year"] = year
                 line[key + "_publisher"] = source
                 line[key + "_scope"] = scope
@@ -395,7 +398,12 @@ def collect_services(cache, audit, check, country="", history=None):
                     "Registry locations have different scope",
                 )
             )
+    from .infrastructure_data import needs
+
     audit["services"] = list(index.values())
+    audit["refresh_priorities"] = list(
+        needs(audit["services"], int(audit["as_of"][:4]))
+    )
 
 
 def service_observations(audit, countries):
@@ -424,6 +432,14 @@ def write_services(stage, audit):
     if "services" not in audit:
         return
     rows = audit["services"]
+    priority = audit.get("refresh_priorities")
+    if priority:
+        with (stage / "refresh_priorities.csv").open(
+            "w", encoding="utf-8-sig", newline=""
+        ) as f:
+            export = csv.DictWriter(f, list(priority[0]), lineterminator="\n")
+            export.writeheader()
+            export.writerows(priority)
     core = [
         "iso3",
         "country",

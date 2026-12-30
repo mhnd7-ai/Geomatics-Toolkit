@@ -11,6 +11,8 @@ from access821 import WINDOWS
 
 
 def exercise(root):
+    from check827h import exercise as atlas_h
+    atlas_h(root)
     from check827e import exercise as test_optical
     test_optical(root)
     from qgis.core import QgsApplication
@@ -23,6 +25,9 @@ def exercise(root):
     assert len(trial_report["official_watch"]) == 195
     services = {r["iso3"]: r for r in trial_report["services"]}
     assert len(services) == 195
+    assert len(trial_report["refresh_priorities"]) == 195
+    assert services["PSE"]["hospitals"] == 93 and services["PSE"]["hospitals_year"] == 2022
+    assert services["PSE"]["schools"] == 3190 and services["RWA"]["hospitals"] == 70
     jo = services["JOR"]
     assert (jo["schools"], jo["public_universities"], jo["private_universities"]) == (7703, 15, 36)
     assert services["TUR"]["museums"] == 664 and services["TUR"]["archaeological_sites"] == 26901
