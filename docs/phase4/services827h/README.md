@@ -25,4 +25,4 @@ Inputs from https://naturalearth.s3.amazonaws.com/10m_cultural/ and https://oura
     880b235383a1e1ccf33f4ea6f82b6755a2ffbce07e3974e412b43e88fe954ae9  ne_10m_roads.zip
     0bce64d1bb7ce1178810f0a341322b0459acb0689a61016259ef38f75abed0a4  ne_10m_railroads.zip
     23576b3d9fd9b5de36615d2e9f59ffeeeadf98846a4f3a6327134a654c9c391f  airports.csv
-    30426c491cc37fe38c8d362667192ef45df2052256cc672c28b82bb68e12bd01  dist/survey_tools-1.10.1.zip
+    6f783154777ef36276c2e319484b5f4815540b63fbf7bd64a2582e0e45918d65  dist/survey_tools-1.10.1.zip

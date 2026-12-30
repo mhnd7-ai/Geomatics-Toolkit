@@ -104,6 +104,13 @@ class Infrastructure(unittest.TestCase):
                         (row["hospitals_year"], row["schools_year"]), (2022, 2023)
                     )
 
+    def test_source_menu(self):
+        from survey_tools.globe import GROUPS, LABELS, TAGS
+
+        self.assertEqual(set(TAGS), set(LABELS))
+        self.assertCountEqual(TAGS.keys(), " ".join(g[2] for g in GROUPS).split())
+        self.assertTrue(all(name.strip() for name in LABELS.values()))
+
     def test_tags(self):
         for k, v in [
             ("water_works", "water_works"),
