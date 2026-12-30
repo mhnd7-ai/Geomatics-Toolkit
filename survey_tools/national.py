@@ -241,7 +241,12 @@ class National(QgsProcessingAlgorithm):
                         feedback.pushWarning(label(f"Freshness unknown. Selected archive only ({scope[2]}).",
                                                    f"حداثة البيانات غير مؤكدة. نسخة مؤرخة فقط ({scope[2]})."))
                     else:
-                        report["freshness"] = "publisher catalogue match"
+                        if discovery.get("status") == "UNSD calendar match":
+                            report["freshness"] = "UNSD calendar match"
+                            feedback.pushWarning(label("CAPMAS unavailable. Census year checked against UNSD.",
+                                                       "تعذر فهرس الجهاز. تم التحقق من سنة التعداد من تقويم الأمم المتحدة."))
+                        else:
+                            report["freshness"] = "publisher catalogue match"
                     report["discovery"] = discovery
                 if scope[0]=="EGY":
                     report.update(transcribed=True,publication="Egypt in Figures 2018 p.24")

@@ -141,3 +141,41 @@ class Services(unittest.TestCase):
             )
             self.assertEqual(jordan["schools"], 7703)
             self.assertNotIn("wd_schools", jordan)
+
+    def test_census_calendar_recovery(self):
+        from unittest.mock import patch
+
+        from survey_tools.census_refresh import CALENDAR, discover
+        from survey_tools.geo_store import NetworkError
+
+        scope = ("EGY", 1, 2017)
+
+        def fetch(url, path, *args, **kwargs):
+            if url != CALENDAR:
+                raise NetworkError("offline")
+            fields = [
+                "Egypt",
+                "November 1986",
+                "November 1996",
+                "December 2006",
+                "28 Mar.-26 Apr. 2017",
+                last,
+            ]
+            path.write_text(
+                '<div class="row">'
+                + "".join(f'<div class="col-md-2">{v}</div>' for v in fields)
+            )
+
+        with patch("survey_tools.census_refresh.transfer", fetch):
+            for last, expected in [
+                ("(28 April 2027)", 2017),
+                ("[2025]", 2017),
+                ("28 April 2026", None),
+                ("invalid", None),
+            ]:
+                target, info = discover(scope, {scope: ()}, self.root, lambda: None)
+                self.assertEqual(target, scope)
+                self.assertEqual(info["latest"], expected)
+                if expected:
+                    self.assertEqual(info["primary"]["status"], "temporary")
+                    self.assertEqual(info["catalog"], CALENDAR)
