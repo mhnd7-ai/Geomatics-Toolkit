@@ -19,6 +19,22 @@ QUERIES = {
     "wd_private_universities": "?item wdt:P31 wd:Q902104",
     "wd_conflicting_universities": "?item wdt:P31 wd:Q875538, wd:Q902104",
 }
+CIVIC = {
+    "wd_libraries": "Q7075",
+    "wd_cultural_centers": "Q1329623",
+    "wd_sports_venues": "Q1076486",
+    "wd_stadiums": "Q483110",
+    "wd_ports": "Q44782",
+    "wd_railway_stations": "Q55488",
+    "wd_banks": "Q22687",
+    "wd_post_offices": "Q35054",
+    "wd_fire_stations": "Q1195942",
+    "wd_police_stations": "Q861951",
+    "wd_colleges": "Q189004",
+    "wd_research_universities": "Q15936437",
+    "wd_art_museums": "Q207694",
+}
+QUERIES.update({k: "?item wdt:P31 wd:" + q for k, q in CIVIC.items()})
 WD = {
     k: "https://query.wikidata.org/sparql?format=json&query="
     + quote(
@@ -59,7 +75,9 @@ def wikidata(path, metric):
         if not re.fullmatch("[1-9][0-9]{0,8}", value) or iso in result:
             raise ValueError("Invalid inventory")
         result[iso] = int(value)
-    if metric != "wd_conflicting_universities" and len(result) < 100:
+    if metric != "wd_conflicting_universities" and len(result) < (
+        10 if metric in CIVIC else 100
+    ):
         raise ValueError("Partial global inventory")
     return result
 
@@ -122,8 +140,9 @@ def bahrain(path, slug):
     return result
 
 
-def france(path):
+def france(path, detailed=False):
     seen = {}
+    levels = defaultdict(set)
     for r in json.loads(path.read_bytes()):
         if (
             r["type_etablissement"] not in {"Ecole", "Collège", "Lycée"}
@@ -132,6 +151,7 @@ def france(path):
             continue
         key = r["identifiant_de_l_etablissement"]
         entry = r["code_region"], r["statut_public_prive"]
+        levels[key].add(r["type_etablissement"])
         if (
             not re.fullmatch("[0-9A-Z]{8}", key)
             or not re.fullmatch("[0-9]{2}", entry[0])
@@ -140,6 +160,11 @@ def france(path):
             raise ValueError("Invalid establishment or region")
     if len(seen) < 50000:
         raise ValueError("Partial directory")
+    if detailed:
+        return Counter(
+            (*pair, next(iter(levels[k])) if len(levels[k]) == 1 else "Mixed")
+            for k, pair in seen.items()
+        )
     return Counter(region for region, _ in seen.values())
 
 
@@ -210,7 +235,7 @@ def feeds():
             )
         ],
     )
-    yield "France education", "FRA", [(FRANCE, "json", france)]
+    yield "France education", "FRA", [(FRANCE, "json", lambda p: france(p, True))]
     yield "India UGC", "IND", [(UGC, "official_page", lambda p: india(p, True))]
     yield "India ASI", "IND", [(ASI, "official_page", lambda p: india(p, False))]
     for slug in BHR:

@@ -188,9 +188,10 @@ class WorldCoverage(HealthTables):
     def initAlgorithm(self, config=None):
         self.addParameter(QgsProcessingParameterBoolean("REPORTS",label("Read HOT reports for 195 countries per sector","قراءة تقارير الخرائط حتى 195 دولة"),False))
         self.addParameter(QgsProcessingParameterBoolean("DISCOVERY",label(
-            "Include hospitals, schools, universities, museums and archaeology (additional downloads)",
-            "حصر المستشفيات والمدارس والجامعات والمتاحف والآثار (تنزيلات إضافية)"),False))
+            "Add schools, health, culture, transport and civic directories (extra downloads)",
+            "حصر خدمات الصحة والتعليم والثقافة والآثار والنقل والخدمات العامة (تنزيلات إضافية)"),False))
         self.common(("CSV","JSON"))
+        self.addOutput(QgsProcessingOutputFile("CARDS",label("Offline place search","البحث الجغرافي وبطاقات الأماكن")))
 
     @monitored
     def processAlgorithm(self, parameters, context, feedback):
@@ -214,4 +215,9 @@ class WorldCoverage(HealthTables):
             feedback.pushWarning(label("Some providers unavailable","بعض المصادر غير متاحة"))
         with collection(dest,check) as stage:
             write_report(stage,report)
-        return dict(OUTPUT=str(dest),CSV=str(dest/"countries.csv"),JSON=str(dest/"coverage.json"))
+            from .place_cards import write_cards
+            from .coverage_matrix import observations
+            check()
+            write_cards(stage/"places.html", observations(report), report["as_of"])
+            check()
+        return dict(OUTPUT=str(dest),CSV=str(dest/"countries.csv"),JSON=str(dest/"coverage.json"),CARDS=str(dest/"places.html"))

@@ -3,6 +3,10 @@
 from .geo_store import filehash
 
 EDITIONS = {
+    "Bhutan NSB": ("BTN",2024,"Statistical Yearbook 2025, table 2.1 (2024 column, includes upgraded hospitals). Facts summary has a different year.",
+        "https://nsb.gov.bt/wp-content/uploads/2026/09/Statistical-Yearbook-2025.pdf", "0571c395dd5b3bb580de4d56c736b9e81a296623304496c1198eda1643a163cb", {"hospitals":59}),
+    "Brunei DEPS": ("BRN",2024,"BDSYB 2024, table 15.1, excludes clinics",
+        "https://www.deps.gov.bn/wp-content/uploads/2025/10/BDSYB_2024.pdf", "03d55be33c2bc2de14c4c019c5f699b794d75d99612fb32c2bde563a1c9538ce", {"hospitals":7,"public_hospitals":4,"private_hospitals":3}),
     "Ecuador INEC": (
         "ECU",
         2023,
@@ -206,8 +210,11 @@ def edition(path, digest, values, check):
     return values
 
 
-# Verified edition receipts from docs/phase4/coverage826b/sources.json.
+# Verified receipt digests from coverage826b and services827f/g.
 REVIEWED = {
+    "GASTAT": ("b173f8e82fccc8d26c53d929c06ea01bee737ab9a829751127f94d4c155207d3","2026-12-30T04:18:35.451594+00:00"),
+    "Bhutan NSB": ("0571c395dd5b3bb580de4d56c736b9e81a296623304496c1198eda1643a163cb","2026-12-30T10:30:35+00:00"),
+    "Brunei DEPS": ("03d55be33c2bc2de14c4c019c5f699b794d75d99612fb32c2bde563a1c9538ce","2026-12-30T10:30:31+00:00"),
     "FCSC": ("a688b6908a9bbeda49a68b6ac50d5d57f1daf9afc97628682f025ccff029c7ea", "2026-12-29T20:05:10.407595+00:00"),
     "Kemenkes": ("4147be8dff206d9d488509287717d912f64a974dd136b0789728a3302bdd1aed", "2026-12-29T20:05:09.083047+00:00"),
     "Jordan DOS": ("374233909f4de1912eda8fdc49b4c413e9abdc9765e9f4fb91a6a67d6bd4684f", "2026-12-29T20:07:56.934426+00:00"),

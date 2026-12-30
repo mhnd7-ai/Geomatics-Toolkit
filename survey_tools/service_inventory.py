@@ -282,9 +282,9 @@ def collect_services(cache, audit, check, country="", history=None):
             receipts[name]["locator"] = (
                 "Unique UAI IDs in Ecole, Collège, Lycée, excluding region 00"
             )
-            add(iso, "registry_schools", sum(data.values()), name, REGISTER)
-            for area, n in sorted(data.items()):
-                add(iso, "registry_schools", n, name, REGISTER, None, area, "region")
+            from .civic_services import french_schools
+
+            french_schools(data, add)
         elif iso == "IND":
             for key, value in data.items():
                 add(
@@ -297,6 +297,9 @@ def collect_services(cache, audit, check, country="", history=None):
                 )
         else:
             raw[name] = data
+    from .civic_services import collect_civic
+
+    collect_civic(wanted, read, add, series, receipts, check)
     if len(raw) == 2:
         verified = {}
         for year, n, areas, ok in check_years(
@@ -403,7 +406,12 @@ def service_observations(audit, countries):
         row.update(
             area=area, area_name=area, administrative_level=level, source_category=scope
         )
-        if scope == COMMUNITY:
+        if source == "OurAirports":
+            row.update(
+                license="OurAirports public domain",
+                validation_status="directory records only",
+            )
+        elif scope == COMMUNITY:
             row.update(
                 license="Wikidata CC0", validation_status="community records only"
             )

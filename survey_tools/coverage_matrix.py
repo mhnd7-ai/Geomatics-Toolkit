@@ -278,6 +278,7 @@ UNITS = {
     "medicare_ids_release_year": "registered IDs",
 }
 LEVEL = {
+    "OurAirports":"municipality", "Brunei MOE":"district", "Hong Kong EDB":"region",
     REGIONAL: "planning region", "PSA beds": "region",
     "PSA hospitals": "region", "PSA schools": "region",
     "Malaysia MOE": "district",

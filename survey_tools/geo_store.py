@@ -29,7 +29,7 @@ HOSTS = set(
     "services.ga.gov.au gateway.euro.who.int nhm.tn.gov.in data.cms.gov ec.europa.eu population.un.org api.uis.unesco.org sdmx.oecd.org www.mohp.gov.eg health.data.ny.gov www150.statcan.gc.ca www.opendata.nhs.scot production-raw-data-api.s3.amazonaws.com ghoapi.azureedge.net api.worldbank.org storage.data.gov.my api.data.gov.my storage.dosm.gov.my www.scotlandscensus.gov.uk www.nisra.gov.uk services-eu1.arcgis.com unstats.un.org www.capmas.gov.eg:8080 api.census.gov services1.arcgis.com services5.arcgis.com ws.cso.ie servicodados.ibge.gov.br sis.gov.eg www.sis.gov.eg www.nomisweb.co.uk geoftp.ibge.gov.br www2.census.gov www.inegi.org.mx apisidra.ibge.gov.br gis.earthdata.nasa.gov data.source.coop data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de hub.worldpop.org data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
 )
 PUBLICATIONS = frozenset(
-    "www.education.gov.za new.cisstat.org www.geostat.ge stat.uz www.armstat.am stat.gov.kz www.moh.gov.om "
+    "www.deps.gov.bn nsb.gov.bt www.education.gov.za new.cisstat.org www.geostat.ge stat.uz www.armstat.am stat.gov.kz www.moh.gov.om "
     "hdc.gov.mn www.ecuadorencifras.gob.ec dosweb.dos.gov.jo www.nhc.gov.cn www.kemkes.go.id "
     "fcsc.gov.ae www.stats.gov.sa www.dosm.gov.my www.pbs.gov.pk".split()
 )
@@ -54,6 +54,10 @@ def managed():
 
 
 def safe_url(url):
+    if url.startswith(("https://davidmegginson.github.io/","https://mohesr.gov.eg/","https://internationalschools.edb.gov.hk/")):
+        from .civic_services import AIR, EGY, HK
+        if url in (AIR, EGY, HK):
+            return urlsplit(url).hostname
     if url.startswith("https://laichau.gov.vn/"):
         from .hospital_updates import VIETNAM
         if url == VIETNAM:
@@ -249,7 +253,7 @@ def transfer(
                 from .publisher_routes import PAGES
                 hot_report = re.fullmatch(r"https://production-raw-data-api\.s3\.amazonaws\.com/ISO3/[A-Z]{3}/(health|education)_facilities/hotosm_[a-z]{3}_\1_facilities_report\.html",url)
                 from .coverage_expansion import EURO, INDIA
-                calendar = mime=="text/html" and (host in {"laichau.gov.vn","www.ugc.gov.in","www.pib.gov.in"} or url in {"https://unstats.un.org/home/nso_sites/","https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/","https://opendata.paho.org/en/core-indicators/download-dataset"} or url==EURO or hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
+                calendar = mime=="text/html" and (host in {"mohesr.gov.eg","internationalschools.edb.gov.hk","laichau.gov.vn","www.ugc.gov.in","www.pib.gov.in"} or url in {"https://unstats.un.org/home/nso_sites/","https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/","https://opendata.paho.org/en/core-indicators/download-dataset"} or url==EURO or hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
                 pdf = mime=="application/pdf" and (url==INDIA or host in PUBLICATIONS or host in {"www.capmas.gov.eg","sis.gov.eg","www.sis.gov.eg"})
                 if not calendar and not pdf and mime not in {
                     "application/json",
@@ -395,6 +399,9 @@ def validate_file(path, kind):
     elif kind == "nga_facilities":
         if not head.startswith(b"id,name,global_id,"):
             raise GeoError("Unexpected facility CSV")
+    elif kind == "airports_csv":
+        if not head.decode("utf-8-sig", errors="ignore").startswith('"id","ident","type","name",'):
+            raise GeoError("Unexpected airport directory")
     elif kind == "inventory_csv":
         if not head.decode("utf-8-sig", errors="replace").startswith(("school_name,", "Id,Name,Latitude,Longitude,")):
             raise GeoError("Unexpected inventory header")

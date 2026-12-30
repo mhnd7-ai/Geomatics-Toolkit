@@ -43,6 +43,13 @@ def exercise(root):
         entries = {r["area"]:int(r["value"]) for r in regions if r["iso3"] == iso and r["indicator"] == metric}
         assert len(entries) == count and sum(entries.values()) == int(lookup[iso][metric]), (iso, metric, entries)
     print("F8.2.7-F frozen country totals reconciled to 7 regional tables",flush=True)
+    assert services["BTN"]["hospitals"] == 59 and services["BRN"]["hospitals"] == 7
+    assert services["EGY"]["private_universities"] == 36
+    districts = [x for x in trial_report["service_rows"] if x[0]=="BRN" and x[1]=="schools" and x[6]]
+    assert len(districts)==4 and sum(x[2] for x in districts)==services["BRN"]["schools"]==259
+    cards = Path(trial["CARDS"]).read_text(encoding="utf8")
+    assert "Brunei Muara" in cards and "Bhutan NSB" in cards and "__DATA__" not in cards
+    print("F8.2.7-G verified Egypt, Bhutan, four Brunei districts and offline cards",flush=True)
     print("F8.2.7-A discovery option and offline execution passed", flush=True)
     output = processing.run("surveytools:country_coverage",dict(OFFLINE=True,OUTPUT=str(root/"audit195")))
     report = json.loads(Path(output["JSON"]).read_text())

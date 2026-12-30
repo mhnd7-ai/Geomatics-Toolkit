@@ -353,6 +353,9 @@ def update(
             history,
             audit["receipts"],
         )
+        if "services" in audit:
+            from .place_cards import export_current
+            result["cards"]=export_current(db,root,audit["as_of"],check)
     if "services" in audit:
         from .geo_resume import atomic
         target="services-"+(country or "world")+("-partial" if audit["failures"] else "")+".json"
