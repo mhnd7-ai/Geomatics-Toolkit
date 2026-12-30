@@ -58,7 +58,7 @@ python scripts/hospital_audit.py "$STATE" "$NEW_DIRECTORY" --offline
 python scripts/build_plugin.py dist
 ```
 
-The matrix includes cached alternatives that may be absent from a clean offline run. Linux Python 3.12 standalone tests passed (286). The packaged QGIS 3.40.6 host passed 99 tests and the installed Desktop reran the same 99. Both packaged workflows use frozen826b.py with QGIS Processing on the Python path, Poppler and English Tesseract (including a synthetic image-only layout) for both new algorithms, eight national CSV records, Cairo and Alexandria in synthetic vector containers, and existing regional checks. Run-specific CI results are in PR #49. The benchmark checks every synthetic CSV row including order without writing JSON. Peak RSS is process memory in KiB, one process per size, not a QGIS memory guarantee.
+The matrix includes cached alternatives that may be absent from a clean offline run. Linux Python 3.12 standalone tests passed (286). The packaged QGIS 3.40.6 host passed 99 tests. On Desktop the Ctrl+F focus assertion in test_keyboard_accessibility failed once (98 passed). The same ZIP passed all 99 in a fresh Xvfb profile. Focus timing remains unconfirmed. No test was weakened. Both packaged workflows use frozen826b.py with QGIS Processing on the Python path, Poppler and English Tesseract (including a synthetic image-only layout) for both new algorithms, eight national CSV records, Cairo and Alexandria in synthetic vector containers, and existing regional checks. Run-specific CI results are in PR #49. The benchmark checks every synthetic CSV row including order without writing JSON. Peak RSS is process memory in KiB, one process per size, not a QGIS memory guarantee.
 
 ## دليل الاستخدام والنتائج
 

@@ -2,7 +2,7 @@
 
 import re
 import unicodedata
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
@@ -338,7 +338,7 @@ def extract_file(
         raise ValueError("Use a public source citation")
     path = Path(path).absolute()
     digest = fingerprint(path, check)
-    stamp = datetime.now(UTC).isoformat()
+    stamp = datetime.now(timezone.utc).isoformat()
     for local, member in documents(path, check):
         sha = digest if local == path else fingerprint(local, check)
         fmt = kind or local.suffix.lower()[1:]
