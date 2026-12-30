@@ -132,7 +132,7 @@ def coverage(path, country, areas, check):
                 scope="User-supplied hospital roster only. Completeness of roster not established.")
 
 
-def satellite(cache, points, check, limit=3):
+def satellite(cache, points, check, limit=3, *, samples=None):
     """Sample a bounded number of ESA tiles. Class 50 means built up."""
     from osgeo import gdal
     if not 1 <= limit <= 100:
@@ -156,12 +156,18 @@ def satellite(cache, points, check, limit=3):
                             or not ds.GetSpatialRef() or ds.GetSpatialRef().GetAuthorityCode(None)!="4326"
                             or any(abs(a-b)>1e-9 for a,b in zip(ds.GetGeoTransform(),(x,1/12000,0,y+3,0,-1/12000)))):
                         raise GeoError("Unexpected WorldCover grid")
+                    tile_samples = {}
                     for lon,lat in grouped[x,y]:
                         check()
                         pixel = ds.ReadRaster(min(35999,int((lon-x)*12000)),35999-min(35999,int((lat-y)*12000)),1,1)
                         if pixel and pixel[0] in (10,20,30,40,50,60,70,80,90,95,100):
+                            tile_samples[lon,lat] = pixel[0]
+                    if samples is not None:
+                        samples.update(tile_samples)
+                    for point in grouped[x,y]:
+                        if point in tile_samples:
                             valid += 1
-                            built += int(pixel[0]==50)
+                            built += int(tile_samples[point]==50)
                     receipts.append(dict(url=url,sha256=info["sha256"],retrieved=info.get("retrieved")))
                 finally:
                     ds = None

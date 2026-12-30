@@ -33,7 +33,7 @@ PUBLICATIONS = frozenset(
     "hdc.gov.mn www.ecuadorencifras.gob.ec dosweb.dos.gov.jo www.nhc.gov.cn www.kemkes.go.id "
     "fcsc.gov.ae www.stats.gov.sa www.dosm.gov.my www.pbs.gov.pk".split()
 )
-HOSTS.update(PUBLICATIONS, {"openstat.psa.gov.ph", "www.data.gov.qa","www.data.gov.bh","sdmx.data.unicef.org", "opendata.paho.org", "www.moh.gov.sg"})
+HOSTS.update(PUBLICATIONS, {"data.gov.sg", "openstat.psa.gov.ph", "www.data.gov.qa","www.data.gov.bh","sdmx.data.unicef.org", "opendata.paho.org", "www.moh.gov.sg"})
 AGENT = "Geomatics-Toolkit/1.10.1 (+https://github.com/mhnd7-ai/Geomatics-Toolkit)"
 MB = 1024**2
 
@@ -197,8 +197,8 @@ def transfer(
                 if recovery else Request(url, headers=headers)
             )
             if psa_table:
-                from .psa_facilities import HOSPITALS, SCHOOLS
-                if url not in (HOSPITALS, SCHOOLS):
+                from .psa_facilities import BEDS, HOSPITALS, SCHOOLS
+                if url not in (BEDS, HOSPITALS, SCHOOLS):
                     raise GeoError("Unapproved PSA table")
                 request = Request(url, data=b'{"query":[],"response":{"format":"json"}}',
                                   headers={**headers, "Content-Type": "application/json"})

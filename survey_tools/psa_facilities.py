@@ -15,10 +15,16 @@ EDU = tuple(
     for stage in STAGES
     for prefix in ("", "public_", "private_")
 )
-TABLES = {"PSA hospitals": (HOSPITALS, HOSP), "PSA schools": (SCHOOLS, EDU)}
+BEDS = BASE + "C9/0193E2BABC0.px"
+CAPACITY = ("authorized_beds", "public_authorized_beds", "private_authorized_beds")
+TABLES = {
+    "PSA beds": (BEDS, CAPACITY),
+    "PSA hospitals": (HOSPITALS, HOSP),
+    "PSA schools": (SCHOOLS, EDU),
+}
 
 
-def dimensions(path, school):
+def dimensions(path, school, beds=False):
     doc = json.loads(path.read_bytes())
     dims = doc["variables"]
     names = (
@@ -31,6 +37,9 @@ def dimensions(path, school):
         if school
         else "TABLE 9.18 Number of Regulated Hospitals by Type and by Region: "
     )
+    if beds:
+        names[0] = "Regions"
+        prefix = "TABLE 9.17 Number of Authorized Bed Capacity by Type and by Region: "
     if not doc["title"].startswith(prefix) or [v["code"] for v in dims] != names:
         raise ValueError("Unexpected PSA table")
     for v in dims:
@@ -77,7 +86,7 @@ def dimensions(path, school):
     return doc["title"], names, [""] + [s.lstrip(".") for s in regions[1:]], years
 
 
-def values(path, meta, school):
+def values(path, meta, school, beds=False):
     title, names, regions, years = meta
     data = json.loads(path.read_bytes())
     if [c["code"] for c in data["columns"]] != names + [title]:
@@ -101,7 +110,9 @@ def values(path, meta, school):
             if counts[0] != counts[1] + counts[2]:
                 raise ValueError("Sector mismatch")
             columns.append(counts)
-            keys = EDU[level * 3 : level * 3 + 3] if school else HOSP
+            keys = (
+                EDU[level * 3 : level * 3 + 3] if school else CAPACITY if beds else HOSP
+            )
             rows.extend((area, years[y], k, v) for k, v in zip(keys, counts))
         if any(col[0] != sum(col[1:]) for col in zip(*columns)):
             raise ValueError("Regional mismatch")
@@ -115,12 +126,15 @@ def collect_psa(load, put, audit):
             source + " dimensions",
             url,
             "json",
-            lambda p, flag=school: dimensions(p, flag),
+            lambda p, flag=school, beds=url == BEDS: dimensions(p, flag, beds),
         )
         if not meta:
             continue
         records = load(
-            source, url, "psa_table", lambda p, m=meta, flag=school: values(p, m, flag)
+            source,
+            url,
+            "psa_table",
+            lambda p, m=meta, flag=school, beds=url == BEDS: values(p, m, flag, beds),
         )
         if not records:
             continue

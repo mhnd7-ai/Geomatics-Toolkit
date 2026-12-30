@@ -6,7 +6,8 @@ import re
 from .hospital_updates import NATIONAL, PDF
 from .coverage_editions import EDITIONS
 from .coverage_expansion import METRICS
-from .psa_facilities import EDU
+from .psa_facilities import CAPACITY, EDU
+from .singapore_schools import METRICS as SG_METRICS, MOE, REGIONAL
 
 # English ISO 3166-1 short names (iso-codes). Identifiers define scope.
 NAMES = {
@@ -274,6 +275,7 @@ UNITS = {
     "medicare_ids_release_year": "registered IDs",
 }
 LEVEL = {
+    REGIONAL: "planning region", "PSA beds": "region",
     "PSA hospitals": "region", "PSA schools": "region",
     "Malaysia MOE": "district",
     "DBE ZA": "province",
@@ -325,7 +327,7 @@ def scope(key, region):
         )
     if key in ("WPP2024", "SP.POP.TOTL"):
         return "international estimate"
-    if key in ("PSA hospitals", "PSA schools") or key in NATIONAL or key in EDITIONS or key in ("CAPMAS hospitals", "Singapore MOH"):
+    if key in (MOE, "PSA beds", "PSA hospitals", "PSA schools") or key in NATIONAL or key in EDITIONS or key in ("CAPMAS hospitals", "Singapore MOH"):
         return "official national statistics"
     return "international compilation"
 
@@ -396,7 +398,7 @@ def observation(audit, row, metric, key, value, year, area="", flag=""):
 def observations(audit):
     countries = {r["iso"]: r for r in audit["countries"]}
     for row in countries.values():
-        for metric in (*METRICS, *EXTRA, *(EDU if row["iso"] == "PHL" else ())):
+        for metric in (*METRICS, *EXTRA, *((*EDU, *CAPACITY) if row["iso"] == "PHL" else SG_METRICS if row["iso"]=="SGP" else ())):
             key = row.get(metric + "_source", "")
             code = (
                 next(

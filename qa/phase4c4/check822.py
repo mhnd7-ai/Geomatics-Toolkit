@@ -53,3 +53,23 @@ def exercise(root):
         assert audit["hospital_coverage"]["pct"] == 50
         assert audit["worldcover"]["valid"]+audit["worldcover"]["missing"] == 1
         print("F8.2.5 offline",iso,flush=True)
+        # Real Processing and cache paths, synthetic point and simulated Earth Engine response.
+        target = "surveytools:facility_satellite"
+        params = dict(POINTS=out["POINTS"], MODE=1, PROJECT="test-project", YEAR=2025)
+        with patch("survey_tools.geo_store.default_root",return_value=folder/"cache"), \
+                patch("survey_tools.earth_engine_cloud.sdk") as sdk, \
+                patch("survey_tools.dynamic_world.expression") as query:
+            query.return_value.getInfo.return_value={"features":[{"properties":{
+                "slot":0,"prior":.15,"current":.65,"prior_n":6,"current_n":8}}]}
+            for attempt in range(2):
+                checked = processing.run(target,dict(params,OFFLINE=bool(attempt),
+                                         OUTPUT=str(folder/f"dw{attempt}")))
+                props=json.loads(Path(checked["SITES"]).read_text())["features"][0]["properties"]
+                assert props["source"]=="dynamic_world" and abs(props["dw_change"]-.5)<1e-8
+                assert props["esa_class"] is None
+            assert sdk.call_count==query.call_count==1
+            missing=processing.run(target,dict(params,YEAR=2024,MODE=2,OFFLINE=True,
+                                   OUTPUT=str(folder/"missing")))
+            assert json.loads(Path(missing["JSON"]).read_text())["by_source"]=={"missing":1}
+            assert sdk.call_count==1
+        print("F8.2.7-C simulated Earth Engine, offline replay and missing data",iso,flush=True)

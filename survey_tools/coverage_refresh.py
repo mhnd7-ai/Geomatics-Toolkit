@@ -15,9 +15,11 @@ from .geo_store import Cache, safe_url
 from .health_data import number
 from .hospital_updates import PDF
 from .psa_facilities import TABLES
+from .singapore_schools import METRICS as SG_METRICS, MOE, REGIONAL
 
 # Empty country lists denote shared bulk tables.
 ROUTES = {
+    MOE: ("SGP", " ".join(SG_METRICS)), REGIONAL: ("SGP", " ".join(SG_METRICS)),
     "SP.POP.TOTL": ("", "population"),
     "WPP2024": ("", "population un_population_2023"),
     "WHS6_102": ("", "beds_per_10000"),
@@ -52,6 +54,7 @@ ROUTES.update({k: (" ".join(v[-1]), "hospitals") for k, v in PDF.items()})
 for _source, (_, _keys) in TABLES.items():
     ROUTES[_source] = ROUTES[_source + " dimensions"] = ("PHL", " ".join(_keys))
 FACILITY_METRICS = {m for _, keys in FACILITY_ROUTES.values() for m in keys.split()}
+FACILITY_METRICS.update(SG_METRICS)
 FACILITY_METRICS.update(key for _, keys in TABLES.values() for key in keys)
 INDICATORS = sorted({m for _, fields in ROUTES.values() for m in fields.split()}
                     | FACILITY_METRICS | {"facility_counts", "mapped_education"})
@@ -62,6 +65,8 @@ def selected(source, country, metric):
         return metric == "mapped" and (not country or country == source[4:])
     countries, fields = ROUTES[source]
     if metric == "facility_counts":
+        if source in (MOE, REGIONAL):
+            return country in ("", "SGP")
         return source.startswith("PSA ") and country in ("", "PHL")
     return (not country or not countries or country in countries.split()) and (
         not metric or metric in fields.split()

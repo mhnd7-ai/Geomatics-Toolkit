@@ -1,0 +1,119 @@
+{
+  "features": 62,
+  "distinct_locations": 62,
+  "scope": "Land cover only. No facility type, operation or official totals inferred.",
+  "offline": true,
+  "dynamic_world": {
+    "asset": "GOOGLE/DYNAMICWORLD/V1",
+    "years": [
+      2024,
+      2025
+    ],
+    "scale_m": 10,
+    "fetched": 0,
+    "cached": 0,
+    "failed": 0,
+    "skipped": 10,
+    "offline": true,
+    "receipts": [],
+    "credit": "Dynamic World V1, Google and WRI, CC BY 4.0"
+  },
+  "minimum_images": 3,
+  "worldcover": {
+    "valid": 62,
+    "built": 49,
+    "missing": 0,
+    "receipts": [
+      {
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18W102_Map.tif",
+        "sha256": "a75bb2f00cc7854203d748d2ca2de8a467b99abd067f5619b30e182eb04d7fda",
+        "retrieved": "2026-12-30T02:44:06.590697+00:00"
+      },
+      {
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S24W048_Map.tif",
+        "sha256": "6ae0e5a620216c30dab28ffd1f4b35321b5ce0462cc72e1056174e0460c6a7d2",
+        "retrieved": "2026-12-30T02:43:57.146190+00:00"
+      },
+      {
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S27E027_Map.tif",
+        "sha256": "92d501e71e9e5f215bfc787cd1eb9b0ba1b86ea36f7c1abd41b84484dffda123",
+        "retrieved": "2026-12-30T02:44:13.482757+00:00"
+      },
+      {
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E036_Map.tif",
+        "sha256": "5761b0732368ca8b446e4c31b1a6dc99ac246f6ec028b052a4978b5df6b278ca",
+        "retrieved": "2026-12-30T02:44:31.819212+00:00"
+      },
+      {
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E042_Map.tif",
+        "sha256": "0c21c319e73aa4923c4d10ce96fc574027eccfa114c63250f6a09e7cd8f0776e",
+        "retrieved": "2026-12-30T02:44:23.882194+00:00"
+      },
+      {
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E078_Map.tif",
+        "sha256": "a2de57f330a5a2e36014a3d0e86e8538f3b014d6ed8d7070165a2288a8e4b899",
+        "retrieved": "2026-12-30T02:44:18.070052+00:00"
+      },
+      {
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W075_Map.tif",
+        "sha256": "d6cf7a694c0c70132b82b0647ae699fc499dc2c345b5b62a09bc8f65d80b7748",
+        "retrieved": "2026-12-30T02:43:49.513619+00:00"
+      },
+      {
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30E027_Map.tif",
+        "sha256": "a286a019c9c6ec2e317256264a9c9cfd40033d4ef5a880056d4b69c02830c7d8",
+        "retrieved": "2026-12-30T02:43:43.799034+00:00"
+      }
+    ],
+    "failed": [],
+    "skipped_tiles": 0,
+    "credit": "ESA WorldCover 2021 v200 CC BY 4.0, modified Copernicus Sentinel data",
+    "scope": "Land cover at interior points only, not facility classification"
+  },
+  "by_source": {
+    "worldcover_2021": 62
+  },
+  "country_samples": {
+    "EGY": {
+      "valid": 1,
+      "built": 1,
+      "sample": "city control"
+    },
+    "USA": {
+      "valid": 1,
+      "built": 1,
+      "sample": "city control"
+    },
+    "BRA": {
+      "valid": 10,
+      "built": 9,
+      "sample": "school"
+    },
+    "MEX": {
+      "valid": 10,
+      "built": 7,
+      "sample": "school"
+    },
+    "ZAF": {
+      "valid": 10,
+      "built": 8,
+      "sample": "school"
+    },
+    "LKA": {
+      "valid": 10,
+      "built": 8,
+      "sample": "school"
+    },
+    "DJI": {
+      "valid": 10,
+      "built": 5,
+      "sample": "school"
+    },
+    "ETH": {
+      "valid": 10,
+      "built": 10,
+      "sample": "hospital"
+    }
+  },
+  "host": "3.40.6-Bratislava"
+}

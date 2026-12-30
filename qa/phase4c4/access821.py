@@ -59,6 +59,7 @@ def administrative(tmp, iso, folder, expected):
 
 
 def acceptance(tmp):
+    live_satellite(tmp)
     world_coverage(tmp)
     for iso in WINDOWS:
         run(tmp,iso)
@@ -81,5 +82,27 @@ def world_coverage(tmp):
     print("F8.2.5 regions",dict(Counter(r["iso"] for r in report["regional"])),flush=True)
     print("F8.2.5 Egypt",cap["year"],cap.get("origin","parsed_pdf"),flush=True)
     print("F8.2.5 live",report["coverage"],"HDX",sum("osm_extract" in r for r in report["countries"]),flush=True)
+    print("F8.2.7-C official sources", {r["iso"]: [r.get("schools"),r.get("authorized_beds")] for r in report["countries"] if r["iso"] in ("SGP","PHL")},flush=True)
     import check826
     check826.verify(tmp/"world195", report)
+
+
+def live_satellite(tmp):
+    """Public city controls in Alexandria and Colombo, not facility identities."""
+    source = tmp / "screening-controls.geojson"
+    source.write_text(json.dumps({"type":"FeatureCollection","features":[
+        {"type":"Feature", "properties":{}, "geometry":{"type":"Point","coordinates":xy}}
+        for xy in [(29.92,31.20),(79.86,6.93)]]}))
+    previous = None
+    for i in range(2):
+        result = processing.run("surveytools:facility_satellite",dict(
+            POINTS=str(source),MODE=0 if not i else 2,OFFLINE=bool(i),TILE_LIMIT=2,
+            OUTPUT=str(tmp/("satellite-control-"+str(i)))))
+        report = json.loads(Path(result["JSON"]).read_text())
+        assert report["by_source"] == {"worldcover_2021":2}, report
+        values = [r["properties"]["esa_class"]
+                  for r in json.loads(Path(result["SITES"]).read_text())["features"]]
+        assert values[0] == 50 and all(v is not None for v in values)
+        assert previous is None or previous == values
+        previous = values
+    print("F8.2.7-C live ESA and offline fallback, Alexandria and Colombo",previous,flush=True)

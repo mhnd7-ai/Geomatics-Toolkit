@@ -127,8 +127,9 @@ def write_discovery(stage, audit):
     if "facility_counts" in audit:
         from .coverage_matrix import observations
         from .psa_facilities import TABLES
+        from .singapore_schools import MOE, REGIONAL
         data = [r for r in observations(audit) if r["value"] is not None and
-                (r["publisher"] in (*TABLES, "Malaysia MOE", "DBE ZA")
+                (r["publisher"] in (*TABLES, MOE, REGIONAL, "Malaysia MOE", "DBE ZA")
                  or r["source_category"] == "facility inventory")]
     else:
         data = []
