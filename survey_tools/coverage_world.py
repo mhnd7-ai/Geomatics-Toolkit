@@ -74,6 +74,8 @@ def collect(cache, check, reports=False, *, history=None, include=lambda source:
                         previous_value=results[iso][name],previous_source=results[iso][name+"_source"],new_year=y))
                 results[iso].update({name:v,name+"_year":y,name+"_source":source})
 
+    from .facility_indicators import integrate as add_indicators
+    add_indicators(load,put,results)
     for name, code in zip(indicators,("SP.POP.TOTL","WHS6_102","HWF_0002","HWF_0007")):
         bank = name=="population"
         url = BANK.format(code) if bank else WHO+code

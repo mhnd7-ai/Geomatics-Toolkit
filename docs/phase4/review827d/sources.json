@@ -1,0 +1,26 @@
+{
+  "DEVICES00": {
+    "url": "https://ghoapi.azureedge.net/api/DEVICES00",
+    "alternative": false,
+    "cache": "download",
+    "retrieved": "2026-12-30T03:16:09.466867+00:00",
+    "sha256": "cb94670963f1c90791f1e4606643f8b661bd01b9dbafcc4a52caf67993fefea5",
+    "stale": false
+  },
+  "SCHBSP.1.WELEC": {
+    "url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=SCHBSP.1.WELEC&start=2008",
+    "alternative": false,
+    "cache": "download",
+    "retrieved": "2026-12-30T03:16:12.084411+00:00",
+    "sha256": "a8f36fa169e8ab5cf184b29976ca7699fabd143a2d8fd006aeede3ee685728fc",
+    "stale": false
+  },
+  "SCHBSP.1.WINTERN": {
+    "url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=SCHBSP.1.WINTERN&start=2008",
+    "alternative": false,
+    "cache": "download",
+    "retrieved": "2026-12-30T03:16:15.143873+00:00",
+    "sha256": "744ee8bead2129bb20265e83c45194078c9d868b575ad4432def4680588775d9",
+    "stale": false
+  }
+}

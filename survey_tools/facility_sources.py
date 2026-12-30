@@ -2,9 +2,7 @@
 import csv
 import io
 import json
-import math
 import re
-import unicodedata
 from html.parser import HTMLParser
 from urllib.parse import quote
 from zipfile import ZipFile
@@ -19,6 +17,7 @@ NY = "https://health.data.ny.gov/"
 CA = "https://www150.statcan.gc.ca/n1/en/pub/13-26-0001/2020001/ODHF_v1.1.zip"
 NHS = "https://www.opendata.nhs.scot/"
 HDX = "https://data.humdata.org/api/3/action/"
+EDUCATION = {"school", "college", "university", "kindergarten"}
 TYPES = {"laboratory", "ambulance_station", "hospital", "clinic", "pharmacy", "doctors", "dentist", "health_post",
          "ambulatory", "residential", "treatment_center"}
 
@@ -78,7 +77,7 @@ def ministry(path):
 
 def site(uid, name, kind, x, y, provider, method="point"):
     x, y = float(x), float(y)
-    if not (-180<=x<=180 and -90<=y<=90) or (x==0 and y==0) or kind not in TYPES:
+    if not (-180<=x<=180 and -90<=y<=90) or (x==0 and y==0) or kind not in TYPES | EDUCATION | {"unknown"}:
         raise ValueError("Invalid location or type")
     if not uid or not isinstance(name,str):
         raise ValueError("Missing site identity")
@@ -146,24 +145,26 @@ def inactive(tags):
             or str(tags.get("opening_hours","")).lower()=="closed")
 
 
-def osm_sites(path, iso, second, check, closed=None):
+def osm_sites(path, iso, second, check, closed=None, *, education=False):
+    member = "education_facilities.geojson" if education else "health_facilities.geojson"
+    types = EDUCATION if education else TYPES
     from qgis.core import QgsGeometry
     if second:
         obj = json_data(path)
     else:
         with ZipFile(path) as z:
-            if z.getinfo("README.txt").file_size>65536 or z.getinfo("health_facilities.geojson").file_size>128*MB:
+            if z.getinfo("README.txt").file_size>65536 or z.getinfo(member).file_size>128*MB:
                 raise ValueError("Oversize extract")
             if not re.search(r"Country \(ISO3\):\s*"+iso+r"\b",z.read("README.txt").decode()):
                 raise ValueError("Wrong OSM country")
-            obj = json.loads(z.read("health_facilities.geojson"))
+            obj = json.loads(z.read(member))
     if obj["type"]!="FeatureCollection":
         raise ValueError("Invalid collection")
     result = []
     for f in obj["features"]:
         check()
         tags = f["properties"]
-        kind = next((tags.get(k) for k in ("amenity","healthcare","emergency") if tags.get(k) in TYPES), None)
+        kind = next((tags.get(k) for k in ("amenity","healthcare","emergency") if tags.get(k) in types), None)
         geom = f.get("geometry")
         if not kind or not geom:
             continue
@@ -287,35 +288,5 @@ def discover(cache, iso, supplemental, check):
 
 
 def deduplicate(sites, check):
-    """Keep provider order. Only join same-type named cross-source records within 20 m."""
-    from itertools import product
-    kept, merged, seen, grid = [], [], {}, {}
-    for s in sites:
-        check()
-        name = " ".join(unicodedata.normalize("NFKC",s["name"]).casefold().split())
-        lon, lat = math.radians(s["lon"]),math.radians(s["lat"])
-        xyz = (math.cos(lat)*math.cos(lon), math.cos(lat)*math.sin(lon), math.sin(lat))
-        cell = tuple(math.floor(x*6371008.8/20) for x in xyz)
-        other = seen.get(s["uid"])
-        reason = "source id"
-        if other and (other["category"]!=s["category"] or (other["lon"],other["lat"])!=(s["lon"],s["lat"])):
-            raise ValueError("Conflicting facility identifier")
-        if not other and name:
-            reason = "same normalized name and type within 20 m"
-            for key in product(*(range(v-1,v+2) for v in cell)):
-                for v,old in grid.get((name,s["category"],key),()):
-                    conflict = any(old.get(k) and s.get(k) and old[k].casefold()!=s[k].casefold()
-                                   for k in ("address","postcode"))
-                    if not conflict and old["provider"]!=s["provider"] and math.dist(v,xyz)*6371008.8<=20:
-                        other = old
-                        break
-                if other:
-                    break
-        seen[s["uid"]] = s
-        if other:
-            merged.append(dict(kept=other["uid"], removed=s,reason=reason))
-        else:
-            kept.append(s)
-            if name:
-                grid.setdefault((name,s["category"],cell),[]).append((xyz,s))
-    return kept,merged
+    from .facility_ai import reconcile
+    return reconcile(sites, check)

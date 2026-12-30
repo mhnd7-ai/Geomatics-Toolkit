@@ -55,6 +55,10 @@ def administrative(tmp, iso, folder, expected):
     assert len(report["areas"]) == expected and report["sites"] > 0
     assert report["national"]["iso"] == iso and report["national"]["national_only"]
     assert Path(result["PDF"]).read_bytes().rstrip().endswith(b"%%EOF")
+    review = processing.run("surveytools:facility_review",dict(POINTS=[result["POINTS"]],OUTPUT=str(tmp/(iso+"-review"))))
+    evidence=json.loads(Path(review["JSON"]).read_text())
+    assert evidence["inputs"]==report["sites"]==evidence["retained"]
+    print("F8.2.7-D administrative",iso,expected,evidence["decisions"],flush=True)
     print("F8.2.1 administrative",iso,expected,report["sites"],flush=True)
 
 
@@ -82,6 +86,8 @@ def world_coverage(tmp):
     print("F8.2.5 regions",dict(Counter(r["iso"] for r in report["regional"])),flush=True)
     print("F8.2.5 Egypt",cap["year"],cap.get("origin","parsed_pdf"),flush=True)
     print("F8.2.5 live",report["coverage"],"HDX",sum("osm_extract" in r for r in report["countries"]),flush=True)
+    from survey_tools.facility_indicators import FIELDS
+    print("F8.2.7-D coverage",{k:sum(k in row for row in report["countries"]) for k in FIELDS.values()},flush=True)
     print("F8.2.7-C official sources", {r["iso"]: [r.get("schools"),r.get("authorized_beds")] for r in report["countries"] if r["iso"] in ("SGP","PHL")},flush=True)
     import check826
     check826.verify(tmp/"world195", report)

@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 from .coverage_editions import EDITIONS
 from .coverage_matrix import EDUCATION_MAP, LEVEL, NAMES, UNITS, observations
 from .coverage_world import collect
+from .facility_indicators import FIELDS
 from .facility_counts import ROUTES as FACILITY_ROUTES, integrate
 from .geo_store import Cache, safe_url
 from .health_data import number
@@ -49,6 +50,7 @@ ROUTES = {
     "HDX": ("", "mapped"),
     "eHealth Africa via HDX": ("NGA", "facility_records"),
 }
+ROUTES.update({k: ("", v) for k, v in FIELDS.items()})
 ROUTES.update({k: (v[0], " ".join(v[-1])) for k, v in EDITIONS.items()})
 ROUTES.update({k: (" ".join(v[-1]), "hospitals") for k, v in PDF.items()})
 for _source, (_, _keys) in TABLES.items():

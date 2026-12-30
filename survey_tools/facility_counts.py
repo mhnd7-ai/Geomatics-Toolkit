@@ -233,3 +233,81 @@ def integrate(cache, audit, check, country="", metric=""):
             for key, value in values.items():
                 if not metric or metric == key:
                     rows.append((iso, source, key, value, year, area, level))
+
+
+def inventory_points(cache, iso, check, report):
+    """Only supported extracts. Giga IDs identify rows within one edition."""
+    from .facility_sources import site
+
+    def read(tag, url, kind, parser):
+        result, receipt = retrieve(
+            cache, [(url, kind, parser)], report["failures"], check
+        )
+        if receipt:
+            report["receipts"][tag] = receipt
+        return result
+
+    url = FILES[iso]
+    meta = read(
+        "HDX metadata",
+        CATALOGUE + url.split("/")[4],
+        "json",
+        lambda p: metadata(p, iso),
+    )
+    if not meta:
+        return []
+
+    def parse(path):
+        if path.stat().st_size != meta["size"]:
+            raise ValueError("Inventory size changed")
+        (health if iso == "ETH" else schools)(path, check)
+        edition = filehash(path, check)
+        result = []
+        kinds = {
+            "Hospital": "hospital",
+            "Clinic": "clinic",
+            "Pharmacy": "pharmacy",
+            "Laboratories": "laboratory",
+            "Health Post": "health_post",
+        }
+        skipped = 0
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            for i, r in enumerate(csv.DictReader(stream, strict=True), 1):
+                check()
+                if iso == "ETH":
+                    if r["Status"] != "Approved" or r["Type"] not in kinds:
+                        continue
+                    try:
+                        row = site(
+                            "ETH:" + r["Id"],
+                            r["Name"],
+                            kinds[r["Type"]],
+                            r["Longitude"],
+                            r["Latitude"],
+                            "HDX ETH",
+                        )
+                    except ValueError:
+                        skipped += 1
+                        continue
+                    row["region"] = r["admin1Pcod"]
+                else:
+                    row = site(
+                        f"{iso}:{edition}:{i}",
+                        r["school_name"],
+                        "school",
+                        r["longitude"],
+                        r["latitude"],
+                        "Giga",
+                    )
+                    row["education_level"] = r["education_level"]
+                result.append(row)
+                if len(result) > 100000:
+                    raise ValueError("Inventory exceeds review budget")
+        return result, skipped
+
+    data = read("HDX inventory", url, "inventory_csv", parse)
+    if not data:
+        return []
+    report["receipts"]["HDX inventory"].update(meta)
+    report["skipped_invalid_locations"] = data[1]
+    return data[0]

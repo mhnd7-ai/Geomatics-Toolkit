@@ -5,6 +5,7 @@ import re
 
 from .hospital_updates import NATIONAL, PDF
 from .coverage_editions import EDITIONS
+from .facility_indicators import FIELDS
 from .coverage_expansion import METRICS
 from .psa_facilities import CAPACITY, EDU
 from .singapore_schools import METRICS as SG_METRICS, MOE, REGIONAL
@@ -266,6 +267,9 @@ PUBLISHERS = {
     "MY MOH": "Malaysia MOH",
 }
 UNITS = {
+    "hospitals_per_100000":"per 100000 people",
+    "primary_schools_electricity_pct":"percent",
+    "primary_schools_internet_pct":"percent",
     "institutional_deliveries_pct": "% of deliveries",
     "population": "people",
     "population_estimate": "people",
@@ -337,6 +341,8 @@ def observation(audit, row, metric, key, value, year, area="", flag=""):
     receipt = audit["receipts"].get(key, {})
     known = value is not None
     evidence = receipt.get("locator", key)
+    if metric in FIELDS.values() and row.get(metric+"_note"):
+        evidence += " | " + row[metric+"_note"]
     status = "source validated" if known else "missing"
     if metric.endswith("_unreconciled"):
         status = "review: published total differs"
@@ -398,7 +404,7 @@ def observation(audit, row, metric, key, value, year, area="", flag=""):
 def observations(audit):
     countries = {r["iso"]: r for r in audit["countries"]}
     for row in countries.values():
-        for metric in (*METRICS, *EXTRA, *((*EDU, *CAPACITY) if row["iso"] == "PHL" else SG_METRICS if row["iso"]=="SGP" else ())):
+        for metric in (*METRICS, *EXTRA, *FIELDS.values(), *((*EDU, *CAPACITY) if row["iso"] == "PHL" else SG_METRICS if row["iso"]=="SGP" else ())):
             key = row.get(metric + "_source", "")
             code = (
                 next(

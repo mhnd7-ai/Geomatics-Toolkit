@@ -52,6 +52,15 @@ def exercise(root):
         assert (Path(out["JSON"]).parent/"mapped_regions.csv").is_file()
         assert audit["hospital_coverage"]["pct"] == 50
         assert audit["worldcover"]["valid"]+audit["worldcover"]["missing"] == 1
+        sample=folder/"extra.geojson"
+        props=[dict(uid=str(i),provider="extra",name=n+" "+k,category=k) for i,(n,k) in enumerate((n,k) for k in ("school","hospital") for n in ("Red","Blue","Gold"))]
+        props.extend([dict(uid="test2",provider="extra",name="Test",category="hospital"),dict(uid="test3",provider="extra",name="Green School",category="unknown")])
+        sample.write_text(json.dumps(dict(type="FeatureCollection",features=[dict(type="Feature",properties=p,geometry=dict(type="Point",coordinates=[(a+c)/2,(b+d)/2])) for p in props])))
+        reviewed=processing.run("surveytools:facility_review",dict(POINTS=[out["POINTS"],str(sample)],OUTPUT=str(folder/"review")))
+        evidence=json.loads(Path(reviewed["JSON"]).read_text())
+        assert evidence["retained"]==8 and evidence["decisions"]["suggested"]==1
+        assert json.loads(Path(reviewed["SITES"]).read_text())["features"][-1]["properties"]["suggestion"]=="school"
+        print("F8.2.7-D",iso,evidence["decisions"],flush=True)
         print("F8.2.5 offline",iso,flush=True)
         # Real Processing and cache paths, synthetic point and simulated Earth Engine response.
         target = "surveytools:facility_satellite"
