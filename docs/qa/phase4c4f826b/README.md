@@ -78,11 +78,11 @@ compressed matrix and geometries without network access.
     /usr/bin/python3 tests/qgis_workflows.py
     /usr/bin/python3 qa/phase4c4/host.py
 
-Linux local 207 standalone tests, 99 QGIS 3.40.6 workflow tests and a repeat
+Linux local 208 standalone tests, 99 QGIS 3.40.6 workflow tests and a repeat
 of 99 in Desktop/Xvfb with plugin reload, removal and exit 0. Packaged offline
 Processing checked seven regional feeds and 71 hospital totals. Bandit medium
 severity/confidence scan of survey_tools clean. Two ZIP builds compared equal,
-CRC passed. SHA-256 f43e5e2e2e467d4d0ffb0093803d17d192d67f5f437a1cd83c39c29d96cf99d4.
+CRC passed. SHA-256 d30e567349bf02e122c16a2c3944c197f6454dc7fb0c470d2d077db17caccdae.
 
 With the Phase A writer lock held, an offline reader returned only the
 archived Egypt hospital series and 30 feed failures. B replayed four byte-equal
@@ -101,3 +101,21 @@ This checks ingestion of identical inputs, not identical live downloads.
 Phase A's 36-row difference corresponds to the optional India extraction.
 A one-country difference cannot be attributed to QGIS from totals alone.
 See the PR run logs for changing endpoint failures and platform results.
+
+## Failure isolation
+
+[Phase A CI](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/runs/52605183484)
+recorded CAPMAS and Indian RBI download failures, plus FCSC on 3.44.16.
+Run qa/phase4c4/outages826b.py CACHE with PYTHONPATH pointing to each
+source tree. Replaying the same local data with injected failures produced
+68/3781 → 68/3745 → 67/3745 on A, and 71/3781 → 71/3745 → 71/3745 on B.
+In order, these represent baseline, CAPMAS PDF and RBI blocked, then also
+FCSC blocked. The last B run uses the UAE bundled 2023 table. This reproduces
+the divergence by varying availability alone, not host software.
+
+[First B CI](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/runs/52647049335)
+failed health82.recovery on both hosts after the frozen checks passed.
+A warm snapshot could bypass a subclass fetch policy. The new warm-primary
+test failed before correction. The fast path now requires the original
+fetch method. Custom policies retain full control of primary and alternate
+routing. The original recovery assertions are unchanged.

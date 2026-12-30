@@ -474,7 +474,9 @@ class Cache:
         """
         safe_url(url)
         key = hashlib.sha256((kind + " " + url).encode()).hexdigest()
-        if self.offline or not self.refresh:
+        # A custom fetch can restrict routes even for warm cache hits.
+        # Preserve that public policy hook before any direct disk access.
+        if getattr(self.fetch, "__func__", None) is Cache.fetch and (self.offline or not self.refresh):
             blob = self.root / (key + ".blob")
             if blob.exists() and not blob.is_symlink():
                 with TemporaryDirectory(prefix="read-", dir=self.root.parent) as folder:

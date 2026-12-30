@@ -74,6 +74,20 @@ with Cache(Path(sys.argv[1]), offline=True).read_series(sys.argv[2],'json',lambd
             )
             self.assertEqual(proc.returncode, 0)
 
+    def test_route_policy_precedes_warm_snapshot(self):
+        class Restricted(store.Cache):
+            def fetch(self, url, *args, **kwargs):
+                if url == BAHRAIN:
+                    raise store.NetworkError("Primary unavailable")
+                return super().fetch(url, *args, **kwargs)
+
+        cache = Restricted(self.cache.root, offline=True)
+        with (
+            self.assertRaises(store.NetworkError),
+            cache.read_series(BAHRAIN, "json", check, validate=valid),
+        ):
+            self.fail("A warm primary must not bypass the route policy")
+
     def test_generation_replacement(self):
         def second(url, p, *a, **kw):
             p.write_bytes(b"[2]")
