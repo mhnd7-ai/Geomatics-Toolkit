@@ -146,8 +146,10 @@ def pdf(path, check, pages, ocr, language):
             )
             if ocr == "always" or (
                 ocr == "auto"
-                and len(re.findall(r"\d", text)) < 3
-                or not any(c.isalpha() for c in text)
+                and (
+                    len(re.findall(r"\d", text)) < 3
+                    or not any(c.isalpha() for c in text)
+                )
             ):
                 if not set(language.split("+")) <= set(
                     run_tool("tesseract", "--list-langs").splitlines()
@@ -225,7 +227,7 @@ def read(path, kind, check):
 
 def documents(path, check):
     if path.suffix.lower() != ".zip":
-        yield path
+        yield path, path.name
         return
     with TemporaryDirectory() as tmp:
         extract(path, Path(tmp), check, 64 * 1024**2, hospital_documents=True)
@@ -244,7 +246,7 @@ def documents(path, check):
                 ".csv",
                 ".pdf",
             ]:
-                yield member
+                yield member, member.relative_to(tmp).as_posix()
 
 
 def fingerprint(path, check):

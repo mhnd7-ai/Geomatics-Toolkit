@@ -129,7 +129,8 @@ def resolve(rows, check=lambda: None, radius=100):
                 if (
                     not isinstance(token, str)
                     or not token.strip()
-                    or not row.get("issuer")
+                    or not isinstance(row.get("issuer"), str)
+                    or not row["issuer"].strip()
                 ):
                     raise ValueError("Document identifier issuer")
                 by_id[row["iso3"], row["issuer"], k, token].append(uid)

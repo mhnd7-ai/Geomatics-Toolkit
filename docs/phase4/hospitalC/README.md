@@ -43,12 +43,13 @@ Fixed real PDF references, no random holdout. Egypt pp.30/96/97 used sector by p
 |OCR layout 6|38 / 38 / 109|1.000|0.349|0.517|
 |OCR adaptive|48 / 51 / 109|0.941|0.440|0.600|
 
-Rasterized real pages, not a natural scan sample. In an additional image-only re-encoding of Tanzania the heading became unreadable. Automatic extraction returned no cells. Specifying 4/4 gave 30 matches from 31 readings in layout 4 against 34 controls. Missing entries remain unknown. No independently labeled real entity-pair corpus was available. Do not interpret review flags as confirmed duplicates.
+Rasterized real pages, not a natural scan sample. In an additional image-only re-encoding of Tanzania the heading became unreadable. Automatic extraction returned no cells. Specifying 4/4 gave 30 matches from 31 readings in layout 4 against 34 controls. Missing entries remain unknown. The [Malaysia table and identity controls](controls.json) include eight synthetic pairs. Two of three intended duplicates merged automatically, with zero incorrect merges. The third lacked a strong key and went to review. No independently labeled real entity-pair corpus was available. Do not interpret review flags as confirmed duplicates.
 
 Run from repository root with PYTHONPATH=. and a local folder containing EGY.pdf, TZA.pdf, BDI.pdf and STP.pdf matching the hashes in metrics.json. Use Tesseract 5.5 with eng, ara, fra and por fast language packs, OMP_THREAD_LIMIT=1. Only the image-only QA conversion uses Pillow. For maps use EGY.zip, BLZ.zip and MYS.zip from mapped.json. URLs can change content.
 
 ```sh
 python -m unittest discover -v
+python qa/phase4c4/hospital_c_controls.py "$DATA/MYS.pdf"
 python qa/phase4c4/hospital_c_validation.py "$DATA"
 /usr/bin/python3 qa/phase4c4/hospital_c_scan.py "$DATA/TZA.pdf"
 /usr/bin/python3 qa/phase4c4/hospital_c_maps.py "$DATA"
@@ -57,7 +58,7 @@ python scripts/hospital_audit.py "$STATE" "$NEW_DIRECTORY" --offline
 python scripts/build_plugin.py dist
 ```
 
-The matrix includes cached alternatives that may be absent from a clean offline run. Linux Python 3.12 standalone tests passed (285). The packaged QGIS 3.40.6 host passed 99 tests and the installed Desktop reran the same 99. Both packaged workflows use frozen826b.py for both new algorithms, eight national CSV records, Cairo and Alexandria in synthetic vector containers, and existing regional checks. Run-specific CI results are in PR #49. The benchmark checks every synthetic CSV row including order without writing JSON. Peak RSS is process memory in KiB, one process per size, not a QGIS memory guarantee.
+The matrix includes cached alternatives that may be absent from a clean offline run. Linux Python 3.12 standalone tests passed (286). The packaged QGIS 3.40.6 host passed 99 tests and the installed Desktop reran the same 99. Both packaged workflows use frozen826b.py with QGIS Processing on the Python path, Poppler and English Tesseract (including a synthetic image-only layout) for both new algorithms, eight national CSV records, Cairo and Alexandria in synthetic vector containers, and existing regional checks. Run-specific CI results are in PR #49. The benchmark checks every synthetic CSV row including order without writing JSON. Peak RSS is process memory in KiB, one process per size, not a QGIS memory guarantee.
 
 ## دليل الاستخدام والنتائج
 

@@ -2,7 +2,7 @@
 
 import re
 import unicodedata
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
@@ -338,9 +338,9 @@ def extract_file(
         raise ValueError("Use a public source citation")
     path = Path(path).absolute()
     digest = fingerprint(path, check)
-    stamp = datetime.now(timezone.utc).isoformat()
-    for local in documents(path, check):
-        sha = fingerprint(local, check)
+    stamp = datetime.now(UTC).isoformat()
+    for local, member in documents(path, check):
+        sha = digest if local == path else fingerprint(local, check)
         fmt = kind or local.suffix.lower()[1:]
         if fmt == "pdf":
             with local.open("rb") as stream:
@@ -383,7 +383,7 @@ def extract_file(
                 cell,
                 iso3=iso3,
                 source=source,
-                member=local.name,
+                member=member,
                 sha256=sha,
                 container_sha256=digest,
                 extracted_utc=stamp,
@@ -396,5 +396,7 @@ def extract_file(
                 review="required",
                 warnings=warnings,
             )
-        if fingerprint(local, check) != sha:
+        if local != path and fingerprint(local, check) != sha:
             raise ValueError("Input changed during extraction")
+    if fingerprint(path, check) != digest:
+        raise ValueError("Input changed during extraction")

@@ -250,3 +250,17 @@ class Evidence(TestCase):
         (record,) = self.read(data, model=model)
         self.assertTrue(record["ai"])
         self.assertIn("model suggestion only", record["warnings"])
+
+    def test_text_only_never_runs_ocr(self):
+        from unittest.mock import patch
+
+        from survey_tools.hospital_inputs import pdf
+
+        with patch(
+            "survey_tools.hospital_inputs.run_tool", side_effect=["Pages: 1", "123"]
+        ) as run:
+            self.assertEqual(
+                list(pdf(self.path, lambda: None, None, "never", "eng")),
+                [(1, "pdf-text", "123")],
+            )
+            self.assertEqual(run.call_count, 2)

@@ -7,12 +7,13 @@ from tempfile import TemporaryDirectory
 
 from osgeo import ogr
 from qgis.core import Qgis, QgsProcessingContext, QgsProcessingFeedback
+from qgis.PyQt.QtGui import QFont, QImage, QPainter, QPdfWriter
 
 from survey_tools.hospital_algorithm import HospitalExtract, HospitalReview
 
 
 def verify_extraction():
-    def process(path, iso):
+    def process(path, iso, **settings):
         alg = HospitalExtract()
         alg.initAlgorithm()
         out = path.parent / (path.name + "-review")
@@ -22,6 +23,7 @@ def verify_extraction():
                 "ISO3": iso,
                 "SOURCE": "QA offline",
                 "OUTPUT": str(out),
+                **settings,
             },
             QgsProcessingContext(),
             QgsProcessingFeedback(),
@@ -53,6 +55,36 @@ def verify_extraction():
                 and row["year"] == int(record["year"])
                 and row["review"] == "required"
             )
+        # Local image-only PDF with two CAPMAS values. The layout is synthetic.
+        scan = root / "image.pdf"
+        image = QImage(1200, 1600, QImage.Format_RGB32)
+        image.fill(0xFFFFFFFF)
+        painter = QPainter(image)
+        font = QFont("DejaVu Sans")
+        font.setPixelSize(44)
+        painter.setFont(font)
+        for y, (area, total) in enumerate(
+            [("City", "Hospitals"), ("Alexandria", "137"), ("Cairo", "371")], 1
+        ):
+            painter.drawText(80, y * 90, area)
+            painter.drawText(600, y * 90, total)
+        painter.end()
+        writer = QPdfWriter(str(scan))
+        writer.setResolution(150)
+        painter = QPainter(writer)
+        painter.drawImage(0, 0, image)
+        painter.end()
+        del writer
+        readings = process(scan, "EGY", YEAR="2024", COLUMN="1/1")
+        assert all(
+            r["method"].startswith("ocr-") and r["review"] == "required"
+            for r in readings
+        )
+        assert {("Cairo", 371), ("Alexandria", 137)} <= {
+            (r["area"], r["value"]) for r in readings
+        }, readings
+        assert (root / "image.pdf-review" / "comparison.jsonl").stat().st_size
+        print("Hospital-C offline image-only PDF OCR passed", flush=True)
         review = HospitalReview()
         review.initAlgorithm()
         site = {
