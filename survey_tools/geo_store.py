@@ -221,7 +221,7 @@ def transfer(
                     raise GeoError("Download limit exceeded")
                 mime = h.get("Content-Type", "").split(";")[0].strip().lower()
                 from .publisher_routes import PAGES
-                hot_report = re.fullmatch(r"https://production-raw-data-api\.s3\.amazonaws\.com/ISO3/[A-Z]{3}/health_facilities/hotosm_[a-z]{3}_health_facilities_report\.html",url)
+                hot_report = re.fullmatch(r"https://production-raw-data-api\.s3\.amazonaws\.com/ISO3/[A-Z]{3}/(health|education)_facilities/hotosm_[a-z]{3}_\1_facilities_report\.html",url)
                 from .coverage_expansion import EURO, INDIA
                 calendar = mime=="text/html" and (url in {"https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/","https://opendata.paho.org/en/core-indicators/download-dataset"} or url==EURO or hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
                 pdf = mime=="application/pdf" and (url==INDIA or host in PUBLICATIONS or host in {"www.capmas.gov.eg","sis.gov.eg","www.sis.gov.eg"})
@@ -368,6 +368,9 @@ def validate_file(path, kind):
     elif kind == "nga_facilities":
         if not head.startswith(b"id,name,global_id,"):
             raise GeoError("Unexpected facility CSV")
+    elif kind == "schools_csv":
+        if not head.startswith(b"state,district,stage,type,date,schools"):
+            raise GeoError("Unexpected school dataset columns")
     elif kind == "health_csv":
         if not head.startswith((b"HospitalCode,HospitalName,", b"date,state,district,type,beds", b"state,date,sex,age,ethnicity,population")):
             raise GeoError("Unexpected health dataset columns")

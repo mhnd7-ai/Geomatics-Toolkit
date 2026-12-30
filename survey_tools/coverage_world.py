@@ -127,6 +127,8 @@ def collect(cache, check, reports=False, *, history=None, include=lambda source:
 
 def write_report(stage, report):
     from .coverage_matrix import write_matrix
+    from .facility_discovery import write_discovery
+    write_discovery(stage, report)
     write_matrix(stage, report)
     regions = report["national"].get("capmas_hospitals",{})
     if regions.get("governorates"):
@@ -179,17 +181,25 @@ def directory(path, audit=None):
     return sites
 
 
-def summary(path):
+def summary(path, education_iso=None):
     import re
     if path.stat().st_size>1000000:
         raise ValueError("Oversized HOT report")
     text = path.read_text(encoding="utf8")
-    head = re.search(r'<h1>Health Facilities of [^<]+</h1><p class="ds-meta"><b>([0-9,]+)</b> features? &middot; OpenStreetMap ([0-9-]+)',text)
+    if education_iso:
+        if (education_iso not in COUNTRIES or
+                f'/dataset/hotosm_{education_iso.lower()}_health_facilities"' not in text or
+                '<h1>Education Facilities of ' not in text):
+            raise ValueError("Wrong education report")
+    sector = "Education" if education_iso else "Health"
+    head = re.search(r'<h1>'+sector+r' Facilities of [^<]+</h1><p class="ds-meta"><b>([0-9,]+)</b> features? &middot; OpenStreetMap ([0-9-]+)',text)
     if not head:
         raise ValueError("Unknown HOT report")
     result = dict(osm_features=int(head[1].replace(",","")),osm_date=date.fromisoformat(head[2]).isoformat())
     fields = {"amenity":{"hospital","clinic","pharmacy"},"healthcare":{"laboratory"},
               "emergency":{"ambulance_station"}}
+    if education_iso:
+        fields = {"amenity": {"school", "university", "college", "kindergarten"}}
     for line in text.split("</tr>"):
         column = re.search(r'class="col-name">([^<]+)</span>',line)
         if column:
@@ -199,4 +209,7 @@ def summary(path):
                     if value>result["osm_features"]:
                         raise ValueError("Impossible mapped count")
                     result["osm_"+column[1]+"_"+tag] = value
+    if education_iso:
+        result["osm_education_features"] = result.pop("osm_features")
+        result["osm_education_date"] = result.pop("osm_date")
     return result

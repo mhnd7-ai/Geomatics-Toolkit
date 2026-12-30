@@ -1,0 +1,446 @@
+﻿iso3,query,publisher,declared_source,status,url
+AFG,health,hdx,Afghanistan Ministry of Health,archive_review,https://data.humdata.org/dataset/afghanistan-covid-19-health-facilities-by-province
+AFG,health,ocha-afghanistan,WHO,review_only,https://data.humdata.org/dataset/afghanistan-health-facilities
+AFG,schools,ocha-afghanistan,EMIS(Education Management Information Systems) in Afghanistan,review_only,https://data.humdata.org/dataset/afghanistan-schools
+AFG,schools,unesco,UNESCO Institute for Statistics (UIS),archive_review,https://data.humdata.org/dataset/data-for-children-who-are-out-of-school
+AFG,health,ewipa,EWIPA Community,archive_review,https://data.humdata.org/dataset/explosive-weapons-on-health-facilities
+AFG,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_afg_education_facilities
+AGO,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+AGO,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_ago_education_facilities
+ALB,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_alb_education_facilities
+AND,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_and_education_facilities
+ARE,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_are_education_facilities
+ARG,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_arg_education_facilities
+ARM,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_arm_education_facilities
+ATG,schools,ocha-rolac,OpenStreetMap contributors,archive_review,https://data.humdata.org/dataset/hotosm-antigua-and-barbuda-schools-openstreetmap-export
+ATG,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_atg_education_facilities
+AUS,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_aus_education_facilities
+AUT,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_aut_education_facilities
+AZE,health,ewipa,EWIPA Community,archive_review,https://data.humdata.org/dataset/explosive-weapons-on-health-facilities
+AZE,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_aze_education_facilities
+BDI,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+BDI,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_bdi_education_facilities
+BEL,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_bel_education_facilities
+BEN,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+BEN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_ben_education_facilities
+BFA,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+BFA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_bfa_education_facilities
+BFA,schools,ocha-rowca,Office for Coordination of Humanitarian Affairs,archive_review,https://data.humdata.org/dataset/number-of-schools-teachers-and-students-in-burkina-faso
+BGD,education,ocha-roap,Local Government Engineering Department (LGED),archive_review,https://data.humdata.org/dataset/bangladesh-education-facilities-by-lged
+BGD,health,ocha-roap,Local Government Engineering Department (LGED),archive_review,https://data.humdata.org/dataset/bangladesh-health-facilities-by-lged
+BGD,education,cbes,Cox Bazar Education Sector,review_only,https://data.humdata.org/dataset/cox-bazar-education-facilities-damage-reports
+BGD,schools,cbes,Cox Bazar Education Sector,archive_review,https://data.humdata.org/dataset/cox-bazar-school-enrolment-data
+BGD,health,rohingya-coordination-platform,Inter Sector Coordination Group,archive_review,https://data.humdata.org/dataset/cox-s-bazar-health-facility-and-service-availability-mapping
+BGD,health,reach-initiative,Cox Bazar Health Sector,archive_review,https://data.humdata.org/dataset/cox-s-bazar-refugee-settlement-health-facilities
+BGD,education,cbes,Cox's Bazar Education Sector,archive_review,https://data.humdata.org/dataset/education-facility-registration-data-for-cox-s-bazar-2018
+BGD,health,reach-initiative,REACH Initiative & WHO,archive_review,https://data.humdata.org/dataset/health-facilities-within-camp-areas-in-rohingya-refugee-sites-in-ukhia-and-teknaf-upazilas
+BGD,health,rohingya-coordination-platform,Health Sector,archive_review,https://data.humdata.org/dataset/health-facility-registry
+BGD,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_bgd_education_facilities
+BGD,health,reach-initiative,REACH Initiative & WHO,archive_review,https://data.humdata.org/dataset/reach-bangladesh-who-health-services
+BGR,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_bgr_education_facilities
+BHR,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_bhr_education_facilities
+BHS,schools,ocha-rolac,OCHA ROLAC,archive_review,https://data.humdata.org/dataset/bahamas-schools
+BHS,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_bhs_education_facilities
+BIH,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_bih_education_facilities
+BLR,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_blr_education_facilities
+BLZ,schools,ocha-rolac,OCHA ROLAC,archive_review,https://data.humdata.org/dataset/hotosm-belize-schools
+BLZ,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_blz_education_facilities
+BOL,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_bol_education_facilities
+BRA,hospitals,hla,UFMG - Universidade Federal de Minas Gerais,review_only,https://data.humdata.org/dataset/brazil-epidemiological-and-hospital-indicators-on-covid-19-in-ouro-preto
+BRA,schools,giga,Giga | Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (INEP),review_only,https://data.humdata.org/dataset/brazil-school-geolocation-and-connectivity-status
+BRA,schools,hla,UFMG - Universidade Federal de Minas Gerais,review_only,https://data.humdata.org/dataset/brazil-state-and-municipal-schools-in-ouro-preto
+BRA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_bra_education_facilities
+BRB,schools,ocha-rolac,OpenStreetMap contributors,archive_review,https://data.humdata.org/dataset/hotosm-barbados-schools-openstreetmap-export
+BRB,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_brb_education_facilities
+BRN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_brn_education_facilities
+BTN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_btn_education_facilities
+BWA,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+BWA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_bwa_education_facilities
+CAF,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+CAF,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_caf_education_facilities
+CAN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_can_education_facilities
+CHE,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_che_education_facilities
+CHL,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_chl_education_facilities
+CHN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_chn_education_facilities
+CIV,schools,env,Enveritas,archive_review,https://data.humdata.org/dataset/cote-d-ivoire-primary-schools
+CIV,health,ocha-rowca,DIPE Côte d'Ivoire,archive_review,https://data.humdata.org/dataset/health-facilities-2012
+CIV,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+CIV,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_civ_education_facilities
+CMR,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+CMR,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_cmr_education_facilities
+COD,education,osm-rdc,OpenStreetMap,archive_review,https://data.humdata.org/dataset/democratic-republic-of-congo-drc-educatin-facilities-openstreetmap-export
+COD,health,grid3,"Center for Integrated Earth System Information (CIESIN), Columbia University; Ministère de la Santé Publique, Hygiène et Prévention, Democratic Republic of the Congo; and GRID3",review_only,https://data.humdata.org/dataset/grid3-cod-health-facilities-v9-0
+COD,schools,grid3,"(1) Center for International Earth Science Information Network (CIESIN), Columbia University; (2) Ministère de la Santé Publique, Hygiène et Prévention, Democratic Republic of the Congo",review_only,https://data.humdata.org/dataset/grid3-cod-schools-v1-0
+COD,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+COD,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_cod_education_facilities
+COD,health,osm-rdc,OpenStreetMap,archive_review,https://data.humdata.org/dataset/https-github-com-opendatalabrdc-osm_exports-raw-master-data-osm_rd_congo_poi_health-geojson
+COD,schools,ocha-dr-congo,Cluster Education,review_only,https://data.humdata.org/dataset/nyiragongo-2021-eruption-affected-schools
+COD,hospitals,jhsph,Johns Hopkins School of Public Health,review_only,https://data.humdata.org/dataset/risk-factors-for-hospitalization-and-death-from-covid-19-in-humanitarian-settings
+COG,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+COG,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_cog_education_facilities
+COL,education,ocha-colombia,Government of Colombia,review_only,https://data.humdata.org/dataset/centros-educativos-2020
+COL,health,ocha-colombia,Ministerio de Salud y Protección Social,review_only,https://data.humdata.org/dataset/colombia-health-facilities-2021
+COL,health,health-cluster,Health Cluster,review_only,https://data.humdata.org/dataset/colombia-health-facilities-reps
+COL,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_col_education_facilities
+COM,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+COM,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_com_education_facilities
+CPV,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_cpv_education_facilities
+CRI,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_cri_education_facilities
+CUB,schools,ocha-rolac,OCHA ROLAC,archive_review,https://data.humdata.org/dataset/hotosm-cuba-schools
+CUB,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_cub_education_facilities
+CYP,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_cyp_education_facilities
+CZE,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_cze_education_facilities
+DEU,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_deu_education_facilities
+DJI,schools,giga,Giga | Djibouti MENFOP,review_only,https://data.humdata.org/dataset/djibouti-school-geolocation-and-connectivity-status
+DJI,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+DJI,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_dji_education_facilities
+DMA,schools,international-organization-for-migration,International Organization for Migration (IOM),archive_review,https://data.humdata.org/dataset/dtm-dominica-preliminary-report-on-schools-used-as-shelter
+DMA,schools,ocha-rolac,OpenStreetMap contributors,archive_review,https://data.humdata.org/dataset/hotosm-dominica-schools
+DMA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_dma_education_facilities
+DNK,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_dnk_education_facilities
+DOM,schools,ocha-rolac,OCHA ROLAC,archive_review,https://data.humdata.org/dataset/hotosm-dominican-republic-schools
+DOM,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_dom_education_facilities
+DZA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_dza_education_facilities
+ECU,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_ecu_education_facilities
+EGY,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_egy_education_facilities
+ERI,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+ERI,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_eri_education_facilities
+ESP,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_esp_education_facilities
+EST,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_est_education_facilities
+ETH,schools,ifpri,International Food Policy Research Institute,review_only,https://data.humdata.org/dataset/eth-ifpri-dvn-jfmlyk
+ETH,health,ocha-ethiopia,Ethiopia Ministry of Health,archive_review,https://data.humdata.org/dataset/ethiopia-health
+ETH,schools,ocha-ethiopia,Ministry of Education,review_only,https://data.humdata.org/dataset/ethiopia-schools
+ETH,health,3is,Ministry of Health Ethiopia,review_only,https://data.humdata.org/dataset/ethiopian-health-facilities
+ETH,schools,3is,WorldPop,review_only,https://data.humdata.org/dataset/ethiopian_primary-secondary_school_population_by_gender
+ETH,education,irc-ethiopia,International Rescue Committee Ethiopia,archive_review,https://data.humdata.org/dataset/gis-survey-of-daro-lebu-woreda-education-facility-distribution
+ETH,health,irc-ethiopia,International Rescue Committee Ethiopia,archive_review,https://data.humdata.org/dataset/health-facilities-atsgede-tsimbila-woreda
+ETH,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+ETH,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_eth_education_facilities
+FIN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_fin_education_facilities
+FJI,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_fji_education_facilities
+FRA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_fra_education_facilities
+FSM,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_fsm_education_facilities
+GAB,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+GAB,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_gab_education_facilities
+GBR,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_gbr_education_facilities
+GEO,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_geo_education_facilities
+GHA,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+GHA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_gha_education_facilities
+GIN,hospitals,brcmapsteam,BRC Maps Team,archive_review,https://data.humdata.org/dataset/ebola-west-africa-ebola-treatment-centres-isolation-wards-hospitals-and-transit-centres
+GIN,health,ipc-cluster-guinea,IPC cluster members,archive_review,https://data.humdata.org/dataset/guinea-health-facility-training-activities
+GIN,health,standby-task-force,Multiple Sources,archive_review,https://data.humdata.org/dataset/health-facilities-in-guinea-liberia-mali-and-sierra-leone
+GIN,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+GIN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_gin_education_facilities
+GMB,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+GMB,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_gmb_education_facilities
+GNB,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+GNB,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_gnb_education_facilities
+GNQ,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+GNQ,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_gnq_education_facilities
+GRC,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_grc_education_facilities
+GRD,schools,ocha-rolac,OCHA ROLAC,archive_review,https://data.humdata.org/dataset/hotosm-grenada-schools
+GRD,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_grd_education_facilities
+GTM,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_gtm_education_facilities
+GUY,schools,ocha-rolac,OCHA ROLAC,archive_review,https://data.humdata.org/dataset/hotosm-guyana-schools
+GUY,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_guy_education_facilities
+HND,schools,giga,Giga | Honduras Ministerio de Educación,review_only,https://data.humdata.org/dataset/honduras-school-geolocation-and-connectivity-status
+HND,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_hnd_education_facilities
+HRV,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_hrv_education_facilities
+HTI,health,cmmb,Catholic Medical Mission Board,archive_review,https://data.humdata.org/dataset/cmmb-covid-19-health-facility-preparedness-assessment
+HTI,schools,adfhaiti,ADF Haiti,review_only,https://data.humdata.org/dataset/commune-fond-des-blancs-sud-haiti-schools
+HTI,education,ocha-haiti,Unité de Systèmes d'Information (Ministère de l’Éducation Nationale et de la Formation Professionnelle - MENFP),review_only,https://data.humdata.org/dataset/haiti-education-facilities
+HTI,schools,ocha-rolac,OCHA ROLAC,archive_review,https://data.humdata.org/dataset/hotosm-haiti-schools
+HTI,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_hti_education_facilities
+HTI,health,ocha-haiti,PAHO/WHO,review_only,https://data.humdata.org/dataset/location-of-health-facilities-hospital-in-haiti
+HTI,schools,wvi-haiti,World Vision International - Haiti,review_only,https://data.humdata.org/dataset/national-and-community-schools-benefiting-from-the-school-canteen-program-fy23-haiti
+HTI,schools,unesco,IIEP-UNESCO,review_only,https://data.humdata.org/dataset/spatialized-100m-school-age-population-grid-for-haiti-by-educational-level-and-sex
+HUN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_hun_education_facilities
+IDN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_idn_education_facilities
+IDN,education,ocha-roap,Indonesia Ministry of Education (2015),archive_review,https://data.humdata.org/dataset/indonesia-education-facilities
+IDN,health,ocha-roap,Indonesia Ministry of Health (MoH),archive_review,https://data.humdata.org/dataset/indonesia-health-facilities
+IDN,health,unfpaind,Ministry of Health,archive_review,https://data.humdata.org/dataset/public-health-facility-in-west-sulawesi-affected-area
+IND,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_ind_education_facilities
+IRL,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_irl_education_facilities
+IRN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_irn_education_facilities
+IRQ,health,ewipa,EWIPA Community,archive_review,https://data.humdata.org/dataset/explosive-weapons-on-health-facilities
+IRQ,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_irq_education_facilities
+IRQ,schools,ocha-iraq,Iraq Education Cluster,archive_review,https://data.humdata.org/dataset/iraq-humanitarian-priority-schools
+ISL,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_isl_education_facilities
+ISR,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_isr_education_facilities
+ITA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_ita_education_facilities
+JAM,schools,ocha-rolac,OCHA ROLAC,archive_review,https://data.humdata.org/dataset/hotosm-jamaica-schools
+JAM,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_jam_education_facilities
+JOR,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_jor_education_facilities
+JPN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_jpn_education_facilities
+KAZ,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_kaz_education_facilities
+KEN,health,cmmb,Catholic Medical Mission Board,archive_review,https://data.humdata.org/dataset/cmmb-covid-19-health-facility-preparedness-assessment
+KEN,schools,kenya-national-bureau-of-statistics,Kenya National Bureau of Statistics,archive_review,https://data.humdata.org/dataset/enrolment-in-secondary-schools-by-level-and-sex-2009-2013
+KEN,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+KEN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_ken_education_facilities
+KEN,schools,kenya-open-data-initiative,Kenya,archive_review,https://data.humdata.org/dataset/kenya-boy-child-vs-girls-child-enrollment-comparison-at-primary-school-level-by-county
+KEN,schools,kenya-national-bureau-of-statistics,Kenya National Bureau of statistics,archive_review,https://data.humdata.org/dataset/kenya-distribution-of-population-age-3-years-and-above-by-school-attendance-status-per-sub-county
+KEN,schools,kenya-national-bureau-of-statistics,Kenya National Bureau of statistics,archive_review,https://data.humdata.org/dataset/kenya-distribution-of-population-age-groups-3-years-and-above-by-school-attendance-status-special
+KEN,schools,ocha-rosea,Communication commission of Kenya,archive_review,https://data.humdata.org/dataset/kenya-education-0
+KEN,health,ocha-rosea,"Kenya Ministry of Health , USAID, AfyaInfo, Savannah Informatics, Knowing Limited, DANIDA, HS2020",review_only,https://data.humdata.org/dataset/kenya-health-facilities-in-kenya
+KEN,health,map-kibera,mapkibera,archive_review,https://data.humdata.org/dataset/kenya-health-facilities-in-kibera
+KEN,health,map-kibera,Map Kibera,archive_review,https://data.humdata.org/dataset/kenya-health-facilities-in-mathare
+KEN,health,map-kibera,Map kibera,archive_review,https://data.humdata.org/dataset/kenya-health-facilities-in-mukuru-settlements
+KEN,hospitals,kenya-open-data-initiative,National Council for Persons with Disabilities,archive_review,https://data.humdata.org/dataset/kenya-hospitals-and-centres-for-distribution-of-suncreen-products-for-persons-with-alibinisms-pwas
+KEN,hospitals,kenya-open-data-initiative,Kenya Healthcare Federation and Critical Care society,archive_review,https://data.humdata.org/dataset/kenya-number-of-hospital-icu-beds-per-county
+KEN,schools,kenya-open-data-initiative,Kenya Ministry of Education,archive_review,https://data.humdata.org/dataset/kenya-number-of-primary-school-teachers-per-county-in-kenya
+KEN,schools,kenya-open-data-initiative,Ministry of Education kenya,archive_review,https://data.humdata.org/dataset/kenya-private-schools-primary-school-enrollment-per-gender-per-county
+KEN,schools,american-red-cross,Kenya Ministry of Education (2010),archive_review,https://data.humdata.org/dataset/kenya-schools
+KEN,schools,map-kibera,MapKibera,archive_review,https://data.humdata.org/dataset/kenya-schools-in-mathare
+KEN,schools,map-kibera,Map Kibera,archive_review,https://data.humdata.org/dataset/kenya-schools-in-mukuru-settlements
+KEN,schools,kenya-open-data-initiative,Kenya Ministry of Education,archive_review,https://data.humdata.org/dataset/kenya-schools-under-digital-literacy-programme
+KEN,schools,kenya-open-data-initiative,Kenya Ministry of Education,archive_review,https://data.humdata.org/dataset/kenya-special-needs-for-primary-school-children-per-county
+KEN,schools,kenya-national-bureau-of-statistics,Kenya National Bureau of Statistics,archive_review,https://data.humdata.org/dataset/number-of-secondary-school-enrolment-by-county-2007-2013
+KGZ,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_kgz_education_facilities
+KGZ,health,ocha-rocca,Ministry of Health of the Kyrgyz Republic,archive_review,https://data.humdata.org/dataset/kyrgyzstan-health
+KHM,schools,ocha-roap,"Ministry of Education, Youth and Sport (MoEYS)",archive_review,https://data.humdata.org/dataset/cambodia-education
+KHM,health,ocha-roap,Cambodia Ministry of Health (MoH),archive_review,https://data.humdata.org/dataset/cambodia-health
+KHM,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_khm_education_facilities
+KIR,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_kir_education_facilities
+KNA,schools,ocha-rolac,OCHA ROLAC,archive_review,https://data.humdata.org/dataset/hotosm-saint-kitts-and-nevis
+KNA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_kna_education_facilities
+KOR,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_kor_education_facilities
+KWT,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_kwt_education_facilities
+LAO,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_lao_education_facilities
+LBN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_lbn_education_facilities
+LBN,schools,ocha-lebanon,Ministry of Education and Higher Education Lebanon,archive_review,https://data.humdata.org/dataset/lebanon-public-schools-and-unrwa-schools-for-palestine-refugees
+LBR,hospitals,brcmapsteam,BRC Maps Team,archive_review,https://data.humdata.org/dataset/ebola-west-africa-ebola-treatment-centres-isolation-wards-hospitals-and-transit-centres
+LBR,health,standby-task-force,Multiple Sources,archive_review,https://data.humdata.org/dataset/health-facilities-in-guinea-liberia-mali-and-sierra-leone
+LBR,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+LBR,health,standby-task-force,"DHN/SBTF <– UNMIL, LISGIS, BRC, iLab",archive_review,https://data.humdata.org/dataset/health-facilities-liberia-oct-2014
+LBR,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_lbr_education_facilities
+LBY,health,ewipa,EWIPA Community,archive_review,https://data.humdata.org/dataset/explosive-weapons-on-health-facilities
+LBY,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_lby_education_facilities
+LBY,health,ocha-libya,Health Cluster - Libya,archive_review,https://data.humdata.org/dataset/libya-health-facilities
+LBY,schools,reach-initiative,REACH Initiative,archive_review,https://data.humdata.org/dataset/reach-libya-national-schools-assessment-2012
+LCA,schools,ocha-rolac,OCHA ROLAC,archive_review,https://data.humdata.org/dataset/hotosm-saint-lucia-schools
+LCA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_lca_education_facilities
+LIE,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_lie_education_facilities
+LKA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_lka_education_facilities
+LKA,schools,giga,Giga | Sri Lanka Ministry of Education,review_only,https://data.humdata.org/dataset/sri-lanka-school-geolocation-and-connectivity-status
+LSO,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+LSO,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_lso_education_facilities
+LTU,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_ltu_education_facilities
+LUX,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_lux_education_facilities
+LVA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_lva_education_facilities
+MAR,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_mar_education_facilities
+MCO,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_mco_education_facilities
+MDA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_mda_education_facilities
+MDG,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+MDG,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_mdg_education_facilities
+MDV,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_mdv_education_facilities
+MEX,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_mex_education_facilities
+MEX,schools,giga,Giga | Mexico Secretaría de Educación Pública (SEP),review_only,https://data.humdata.org/dataset/mexico-school-geolocation-and-connectivity-status
+MHL,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_mhl_education_facilities
+MKD,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_mkd_education_facilities
+MLI,health,standby-task-force,Multiple Sources,archive_review,https://data.humdata.org/dataset/health-facilities-in-guinea-liberia-mali-and-sierra-leone
+MLI,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+MLI,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_mli_education_facilities
+MLI,schools,ocha-mali,Ministry of Education,review_only,https://data.humdata.org/dataset/mali-schools
+MLT,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_mlt_education_facilities
+MMR,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_mmr_education_facilities
+MMR,schools,mimu,Myanmar Information Management Unit (MIMU),archive_review,https://data.humdata.org/dataset/mimu-geonode-formal-sector-school-location-lower-myanmar
+MMR,schools,mimu,Myanmar Information Management Unit (MIMU),archive_review,https://data.humdata.org/dataset/mimu-geonode-formal-sector-school-location-upper-myanmar
+MMR,hospitals,mimu,Myanmar Information Management Unit (MIMU),review_only,https://data.humdata.org/dataset/mimu-geonode-public-hospitals-in-myanmar
+MNE,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_mne_education_facilities
+MNG,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_mng_education_facilities
+MOZ,health,world-health-organization,Humanitarian partners,review_only,https://data.humdata.org/dataset/health-cluster-mozambique
+MOZ,health,ocha-mozambique-hat,WHO Mozambique,review_only,https://data.humdata.org/dataset/herams-cabo-delgado-dataset
+MOZ,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_moz_education_facilities
+MOZ,health,ocha-mozambique-hat,"SIS-MA, Mozambique Ministry of Health",review_only,https://data.humdata.org/dataset/mozambique-health-facilities
+MOZ,health,world-health-organization,"WHO, OpenStreetMap, INE, MapAction, Health Cluster Mozambique",archive_review,https://data.humdata.org/dataset/mozambique-health-facility-damages-after-cyclone-idai
+MOZ,schools,ocha-mozambique-hat,INGD - CENOE,review_only,https://data.humdata.org/dataset/mozambique-school-data
+MRT,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+MRT,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_mrt_education_facilities
+MUS,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+MUS,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_mus_education_facilities
+MWI,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+MWI,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_mwi_education_facilities
+MWI,health,ocha-rosea,Health Information Systems Program (HISP),archive_review,https://data.humdata.org/dataset/malawi-health
+MWI,health,health-cluster,Malawi - Ministry of Health,review_only,https://data.humdata.org/dataset/malawi-health-facility-registry
+MYS,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_mys_education_facilities
+NAM,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+NAM,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_nam_education_facilities
+NAM,health,ocha-rosea,Atlas of Namibia,archive_review,https://data.humdata.org/dataset/namibia-health
+NER,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+NER,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_ner_education_facilities
+NGA,hospitals,brcmapsteam,BRC Maps Team,archive_review,https://data.humdata.org/dataset/ebola-west-africa-ebola-treatment-centres-isolation-wards-hospitals-and-transit-centres
+NGA,health,ewipa,EWIPA Community,archive_review,https://data.humdata.org/dataset/explosive-weapons-on-health-facilities
+NGA,health,grid3,Center for Integrated Earth System Information (CIESIN),review_only,https://data.humdata.org/dataset/grid3-nga-health-facilities-v2-0
+NGA,health,grid3,"Center for Integrated Earth System Information (CIESIN), Columbia University",review_only,https://data.humdata.org/dataset/grid3-nga-health-facilities-v3-0
+NGA,health,grid3,"Center for Integrated Earth System Information (CIESIN), Columbia University",review_only,https://data.humdata.org/dataset/grid3-nga-health-facilities-v4-0
+NGA,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+NGA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_nga_education_facilities
+NGA,education,grid3,"GRID3, NMIS, OSGOF, Proxy Logistics, eHA Polio, Bauchi JSI MCSP",review_only,https://data.humdata.org/dataset/nigeria-education-facilities
+NGA,health,hdx,e-health Africa,review_only,https://data.humdata.org/dataset/nigeria-health-facilities
+NGA,hospitals,hdx,Nigeria Federal Ministry of Health,review_only,https://data.humdata.org/dataset/nigeria-hospitals-and-clinics-with-registration-status-and-location
+NGA,schools,immap,iMMAP,archive_review,https://data.humdata.org/dataset/north-east-nigeria-borno-yobe-and-adamawa-states-school-list-as-of-june-2019
+NGA,health,immap,"iMMAP, WHO, Health Sector",archive_review,https://data.humdata.org/dataset/north-east-nigeria-health-facilitation-status-as-of-june-2018
+NIC,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_nic_education_facilities
+NLD,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_nld_education_facilities
+NOR,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_nor_education_facilities
+NPL,education,hdx,"GFDRR, Open Cities Project",archive_review,https://data.humdata.org/dataset/education-facilities-in-the-kathmandu-valley-nepal
+NPL,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_npl_education_facilities
+NPL,health,ocha-nepal,WHO,archive_review,https://data.humdata.org/dataset/nepal-health-facilities-cod
+NPL,hospitals,opennepal,OpenNepal,archive_review,https://data.humdata.org/dataset/number-of-hospital-bed-capacity-in-development-region-2013
+NPL,hospitals,opennepal,OpenNepal,archive_review,https://data.humdata.org/dataset/number-of-hospitals-in-nepal-2013
+NPL,hospitals,osgeo-nepal,OvertureMap 2026-04-15.0,review_only,https://data.humdata.org/dataset/osgeonepal_npl_hospitals
+NPL,schools,osgeo-nepal,OvertureMap 2026-04-15.0,review_only,https://data.humdata.org/dataset/osgeonepal_npl_schools
+NPL,schools,opennepal,OpenNepal,archive_review,https://data.humdata.org/dataset/the-state-of-school-sanitation-in-nepal
+NRU,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_nru_education_facilities
+NZL,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_nzl_education_facilities
+OMN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_omn_education_facilities
+PAK,health,what3words,World Health Organsation,archive_review,https://data.humdata.org/dataset/3-wo
+PAK,health,ewipa,EWIPA Community,archive_review,https://data.humdata.org/dataset/explosive-weapons-on-health-facilities
+PAK,health,ocha-pakistan,"FATA Health Department, WHO and modified by OCHA- Pakistan",archive_review,https://data.humdata.org/dataset/health-facilities-in-khyber-pakhtunkhwa-tribal-districts
+PAK,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_pak_education_facilities
+PAK,health,ocha-pakistan,"WHO, Health Cluster Partners",archive_review,https://data.humdata.org/dataset/pakistan-health
+PAK,health,ocha-pakistan,District Health Information System,archive_review,https://data.humdata.org/dataset/pakistan-health-0
+PAK,health,alhasan-systems-private-limited,ALHASAN Systems Private Limited,archive_review,https://data.humdata.org/dataset/pakistan-health-facilities
+PAN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_pan_education_facilities
+PER,health,cmmb,Catholic Medical Mission Board,archive_review,https://data.humdata.org/dataset/cmmb-covid-19-health-facility-preparedness-assessment
+PER,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_per_education_facilities
+PHL,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_phl_education_facilities
+PHL,schools,ocha-philippines,DRRMO of the Dept of Education Manila,archive_review,https://data.humdata.org/dataset/philippines-education
+PHL,schools,ocha-philippines,National Statistics Coordination Board (NSCB),archive_review,https://data.humdata.org/dataset/philippines-education-0
+PHL,schools,ocha-philippines,Philippines Department of Education,archive_review,https://data.humdata.org/dataset/philippines-education-0-0
+PHL,schools,ocha-philippines,"Department of Education, CY 2012 Public Schools Masterlist. / Philippines/OSMaPaaralan",archive_review,https://data.humdata.org/dataset/schools-mapping-in-the-philippines-by-openstreetmap
+PLW,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_plw_education_facilities
+PNG,health,unpng,UN in Papua New Guinea,archive_review,https://data.humdata.org/dataset/health-facility-building-damage-status-as-of-28-may-2018
+PNG,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_png_education_facilities
+PNG,health,unpng,"WHO, NDOH",archive_review,https://data.humdata.org/dataset/papua-new-guinea-earthquake-health-facility-status
+PNG,education,ocha-roap,Papua New Guinea National Statistics Office,archive_review,https://data.humdata.org/dataset/papua-new-guinea-education
+PNG,health,ocha-roap,Papua New Guinea National Statistics Office,archive_review,https://data.humdata.org/dataset/papua-new-guinea-health
+PNG,health,unpng,UN in Papua New Guinea,archive_review,https://data.humdata.org/dataset/papua-new-guinea-health-facilities
+PNG,education,unpng,UN in Papua New Guinea,archive_review,https://data.humdata.org/dataset/papua-new-guinea-highlands-earthquake-education-facilities
+POL,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_pol_education_facilities
+PRK,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_prk_education_facilities
+PRT,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_prt_education_facilities
+PRY,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_pry_education_facilities
+PSE,health,ewipa,EWIPA Community,archive_review,https://data.humdata.org/dataset/explosive-weapons-on-health-facilities
+PSE,education,unosat,UNOSAT,archive_review,https://data.humdata.org/dataset/geodata-of-education-facilities-damage-assessment-in-gaza-strip-occupied-pale-september-26-2014
+PSE,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_pse_education_facilities
+PSE,health,ocha-opt,Ministry of health and health cluster,review_only,https://data.humdata.org/dataset/state-of-palestine-health-0
+PSE,schools,ocha-opt,"Palestinian Authority, Ministry of Education",review_only,https://data.humdata.org/dataset/state-of-palestine-school-districts
+PSE,schools,ocha-opt,PA Ministry of Education,review_only,https://data.humdata.org/dataset/state-of-palestine-schools
+PSE,schools,ocha-opt,Palestinian Authority - Ministry of Education and UNICEF,review_only,https://data.humdata.org/dataset/state-of-palestine-west-bank-schools
+QAT,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_qat_education_facilities
+ROU,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_rou_education_facilities
+RUS,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_rus_education_facilities
+RWA,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+RWA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_rwa_education_facilities
+SAU,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_sau_education_facilities
+SDN,schools,ocha-sudan,World Food Program Sudan,archive_review,https://data.humdata.org/dataset/food-for-education-ffe-supported-schools-sudan
+SDN,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+SDN,health,ocha-sudan,WHO and Ministry of Health,review_only,https://data.humdata.org/dataset/health-facilities-locations-darfur
+SDN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_sdn_education_facilities
+SDN,health,unosat,UN Operational Satellite Applications Programme (UNOSAT),archive_review,https://data.humdata.org/dataset/preliminary-satellite-derived-impact-assessment-on-health-facilities-abu-hamad-city-abu-ha
+SDN,health,unosat,UN Operational Satellite Applications Programme (UNOSAT),archive_review,https://data.humdata.org/dataset/preliminary-satellite-derived-impact-assessment-on-health-facilities-arbaat-dam-al-ganap-l
+SDN,hospitals,ocha-sudan,Government of Sudan,review_only,https://data.humdata.org/dataset/sudan-hospitals-in-khartoum-state-as-of-oct-2019
+SDN,schools,ocha-sudan,Ministry of Education /UNICEF,review_only,https://data.humdata.org/dataset/sudan-schools
+SEN,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+SEN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_sen_education_facilities
+SEN,schools,ocha-rowca,Map Action,archive_review,https://data.humdata.org/dataset/senegal-education
+SEN,schools,unesco,IIEP-UNESCO,review_only,https://data.humdata.org/dataset/spatialized-100m-school-age-population-grid-for-senegal-by-educational-level-and-sex-2020
+SGP,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_sgp_education_facilities
+SLB,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_slb_education_facilities
+SLE,health,standby-task-force,"MOHSW, District level, Sierra Leone",archive_review,https://data.humdata.org/dataset/141121-sierra-leone-health-facilities
+SLE,hospitals,brcmapsteam,BRC Maps Team,archive_review,https://data.humdata.org/dataset/ebola-west-africa-ebola-treatment-centres-isolation-wards-hospitals-and-transit-centres
+SLE,health,standby-task-force,Multiple Sources,archive_review,https://data.humdata.org/dataset/health-facilities-in-guinea-liberia-mali-and-sierra-leone
+SLE,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+SLE,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_sle_education_facilities
+SLV,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_slv_education_facilities
+SMR,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_smr_education_facilities
+SOM,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+SOM,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_som_education_facilities
+SOM,education,ocha-somalia,UNICEF,review_only,https://data.humdata.org/dataset/somalia-education-facilities
+SOM,health,fao-swalim,FAO SWALIM,archive_review,https://data.humdata.org/dataset/somalia-health-facilities
+SOM,health,world-health-organization,WHO,review_only,https://data.humdata.org/dataset/somalia-health-facilities-data
+SOM,schools,fao-swalim,"UNICEF, FAO SWALIM",archive_review,https://data.humdata.org/dataset/somalia-schools
+SOM,schools,ocha-somalia,Multiple Source (Humanitarian Partners),review_only,https://data.humdata.org/dataset/somalia-schools-and-enrollment
+SRB,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_srb_education_facilities
+SSD,hospitals,jhsph,Johns Hopkins School of Public Health,review_only,https://data.humdata.org/dataset/clinical-progression-and-outcomes-of-patients-hospitalized-with-covid-19-in-humanitarian-settings
+SSD,health,cmmb,Catholic Medical Mission Board,archive_review,https://data.humdata.org/dataset/cmmb-covid-19-health-facility-preparedness-assessment
+SSD,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+SSD,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_ssd_education_facilities
+SSD,hospitals,jhsph,Johns Hopkins School of Public Health,review_only,https://data.humdata.org/dataset/risk-factors-for-hospitalization-and-death-from-covid-19-in-humanitarian-settings
+SSD,health,ocha-south-sudan,"South Sudan Ministry of Health, WorldBank, Health cluster",archive_review,https://data.humdata.org/dataset/south-sudan-health
+SSD,health,ocha-south-sudan,Humanitarian partners,review_only,https://data.humdata.org/dataset/south-sudan-health-facilities
+SSD,schools,ocha-south-sudan,https://www.sssams.org,archive_review,https://data.humdata.org/dataset/south-sudan-schools-and-enrolment-data-2015-sssams
+SSD,education,international-organization-for-migration,International Organization for Migration,review_only,https://data.humdata.org/dataset/south-sudan-village-assessment-education-facilities-iom-dtm
+SSD,health,international-organization-for-migration,International Organization for Migration,archive_review,https://data.humdata.org/dataset/south-sudan-village-assessment-health-facilities-iom-dtm
+STP,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+STP,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_stp_education_facilities
+SUR,schools,ocha-rolac,OCHA ROLAC,archive_review,https://data.humdata.org/dataset/hotosm-suriname-schools
+SUR,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_sur_education_facilities
+SVK,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_svk_education_facilities
+SVN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_svn_education_facilities
+SWE,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_swe_education_facilities
+SWZ,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+SWZ,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_swz_education_facilities
+SYC,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+SYC,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_syc_education_facilities
+SYR,health,ewipa,EWIPA Community,archive_review,https://data.humdata.org/dataset/explosive-weapons-on-health-facilities
+SYR,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_syr_education_facilities
+SYR,schools,acu,Assistance Coordination Unit,archive_review,https://data.humdata.org/dataset/schools-in-syria-2018-edition-4
+SYR,schools,acu,Assistance Coordination Unit,review_only,https://data.humdata.org/dataset/schools-in-syria-2019
+SYR,health,hdx,Syrian Arab Republic Ministry of Health,review_only,https://data.humdata.org/dataset/syria-health-facilities
+TCD,health,ocha-chad,"Chad, Ministry of health",review_only,https://data.humdata.org/dataset/chad-list-of-health-facilities-and-health-districts
+TCD,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+TCD,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_tcd_education_facilities
+TGO,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+TGO,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_tgo_education_facilities
+TGO,schools,unesco,IIEP-UNESCO,review_only,https://data.humdata.org/dataset/spatialized-100m-school-age-population-grid-for-togo-by-educational-level-and-sex-2020
+THA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_tha_education_facilities
+TJK,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_tjk_education_facilities
+TKM,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_tkm_education_facilities
+TLS,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_tls_education_facilities
+TON,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_ton_education_facilities
+TTO,schools,ocha-rolac,OpenStreetMap contributors,archive_review,https://data.humdata.org/dataset/hotosm-trinidad-and-tobago-schools-openstreetmap-export
+TTO,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_tto_education_facilities
+TUN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_tun_education_facilities
+TUR,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_tur_education_facilities
+TUV,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_tuv_education_facilities
+TZA,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+TZA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_tza_education_facilities
+UGA,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+UGA,hospitals,openafrica,Annual Health Sector Performance Report 2010/11,archive_review,https://data.humdata.org/dataset/hospital-based-mortality-for-all-ages
+UGA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_uga_education_facilities
+UGA,hospitals,idi,District Health Information System 2,archive_review,https://data.humdata.org/dataset/ugandan-regional-and-general-hospitals
+UKR,health,ewipa,EWIPA Community,archive_review,https://data.humdata.org/dataset/explosive-weapons-on-health-facilities
+UKR,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_ukr_education_facilities
+UKR,education,uec,Ukraine Education Cluster Partners,archive_review,https://data.humdata.org/dataset/ukraine-list-of-education-facilities-in-donetska-and-luhanska-oblasts
+URY,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_ury_education_facilities
+USA,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_usa_education_facilities
+UZB,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_uzb_education_facilities
+VAT,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_vat_education_facilities
+VCT,schools,ocha-rolac,OCHA ROLAC,archive_review,https://data.humdata.org/dataset/hotosm-saint-vincent-and-the-grenadines
+VCT,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_vct_education_facilities
+VEN,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_ven_education_facilities
+VEN,health,project-hope,Project HOPE,review_only,https://data.humdata.org/dataset/venezuela-earthquake-rapid-assessment-of-health-facilities
+VEN,hospitals,ocha-rolac,OCHA ROLAC,archive_review,https://data.humdata.org/dataset/venezuelan-hospital-national-survey
+VNM,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_vnm_education_facilities
+VNM,health,ocha-roap,Open Street Map,archive_review,https://data.humdata.org/dataset/viet-nam-health
+VUT,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_vut_education_facilities
+WSM,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_wsm_education_facilities
+YEM,schools,education-cluster-yemen,Ministry of Education (Yemen),archive_review,https://data.humdata.org/dataset/affected-schools-in-yemen
+YEM,schools,education-cluster-yemen,Education Cluster Yemen,review_only,https://data.humdata.org/dataset/affected-schools-september-2017-included-july-2021-updated
+YEM,health,ewipa,EWIPA Community,archive_review,https://data.humdata.org/dataset/explosive-weapons-on-health-facilities
+YEM,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_yem_education_facilities
+YEM,health,ocha-yemen,Humanitarian partners,review_only,https://data.humdata.org/dataset/yemen-health-facilities-2023
+YEM,health,world-health-organization,World Health Organization,review_only,https://data.humdata.org/dataset/yemen-herams-dataset-2020-list-of-health-facilities
+ZAF,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+ZAF,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_zaf_education_facilities
+ZAF,schools,giga,"Giga | South Africa Department of Basic Education, Directorate of Education Management Information Systems",review_only,https://data.humdata.org/dataset/south-africa-school-geolocation-and-connectivity-status
+ZMB,health,cmmb,Catholic Medical Mission Board,archive_review,https://data.humdata.org/dataset/cmmb-covid-19-health-facility-preparedness-assessment
+ZMB,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+ZMB,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_zmb_education_facilities
+ZWE,health,hdx,Multiple sources,review_only,https://data.humdata.org/dataset/health-facilities-in-sub-saharan-africa
+ZWE,education,hot,OpenStreetMap contributors,mapped_only,https://data.humdata.org/dataset/hotosm_zwe_education_facilities
+ZWE,education,ocha-rosea,Zimbabwe Education cluster,review_only,https://data.humdata.org/dataset/zimbabwe-education-facilities-in-zimbabwe
+ZWE,health,ocha-rosea,WHO Zimbabwe,review_only,https://data.humdata.org/dataset/zimbabwe-health-facilities
+ZWE,schools,ocha-rosea,Zimbabwe Education cluster,review_only,https://data.humdata.org/dataset/zimbabwe-schools-in-zimbabwe

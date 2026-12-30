@@ -186,7 +186,10 @@ class WorldCoverage(HealthTables):
                      "راجع السنوات والمصادر في matrix.csv والفجوات في gaps.csv. عناصر الخريطة ليست إحصاءات رسمية. المفقود ليس صفراً.")
 
     def initAlgorithm(self, config=None):
-        self.addParameter(QgsProcessingParameterBoolean("REPORTS",label("Read up to 195 HOT summaries","قراءة تقارير الخرائط حتى 195 دولة"),False))
+        self.addParameter(QgsProcessingParameterBoolean("REPORTS",label("Read HOT reports for 195 countries per sector","قراءة تقارير الخرائط حتى 195 دولة"),False))
+        self.addParameter(QgsProcessingParameterBoolean("DISCOVERY",label(
+            "Discover school and hospital sources (HOT reports add education maps)",
+            "اكتشاف مصادر المدارس والمستشفيات (تقارير الخرائط تضيف التعليم)"),False))
         self.common(("CSV","JSON"))
 
     @monitored
@@ -198,7 +201,11 @@ class WorldCoverage(HealthTables):
         if dest.exists():
             raise QgsProcessingException("Use a new output folder")
         cache = Cache(offline=self.parameterAsBool(parameters,"OFFLINE",context),download_mb=50,retries=1)
-        report = collect(cache,check,self.parameterAsBool(parameters,"REPORTS",context))
+        reports = self.parameterAsBool(parameters,"REPORTS",context)
+        report = collect(cache,check,reports)
+        if self.parameterAsBool(parameters,"DISCOVERY",context):
+            from .facility_discovery import discover
+            discover(cache,report,check,reports)
         if report["failures"]:
             feedback.pushWarning(label("Some providers unavailable","بعض المصادر غير متاحة"))
         with collection(dest,check) as stage:
