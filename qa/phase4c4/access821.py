@@ -55,7 +55,7 @@ def administrative(tmp, iso, folder, expected):
     assert len(report["areas"]) == expected and report["sites"] > 0
     assert report["national"]["iso"] == iso and report["national"]["national_only"]
     assert Path(result["PDF"]).read_bytes().rstrip().endswith(b"%%EOF")
-    review = processing.run("surveytools:facility_review",dict(POINTS=[result["POINTS"]],OUTPUT=str(tmp/(iso+"-review"))))
+    review = processing.run("surveytools:facility_review",dict(POINTS=[result["POINTS"]],OUTPUT=str(tmp/(iso+"-admin-facility-827d"))))
     evidence=json.loads(Path(review["JSON"]).read_text())
     assert evidence["inputs"]==report["sites"]==evidence["retained"]
     print("F8.2.7-D administrative",iso,expected,evidence["decisions"],flush=True)
