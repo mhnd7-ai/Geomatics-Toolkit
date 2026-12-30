@@ -77,7 +77,7 @@ def ministry(path):
 
 def site(uid, name, kind, x, y, provider, method="point"):
     x, y = float(x), float(y)
-    if not (-180<=x<=180 and -90<=y<=90) or (x==0 and y==0) or kind not in TYPES | EDUCATION | {"unknown"}:
+    if not (-180<=x<=180 and -90<=y<=90) or (x==0 and y==0) or kind not in TYPES | EDUCATION | {"unknown","museum","archaeological_site"}:
         raise ValueError("Invalid location or type")
     if not uid or not isinstance(name,str):
         raise ValueError("Missing site identity")

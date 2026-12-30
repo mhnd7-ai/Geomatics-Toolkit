@@ -1,0 +1,22 @@
+{
+  "failures": [
+    {
+      "url": "https://dosweb.dos.gov.jo/databank/yearbook/YearBook_2024.pdf",
+      "reason": "unavailable"
+    },
+    {
+      "url": "https://www.kemkes.go.id/app_asset/file_content_download/172231123666a86244b83fd8.51637104.pdf",
+      "reason": "unavailable"
+    },
+    {
+      "url": "https://fcsc.gov.ae/wp-content/uploads/2025/12/UAE-Unified-Numbers-En.pdf",
+      "reason": "unavailable"
+    }
+  ],
+  "heritage": {
+    "distinct": 1273,
+    "unassigned_ids": [
+      "148"
+    ]
+  }
+}

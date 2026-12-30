@@ -1,4 +1,5 @@
 """Offline synthetic windows, not administrative boundaries."""
+import csv
 import json
 from pathlib import Path
 from unittest.mock import patch
@@ -20,6 +21,28 @@ def exercise(root):
     trial_report = json.loads(Path(trial["JSON"]).read_text())
     assert "facility_leads" in trial_report and "government_schools" in trial_report
     assert len(trial_report["official_watch"]) == 195
+    services = {r["iso3"]: r for r in trial_report["services"]}
+    assert len(services) == 195
+    jo = services["JOR"]
+    assert (jo["schools"], jo["public_universities"], jo["private_universities"]) == (7703, 15, 36)
+    assert services["TUR"]["museums"] == 664 and services["TUR"]["archaeological_sites"] == 26901
+    areas = [r for r in trial_report["regional"] if r["iso"] == "JOR" and r["indicator"] == "hospitals"]
+    assert len(areas) == 12 and sum(r["value"] for r in areas) == jo["hospitals"] == 121
+    assert Path(trial["JSON"]).with_name("services195.csv").is_file()
+    print("F8.2.7-F verified 195 country rows, Jordan 12 governorates, education and Turkish culture", flush=True)
+    frozen = Path(__file__).resolve().parents[2] / "docs/phase4/services827f"
+    with (frozen / "services195.csv").open(encoding="utf-8-sig") as f:
+        lookup = {r["iso3"]:r for r in csv.DictReader(f)}
+    with (frozen / "service_regions.csv").open(encoding="utf-8-sig") as f:
+        regions = list(csv.DictReader(f))
+    assert set(lookup) == set(services)
+    assert sum(bool(r["hospitals"]) for r in lookup.values()) == 73
+    for iso, metric, count in (("FRA","registry_schools",18), ("BHR","registry_universities",4),
+                               ("QAT","public_school_level_records",8), ("JOR","hospitals",12),
+                               ("IDN","hospitals",38), ("SGP","schools",5), ("PHL","hospitals",17)):
+        entries = {r["area"]:int(r["value"]) for r in regions if r["iso3"] == iso and r["indicator"] == metric}
+        assert len(entries) == count and sum(entries.values()) == int(lookup[iso][metric]), (iso, metric, entries)
+    print("F8.2.7-F frozen country totals reconciled to 7 regional tables",flush=True)
     print("F8.2.7-A discovery option and offline execution passed", flush=True)
     output = processing.run("surveytools:country_coverage",dict(OFFLINE=True,OUTPUT=str(root/"audit195")))
     report = json.loads(Path(output["JSON"]).read_text())

@@ -285,6 +285,9 @@ LEVEL = {
     "HDX inventory ETH": "region",
     "eHealth Africa via HDX": "local government area",
     "Jordan DOS": "governorate",
+    "Jordan DOS 2025": "governorate",
+    "France education": "region",
+    "Qatar municipalities": "municipality",
     "Eurostat": "NUTS2",
     "GASTAT": "region",
     "Kemenkes": "province",
@@ -330,7 +333,7 @@ def scope(key, region):
         )
     if key in ("WPP2024", "SP.POP.TOTL"):
         return "international estimate"
-    if key in (MOE, "PSA beds", "PSA hospitals", "PSA schools") or key in NATIONAL or key in EDITIONS or key in ("CAPMAS hospitals", "Singapore MOH"):
+    if key in (MOE, "PSA beds", "PSA hospitals", "PSA schools") or key in NATIONAL or key in EDITIONS or key in ("CAPMAS hospitals", "Singapore MOH", "Jordan DOS 2025"):
         return "official national statistics"
     return "international compilation"
 
@@ -438,6 +441,8 @@ def observations(audit):
                               alternative_leads=row.get("education_report", ""))
                 yield record
     yield from facility_observations(audit, countries)
+    from .service_inventory import service_observations
+    yield from service_observations(audit,countries)
     for r in audit["regional"]:
         flag = (
             audit.get("nuts", {}).get(r["area"], {}).get("flag", "")

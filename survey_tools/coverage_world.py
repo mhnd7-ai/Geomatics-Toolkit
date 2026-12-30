@@ -106,6 +106,9 @@ def collect(cache, check, reports=False, *, history=None, include=lambda source:
     collect_schools(load, put, audit)
     from .coverage_editions import publications
     publications(load, put, audit, check)
+    if include("Jordan DOS 2025"):
+        from .service_publications import jordan
+        jordan(put,audit)
     from .coverage_series import supplemental
     supplemental(load, put, audit, check)
     from .hospital_updates import modernize
@@ -137,6 +140,8 @@ def write_report(stage, report):
     from .coverage_matrix import write_matrix
     from .facility_discovery import write_discovery
     write_discovery(stage, report)
+    from .service_inventory import write_services
+    write_services(stage,report)
     write_matrix(stage, report)
     regions = report["national"].get("capmas_hospitals",{})
     if regions.get("governorates"):

@@ -58,6 +58,8 @@ LEXICON = {
         "university": "جامعة الجامعة university universidad université universidade universität විශ්වවිද්‍යාලය பல்கலைக்கழகம்",
         "kindergarten": "روضة حضانة kindergarten preschool maternelle preescolar",
         "clinic": "عيادة عيادات العيادة clinic clinique clínica klinik",
+        "museum": "museum musée museo museu متحف المتحف متاحف",
+        "archaeological_site": "archaeological archéologique arqueológico أثري أثرية",
         "laboratory": "مختبر معمل laboratory laboratoire laboratorio",
     }.items()
     for token in tokens(words)
@@ -220,6 +222,8 @@ def reconcile(sites, check, review=None):
                     reason = "generic name"
                 elif normalize(s["provider"]) == normalize(t["provider"]):
                     reason = "same provider"
+                elif {s.get("ownership"),t.get("ownership")}=={"public","private"}:
+                    reason="ownership conflict"
                 elif any(
                     s.get(k) and t.get(k) and normalize(s[k]) != normalize(t[k])
                     for k in ("address", "postcode")

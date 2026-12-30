@@ -11,6 +11,12 @@ from .global_check import tables
 from .health_validation import run_tool
 
 TERMS = {
+    "schools":"school|مدرسة|مدارس|école|escuela|escola|sekolah|学校",
+    "universities":"university|universities|universit|جامعة|جامعات|universidad|大学",
+    "public_universities":"public universit|government universit|جامعات حكومية|universiti awam",
+    "private_universities":"private universit|جامعات خاصة|universidades privadas",
+    "museums":"museum|musée|museo|متحف|متاحف|müze",
+    "archaeological_sites":"archaeological site|archeological site|sitio arqueológico|مواقع أثرية|موقع أثري|arkeolojik sit",
     "hospitals": "hospital|hôpital|hôpitaux|ospedale|ospedali|krankenhaus|krankenhäuser|مستشفى|مستشفيات|医院|病院|rumah sakit",
     "university_hospitals": "university hospital|teaching hospital|universitário|universitaire|جامعي|大学病院|大学附属医院",
     "clinics": "clinic|clinique|clínica|klinik|عيادة|门诊",

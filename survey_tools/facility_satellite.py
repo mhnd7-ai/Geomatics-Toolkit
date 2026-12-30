@@ -180,6 +180,7 @@ class FacilitySatellite(QgsProcessingAlgorithm):
         transform.setAllowFallbackTransforms(False)
         points = []
         ids = []
+        uids = []
         for feature in src.getFeatures():
             check()
             g = feature.geometry()
@@ -190,6 +191,7 @@ class FacilitySatellite(QgsProcessingAlgorithm):
                 raise QgsProcessingException("Invalid location")
             points.append((p.x(), p.y()))
             ids.append(feature.id())
+            uids.append(str(feature["uid"]) if "uid" in feature.fields().names() else None)
         if not points:
             raise QgsProcessingException("No points")
         from .sentinel_review import screen, search_url
@@ -302,6 +304,8 @@ class FacilitySatellite(QgsProcessingAlgorithm):
                         "dw_previous_n": v.get("prior_n"),
                         "dw_change": delta,
                     }
+                    if uids[i] is not None:
+                        props["source_uid"]=uids[i]
                     if optical:
                         props.update(chips.get(i, {"rgb_file": None}))
                     if i:

@@ -1,0 +1,646 @@
+{
+  "OECD": {
+    "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:29.319955+00:00",
+    "sha256": "b22184d7185f88115d6f907bca4855f542d83b06a49abf22bdfce4d99f9ecabc",
+    "stale": false
+  },
+  "WHO Europe HFA_471": {
+    "url": "https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:29.239723+00:00",
+    "sha256": "98ac6bc1dc820d6dfe976d4200c6c7bcafff17f18541acd6b5466baba375ccc7",
+    "stale": false
+  },
+  "CAPMAS": {
+    "url": "https://www.capmas.gov.eg:8080/api/Publication/Search?keyWord=%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9&PageSize=50&CurrentPage=1",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:28.741997+00:00",
+    "sha256": "531ac42304a9fc705e7ce12bea90a476ece11088ff148362369afa87aacae900",
+    "stale": false
+  },
+  "CAPMAS hospitals": {
+    "url": "https://www.capmas.gov.eg:8080/Publication/Pdf/fe3d253e-f2bd-4333-ab12-c041bad1738c.pdf",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:42.126371+00:00",
+    "sha256": "0cb5f690c7072273f54c5c5ffcce1a6b40a33b0e0a876110e16ef7b32183b3a9",
+    "stale": false
+  },
+  "PSA beds dimensions": {
+    "url": "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/3S/C9/0193E2BABC0.px",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:45:19.484745+00:00",
+    "sha256": "0d733b622fa5c032d614f25cfa1e148fe95c4c6474d648987ade7443337c33b0",
+    "stale": false
+  },
+  "PSA beds": {
+    "url": "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/3S/C9/0193E2BABC0.px",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:45:23.089508+00:00",
+    "sha256": "773e5cf744aef240a0984aba8d0a64e94af45c0a9bfca222eaa7632d37484627",
+    "stale": false,
+    "locator": "TABLE 9.17 Number of Authorized Bed Capacity by Type and by Region: 2020 to 2024"
+  },
+  "PSA hospitals dimensions": {
+    "url": "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/3S/C9/0203E2BNRH0.px",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:06:14.400289+00:00",
+    "sha256": "a718246851fa6f4ff3e8bf7ac5cfc52f9d9349180849e5d2461d7ea98220fb2d",
+    "stale": false
+  },
+  "PSA hospitals": {
+    "url": "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/3S/C9/0203E2BNRH0.px",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:06:17.566679+00:00",
+    "sha256": "701edce7e869d3f8ccab8e7ae993d94ca159a28c6eba3b6762337fdd30d11a66",
+    "stale": false,
+    "locator": "TABLE 9.18 Number of Regulated Hospitals by Type and by Region: 2020 to 2024"
+  },
+  "PSA schools dimensions": {
+    "url": "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/3S/C10/0151C2BSCH1.px",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:06:20.619988+00:00",
+    "sha256": "647c998959c4257d3b48bced85228bd8cacd42b6a804f836d9b2de3ecff7ea59",
+    "stale": false
+  },
+  "PSA schools": {
+    "url": "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/3S/C10/0151C2BSCH1.px",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:06:23.660269+00:00",
+    "sha256": "89c50c14f448c62466f1c6bb3f80d634f3421d986e70aec29b698fd020cd2603",
+    "stale": false,
+    "locator": "TABLE 10.10 Number of Public and Private Schools by Region and Level of Education: SY 2019-2020 to SY 2023-2024 (end year, levels overlap)"
+  },
+  "SingStat MOE": {
+    "url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_d8b56a22a5c4d3c6de405155da27601f&limit=100",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:45:13.403502+00:00",
+    "sha256": "04f07e5496b14e106cc4874e5551b3673765452191d452009b6c885938909776",
+    "stale": false
+  },
+  "SingStat MOE regions": {
+    "url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_bdf12c8b14453f3ce847fac94cce4a3c&limit=500",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:45:16.146296+00:00",
+    "sha256": "99b5ed6136c9643bc497b934b1c3f0e1f5f2f92f7994c714359fab86f69810e2",
+    "stale": false
+  },
+  "Jordan DOS": {
+    "url": "https://dosweb.dos.gov.jo/databank/yearbook/YearBook_2024.pdf",
+    "sha256": "374233909f4de1912eda8fdc49b4c413e9abdc9765e9f4fb91a6a67d6bd4684f",
+    "retrieved": "2026-12-29T20:07:56.934426+00:00",
+    "cache": "bundled_snapshot",
+    "alternative": true,
+    "stale": false,
+    "locator": "Yearbook Table 14.11, Amman beds include rehabilitation centre in Balqa"
+  },
+  "NHC China": {
+    "url": "https://www.nhc.gov.cn/guihuaxxs/c100133/202512/f1c3a3c617484a27a1a26a468afbaeee/files/2024%E5%B9%B4%E6%88%91%E5%9B%BD%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7%E4%BA%8B%E4%B8%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20251201161542231.pdf",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:31.714185+00:00",
+    "sha256": "af6c3ff0c3b8954fd2a75164f0340051ac41b4f4bcd5476e5dbf4dc55fab36f6",
+    "stale": false,
+    "locator": "Table 1"
+  },
+  "Kemenkes": {
+    "url": "https://www.kemkes.go.id/app_asset/file_content_download/172231123666a86244b83fd8.51637104.pdf",
+    "sha256": "4147be8dff206d9d488509287717d912f64a974dd136b0789728a3302bdd1aed",
+    "retrieved": "2026-12-29T20:05:09.083047+00:00",
+    "cache": "bundled_snapshot",
+    "alternative": true,
+    "stale": false,
+    "locator": "Annex 8.a"
+  },
+  "FCSC": {
+    "url": "https://fcsc.gov.ae/wp-content/uploads/2025/12/UAE-Unified-Numbers-En.pdf",
+    "sha256": "a688b6908a9bbeda49a68b6ac50d5d57f1daf9afc97628682f025ccff029c7ea",
+    "retrieved": "2026-12-29T20:05:10.407595+00:00",
+    "cache": "bundled_snapshot",
+    "alternative": true,
+    "stale": false,
+    "locator": "Hospitals and Hospital Beds 2023"
+  },
+  "GASTAT": {
+    "url": "https://www.stats.gov.sa/documents/20117/2435273/Healthcare%2BEstablishments%2Band%2BWorkforce%2BStatistics%2BPublication%2B2024%2BEN%2B%281%29.pdf/a9775b6f-5333-c2d7-4f32-dcb5d8c549b0",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:35.451594+00:00",
+    "sha256": "b173f8e82fccc8d26c53d929c06ea01bee737ab9a829751127f94d4c155207d3",
+    "stale": false,
+    "locator": "Healthcare Establishments p.1"
+  },
+  "Jordan DOS 2025": {
+    "url": "https://dosweb.dos.gov.jo/databank/yearbook/YearBook_2025.pdf",
+    "sha256": "6617ebffd2348b71676e129d748a3e406aba370af78475c36a70d1c1d90d0527",
+    "retrieved": "2026-12-30",
+    "locator": "Table 14.11, governorates and sectors | SHA-256 of transcribed rows, not publisher file",
+    "cache": "bundled_snapshot",
+    "stale": false,
+    "alternative": true
+  },
+  "Lai Chau government": {
+    "url": "https://laichau.gov.vn/tin-tuc-su-kien/chuyen-de/tin-trong-nuoc/bo-y-te-trien-khai-cong-tac-y-te-nam-2025.html",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:24:50.117311+00:00",
+    "sha256": "068c0899a0a043d63fb4a77bfe88eaa8b13dc574e8fd163531d9baa20875efd4",
+    "stale": false,
+    "locator": "October 2024 nationwide, including 384 non-public hospitals"
+  },
+  "CIS-Stat": {
+    "url": "https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:37.395877+00:00",
+    "sha256": "8680c0285ddf809ff3a2292d8565c85487841e9e47cb8ac2855d919f0f20c3ba",
+    "stale": false,
+    "locator": "Table 3.1, pp.73\u201374, end-year inpatient institutions",
+    "publication_year": 2025
+  },
+  "Armstat": {
+    "url": "https://www.armstat.am/file/article/armenia_2026_5.pdf",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:36.609689+00:00",
+    "sha256": "72ef0fc889f81f64ced81053f25e0bca513a40d5912815bce8c60a21b9d4f959",
+    "stale": false,
+    "locator": "Health, number of hospitals, year end",
+    "publication_year": 2026
+  },
+  "Geostat": {
+    "url": "https://www.geostat.ge/media/72306/INDICATORS-OF-HEALTH-CARE---%282024%29.pdf",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:39.538337+00:00",
+    "sha256": "555785c1796c4872baf923b9eb4b54bc708e551e2b9306f0d4edf24e61be220c",
+    "stale": false,
+    "locator": "Indicators of health care p.2",
+    "publication_year": 2025
+  },
+  "Kazakhstan BNS": {
+    "url": "https://stat.gov.kz/upload/iblock/b04/4sue4c25cb98rufaisgr80z860rz13nd/%D0%95-03-%D0%93%20%28%D0%B0%D0%BD%D0%B3%29.pdf",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:47.018766+00:00",
+    "sha256": "343bbab8ea81f25236dd28e0f1cc38f239b8dcd11a18e92ca9b3c3a749563bee",
+    "stale": false,
+    "locator": "Yearbook table 3.16, year end",
+    "publication_year": 2025
+  },
+  "Uzbekistan Statistics Agency": {
+    "url": "https://stat.uz/img/eng_zdravookhraneniya_2024-ch_p65538.pdf",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:42.110924+00:00",
+    "sha256": "c6ff0365a54fc28d3e38492001afa2ca1bb3b7d81abcbea9694b0b1d474d30a0",
+    "stale": false,
+    "locator": "Number of hospitals, January 1 (including unallocated)",
+    "publication_year": null
+  },
+  "Oman MOH": {
+    "url": "https://www.moh.gov.om/media/lnwjoogy/health-facts-2024.pdf",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:53.641550+00:00",
+    "sha256": "e398dd06bc309c7b694002d96e4437d0ef4ae15c399301136b1f286375512c04",
+    "stale": false,
+    "locator": "Health Facts, National total, No. of Hospitals",
+    "publication_year": null
+  },
+  "Bahrain catalogue": {
+    "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets?where=search%28%22hospitals%22%29&limit=100",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:28.348084+00:00",
+    "sha256": "0559fc0fd63d378f8ed1ae277f02fc83963703b03da73bc9b0495f2075690060",
+    "stale": false
+  },
+  "Qatar hospital catalogue": {
+    "url": "https://www.data.gov.qa/api/explore/v2.1/catalog/datasets?where=search%28%22health%20care%20facility%22%29&limit=100",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:19:27.589875+00:00",
+    "sha256": "bc5884ac3dcd13c880fbe9bc2748fa9414ccc7c7189c2277dd116f2adaa3256b",
+    "stale": false
+  },
+  "Bahrain NHRA": {
+    "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/31-nhra-number-of-hospitals-by-sectors-health-units/records?limit=100",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:06.606862+00:00",
+    "sha256": "dee1edce2f70e3764273e9e0f8da59612f263185a4fa0332b83ff96f1acc9ca7",
+    "stale": false,
+    "locator": "Derived total: government + private hospitals only",
+    "revision_date": "2026-09-30T05:39:18.205000+00:00"
+  },
+  "Qatar Open Data": {
+    "url": "https://www.data.gov.qa/api/explore/v2.1/catalog/datasets/health-care-facility-classification-by-type-2024/records?limit=100",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:28.897974+00:00",
+    "sha256": "beb25e28a6838931e77346ea9cca873b425710911ba27b4dd468c6611edec7ef",
+    "stale": false,
+    "locator": "Derived total: government + private hospitals only",
+    "revision_date": "2026-12-08T16:07:10.655000+00:00"
+  },
+  "Malaysia MOE": {
+    "url": "https://storage.data.gov.my/education/schools_district.csv",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T01:30:42.374001+00:00",
+    "sha256": "9aba7949c32ed2cc09864b0d7f1650c179e2762e5ba06ec5e07cbe0aeb4b7f07",
+    "stale": false
+  },
+  "DBE ZA": {
+    "url": "https://www.education.gov.za/LinkClick.aspx?fileticket=RFeMphVi3kQ%3D&mid=1327&portalid=0&tabid=462",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:57.149777+00:00",
+    "sha256": "469ee026d9a55143c4150beb648a66ca8c85e87abda4e698ca78db1ff4e3f7ff",
+    "stale": false,
+    "locator": "School Realities 2024, Table 2"
+  },
+  "HDX inventory LKA metadata": {
+    "url": "https://data.humdata.org/api/3/action/package_show?id=4f6bd828-21de-403d-80e5-0c18b2d1ac46",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:15.120959+00:00",
+    "sha256": "284fbf5e4595c5e59debd7a06142c1295f56e88a6bb19e6da6d47214affdfc1f",
+    "stale": false
+  },
+  "HDX inventory LKA": {
+    "url": "https://data.humdata.org/dataset/4f6bd828-21de-403d-80e5-0c18b2d1ac46/resource/481d95c9-29fb-4432-bd02-a083fc527193/download/sri-lanka-school-geolocation-connectivity-data.csv",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:01:47.798583+00:00",
+    "sha256": "b706c8a7d39e9571631806ea8abad6fe4f12f2d246ecf400b0cc7f16b2cdbc32",
+    "stale": false,
+    "size": 783639,
+    "revision_date": "2026-08-06T10:19:19.893462",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "period": "[2024-01-01T00:00:00 TO 2024-12-31T23:59:59]",
+    "locator": "HDX reporting period [2024-01-01T00:00:00 TO 2024-12-31T23:59:59]"
+  },
+  "HDX inventory HND metadata": {
+    "url": "https://data.humdata.org/api/3/action/package_show?id=87b5f205-e115-4664-8646-592ec921528b",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:18.636755+00:00",
+    "sha256": "4411e3c3785c494bf4e50da254cf746b02c0641cab67b9a1fdd3e1a8021b7612",
+    "stale": false
+  },
+  "HDX inventory HND": {
+    "url": "https://data.humdata.org/dataset/87b5f205-e115-4664-8646-592ec921528b/resource/823fe9c2-7c11-4eab-9c5c-c9d3b84ff748/download/honduras-school-geolocation-connectivity-data.csv",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:01:57.770183+00:00",
+    "sha256": "169b1184200da7ffcff2c288cfbeef4834078e605bec1ed97793eae65a6a6b0a",
+    "stale": false,
+    "size": 984286,
+    "revision_date": "2026-08-06T10:19:15.364332",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "period": "[2025-01-01T00:00:00 TO 2026-06-15T23:59:59]",
+    "locator": "HDX reporting period [2025-01-01T00:00:00 TO 2026-06-15T23:59:59]"
+  },
+  "HDX inventory ZAF metadata": {
+    "url": "https://data.humdata.org/api/3/action/package_show?id=5ebc7891-fa40-4d0a-8210-30976436161b",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:21.408151+00:00",
+    "sha256": "5bb39110dda2495195772a3a8114a5f3be2dd09e397dc7b811175cc29e9d48f6",
+    "stale": false
+  },
+  "HDX inventory ZAF": {
+    "url": "https://data.humdata.org/dataset/5ebc7891-fa40-4d0a-8210-30976436161b/resource/a21139d3-fa52-44a1-9e39-a24b6055a7d3/download/south-africa-school-geolocation-connectivity-data.csv",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:06.192720+00:00",
+    "sha256": "732c12f78fd2c2705be386c2e4b540e3dbd7d72ed02709fa585b39e988deb5b6",
+    "stale": false,
+    "size": 1481117,
+    "revision_date": "2026-08-06T10:19:12.298342",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "period": "[2025-01-01T00:00:00 TO 2026-12-31T23:59:59]",
+    "locator": "HDX reporting period [2025-01-01T00:00:00 TO 2026-12-31T23:59:59]"
+  },
+  "HDX inventory BRA metadata": {
+    "url": "https://data.humdata.org/api/3/action/package_show?id=e7263e81-f153-4fc4-aea0-876d65e0e854",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:24.465758+00:00",
+    "sha256": "395a6a80bc57343810633bdc9f04aa232f76b6eb4ec49aafc8128a9313aa82de",
+    "stale": false
+  },
+  "HDX inventory BRA": {
+    "url": "https://data.humdata.org/dataset/e7263e81-f153-4fc4-aea0-876d65e0e854/resource/89803e94-06bb-42ae-a7c1-ff3c15b8fee8/download/brazil-school-geolocation-connectivity-data.csv",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:15.159730+00:00",
+    "sha256": "6c7f71eb3dd7214aab29aa38556a1a0651e1a1adfa867ededa74bb6bebbddfdb",
+    "stale": false,
+    "size": 13497433,
+    "revision_date": "2026-08-06T10:19:04.590669",
+    "license": "Creative Commons Attribution Share-Alike (CC BY-SA)",
+    "period": "[2025-01-01T00:00:00 TO 2025-12-31T23:59:59]",
+    "locator": "HDX reporting period [2025-01-01T00:00:00 TO 2025-12-31T23:59:59]"
+  },
+  "HDX inventory MEX metadata": {
+    "url": "https://data.humdata.org/api/3/action/package_show?id=ad3ede34-8314-4549-87e1-be8971df81a9",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:28.168874+00:00",
+    "sha256": "f6e3604b7c9a04d4012d2cceb7e89a4d8f93ffdd1849e0175ecb87f49dd57abe",
+    "stale": false
+  },
+  "HDX inventory MEX": {
+    "url": "https://data.humdata.org/dataset/ad3ede34-8314-4549-87e1-be8971df81a9/resource/5871ee31-4978-41df-88b5-ca7be6cb7207/download/mexico-school-geolocation-connectivity-data.csv",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:31.619345+00:00",
+    "sha256": "9185d2ffea96a3d79adff7e610a4354a5653ef9b09a81ebdc7527e2b76521d1e",
+    "stale": false,
+    "size": 14321166,
+    "revision_date": "2026-08-06T10:18:58.300959",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "period": "[2024-01-01T00:00:00 TO 2025-12-31T23:59:59]",
+    "locator": "HDX reporting period [2024-01-01T00:00:00 TO 2025-12-31T23:59:59]"
+  },
+  "HDX inventory DJI metadata": {
+    "url": "https://data.humdata.org/api/3/action/package_show?id=506010a5-289a-4a25-8547-c034dc02eae6",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:30.960853+00:00",
+    "sha256": "dcad93517b5eb465f29f419ef9ff91a18735b8d85780f0759643a8472a86e0ee",
+    "stale": false
+  },
+  "HDX inventory DJI": {
+    "url": "https://data.humdata.org/dataset/506010a5-289a-4a25-8547-c034dc02eae6/resource/a0a1147b-20be-4960-9748-e44de192a3a1/download/djibouti-school-geolocation-connectivity-data.csv",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:40.138212+00:00",
+    "sha256": "c641aa501c7b8bc9422f61a5670f309f4773a673607360170c8bfe25eedfebf6",
+    "stale": false,
+    "size": 22015,
+    "revision_date": "2026-06-24T15:59:53.349390",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "period": "[2025-10-01T00:00:00 TO 2026-05-01T23:59:59]",
+    "locator": "HDX reporting period [2025-10-01T00:00:00 TO 2026-05-01T23:59:59]"
+  },
+  "HDX inventory ETH metadata": {
+    "url": "https://data.humdata.org/api/3/action/package_show?id=0eddd032-1b41-4620-8c37-c6ae5e2fee8e",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:34.364874+00:00",
+    "sha256": "fc12f15a6fe6ad51cf6c27d0241d7f6e9137dbec328b33e916db733b83160856",
+    "stale": false
+  },
+  "HDX inventory ETH": {
+    "url": "https://data.humdata.org/dataset/0eddd032-1b41-4620-8c37-c6ae5e2fee8e/resource/99f6a92f-b850-4b31-9cd5-2e7fa5b8bfd2/download/ethiopian-health-facilities.csv",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:50.659915+00:00",
+    "sha256": "4e7c00e6cb4634e32563333ac5ae3f02f31b33f967e1d42d7ae7e71a05640a90",
+    "stale": false,
+    "size": 7651810,
+    "revision_date": "2025-03-04T13:02:50.644424",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "period": "[2025-02-20T00:00:00 TO 2025-02-20T23:59:59]",
+    "locator": "HDX reporting period [2025-02-20T00:00:00 TO 2025-02-20T23:59:59]"
+  },
+  "Jordan education": {
+    "url": "https://dosweb.dos.gov.jo/databank/yearbook/YearBook_2025.pdf",
+    "sha256": "73462810dbf05615e68d32768c28ccb84d03c80bed4f429c03ecc68f082f0bd2",
+    "retrieved": "2026-12-30",
+    "locator": "Tables 13.1.1 and 13.2.10, school year ending 2025 and university series | SHA-256 of transcribed rows, not publisher file",
+    "cache": "bundled_snapshot",
+    "stale": false,
+    "alternative": true
+  },
+  "TurkStat museums": {
+    "url": "https://veriportali.tuik.gov.tr/tr/press/58020",
+    "sha256": "19af52894f1d248164dfed8aeaf66933bf8ee50f1535dd77bb4e70e9dc07171a",
+    "retrieved": "2026-12-30",
+    "locator": "2025 ministry, private, national palaces | SHA-256 of transcribed rows, not publisher file",
+    "cache": "bundled_snapshot",
+    "stale": false,
+    "alternative": true
+  },
+  "Turkish culture ministry": {
+    "url": "https://kvmgm.ktb.gov.tr/Resim/498259%2C090226-stat-5jpg.png?0=",
+    "retrieved": "2026-12-30",
+    "cache": "bundled_snapshot",
+    "alternative": true,
+    "sha256": "90de80370726adc0fef0b798be58ee00ad757c61933c0020f8ef9413eac59f8b",
+    "locator": "2025 archaeological sites by grade including mixed and pending"
+  },
+  "DOSM education": {
+    "url": "https://www.dosm.gov.my/uploads/release-content/file_20260903105212.pdf",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:18.065281+00:00",
+    "sha256": "da20e447d4ad5c54c7c1f62ef802028f395e31255641db2727761ab012306b85",
+    "stale": false,
+    "locator": "3.1 government and aided schools | PDF text verified"
+  },
+  "PBS education": {
+    "url": "https://www.pbs.gov.pk/wp-content/uploads/2020/07/COMPENDIUM-GENDER-2026-Final-29.7.26.pdf",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:43.451540+00:00",
+    "sha256": "2353bf209d1e73edf655532206849137ab11358ead71e0a7a7b306b25b14ffff",
+    "stale": false,
+    "locator": "6.2 and 6.5, public only, school year end | PDF text verified"
+  },
+  "NCES 214.10": {
+    "url": "https://nces.ed.gov/programs/digest/d23/tables/xls/tabn214.10.xlsx",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:46.579009+00:00",
+    "sha256": "abe184145e0c546c55dc0319a469a89dae1d76c3c2823d8b4ddcf993800c6e4a",
+    "stale": false,
+    "locator": "Elementary and secondary, end year. Includes rounded private estimates."
+  },
+  "Qatar education catalogue": {
+    "url": "https://www.data.gov.qa/api/explore/v2.1/catalog/datasets?where=search%28%22schools%22%29&limit=100",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:18:50.007557+00:00",
+    "sha256": "188914b7336295f90094d51c00a38d2f2380c3a1ef131c1934e824d24544db81",
+    "stale": false
+  },
+  "wd_hospitals": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ16917%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:13:43.888333+00:00",
+    "sha256": "028acf91e3f0018b30530a708fb1a6581230fb8bfa41cea681e68350eeb38e32",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_schools": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ3914%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:13:56.327294+00:00",
+    "sha256": "33c3871cd6676903c03f033275be50def1de0dd8ade3ceb3b431b7f46842737b",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_museums": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ33506%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:14:00.600103+00:00",
+    "sha256": "213052d645e046029ecfbe00a47d934e331b96a075609ff061a2017fc5dbccaa",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_archaeological_sites": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ839954%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:14:23.292566+00:00",
+    "sha256": "8f178c00e5e2c3537031441609d560035efa7c03cc1b0915940589f799cfbab6",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_universities": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20VALUES%20%3Ftype%20%7B%20wd%3AQ3918%20wd%3AQ875538%20wd%3AQ902104%20%7D%20%3Fitem%20wdt%3AP31%20%3Ftype%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:14:26.891678+00:00",
+    "sha256": "7d68a0178c7ba165568801989d9c337f9869fd4c1d1c2c8f897226a0c76d296f",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_public_universities": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ875538%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:14:30.716841+00:00",
+    "sha256": "22b273209df283d15bac1b691993e5e6cd34b78e2f1eea55bbdf01c73dedb01f",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_private_universities": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ902104%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:14:36.260454+00:00",
+    "sha256": "3534fc00394e0899fe5209e3258f2ffc1c30beeced0ece3b67ca3c125c3dcbf6",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_conflicting_universities": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ875538%2C%20wd%3AQ902104%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:14:41.868909+00:00",
+    "sha256": "380412fb960de5b10ec11d35c44f534c7a73bc41334a3965f3a90193884c86f8",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "UNESCO WHC": {
+    "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json?select=id_no%2Ciso_codes%2Ccategory%2Cdate_inscribed%2Cname_en",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:14:45.439402+00:00",
+    "sha256": "87afd53ddefd9c5002e17018c8fb70da4ec8933ab440889b2b413099ac375f25",
+    "stale": false
+  },
+  "France education": {
+    "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/exports/json?select=identifiant_de_l_etablissement%2Ctype_etablissement%2Cstatut_public_prive%2Ccode_departement%2Ccode_region",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:14:52.762854+00:00",
+    "sha256": "977ea7558ebafb5f6e4bcfa08b398ff6c1e6f9e597a31656791cdd6b331cb4a9",
+    "stale": false,
+    "locator": "Unique UAI IDs in Ecole, Coll\u00e8ge, Lyc\u00e9e, excluding region 00"
+  },
+  "India UGC": {
+    "url": "https://www.ugc.gov.in/",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:14:57.703382+00:00",
+    "sha256": "3524792310b79f7fc93e11a6b70d31418e6563421e2e2c523d7668076c98cdea",
+    "stale": false
+  },
+  "India ASI": {
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2225408&lang=1&reg=1",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:15:01.880016+00:00",
+    "sha256": "610bf7a484379b4f8b9cf367ceebb1a80391db5bb6b93becc4e20895458e385b",
+    "stale": false
+  },
+  "Bahrain universities-and-training-institutes": {
+    "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/geographical-locations-of-universities-and-training-institutes/exports/json",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:15:05.048960+00:00",
+    "sha256": "9fa4e8de9f7331c9548f243dc4c5e1667c7036bc770d42a9e133cc4015519ab4",
+    "stale": false
+  },
+  "Bahrain museums": {
+    "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/geographical-locations-of-museums/exports/json",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:15:07.925183+00:00",
+    "sha256": "28e664064594d2d92f08158a2f9bc62594ee49e958382236ea20d2fb03cdc8fa",
+    "stale": false
+  },
+  "Bahrain hospitals": {
+    "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/geographical-locations-of-hospitals/exports/json",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:15:12.938147+00:00",
+    "sha256": "6ba0ff5996fabdd12a9fde7893685afd56ffa197b075945010c54423e7fa3800",
+    "stale": false
+  },
+  "Bahrain public-schools": {
+    "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/geographical-locations-of-public-schools/exports/json",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:15:15.979532+00:00",
+    "sha256": "53868e3d6af539e94c3fa570ad07c8a42ef90bf445514fee7f2d14563116fc65",
+    "stale": false
+  },
+  "Bahrain private-schools": {
+    "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/geographical-locations-of-private-schools/exports/json",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:15:18.356808+00:00",
+    "sha256": "0543edd8246172f7daf01464bce3a5e40b8853e1e5d93acd6a6648fb69d316e5",
+    "stale": false
+  },
+  "Qatar schools": {
+    "url": "https://www.data.gov.qa/api/explore/v2.1/catalog/datasets/number-of-public-schools-their-classes-students-and-teachers-by-level-of-education-and-type-of/exports/json",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:15:20.926320+00:00",
+    "sha256": "92eff82110e9212868f894a1274db09437d887ab8645b1d91c1be37657bc1336",
+    "stale": false
+  },
+  "Qatar municipalities": {
+    "url": "https://www.data.gov.qa/api/explore/v2.1/catalog/datasets/number-of-public-schools-and-their-students-by-municipality-level-of-education-and-type-of-school/exports/json",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T04:15:24.093785+00:00",
+    "sha256": "ac327b1381a13e3cf75ae6a6cf2ec55b897313be9e43c7777658810426f20eca",
+    "stale": false
+  }
+}

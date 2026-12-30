@@ -1,0 +1,5 @@
+﻿iso3,metric,year,value,comparison,reason
+JOR,universities,2025,51,36,Published jump from 2024. Verify scope before trend analysis.
+QAT,public_school_level_records,2019,320,312,Municipal or sector mismatch
+BHR,hospitals,2025,34,40,Registry locations have different scope
+PAK,universities,,1,,Both public and private tags. Do not sum.

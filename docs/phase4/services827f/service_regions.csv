@@ -1,0 +1,449 @@
+﻿iso3,indicator,value,source,scope,year,area,level
+FRA,registry_schools,395,France education,government registry,,01,region
+FRA,registry_schools,370,France education,government registry,,02,region
+FRA,registry_schools,286,France education,government registry,,03,region
+FRA,registry_schools,749,France education,government registry,,04,region
+FRA,registry_schools,302,France education,government registry,,06,region
+FRA,registry_schools,9346,France education,government registry,,11,region
+FRA,registry_schools,2631,France education,government registry,,24,region
+FRA,registry_schools,3225,France education,government registry,,27,region
+FRA,registry_schools,3156,France education,government registry,,28,region
+FRA,registry_schools,6115,France education,government registry,,32,region
+FRA,registry_schools,5306,France education,government registry,,44,region
+FRA,registry_schools,3563,France education,government registry,,52,region
+FRA,registry_schools,3010,France education,government registry,,53,region
+FRA,registry_schools,6046,France education,government registry,,75,region
+FRA,registry_schools,5843,France education,government registry,,76,region
+FRA,registry_schools,7647,France education,government registry,,84,region
+FRA,registry_schools,4064,France education,government registry,,93,region
+FRA,registry_schools,321,France education,government registry,,94,region
+BHR,registry_universities,10,Bahrain universities-and-training-institutes,government registry,,CAPITAL,governorate
+BHR,registry_universities,2,Bahrain universities-and-training-institutes,government registry,,MUHARRAQ,governorate
+BHR,registry_universities,4,Bahrain universities-and-training-institutes,government registry,,NORTHERN,governorate
+BHR,registry_universities,6,Bahrain universities-and-training-institutes,government registry,,SOUTHERN,governorate
+BHR,registry_museums,3,Bahrain museums,government registry,,CAPITAL,governorate
+BHR,registry_museums,3,Bahrain museums,government registry,,MUHARRAQ,governorate
+BHR,registry_museums,2,Bahrain museums,government registry,,SOUTHERN,governorate
+BHR,registry_hospitals,22,Bahrain hospitals,government registry,,CAPITAL,governorate
+BHR,registry_hospitals,5,Bahrain hospitals,government registry,,MUHARRAQ,governorate
+BHR,registry_hospitals,3,Bahrain hospitals,government registry,,NORTHERN,governorate
+BHR,registry_hospitals,10,Bahrain hospitals,government registry,,SOUTHERN,governorate
+BHR,registry_public_schools,68,Bahrain public-schools,government registry,,CAPITAL,governorate
+BHR,registry_public_schools,40,Bahrain public-schools,government registry,,MUHARRAQ,governorate
+BHR,registry_public_schools,63,Bahrain public-schools,government registry,,NORTHERN,governorate
+BHR,registry_public_schools,46,Bahrain public-schools,government registry,,SOUTHERN,governorate
+BHR,registry_private_schools,24,Bahrain private-schools,government registry,,CAPITAL,governorate
+BHR,registry_private_schools,12,Bahrain private-schools,government registry,,MUHARRAQ,governorate
+BHR,registry_private_schools,23,Bahrain private-schools,government registry,,NORTHERN,governorate
+BHR,registry_private_schools,20,Bahrain private-schools,government registry,,SOUTHERN,governorate
+QAT,public_school_level_records,20,Qatar municipalities,official administrative statistics,2026,Al Daayen,municipality
+QAT,public_school_level_records,20,Qatar municipalities,official administrative statistics,2026,Al Khor and Al Thakhira,municipality
+QAT,public_school_level_records,125,Qatar municipalities,official administrative statistics,2026,Al Rayyan,municipality
+QAT,public_school_level_records,14,Qatar municipalities,official administrative statistics,2026,Al Shamal,municipality
+QAT,public_school_level_records,34,Qatar municipalities,official administrative statistics,2026,Al Sheehaniya,municipality
+QAT,public_school_level_records,27,Qatar municipalities,official administrative statistics,2026,Al Wakrah,municipality
+QAT,public_school_level_records,88,Qatar municipalities,official administrative statistics,2026,Doha,municipality
+QAT,public_school_level_records,21,Qatar municipalities,official administrative statistics,2026,Umm Salal,municipality
+PHL,hospitals,155,PSA hospitals,official administrative statistics,2024,NCR - National Capital Region,region
+PHL,public_hospitals,49,PSA hospitals,official administrative statistics,2024,NCR - National Capital Region,region
+PHL,private_hospitals,106,PSA hospitals,official administrative statistics,2024,NCR - National Capital Region,region
+PHL,hospitals,30,PSA hospitals,official administrative statistics,2024,Cordillera Administrative Region,region
+PHL,public_hospitals,16,PSA hospitals,official administrative statistics,2024,Cordillera Administrative Region,region
+PHL,private_hospitals,14,PSA hospitals,official administrative statistics,2024,Cordillera Administrative Region,region
+PHL,hospitals,84,PSA hospitals,official administrative statistics,2024,Region I - Ilocos Region,region
+PHL,public_hospitals,36,PSA hospitals,official administrative statistics,2024,Region I - Ilocos Region,region
+PHL,private_hospitals,48,PSA hospitals,official administrative statistics,2024,Region I - Ilocos Region,region
+PHL,hospitals,67,PSA hospitals,official administrative statistics,2024,Region II - Cagayan Valley,region
+PHL,public_hospitals,25,PSA hospitals,official administrative statistics,2024,Region II - Cagayan Valley,region
+PHL,private_hospitals,42,PSA hospitals,official administrative statistics,2024,Region II - Cagayan Valley,region
+PHL,hospitals,183,PSA hospitals,official administrative statistics,2024,Region III - Central Luzon,region
+PHL,public_hospitals,58,PSA hospitals,official administrative statistics,2024,Region III - Central Luzon,region
+PHL,private_hospitals,125,PSA hospitals,official administrative statistics,2024,Region III - Central Luzon,region
+PHL,hospitals,224,PSA hospitals,official administrative statistics,2024,Region IV-A  CALABARZON,region
+PHL,public_hospitals,56,PSA hospitals,official administrative statistics,2024,Region IV-A  CALABARZON,region
+PHL,private_hospitals,168,PSA hospitals,official administrative statistics,2024,Region IV-A  CALABARZON,region
+PHL,hospitals,32,PSA hospitals,official administrative statistics,2024,MIMAROPA Region,region
+PHL,public_hospitals,16,PSA hospitals,official administrative statistics,2024,MIMAROPA Region,region
+PHL,private_hospitals,16,PSA hospitals,official administrative statistics,2024,MIMAROPA Region,region
+PHL,hospitals,56,PSA hospitals,official administrative statistics,2024,Region V - Bicol Region,region
+PHL,public_hospitals,22,PSA hospitals,official administrative statistics,2024,Region V - Bicol Region,region
+PHL,private_hospitals,34,PSA hospitals,official administrative statistics,2024,Region V - Bicol Region,region
+PHL,hospitals,68,PSA hospitals,official administrative statistics,2024,Region VI - Western Visayas,region
+PHL,public_hospitals,37,PSA hospitals,official administrative statistics,2024,Region VI - Western Visayas,region
+PHL,private_hospitals,31,PSA hospitals,official administrative statistics,2024,Region VI - Western Visayas,region
+PHL,hospitals,56,PSA hospitals,official administrative statistics,2024,Region VII - Central Visayas,region
+PHL,public_hospitals,22,PSA hospitals,official administrative statistics,2024,Region VII - Central Visayas,region
+PHL,private_hospitals,34,PSA hospitals,official administrative statistics,2024,Region VII - Central Visayas,region
+PHL,hospitals,49,PSA hospitals,official administrative statistics,2024,Region VIII - Eastern Visayas,region
+PHL,public_hospitals,21,PSA hospitals,official administrative statistics,2024,Region VIII - Eastern Visayas,region
+PHL,private_hospitals,28,PSA hospitals,official administrative statistics,2024,Region VIII - Eastern Visayas,region
+PHL,hospitals,40,PSA hospitals,official administrative statistics,2024,Region IX - Zamboanga Peninsula,region
+PHL,public_hospitals,12,PSA hospitals,official administrative statistics,2024,Region IX - Zamboanga Peninsula,region
+PHL,private_hospitals,28,PSA hospitals,official administrative statistics,2024,Region IX - Zamboanga Peninsula,region
+PHL,hospitals,76,PSA hospitals,official administrative statistics,2024,Region X - Northern Mindanao,region
+PHL,public_hospitals,23,PSA hospitals,official administrative statistics,2024,Region X - Northern Mindanao,region
+PHL,private_hospitals,53,PSA hospitals,official administrative statistics,2024,Region X - Northern Mindanao,region
+PHL,hospitals,62,PSA hospitals,official administrative statistics,2024,Region XI - Davao Region,region
+PHL,public_hospitals,13,PSA hospitals,official administrative statistics,2024,Region XI - Davao Region,region
+PHL,private_hospitals,49,PSA hospitals,official administrative statistics,2024,Region XI - Davao Region,region
+PHL,hospitals,79,PSA hospitals,official administrative statistics,2024,Region XII - SOCCSKSARGEN,region
+PHL,public_hospitals,19,PSA hospitals,official administrative statistics,2024,Region XII - SOCCSKSARGEN,region
+PHL,private_hospitals,60,PSA hospitals,official administrative statistics,2024,Region XII - SOCCSKSARGEN,region
+PHL,hospitals,25,PSA hospitals,official administrative statistics,2024,Region XIII - Caraga,region
+PHL,public_hospitals,14,PSA hospitals,official administrative statistics,2024,Region XIII - Caraga,region
+PHL,private_hospitals,11,PSA hospitals,official administrative statistics,2024,Region XIII - Caraga,region
+PHL,hospitals,26,PSA hospitals,official administrative statistics,2024,BARMM,region
+PHL,public_hospitals,17,PSA hospitals,official administrative statistics,2024,BARMM,region
+PHL,private_hospitals,9,PSA hospitals,official administrative statistics,2024,BARMM,region
+PHL,elementary_schools,2138,PSA schools,official administrative statistics,2024,NCR,region
+PHL,public_elementary_schools,527,PSA schools,official administrative statistics,2024,NCR,region
+PHL,private_elementary_schools,1611,PSA schools,official administrative statistics,2024,NCR,region
+PHL,elementary_schools,1703,PSA schools,official administrative statistics,2024,CAR,region
+PHL,public_elementary_schools,1542,PSA schools,official administrative statistics,2024,CAR,region
+PHL,private_elementary_schools,161,PSA schools,official administrative statistics,2024,CAR,region
+PHL,elementary_schools,2835,PSA schools,official administrative statistics,2024,Ilocos Region,region
+PHL,public_elementary_schools,2418,PSA schools,official administrative statistics,2024,Ilocos Region,region
+PHL,private_elementary_schools,417,PSA schools,official administrative statistics,2024,Ilocos Region,region
+PHL,elementary_schools,2532,PSA schools,official administrative statistics,2024,Cagayan Valley,region
+PHL,public_elementary_schools,2210,PSA schools,official administrative statistics,2024,Cagayan Valley,region
+PHL,private_elementary_schools,322,PSA schools,official administrative statistics,2024,Cagayan Valley,region
+PHL,elementary_schools,4261,PSA schools,official administrative statistics,2024,Central Luzon,region
+PHL,public_elementary_schools,3049,PSA schools,official administrative statistics,2024,Central Luzon,region
+PHL,private_elementary_schools,1212,PSA schools,official administrative statistics,2024,Central Luzon,region
+PHL,elementary_schools,4851,PSA schools,official administrative statistics,2024,CALABARZON,region
+PHL,public_elementary_schools,2764,PSA schools,official administrative statistics,2024,CALABARZON,region
+PHL,private_elementary_schools,2087,PSA schools,official administrative statistics,2024,CALABARZON,region
+PHL,elementary_schools,2125,PSA schools,official administrative statistics,2024,MIMAROPA Region,region
+PHL,public_elementary_schools,1913,PSA schools,official administrative statistics,2024,MIMAROPA Region,region
+PHL,private_elementary_schools,212,PSA schools,official administrative statistics,2024,MIMAROPA Region,region
+PHL,elementary_schools,3584,PSA schools,official administrative statistics,2024,Bicol Region,region
+PHL,public_elementary_schools,3172,PSA schools,official administrative statistics,2024,Bicol Region,region
+PHL,private_elementary_schools,412,PSA schools,official administrative statistics,2024,Bicol Region,region
+PHL,elementary_schools,4255,PSA schools,official administrative statistics,2024,Western Visayas,region
+PHL,public_elementary_schools,3419,PSA schools,official administrative statistics,2024,Western Visayas,region
+PHL,private_elementary_schools,836,PSA schools,official administrative statistics,2024,Western Visayas,region
+PHL,elementary_schools,3692,PSA schools,official administrative statistics,2024,Central Visayas,region
+PHL,public_elementary_schools,2965,PSA schools,official administrative statistics,2024,Central Visayas,region
+PHL,private_elementary_schools,727,PSA schools,official administrative statistics,2024,Central Visayas,region
+PHL,elementary_schools,3855,PSA schools,official administrative statistics,2024,Eastern Visayas,region
+PHL,public_elementary_schools,3652,PSA schools,official administrative statistics,2024,Eastern Visayas,region
+PHL,private_elementary_schools,203,PSA schools,official administrative statistics,2024,Eastern Visayas,region
+PHL,elementary_schools,2343,PSA schools,official administrative statistics,2024,Zamboanga Peninsula,region
+PHL,public_elementary_schools,2130,PSA schools,official administrative statistics,2024,Zamboanga Peninsula,region
+PHL,private_elementary_schools,213,PSA schools,official administrative statistics,2024,Zamboanga Peninsula,region
+PHL,elementary_schools,2618,PSA schools,official administrative statistics,2024,Northern Mindanao,region
+PHL,public_elementary_schools,2184,PSA schools,official administrative statistics,2024,Northern Mindanao,region
+PHL,private_elementary_schools,434,PSA schools,official administrative statistics,2024,Northern Mindanao,region
+PHL,elementary_schools,2128,PSA schools,official administrative statistics,2024,Davao Region,region
+PHL,public_elementary_schools,1743,PSA schools,official administrative statistics,2024,Davao Region,region
+PHL,private_elementary_schools,385,PSA schools,official administrative statistics,2024,Davao Region,region
+PHL,elementary_schools,2016,PSA schools,official administrative statistics,2024,SOCCSKSARGEN,region
+PHL,public_elementary_schools,1742,PSA schools,official administrative statistics,2024,SOCCSKSARGEN,region
+PHL,private_elementary_schools,274,PSA schools,official administrative statistics,2024,SOCCSKSARGEN,region
+PHL,elementary_schools,1904,PSA schools,official administrative statistics,2024,Caraga,region
+PHL,public_elementary_schools,1703,PSA schools,official administrative statistics,2024,Caraga,region
+PHL,private_elementary_schools,201,PSA schools,official administrative statistics,2024,Caraga,region
+PHL,elementary_schools,2470,PSA schools,official administrative statistics,2024,BARMM,region
+PHL,public_elementary_schools,2253,PSA schools,official administrative statistics,2024,BARMM,region
+PHL,private_elementary_schools,217,PSA schools,official administrative statistics,2024,BARMM,region
+PHL,junior_high_schools,1124,PSA schools,official administrative statistics,2024,NCR,region
+PHL,public_junior_high_schools,298,PSA schools,official administrative statistics,2024,NCR,region
+PHL,private_junior_high_schools,826,PSA schools,official administrative statistics,2024,NCR,region
+PHL,junior_high_schools,506,PSA schools,official administrative statistics,2024,CAR,region
+PHL,public_junior_high_schools,373,PSA schools,official administrative statistics,2024,CAR,region
+PHL,private_junior_high_schools,133,PSA schools,official administrative statistics,2024,CAR,region
+PHL,junior_high_schools,916,PSA schools,official administrative statistics,2024,Ilocos Region,region
+PHL,public_junior_high_schools,620,PSA schools,official administrative statistics,2024,Ilocos Region,region
+PHL,private_junior_high_schools,296,PSA schools,official administrative statistics,2024,Ilocos Region,region
+PHL,junior_high_schools,666,PSA schools,official administrative statistics,2024,Cagayan Valley,region
+PHL,public_junior_high_schools,512,PSA schools,official administrative statistics,2024,Cagayan Valley,region
+PHL,private_junior_high_schools,154,PSA schools,official administrative statistics,2024,Cagayan Valley,region
+PHL,junior_high_schools,1638,PSA schools,official administrative statistics,2024,Central Luzon,region
+PHL,public_junior_high_schools,913,PSA schools,official administrative statistics,2024,Central Luzon,region
+PHL,private_junior_high_schools,725,PSA schools,official administrative statistics,2024,Central Luzon,region
+PHL,junior_high_schools,2017,PSA schools,official administrative statistics,2024,CALABARZON,region
+PHL,public_junior_high_schools,809,PSA schools,official administrative statistics,2024,CALABARZON,region
+PHL,private_junior_high_schools,1208,PSA schools,official administrative statistics,2024,CALABARZON,region
+PHL,junior_high_schools,622,PSA schools,official administrative statistics,2024,MIMAROPA Region,region
+PHL,public_junior_high_schools,498,PSA schools,official administrative statistics,2024,MIMAROPA Region,region
+PHL,private_junior_high_schools,124,PSA schools,official administrative statistics,2024,MIMAROPA Region,region
+PHL,junior_high_schools,1041,PSA schools,official administrative statistics,2024,Bicol Region,region
+PHL,public_junior_high_schools,811,PSA schools,official administrative statistics,2024,Bicol Region,region
+PHL,private_junior_high_schools,230,PSA schools,official administrative statistics,2024,Bicol Region,region
+PHL,junior_high_schools,1208,PSA schools,official administrative statistics,2024,Western Visayas,region
+PHL,public_junior_high_schools,873,PSA schools,official administrative statistics,2024,Western Visayas,region
+PHL,private_junior_high_schools,335,PSA schools,official administrative statistics,2024,Western Visayas,region
+PHL,junior_high_schools,1496,PSA schools,official administrative statistics,2024,Central Visayas,region
+PHL,public_junior_high_schools,1017,PSA schools,official administrative statistics,2024,Central Visayas,region
+PHL,private_junior_high_schools,479,PSA schools,official administrative statistics,2024,Central Visayas,region
+PHL,junior_high_schools,764,PSA schools,official administrative statistics,2024,Eastern Visayas,region
+PHL,public_junior_high_schools,637,PSA schools,official administrative statistics,2024,Eastern Visayas,region
+PHL,private_junior_high_schools,127,PSA schools,official administrative statistics,2024,Eastern Visayas,region
+PHL,junior_high_schools,628,PSA schools,official administrative statistics,2024,Zamboanga Peninsula,region
+PHL,public_junior_high_schools,515,PSA schools,official administrative statistics,2024,Zamboanga Peninsula,region
+PHL,private_junior_high_schools,113,PSA schools,official administrative statistics,2024,Zamboanga Peninsula,region
+PHL,junior_high_schools,918,PSA schools,official administrative statistics,2024,Northern Mindanao,region
+PHL,public_junior_high_schools,653,PSA schools,official administrative statistics,2024,Northern Mindanao,region
+PHL,private_junior_high_schools,265,PSA schools,official administrative statistics,2024,Northern Mindanao,region
+PHL,junior_high_schools,857,PSA schools,official administrative statistics,2024,Davao Region,region
+PHL,public_junior_high_schools,634,PSA schools,official administrative statistics,2024,Davao Region,region
+PHL,private_junior_high_schools,223,PSA schools,official administrative statistics,2024,Davao Region,region
+PHL,junior_high_schools,828,PSA schools,official administrative statistics,2024,SOCCSKSARGEN,region
+PHL,public_junior_high_schools,658,PSA schools,official administrative statistics,2024,SOCCSKSARGEN,region
+PHL,private_junior_high_schools,170,PSA schools,official administrative statistics,2024,SOCCSKSARGEN,region
+PHL,junior_high_schools,581,PSA schools,official administrative statistics,2024,Caraga,region
+PHL,public_junior_high_schools,493,PSA schools,official administrative statistics,2024,Caraga,region
+PHL,private_junior_high_schools,88,PSA schools,official administrative statistics,2024,Caraga,region
+PHL,junior_high_schools,533,PSA schools,official administrative statistics,2024,BARMM,region
+PHL,public_junior_high_schools,409,PSA schools,official administrative statistics,2024,BARMM,region
+PHL,private_junior_high_schools,124,PSA schools,official administrative statistics,2024,BARMM,region
+PHL,senior_high_schools,955,PSA schools,official administrative statistics,2024,NCR,region
+PHL,public_senior_high_schools,241,PSA schools,official administrative statistics,2024,NCR,region
+PHL,private_senior_high_schools,714,PSA schools,official administrative statistics,2024,NCR,region
+PHL,senior_high_schools,358,PSA schools,official administrative statistics,2024,CAR,region
+PHL,public_senior_high_schools,254,PSA schools,official administrative statistics,2024,CAR,region
+PHL,private_senior_high_schools,104,PSA schools,official administrative statistics,2024,CAR,region
+PHL,senior_high_schools,814,PSA schools,official administrative statistics,2024,Ilocos Region,region
+PHL,public_senior_high_schools,567,PSA schools,official administrative statistics,2024,Ilocos Region,region
+PHL,private_senior_high_schools,247,PSA schools,official administrative statistics,2024,Ilocos Region,region
+PHL,senior_high_schools,502,PSA schools,official administrative statistics,2024,Cagayan Valley,region
+PHL,public_senior_high_schools,364,PSA schools,official administrative statistics,2024,Cagayan Valley,region
+PHL,private_senior_high_schools,138,PSA schools,official administrative statistics,2024,Cagayan Valley,region
+PHL,senior_high_schools,1297,PSA schools,official administrative statistics,2024,Central Luzon,region
+PHL,public_senior_high_schools,652,PSA schools,official administrative statistics,2024,Central Luzon,region
+PHL,private_senior_high_schools,645,PSA schools,official administrative statistics,2024,Central Luzon,region
+PHL,senior_high_schools,1477,PSA schools,official administrative statistics,2024,CALABARZON,region
+PHL,public_senior_high_schools,556,PSA schools,official administrative statistics,2024,CALABARZON,region
+PHL,private_senior_high_schools,921,PSA schools,official administrative statistics,2024,CALABARZON,region
+PHL,senior_high_schools,430,PSA schools,official administrative statistics,2024,MIMAROPA Region,region
+PHL,public_senior_high_schools,317,PSA schools,official administrative statistics,2024,MIMAROPA Region,region
+PHL,private_senior_high_schools,113,PSA schools,official administrative statistics,2024,MIMAROPA Region,region
+PHL,senior_high_schools,979,PSA schools,official administrative statistics,2024,Bicol Region,region
+PHL,public_senior_high_schools,702,PSA schools,official administrative statistics,2024,Bicol Region,region
+PHL,private_senior_high_schools,277,PSA schools,official administrative statistics,2024,Bicol Region,region
+PHL,senior_high_schools,940,PSA schools,official administrative statistics,2024,Western Visayas,region
+PHL,public_senior_high_schools,680,PSA schools,official administrative statistics,2024,Western Visayas,region
+PHL,private_senior_high_schools,260,PSA schools,official administrative statistics,2024,Western Visayas,region
+PHL,senior_high_schools,1203,PSA schools,official administrative statistics,2024,Central Visayas,region
+PHL,public_senior_high_schools,822,PSA schools,official administrative statistics,2024,Central Visayas,region
+PHL,private_senior_high_schools,381,PSA schools,official administrative statistics,2024,Central Visayas,region
+PHL,senior_high_schools,580,PSA schools,official administrative statistics,2024,Eastern Visayas,region
+PHL,public_senior_high_schools,460,PSA schools,official administrative statistics,2024,Eastern Visayas,region
+PHL,private_senior_high_schools,120,PSA schools,official administrative statistics,2024,Eastern Visayas,region
+PHL,senior_high_schools,523,PSA schools,official administrative statistics,2024,Zamboanga Peninsula,region
+PHL,public_senior_high_schools,381,PSA schools,official administrative statistics,2024,Zamboanga Peninsula,region
+PHL,private_senior_high_schools,142,PSA schools,official administrative statistics,2024,Zamboanga Peninsula,region
+PHL,senior_high_schools,660,PSA schools,official administrative statistics,2024,Northern Mindanao,region
+PHL,public_senior_high_schools,420,PSA schools,official administrative statistics,2024,Northern Mindanao,region
+PHL,private_senior_high_schools,240,PSA schools,official administrative statistics,2024,Northern Mindanao,region
+PHL,senior_high_schools,632,PSA schools,official administrative statistics,2024,Davao Region,region
+PHL,public_senior_high_schools,407,PSA schools,official administrative statistics,2024,Davao Region,region
+PHL,private_senior_high_schools,225,PSA schools,official administrative statistics,2024,Davao Region,region
+PHL,senior_high_schools,577,PSA schools,official administrative statistics,2024,SOCCSKSARGEN,region
+PHL,public_senior_high_schools,403,PSA schools,official administrative statistics,2024,SOCCSKSARGEN,region
+PHL,private_senior_high_schools,174,PSA schools,official administrative statistics,2024,SOCCSKSARGEN,region
+PHL,senior_high_schools,489,PSA schools,official administrative statistics,2024,Caraga,region
+PHL,public_senior_high_schools,407,PSA schools,official administrative statistics,2024,Caraga,region
+PHL,private_senior_high_schools,82,PSA schools,official administrative statistics,2024,Caraga,region
+PHL,senior_high_schools,351,PSA schools,official administrative statistics,2024,BARMM,region
+PHL,public_senior_high_schools,256,PSA schools,official administrative statistics,2024,BARMM,region
+PHL,private_senior_high_schools,95,PSA schools,official administrative statistics,2024,BARMM,region
+SGP,primary_schools,40,SingStat MOE regions,official administrative statistics,2025,Central,planning region
+SGP,secondary_schools,31,SingStat MOE regions,official administrative statistics,2025,Central,planning region
+SGP,mixed_level_schools,11,SingStat MOE regions,official administrative statistics,2025,Central,planning region
+SGP,pre_university_schools,4,SingStat MOE regions,official administrative statistics,2025,Central,planning region
+SGP,schools,86,SingStat MOE regions,official administrative statistics,2025,Central,planning region
+SGP,primary_schools,28,SingStat MOE regions,official administrative statistics,2025,East,planning region
+SGP,secondary_schools,22,SingStat MOE regions,official administrative statistics,2025,East,planning region
+SGP,mixed_level_schools,1,SingStat MOE regions,official administrative statistics,2025,East,planning region
+SGP,pre_university_schools,2,SingStat MOE regions,official administrative statistics,2025,East,planning region
+SGP,schools,53,SingStat MOE regions,official administrative statistics,2025,East,planning region
+SGP,primary_schools,27,SingStat MOE regions,official administrative statistics,2025,North,planning region
+SGP,secondary_schools,19,SingStat MOE regions,official administrative statistics,2025,North,planning region
+SGP,mixed_level_schools,1,SingStat MOE regions,official administrative statistics,2025,North,planning region
+SGP,pre_university_schools,1,SingStat MOE regions,official administrative statistics,2025,North,planning region
+SGP,schools,48,SingStat MOE regions,official administrative statistics,2025,North,planning region
+SGP,primary_schools,43,SingStat MOE regions,official administrative statistics,2025,North-East,planning region
+SGP,secondary_schools,29,SingStat MOE regions,official administrative statistics,2025,North-East,planning region
+SGP,mixed_level_schools,1,SingStat MOE regions,official administrative statistics,2025,North-East,planning region
+SGP,pre_university_schools,2,SingStat MOE regions,official administrative statistics,2025,North-East,planning region
+SGP,schools,75,SingStat MOE regions,official administrative statistics,2025,North-East,planning region
+SGP,primary_schools,39,SingStat MOE regions,official administrative statistics,2025,West,planning region
+SGP,secondary_schools,30,SingStat MOE regions,official administrative statistics,2025,West,planning region
+SGP,mixed_level_schools,2,SingStat MOE regions,official administrative statistics,2025,West,planning region
+SGP,pre_university_schools,2,SingStat MOE regions,official administrative statistics,2025,West,planning region
+SGP,schools,73,SingStat MOE regions,official administrative statistics,2025,West,planning region
+IDN,general_hospitals,69,Kemenkes,official administrative statistics,2023,Aceh,province
+IDN,specialized_hospitals,8,Kemenkes,official administrative statistics,2023,Aceh,province
+IDN,hospitals,77,Kemenkes,official administrative statistics,2023,Aceh,province
+IDN,general_hospitals,186,Kemenkes,official administrative statistics,2023,Sumatera Utara,province
+IDN,specialized_hospitals,26,Kemenkes,official administrative statistics,2023,Sumatera Utara,province
+IDN,hospitals,212,Kemenkes,official administrative statistics,2023,Sumatera Utara,province
+IDN,general_hospitals,52,Kemenkes,official administrative statistics,2023,Sumatera Barat,province
+IDN,specialized_hospitals,30,Kemenkes,official administrative statistics,2023,Sumatera Barat,province
+IDN,hospitals,82,Kemenkes,official administrative statistics,2023,Sumatera Barat,province
+IDN,general_hospitals,65,Kemenkes,official administrative statistics,2023,Riau,province
+IDN,specialized_hospitals,14,Kemenkes,official administrative statistics,2023,Riau,province
+IDN,hospitals,79,Kemenkes,official administrative statistics,2023,Riau,province
+IDN,general_hospitals,39,Kemenkes,official administrative statistics,2023,Jambi,province
+IDN,specialized_hospitals,3,Kemenkes,official administrative statistics,2023,Jambi,province
+IDN,hospitals,42,Kemenkes,official administrative statistics,2023,Jambi,province
+IDN,general_hospitals,69,Kemenkes,official administrative statistics,2023,Sumatera Selatan,province
+IDN,specialized_hospitals,16,Kemenkes,official administrative statistics,2023,Sumatera Selatan,province
+IDN,hospitals,85,Kemenkes,official administrative statistics,2023,Sumatera Selatan,province
+IDN,general_hospitals,23,Kemenkes,official administrative statistics,2023,Bengkulu,province
+IDN,specialized_hospitals,3,Kemenkes,official administrative statistics,2023,Bengkulu,province
+IDN,hospitals,26,Kemenkes,official administrative statistics,2023,Bengkulu,province
+IDN,general_hospitals,62,Kemenkes,official administrative statistics,2023,Lampung,province
+IDN,specialized_hospitals,19,Kemenkes,official administrative statistics,2023,Lampung,province
+IDN,hospitals,81,Kemenkes,official administrative statistics,2023,Lampung,province
+IDN,general_hospitals,23,Kemenkes,official administrative statistics,2023,Kepulauan Bangka Belitung,province
+IDN,specialized_hospitals,4,Kemenkes,official administrative statistics,2023,Kepulauan Bangka Belitung,province
+IDN,hospitals,27,Kemenkes,official administrative statistics,2023,Kepulauan Bangka Belitung,province
+IDN,general_hospitals,33,Kemenkes,official administrative statistics,2023,Kepulauan Riau,province
+IDN,specialized_hospitals,5,Kemenkes,official administrative statistics,2023,Kepulauan Riau,province
+IDN,hospitals,38,Kemenkes,official administrative statistics,2023,Kepulauan Riau,province
+IDN,general_hospitals,140,Kemenkes,official administrative statistics,2023,DKI Jakarta,province
+IDN,specialized_hospitals,56,Kemenkes,official administrative statistics,2023,DKI Jakarta,province
+IDN,hospitals,196,Kemenkes,official administrative statistics,2023,DKI Jakarta,province
+IDN,general_hospitals,355,Kemenkes,official administrative statistics,2023,Jawa Barat,province
+IDN,specialized_hospitals,59,Kemenkes,official administrative statistics,2023,Jawa Barat,province
+IDN,hospitals,414,Kemenkes,official administrative statistics,2023,Jawa Barat,province
+IDN,general_hospitals,299,Kemenkes,official administrative statistics,2023,Jawa Tengah,province
+IDN,specialized_hospitals,46,Kemenkes,official administrative statistics,2023,Jawa Tengah,province
+IDN,hospitals,345,Kemenkes,official administrative statistics,2023,Jawa Tengah,province
+IDN,general_hospitals,62,Kemenkes,official administrative statistics,2023,DI Yogyakarta,province
+IDN,specialized_hospitals,18,Kemenkes,official administrative statistics,2023,DI Yogyakarta,province
+IDN,hospitals,80,Kemenkes,official administrative statistics,2023,DI Yogyakarta,province
+IDN,general_hospitals,340,Kemenkes,official administrative statistics,2023,Jawa Timur,province
+IDN,specialized_hospitals,83,Kemenkes,official administrative statistics,2023,Jawa Timur,province
+IDN,hospitals,423,Kemenkes,official administrative statistics,2023,Jawa Timur,province
+IDN,general_hospitals,103,Kemenkes,official administrative statistics,2023,Banten,province
+IDN,specialized_hospitals,25,Kemenkes,official administrative statistics,2023,Banten,province
+IDN,hospitals,128,Kemenkes,official administrative statistics,2023,Banten,province
+IDN,general_hospitals,63,Kemenkes,official administrative statistics,2023,Bali,province
+IDN,specialized_hospitals,12,Kemenkes,official administrative statistics,2023,Bali,province
+IDN,hospitals,75,Kemenkes,official administrative statistics,2023,Bali,province
+IDN,general_hospitals,38,Kemenkes,official administrative statistics,2023,Nusa Tenggara Barat,province
+IDN,specialized_hospitals,7,Kemenkes,official administrative statistics,2023,Nusa Tenggara Barat,province
+IDN,hospitals,45,Kemenkes,official administrative statistics,2023,Nusa Tenggara Barat,province
+IDN,general_hospitals,56,Kemenkes,official administrative statistics,2023,Nusa Tenggara Timur,province
+IDN,specialized_hospitals,3,Kemenkes,official administrative statistics,2023,Nusa Tenggara Timur,province
+IDN,hospitals,59,Kemenkes,official administrative statistics,2023,Nusa Tenggara Timur,province
+IDN,general_hospitals,48,Kemenkes,official administrative statistics,2023,Kalimantan Barat,province
+IDN,specialized_hospitals,8,Kemenkes,official administrative statistics,2023,Kalimantan Barat,province
+IDN,hospitals,56,Kemenkes,official administrative statistics,2023,Kalimantan Barat,province
+IDN,general_hospitals,30,Kemenkes,official administrative statistics,2023,Kalimantan Tengah,province
+IDN,specialized_hospitals,3,Kemenkes,official administrative statistics,2023,Kalimantan Tengah,province
+IDN,hospitals,33,Kemenkes,official administrative statistics,2023,Kalimantan Tengah,province
+IDN,general_hospitals,43,Kemenkes,official administrative statistics,2023,Kalimantan Selatan,province
+IDN,specialized_hospitals,9,Kemenkes,official administrative statistics,2023,Kalimantan Selatan,province
+IDN,hospitals,52,Kemenkes,official administrative statistics,2023,Kalimantan Selatan,province
+IDN,general_hospitals,47,Kemenkes,official administrative statistics,2023,Kalimantan Timur,province
+IDN,specialized_hospitals,11,Kemenkes,official administrative statistics,2023,Kalimantan Timur,province
+IDN,hospitals,58,Kemenkes,official administrative statistics,2023,Kalimantan Timur,province
+IDN,general_hospitals,16,Kemenkes,official administrative statistics,2023,Kalimantan Utara,province
+IDN,specialized_hospitals,0,Kemenkes,official administrative statistics,2023,Kalimantan Utara,province
+IDN,hospitals,16,Kemenkes,official administrative statistics,2023,Kalimantan Utara,province
+IDN,general_hospitals,49,Kemenkes,official administrative statistics,2023,Sulawesi Utara,province
+IDN,specialized_hospitals,8,Kemenkes,official administrative statistics,2023,Sulawesi Utara,province
+IDN,hospitals,57,Kemenkes,official administrative statistics,2023,Sulawesi Utara,province
+IDN,general_hospitals,36,Kemenkes,official administrative statistics,2023,Sulawesi Tengah,province
+IDN,specialized_hospitals,4,Kemenkes,official administrative statistics,2023,Sulawesi Tengah,province
+IDN,hospitals,40,Kemenkes,official administrative statistics,2023,Sulawesi Tengah,province
+IDN,general_hospitals,97,Kemenkes,official administrative statistics,2023,Sulawesi Selatan,province
+IDN,specialized_hospitals,28,Kemenkes,official administrative statistics,2023,Sulawesi Selatan,province
+IDN,hospitals,125,Kemenkes,official administrative statistics,2023,Sulawesi Selatan,province
+IDN,general_hospitals,39,Kemenkes,official administrative statistics,2023,Sulawesi Tenggara,province
+IDN,specialized_hospitals,4,Kemenkes,official administrative statistics,2023,Sulawesi Tenggara,province
+IDN,hospitals,43,Kemenkes,official administrative statistics,2023,Sulawesi Tenggara,province
+IDN,general_hospitals,19,Kemenkes,official administrative statistics,2023,Gorontalo,province
+IDN,specialized_hospitals,1,Kemenkes,official administrative statistics,2023,Gorontalo,province
+IDN,hospitals,20,Kemenkes,official administrative statistics,2023,Gorontalo,province
+IDN,general_hospitals,13,Kemenkes,official administrative statistics,2023,Sulawesi Barat,province
+IDN,specialized_hospitals,2,Kemenkes,official administrative statistics,2023,Sulawesi Barat,province
+IDN,hospitals,15,Kemenkes,official administrative statistics,2023,Sulawesi Barat,province
+IDN,general_hospitals,29,Kemenkes,official administrative statistics,2023,Maluku,province
+IDN,specialized_hospitals,1,Kemenkes,official administrative statistics,2023,Maluku,province
+IDN,hospitals,30,Kemenkes,official administrative statistics,2023,Maluku,province
+IDN,general_hospitals,21,Kemenkes,official administrative statistics,2023,Maluku Utara,province
+IDN,specialized_hospitals,2,Kemenkes,official administrative statistics,2023,Maluku Utara,province
+IDN,hospitals,23,Kemenkes,official administrative statistics,2023,Maluku Utara,province
+IDN,general_hospitals,18,Kemenkes,official administrative statistics,2023,Papua,province
+IDN,specialized_hospitals,1,Kemenkes,official administrative statistics,2023,Papua,province
+IDN,hospitals,19,Kemenkes,official administrative statistics,2023,Papua,province
+IDN,general_hospitals,12,Kemenkes,official administrative statistics,2023,Papua Barat,province
+IDN,specialized_hospitals,0,Kemenkes,official administrative statistics,2023,Papua Barat,province
+IDN,hospitals,12,Kemenkes,official administrative statistics,2023,Papua Barat,province
+IDN,general_hospitals,8,Kemenkes,official administrative statistics,2023,Papua Selatan,province
+IDN,specialized_hospitals,0,Kemenkes,official administrative statistics,2023,Papua Selatan,province
+IDN,hospitals,8,Kemenkes,official administrative statistics,2023,Papua Selatan,province
+IDN,general_hospitals,13,Kemenkes,official administrative statistics,2023,Papua Tengah,province
+IDN,specialized_hospitals,0,Kemenkes,official administrative statistics,2023,Papua Tengah,province
+IDN,hospitals,13,Kemenkes,official administrative statistics,2023,Papua Tengah,province
+IDN,general_hospitals,9,Kemenkes,official administrative statistics,2023,Papua Pegunungan,province
+IDN,specialized_hospitals,0,Kemenkes,official administrative statistics,2023,Papua Pegunungan,province
+IDN,hospitals,9,Kemenkes,official administrative statistics,2023,Papua Pegunungan,province
+IDN,general_hospitals,12,Kemenkes,official administrative statistics,2023,Papua Barat Daya,province
+IDN,specialized_hospitals,0,Kemenkes,official administrative statistics,2023,Papua Barat Daya,province
+IDN,hospitals,12,Kemenkes,official administrative statistics,2023,Papua Barat Daya,province
+JOR,hospital_beds,8881,Jordan DOS 2025,official administrative statistics,2025,Amman,governorate
+JOR,hospitals,63,Jordan DOS 2025,official administrative statistics,2025,Amman,governorate
+JOR,other_government_hospitals,10,Jordan DOS 2025,official administrative statistics,2025,Amman,governorate
+JOR,private_hospitals,48,Jordan DOS 2025,official administrative statistics,2025,Amman,governorate
+JOR,ministry_hospitals,5,Jordan DOS 2025,official administrative statistics,2025,Amman,governorate
+JOR,hospital_beds,1071,Jordan DOS 2025,official administrative statistics,2025,Balqa,governorate
+JOR,hospitals,6,Jordan DOS 2025,official administrative statistics,2025,Balqa,governorate
+JOR,other_government_hospitals,0,Jordan DOS 2025,official administrative statistics,2025,Balqa,governorate
+JOR,private_hospitals,1,Jordan DOS 2025,official administrative statistics,2025,Balqa,governorate
+JOR,ministry_hospitals,5,Jordan DOS 2025,official administrative statistics,2025,Balqa,governorate
+JOR,hospital_beds,1240,Jordan DOS 2025,official administrative statistics,2025,Zarqa,governorate
+JOR,hospitals,6,Jordan DOS 2025,official administrative statistics,2025,Zarqa,governorate
+JOR,other_government_hospitals,1,Jordan DOS 2025,official administrative statistics,2025,Zarqa,governorate
+JOR,private_hospitals,3,Jordan DOS 2025,official administrative statistics,2025,Zarqa,governorate
+JOR,ministry_hospitals,2,Jordan DOS 2025,official administrative statistics,2025,Zarqa,governorate
+JOR,hospital_beds,191,Jordan DOS 2025,official administrative statistics,2025,Madaba,governorate
+JOR,hospitals,3,Jordan DOS 2025,official administrative statistics,2025,Madaba,governorate
+JOR,other_government_hospitals,0,Jordan DOS 2025,official administrative statistics,2025,Madaba,governorate
+JOR,private_hospitals,1,Jordan DOS 2025,official administrative statistics,2025,Madaba,governorate
+JOR,ministry_hospitals,2,Jordan DOS 2025,official administrative statistics,2025,Madaba,governorate
+JOR,hospital_beds,2454,Jordan DOS 2025,official administrative statistics,2025,Irbid,governorate
+JOR,hospitals,18,Jordan DOS 2025,official administrative statistics,2025,Irbid,governorate
+JOR,other_government_hospitals,2,Jordan DOS 2025,official administrative statistics,2025,Irbid,governorate
+JOR,private_hospitals,8,Jordan DOS 2025,official administrative statistics,2025,Irbid,governorate
+JOR,ministry_hospitals,8,Jordan DOS 2025,official administrative statistics,2025,Irbid,governorate
+JOR,hospital_beds,534,Jordan DOS 2025,official administrative statistics,2025,Mafraq,governorate
+JOR,hospitals,7,Jordan DOS 2025,official administrative statistics,2025,Mafraq,governorate
+JOR,other_government_hospitals,1,Jordan DOS 2025,official administrative statistics,2025,Mafraq,governorate
+JOR,private_hospitals,2,Jordan DOS 2025,official administrative statistics,2025,Mafraq,governorate
+JOR,ministry_hospitals,4,Jordan DOS 2025,official administrative statistics,2025,Mafraq,governorate
+JOR,hospital_beds,167,Jordan DOS 2025,official administrative statistics,2025,Jarash,governorate
+JOR,hospitals,2,Jordan DOS 2025,official administrative statistics,2025,Jarash,governorate
+JOR,other_government_hospitals,0,Jordan DOS 2025,official administrative statistics,2025,Jarash,governorate
+JOR,private_hospitals,1,Jordan DOS 2025,official administrative statistics,2025,Jarash,governorate
+JOR,ministry_hospitals,1,Jordan DOS 2025,official administrative statistics,2025,Jarash,governorate
+JOR,hospital_beds,425,Jordan DOS 2025,official administrative statistics,2025,Ajloun,governorate
+JOR,hospitals,2,Jordan DOS 2025,official administrative statistics,2025,Ajloun,governorate
+JOR,other_government_hospitals,1,Jordan DOS 2025,official administrative statistics,2025,Ajloun,governorate
+JOR,private_hospitals,0,Jordan DOS 2025,official administrative statistics,2025,Ajloun,governorate
+JOR,ministry_hospitals,1,Jordan DOS 2025,official administrative statistics,2025,Ajloun,governorate
+JOR,hospital_beds,521,Jordan DOS 2025,official administrative statistics,2025,Karak,governorate
+JOR,hospitals,5,Jordan DOS 2025,official administrative statistics,2025,Karak,governorate
+JOR,other_government_hospitals,1,Jordan DOS 2025,official administrative statistics,2025,Karak,governorate
+JOR,private_hospitals,2,Jordan DOS 2025,official administrative statistics,2025,Karak,governorate
+JOR,ministry_hospitals,2,Jordan DOS 2025,official administrative statistics,2025,Karak,governorate
+JOR,hospital_beds,310,Jordan DOS 2025,official administrative statistics,2025,Tafiela,governorate
+JOR,hospitals,2,Jordan DOS 2025,official administrative statistics,2025,Tafiela,governorate
+JOR,other_government_hospitals,1,Jordan DOS 2025,official administrative statistics,2025,Tafiela,governorate
+JOR,private_hospitals,0,Jordan DOS 2025,official administrative statistics,2025,Tafiela,governorate
+JOR,ministry_hospitals,1,Jordan DOS 2025,official administrative statistics,2025,Tafiela,governorate
+JOR,hospital_beds,232,Jordan DOS 2025,official administrative statistics,2025,Ma'an,governorate
+JOR,hospitals,2,Jordan DOS 2025,official administrative statistics,2025,Ma'an,governorate
+JOR,other_government_hospitals,0,Jordan DOS 2025,official administrative statistics,2025,Ma'an,governorate
+JOR,private_hospitals,0,Jordan DOS 2025,official administrative statistics,2025,Ma'an,governorate
+JOR,ministry_hospitals,2,Jordan DOS 2025,official administrative statistics,2025,Ma'an,governorate
+JOR,hospital_beds,337,Jordan DOS 2025,official administrative statistics,2025,Aqaba,governorate
+JOR,hospitals,5,Jordan DOS 2025,official administrative statistics,2025,Aqaba,governorate
+JOR,other_government_hospitals,2,Jordan DOS 2025,official administrative statistics,2025,Aqaba,governorate
+JOR,private_hospitals,2,Jordan DOS 2025,official administrative statistics,2025,Aqaba,governorate
+JOR,ministry_hospitals,1,Jordan DOS 2025,official administrative statistics,2025,Aqaba,governorate

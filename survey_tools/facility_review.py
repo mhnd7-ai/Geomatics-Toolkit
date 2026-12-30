@@ -62,6 +62,8 @@ def read_points(layer, context, check):
         if len(field("name")) > 250:
             raise QgsProcessingException("Use names of up to 250 characters")
         row.update(address=field("address"), postcode=field("postcode"))
+        if field("ownership"):
+            row["ownership"] = field("ownership").casefold()
         yield row
 
 
@@ -108,6 +110,10 @@ class FacilityReview(QgsProcessingAlgorithm):
                     label("Health catalogues", "سجلات الصحة"),
                     "OSM HOT Education",
                     "OSM + HDX (ETH, DJI, LKA, ZAF, HND, MEX, BRA)",
+                    label(
+                        "Bahrain government + OSM health and education",
+                        "سجلات البحرين الحكومية وخرائط الصحة والتعليم",
+                    ),
                 ],
                 defaultValue=0,
             )
@@ -158,7 +164,44 @@ class FacilityReview(QgsProcessingAlgorithm):
             report["country"] = iso
             if mode == 3 and iso not in FILES:
                 raise QgsProcessingException("Unsupported HDX inventory")
-            if mode == 1 or (mode == 3 and iso == "ETH"):
+            if mode == 4:
+                from .service_feeds import feeds
+
+                if iso != "BHR":
+                    raise QgsProcessingException("Use BHR for this inventory")
+                for tag, code, routes in feeds():
+                    if code != "BHR":
+                        continue
+                    points, receipt = retrieve(cache, routes, report["failures"], check)
+                    if receipt:
+                        report["receipts"][tag] = receipt
+                        rows.extend(points)
+                if not rows:
+                    raise QgsProcessingException("Bahrain registry unavailable")
+                for edu in (True, False):
+                    url = hot_url(iso)
+                    if edu:
+                        url = url.replace("health_facilities", "education_facilities")
+                    points, receipt = retrieve(
+                        cache,
+                        [
+                            (
+                                url,
+                                "zip",
+                                lambda p, e=edu: osm_sites(
+                                    p, "BHR", False, check, education=e
+                                ),
+                            )
+                        ],
+                        report["failures"],
+                        check,
+                    )
+                    if receipt:
+                        report["receipts"]["HOT education" if edu else "HOT health"] = (
+                            receipt
+                        )
+                        rows.extend(points)
+            elif mode == 1 or (mode == 3 and iso == "ETH"):
                 rows, audit = discover(cache, iso, True, check)
                 report.update(receipts=audit["receipts"], failures=audit["failures"])
             else:

@@ -1,0 +1,92 @@
+{
+  "host": "3.40.6-Bratislava",
+  "inputs": 765,
+  "retained": 765,
+  "merged": 0,
+  "review_pairs": 24,
+  "receipts": {
+    "Bahrain universities-and-training-institutes": {
+      "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/geographical-locations-of-universities-and-training-institutes/exports/json",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-30T04:15:05.048960+00:00",
+      "sha256": "9fa4e8de9f7331c9548f243dc4c5e1667c7036bc770d42a9e133cc4015519ab4",
+      "stale": false
+    },
+    "Bahrain museums": {
+      "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/geographical-locations-of-museums/exports/json",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-30T04:15:07.925183+00:00",
+      "sha256": "28e664064594d2d92f08158a2f9bc62594ee49e958382236ea20d2fb03cdc8fa",
+      "stale": false
+    },
+    "Bahrain hospitals": {
+      "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/geographical-locations-of-hospitals/exports/json",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-30T04:15:12.938147+00:00",
+      "sha256": "6ba0ff5996fabdd12a9fde7893685afd56ffa197b075945010c54423e7fa3800",
+      "stale": false
+    },
+    "Bahrain public-schools": {
+      "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/geographical-locations-of-public-schools/exports/json",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-30T04:15:15.979532+00:00",
+      "sha256": "53868e3d6af539e94c3fa570ad07c8a42ef90bf445514fee7f2d14563116fc65",
+      "stale": false
+    },
+    "Bahrain private-schools": {
+      "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/geographical-locations-of-private-schools/exports/json",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-30T04:15:18.356808+00:00",
+      "sha256": "0543edd8246172f7daf01464bce3a5e40b8853e1e5d93acd6a6648fb69d316e5",
+      "stale": false
+    },
+    "HOT education": {
+      "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/BHR/education_facilities/hotosm_bhr_education_facilities_osm_geojson.zip",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-30T04:19:35.393181+00:00",
+      "sha256": "c1969792da6def1b016d08835c48e73952b634efbc15cb86f7bf0fcbcb1f3b83",
+      "stale": false
+    },
+    "HOT health": {
+      "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/BHR/health_facilities/hotosm_bhr_health_facilities_osm_geojson.zip",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-30T04:19:31.985726+00:00",
+      "sha256": "87cc2ab78b3d9b47c98b969efd626275bfc7f163f676489199cc7d16cff9e3e4",
+      "stale": false
+    }
+  },
+  "satellite": {
+    "features": 765,
+    "distinct_locations": 765,
+    "scope": "Land cover only. No facility type, operation or official totals inferred.",
+    "offline": true,
+    "minimum_images": 3,
+    "worldcover": {
+      "valid": 765,
+      "built": 711,
+      "missing": 0,
+      "receipts": [
+        {
+          "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E048_Map.tif",
+          "sha256": "b8cbdfcced2a796fb5341d6102551fc13d2fb8521ea5b8895a9b7bfe71bb4899",
+          "retrieved": "2026-12-30T04:20:24.147456+00:00"
+        }
+      ],
+      "failed": [],
+      "skipped_tiles": 0,
+      "credit": "ESA WorldCover 2021 v200 CC BY 4.0, modified Copernicus Sentinel data",
+      "scope": "Land cover at interior points only, not facility classification"
+    },
+    "by_source": {
+      "worldcover_2021": 765
+    }
+  },
+  "offline_equal": true
+}

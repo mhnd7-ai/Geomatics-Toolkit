@@ -206,6 +206,14 @@ def edition(path, digest, values, check):
     return values
 
 
+# Verified edition receipts from docs/phase4/coverage826b/sources.json.
+REVIEWED = {
+    "FCSC": ("a688b6908a9bbeda49a68b6ac50d5d57f1daf9afc97628682f025ccff029c7ea", "2026-12-29T20:05:10.407595+00:00"),
+    "Kemenkes": ("4147be8dff206d9d488509287717d912f64a974dd136b0789728a3302bdd1aed", "2026-12-29T20:05:09.083047+00:00"),
+    "Jordan DOS": ("374233909f4de1912eda8fdc49b4c413e9abdc9765e9f4fb91a6a67d6bd4684f", "2026-12-29T20:07:56.934426+00:00"),
+}
+
+
 def publications(load, put, audit, check):
     for publisher, (iso, year, ref, url, digest, stats) in EDITIONS.items():
         values = load(
@@ -214,9 +222,9 @@ def publications(load, put, audit, check):
             "health_pdf",
             lambda p, d=digest, s=stats: edition(p, d, s, check),
         )
-        if not values and publisher=="FCSC" and any(f["url"]==url for f in audit["failures"]):
+        if not values and publisher in REVIEWED and REVIEWED[publisher][0] == digest and any(f["url"]==url for f in audit["failures"]):
             # A previously reviewed table remains available, never mark this as a successful download.
-            audit["receipts"][publisher]=dict(url=url,sha256=digest,retrieved="2026-12-29T20:05:10.407595+00:00",
+            audit["receipts"][publisher]=dict(url=url,sha256=digest,retrieved=REVIEWED[publisher][1],
                 cache="bundled_snapshot",alternative=True,stale=False)
             values=stats
         if not values:

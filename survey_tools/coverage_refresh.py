@@ -36,7 +36,10 @@ ROUTES = {
     "MY MOH": ("MYS", "public_beds"),
     "RBI Table 24": ("IND", "government_hospitals_unreconciled"),
     "Geoscience Australia": ("AUS", "operational_ambulance_station_records"),
+    "Jordan DOS 2025": ("JOR","hospitals hospital_beds private_hospitals other_government_hospitals ministry_hospitals"),
+    "Qatar hospital catalogue": ("QAT","hospitals private_hospitals public_hospitals"),
     "Bahrain catalogue": ("BHR", "hospitals private_hospitals public_hospitals"),
+    "Lai Chau government": ("VNM", "hospitals"),
     "Bahrain NHRA": ("BHR", "hospitals private_hospitals public_hospitals"),
     "Qatar Open Data": ("QAT", "hospitals private_hospitals public_hospitals"),
     "Singapore MOH": (
@@ -67,6 +70,8 @@ def selected(source, country, metric):
         return metric == "mapped" and (not country or country == source[4:])
     countries, fields = ROUTES[source]
     if metric == "facility_counts":
+        if "hospitals" in fields.split():
+            return not country or not countries or country in countries.split()
         if source in (MOE, REGIONAL):
             return country in ("", "SGP")
         return source.startswith("PSA ") and country in ("", "PHL")
@@ -198,7 +203,7 @@ def commit(
                 metric
                 and name != metric
                 and not (metric == "mapped_education" and name in EDUCATION_MAP)
-                and not (metric == "facility_counts" and name in FACILITY_METRICS)
+                and not (metric == "facility_counts" and (name in FACILITY_METRICS or row["publisher"] in receipts))
                 and not (metric == "mapped" and name.startswith("osm_"))
             ):
                 continue
@@ -334,6 +339,9 @@ def update(
         discover(cache, audit, check, True, education_only=True, country=country)
     if metric in ("", "facility_counts") or metric in FACILITY_METRICS:
         integrate(cache, audit, check, country, "" if metric == "facility_counts" else metric)
+    if metric in ("", "facility_counts"):
+        from .service_inventory import collect_services
+        collect_services(cache, audit, check, country, history)
     with ledger(root / "statistics.sqlite") as db:
         result = commit(
             db,
@@ -345,6 +353,11 @@ def update(
             history,
             audit["receipts"],
         )
+    if "services" in audit:
+        from .geo_resume import atomic
+        target="services-"+(country or "world")+("-partial" if audit["failures"] else "")+".json"
+        atomic(root / target, {k:audit[k] for k in ("as_of","services","service_review","receipts","failures")})
+        result["service_report"]=target
     if "official_watch" in audit:
         from .geo_resume import atomic
         complete = {"UNSD directory", "UIS definitions", "WHO definitions", *FIELDS} <= audit["receipts"].keys()

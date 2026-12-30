@@ -1,6 +1,7 @@
 """Verified editions and narrow official feeds. Never sum incomplete sectors."""
 
 import json
+import re
 from datetime import date
 
 from .geo_store import filehash
@@ -60,7 +61,7 @@ PDF = {
         {"OMN": {2022: 91, 2023: 92, 2024: 94}},
     ),
 }
-NATIONAL = (set(PDF) - {"CIS-Stat"}) | {"Qatar Open Data", "Bahrain NHRA"}
+NATIONAL = (set(PDF) - {"CIS-Stat"}) | {"Qatar Open Data", "Bahrain NHRA", "Lai Chau government"}
 
 
 def records(path):
@@ -68,6 +69,34 @@ def records(path):
     if not data["results"] or len(data["results"]) != data["total_count"]:
         raise ValueError("Partial official release")
     return data["results"]
+
+
+QATAR_INDEX = "https://www.data.gov.qa/api/explore/v2.1/catalog/datasets?where=search%28%22health%20care%20facility%22%29&limit=100"
+
+
+def discover_qatar(path):
+    choices = []
+    for row in records(path):
+        code = row["dataset_id"]
+        match = re.fullmatch(
+            "health-care-facility-classification-by-type-(20[0-9]{2})", code
+        )
+        meta = row["metas"]["default"]
+        if (
+            match
+            and 2024 <= int(match[1]) <= date.today().year
+            and meta.get("publisher") == "Ministry of Public Health"
+            and 0 < meta["records_count"] <= 100
+            and {"year", "health_care_facility_classification", "number_of_facilities"}
+            <= {r["name"] for r in row["fields"]}
+        ):
+            choices.append((code, meta["records_count"], meta["modified"]))
+    code, size, modified = max(choices)
+    return {
+        "url": QATAR.replace("health-care-facility-classification-by-type-2024", code),
+        "expected": size,
+        "modified": modified,
+    }
 
 
 def discover_bahrain(path):
@@ -119,7 +148,24 @@ def sectors(path, iso, expected=None):
     return result
 
 
+VIETNAM = "https://laichau.gov.vn/tin-tuc-su-kien/chuyen-de/tin-trong-nuoc/bo-y-te-trien-khai-cong-tac-y-te-nam-2025.html"
+
+
+def vietnam(path):
+    text = " ".join(re.sub("<[^>]+>", " ", path.read_text(encoding="utf8")).split())
+    matches = re.findall(r"Tính đến tháng 10/2024, cả nước có (\d\.\d{3}) bệnh viện, trong đó có (\d+) bệnh viện ngoài công lập", text)
+    if matches != [("1.645", "384")]:
+        raise ValueError("Unreviewed Vietnam hospital bulletin")
+    return {("VNM", 2024): 1645}
+
+
 def modernize(load, put, audit, check):
+    publisher = "Lai Chau government"
+    data = load(publisher, VIETNAM, "official_page", vietnam)
+    if data:
+        audit["receipts"][publisher]["locator"] = "October 2024 nationwide, including 384 non-public hospitals"
+        put("hospitals",publisher,data)
+
     for publisher, (url, digest, locator, publication, series) in PDF.items():
 
         def parse(path, pin=digest, values=series):
@@ -135,19 +181,29 @@ def modernize(load, put, audit, check):
                 locator=locator, publication_year=publication
             )
             put("hospitals", publisher, data)
-    info = load("Bahrain catalogue", CATALOG, "json", discover_bahrain)
+    bahrain = load("Bahrain catalogue", CATALOG, "json", discover_bahrain)
+    qatar = load("Qatar hospital catalogue", QATAR_INDEX, "json", discover_qatar)
     for publisher, iso, url in [
         ("Bahrain NHRA", "BHR", BAHRAIN),
         ("Qatar Open Data", "QAT", QATAR),
     ]:
-        expected = info.get("expected") if iso == "BHR" else None
+        info = bahrain if iso == "BHR" else qatar
+        previous = url
+        url = info.get("url", url)
+        expected = info.get("expected")
         data = load(
             publisher, url, "json", lambda p, c=iso, n=expected: sectors(p, c, n)
         )
+        recovered = False
+        if not data and url != previous:
+            data = load(publisher, previous, "json", lambda p, c=iso: sectors(p, c))
+            recovered = bool(data)
         if data:
             receipt = audit["receipts"][publisher]
             receipt["locator"] = "Derived total: government + private hospitals only"
-            if iso == "BHR":
+            if recovered:
+                receipt.update(alternative=True, cache="prior edition")
+            else:
                 receipt["revision_date"] = info.get("modified")
             for metric, values in data.items():
                 put(metric, publisher, values)
