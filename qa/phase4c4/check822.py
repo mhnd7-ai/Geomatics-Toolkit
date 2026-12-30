@@ -28,6 +28,8 @@ def exercise(root):
     assert len(trial_report["refresh_priorities"]) == 195
     assert services["PSE"]["hospitals"] == 93 and services["PSE"]["hospitals_year"] == 2022
     assert services["PSE"]["schools"] == 3190 and services["RWA"]["hospitals"] == 70
+    for iso, expected in (("UGA",181), ("LIE",3), ("KIR",4), ("TUV",1), ("BRA",6610), ("PAN",62), ("SGP",31)):
+        assert services[iso]["hospitals"] == expected or (iso == "SGP" and services[iso]["hospitals_year"] > 2025)
     jo = services["JOR"]
     assert (jo["schools"], jo["public_universities"], jo["private_universities"]) == (7703, 15, 36)
     assert services["TUR"]["museums"] == 664 and services["TUR"]["archaeological_sites"] == 26901

@@ -18,6 +18,7 @@ from .service_publications import (
     snapshot,
 )
 
+from .hospital_sources import WORLD_BANK
 OFFICIAL = "official national statistics"
 REGISTER = "government registry"
 COMMUNITY = "community inventory"
@@ -355,7 +356,7 @@ def collect_services(cache, audit, check, country="", history=None):
                         metric + "_publisher": r[metric + "_source"],
                         metric + "_scope": "international compilation"
                         if r[metric + "_source"]
-                        in ("OECD", "WHO Europe HFA_471", "CIS-Stat")
+                        in ("OECD", "WHO Europe HFA_471", "CIS-Stat", WORLD_BANK)
                         else OFFICIAL,
                         metric + "_cache": receipts.get(r[metric + "_source"], {}).get(
                             "cache", ""

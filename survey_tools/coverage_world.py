@@ -111,6 +111,8 @@ def collect(cache, check, reports=False, *, history=None, include=lambda source:
         jordan(put,audit)
     from .infrastructure_data import hospital_tables
     hospital_tables(include,put,audit)
+    from .hospital_sources import integrate as additional_hospitals
+    additional_hospitals(include, load, put, audit)
     from .coverage_series import supplemental
     supplemental(load, put, audit, check)
     from .hospital_updates import modernize

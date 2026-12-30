@@ -1,0 +1,196 @@
+﻿iso3,country,hospitals,year,publisher,scope,origin,source_url,evidence,definition,office
+AFG,Afghanistan,,,,,missing,,,,https://afg.gov.af/ministry/nsia
+AGO,Angola,,,,,missing,,,,https://www.ine.gov.ao/
+ALB,Albania,65,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.instat.gov.al/
+AND,Andorra,2,2009,WHO Europe HFA_471,international compilation,H baseline,https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/,hit,,http://www.estadistica.ad
+ARE,United Arab Emirates,175,2023,FCSC,official national statistics,accepted ledger,https://fcsc.gov.ae/wp-content/uploads/2025/12/UAE-Unified-Numbers-En.pdf,source validated | bundled_snapshot,Hospitals and Hospital Beds 2023,http://www.fcsa.gov.ae/
+ARG,Argentina,3619,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,https://www.indec.gob.ar/
+ARM,Armenia,117,2025,Armstat,official national statistics,H baseline,https://www.armstat.am/file/article/armenia_2026_5.pdf,hit,"Health, number of hospitals, year end",http://www.armstat.am
+ATG,Antigua and Barbuda,,,,,missing,,,,https://statistics.gov.ag/about-us/
+AUS,Australia,1337,2025,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.abs.gov.au/
+AUT,Austria,256,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.statistik.at
+AZE,Azerbaijan,350,2024,CIS-Stat,international compilation,H baseline,https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344,hit,"Table 3.1, pp.73–74, end-year inpatient institutions",https://www.stat.gov.az/?lang=en
+BDI,Burundi,,,,,missing,,,,http://www.isteebu.bi/
+BEL,Belgium,162,2025,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.statbel.fgov.be/
+BEN,Benin,,,,,missing,,,,http://www.insae-bj.org/
+BFA,Burkina Faso,,,,,missing,,,,http://www.insd.bf/n/
+BGD,Bangladesh,,,,,missing,,,,http://www.bbs.gov.bd/
+BGR,Bulgaria,341,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.nsi.bg/
+BHR,Bahrain,34,2025,Bahrain NHRA,official national statistics,H baseline,https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/31-nhra-number-of-hospitals-by-sectors-health-units/records?limit=100,hit,Derived total: government + private hospitals only,http://www.cio.gov.bh/
+BHS,Bahamas,,,,,missing,,,,http://statistics.bahamas.gov.bs/
+BIH,Bosnia and Herzegovina,39,2013,WHO Europe HFA_471,international compilation,H baseline,https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/,hit,,http://www.bhas.ba
+BLR,Belarus,564,2024,CIS-Stat,international compilation,H baseline,https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344,hit,"Table 3.1, pp.73–74, end-year inpatient institutions",http://belstat.gov.by
+BLZ,Belize,,,,,missing,,,,http://sib.org.bz/
+BOL,"Bolivia, Plurinational State of",,,,,missing,,,,http://www.ine.gob.bo/
+BRA,Brazil,6610,2026,Brazil ANS CNES,official national statistics,accepted ledger,https://dadosabertos.ans.gov.br/FTP/PDA/caderno_de_informacao/2026/caderno_set26.html,source validated | bundled_snapshot,"ANS Table 11 CNES/MS June 2026. General + specialized hospitals, all payers. Excludes emergency units. | SHA-256 of transcribed rows, not publisher file",https://www.ibge.gov.br/
+BRB,Barbados,,,,,missing,,,,http://www.barstats.gov.bb/
+BRN,Brunei Darussalam,7,2024,Brunei DEPS,official national statistics,accepted ledger,https://www.deps.gov.bn/wp-content/uploads/2025/10/BDSYB_2024.pdf,source validated | bundled_snapshot,"BDSYB 2024, table 15.1, excludes clinics",http://www.depd.gov.bn/dept_dos.html
+BTN,Bhutan,59,2024,Bhutan NSB,official national statistics,accepted ledger,https://nsb.gov.bt/wp-content/uploads/2026/09/Statistical-Yearbook-2025.pdf,source validated | bundled_snapshot,"Statistical Yearbook 2025, table 2.1 (2024 column, includes upgraded hospitals). Facts summary has a different year.",http://www.nsb.gov.bt
+BWA,Botswana,,,,,missing,,,,http://www.cso.gov.bw/
+CAF,Central African Republic,,,,,missing,,,,http://www.stat-centrafrique.com/
+CAN,Canada,705,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,https://www.statcan.gc.ca/
+CHE,Switzerland,270,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.bfs.admin.ch
+CHL,Chile,336,2025,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.ine.cl/
+CHN,China,38710,2024,NHC China,official national statistics,H baseline,https://www.nhc.gov.cn/guihuaxxs/c100133/202512/f1c3a3c617484a27a1a26a468afbaeee/files/2024%E5%B9%B4%E6%88%91%E5%9B%BD%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7%E4%BA%8B%E4%B8%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20251201161542231.pdf,hit,Table 1,http://www.stats.gov.cn
+CIV,Côte d'Ivoire,,,,,missing,,,,http://www.ins.ci/
+CMR,Cameroon,,,,,missing,,,,http://www.statistics-cameroon.org/
+COD,"Congo, The Democratic Republic of the",,,,,missing,,,,https://www.ins.gouv.cd/
+COG,Congo,,,,,missing,,,,http://www.cnsee.org/
+COL,Colombia,10928,2025,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.dane.gov.co/
+COM,Comoros,,,,,missing,,,,
+CPV,Cabo Verde,,,,,missing,,,,http://www.ine.cv
+CRI,Costa Rica,42,2025,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.inec.go.cr/
+CUB,Cuba,,,,,missing,,,,http://www.one.cu/
+CYP,Cyprus,58,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.mof.gov.cy/mof/cystat/statistics.nsf
+CZE,Czechia,272,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.czso.cz
+DEU,Germany,2908,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,https://www.destatis.de/
+DJI,Djibouti,,,,,missing,,,,http://www.ministere-finances.dj/
+DMA,Dominica,,,,,missing,,,,https://stats.gov.dm/welcome/
+DNK,Denmark,,,,,missing,,,,http://www.dst.dk/
+DOM,Dominican Republic,,,,,missing,,,,http://www.one.gob.do/
+DZA,Algeria,,,,,missing,,,,http://www.ons.dz
+ECU,Ecuador,,,,,missing,,,,http://www.ecuadorencifras.gob.ec/
+EGY,Egypt,1830,2024,CAPMAS hospitals,official national statistics,accepted ledger,https://www.capmas.gov.eg:8080/Publication/Pdf/fe3d253e-f2bd-4333-ab12-c041bad1738c.pdf,source validated | bundled_snapshot,CAPMAS hospitals,https://www.capmas.gov.eg/
+ERI,Eritrea,,,,,missing,,,,
+ESP,Spain,750,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.ine.es/
+EST,Estonia,28,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.stat.ee/
+ETH,Ethiopia,,,,,missing,,,,http://www.csa.gov.et/
+FIN,Finland,207,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.stat.fi/
+FJI,Fiji,,,,,missing,,,,http://www.statsfiji.gov.fj
+FRA,France,2962,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,https://www.insee.fr/
+FSM,"Micronesia, Federated States of",,,,,missing,,,,http://www.fsmgov.org/info/people.html
+GAB,Gabon,,,,,missing,,,,http://www.stat-gabon.org/
+GBR,United Kingdom,,,,,missing,,,,https://www.ons.gov.uk/
+GEO,Georgia,239,2024,Geostat,official national statistics,H baseline,https://www.geostat.ge/media/72306/INDICATORS-OF-HEALTH-CARE---%282024%29.pdf,hit,Indicators of health care p.2,http://www.geostat.ge/index.php?lang=eng
+GHA,Ghana,,,,,missing,,,,http://www.statsghana.gov.gh/
+GIN,Guinea,,,,,missing,,,,http://www.stat-guinee.org/
+GMB,Gambia,,,,,missing,,,,http://www.gbos.gm/
+GNB,Guinea-Bissau,,,,,missing,,,,http://www.stat-guinebissau.com/
+GNQ,Equatorial Guinea,,,,,missing,,,,http://www.inege.gq/
+GRC,Greece,266,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.statistics.gr/
+GRD,Grenada,,,,,missing,,,,https://stats.gov.gd/
+GTM,Guatemala,,,,,missing,,,,http://www.ine.gob.gt/
+GUY,Guyana,,,,,missing,,,,http://www.statisticsguyana.gov.gy/
+HND,Honduras,,,,,missing,,,,https://www.ine.gob.hn/V3/
+HRV,Croatia,68,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.dzs.hr/
+HTI,Haiti,,,,,missing,,,,http://www.ihsi.ht/
+HUN,Hungary,155,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.ksh.hu/?lang=en
+IDN,Indonesia,3155,2023,Kemenkes,official national statistics,accepted ledger,https://www.kemkes.go.id/app_asset/file_content_download/172231123666a86244b83fd8.51637104.pdf,source validated | bundled_snapshot,Annex 8.a,http://www.bps.go.id
+IND,India,,,,,missing,,,,http://www.mospi.gov.in
+IRL,Ireland,85,2025,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.cso.ie
+IRN,"Iran, Islamic Republic of",,,,,missing,,,,http://www.amar.org.ir/
+IRQ,Iraq,,,,,missing,,,,http://cosit.gov.iq/english/index.php
+ISL,Iceland,8,2025,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.hagstofa.is/
+ISR,Israel,87,2025,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.cbs.gov.il
+ITA,Italy,1055,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,https://www.istat.it/
+JAM,Jamaica,,,,,missing,,,,http://www.statinja.gov.jm/
+JOR,Jordan,121,2025,Jordan DOS 2025,official national statistics,accepted ledger,https://dosweb.dos.gov.jo/databank/yearbook/YearBook_2025.pdf,source validated | bundled_snapshot,"Table 14.11, governorates and sectors | SHA-256 of transcribed rows, not publisher file",http://www.dos.gov.jo
+JPN,Japan,8060,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.soumu.go.jp/english/dgpp_ss/seido/guide/2011ver/07.htm
+KAZ,Kazakhstan,830,2024,Kazakhstan BNS,official national statistics,H baseline,https://stat.gov.kz/upload/iblock/b04/4sue4c25cb98rufaisgr80z860rz13nd/%D0%95-03-%D0%93%20%28%D0%B0%D0%BD%D0%B3%29.pdf,hit,"Yearbook table 3.16, year end",http://www.stat.gov.kz/
+KEN,Kenya,,,,,missing,,,,http://www.knbs.or.ke/
+KGZ,Kyrgyzstan,186,2024,CIS-Stat,international compilation,H baseline,https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344,hit,"Table 3.1, pp.73–74, end-year inpatient institutions",http://www.stat.kg
+KHM,Cambodia,,,,,missing,,,,http://www.nis.gov.kh
+KIR,Kiribati,4,2025,Kiribati KDP,official national statistics,accepted ledger,https://mfed.gov.ki/sites/default/files/2025-09/KDP%202024-2027_Launched_17.09.25_3.pdf,source validated | bundled_snapshot,"KDP 2024–27 p.81. Tungaru Central, London Kiritimati, Betio and Southern Kiribati. 2025 publication snapshot. | SHA-256 of transcribed rows, not publisher file",http://www.spc.int/prism/Country/KI/Stats/
+KNA,Saint Kitts and Nevis,,,,,missing,,,,https://www.stats.gov.kn/
+KOR,"Korea, Republic of",4220,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://kostat.go.kr
+KWT,Kuwait,,,,,missing,,,,http://www.csb.gov.kw/Default_EN.aspx
+LAO,Lao People's Democratic Republic,,,,,missing,,,,http://www.lsb.gov.la/
+LBN,Lebanon,,,,,missing,,,,http://www.cas.gov.lb/
+LBR,Liberia,,,,,missing,,,,http://www.tlcafrica.com/lisgis/lisgis.htm
+LBY,Libya,,,,,missing,,,,http://www.bsc.ly/
+LCA,Saint Lucia,,,,,missing,,,,http://www.stats.gov.lc/
+LIE,Liechtenstein,3,2024,Liechtenstein AS,official national statistics,accepted ledger,https://www.statistikportal.li/statistikportal/publications/101-statistisches-jahrbuch/2026/01/1/101.2026.01.1_01_statistisches-jahrbuch-2026.pdf,source validated | bundled_snapshot,"Statistisches Jahrbuch 2026 p.277, 6.2 Spitäler, excludes nursing homes. | SHA-256 of transcribed rows, not publisher file",http://www.as.llv.li/
+LKA,Sri Lanka,,,,,missing,,,,http://www.statistics.gov.lk/
+LSO,Lesotho,,,,,missing,,,,http://www.bos.gov.ls/
+LTU,Lithuania,69,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.stat.gov.lt
+LUX,Luxembourg,10,2025,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.statec.lu/
+LVA,Latvia,55,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.csb.lv/
+MAR,Morocco,,,,,missing,,,,http://www.hcp.ma/
+MCO,Monaco,3,2014,WHO Europe HFA_471,international compilation,H baseline,https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/,hit,,http://www.gouv.mc
+MDA,"Moldova, Republic of",89,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.statistica.md/?lang=en
+MDG,Madagascar,,,,,missing,,,,http://www.instat.mg/
+MDV,Maldives,,,,,missing,,,,http://www.planning.gov.mv/
+MEX,Mexico,5131,2025,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.inegi.org.mx/
+MHL,Marshall Islands,,,,,missing,,,,http://www.rmiembassyus.org/
+MKD,North Macedonia,68,2020,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.stat.gov.mk
+MLI,Mali,,,,,missing,,,,http://www.instat-mali.org/
+MLT,Malta,11,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.nso.gov.mt
+MMR,Myanmar,,,,,missing,,,,http://www.csostat.gov.mm/
+MNE,Montenegro,11,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.monstat.org/
+MNG,Mongolia,,,,,missing,,,,http://www.nso.mn
+MOZ,Mozambique,,,,,missing,,,,http://www.ine.gov.mz/
+MRT,Mauritania,,,,,missing,,,,http://www.ons.mr
+MUS,Mauritius,,,,,missing,,,,http://statsmauritius.govmu.org/English/Pages/default.aspx
+MWI,Malawi,,,,,missing,,,,http://www.nsomalawi.mw/
+MYS,Malaysia,,,,,missing,,,,https://www.dosm.gov.my/v1/
+NAM,Namibia,,,,,missing,,,,http://www.npc.gov.na/cbs/index.htm
+NER,Niger,,,,,missing,,,,http://www.stat-niger.org/
+NGA,Nigeria,,,,,missing,,,,http://www.nigerianstat.gov.ng
+NIC,Nicaragua,,,,,missing,,,,http://www.inide.gob.ni/
+NLD,Netherlands,724,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.cbs.nl/
+NOR,Norway,,,,,missing,,,,http://www.ssb.no
+NPL,Nepal,,,,,missing,,,,http://www.cbs.gov.np/
+NRU,Nauru,,,,,missing,,,,http://www.spc.int/prism/country/nr/stats/
+NZL,New Zealand,171,2025,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.stats.govt.nz/
+OMN,Oman,94,2024,Oman MOH,official national statistics,H baseline,https://www.moh.gov.om/media/lnwjoogy/health-facts-2024.pdf,hit,"Health Facts, National total, No. of Hospitals",http://www.ncsi.gov.om/NCSI_website/NCSI_EN.aspx
+PAK,Pakistan,,,,,missing,,,,http://www.pbs.gov.pk/
+PAN,Panama,62,2025,Panama INEC,official national statistics,accepted ledger,https://www.inec.gob.pa/archivos/P070554752026082511184901.pdf,source validated | bundled_snapshot,"Cuadro 1, Hospitales. Hospital + centre + post counts checked against all facilities. | SHA-256 of transcribed rows, not publisher file",http://www.contraloria.gob.pa/inec/
+PER,Peru,621,2025,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.inei.gob.pe/
+PHL,Philippines,1312,2024,PSA hospitals,official national statistics,H baseline,https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/3S/C9/0203E2BNRH0.px,hit,TABLE 9.18 Number of Regulated Hospitals by Type and by Region: 2020 to 2024,http://www.psa.gov.ph/
+PLW,Palau,,,,,missing,,,,http://www.palaugov.net/stats/
+PNG,Papua New Guinea,,,,,missing,,,,http://www.nso.gov.pg/
+POL,Poland,1246,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.stat.gov.pl/
+PRK,"Korea, Democratic People's Republic of",,,,,missing,,,,
+PRT,Portugal,242,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.ine.pt/
+PRY,Paraguay,,,,,missing,,,,http://www.dgeec.gov.py/
+PSE,"Palestine, State of",93,2022,Palestine PCBS,official national statistics,accepted ledger,https://www.pcbs.gov.ps/media/qyhjk3jc/book2758.pdf,source validated | bundled_snapshot,"Yearbook 2026 section 1.3. National totals absent for 2023–25. Historical counts only. | SHA-256 of transcribed rows, not publisher file",http://www.pcbs.gov.ps
+QAT,Qatar,27,2024,Qatar Open Data,official national statistics,H baseline,https://www.data.gov.qa/api/explore/v2.1/catalog/datasets/health-care-facility-classification-by-type-2024/records?limit=100,hit,Derived total: government + private hospitals only,http://www.qsa.gov.qa/eng/index.htm
+ROU,Romania,573,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.insse.ro/
+RUS,Russian Federation,5044,2024,CIS-Stat,international compilation,H baseline,https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344,hit,"Table 3.1, pp.73–74, end-year inpatient institutions",http://www.gks.ru
+RWA,Rwanda,70,2024,Rwanda MOH,official national statistics,accepted ledger,https://www.moh.gov.rw/fileadmin/user_upload/Moh/Publications/Reports/new_annual_Report/Annual_Statistical_Booklet_Fiscal_Year_2023-2024_Final_10102025.pdf,source validated | bundled_snapshot,"FY 2023/24 Figure 25. Sum of six hospital types, all 17 types reconcile with table 10.",http://www.statistics.gov.rw/
+SAU,Saudi Arabia,516,2024,GASTAT,official national statistics,accepted ledger,https://www.stats.gov.sa/documents/20117/2435273/Healthcare%2BEstablishments%2Band%2BWorkforce%2BStatistics%2BPublication%2B2024%2BEN%2B%281%29.pdf/a9775b6f-5333-c2d7-4f32-dcb5d8c549b0,source validated | bundled_snapshot,Healthcare Establishments p.1,https://www.stats.gov.sa/
+SDN,Sudan,,,,,missing,,,,http://www.cbs.gov.sd
+SEN,Senegal,,,,,missing,,,,http://www.ansd.sn/
+SGP,Singapore,31,2025,Singapore hospital series,official national statistics,accepted ledger,https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/,source validated | bundled_snapshot,"MOH Health Facilities. Acute + psychiatric + community hospitals. Derived count of facilities, not campuses. | SHA-256 of transcribed rows, not publisher file",http://www.singstat.gov.sg/
+SLB,Solomon Islands,,,,,missing,,,,http://www.spc.int/prism/country/sb/stats/
+SLE,Sierra Leone,,,,,missing,,,,http://www.statistics.sl/
+SLV,El Salvador,,,,,missing,,,,http://www.digestyc.gob.sv/
+SMR,San Marino,1,2014,WHO Europe HFA_471,international compilation,H baseline,https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/,hit,,http://www.upeceds.sm/
+SOM,Somalia,,,,,missing,,,,https://nbs.gov.so/about-us/
+SRB,Serbia,211,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://webrzs.stat.gov.rs/WebSite/
+SSD,South Sudan,,,,,missing,,,,http://ssnbs.org/
+STP,Sao Tome and Principe,,,,,missing,,,,http://www.ine.st/
+SUR,Suriname,,,,,missing,,,,http://www.statistics-suriname.org
+SVK,Slovakia,147,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.statistics.sk
+SVN,Slovenia,29,2025,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.stat.si
+SWE,Sweden,81,2003,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.scb.se/
+SWZ,Eswatini,,,,,missing,,,,http://www.swazistats.org.sz/
+SYC,Seychelles,,,,,missing,,,,http://www.nsb.gov.sc/
+SYR,Syrian Arab Republic,,,,,missing,,,,http://www.cbssyr.org
+TCD,Chad,,,,,missing,,,,http://www.inseed-tchad.org/
+TGO,Togo,,,,,missing,,,,http://www.stat-togo.org/
+THA,Thailand,,,,,missing,,,,http://www.nso.go.th
+TJK,Tajikistan,608,2024,CIS-Stat,international compilation,H baseline,https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344,hit,"Table 3.1, pp.73–74, end-year inpatient institutions",http://www.stat.tj/
+TKM,Turkmenistan,118,2014,WHO Europe HFA_471,international compilation,H baseline,https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/,hit,,https://stat.gov.tm/en/about-us
+TLS,Timor-Leste,,,,,missing,,,,http://dne.mof.gov.tl/index.htm
+TON,Tonga,,,,,missing,,,,http://www.spc.int/prism/Country/TO/stats/
+TTO,Trinidad and Tobago,,,,,missing,,,,http://www.cso.gov.tt/
+TUN,Tunisia,,,,,missing,,,,http://www.ins.nat.tn
+TUR,Türkiye,1562,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.turkstat.gov.tr/
+TUV,Tuvalu,1,2025,World Bank Tuvalu,international compilation,accepted ledger,https://www.worldbank.org/en/results/2025/05/19/transforming-health-care-access-in-the-pacific-islands-with-world-bank-support,source validated | bundled_snapshot,"19 May 2025 World Bank country description. Princess Margaret is the sole hospital. Publication snapshot. | SHA-256 of transcribed rows, not publisher file",http://www.spc.int/prism/country/tv/stats/
+TZA,"Tanzania, United Republic of",,,,,missing,,,,http://www.nbs.go.tz/
+UGA,Uganda,181,2018,Uganda MOH inventory,official national statistics,accepted ledger,https://library.health.go.ug/sites/default/files/resources/National%20Health%20Facility%20Master%20List%202018.pdf,source validated | bundled_snapshot,"2018 historical inventory p.15. General, national referral, other referral and regional referral. Regional hospital subtotals only. | SHA-256 of transcribed rows, not publisher file",http://www.ubos.org/
+UKR,Ukraine,1295,2024,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,http://www.ukrstat.gov.ua/
+URY,Uruguay,,,,,missing,,,,http://www.ine.gub.uy/
+USA,United States,6120,2022,OECD,international compilation,H baseline,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",hit,,https://www.census.gov/
+UZB,Uzbekistan,1432,2024,Uzbekistan Statistics Agency,official national statistics,H baseline,https://stat.uz/img/eng_zdravookhraneniya_2024-ch_p65538.pdf,hit,"Number of hospitals, January 1 (including unallocated)",http://www.stat.uz
+VAT,Holy See (Vatican City State),,,,,missing,,,,
+VCT,Saint Vincent and the Grenadines,,,,,missing,,,,https://stats.gov.vc/about-us/
+VEN,"Venezuela, Bolivarian Republic of",,,,,missing,,,,http://www.ine.gov.ve/
+VNM,Viet Nam,1645,2024,Lai Chau government,official national statistics,H baseline,https://laichau.gov.vn/tin-tuc-su-kien/chuyen-de/tin-trong-nuoc/bo-y-te-trien-khai-cong-tac-y-te-nam-2025.html,hit,"October 2024 nationwide, including 384 non-public hospitals",http://www.gso.gov.vn
+VUT,Vanuatu,,,,,missing,,,,http://www.spc.int/prism/Country/VU/stats/
+WSM,Samoa,,,,,missing,,,,http://www.sbs.gov.ws/
+YEM,Yemen,,,,,missing,,,,
+ZAF,South Africa,,,,,missing,,,,http://www.statssa.gov.za
+ZMB,Zambia,,,,,missing,,,,http://www.zamstats.gov.zm/
+ZWE,Zimbabwe,,,,,missing,,,,http://www.zimstat.co.zw/

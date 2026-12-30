@@ -336,6 +336,9 @@ def scope(key, region):
         )
     if key in ("WPP2024", "SP.POP.TOTL"):
         return "international estimate"
+    from .hospital_sources import TABLES as hospital_tables, WORLD_BANK
+    if key in hospital_tables and key != WORLD_BANK:
+        return "official national statistics"
     if key in ("Palestine PCBS", "Rwanda MOH",MOE, "PSA beds", "PSA hospitals", "PSA schools") or key in NATIONAL or key in EDITIONS or key in ("CAPMAS hospitals", "Singapore MOH", "Jordan DOS 2025"):
         return "official national statistics"
     return "international compilation"

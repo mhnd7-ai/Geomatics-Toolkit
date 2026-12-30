@@ -15,6 +15,7 @@ from .facility_counts import ROUTES as FACILITY_ROUTES, integrate
 from .geo_store import Cache, safe_url
 from .health_data import number
 from .hospital_updates import PDF
+from .hospital_sources import TABLES as HOSPITAL_TABLES
 from .psa_facilities import TABLES
 from .singapore_schools import METRICS as SG_METRICS, MOE, REGIONAL
 
@@ -55,6 +56,7 @@ ROUTES = {
     "HDX": ("", "mapped"),
     "eHealth Africa via HDX": ("NGA", "facility_records"),
 }
+ROUTES.update({k: (v[0], "hospitals") for k, v in HOSPITAL_TABLES.items()})
 ROUTES.update({k: ("", v) for k, v in FIELDS.items()})
 ROUTES.update({k: (v[0], " ".join(v[-1])) for k, v in EDITIONS.items()})
 ROUTES.update({k: (" ".join(v[-1]), "hospitals") for k, v in PDF.items()})
