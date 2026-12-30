@@ -1,0 +1,118 @@
+{
+  "iso3": "MDV",
+  "country": "Maldives",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:mv Maldives ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://health.gov.mv/storage/uploads/9qgDbRoD/vseyvs18.pdf#page=2",
+        "https://health.gov.mv/storage/uploads/4w8KpAoK/tsku0uqp.pdf#page=2",
+        "https://hems.health.gov.mv/establishments"
+      ]
+    },
+    {
+      "query": "Maldives \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Maldives annual report filetype:pdf",
+      "leads": [
+        "https://hems.health.gov.mv/establishments",
+        "https://health.gov.mv/storage/uploads/QEoA01q9/mbkfb9nl.pdf#page=7",
+        "https://health.gov.mv/storage/uploads/79qgJ9YD/jjokopyg.pdf#page=38"
+      ]
+    },
+    {
+      "query": "site:mv Maldives ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://health.gov.mv/storage/uploads/9qgDbRoD/vseyvs18.pdf#page=2",
+        "https://health.gov.mv/storage/uploads/4w8KpAoK/tsku0uqp.pdf#page=2",
+        "https://health.gov.mv/storage/uploads/79qgZ3YD/plnl531u.pdf#page=16"
+      ]
+    },
+    {
+      "query": "\"Maldives\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.mv",
+      "leads": [
+        "https://fpa.gov.mv/storage/uploads/7jqJxMw5/%DE%83%DE%A6%DE%87%DE%A8%DE%93%DE%B0%DE%90%DE%B0_%DE%90%DE%A6%DE%87%DE%A8%DE%91%DE%B0_%DE%87%DE%AE%DE%8A%DE%B0_%DE%8D%DE%A6%DE%87%DE%A8%DE%8A%DE%B0_3.pdf#page=63",
+        "https://open.who.int/2018-19/our-work/category/03/programme/03.001"
+      ]
+    },
+    {
+      "query": "site:gov.mv Maldives \"hospitals\" number hospitals in maldives health statistics by ownership  hospitals private 2023",
+      "leads": [
+        "https://hems.health.gov.mv/establishments",
+        "https://health.gov.mv/storage/uploads/4w8KpAoK/tsku0uqp.pdf#page=2",
+        "https://health.gov.mv/storage/uploads/9qgDbRoD/vseyvs18.pdf#page=2"
+      ]
+    },
+    {
+      "query": "site:statisticsmaldives.gov.mv \"hospitals\" private and government total 2023 number of hospitals Maldives",
+      "leads": [
+        "https://statisticsmaldives.gov.mv/yearbook/2024/wp-content/uploads/sites/11/2024/06/5.9.pdf#page=1",
+        "https://statisticsmaldives.gov.mv/yearbook/2022/wp-content/uploads/sites/9/2023/03/18.17.pdf#page=1",
+        "https://statisticsmaldives.gov.mv/mbs/wp-content/uploads/2024/11/Vital-Statistics-Report-of-Maldives-2024.pdf#page=40"
+      ]
+    },
+    {
+      "query": "site:gov.mv ހޮސްޕިޓަލް އަދަދު ސިއްޙީ",
+      "leads": [
+        "https://gazette.gov.mv/iulaan/426272",
+        "https://health.gov.mv/storage/uploads/ywDebDYN/xkessg4t.pdf#page=2",
+        "https://health.gov.mv/storage/uploads/jo6xQmYr/kkm51teb.pdf#page=149"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.planning.gov.mv/",
+      "utc": "2026-12-30T22:47:45.158688+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "Government tiers do not establish private coverage.",
+  "review": {
+    "iso3": "MDV",
+    "country": "Maldives",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/MDV.json"
+  },
+  "accepted_evidence": {
+    "iso3": "MDV",
+    "country": "Maldives",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.planning.gov.mv/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.planning.gov.mv/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

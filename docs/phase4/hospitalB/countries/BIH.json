@@ -1,0 +1,100 @@
+{
+  "iso3": "BIH",
+  "country": "Bosnia and Herzegovina",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ba Bosnia and Herzegovina broj bolnica javnih privatnih statistika 2024",
+      "leads": [
+        "https://www.zzjzfbih.ba/wp-content/uploads/2024/09/Godisnjak-ZZJZ_2023_web.pdf#page=48",
+        "https://www.zzjzfbih.ba/wp-content/uploads/2025/01/Mreza-kapaciteti-i-rad-zdravstvenih-ustanova-u-FBiH-2025.pdf#page=46",
+        "https://www.zzjzfbih.ba/wp-content/uploads/2024/09/Godisnjak-ZZJZ_2023_web.pdf#page=126"
+      ]
+    },
+    {
+      "query": "Bosnia and Herzegovina \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Bosnia and Herzegovina annual report filetype:pdf",
+      "leads": [
+        "https://www.zzjzfbih.ba/wp-content/uploads/2024/09/Godisnjak-ZZJZ_2023_web.pdf#page=48",
+        "https://www.zzjzfbih.ba/wp-content/uploads/2023/10/Godisnjak-2022_web.pdf#page=15",
+        "https://px-web.fzs.ba/pxweb/en/Nacionalni%20zdravstveni%20racuni%20-National%20Health%20Accounts/Nacionalni%20zdravstveni%20racuni%20-National%20Health%20Accounts/Tab%204%20Javni%20i%20privat%20tekuci%20izdaci%20za%20zdrav.px/table/tableViewLayout1/?rxid=a8dca76f-fb63-4f86-884c-d4dd17039505"
+      ]
+    },
+    {
+      "query": "site:ba Bosnia and Herzegovina broj bolnica javnih privatnih statistika before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.zzjzfbih.ba/wp-content/uploads/2024/09/Godisnjak-ZZJZ_2023_web.pdf#page=48",
+        "https://www.zzjzfbih.ba/wp-content/uploads/2023/10/Godisnjak-2022_web.pdf#page=15",
+        "https://www.zzjzfbih.ba/wp-content/uploads/2024/09/Godisnjak-ZZJZ_2023_web.pdf#page=126"
+      ]
+    },
+    {
+      "query": "\"Bosnia and Herzegovina\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.ba",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.bhas.ba",
+      "utc": "2026-12-30T22:46:59.152549+00:00",
+      "http": 200,
+      "sha256": "20f82f2904a83b79bcd6e8ca519665f2a0ce119920e1e8ac07072ca94b0d9792",
+      "links": []
+    },
+    {
+      "url": "https://www.bhas.ba/sitemap.xml",
+      "utc": "2026-12-30T22:47:00.686730+00:00",
+      "http": 410
+    }
+  ],
+  "decision_note": "HFA_471 number of hospitals, ALL series, country-specific definitions.",
+  "review": {
+    "iso3": "BIH",
+    "country": "Bosnia and Herzegovina",
+    "previous": 39,
+    "current": 39,
+    "year": 2013,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "historical",
+    "publisher": "WHO Europe HFA_471",
+    "url": "https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/",
+    "evidence": "countries/BIH.json"
+  },
+  "accepted_evidence": {
+    "iso3": "BIH",
+    "country": "Bosnia and Herzegovina",
+    "hospitals": 39,
+    "year": 2013,
+    "publisher": "WHO Europe HFA_471",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/",
+    "evidence": "source validated",
+    "definition": "HFA_471 number of hospitals, ALL series, country-specific definitions.",
+    "office": "http://www.bhas.ba",
+    "retrieved": "2026-12-30T22:52:11.304937+00:00",
+    "sha256": "fbb39446017cdd9108debc9e78b79c80c4d152239c069befc6767b751b381b03",
+    "missing_reason": "",
+    "alternative": "http://www.bhas.ba",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

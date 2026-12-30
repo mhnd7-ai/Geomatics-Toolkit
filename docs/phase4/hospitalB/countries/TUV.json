@@ -1,0 +1,88 @@
+{
+  "iso3": "TUV",
+  "country": "Tuvalu",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:int Tuvalu ministry health annual statistics number hospitals public private total 2026",
+      "leads": [
+        "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/TUV_Tuvalu_Health-Reform-Strategy_2016.pdf#page=11",
+        "https://cdn.who.int/media/docs/default-source/antimicrobial-resistance/amr-spc-npm/nap-library/-tuvalu-nap-amr-2021-2025.pdf#page=8",
+        "https://cdn.who.int/media/docs/default-source/antimicrobial-resistance/amr-spc-npm/nap-library/-tuvalu-nap-amr-2021-2025.pdf?download=true#page=8"
+      ]
+    },
+    {
+      "query": "site:int Tuvalu ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/TUV_Tuvalu_Health-Reform-Strategy_2016.pdf#page=11",
+        "https://cdn.who.int/media/docs/default-source/antimicrobial-resistance/amr-spc-npm/nap-library/-tuvalu-nap-amr-2021-2025.pdf#page=8",
+        "https://cdn.who.int/media/docs/default-source/antimicrobial-resistance/amr-spc-npm/nap-library/-tuvalu-nap-amr-2021-2025.pdf?download=true#page=8"
+      ]
+    },
+    {
+      "query": "\"Tuvalu\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.int",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures"
+      ]
+    },
+    {
+      "query": "site:gov.tv only one hospital Tuvalu in 2023 hospital health statistics",
+      "leads": [
+        "https://gender.gov.tv/wp-content/uploads/2026/02/Tuvalu-Study-on-People-With-Disability-Report.pdf#page=19",
+        "https://cpmo.gov.tv/wp-content/uploads/2022/09/Project-Appraisal-Document.pdf#page=16",
+        "https://www.tuvaluclimatechange.gov.tv/sites/default/files/2024-10/Tuvalu%20NAP-CIVRA_Risk%20Assessment_Technical%20Supplement%20final_30May24%20%281%29.pdf#page=48"
+      ]
+    }
+  ],
+  "index_checks": [],
+  "decision_note": "19 May 2025 World Bank country description. Princess Margaret is the sole hospital. Publication snapshot. | SHA-256 of transcribed rows, not publisher file",
+  "review": {
+    "iso3": "TUV",
+    "country": "Tuvalu",
+    "previous": 1,
+    "current": 1,
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "international compilation",
+    "freshness": "undated",
+    "publisher": "World Bank Tuvalu",
+    "url": "https://www.worldbank.org/en/results/2025/05/19/transforming-health-care-access-in-the-pacific-islands-with-world-bank-support",
+    "evidence": "countries/TUV.json"
+  },
+  "accepted_evidence": {
+    "iso3": "TUV",
+    "country": "Tuvalu",
+    "hospitals": 1,
+    "year": 2025,
+    "publisher": "World Bank Tuvalu",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://www.worldbank.org/en/results/2025/05/19/transforming-health-care-access-in-the-pacific-islands-with-world-bank-support",
+    "evidence": "source validated | bundled_snapshot",
+    "definition": "19 May 2025 World Bank country description. Princess Margaret is the sole hospital. Publication snapshot. | SHA-256 of transcribed rows, not publisher file",
+    "office": "http://www.spc.int/prism/country/tv/stats/",
+    "retrieved": "2026-12-30",
+    "sha256": "ad912821fd11b898ab4af4e1fc13a74ab5342d78c8ef00cfab0a3f37b90e12d4",
+    "missing_reason": "",
+    "alternative": "http://www.spc.int/prism/country/tv/stats/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "legacy publication snapshot"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,93 @@
+{
+  "iso3": "GUY",
+  "country": "Guyana",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gy Guyana ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://dpi.gov.gy/press-release-systemic-investment-in-healthcare-already-delivering-enormous-benefits-to-citizens-president-ali/",
+        "https://dpi.gov.gy/national-initiative-launched-to-strengthen-hospital-quality-patient-safety/",
+        "https://statisticsguyana.gov.gy/subjects/demography-vital-and-social-statistics/health-institutions-by-type-and-by-region-guyana-2024/"
+      ]
+    },
+    {
+      "query": "Guyana \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Guyana annual report filetype:pdf",
+      "leads": [
+        "https://statisticsguyana.gov.gy/subjects/demography-vital-and-social-statistics/health-institutions-by-type-and-by-region-guyana-2024/",
+        "https://health.gov.gy/wp-content/uploads/2024/04/Guyana-Neglected-Infectious-Diseases-Plan-2022.pdf#page=22",
+        "https://digitallibrary.un.org/record/4078753/files/A_HRC_WG.6_49_GUY_1-EN.pdf#page=16"
+      ]
+    },
+    {
+      "query": "site:gy Guyana ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://statisticsguyana.gov.gy/subjects/demography-vital-and-social-statistics/health-institutions-by-type-and-by-region-guyana-2024/",
+        "https://dpi.gov.gy/press-release-systemic-investment-in-healthcare-already-delivering-enormous-benefits-to-citizens-president-ali/",
+        "https://gphc.gov.gy/about/"
+      ]
+    },
+    {
+      "query": "\"Guyana\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.gy",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.statisticsguyana.gov.gy/",
+      "utc": "2026-12-30T22:47:25.396275+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+  "review": {
+    "iso3": "GUY",
+    "country": "Guyana",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/GUY.json"
+  },
+  "accepted_evidence": {
+    "iso3": "GUY",
+    "country": "Guyana",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.statisticsguyana.gov.gy/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.statisticsguyana.gov.gy/",
+    "directory_count": 35,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

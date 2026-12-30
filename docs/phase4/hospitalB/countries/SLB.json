@@ -1,0 +1,96 @@
+{
+  "iso3": "SLB",
+  "country": "Solomon Islands",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gov.sb Solomon Islands ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://solomons.gov.sb/wp-content/uploads/2020/01/SI-NHSP2016-2020-50pp-FINAL-Optimise.pdf#page=24",
+        "https://solomons.gov.sb/wp-content/uploads/2021/07/ESMF-Final.pdf#page=24",
+        "https://solomons.gov.sb/wp-content/uploads/2020/01/SI-NHSP2016-2020-50pp-FINAL-Optimise.pdf#page=29"
+      ]
+    },
+    {
+      "query": "Solomon Islands \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Solomon Islands annual report filetype:pdf",
+      "leads": [
+        "https://www.adb.org/sites/default/files/project-documents/42291-026-sd-01.pdf#page=26",
+        "https://p4h.world/app/uploads/2025/08/BUDGET-EXECUTION-IN-HEALTH-FROM-BOTTLENECKS-TO-SOLUTIONS.x69485.pdf#page=110",
+        "https://documents1.worldbank.org/curated/en/481931528443850077/pdf/AUS00001537-6-2018-18-19-31-SolomonIslandsSpendBetterHealthFinancingSystemAssessmentfinal.pdf#page=38"
+      ]
+    },
+    {
+      "query": "site:gov.sb Solomon Islands ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://solomons.gov.sb/wp-content/uploads/2020/01/SI-NHSP2016-2020-50pp-FINAL-Optimise.pdf#page=24",
+        "https://solomons.gov.sb/wp-content/uploads/2021/07/ESMF-Final.pdf#page=24",
+        "https://solomons.gov.sb/wp-content/uploads/2020/01/SI-NHSP2016-2020-50pp-FINAL-Optimise.pdf#page=29"
+      ]
+    },
+    {
+      "query": "\"Solomon Islands\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.int",
+      "leads": [
+        "https://iris.who.int/bitstream/handle/10665/380386/RS-2024-GE-55-PHL-eng.pdf?sequence=1#page=10",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    },
+    {
+      "query": "site:gov.sb \"hospitals\" Solomon Islands hospitals 2023 number provincial hospitals total 9 hospitals national referral hospitals private",
+      "leads": [
+        "https://solomons.gov.sb/commonwealth-commended-for-encouraging-investments-in-primary-health-care/",
+        "https://solomons.gov.sb/wp-content/uploads/2020/01/SI-NHSP2016-2020-50pp-FINAL-Optimise.pdf#page=24",
+        "https://parliament.gov.sb/files/2022-07/Committee%20Report.pdf#page=17"
+      ]
+    }
+  ],
+  "index_checks": [],
+  "decision_note": "Statement mentions ten hospitals. Speech date is not a verified reference year.",
+  "review": {
+    "iso3": "SLB",
+    "country": "Solomon Islands",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/SLB.json"
+  },
+  "accepted_evidence": {
+    "iso3": "SLB",
+    "country": "Solomon Islands",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.spc.int/prism/country/sb/stats/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.spc.int/prism/country/sb/stats/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

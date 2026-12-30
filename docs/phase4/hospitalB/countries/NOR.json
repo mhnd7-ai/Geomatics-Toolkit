@@ -1,0 +1,123 @@
+{
+  "iso3": "NOR",
+  "country": "Norway",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:no Norway antall sykehus private offentlige statistikk",
+      "leads": [
+        "https://www.regjeringen.no/no/tema/helse-og-omsorg/sykehus/id10935/",
+        "https://www.stortinget.no/globalassets/pdf/utredningsseksjonen/utredningsnotater/2022/etablering-av-private-sykehus-og-helseinstitusjoner-2022256.pdf#page=11",
+        "https://www.stortinget.no/globalassets/pdf/utredningsseksjonen/utredningsnotater/2022/etablering-av-private-sykehus-og-helseinstitusjoner-2022256.pdf#page=2"
+      ]
+    },
+    {
+      "query": "site:ssb.no antall sykehus i Norge private og offentlige sykehus antall institusjoner",
+      "leads": [
+        "https://www.ssb.no/en/statbank/table/13982",
+        "https://www.ssb.no/teknologi-og-innovasjon/forskning-og-innovasjon-i-naeringslivet/artikler/ressursbruk-til-forskning-i-helseforetakene-i-2023/_/attachment/inline/53b0eaa2-997d-4654-be8b-62022c7e39f6%3A8c8c6620a4fb712fa53e8e88cdc2b777dfbd5586/RAPP2024-35.pdf#page=12",
+        "https://www.ssb.no/teknologi-og-innovasjon/forskning-og-innovasjon-i-naeringslivet/artikler/ressursbruk-til-forskning-i-helseforetakene-i-2023/_/attachment/inline/53b0eaa2-997d-4654-be8b-62022c7e39f6%3A8c8c6620a4fb712fa53e8e88cdc2b777dfbd5586/RAPP2024-35.pdf#page=20"
+      ]
+    },
+    {
+      "query": "site:no Norway antall sykehus private offentlige statistikk before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.stortinget.no/globalassets/pdf/utredningsseksjonen/utredningsnotater/2022/etablering-av-private-sykehus-og-helseinstitusjoner-2022256.pdf#page=2",
+        "https://www.stortinget.no/globalassets/pdf/utredningsseksjonen/utredningsnotater/2022/etablering-av-private-sykehus-og-helseinstitusjoner-2022256.pdf#page=11",
+        "https://www.regjeringen.no/no/dokumenter/prop.-130-l-20242025/id3096529/?ch=5"
+      ]
+    },
+    {
+      "query": "\"Norway\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.no",
+      "leads": [
+        "https://iris.who.int/bitstream/handle/10665/331786/HiT-22-1-2020-eng.pdf#page=105",
+        "https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/hspm/norway-2020/physical-and-human-resources/physical-resources",
+        "https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/hspm/norway-2020/physical-and-human-resources/physical-resources/"
+      ]
+    },
+    {
+      "query": "site:no register private sykehus godkjente sykehus",
+      "leads": [
+        "https://kudos.dfo.no/documents/21322/files/21585.pdf#page=24",
+        "https://spsh.no/",
+        "https://www.regjeringen.no/contentassets/dc00b0a95cf349748bf94d49189b6b2f/no/pdfs/nou202320230008000dddpdfs.pdf#page=140"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ssb.no",
+      "utc": "2026-12-30T22:47:55.579484+00:00",
+      "http": 200,
+      "sha256": "e025367c99714d183ad50f22e84895a16b58983c1be6ea33d699a53eb69dfa61",
+      "links": [
+        "https://www.ssb.no/bank-og-finansmarked/finansielle-indikatorer/statistikk/kredittindikator/artikler/innenlandsk-gjeld",
+        "https://www.ssb.no/befolkning/regioner/artikler/to-arhundrer-med-statistiske-kart",
+        "https://www.ssb.no/diverse/lisens",
+        "https://www.ssb.no/historisk-statistikk",
+        "https://www.ssb.no/historisk-statistikk/norske-folketellinger",
+        "https://www.ssb.no/kommende-publiseringer",
+        "https://www.ssb.no/nasjonalregnskap-og-konjunkturer/konjunkturer/statistikk/konjunkturtendensene",
+        "https://www.ssb.no/omssb/kvalitet-i-offisiell-statistikk",
+        "https://www.ssb.no/omssb/nasjonalt-program-for-offisiell-statistikk",
+        "https://www.ssb.no/omssb/ssbs-virksomhet/statistisk-sentralbyra-feirer-150-ar",
+        "https://www.ssb.no/omssb/ssbs-virksomhet/statistisk-sentralbyra-feirer-150-ar/tall-om-tallene",
+        "https://www.ssb.no/statbank"
+      ]
+    },
+    {
+      "url": "https://www.ssb.no/sitemap.xml",
+      "utc": "2026-12-30T22:47:57.746946+00:00",
+      "http": 500
+    }
+  ],
+  "decision_note": "Emergency or maternity service subsets and enterprise counts cannot identify all sites.",
+  "review": {
+    "iso3": "NOR",
+    "country": "Norway",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/NOR.json"
+  },
+  "accepted_evidence": {
+    "iso3": "NOR",
+    "country": "Norway",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.ssb.no",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.ssb.no",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

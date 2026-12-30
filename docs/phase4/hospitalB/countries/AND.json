@@ -1,0 +1,94 @@
+{
+  "iso3": "AND",
+  "country": "Andorra",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ad Andorra nombre hospitals públics privats estadística 2024",
+      "leads": [
+        "https://www.govern.ad/ca/w/l-oms-destaca-l-amplia-cartera-de-prestacions-sanitaries-a-andorra-i-l-augment-de-l-esperanca-de-vida-de-la-poblacio",
+        "https://www.govern.ad/documents/d/guest/memoria_dpeis_2023-pdf#page=16",
+        "https://www.govern.ad/documents/1898932/2635004/memoria_2021.pdf/62e15db8-a92b-7a22-6f07-4289de55a1ca?t=1729063417754#page=11"
+      ]
+    },
+    {
+      "query": "Andorra \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Andorra annual report filetype:pdf",
+      "leads": [
+        "https://eurohealthobservatory.who.int/docs/librariesprovider3/publicationsnew/20260224-andorra-hsia-insight-%D0%B5n.pdf?download=true#page=8",
+        "https://eurohealthobservatory.who.int/countries/andorra"
+      ]
+    },
+    {
+      "query": "site:ad Andorra nombre hospitals públics privats estadística before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.govern.ad/documents/d/guest/memoria_dpeis_2023-pdf#page=16",
+        "https://www.govern.ad/documents/1898932/2635004/memoria_2021.pdf/62e15db8-a92b-7a22-6f07-4289de55a1ca?t=1729063417754#page=11",
+        "https://www.govern.ad/documents/d/guest/eap2014cat?download=true#page=12"
+      ]
+    },
+    {
+      "query": "\"Andorra\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.ad",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures",
+        "https://portal-uat.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/details-concerning-data-exposure-tobacco-smoke"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.estadistica.ad",
+      "utc": "2026-12-30T22:46:50.300397+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "HFA_471 number of hospitals, ALL series, country-specific definitions.",
+  "review": {
+    "iso3": "AND",
+    "country": "Andorra",
+    "previous": 2,
+    "current": 2,
+    "year": 2009,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "historical",
+    "publisher": "WHO Europe HFA_471",
+    "url": "https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/",
+    "evidence": "countries/AND.json"
+  },
+  "accepted_evidence": {
+    "iso3": "AND",
+    "country": "Andorra",
+    "hospitals": 2,
+    "year": 2009,
+    "publisher": "WHO Europe HFA_471",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/",
+    "evidence": "source validated",
+    "definition": "HFA_471 number of hospitals, ALL series, country-specific definitions.",
+    "office": "http://www.estadistica.ad",
+    "retrieved": "2026-12-30T22:52:11.304937+00:00",
+    "sha256": "fbb39446017cdd9108debc9e78b79c80c4d152239c069befc6767b751b381b03",
+    "missing_reason": "",
+    "alternative": "http://www.estadistica.ad",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

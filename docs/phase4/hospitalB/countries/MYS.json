@@ -1,0 +1,95 @@
+{
+  "iso3": "MYS",
+  "country": "Malaysia",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:my Malaysia bilangan hospital kerajaan swasta statistik",
+      "leads": [
+        "https://www.dosm.gov.my/uploads/release-content/file_20261110112054.pdf#page=18",
+        "https://www.dosm.gov.my/uploads/release-content/file_20260903105212.pdf#page=41",
+        "https://www.statistics.gov.my/uploads/release-content/file_20250827103621.pdf#page=59"
+      ]
+    },
+    {
+      "query": "site:gov.my total hospitals Malaysia private hospitals hospitals only excluding nursing homes private hospitals count 2023",
+      "leads": [
+        "https://www.dosm.gov.my/uploads/release-content/file_20260903105212.pdf#page=41",
+        "https://www.moh.gov.my/images/04-penerbitan/health-facts/Health_Facts_2024_updt_23012025.pdf#page=2",
+        "https://www.statistics.gov.my/uploads/release-content/file_20250827103621.pdf#page=59"
+      ]
+    },
+    {
+      "query": "site:my Malaysia bilangan hospital kerajaan swasta statistik before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.dosm.gov.my/uploads/release-content/file_20260903105212.pdf#page=41",
+        "https://www.statistics.gov.my/uploads/release-content/file_20250827103621.pdf#page=59",
+        "https://www.dosm.gov.my/uploads/release-content/file_20260410164034.pdf#page=82"
+      ]
+    },
+    {
+      "query": "\"Malaysia\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.my",
+      "leads": [
+        "https://www.moh.gov.my/images/04-penerbitan/laporan-tahunan/MOH_Annual_Report_2023_updt_2Jan2025.pdf#page=21",
+        "https://myinovasi.gov.my/solve-a-problem/",
+        "https://www.mida.gov.my/announcement-year/2022/"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.dosm.gov.my/v1/",
+      "utc": "2026-12-30T22:47:51.763165+00:00",
+      "http": 403
+    }
+  ],
+  "decision_note": "Private institutional totals can include hospices and nursing homes.",
+  "review": {
+    "iso3": "MYS",
+    "country": "Malaysia",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/MYS.json"
+  },
+  "accepted_evidence": {
+    "iso3": "MYS",
+    "country": "Malaysia",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "https://www.dosm.gov.my/v1/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "https://www.dosm.gov.my/v1/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

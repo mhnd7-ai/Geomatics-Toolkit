@@ -1,0 +1,117 @@
+{
+  "iso3": "ECU",
+  "country": "Ecuador",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ec Ecuador ministerio de salud número total de hospitales públicos privados anuario estadístico",
+      "leads": [
+        "https://www.ecuadorencifras.gob.ec/camas-y-egresos-hospitalarios/",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/Camas_Egresos_Hospitalarios/2024/Boletin_Tecnico_de_Camas_y_Egresos_Hospitalarios_2024.pdf#page=7",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Economicas/Cuentas_Satelite/Salud/2024/2_Presentac_Resultados_CSS2024.pdf#page=24"
+      ]
+    },
+    {
+      "query": "Ecuador \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Ecuador annual report filetype:pdf",
+      "leads": [
+        "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2025.1605845/full",
+        "https://stateintegrity.org.uk/world/ecuador/health",
+        "https://www3.paho.org/hq/dmdocuments/2010/Health_System_Profile-Ecuador_2008.pdf#page=45"
+      ]
+    },
+    {
+      "query": "site:ec Ecuador ministerio de salud número total de hospitales públicos privados anuario estadístico before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.ecuadorencifras.gob.ec/camas-y-egresos-hospitalarios/",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/Camas_Egresos_Hospitalarios/2024/Boletin_Tecnico_de_Camas_y_Egresos_Hospitalarios_2024.pdf#page=7",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Sociales/Camas_Egresos_Hospitalarios/Cam_Egre_Hos_2021/Presentacion_ECEH_2021.pdf#page=11"
+      ]
+    },
+    {
+      "query": "\"Ecuador\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.ec",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-158th-session-of-the-executive-board-2-february-2026"
+      ]
+    },
+    {
+      "query": "site:ecuadorencifras.gob.ec 2023 \"hospitales\" clínicas privadas total hospitales generales básicos especializados Ecuador cuadro número",
+      "leads": [
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Economicas/Cuentas_Satelite/Salud/2024/3_Boletin_Tecnico_CSS_2024.pdf#page=14",
+        "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Economicas/Cuentas_Satelite/Salud/2024/2_Presentac_Resultados_CSS2024.pdf#page=24",
+        "https://www.ecuadorencifras.gob.ec/la-pandemia-por-covid-19-genero-costos-adicionales/"
+      ]
+    },
+    {
+      "query": "site:ec registro hospitales privados acreditados ministerio salud hospitales públicos",
+      "leads": [
+        "https://www.salud.gob.ec/msp-vigila-controla-y-autoriza-el-funcionamiento-de-los-establecimientos-de-salud-publicos-y-privados/",
+        "https://www.salud.gob.ec/generacion-de-unicodigo-dentro-del-registro-unico-de-establecimientos-de-salud-rues/",
+        "https://coresalud.msp.gob.ec/coresalud/repository/public/documentos/MANUAL_RUES_2024.pdf#page=11"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ecuadorencifras.gob.ec/",
+      "utc": "2026-12-30T22:47:15.871707+00:00",
+      "http": 200,
+      "sha256": "b3d9875817a855df13aabc83185cee0e008c067a3e797318c73d189f29b2f4b4",
+      "links": []
+    },
+    {
+      "url": "https://www.ecuadorencifras.gob.ec/sitemap.xml",
+      "utc": "2026-12-30T22:47:18.823987+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+  "review": {
+    "iso3": "ECU",
+    "country": "Ecuador",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/ECU.json"
+  },
+  "accepted_evidence": {
+    "iso3": "ECU",
+    "country": "Ecuador",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.ecuadorencifras.gob.ec/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.ecuadorencifras.gob.ec/",
+    "directory_count": 299,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

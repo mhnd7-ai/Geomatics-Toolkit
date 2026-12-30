@@ -1,0 +1,104 @@
+{
+  "iso3": "GTM",
+  "country": "Guatemala",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gt Guatemala ministerio de salud número total de hospitales públicos privados anuario estadístico",
+      "leads": [
+        "https://www.congreso.gob.gt/noticias_congreso/16774/2026/3",
+        "https://digi.usac.edu.gt/bvsalud/documentos/ligcsa/docs/ops/MISC/MISC_002.pdf#page=68",
+        "https://www.inab.gob.gt/images/informacionpublica/2025/Marzo/23.3%20Informe%20Anual%202024.pdf#page=533"
+      ]
+    },
+    {
+      "query": "Guatemala \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Guatemala annual report filetype:pdf",
+      "leads": [
+        "https://openknowledge.worldbank.org/bitstreams/5b613bce-bf49-5ea4-915f-86b74cd619b1/download#page=28",
+        "https://www.trade.gov/healthcare-resource-guide-guatemala",
+        "https://www.ecoi.net/en/file/local/1041794/1222_1195555785_guatemala.pdf#page=16"
+      ]
+    },
+    {
+      "query": "site:gt Guatemala ministerio de salud número total de hospitales públicos privados anuario estadístico before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.inab.gob.gt/images/informacionpublica/2025/Marzo/23.3%20Informe%20Anual%202024.pdf#page=533",
+        "https://biblioteca.oj.gob.gt/digitales/56858.pdf#page=85",
+        "https://transparenciapresupuestaria.minfin.gob.gt/wp-content/uploads/2024/03/MSPAS2015FinanciamientodelaSaludenGuatemalaal952014.pdf#page=45"
+      ]
+    },
+    {
+      "query": "\"Guatemala\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.gt",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ine.gob.gt/",
+      "utc": "2026-12-30T22:47:24.966590+00:00",
+      "http": 200,
+      "sha256": "09c5e8add09c924be0dd28ef4e2ce6ce98f687b9cec10302c67323f234871ccb",
+      "links": [
+        "https://www.ine.gob.gt/produccion-estadistica/salud-y-sociedad",
+        "https://www.ine.gob.gt/transparencia/informacion-publica/ley-acceso-informacion-publica",
+        "https://www.ine.gob.gt/transparencia/informacion-publica/solicitud-de-informacion"
+      ]
+    },
+    {
+      "url": "https://www.ine.gob.gt/sitemap.xml",
+      "utc": "2026-12-30T22:47:26.949669+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "State hospital network excludes separately described private providers.",
+  "review": {
+    "iso3": "GTM",
+    "country": "Guatemala",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/GTM.json"
+  },
+  "accepted_evidence": {
+    "iso3": "GTM",
+    "country": "Guatemala",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.ine.gob.gt/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.ine.gob.gt/",
+    "directory_count": 145,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

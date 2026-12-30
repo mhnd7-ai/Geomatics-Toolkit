@@ -1,0 +1,111 @@
+{
+  "iso3": "ZMB",
+  "country": "Zambia",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:zm Zambia ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.hpcz.org.zm/wp-content/uploads/2024/09/HPCZ-Health-Facility-Listing-2024-Final.pdf#page=12",
+        "https://zhfr.moh.gov.zm/facilities/statistics",
+        "https://www.moh.gov.zm/wp-admin/admin-ajax.php?action=wpfd&juwpfisadmin=false&task=file.download&wpfd_category_id=51&wpfd_file_id=7149#page=30"
+      ]
+    },
+    {
+      "query": "Zambia \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Zambia annual report filetype:pdf",
+      "leads": [
+        "https://www.moh.gov.zm/wp-admin/admin-ajax.php?action=wpfd&juwpfisadmin=false&task=file.download&wpfd_category_id=51&wpfd_file_id=7149#page=30",
+        "https://www.hpcz.org.zm/wp-content/uploads/2024/09/HPCZ-Health-Facility-Listing-2024-Final.pdf#page=12",
+        "https://www.lukulucouncil.gov.zm/wp-content/uploads/2024/09/National-Health-Stratergic-Plan-for-Zambia-2022-to-2026-revised-February-2023-lower-resolution.pdf#page=30"
+      ]
+    },
+    {
+      "query": "site:zm Zambia ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.moh.gov.zm/wp-admin/admin-ajax.php?action=wpfd&juwpfisadmin=false&task=file.download&wpfd_category_id=51&wpfd_file_id=7149#page=30",
+        "https://www.hpcz.org.zm/wp-content/uploads/2024/09/HPCZ-Health-Facility-Listing-2024-Final.pdf#page=12",
+        "https://www.lukulucouncil.gov.zm/wp-content/uploads/2024/09/National-Health-Stratergic-Plan-for-Zambia-2022-to-2026-revised-February-2023-lower-resolution.pdf#page=30"
+      ]
+    },
+    {
+      "query": "\"Zambia\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.zm",
+      "leads": [
+        "https://www.parliament.gov.zm/sites/default/files/images/publication_docs/07%20Main%20Report%20Budget%202023%20%282%29.pdf#page=560",
+        "https://extranet.who.int/uhcpartnershiplivemonitoring/system/files/doc_attachments/National-Health-Stratergic-Plan-for-Zambia-2022-to-2026-revised-February-2023-lower-resolution.pdf#page=89",
+        "https://www.parliament.gov.zm/node/12789"
+      ]
+    },
+    {
+      "query": "site:gov.zm numbers of hospitals \"hospitals\" Zambia hospital 2022 facilities level 1 2 3 private public health facilities table",
+      "leads": [
+        "https://www.lukulucouncil.gov.zm/wp-content/uploads/2024/09/National-Health-Stratergic-Plan-for-Zambia-2022-to-2026-revised-February-2023-lower-resolution.pdf#page=30",
+        "https://www.moh.gov.zm/wp-admin/admin-ajax.php?action=wpfd&juwpfisadmin=false&task=file.download&wpfd_category_id=51&wpfd_file_id=7149#page=30",
+        "https://zhfr.moh.gov.zm/facilities/statistics"
+      ]
+    },
+    {
+      "query": "site:zm insurance accreditation register hospital licensing private hospitals government hospital list",
+      "leads": [
+        "https://www.hpcz.org.zm/copy-of-departments-2",
+        "https://www.hpcz.org.zm/health-facilities",
+        "https://nhima.co.zm/download/document/6ea5d8145020210708ccb7e6f4.pdf#page=1"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.zamstats.gov.zm/",
+      "utc": "2026-12-30T22:48:26.029891+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "OFFICIAL_DERIVED | NHSP revised Feb 2023 PDF p.30. December 2021, levels 4/3/2/1 plus mini hospitals (7+7+36+100+62). Excludes centres and posts. Standard levels alone 150. | SHA-256 of transcribed rows, not publisher file",
+  "review": {
+    "iso3": "ZMB",
+    "country": "Zambia",
+    "previous": "",
+    "current": 212,
+    "year": 2021,
+    "classification": "OFFICIAL_DERIVED",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Zambia Ministry of Health NHSP",
+    "url": "https://www.moh.gov.zm/wp-admin/admin-ajax.php?action=wpfd&juwpfisadmin=false&task=file.download&wpfd_category_id=51&wpfd_file_id=7149",
+    "evidence": "countries/ZMB.json"
+  },
+  "accepted_evidence": {
+    "iso3": "ZMB",
+    "country": "Zambia",
+    "hospitals": 212,
+    "year": 2021,
+    "publisher": "Zambia Ministry of Health NHSP",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://www.moh.gov.zm/wp-admin/admin-ajax.php?action=wpfd&juwpfisadmin=false&task=file.download&wpfd_category_id=51&wpfd_file_id=7149",
+    "evidence": "source validated | bundled_snapshot",
+    "definition": "OFFICIAL_DERIVED | NHSP revised Feb 2023 PDF p.30. December 2021, levels 4/3/2/1 plus mini hospitals (7+7+36+100+62). Excludes centres and posts. Standard levels alone 150. | SHA-256 of transcribed rows, not publisher file",
+    "office": "http://www.zamstats.gov.zm/",
+    "retrieved": "2026-12-30",
+    "sha256": "14734214a583e38c9a01e2d14b9ed3368541996ecbe801cda39532063835b4a2",
+    "missing_reason": "",
+    "alternative": "http://www.zamstats.gov.zm/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

@@ -50,6 +50,16 @@ def hospitals():
             assert len(parts) == n and sum(parts) == lookup[iso, ""] == total
         assert lookup["KEN", ""] == 912 and lookup["CUB", ""] == 150
         assert ("HTI", "") not in lookup
+        for iso, size, n in (("BDI", 18, 149), ("TZA", 31, 676)):
+            parts = [v for (c, a), v in lookup.items() if c == iso and a]
+            assert len(parts) == size and sum(parts) == lookup[iso, ""] == n
+        assert lookup["TZA", "Dar es Salaam"] == 76
+        assert lookup["BDI", "Bujumbura-Mairie"] == 39  # Table 4.04, 2020. 47 is the quarantined 2023 value.
+        assert lookup["ZMB", ""] == 212
+        print(
+            "Hospital-B 31 Tanzania regions, 18 Burundi provinces and Zambia passed",
+            flush=True,
+        )
     print(
         "Hospital-A",
         Qgis.QGIS_VERSION,

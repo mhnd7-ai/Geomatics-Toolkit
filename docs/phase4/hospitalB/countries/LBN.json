@@ -1,0 +1,148 @@
+{
+  "iso3": "LBN",
+  "country": "Lebanon",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gov.lb Lebanon عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي",
+      "leads": [
+        "https://www.moph.gov.lb/userfiles/files/HealthCareSystem/EPI/Final%20NIS%20Strategy%202026-2030%20%282%29-1.pdf#page=13",
+        "https://finance.gov.lb/en-us/Our_Latest/Latest%20News/Arabic/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B2%D9%86%D8%A9%20%D9%84%D9%84%D8%B9%D8%A7%D9%85%202026.pdf#page=652",
+        "https://www.moph.gov.lb/userfiles/files/Mental%20Health%20and%20Substance%20Use%20Strategy%20for%20Lebanon%202015-2020-V1_1-Arabic.pdf#page=21"
+      ]
+    },
+    {
+      "query": "Lebanon \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Lebanon annual report filetype:pdf",
+      "leads": [
+        "https://www.moph.gov.lb/userfiles/files/HealthCareSystem/EPI/Final%20NIS%20Strategy%202026-2030%20%282%29-1.pdf#page=13",
+        "https://www.moph.gov.lb/userfiles/files/About%20MOPH/StrategicPlans/National-Health-Strategy%E2%80%93Vision2030/Reforms%20Health%20system%20final_%2027-10-2026.pdf#page=21",
+        "https://moph.gov.lb/userfiles/files/HealthCareSystem/EPI/Final%20NIS%20Strategy%202026-2030%20%282%29-1.pdf#page=9"
+      ]
+    },
+    {
+      "query": "site:gov.lb Lebanon عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.moph.gov.lb/userfiles/files/HealthCareSystem/EPI/Final%20NIS%20Strategy%202026-2030%20%282%29-1.pdf#page=13",
+        "https://moph.gov.lb/userfiles/files/Prevention/TB%20Program/Lebanon%20National%20Strategic%20Plan%20to%20End%20TB%2C%202023-2030.pdf#page=20",
+        "https://www.moph.gov.lb/userfiles/files/Mental%20Health%20and%20Substance%20Use%20Strategy%20for%20Lebanon%202015-2020-V1_1-Arabic.pdf#page=21"
+      ]
+    },
+    {
+      "query": "\"Lebanon\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.lb",
+      "leads": [
+        "https://applications.emro.who.int/docs/9789292746667-eng.pdf#page=24",
+        "https://documents1.worldbank.org/curated/en/099105008022213843/pdf/P1733450f741540870a9040d2b545b62921.pdf#page=104",
+        "https://www.moe.gov.lb/MOE/media/MOE-Attachments/CWRM-ESMF.pdf#page=129"
+      ]
+    },
+    {
+      "query": "site:moph.gov.lb \"hospitals\" private hospitals public hospitals in Lebanon total hospitals in 2019",
+      "leads": [
+        "https://www.moph.gov.lb/userfiles/files/About%20MOPH/StrategicPlans/National-Health-Strategy%E2%80%93Vision2030/Reforms%20Health%20system%20final_%2027-10-2026.pdf#page=21",
+        "https://moph.gov.lb/userfiles/files/HealthCareSystem/EPI/Final%20NIS%20Strategy%202026-2030%20%282%29-1.pdf#page=9",
+        "https://www.moph.gov.lb/userfiles/files/HealthCareSystem/EPI/Final%20NIS%20Strategy%202026-2030%20%282%29-1.pdf#page=9"
+      ]
+    },
+    {
+      "query": "\"153 hospitals\" \"Lebanon\" in 2023 2022 \"33 public\" official by year site:who.int OR site:gov.lb",
+      "leads": [
+        "https://www.moph.gov.lb/userfiles/files/About%20MOPH/StrategicPlans/National-Health-Strategy%E2%80%93Vision2030/Reforms%20Health%20system%20final_%2027-10-2026.pdf#page=21",
+        "https://applications.emro.who.int/docs/9789292746667-eng.pdf#page=24"
+      ]
+    },
+    {
+      "query": "site:gov.lb دليل المستشفيات الخاصة المرخصة التأمين الصحي المستشفيات",
+      "leads": [
+        "https://www.moph.gov.lb/view/1024/%D8%A7%D9%84%D8%AA%D9%88%D8%AC%D9%87%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%D9%87-%D9%84%D9%84%D9%86%D8%B8%D8%A7%D9%85-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86",
+        "https://www.moph.gov.lb/ar/Media/view/87421/5/nassereddine-represents-the-president-of-the-republic-at-the-opening-of-the-conference-of-the-societ",
+        "https://www.moph.gov.lb/storage/programs-and-projects/list-of-private-hospitals-uhid.pdf#page=1"
+      ]
+    },
+    {
+      "query": "site:gov.lb \"hospitals\" hospitals distributed 2022 public and private total hospitals private Lebanon \"hospitals\" statistical bulletin total",
+      "leads": [
+        "https://www.moph.gov.lb/userfiles/files/HealthCareSystem/EPI/Final%20NIS%20Strategy%202026-2030%20%282%29-1.pdf#page=13",
+        "https://www.moph.gov.lb/userfiles/files/About%20MOPH/StrategicPlans/National-Health-Strategy%E2%80%93Vision2030/Reforms%20Health%20system%20final_%2027-10-2026.pdf#page=21",
+        "https://www.moph.gov.lb/userfiles/files/About%20MOPH/StrategicPlans/National-Health-Strategy%E2%80%93Vision2030/Reforms%20Health%20system%20final_%2027-10-2026.pdf#page=35"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.cas.gov.lb/",
+      "utc": "2026-12-30T22:47:37.858972+00:00",
+      "http": 200,
+      "sha256": "a78ad1cba36319c8ef72248ed4cfaa4fa92f6e4224375766cefe4cb8606a919f",
+      "links": [
+        "https://www.cas.gov.lb/population-social-conditions/children/",
+        "https://www.cas.gov.lb/population-social-conditions/gender/",
+        "https://www.cas.gov.lb/population-social-conditions/health/",
+        "https://www.cas.gov.lb/",
+        "https://www.cas.gov.lb/administrative-statistics/",
+        "https://www.cas.gov.lb/administrative-statistics/agriculture/",
+        "https://www.cas.gov.lb/administrative-statistics/construction/",
+        "https://www.cas.gov.lb/administrative-statistics/energy/",
+        "https://www.cas.gov.lb/administrative-statistics/foreign-trade/",
+        "https://www.cas.gov.lb/administrative-statistics/human-resources/",
+        "https://www.cas.gov.lb/administrative-statistics/industry/",
+        "https://www.cas.gov.lb/administrative-statistics/justice-security/"
+      ]
+    },
+    {
+      "url": "https://www.cas.gov.lb/sitemap.xml",
+      "utc": "2026-12-30T22:47:41.128005+00:00",
+      "http": 200,
+      "sha256": "12447a785806ff603070d87c607d3f79cab3d6d30b2e5dd14080dd3c091bfbf4",
+      "links": []
+    }
+  ],
+  "decision_note": "153 hospitals in GIS inventory. Reference date and register currency unresolved.",
+  "review": {
+    "iso3": "LBN",
+    "country": "Lebanon",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/LBN.json"
+  },
+  "accepted_evidence": {
+    "iso3": "LBN",
+    "country": "Lebanon",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.cas.gov.lb/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.cas.gov.lb/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

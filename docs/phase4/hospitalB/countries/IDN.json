@@ -1,0 +1,71 @@
+{
+  "iso3": "IDN",
+  "country": "Indonesia",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:id Indonesia jumlah rumah sakit pemerintah swasta statistik 2024",
+      "leads": [
+        "https://data.tanjabbarkab.go.id/dataset/db452e7b-55ed-44ce-821e-0df17607fcbd/resource/b958ff68-2a43-4345-9565-d2f9d13eee16/download/profil-kesehatan-indonesia-2024.pdf#page=74",
+        "https://jdih.kejaksaan.go.id/inventaris/berkas/berkas_1185TAHUN2025.pdf#page=37",
+        "https://databoks.katadata.co.id/layanan-konsumen-kesehatan/statistik/69265660c28ff/rumah-sakit-umum-di-indonesia-paling-banyak-dimiliki-swasta-2020-2024"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.bps.go.id",
+      "utc": "2026-12-30T22:47:27.509505+00:00",
+      "http": 302
+    }
+  ],
+  "decision_note": "Annex 8.a",
+  "review": {
+    "iso3": "IDN",
+    "country": "Indonesia",
+    "previous": 3155,
+    "current": 3155,
+    "year": 2023,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Kemenkes",
+    "url": "https://www.kemkes.go.id/app_asset/file_content_download/172231123666a86244b83fd8.51637104.pdf",
+    "evidence": "countries/IDN.json"
+  },
+  "accepted_evidence": {
+    "iso3": "IDN",
+    "country": "Indonesia",
+    "hospitals": 3155,
+    "year": 2023,
+    "publisher": "Kemenkes",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://www.kemkes.go.id/app_asset/file_content_download/172231123666a86244b83fd8.51637104.pdf",
+    "evidence": "source validated",
+    "definition": "Annex 8.a",
+    "office": "http://www.bps.go.id",
+    "retrieved": "2026-12-30T22:53:28.551246+00:00",
+    "sha256": "4147be8dff206d9d488509287717d912f64a974dd136b0789728a3302bdd1aed",
+    "missing_reason": "",
+    "alternative": "http://www.bps.go.id",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

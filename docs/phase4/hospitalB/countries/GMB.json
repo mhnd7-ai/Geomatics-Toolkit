@@ -1,0 +1,125 @@
+{
+  "iso3": "GMB",
+  "country": "Gambia",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gm Gambia ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://moh.gov.gm/wp-content/uploads/2024/10/Final-Draft-2023-Service-Statistics-Report-1.docx_updated_1_compressed.pdf#page=26",
+        "https://moh.gov.gm/wp-content/uploads/2024/10/Final-Draft-2023-Service-Statistics-Report-1.docx_updated_1_compressed.pdf#page=27",
+        "https://moh.gov.gm/wp-content/uploads/2025/12/HIS-SERVICE-STATISTICS-VALIDATION-REPORT-Update.pdf#page=3"
+      ]
+    },
+    {
+      "query": "Gambia \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Gambia annual report filetype:pdf",
+      "leads": [
+        "https://moh.gov.gm/wp-content/uploads/2024/10/Final-Draft-2023-Service-Statistics-Report-1.docx_updated_1_compressed.pdf#page=24",
+        "https://moh.gov.gm/wp-content/uploads/2024/10/Final-Draft-2023-Service-Statistics-Report-1.docx_updated_1_compressed.pdf#page=26",
+        "https://moh.gov.gm/wp-content/uploads/2021/03/National-Health-Sector-Strategy-Plan-2014-2020.pdf#page=31"
+      ]
+    },
+    {
+      "query": "site:gm Gambia ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://moh.gov.gm/wp-content/uploads/2024/10/Final-Draft-2023-Service-Statistics-Report-1.docx_updated_1_compressed.pdf#page=26",
+        "https://moh.gov.gm/wp-content/uploads/2025/12/HIS-SERVICE-STATISTICS-VALIDATION-REPORT-Update.pdf#page=3",
+        "https://moh.gov.gm/wp-content/uploads/2024/10/Final-Draft-2023-Service-Statistics-Report-1.docx_updated_1_compressed.pdf#page=27"
+      ]
+    },
+    {
+      "query": "\"Gambia\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.gm",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures"
+      ]
+    },
+    {
+      "query": "site:moh.gov.gm \"2023\" hospitals teaching 8 hospitals 2023 private hospitals Table 4",
+      "leads": [
+        "https://moh.gov.gm/wp-content/uploads/2024/10/Final-Draft-2023-Service-Statistics-Report-1.docx_updated_1_compressed.pdf#page=24",
+        "https://moh.gov.gm/wp-content/uploads/2024/10/Final-Draft-2023-Service-Statistics-Report-1.docx_updated_1_compressed.pdf#page=26",
+        "https://moh.gov.gm/directorate-of-planning-information/"
+      ]
+    },
+    {
+      "query": "site:moh.gov.gm \"district hospitals\" \"private\" number hospitals Gambia hospitals service statistics 2024",
+      "leads": [
+        "https://moh.gov.gm/wp-content/uploads/2024/10/Final-Draft-2023-Service-Statistics-Report-1.docx_updated_1_compressed.pdf#page=24",
+        "https://moh.gov.gm/wp-content/uploads/2026/05/FINAL-NATIONAL-HEALTH-POLICY_28-FEB-2024.pdf#page=38",
+        "https://moh.gov.gm/wp-content/uploads/2025/12/Annual-Health-Service-Statistic-Report-2016-Final-Edition.pdf#page=21"
+      ]
+    },
+    {
+      "query": "site:moh.gov.gm hospital number of service delivery points 2024 8 hospitals 4 district hospitals Gambia statistics report",
+      "leads": [
+        "https://moh.gov.gm/wp-content/uploads/2024/10/Final-Draft-2023-Service-Statistics-Report-1.docx_updated_1_compressed.pdf#page=24",
+        "https://moh.gov.gm/wp-content/uploads/2025/12/SERVICE-STATISTICS-REPORT-2017-ZERO-DRAFT.pdf#page=16",
+        "https://moh.gov.gm/wp-content/uploads/2024/10/Final-Draft-2023-Service-Statistics-Report-1.docx_updated_1_compressed.pdf#page=27"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.gbos.gm/",
+      "utc": "2026-12-30T22:47:21.677631+00:00",
+      "http": 200,
+      "sha256": "2ae1cdc5d32960d2a985a0e3a9437428d760c680d5a6a3c1ce23f1b5470c5f1a",
+      "links": []
+    },
+    {
+      "url": "https://www.gbos.gm/sitemap.xml",
+      "utc": "2026-12-30T22:47:24.999927+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "2023 text reports 8 operating hospitals but separately refers to four district hospitals. Inclusion is unclear.",
+  "review": {
+    "iso3": "GMB",
+    "country": "Gambia",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "CONFLICT",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/GMB.json"
+  },
+  "accepted_evidence": {
+    "iso3": "GMB",
+    "country": "Gambia",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.gbos.gm/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.gbos.gm/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

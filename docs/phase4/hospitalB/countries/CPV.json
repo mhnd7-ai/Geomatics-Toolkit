@@ -1,0 +1,112 @@
+{
+  "iso3": "CPV",
+  "country": "Cabo Verde",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:cv Cabo Verde ministério saúde número de hospitais públicos privados anuário estatístico",
+      "leads": [
+        "https://ine.cv/wp-content/uploads/2024/04/anuario-estatistico-2021-corrigido.pdf#page=61",
+        "https://ine.cv/wp-content/uploads/2025/01/aecv-2022-versao-final-corrigido.pdf#page=56",
+        "https://ine.cv/wp-content/uploads/2025/01/aecv-2022-versao-final-corrigido.pdf#page=57"
+      ]
+    },
+    {
+      "query": "Cabo Verde \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Cabo Verde annual report filetype:pdf",
+      "leads": [
+        "https://www.afro.who.int/sites/default/files/2025-09/CCSCaboVerde-eng.pdf#page=19",
+        "https://evaluationreports.unicef.org/GetDocument?documentID=16884&fileID=37392#page=15",
+        "https://documents1.worldbank.org/curated/en/806461552536106467/pdf/Cabo-Verde-Revisiting-the-Efficiency-of-Public-Spending-to-Reduce-Debt-and-Improve-Education-and-Health-Outcomes-Public-Expenditure-Review.pdf#page=101"
+      ]
+    },
+    {
+      "query": "site:cv Cabo Verde ministério saúde número de hospitais públicos privados anuário estatístico before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://ine.cv/wp-content/uploads/2024/04/anuario-estatistico-2021-corrigido.pdf#page=61",
+        "https://ine.cv/wp-content/uploads/2025/01/aecv-2022-versao-final-corrigido.pdf#page=56",
+        "https://ine.cv/wp-content/uploads/2024/04/anuario-estatistico-2021-corrigido.pdf#page=62"
+      ]
+    },
+    {
+      "query": "\"Cabo Verde\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.cv",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://portal-uat.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/details-concerning-data-exposure-tobacco-smoke",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/details-concerning-data-exposure-tobacco-smoke"
+      ]
+    },
+    {
+      "query": "site:gov.cv Anuário estatístico saúde hospitais centrais regionais total hospitais cabo verde ano",
+      "leads": [
+        "https://portondinosilhas.gov.cv/portonprd/porton.igrp_portal.load_doc?p=B8A6B0B2C6C4CDCDC8CBC4CECBC7C6#page=51",
+        "https://bsp.insp.gov.cv/recursos-e-parceiros/",
+        "https://minsaude.gov.cv/download/114/relatorio-estatistico/4653/relatorio-estatistico-ministerio-da-saude-2011.pdf#page=92"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ine.cv",
+      "utc": "2026-12-30T22:47:09.510938+00:00",
+      "http": 200,
+      "sha256": "daddbab6f6b06ab67faae5d14c4a1cb45ec71d5c1fc7d34188f26fd5ba137079",
+      "links": []
+    },
+    {
+      "url": "https://www.ine.cv/sitemap.xml",
+      "utc": "2026-12-30T22:47:12.230210+00:00",
+      "http": 200,
+      "sha256": "daddbab6f6b06ab67faae5d14c4a1cb45ec71d5c1fc7d34188f26fd5ba137079",
+      "links": []
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "CPV",
+    "country": "Cabo Verde",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/CPV.json"
+  },
+  "accepted_evidence": {
+    "iso3": "CPV",
+    "country": "Cabo Verde",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.ine.cv",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.ine.cv",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

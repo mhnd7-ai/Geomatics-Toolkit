@@ -1,0 +1,87 @@
+{
+  "iso3": "PRK",
+  "country": "Korea, Democratic People's Republic of",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:kp Korea, Democratic People's Republic of 병원 수 보건 통계",
+      "leads": [
+        "https://www.kass.org.kp/index.php/korea/view/1497?lang=eng",
+        "https://www.kass.org.kp/index.php/korea/view/287?lang=eng",
+        "https://www.ryongnamsan.edu.kp/univ/en/research/articles/13403518ef9c1ce843a289d991f79bf5"
+      ]
+    },
+    {
+      "query": "Korea, Democratic People's Republic of \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Korea, Democratic People's Republic of annual report filetype:pdf",
+      "leads": [
+        "https://iris.who.int/bitstream/handle/10665/250298/9789290224716-eng.pdf?sequence=1#page=36",
+        "https://sam.lrv.lt/public/canonical/1754662493/28157/HEALTH_REAC_14_Hospitals.pdf#page=18",
+        "https://www.ecoi.net/en/file/local/1278538/1228_1201096743_32repofkorea07.pdf#page=5"
+      ]
+    },
+    {
+      "query": "site:kp Korea, Democratic People's Republic of 병원 수 보건 통계 before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://ryongnamsan.edu.kp/univ/en/research/articles/d2350a54d774001d6078e326b4488878?cp=64",
+        "https://www.ryongnamsan.edu.kp/univ/en/research/articles/bf764716fe1a58cb07f8a377ec25c16d?cp=61",
+        "https://gpsh.edu.kp/index.php/en/intro/index/leadership"
+      ]
+    },
+    {
+      "query": "\"Korea, Democratic People's Republic of\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures"
+      ]
+    }
+  ],
+  "index_checks": [],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "PRK",
+    "country": "Korea, Democratic People's Republic of",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/PRK.json"
+  },
+  "accepted_evidence": {
+    "iso3": "PRK",
+    "country": "Korea, Democratic People's Republic of",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "https://dprk.un.org/en/315092-rc-address-dprk-delegation-visiting-central-bureau-statistics-pyongyang",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "https://dprk.un.org/en/315092-rc-address-dprk-delegation-visiting-central-bureau-statistics-pyongyang",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,111 @@
+{
+  "iso3": "DMA",
+  "country": "Dominica",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:dm Dominica ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://finance.gov.dm/images/documents/estimates/06_estimates_expen_2016_2017.pdf#page=31",
+        "https://www.finance.gov.dm/images/documents/estimates/2023_2024_estimates_final_jun2024.pdf#page=8",
+        "https://mail.finance.gov.dm/images/documents/estimates/estimates_2025_2026_compressed.pdf#page=249"
+      ]
+    },
+    {
+      "query": "Dominica \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Dominica annual report filetype:pdf",
+      "leads": [
+        "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/DMA_Dominica_Dtrategic%20plan%20for%20health%20-%20volume%20I.%20Health%20Situation.pdf#page=166",
+        "https://iris.who.int/bitstream/handle/10665/272542/ccsbrief-dma-eng.pdf#page=1",
+        "https://www.finance.gov.dm/images/documents/estimates/2023_2024_estimates_final_jun2024.pdf#page=8"
+      ]
+    },
+    {
+      "query": "site:dm Dominica ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://finance.gov.dm/images/documents/estimates/06_estimates_expen_2016_2017.pdf#page=31",
+        "https://mail.finance.gov.dm/images/documents/estimates/estimates_2025_2026_compressed.pdf#page=249",
+        "https://finance.gov.dm/images/documents/estimates/estimates_2025_2026_compressed.pdf#page=248"
+      ]
+    },
+    {
+      "query": "\"Dominica\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.dm",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/099061024112026984/pdf/P1712561cb605f0bc1b414176b029286096.pdf#page=10",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://stats.gov.dm/welcome/",
+      "utc": "2026-12-30T22:47:13.754567+00:00",
+      "http": 200,
+      "sha256": "6fbf96198b36f9bfcae783d432b48839875987e3644354eb8415ef340578927b",
+      "links": [
+        "https://stats.gov.dm/subjects/health/",
+        "https://stats.gov.dm/",
+        "https://stats.gov.dm/publications/",
+        "https://stats.gov.dm/publications/archives/",
+        "https://stats.gov.dm/publications/reports/",
+        "https://stats.gov.dm/subjects/demographic-statistics/",
+        "https://stats.gov.dm/subjects/economic-indicators/",
+        "https://stats.gov.dm/subjects/education/",
+        "https://stats.gov.dm/subjects/energy/"
+      ]
+    },
+    {
+      "url": "https://stats.gov.dm/sitemap.xml",
+      "utc": "2026-12-30T22:47:16.360537+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+  "review": {
+    "iso3": "DMA",
+    "country": "Dominica",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/DMA.json"
+  },
+  "accepted_evidence": {
+    "iso3": "DMA",
+    "country": "Dominica",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "https://stats.gov.dm/welcome/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "https://stats.gov.dm/welcome/",
+    "directory_count": 1,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

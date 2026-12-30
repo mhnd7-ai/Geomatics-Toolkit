@@ -1,0 +1,71 @@
+{
+  "iso3": "ZWE",
+  "country": "Zimbabwe",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:zw Zimbabwe ministry health annual statistics number hospitals public private total 2024",
+      "leads": [
+        "https://zimtreasury.co.zw/wp-content/uploads/2026/03/Approved-2026-Estimates-of-Expenditure.pdf#page=243",
+        "https://www.heraldonline.co.zw/private-sector-contributions-to-health-significant-cabinet/",
+        "https://www.zimstat.co.zw/wp-content/uploads/Demography/Health/zdhs/ZIM_KIR_08Oct2024_PUBS.pdf#page=13"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.zimstat.co.zw/",
+      "utc": "2026-12-30T22:48:28.198151+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "MOHCC DHIS2 via WHO AFRO HLMA Table 4, hospital column only. All ten provinces. | SHA-256 of transcribed rows, not publisher file",
+  "review": {
+    "iso3": "ZWE",
+    "country": "Zimbabwe",
+    "previous": 223,
+    "current": 223,
+    "year": 2022,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Zimbabwe MOHCC DHIS2",
+    "url": "https://files.aho.afro.who.int/afahobckpcontainer/production/files/Zimbabwe_Comprehensive_HLMA_Report_2023_2023_v5.pdf",
+    "evidence": "countries/ZWE.json"
+  },
+  "accepted_evidence": {
+    "iso3": "ZWE",
+    "country": "Zimbabwe",
+    "hospitals": 223,
+    "year": 2022,
+    "publisher": "Zimbabwe MOHCC DHIS2",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://files.aho.afro.who.int/afahobckpcontainer/production/files/Zimbabwe_Comprehensive_HLMA_Report_2023_2023_v5.pdf",
+    "evidence": "source validated | bundled_snapshot",
+    "definition": "MOHCC DHIS2 via WHO AFRO HLMA Table 4, hospital column only. All ten provinces. | SHA-256 of transcribed rows, not publisher file",
+    "office": "http://www.zimstat.co.zw/",
+    "retrieved": "2026-12-30",
+    "sha256": "aa8f3a4bedf26b0952c34157ead4daed4f7b843276fc1f8556d00376f20923b1",
+    "missing_reason": "",
+    "alternative": "http://www.zimstat.co.zw/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

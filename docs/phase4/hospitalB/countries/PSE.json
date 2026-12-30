@@ -1,0 +1,69 @@
+{
+  "iso3": "PSE",
+  "country": "Palestine, State of",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ps Palestine, State of ministry health annual statistics number hospitals public private total 2024",
+      "leads": [
+        "https://site.moh.ps/Content/Books/xIVFrVPABJT5jA5mRjsDcu3CqvhCX9Qi3XoQNBakAmHPteSzqXMAhK_qVm9MCsyqwNMeXr2qztJyU7enj1pXe6lnwFARgkAnZJg6yqPLTowSY.pdf#page=83"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.pcbs.gov.ps",
+      "utc": "2026-12-30T22:48:01.954918+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "Yearbook 2026 section 1.3. National totals absent for 2023–25. Historical counts only. | SHA-256 of transcribed rows, not publisher file",
+  "review": {
+    "iso3": "PSE",
+    "country": "Palestine, State of",
+    "previous": 93,
+    "current": 93,
+    "year": 2022,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Palestine PCBS",
+    "url": "https://www.pcbs.gov.ps/media/qyhjk3jc/book2758.pdf",
+    "evidence": "countries/PSE.json"
+  },
+  "accepted_evidence": {
+    "iso3": "PSE",
+    "country": "Palestine, State of",
+    "hospitals": 93,
+    "year": 2022,
+    "publisher": "Palestine PCBS",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://www.pcbs.gov.ps/media/qyhjk3jc/book2758.pdf",
+    "evidence": "source validated | bundled_snapshot",
+    "definition": "Yearbook 2026 section 1.3. National totals absent for 2023–25. Historical counts only. | SHA-256 of transcribed rows, not publisher file",
+    "office": "http://www.pcbs.gov.ps",
+    "retrieved": "2026-12-30",
+    "sha256": "2a62ba4f9fc60a23840db03bb9f672b3b3f83d71b6abae0f4b65b1c43702d69f",
+    "missing_reason": "",
+    "alternative": "http://www.pcbs.gov.ps",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

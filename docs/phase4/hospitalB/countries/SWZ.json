@@ -1,0 +1,111 @@
+{
+  "iso3": "SWZ",
+  "country": "Eswatini",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:sz Eswatini ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://parliament.gov.sz/publications/parliament_reports/docs/ANNUAL%20REPORT%20HEALTH%202025.pdf#page=11",
+        "https://www.ccm.org.sz/strategic-plans/docs/NATIONAL_STRATEGIC_PLAN_FOR_TUBERCULOSIS_2024_2028.pdf#page=12",
+        "https://www.ehls.org.sz/documents/EHLS_StrategicPlan.pdf#page=15"
+      ]
+    },
+    {
+      "query": "Eswatini \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Eswatini annual report filetype:pdf",
+      "leads": [
+        "https://parliament.gov.sz/publications/parliament_reports/docs/ANNUAL%20REPORT%20HEALTH%202025.pdf#page=11",
+        "https://espen.afro.who.int/sites/default/files/content/document/NTD_Master_Plan_Eswatini_2024_2028.pdf#page=35",
+        "https://platform.who.int/docs/default-source/mca-documents/policy-documents/plan-strategy/swz-cc-10-01-plan-strategy-2018-eng-emtct-strategic-plan.pdf#page=8"
+      ]
+    },
+    {
+      "query": "site:sz Eswatini ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.ehls.org.sz/documents/EHLS_StrategicPlan.pdf#page=15",
+        "https://parliament.gov.sz/publications/parliament_reports/docs/ANNUAL%20REPORT%20HEALTH%202025.pdf#page=2",
+        "https://www.parliament.gov.sz/publications/parliament_reports/docs/ANNUAL%20REPORT%20HEALTH%202025.pdf#page=11"
+      ]
+    },
+    {
+      "query": "\"Eswatini\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.sz",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://portal-uat.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/details-concerning-data-exposure-tobacco-smoke",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/details-concerning-data-exposure-tobacco-smoke"
+      ]
+    },
+    {
+      "query": "Eswatini  \"hospitals\" hospitals number private public hospitals  total country site:gov.sz",
+      "leads": [
+        "https://40years.gov.sz/a-healthier-kingdom/",
+        "https://www.gov.sz/index.php/component/content/article/565--healthcare-services?Itemid=577",
+        "https://www.gov.sz/images/stories/Health/Ministry%20of%20Health%20-%20National%20Policy.pdf#page=8"
+      ]
+    },
+    {
+      "query": "site:gov.sz \"hospitals\" number of hospitals by type private mission hospitals total Eswatini service availability report 2017",
+      "leads": [
+        "https://parliament.gov.sz/publications/parliament_reports/docs/ANNUAL%20REPORT%20HEALTH%202025.pdf#page=11",
+        "https://www.gov.sz/images/stories/Health/Ministry%20of%20Health%20-%20National%20Policy.pdf#page=8",
+        "https://www.gov.sz/images/pmtct.pdf#page=7"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.swazistats.org.sz/",
+      "utc": "2026-12-30T22:48:12.870058+00:00",
+      "error": "URLError"
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "SWZ",
+    "country": "Eswatini",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/SWZ.json"
+  },
+  "accepted_evidence": {
+    "iso3": "SWZ",
+    "country": "Eswatini",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.swazistats.org.sz/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.swazistats.org.sz/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

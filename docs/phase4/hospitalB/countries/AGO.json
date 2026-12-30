@@ -1,0 +1,122 @@
+{
+  "iso3": "AGO",
+  "country": "Angola",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ao Angola ministério saúde número de hospitais públicos privados anuário estatístico",
+      "leads": [
+        "https://governo.gov.ao/noticias/3222/saude/saude/rede-sanitaria-reforcada-com-736-novas-unidades-desde-2017-ate-ao-primeiro-trimestre-de-2026",
+        "https://www.cipra.gov.ao/noticias/3216/governo/estado-da-nacao-2026/integra-da-mensagem-do-presidente-da-republica"
+      ]
+    },
+    {
+      "query": "Angola \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Angola annual report filetype:pdf",
+      "leads": [
+        "https://www.afro.who.int/sites/default/files/countries/Angola/CCS%202023-2027/Angola%20CCS%202023-2027.pdf#page=21",
+        "https://afro.who.int/sites/default/files/2026-11/Angola%20AMR%20situational%20analysis_PT.pdf#page=16",
+        "https://angola.un.org/sites/default/files/2024-01/Angola%20CCS%202023-2027%20Final%20101023.pdf#page=21"
+      ]
+    },
+    {
+      "query": "site:ao Angola ministério saúde número de hospitais públicos privados anuário estatístico before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.ine.gov.ao/Arquivos/arquivosCarregados/Carregados/Publicacao_639307947006944199.pdf#page=24",
+        "https://ine.gov.ao/Arquivos/arquivosCarregados/Carregados/Publicacao_638936556220486890.pdf#page=10",
+        "https://www.ine.gov.ao/Arquivos/arquivosCarregados/Carregados/Publicacao_638386090746148428.pdf#page=23"
+      ]
+    },
+    {
+      "query": "\"Angola\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.ao",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://live.worldbank.org/en/event/2023/end-air-pollution-south-asia",
+        "https://portal-uat.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/details-concerning-data-exposure-tobacco-smoke"
+      ]
+    },
+    {
+      "query": "site:ine.gov.ao numero de hospitais hospitais públicos privados Angola anuário hospitais",
+      "leads": [
+        "https://www.ine.gov.ao/Arquivos/arquivosCarregados/Carregados/Publicacao_638734024815201396.pdf#page=99",
+        "https://www.ine.gov.ao/Arquivos/arquivosCarregados/Carregados/Publicacao_638386090746148428.pdf#page=23",
+        "https://www.ine.gov.ao/Arquivos/arquivosCarregados/Carregados/Publicacao_638494600314523505.pdf#page=99"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ine.gov.ao/",
+      "utc": "2026-12-30T22:46:50.298307+00:00",
+      "http": 200,
+      "sha256": "3369c395058992281655f54a31ade9e9d926bee723d92c356182edeab5862956",
+      "links": [
+        "https://www.ine.gov.ao/Publicacoes/Todas",
+        "https://www.ine.gov.ao/calendario-publicacoes",
+        "https://www.ine.gov.ao/publicacoes/detalhes/NTg1MjQ%3D",
+        "https://www.ine.gov.ao/publicacoes/detalhes/NTg1OTg%3D",
+        "https://www.ine.gov.ao/publicacoes/detalhes/NTg1OTk%3D",
+        "https://www.ine.gov.ao/publicacoes/detalhes/NTg2Mzg%3D",
+        "https://www.ine.gov.ao/publicacoes/detalhes/NTg2Mzk%3D",
+        "https://www.ine.gov.ao/publicacoes/detalhes/NTg2NDA%3D",
+        "https://www.ine.gov.ao/publicacoes/detalhes/NTg2NDE%3D",
+        "https://www.ine.gov.ao/publicacoes/detalhes/NTg2NDI%3D",
+        "https://www.ine.gov.ao/publicacoes/detalhes/ODI3Ng%3D%3D",
+        "https://www.ine.gov.ao/publicacoes/todas"
+      ]
+    },
+    {
+      "url": "https://www.ine.gov.ao/sitemap.xml",
+      "utc": "2026-12-30T22:46:54.245802+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "2021 Table 4.2 hospital columns sum to 230 across 18 provinces. Table 4.3 lists private clinics without comparable hospital coverage.",
+  "review": {
+    "iso3": "AGO",
+    "country": "Angola",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/AGO.json"
+  },
+  "accepted_evidence": {
+    "iso3": "AGO",
+    "country": "Angola",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "https://www.ine.gov.ao/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "https://www.ine.gov.ao/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

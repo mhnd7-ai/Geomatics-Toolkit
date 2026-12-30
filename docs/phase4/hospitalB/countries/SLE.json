@@ -1,0 +1,113 @@
+{
+  "iso3": "SLE",
+  "country": "Sierra Leone",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:sl Sierra Leone ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.mohs.gov.sl/download/43/publication/17229/gosl-nhssp-2021-2025-version-final-expert-edited-19-11-21.pdf#page=48",
+        "https://mohs.gov.sl/download/48/reports/17555/final-nah-2019-2020-study-report.pdf#page=24",
+        "https://mohs.gov.sl/download/50/policy-documents/17822/sl-national-digital-health-strategy-nov-2018.pdf#page=15"
+      ]
+    },
+    {
+      "query": "Sierra Leone \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Sierra Leone annual report filetype:pdf",
+      "leads": [
+        "https://mohs.gov.sl/download/50/policy-documents/17899/qoc-and-patient-safety-policy.pdf#page=10",
+        "https://mohs.gov.sl/download/48/reports/17555/final-nah-2019-2020-study-report.pdf#page=24",
+        "https://mohs.gov.sl/download/50/policy-documents/17819/healthcare-financing-strategy-2021-2025-final-version-for-printing-19-11-21-3.pdf#page=19"
+      ]
+    },
+    {
+      "query": "site:sl Sierra Leone ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://portal.mohs.gov.sl/download/33/publications/1683/gosl-nhssp-2021-2025-version-final-expert-edited-19-11-21.pdf#page=48",
+        "https://mohs.gov.sl/download/50/policy-documents/17899/qoc-and-patient-safety-policy.pdf#page=10",
+        "https://mohs.gov.sl/download/48/reports/17555/final-nah-2019-2020-study-report.pdf#page=24"
+      ]
+    },
+    {
+      "query": "\"Sierra Leone\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.sl",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/099062425074615280/pdf/P179267-5c58e9d6-0843-4b57-92b8-d0dc5a5bc697.pdf#page=163",
+        "https://www.who.int/teams/digital-health-and-innovation/global-repository-on-national-digital-health-strategies",
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-156th-session-of-the-executive-board-3-february-2025"
+      ]
+    },
+    {
+      "query": "site:gov.sl \"hospitals\" health facility census all hospitals total private number hospitals by type 2021 Sierra Leone",
+      "leads": [
+        "https://mohs.gov.sl/download/43/publication/17289/data-bulletin_jan-sep2021.pdf#page=1",
+        "https://portal.mohs.gov.sl/download/41/bulletine/1720/data-bulletin_jan-sep2021.pdf#page=1",
+        "https://www.mohs.gov.sl/download/43/publication/17229/gosl-nhssp-2021-2025-version-final-expert-edited-19-11-21.pdf#page=48"
+      ]
+    },
+    {
+      "query": "site:gov.sl number hospitals total public private 2023 2022 health facilities \"hospitals\" all 54 hospitals  29 25",
+      "leads": [
+        "https://mohs.gov.sl/download/48/reports/17556/final-nha-2019-2020-study-report.pdf#page=24",
+        "https://www.mohs.gov.sl/download/48/reports/17503/national-health-summit-report-2022.pdf#page=19",
+        "https://www.mohs.gov.sl/download/43/publication/17229/gosl-nhssp-2021-2025-version-final-expert-edited-19-11-21.pdf#page=48"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.statistics.sl/",
+      "utc": "2026-12-30T22:48:09.853741+00:00",
+      "http": 202,
+      "sha256": "aa2a85e9c112965d1a5504eeaa8217837f7ae473690e8394338389679e08426e",
+      "links": []
+    }
+  ],
+  "decision_note": "Approximate 54 in health accounts and other survey frames are not interchangeable.",
+  "review": {
+    "iso3": "SLE",
+    "country": "Sierra Leone",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/SLE.json"
+  },
+  "accepted_evidence": {
+    "iso3": "SLE",
+    "country": "Sierra Leone",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.statistics.sl/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.statistics.sl/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

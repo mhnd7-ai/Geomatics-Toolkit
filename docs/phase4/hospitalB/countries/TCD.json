@@ -1,0 +1,102 @@
+{
+  "iso3": "TCD",
+  "country": "Chad",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:org Chad annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://faolex.fao.org/docs/pdf/cha225923.pdf#page=27",
+        "https://countdown2030.org/wp-content/uploads/2022/10/Chad-Countdown-Final-Report.pdf#page=3",
+        "https://www.countdown2030.org/wp-content/uploads/2022/10/Chad-Countdown-Final-Report.pdf#page=3"
+      ]
+    },
+    {
+      "query": "Chad \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Chad annual report filetype:pdf",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/283971616578353891/pdf/Project-Information-Document-Health-System-Performance-Strengthening-Project-P172504.pdf#page=14",
+        "https://documents1.worldbank.org/curated/en/644541628560941255/pdf/Chad-Health-System-Performance-Strengthening-Project.pdf#page=23",
+        "https://repository.neelain.edu.sd/bitstreams/f619c6c2-db4d-422c-83dc-1d096e82c2e2/download#page=84"
+      ]
+    },
+    {
+      "query": "site:org Chad annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://faolex.fao.org/docs/pdf/cha225923.pdf#page=27",
+        "https://www.countdown2030.org/wp-content/uploads/2022/10/Chad-Countdown-Final-Report.pdf#page=3",
+        "https://www.globalfinancingfacility.org/sites/default/files/2023-03/Republique-Tchad-Dossier-Investissement-GFF-SRMNIAN-2023-2027.pdf#page=43"
+      ]
+    },
+    {
+      "query": "\"Chad\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/099820506212215126/pdf/P1709640189d3702408c17026c70078e415.pdf#page=81",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures"
+      ]
+    },
+    {
+      "query": "site:td Chad annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://www.inseed.td/inseed/index.php/component/jdownloads/send/44-annuaire-statistiques-de-sante/129-annuaire-statistiques-sanitaires-tchad-2013#page=18",
+        "https://www.inseed.td/index.php/annuaires-statistiques/annuaire-statistiques-de-sante/send/44-annuaire-statistiques-de-sante/564-annuaire-des-statistiques-sanitaires-2023-tchad#page=53",
+        "https://www.inseed.td/inseed/index.php/component/jdownloads/send/44-annuaire-statistiques-de-sante/565-annuaire-des-statistiques-sanitaires-2022-tchad#page=37"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.inseed-tchad.org/",
+      "utc": "2026-12-30T22:48:14.238479+00:00",
+      "error": "URLError"
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "TCD",
+    "country": "Chad",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/TCD.json"
+  },
+  "accepted_evidence": {
+    "iso3": "TCD",
+    "country": "Chad",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.inseed-tchad.org/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.inseed-tchad.org/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

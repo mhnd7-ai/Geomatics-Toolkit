@@ -1,0 +1,94 @@
+{
+  "iso3": "BFA",
+  "country": "Burkina Faso",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:bf Burkina Faso annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://superset.minsante.bf/superset/dashboard/45/",
+        "https://pnd.finances.bf/lesdocuments/docpnd_507NMA_224.pdf#page=29",
+        "https://www.cns.bf/media/statistiques/ms/DGESS-MS/Annuaires%20statistiques/Annuaire%20statistique%202025.pdf#page=15"
+      ]
+    },
+    {
+      "query": "Burkina Faso \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Burkina Faso annual report filetype:pdf",
+      "leads": [
+        "https://share-net-burkinafaso.org/wp-content/uploads/2023/03/220411-Burkina-Faso-Proposal-for-sharing-projet-HE.pdf#page=15",
+        "https://umoatitres.org/wp-content/uploads/2026/05/Information-Note-of-Burkina-Faso_2021.pdf#page=20",
+        "https://eudl.eu/pdf/10.4108/eai.11-11-2021.2317992#page=5"
+      ]
+    },
+    {
+      "query": "site:bf Burkina Faso annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.pudtr.bf/wp-content/uploads/2024/08/PLIGD_Projet-de-protection-du-capital-humain-au-BF.pdf#page=39",
+        "https://superset.minsante.bf/superset/dashboard/45/",
+        "https://www.cns.bf/media/statistiques/ms/DGESS-MS/Annuaires%20statistiques/Annuaire%20statistique%202023.pdf#page=192"
+      ]
+    },
+    {
+      "query": "\"Burkina Faso\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.bf",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/099820506212215126/pdf/P1709640189d3702408c17026c70078e415.pdf#page=81",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.insd.bf/n/",
+      "utc": "2026-12-30T22:46:57.357911+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "BFA",
+    "country": "Burkina Faso",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/BFA.json"
+  },
+  "accepted_evidence": {
+    "iso3": "BFA",
+    "country": "Burkina Faso",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.insd.bf/n/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.insd.bf/n/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

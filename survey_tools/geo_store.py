@@ -56,6 +56,9 @@ def managed():
 def safe_url(url):
     from .hospital_sources import URLS as hospital_urls
     from .hospital_evidence import DIGEST, ZURL
+    from .hospital_national import URLS as national_urls
+    if url in national_urls.values():
+        return urlsplit(url).hostname
     if url in hospital_urls or url in DIGEST or url == ZURL:
         return urlsplit(url).hostname
     if url.startswith(("https://www.ugc.gov.bd/","https://www.moh.gov.rw/","https://www.pcbs.gov.ps/")):

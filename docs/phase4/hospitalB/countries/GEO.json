@@ -1,0 +1,71 @@
+{
+  "iso3": "GEO",
+  "country": "Georgia",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ge Georgia ministry health annual statistics number hospitals public private total 2025",
+      "leads": [
+        "https://www.geostat.ge/media/85221/%E1%83%A1%E1%83%90%E1%83%A5%E1%83%90%E1%83%A0%E1%83%97%E1%83%95%E1%83%94%E1%83%9A%E1%83%9D%E1%83%A1-%E1%83%A1%E1%83%A2%E1%83%90%E1%83%A2%E1%83%98%E1%83%A1%E1%83%A2%E1%83%98%E1%83%99%E1%83%A3%E1%83%A0%E1%83%98-%E1%83%AC%E1%83%94%E1%83%9A%E1%83%98%E1%83%AC%E1%83%93%E1%83%94%E1%83%A3%E1%83%9A%E1%83%98-2026.pdf#page=84",
+        "https://www.geostat.ge/en/modules/categories/54/healthcare",
+        "https://georgiatoday.ge/georgias-hospital-numbers-fall-as-medical-beds-increase-in-2025/"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.geostat.ge/index.php?lang=eng",
+      "utc": "2026-12-30T22:47:21.023733+00:00",
+      "http": 302
+    }
+  ],
+  "decision_note": "Indicators of health care p.2",
+  "review": {
+    "iso3": "GEO",
+    "country": "Georgia",
+    "previous": 239,
+    "current": 239,
+    "year": 2024,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Geostat",
+    "url": "https://www.geostat.ge/media/72306/INDICATORS-OF-HEALTH-CARE---%282024%29.pdf",
+    "evidence": "countries/GEO.json"
+  },
+  "accepted_evidence": {
+    "iso3": "GEO",
+    "country": "Georgia",
+    "hospitals": 239,
+    "year": 2024,
+    "publisher": "Geostat",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://www.geostat.ge/media/72306/INDICATORS-OF-HEALTH-CARE---%282024%29.pdf",
+    "evidence": "source validated",
+    "definition": "Indicators of health care p.2",
+    "office": "http://www.geostat.ge/index.php?lang=eng",
+    "retrieved": "2026-12-30T22:54:18.806880+00:00",
+    "sha256": "555785c1796c4872baf923b9eb4b54bc708e551e2b9306f0d4edf24e61be220c",
+    "missing_reason": "",
+    "alternative": "http://www.geostat.ge/index.php?lang=eng",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

@@ -115,6 +115,8 @@ def collect(cache, check, reports=False, *, history=None, include=lambda source:
     additional_hospitals(include, load, put, audit)
     from .hospital_evidence import integrate as historical_hospitals
     historical_hospitals(include, load, put, audit, check)
+    from .hospital_national import integrate as national_hospitals
+    national_hospitals(include, put, audit, check)
     from .coverage_series import supplemental
     supplemental(load, put, audit, check)
     from .hospital_updates import modernize

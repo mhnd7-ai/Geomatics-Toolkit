@@ -1,0 +1,101 @@
+{
+  "iso3": "CAF",
+  "country": "Central African Republic",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:com Central African Republic annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://allianceformalariaprevention.com/wp-content/uploads/2022/03/CAR-CD_Campaign-COVID19_26112021_FR.pdf#page=3",
+        "https://rca-actualites.blogspot.com/2025/04/bilan-du-president-faustin-archange.html",
+        "https://allianceformalariaprevention.com/wp-content/uploads/2022/03/CAR_CD-Campaign_COVID19_26112021_EN.pdf#page=3"
+      ]
+    },
+    {
+      "query": "Central African Republic \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Central African Republic annual report filetype:pdf",
+      "leads": [
+        "https://digitallibrary.un.org/nanna/record/3842829/files/E_C-12_CAF_1-EN.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=11",
+        "https://extranet.who.int/countryplanningcycles/sites/default/files/planning_cycle_repository/central_african_republic/cmyp_car_2011-2015_en.pdf#page=20",
+        "https://documents1.worldbank.org/curated/en/384941468016789732/pdf/635170ESW0GRAY0C0disclosed020280130.pdf#page=107"
+      ]
+    },
+    {
+      "query": "site:com Central African Republic annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://allianceformalariaprevention.com/wp-content/uploads/2022/03/CAR-CD_Campaign-COVID19_26112021_FR.pdf#page=3",
+        "https://allianceformalariaprevention.com/wp-content/uploads/2022/03/CAR_CD-Campaign_COVID19_26112021_EN.pdf#page=3",
+        "https://www.centrafriquepratique.com/sante"
+      ]
+    },
+    {
+      "query": "\"Central African Republic\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.com",
+      "leads": [
+        "https://www.who.int/about/accountability/results/who-results-report-2020-2021/outcome/2021/countries-prepared-for-health-emergencies"
+      ]
+    },
+    {
+      "query": "site:cf Central African Republic annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://www.sante.gouv.cf/sites/default/files/2022-04/cartedistrictssanitaires2018.pdf#page=2",
+        "https://sante.gouv.cf/sites/default/files/2024-07/Politique%20Nationale%20Sant%C3%A9_2019-2030.pdf#page=35",
+        "https://www.sante.gouv.cf/sites/default/files/2022-04/P177618DraftESMFCARCovid19AFRevu24Nov2021CmtfromRSAlast.pdf#page=74"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.stat-centrafrique.com/",
+      "utc": "2026-12-30T22:47:04.214886+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "CAF",
+    "country": "Central African Republic",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/CAF.json"
+  },
+  "accepted_evidence": {
+    "iso3": "CAF",
+    "country": "Central African Republic",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.stat-centrafrique.com/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.stat-centrafrique.com/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

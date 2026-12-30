@@ -1,0 +1,119 @@
+{
+  "iso3": "NGA",
+  "country": "Nigeria",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gov.ng Nigeria ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://fmohconnect.gov.ng/wp-content/uploads/2025/05/The-State-of-Health-of-the-Nation-Report-2024.pdf#page=142",
+        "https://nhtdao.gov.ng/wp-content/uploads/2026/12/JAR-2026-Report.pdf#page=87",
+        "https://nationalqoc.fmohconnect.gov.ng/qoc-nigeria/"
+      ]
+    },
+    {
+      "query": "site:gov.ng hospitals public and private total hospitals Nigeria NHFR total hospitals 2023",
+      "leads": [
+        "https://nhtdao.gov.ng/wp-content/uploads/2026/12/JAR-2026-Report.pdf#page=87",
+        "https://nationalqoc.fmohconnect.gov.ng/qoc-nigeria/",
+        "https://fmohconnect.gov.ng/wp-content/uploads/2025/05/The-State-of-Health-of-the-Nation-Report-2024.pdf#page=142"
+      ]
+    },
+    {
+      "query": "site:gov.ng Nigeria ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://fmohconnect.gov.ng/wp-content/uploads/2025/05/The-State-of-Health-of-the-Nation-Report-2024.pdf#page=142",
+        "https://nhtdao.gov.ng/wp-content/uploads/2026/12/JAR-2026-Report.pdf#page=87",
+        "https://naca.gov.ng/wp-content/uploads/2019/10/National-Health-Policy-Final-copy.pdf#page=38"
+      ]
+    },
+    {
+      "query": "\"Nigeria\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.ng",
+      "leads": [
+        "https://von.gov.ng/lagos-begins-refurbishment-of-general-hospitals/",
+        "https://kwarastate.gov.ng/press_releases/the-2021-budget-speech-delivered-to-the-kwara-state-house-of-assembly-by-his-excellency-abdulrahman-abdulrazaq-the-governor-of-kwara-state-on-tuesday-15th-december-2020/amp/",
+        "https://kwarastate.gov.ng/press_releases/the-2021-budget-speech-delivered-to-the-kwara-state-house-of-assembly-by-his-excellency-abdulrahman-abdulrazaq-the-governor-of-kwara-state-on-tuesday-15th-december-2020/"
+      ]
+    },
+    {
+      "query": "site:health.gov.ng \"hospitals\" private hospitals total general hospitals Nigeria hospitals registry 2023 facilities",
+      "leads": [
+        "https://health.gov.ng/hospitals/",
+        "https://health.gov.ng/fg-launches-compendium-of-clinical-services-of-federal-tertiary-hospitals-to-curb-medical-tourism/",
+        "https://health.gov.ng/hospital-services/"
+      ]
+    },
+    {
+      "query": "site:gov.ng insurance accreditation register hospital licensing private hospitals government hospital list",
+      "leads": [
+        "https://hefamaa.lagosstate.gov.ng/faq/",
+        "https://anambrastate.gov.ng/accreditation-sticker-will-enable-residents-to-identify-government-approved-health-facilities-obidike/",
+        "https://hefamaa.lagosstate.gov.ng/"
+      ]
+    },
+    {
+      "query": "site:gov.ng hospital master facility list health facility registry national open data hospital ownership",
+      "leads": [
+        "https://www.hfr.fmohconnect.gov.ng/",
+        "https://hfr.fmohconnect.gov.ng/about",
+        "https://hfr.fmohconnect.gov.ng/developers"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.nigerianstat.gov.ng",
+      "utc": "2026-12-30T22:47:52.762352+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "Facility registry and general hospital lists need verified type coverage and duplicate-site resolution.",
+  "review": {
+    "iso3": "NGA",
+    "country": "Nigeria",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/NGA.json"
+  },
+  "accepted_evidence": {
+    "iso3": "NGA",
+    "country": "Nigeria",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.nigerianstat.gov.ng",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.nigerianstat.gov.ng",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

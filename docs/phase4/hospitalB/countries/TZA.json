@@ -1,0 +1,130 @@
+{
+  "iso3": "TZA",
+  "country": "Tanzania, United Republic of",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:go.tz Tanzania, United Republic of idadi ya hospitali za serikali na binafsi wizara ya afya",
+      "leads": [
+        "https://www.moh.go.tz/news-single/bodi-ya-ushauri-wa-hospitali-binafsi-yaidhinisha-vituo-47-na-mashirika-18-ya-afya",
+        "https://moh.go.tz/en/news-single/vituo-binafsi-vinavyoomba-usajili-vyatakiwa-kukidhi-vigezo-vya-utoaji-huduma-bora-za-afya",
+        "https://www.moh.go.tz/index.php/news-single/serikali-sekta-binafsi-kuendelea-kushirikiana-kutumia-teknolojia-za-kisasa-kutoa-huduma-bora"
+      ]
+    },
+    {
+      "query": "site:go.tz total number hospitals Tanzania hospitals 2023 private public district hospitals facilities registry",
+      "leads": [
+        "https://www.mof.go.tz/uploads/documents/en-1757496956-ECONOMIC%20SURVEY%20BOOK%2C%202024%20SEPT_SENT%20FINAL.pdf#page=255",
+        "https://nbs.go.tz/uploads/statistics/documents/en-1721204106-2023%20Tanzania%20in%20Figure%20English.pdf#page=42",
+        "https://www.nbs.go.tz/uploads/statistics/documents/en-1751295876-2024_Tanzania_in_Figure_Engl.pdf#page=40"
+      ]
+    },
+    {
+      "query": "site:go.tz Tanzania, United Republic of idadi ya hospitali za serikali na binafsi wizara ya afya before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.moh.go.tz/storage/app/uploads/public/631/1ea/48d/6311ea48dc712975353063.pdf#page=42",
+        "https://www.tfnc.go.tz/uploads/publications/sw1639142418-Jarida%20la%20Wizara%20ya%20Afya%20na%20Taasisi%20zake.pdf#page=13",
+        "https://www.michezo.go.tz/uploads/publications/en1646124620-SPEECH%20BOOKLET.pdf#page=28"
+      ]
+    },
+    {
+      "query": "\"Tanzania, United Republic of\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.tz",
+      "leads": []
+    },
+    {
+      "query": "site:go.tz \"hospitals\" total number of hospitals Tanzania Zanzibar mainland 2022 statistics 2023 number of hospitals sites",
+      "leads": [
+        "https://nbs.go.tz/uploads/statistics/documents/en-1705577077-Statistical_Abstract_2022.pdf#page=168",
+        "https://www.moh.go.tz/storage/app/uploads/public/674/eb7/f01/674eb7f015e79221362891.pdf#page=24",
+        "https://www.moh.go.tz/storage/app/uploads/public/674/eb7/b97/674eb7b978fb5670908624.pdf#page=27"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.nbs.go.tz/",
+      "utc": "2026-12-30T22:48:18.769555+00:00",
+      "http": 200,
+      "sha256": "2fccaadf930306e489bcdde521b2c40b3c6fbdd7e09f134d3f8473fa05829e39",
+      "links": [
+        "https://www.nbs.go.tz/statistics/topic/health-statistics",
+        "https://www.nbs.go.tz/offices",
+        "https://www.nbs.go.tz/pages/fundamental-principles-of-official-statistics",
+        "https://www.nbs.go.tz/publications/client-charter",
+        "https://www.nbs.go.tz/publications/data-quality-assessment",
+        "https://www.nbs.go.tz/publications/data-quality-assurance",
+        "https://www.nbs.go.tz/publications/nbs-strategic-plan-2021-22-2025-26",
+        "https://www.nbs.go.tz/publications/policies-and-legislations",
+        "https://www.nbs.go.tz/publications/sdg",
+        "https://www.nbs.go.tz/publications/statistical-guidelines",
+        "https://www.nbs.go.tz/publications/statistics-legislation",
+        "https://www.nbs.go.tz/publications/tanzania-communication-advocacy-and-dissemination-strategy-for-statistics"
+      ]
+    },
+    {
+      "url": "https://www.nbs.go.tz/sitemap.xml",
+      "utc": "2026-12-30T22:48:23.218674+00:00",
+      "http": 200,
+      "sha256": "b429e487b9d7f6d27b4c8ed2b91af407b9a14ab6eb362e8e8e1e82502920f86b",
+      "links": [
+        "https://www.nbs.go.tz/pages/fundamental-principles-of-official-statistics",
+        "https://www.nbs.go.tz/publications/acts-and-regulations",
+        "https://www.nbs.go.tz/publications/client-charter",
+        "https://www.nbs.go.tz/publications/data-quality-assessment",
+        "https://www.nbs.go.tz/publications/data-quality-assurance",
+        "https://www.nbs.go.tz/publications/nbs-strategic-plan-2021-22-2025-26",
+        "https://www.nbs.go.tz/publications/policies-and-legislations",
+        "https://www.nbs.go.tz/publications/statistical-guidelines"
+      ]
+    }
+  ],
+  "decision_note": "OFFICIAL_NATIONAL | 2022 PHC Table 6 hospital column across 31 regions, mainland 662 plus Zanzibar 14. Community census, excludes dispensaries and health centres. | SHA-256 of transcribed rows, not publisher file",
+  "review": {
+    "iso3": "TZA",
+    "country": "Tanzania, United Republic of",
+    "previous": "",
+    "current": 676,
+    "year": 2022,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Tanzania NBS PHC",
+    "url": "https://www.nbs.go.tz/uploads/statistics/documents/sw-1720088450-2022%20PHC%20Initial%20Results%20-%20English.pdf",
+    "evidence": "countries/TZA.json"
+  },
+  "accepted_evidence": {
+    "iso3": "TZA",
+    "country": "Tanzania, United Republic of",
+    "hospitals": 676,
+    "year": 2022,
+    "publisher": "Tanzania NBS PHC",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://www.nbs.go.tz/uploads/statistics/documents/sw-1720088450-2022%20PHC%20Initial%20Results%20-%20English.pdf",
+    "evidence": "source validated | bundled_snapshot",
+    "definition": "OFFICIAL_NATIONAL | 2022 PHC Table 6 hospital column across 31 regions, mainland 662 plus Zanzibar 14. Community census, excludes dispensaries and health centres. | SHA-256 of transcribed rows, not publisher file",
+    "office": "http://www.nbs.go.tz/",
+    "retrieved": "2026-12-30",
+    "sha256": "ec21021da95d7a660a8b6ae8d0411242209896b0ec0482a93fcd1f9a85196cda",
+    "missing_reason": "",
+    "alternative": "http://www.nbs.go.tz/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": "770a460d295b8377cc7f21c3e3ce906df5303554749ceb2c448da24bcce355d2"
+}

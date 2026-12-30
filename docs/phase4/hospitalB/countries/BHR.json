@@ -1,0 +1,71 @@
+{
+  "iso3": "BHR",
+  "country": "Bahrain",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:bh Bahrain عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي 2026",
+      "leads": [
+        "https://www.moh.gov.bh/Content/Upload/File/638728900891148417-Annual-Health-Statistic-2021-2022--Report_ar.pdf#page=5",
+        "https://www.moh.gov.bh/Ministry/Statistics",
+        "https://data.gov.bh/explore/?refine.theme=Health"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.cio.gov.bh/",
+      "utc": "2026-12-30T22:46:58.836806+00:00",
+      "error": "URLError"
+    }
+  ],
+  "decision_note": "Derived total: government + private hospitals only",
+  "review": {
+    "iso3": "BHR",
+    "country": "Bahrain",
+    "previous": 34,
+    "current": 34,
+    "year": 2025,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Bahrain NHRA",
+    "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/31-nhra-number-of-hospitals-by-sectors-health-units/records?limit=100",
+    "evidence": "countries/BHR.json"
+  },
+  "accepted_evidence": {
+    "iso3": "BHR",
+    "country": "Bahrain",
+    "hospitals": 34,
+    "year": 2025,
+    "publisher": "Bahrain NHRA",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/31-nhra-number-of-hospitals-by-sectors-health-units/records?limit=100",
+    "evidence": "source validated",
+    "definition": "Derived total: government + private hospitals only",
+    "office": "http://www.cio.gov.bh/",
+    "retrieved": "2026-12-30T22:54:36.622012+00:00",
+    "sha256": "dee1edce2f70e3764273e9e0f8da59612f263185a4fa0332b83ff96f1acc9ca7",
+    "missing_reason": "",
+    "alternative": "http://www.cio.gov.bh/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

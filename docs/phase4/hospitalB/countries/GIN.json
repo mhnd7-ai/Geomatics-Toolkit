@@ -1,0 +1,125 @@
+{
+  "iso3": "GIN",
+  "country": "Guinea",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:org Guinea annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://guineenews.org/2025/05/16/lutte-contre-les-cliniques-clandestines-vers-la-normalisation-des-structures-sanitaires-privees-en-guinee/",
+        "https://www.stat-guinee.org/index.php/autres-publications-ssn/113-ministere-de-la-sante",
+        "https://www.stat-guinee.org/index.php/autres-publications-ssn/113-ministere-de-la-sante/249-ministere-de-la-sante"
+      ]
+    },
+    {
+      "query": "Guinea \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Guinea annual report filetype:pdf",
+      "leads": [
+        "https://gfdatastore.blob.core.windows.net/files/Applications/Proposals/GIN/Round%2009/Tuberculosis/en/GIN-R09-TB_Proposal_0_en.pdf#page=36",
+        "https://portail.sante.gov.gn/wp-content/uploads/2023/03/Kouyate_2022.pdf#page=3",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13052698/"
+      ]
+    },
+    {
+      "query": "site:org Guinea annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.stat-guinee.org/index.php/autres-publications-ssn/113-ministere-de-la-sante",
+        "https://www.stat-guinee.org/index.php/autres-publications-ssn/113-ministere-de-la-sante/249-ministere-de-la-sante",
+        "https://www.stat-guinee.org/images/Documents/Publications/INS/annuelles/annuaire/Annuaire_Statistique_2020.pdf#page=133"
+      ]
+    },
+    {
+      "query": "\"Guinea\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": [
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-acanu-media-briefing---11-december-2025",
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-158th-session-of-the-executive-board-2-february-2026",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures"
+      ]
+    },
+    {
+      "query": "site:gn Guinea annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://portail.sante.gov.gn/wp-content/uploads/2023/02/PSNSRMNIA-2020-2024-finale-v.23.-12.-2019.pdf#page=22",
+        "https://portail.sante.gov.gn/wp-content/uploads/2023/07/Plan-Strategique-National-Urgences-Schema-Directeur-VF130123.pdf#page=15",
+        "https://pasa2.sante.gov.gn/wp-content/uploads/2023/10/Guide-Harmonise-de-Mise-en-Oeuvre-en-Sante-Communautaire.pdf#page=10"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.stat-guinee.org/",
+      "utc": "2026-12-30T22:47:21.451550+00:00",
+      "http": 200,
+      "sha256": "60aeb44cf5d1a328bdc9e3494bc8310732d5a65ee3fdfaadcf6edda1423de454",
+      "links": [
+        "https://www.stat-guinee.org/images/Documents/Publications/INS/rapports_enquetes/Rapport_final_EDS_Guinee 2024_2025_Web_20Oct2026.pdf",
+        "https://www.stat-guinee.org/",
+        "https://www.stat-guinee.org/images/Documents/Publications/INS/annuelles/CE/NOTE/NOTE_2026/NOTE_NOV_2026.pdf",
+        "https://www.stat-guinee.org/images/Documents/Publications/INS/annuelles/CN/CNT/Comptes_nationaux_trimestriels_T2_2026_Vf.pdf",
+        "https://www.stat-guinee.org/images/Documents/Publications/INS/annuelles/CN/CNT/Note_dinformation_Alignement_CNT_GN_Sept_2026.pdf",
+        "https://www.stat-guinee.org/images/Documents/Publications/INS/annuelles/annuaire/Annuaire_Statistique_2024_INS_VF1.pdf",
+        "https://www.stat-guinee.org/images/Documents/Publications/INS/autres/Avis/Avis_a_manifestation.pdf",
+        "https://www.stat-guinee.org/images/Documents/Publications/INS/autres/Loi_Statistique_et_Textes_Edition_juillet_2017FUSION.pdf",
+        "https://www.stat-guinee.org/images/Documents/Publications/INS/infra_annuelles/BTSMT/Bulletin_T2-2026_V1.pdf",
+        "https://www.stat-guinee.org/images/Documents/Publications/INS/infra_annuelles/IHPC/INHPC_2026/Note_INHPC_Nov_2026_Guinee.pdf",
+        "https://www.stat-guinee.org/images/Documents/Publications/INS/infra_annuelles/IHPI/IPI_2026/IPI_Info_Guinee_T3_2026.pdf",
+        "https://www.stat-guinee.org/images/Documents/Publications/INS/rapports_enquetes/RGPH-4/Resultats_preliminaires_rgph_4.pdf"
+      ]
+    },
+    {
+      "url": "https://www.stat-guinee.org/sitemap.xml",
+      "utc": "2026-12-30T22:47:23.626835+00:00",
+      "http": 200,
+      "sha256": "270d833787b1b0ba813636dbbc3ac12cde6ed8f4053034e4f1d579529aa4723a",
+      "links": []
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "GIN",
+    "country": "Guinea",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/GIN.json"
+  },
+  "accepted_evidence": {
+    "iso3": "GIN",
+    "country": "Guinea",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.stat-guinee.org/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.stat-guinee.org/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

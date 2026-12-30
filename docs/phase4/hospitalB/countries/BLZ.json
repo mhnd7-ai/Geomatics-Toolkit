@@ -1,0 +1,102 @@
+{
+  "iso3": "BLZ",
+  "country": "Belize",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:bz Belize ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://sib.org.bz/wp-content/uploads/2025_Abstract_of_Statistics.pdf#page=38",
+        "https://sib.org.bz/wp-content/uploads/2018_Abstract_of_Statistics.pdf#page=35",
+        "https://sib.org.bz/wp-content/uploads/2024_Abstract_of_Statistics.pdf#page=40"
+      ]
+    },
+    {
+      "query": "Belize \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Belize annual report filetype:pdf",
+      "leads": [
+        "https://sib.org.bz/wp-content/uploads/2025_Abstract_of_Statistics.pdf#page=38",
+        "https://sib.org.bz/wp-content/uploads/2018_Abstract_of_Statistics.pdf#page=35",
+        "https://ambergriscaye.com/art8/AbstractofStatistics2020.pdf#page=35"
+      ]
+    },
+    {
+      "query": "site:bz Belize ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://sib.org.bz/wp-content/uploads/2018_Abstract_of_Statistics.pdf#page=35",
+        "https://sib.org.bz/wp-content/uploads/2025_Abstract_of_Statistics.pdf#page=38",
+        "https://www.pressoffice.gov.bz/wp-content/uploads/2025/12/Min.-of-Health-Wellness-ATR-2024-2025.pdf#page=8"
+      ]
+    },
+    {
+      "query": "\"Belize\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.bz",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/099102026104036480/pdf/P502622-d90b4dff-78f6-42e4-af9c-ffec04cb06a8.pdf#page=30",
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-156th-session-of-the-executive-board-3-february-2025"
+      ]
+    },
+    {
+      "query": "site:gov.bz \"private hospitals\" total hospitals number public hospitals Belize statistical report 2022 private hospitals public hospitals",
+      "leads": [
+        "https://www.pressoffice.gov.bz/wp-content/uploads/2025/01/2rr1gdn3kv_FV_EMSF_Resilient_Bold_Belize_.pdf#page=39",
+        "https://mof.gov.bz/wp-content/uploads/2023/09/belize-offering-memorandum-final.pdf#page=41",
+        "https://climatechange.gov.bz/wp-content/uploads/2023/11/Belize-First-National-Communication.pdf#page=22"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://sib.org.bz/",
+      "utc": "2026-12-30T22:46:59.657293+00:00",
+      "error": "URLError"
+    }
+  ],
+  "decision_note": "Seven public and eight private hospitals cited in a memorandum. Reference date not verified.",
+  "review": {
+    "iso3": "BLZ",
+    "country": "Belize",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/BLZ.json"
+  },
+  "accepted_evidence": {
+    "iso3": "BLZ",
+    "country": "Belize",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://sib.org.bz/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://sib.org.bz/",
+    "directory_count": 10,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

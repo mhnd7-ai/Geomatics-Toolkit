@@ -1,0 +1,71 @@
+{
+  "iso3": "VNM",
+  "country": "Viet Nam",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:vn Viet Nam tổng số bệnh viện công tư thống kê 2025",
+      "leads": [
+        "https://static1.vietstock.vn/edocs/Files/2026/01/12/bao-cao-chien-luoc-can-bang-rui-ro-loi-nhuan_20260112132301.pdf#page=207",
+        "https://cloudwebhn.tek4tv.vn/moi-co-hon-600-benh-vien-trien-khai-benh-an-dien-tu-360848.htm",
+        "https://t5g.org.vn/ban-tin-2?download=#page=24"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.gso.gov.vn",
+      "utc": "2026-12-30T22:48:24.813326+00:00",
+      "error": "URLError"
+    }
+  ],
+  "decision_note": "October 2024 nationwide, including 384 non-public hospitals",
+  "review": {
+    "iso3": "VNM",
+    "country": "Viet Nam",
+    "previous": 1645,
+    "current": 1645,
+    "year": 2024,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Lai Chau government",
+    "url": "https://laichau.gov.vn/tin-tuc-su-kien/chuyen-de/tin-trong-nuoc/bo-y-te-trien-khai-cong-tac-y-te-nam-2025.html",
+    "evidence": "countries/VNM.json"
+  },
+  "accepted_evidence": {
+    "iso3": "VNM",
+    "country": "Viet Nam",
+    "hospitals": 1645,
+    "year": 2024,
+    "publisher": "Lai Chau government",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://laichau.gov.vn/tin-tuc-su-kien/chuyen-de/tin-trong-nuoc/bo-y-te-trien-khai-cong-tac-y-te-nam-2025.html",
+    "evidence": "source validated",
+    "definition": "October 2024 nationwide, including 384 non-public hospitals",
+    "office": "http://www.gso.gov.vn",
+    "retrieved": "2026-12-30T22:54:05.395853+00:00",
+    "sha256": "1f4bae530267f085c374d3ce76a50fea08f308d34ad4688a2ffd59ac2477cecc",
+    "missing_reason": "",
+    "alternative": "http://www.gso.gov.vn",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

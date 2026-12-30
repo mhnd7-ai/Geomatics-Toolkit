@@ -1,0 +1,115 @@
+{
+  "iso3": "MDG",
+  "country": "Madagascar",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:mg Madagascar annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://www.instat.mg/documents/upload/main/MSANP_AnnuaireStatistiques_2024.pdf#page=27",
+        "https://instat.mg/index.php/p/msanp-annuaire-des-statistiques-du-secteur-sante-de-madagascar-2024",
+        "https://www.ifirpanalamanga.mg/wp-content/uploads/2026/01/PNS_170325_Signee-3-2.pdf#page=10"
+      ]
+    },
+    {
+      "query": "Madagascar \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Madagascar annual report filetype:pdf",
+      "leads": [
+        "https://www.seforall.org/system/files/2024-05/PHC-Madagascar-Roadmap-EN-Exec_compressed.pdf#page=5",
+        "https://www.seforall.org/system/files/2024-05/PHC-Madagascar-Roadmap-EN-FullReport_compressed.pdf#page=14",
+        "https://shopsplusproject.org/sites/default/files/resources/Madagascar_Private_Sector_Assessment_Report.pdf#page=34"
+      ]
+    },
+    {
+      "query": "site:mg Madagascar annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://instat.mg/index.php/p/msanp-annuaire-des-statistiques-du-secteur-sante-de-madagascar-2024",
+        "https://www.instat.mg/documents/upload/main/MSANP_AnnuaireStatistiques_2024.pdf#page=27",
+        "https://www.msanp.gov.mg/upload/documents/Annuaire_Stat_2021.pdf#page=32"
+      ]
+    },
+    {
+      "query": "\"Madagascar\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.mg",
+      "leads": [
+        "https://open.who.int/2018-19/our-work/category/03/programme/03.001",
+        "https://iris.who.int/bitstream/handle/10665/341666/9789240027336-eng.pdf?sequence=1#page=64",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.instat.mg/",
+      "utc": "2026-12-30T22:47:44.796812+00:00",
+      "http": 200,
+      "sha256": "4e282c6d7b220c52990a71024f877f4c857e064f3e789fe3ae51cf33da697368",
+      "links": [
+        "https://www.instat.mg/statistiques/sante",
+        "https://www.instat.mg/thematique/sante",
+        "https://www.instat.mg/autres/rgph-3",
+        "https://www.instat.mg/demande/create",
+        "https://www.instat.mg/services-ressources/carte-statistique",
+        "https://www.instat.mg/services-ressources/producteurs-et-utilisateurs-de-donnees-informations-statistiques",
+        "https://www.instat.mg/statistiques/agriculture-elevage-agriculture-peche",
+        "https://www.instat.mg/statistiques/annuaires-statistiques",
+        "https://www.instat.mg/statistiques/bases-de-donnees/comptes-nationaux",
+        "https://www.instat.mg/statistiques/bases-de-donnees/nipc",
+        "https://www.instat.mg/statistiques/commerce-et-consommation",
+        "https://www.instat.mg/statistiques/eau-assainissement-et-hygiene"
+      ]
+    },
+    {
+      "url": "https://www.instat.mg/sitemap.xml",
+      "utc": "2026-12-30T22:47:47.781471+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "2024 text states 276 district hospitals but lists 101 public and 159 private. No defensible complete national sum.",
+  "review": {
+    "iso3": "MDG",
+    "country": "Madagascar",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "CONFLICT",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/MDG.json"
+  },
+  "accepted_evidence": {
+    "iso3": "MDG",
+    "country": "Madagascar",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.instat.mg/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.instat.mg/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

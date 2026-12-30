@@ -1,0 +1,618 @@
+[
+  {
+    "iso3": "BDI",
+    "year": 2020,
+    "table403": 149,
+    "table404_sum": 149,
+    "difference": 0,
+    "decision": "aggregate only",
+    "regions": [
+      {
+        "code": "Bubanza",
+        "iso3": "BDI",
+        "year": 2020,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 5
+      },
+      {
+        "code": "Bujumbura",
+        "iso3": "BDI",
+        "year": 2020,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 8
+      },
+      {
+        "code": "Bururi",
+        "iso3": "BDI",
+        "year": 2020,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 6
+      },
+      {
+        "code": "Cankuzo",
+        "iso3": "BDI",
+        "year": 2020,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 2
+      },
+      {
+        "code": "Cibitoke",
+        "iso3": "BDI",
+        "year": 2020,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 8
+      },
+      {
+        "code": "Gitega",
+        "iso3": "BDI",
+        "year": 2020,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 15
+      },
+      {
+        "code": "Karusi",
+        "iso3": "BDI",
+        "year": 2020,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 3
+      },
+      {
+        "code": "Kayanza",
+        "iso3": "BDI",
+        "year": 2020,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 4
+      },
+      {
+        "code": "Kirundo",
+        "iso3": "BDI",
+        "year": 2020,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 3
+      },
+      {
+        "code": "Makamba",
+        "iso3": "BDI",
+        "year": 2020,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 9
+      },
+      {
+        "code": "Muramvya",
+        "iso3": "BDI",
+        "year": 2020,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 4
+      },
+      {
+        "code": "Mwaro",
+        "iso3": "BDI",
+        "year": 2020,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 6
+      },
+      {
+        "code": "Muyinga",
+        "iso3": "BDI",
+        "year": 2020,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 7
+      },
+      {
+        "code": "Bujumbura-Mairie",
+        "iso3": "BDI",
+        "year": 2020,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 39
+      },
+      {
+        "code": "Ngozi",
+        "iso3": "BDI",
+        "year": 2020,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 10
+      },
+      {
+        "code": "Rumonge",
+        "iso3": "BDI",
+        "year": 2020,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 7
+      },
+      {
+        "code": "Rutana",
+        "iso3": "BDI",
+        "year": 2020,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 5
+      },
+      {
+        "code": "Ruyigi",
+        "iso3": "BDI",
+        "year": 2020,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 8
+      }
+    ]
+  },
+  {
+    "iso3": "BDI",
+    "year": 2021,
+    "table403": 176,
+    "table404_sum": 175,
+    "difference": 1,
+    "decision": "CONFLICT",
+    "regions": [
+      {
+        "code": "Bubanza",
+        "iso3": "BDI",
+        "year": 2021,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 5
+      },
+      {
+        "code": "Bujumbura",
+        "iso3": "BDI",
+        "year": 2021,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 10
+      },
+      {
+        "code": "Bururi",
+        "iso3": "BDI",
+        "year": 2021,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 6
+      },
+      {
+        "code": "Cankuzo",
+        "iso3": "BDI",
+        "year": 2021,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 2
+      },
+      {
+        "code": "Cibitoke",
+        "iso3": "BDI",
+        "year": 2021,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 10
+      },
+      {
+        "code": "Gitega",
+        "iso3": "BDI",
+        "year": 2021,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 22
+      },
+      {
+        "code": "Karusi",
+        "iso3": "BDI",
+        "year": 2021,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 3
+      },
+      {
+        "code": "Kayanza",
+        "iso3": "BDI",
+        "year": 2021,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 4
+      },
+      {
+        "code": "Kirundo",
+        "iso3": "BDI",
+        "year": 2021,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 3
+      },
+      {
+        "code": "Makamba",
+        "iso3": "BDI",
+        "year": 2021,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 9
+      },
+      {
+        "code": "Muramvya",
+        "iso3": "BDI",
+        "year": 2021,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 4
+      },
+      {
+        "code": "Mwaro",
+        "iso3": "BDI",
+        "year": 2021,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 6
+      },
+      {
+        "code": "Muyinga",
+        "iso3": "BDI",
+        "year": 2021,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 7
+      },
+      {
+        "code": "Bujumbura-Mairie",
+        "iso3": "BDI",
+        "year": 2021,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 49
+      },
+      {
+        "code": "Ngozi",
+        "iso3": "BDI",
+        "year": 2021,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 12
+      },
+      {
+        "code": "Rumonge",
+        "iso3": "BDI",
+        "year": 2021,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 10
+      },
+      {
+        "code": "Rutana",
+        "iso3": "BDI",
+        "year": 2021,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 5
+      },
+      {
+        "code": "Ruyigi",
+        "iso3": "BDI",
+        "year": 2021,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 8
+      }
+    ]
+  },
+  {
+    "iso3": "BDI",
+    "year": 2022,
+    "table403": 246,
+    "table404_sum": 227,
+    "difference": 19,
+    "decision": "CONFLICT",
+    "regions": [
+      {
+        "code": "Bubanza",
+        "iso3": "BDI",
+        "year": 2022,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 8
+      },
+      {
+        "code": "Bujumbura",
+        "iso3": "BDI",
+        "year": 2022,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 15
+      },
+      {
+        "code": "Bururi",
+        "iso3": "BDI",
+        "year": 2022,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 8
+      },
+      {
+        "code": "Cankuzo",
+        "iso3": "BDI",
+        "year": 2022,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 4
+      },
+      {
+        "code": "Cibitoke",
+        "iso3": "BDI",
+        "year": 2022,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 14
+      },
+      {
+        "code": "Gitega",
+        "iso3": "BDI",
+        "year": 2022,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 23
+      },
+      {
+        "code": "Karusi",
+        "iso3": "BDI",
+        "year": 2022,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 7
+      },
+      {
+        "code": "Kayanza",
+        "iso3": "BDI",
+        "year": 2022,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 7
+      },
+      {
+        "code": "Kirundo",
+        "iso3": "BDI",
+        "year": 2022,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 11
+      },
+      {
+        "code": "Makamba",
+        "iso3": "BDI",
+        "year": 2022,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 14
+      },
+      {
+        "code": "Muramvya",
+        "iso3": "BDI",
+        "year": 2022,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 6
+      },
+      {
+        "code": "Mwaro",
+        "iso3": "BDI",
+        "year": 2022,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 9
+      },
+      {
+        "code": "Muyinga",
+        "iso3": "BDI",
+        "year": 2022,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 7
+      },
+      {
+        "code": "Bujumbura-Mairie",
+        "iso3": "BDI",
+        "year": 2022,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 52
+      },
+      {
+        "code": "Ngozi",
+        "iso3": "BDI",
+        "year": 2022,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 13
+      },
+      {
+        "code": "Rumonge",
+        "iso3": "BDI",
+        "year": 2022,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 13
+      },
+      {
+        "code": "Rutana",
+        "iso3": "BDI",
+        "year": 2022,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 7
+      },
+      {
+        "code": "Ruyigi",
+        "iso3": "BDI",
+        "year": 2022,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 9
+      }
+    ]
+  },
+  {
+    "iso3": "BDI",
+    "year": 2023,
+    "table403": 278,
+    "table404_sum": 220,
+    "difference": 58,
+    "decision": "CONFLICT",
+    "regions": [
+      {
+        "code": "Bubanza",
+        "iso3": "BDI",
+        "year": 2023,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 8
+      },
+      {
+        "code": "Bujumbura",
+        "iso3": "BDI",
+        "year": 2023,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 16
+      },
+      {
+        "code": "Bururi",
+        "iso3": "BDI",
+        "year": 2023,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 10
+      },
+      {
+        "code": "Cankuzo",
+        "iso3": "BDI",
+        "year": 2023,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 4
+      },
+      {
+        "code": "Cibitoke",
+        "iso3": "BDI",
+        "year": 2023,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 9
+      },
+      {
+        "code": "Gitega",
+        "iso3": "BDI",
+        "year": 2023,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 24
+      },
+      {
+        "code": "Karusi",
+        "iso3": "BDI",
+        "year": 2023,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 8
+      },
+      {
+        "code": "Kayanza",
+        "iso3": "BDI",
+        "year": 2023,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 8
+      },
+      {
+        "code": "Kirundo",
+        "iso3": "BDI",
+        "year": 2023,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 8
+      },
+      {
+        "code": "Makamba",
+        "iso3": "BDI",
+        "year": 2023,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 13
+      },
+      {
+        "code": "Muramvya",
+        "iso3": "BDI",
+        "year": 2023,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 7
+      },
+      {
+        "code": "Mwaro",
+        "iso3": "BDI",
+        "year": 2023,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 7
+      },
+      {
+        "code": "Muyinga",
+        "iso3": "BDI",
+        "year": 2023,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 9
+      },
+      {
+        "code": "Bujumbura-Mairie",
+        "iso3": "BDI",
+        "year": 2023,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 47
+      },
+      {
+        "code": "Ngozi",
+        "iso3": "BDI",
+        "year": 2023,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 16
+      },
+      {
+        "code": "Rumonge",
+        "iso3": "BDI",
+        "year": 2023,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 10
+      },
+      {
+        "code": "Rutana",
+        "iso3": "BDI",
+        "year": 2023,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 6
+      },
+      {
+        "code": "Ruyigi",
+        "iso3": "BDI",
+        "year": 2023,
+        "definition": "Hôpitaux",
+        "partition": "INSBU-4.04",
+        "value": 10
+      }
+    ]
+  }
+]

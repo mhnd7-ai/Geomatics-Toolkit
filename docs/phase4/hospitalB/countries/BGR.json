@@ -1,0 +1,106 @@
+{
+  "iso3": "BGR",
+  "country": "Bulgaria",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:bg Bulgaria ministry health annual statistics number hospitals public private total 2025",
+      "leads": [
+        "https://www.nsi.bg/en/statistical-data/241/782",
+        "https://www.nsi.bg/en/file/36226/in_patient_out_patient_and_other_health_care_establishments_as_of_31_12_2025.pdf#page=1",
+        "https://www.nsi.bg/en/press-release/in-patient-out-patient-and-other-health-care-establishments-as-of-31-12-2025-9053"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.nsi.bg/",
+      "utc": "2026-12-30T22:46:57.645367+00:00",
+      "http": 200,
+      "sha256": "149aa5228581083a871fb6782fa63136491d17a640ec0c6b6603d77eb2a31cfd",
+      "links": [
+        "https://www.nsi.bg/announcement/statistika-na-cenite-na-jilishta-iii-trimesechie-2026-godina-9263",
+        "https://www.nsi.bg/news/nacionalniyat-statisticheski-institut-beshe-domakin-na-obuchenie-na-statistici-ot-republika-severna-makedoniya-9956",
+        "https://www.nsi.bg/pages/european-statistical-system-29",
+        "https://www.nsi.bg/pages/evropeiska-olimpiada-po-statistika-za-uchenici-747",
+        "https://www.nsi.bg/pages/kalendar-za-statistika-bnb-944",
+        "https://www.nsi.bg/pages/konkurs-za-statistichesko-ese-za-uchenici-772",
+        "https://www.nsi.bg/pages/licenz-za-izpolzvaneto-na-statisticheskata-informaciya-proizvejdana-i-razprostranyavana-ot-nacionalniya-statisticheski-institut-485",
+        "https://www.nsi.bg/pages/mejdunaroden-konkurs-za-statisticheski-plakat-748",
+        "https://www.nsi.bg/pages/nacionalen-statisticheski-savet-63",
+        "https://www.nsi.bg/pages/nacionalna-statisticheska-sistema-241",
+        "https://www.nsi.bg/pages/obsht-model-na-statisticheskiya-proizvodstven-proces-v-nsi-476",
+        "https://www.nsi.bg/pages/politika-po-kachestvoto-i-na-sigurnostta-na-informaciyata-na-nacionalniya-statisticheski-institut-582"
+      ]
+    },
+    {
+      "url": "https://www.nsi.bg/sitemap.xml",
+      "utc": "2026-12-30T22:46:59.736750+00:00",
+      "http": 200,
+      "sha256": "999d0b4e8c5da94fdadb71c4523bac1ee4d53087a38783ec5a5bdb4f4364e00f",
+      "links": [
+        "https://www.nsi.bg/en/news/european-statisticians-are-discussing-the-changes-made-to-regulation-223-at-a-meeting-within-the-framework-of-the-polish-presidency-of-the-council-of-the-eu-8347",
+        "https://www.nsi.bg/en/news/the-president-of-the-nsi-participated-in-the-59th-meeting-of-the-european-statistical-system-committee-8490",
+        "https://www.nsi.bg/en/pages/bodies-of-statistics-32",
+        "https://www.nsi.bg/en/pages/digital-publications-744",
+        "https://www.nsi.bg/en/pages/european-statistical-system-29",
+        "https://www.nsi.bg/en/pages/european-statistics-competition-747",
+        "https://www.nsi.bg/en/pages/international-statistical-poster-competition-748",
+        "https://www.nsi.bg/en/pages/license-to-use-statistical-information-produced-and-disseminated-by-the-national-statistical-institute-485",
+        "https://www.nsi.bg/en/pages/list-of-the-standard-statistical-indicators-27",
+        "https://www.nsi.bg/en/pages/nacionalen-statisticheski-savet-63",
+        "https://www.nsi.bg/en/pages/national-statistical-system-241",
+        "https://www.nsi.bg/en/pages/policy-on-personal-data-in-the-national-statistical-institute-591"
+      ]
+    }
+  ],
+  "decision_note": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+  "review": {
+    "iso3": "BGR",
+    "country": "Bulgaria",
+    "previous": 341,
+    "current": 341,
+    "year": 2024,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "recent",
+    "publisher": "OECD",
+    "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "countries/BGR.json"
+  },
+  "accepted_evidence": {
+    "iso3": "BGR",
+    "country": "Bulgaria",
+    "hospitals": 341,
+    "year": 2024,
+    "publisher": "OECD",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "source validated",
+    "definition": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+    "office": "http://www.nsi.bg/",
+    "retrieved": "2026-12-30T22:52:09.441973+00:00",
+    "sha256": "b22184d7185f88115d6f907bca4855f542d83b06a49abf22bdfce4d99f9ecabc",
+    "missing_reason": "",
+    "alternative": "http://www.nsi.bg/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

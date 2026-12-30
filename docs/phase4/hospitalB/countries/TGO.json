@@ -1,0 +1,102 @@
+{
+  "iso3": "TGO",
+  "country": "Togo",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:org Togo annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://www.comhafat.org/wp-content/uploads/2025/06/doc_actualite_41510222.pdf#page=4",
+        "https://www.unicef.org/togo/media/1946/file/Togo_PNDS_version%20valid%C3%A9e%20ce%2006%2005%202023.pdf.pdf#page=20",
+        "https://memoires.usenghor-francophonie.org/memoires/man/1517/EssoweBelei.pdf#page=41"
+      ]
+    },
+    {
+      "query": "Togo \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Togo annual report filetype:pdf",
+      "leads": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13788698/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13788698/pdf/#page=6",
+        "https://www.acceleratehss.org/wp-content/uploads/2023/11/Accelerator_Togo-Report-2023_web-version.pdf#page=11"
+      ]
+    },
+    {
+      "query": "site:org Togo annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.comhafat.org/wp-content/uploads/2025/06/doc_actualite_41510222.pdf#page=4",
+        "https://www.unicef.org/togo/media/1946/file/Togo_PNDS_version%20valid%C3%A9e%20ce%2006%2005%202023.pdf.pdf#page=20",
+        "https://memoires.usenghor-francophonie.org/memoires/man/1517/EssoweBelei.pdf#page=41"
+      ]
+    },
+    {
+      "query": "\"Togo\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://live.worldbank.org/en/event/2026/global-ai-digital-summit-artificial-intelligence-developing-economies"
+      ]
+    },
+    {
+      "query": "site:tg Togo annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://sante.gouv.tg/wp-content/uploads/2025/10/Rapport-annuel-de-performance-2024_MSHP_VF_07072025_Okok.pdf#page=24",
+        "https://sante.gouv.tg/wp-content/uploads/2021/06/Annuaire-2019_final_V2.pdf#page=20",
+        "https://sante-assurances.gouv.tg/wp-content/uploads/2022/06/Annuaire__Statistique_Sanitaire_2020.pdf#page=23"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.stat-togo.org/",
+      "utc": "2026-12-30T22:48:14.374282+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "TGO",
+    "country": "Togo",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/TGO.json"
+  },
+  "accepted_evidence": {
+    "iso3": "TGO",
+    "country": "Togo",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.stat-togo.org/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.stat-togo.org/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,104 @@
+{
+  "iso3": "JAM",
+  "country": "Jamaica",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:jm Jamaica ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.mof.gov.jm/wp-content/uploads/2025-2026-Estimates-of-Expenditure_AS-PASSED-1.pdf#page=488",
+        "https://www.mof.gov.jm/wp-content/uploads/Estimates_of_Expenditure_2023-2024_compressed.pdf#page=476",
+        "https://www.moh.gov.jm/wp-content/uploads/2023/05/Primary%20%26%20Secondary%20Care%20Model%20for%20Jamaica-%20Print%20Ready.pdf#page=10"
+      ]
+    },
+    {
+      "query": "Jamaica \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Jamaica annual report filetype:pdf",
+      "leads": [
+        "https://www.lhssproject.org/sites/default/files/resource/2022-07/LHSS%20Jamaica%20Rapid%20Private%20Health%20Sector%20Assessment_Final_508c.pdf#page=8",
+        "https://docs.bvsalud.org/biblioref/2018/10/916357/2011_paho_coredata_hrh_jam.pdf#page=40",
+        "https://auditorgeneral.gov.jm/wp-content/uploads/2023/05/Performance-Audit-Report-MoHW.pdf#page=34"
+      ]
+    },
+    {
+      "query": "site:jm Jamaica ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.mof.gov.jm/wp-content/uploads/2025-2026-Estimates-of-Expenditure_AS-PASSED-1.pdf#page=488",
+        "https://www.mof.gov.jm/wp-content/uploads/Estimates_of_Expenditure_2023-2024_compressed.pdf#page=476",
+        "https://www.moh.gov.jm/wp-content/uploads/2024/05/Jamaica-Population-Health-Status-Report-2000-2022.pdf#page=44"
+      ]
+    },
+    {
+      "query": "\"Jamaica\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.jm",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/details-concerning-data-exposure-tobacco-smoke"
+      ]
+    },
+    {
+      "query": "site:gov.jm \"private hospitals\" public number of hospitals in Jamaica 2023 hospitals in Jamaica",
+      "leads": [
+        "https://auditorgeneral.gov.jm/wp-content/uploads/2023/05/Performance-Audit-Report-MoHW.pdf#page=34",
+        "https://jis.gov.jm/jamaica-has-proud-track-record-in-healthcare-delivery/",
+        "https://www.vision2030.gov.jm/wp-content/uploads/sites/2/2021/04/vision-2030-jamaica-national-development-plan-1.pdf#page=82"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.statinja.gov.jm/",
+      "utc": "2026-12-30T22:47:29.605813+00:00",
+      "http": 200,
+      "error": "size limit"
+    }
+  ],
+  "decision_note": "23 public and 10 private facilities from separate accounts lack aligned dates.",
+  "review": {
+    "iso3": "JAM",
+    "country": "Jamaica",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/JAM.json"
+  },
+  "accepted_evidence": {
+    "iso3": "JAM",
+    "country": "Jamaica",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.statinja.gov.jm/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.statinja.gov.jm/",
+    "directory_count": 31,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

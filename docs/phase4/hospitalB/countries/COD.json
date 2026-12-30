@@ -1,0 +1,114 @@
+{
+  "iso3": "COD",
+  "country": "Congo, The Democratic Republic of the",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:cd Congo, The Democratic Republic of the annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://www.pdss.cd/wp-content/uploads/2021/12/PLAN-DE-LUTTE-CONTRE-LES-INFECTIONS-ET-DE-GESTION-DE-DECHETS-PLIGD.pdf#page=19",
+        "https://anicns.gouv.cd/restapi/uploads/documents/pnds_2019_2022.pdf#page=14",
+        "https://caid.cd/?page_id=5262"
+      ]
+    },
+    {
+      "query": "Congo, The Democratic Republic of the \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Congo, The Democratic Republic of the annual report filetype:pdf",
+      "leads": [
+        "https://www.ecoi.net/en/file/local/2059306/2021_08_EASO_MedCOI_Report_DRC_update.pdf#page=21",
+        "https://www.ecoi.net/en/file/local/2042059/2020_DRC_MedCOI_report.pdf#page=21",
+        "https://www.veligraph.com/dr-congo"
+      ]
+    },
+    {
+      "query": "site:cd Congo, The Democratic Republic of the annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://anicns.gouv.cd/restapi/uploads/documents/pnds_2019_2022.pdf#page=14",
+        "https://www.pdss.cd/wp-content/uploads/2021/12/PLAN-DE-LUTTE-CONTRE-LES-INFECTIONS-ET-DE-GESTION-DE-DECHETS-PLIGD.pdf#page=19",
+        "https://sante.gouv.cd/content/uploads/Rapport_annuel_2020_secteur_sant_version_finale_08_sept_2021_1f29db4414.pdf#page=18"
+      ]
+    },
+    {
+      "query": "\"Congo, The Democratic Republic of the\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.cd",
+      "leads": [
+        "https://www.who.int/docs/default-source/malaria/world-malaria-reports/world-malaria-report-2024.pdf#page=80",
+        "https://cdn.who.int/media/docs/default-source/malaria/world-malaria-reports/world-malaria-report-2024-spreadview.pdf#page=41"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ins.gouv.cd/",
+      "utc": "2026-12-30T22:47:07.939195+00:00",
+      "http": 200,
+      "sha256": "9e81061310091c771fbf50a051274bb51487414f48e93b393e89f9fc2a30bc18",
+      "links": [
+        "https://www.ins.gouv.cd/publications?category=Démographie et Santé",
+        "https://www.ins.gouv.cd/appels-offres/avis-recrutement-enqueteur-superviseur-sante",
+        "https://www.ins.gouv.cd/archivage",
+        "https://www.ins.gouv.cd/cartographie",
+        "https://www.ins.gouv.cd/interop",
+        "https://www.ins.gouv.cd/portail-statistique",
+        "https://www.ins.gouv.cd/publications",
+        "https://www.ins.gouv.cd/publications/enquete-conditions-vie-menages-ecvm-2024",
+        "https://www.ins.gouv.cd/publications/rapport-eds-iii",
+        "https://www.ins.gouv.cd/publications/serie-comptes-nationaux-2017-2023",
+        "https://www.ins.gouv.cd/publications?category=Économie et Finances",
+        "https://www.ins.gouv.cd/publications?query=Agriculture"
+      ]
+    },
+    {
+      "url": "https://www.ins.gouv.cd/sitemap.xml",
+      "utc": "2026-12-30T22:47:15.646867+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "COD",
+    "country": "Congo, The Democratic Republic of the",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/COD.json"
+  },
+  "accepted_evidence": {
+    "iso3": "COD",
+    "country": "Congo, The Democratic Republic of the",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "https://www.ins.gouv.cd/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "https://www.ins.gouv.cd/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,110 @@
+{
+  "iso3": "URY",
+  "country": "Uruguay",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:uy Uruguay ministerio de salud número total de hospitales públicos privados anuario estadístico",
+      "leads": [
+        "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/2025-06/Notificaci%C3%B3n%20respuesta%20-%20Ref.%203-2525-2025_removed.pdf#page=1",
+        "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/2023-11/respuesta%20y%20resoluci%C3%B3n6074_removed_removed.pdf#page=22",
+        "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/publicaciones/Informe%20EH%20final.pdf#page=4"
+      ]
+    },
+    {
+      "query": "Uruguay \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Uruguay annual report filetype:pdf",
+      "leads": [
+        "https://www.ecoi.net/en/file/local/1250248/1228_1269423755_uruguguay.pdf#page=44",
+        "https://healthmanagement.org/pdf/print-issue/295/11042025?md=download#page=37",
+        "https://digitallibrary.un.org/nanna/record/444048/files/CEDAW_C_URY_2-3-EN.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=44"
+      ]
+    },
+    {
+      "query": "site:uy Uruguay ministerio de salud número total de hospitales públicos privados anuario estadístico before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/2025-06/Notificaci%C3%B3n%20respuesta%20-%20Ref.%203-2525-2025_removed.pdf#page=1",
+        "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/2023-11/respuesta%20y%20resoluci%C3%B3n6074_removed_removed.pdf#page=22",
+        "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/publicaciones/Informe%20EH%20final.pdf#page=4"
+      ]
+    },
+    {
+      "query": "\"Uruguay\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.uy",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures",
+        "https://portal-uat.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/details-concerning-data-exposure-tobacco-smoke"
+      ]
+    },
+    {
+      "query": "site:uy registro hospitales privados acreditados ministerio salud hospitales públicos",
+      "leads": [
+        "https://www.mysu.org.uy/wp-content/uploads/2023/12/Fact-sheet_SSR-en-cifras.pdf#page=4",
+        "https://www.municipio.uy/seguro-medico.html",
+        "https://www.colibri.udelar.edu.uy/jspui/bitstream/20.500.12008/8017/1/TD_SetaroMarcelo.pdf#page=153"
+      ]
+    },
+    {
+      "query": "site:gub.uy \"hospitales\" públicos y privados número hospitales \"hospitales\" Uruguay año 104 2021",
+      "leads": [
+        "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/2023-11/Ref.%205311%202023_removed.pdf#page=22",
+        "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/2025-06/Notificaci%C3%B3n%20respuesta%20-%20Ref.%203-2525-2025_removed.pdf#page=1",
+        "https://www.gub.uy/instituto-nacional-estadistica/sites/instituto-nacional-estadistica/files/documentos/publicaciones/Uruguay%20en%20Cifras%20-%202003.pdf#page=13"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ine.gub.uy/",
+      "utc": "2026-12-30T22:48:20.672618+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "104 in a ministry-hosted response without verified observation year.",
+  "review": {
+    "iso3": "URY",
+    "country": "Uruguay",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/URY.json"
+  },
+  "accepted_evidence": {
+    "iso3": "URY",
+    "country": "Uruguay",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.ine.gub.uy/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.ine.gub.uy/",
+    "directory_count": 111,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

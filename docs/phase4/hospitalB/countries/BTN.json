@@ -1,0 +1,71 @@
+{
+  "iso3": "BTN",
+  "country": "Bhutan",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:bt Bhutan ministry health annual statistics number hospitals public private total 2025",
+      "leads": [
+        "https://nsb.gov.bt/wp-content/uploads/2026/09/Statistical-Yearbook-2025.pdf#page=33",
+        "https://moh.gov.bt/wp-content/uploads/2025/01/Annual-Health-Bulletin-2024.pdf#page=25",
+        "https://moh.gov.bt/wp-content/uploads/2025/08/Annual-Health-Bulleti-2025.pdf#page=20"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.nsb.gov.bt",
+      "utc": "2026-12-30T22:47:01.927836+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "Statistical Yearbook 2025, table 2.1 (2024 column, includes upgraded hospitals). Facts summary has a different year.",
+  "review": {
+    "iso3": "BTN",
+    "country": "Bhutan",
+    "previous": 59,
+    "current": 59,
+    "year": 2024,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Bhutan NSB",
+    "url": "https://nsb.gov.bt/wp-content/uploads/2026/09/Statistical-Yearbook-2025.pdf",
+    "evidence": "countries/BTN.json"
+  },
+  "accepted_evidence": {
+    "iso3": "BTN",
+    "country": "Bhutan",
+    "hospitals": 59,
+    "year": 2024,
+    "publisher": "Bhutan NSB",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://nsb.gov.bt/wp-content/uploads/2026/09/Statistical-Yearbook-2025.pdf",
+    "evidence": "source validated",
+    "definition": "Statistical Yearbook 2025, table 2.1 (2024 column, includes upgraded hospitals). Facts summary has a different year.",
+    "office": "http://www.nsb.gov.bt",
+    "retrieved": "2026-12-30T22:52:57.722125+00:00",
+    "sha256": "0571c395dd5b3bb580de4d56c736b9e81a296623304496c1198eda1643a163cb",
+    "missing_reason": "",
+    "alternative": "http://www.nsb.gov.bt",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

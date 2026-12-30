@@ -1,0 +1,115 @@
+{
+  "iso3": "MMR",
+  "country": "Myanmar",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:mm Myanmar ဆေးရုံအရေအတွက် ကျန်းမာရေးစာရင်းအင်း",
+      "leads": [
+        "https://mdn.gov.mm/my/52/2026-12-30t1008090630",
+        "https://mdn.gov.mm/en/node/21695",
+        "https://content.ondoctor.com.mm/ladies-health/2584/"
+      ]
+    },
+    {
+      "query": "Myanmar \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Myanmar annual report filetype:pdf",
+      "leads": [
+        "https://iris.who.int/bitstream/handle/10665/258761/sea-eh-593.pdf?sequence=1#page=84",
+        "https://monpifer.gov.mm/sites/default/files/upload_pdf/2025/12/MSYB%202024.pdf#page=106",
+        "https://www.mol.gov.mm/wp-content/uploads/2024/04/HRDI-2021-2023-eng-1.pdf#page=21"
+      ]
+    },
+    {
+      "query": "site:mm Myanmar ဆေးရုံအရေအတွက် ကျန်းမာရေးစာရင်းအင်း before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://gad.gov.mm/images/localfacts/1715754091%E1%80%9B%E1%80%B1%E1%80%85%E1%80%80%E1%80%BC%E1%80%AD%E1%80%AF.pdf#page=8",
+        "https://www.myawady.net.mm/sites/default/files/20-7-2024%20ynd.pdf#page=19",
+        "https://www.mol.gov.mm/wp-content/uploads/2024/04/HRDI-2021-2023-Myanmar-1-1-1.pdf#page=56"
+      ]
+    },
+    {
+      "query": "\"Myanmar\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.mm",
+      "leads": [
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-acanu-media-briefing---11-december-2025",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures",
+        "https://cdn.who.int/media/docs/default-source/malaria/world-malaria-reports/world-malaria-report-2024-spreadview.pdf#page=41"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.csostat.gov.mm/",
+      "utc": "2026-12-30T22:47:48.719437+00:00",
+      "http": 200,
+      "sha256": "7eb31eb379c76d4b9b46235e9aaad8853bea9bd345001d4c4a8f371e31f2c0e0",
+      "links": [
+        "https://www.csostat.gov.mm/AboutCSO/StatisticalSystem",
+        "https://www.csostat.gov.mm/AvailableBookshop/AvailableSaleDetail/1",
+        "https://www.csostat.gov.mm/AvailableBookshop/AvailableSaleDetail/16",
+        "https://www.csostat.gov.mm/AvailableBookshop/AvailableSaleDetail/19",
+        "https://www.csostat.gov.mm/AvailableBookshop/Availablenow",
+        "https://www.csostat.gov.mm/Content/pdf/Stastics law(Eng).pdf",
+        "https://www.csostat.gov.mm/Content/pdf/Statistics_Rules_Cover.pdf",
+        "https://www.csostat.gov.mm/Home/SiteMap",
+        "https://www.csostat.gov.mm/Laws/StatisticLaw",
+        "https://www.csostat.gov.mm/MonthlyPublication/FinanceAnalysis",
+        "https://www.csostat.gov.mm/MonthlyPublication/ForeignTradeAnalysis",
+        "https://www.csostat.gov.mm/MonthlyPublication/InvestmentAnalysis"
+      ]
+    },
+    {
+      "url": "https://www.csostat.gov.mm/sitemap.xml",
+      "utc": "2026-12-30T22:47:51.576399+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "MMR",
+    "country": "Myanmar",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/MMR.json"
+  },
+  "accepted_evidence": {
+    "iso3": "MMR",
+    "country": "Myanmar",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.csostat.gov.mm/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.csostat.gov.mm/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

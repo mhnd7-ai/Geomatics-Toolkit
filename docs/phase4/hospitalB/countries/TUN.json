@@ -1,0 +1,107 @@
+{
+  "iso3": "TUN",
+  "country": "Tunisia",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:tn Tunisia annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://www.ins.tn/statistiques/122",
+        "https://santetunisie.rns.tn/fr/sante-en-tunisie/indicateurs/reseau-de-soins",
+        "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/annuaire-2023avec%20lien.pdf#page=89"
+      ]
+    },
+    {
+      "query": "site:tn عدد المستشفيات في تونس العمومية والخاصة مستشفيات مصحات مجموع",
+      "leads": [
+        "https://www.mep.gov.tn/wp-content/uploads/2026/09/%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%86%D9%85%D9%88%D9%8A%D8%A9.pdf#page=47",
+        "https://www.ins.tn/statistiques/122",
+        "https://www.ins.tn/en/statistiques/122"
+      ]
+    },
+    {
+      "query": "site:tn Tunisia annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.ins.tn/statistiques/122",
+        "https://santetunisie.rns.tn/fr/sante-en-tunisie/indicateurs/reseau-de-soins",
+        "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/annuaire-2023avec%20lien.pdf#page=89"
+      ]
+    },
+    {
+      "query": "\"Tunisia\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.tn",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/099031924101527106/pdf/P1781921665e680e81a7a81bf31d5298276.pdf#page=173",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures"
+      ]
+    },
+    {
+      "query": "site:tn registre agrément hôpitaux privés assurance maladie hôpitaux publics",
+      "leads": [
+        "https://carthage-medical.tn/etablissements",
+        "https://www.social.gov.tn/fr/s%C3%A9curit%C3%A9-sociale-0",
+        "https://www.comar.tn/entreprises/protection-de-lactivite/entreprise-en-phase-dexploitation/assurance-de-responsabilites/assurance-responsabilite-civile-des-cliniques-et-hopitaux-prives"
+      ]
+    },
+    {
+      "query": "site:sante.gov.tn établissements hospitaliers hôpitaux total public privé carte sanitaire",
+      "leads": []
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ins.nat.tn",
+      "utc": "2026-12-30T22:48:18.370643+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "Public hospital levels and private clinics cannot be pooled without aligned definitions.",
+  "review": {
+    "iso3": "TUN",
+    "country": "Tunisia",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/TUN.json"
+  },
+  "accepted_evidence": {
+    "iso3": "TUN",
+    "country": "Tunisia",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.ins.nat.tn",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.ins.nat.tn",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,109 @@
+{
+  "iso3": "NIC",
+  "country": "Nicaragua",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ni Nicaragua ministerio de salud número total de hospitales públicos privados anuario estadístico",
+      "leads": [
+        "https://www.minsa.gob.ni/centro-de-medios/noticias/18-anos-fortalecemos-salud-segunda-etapa-de-la-revolucion",
+        "https://www.inide.gob.ni/docs/Anuarios/Anuario2023/Anuario_Estadistico_2023.pdf#page=129",
+        "https://www.inide.gob.ni/docs/biblio/Anuario_2018.pdf#page=124"
+      ]
+    },
+    {
+      "query": "Nicaragua \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Nicaragua annual report filetype:pdf",
+      "leads": [
+        "https://nicaraguamedica.com/en/health-in-nicaragua-in-numbers/",
+        "https://www.riotimesonline.com/nicaragua-education-healthcare-explained-2026/",
+        "https://docstore.ohchr.org/SelfServices/FilesHandler.ashx?enc=imtH6UbFvSi%2BTZKTeMmRbkoqiULwpwQxrDjLeLyhPVYcR5gSHD5y68rki9sAO8%2Fz9uK3eg%2FX8nXMXMs8tYl2jA%3D%3D#page=22"
+      ]
+    },
+    {
+      "query": "site:ni Nicaragua ministerio de salud número total de hospitales públicos privados anuario estadístico before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.inide.gob.ni/docs/Anuarios/Anuario2023/Anuario_Estadistico_2023.pdf#page=129",
+        "https://www.inide.gob.ni/docs/biblio/Anuario_2018.pdf#page=124",
+        "https://www.inide.gob.ni/docs/Anuarios/Anuario19/Anuario_2019.pdf#page=126"
+      ]
+    },
+    {
+      "query": "\"Nicaragua\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.ni",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://iris.who.int/bitstream/handle/10665/341666/9789240027336-eng.pdf?sequence=1#page=64"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.inide.gob.ni/",
+      "utc": "2026-12-30T22:47:53.293650+00:00",
+      "http": 200,
+      "sha256": "ee1b23393d6ebae25e2021a4d4641e406f9fa6abd93178bf63c2a4a962a374eb",
+      "links": [
+        "https://www.inide.gob.ni/Home/endesa",
+        "https://www.inide.gob.ni/Home/ubicacion?Length=4",
+        "https://www.inide.gob.ni/",
+        "https://www.inide.gob.ni/Home/Anuarios",
+        "https://www.inide.gob.ni/docs/Anuarios/Anuario2023/Anuario_Estadistico_2023.pdf",
+        "https://www.inide.gob.ni/docs/Ech/2020/4toTrim2020/Publicacion_ECH_IV_Trimestre2020.pdf",
+        "https://www.inide.gob.ni/docs/estadisticas/Calendario/Calendario_de_publicaciones2022.xlsx"
+      ]
+    },
+    {
+      "url": "https://www.inide.gob.ni/sitemap.xml",
+      "utc": "2026-12-30T22:47:55.115977+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+  "review": {
+    "iso3": "NIC",
+    "country": "Nicaragua",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/NIC.json"
+  },
+  "accepted_evidence": {
+    "iso3": "NIC",
+    "country": "Nicaragua",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.inide.gob.ni/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.inide.gob.ni/",
+    "directory_count": 78,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

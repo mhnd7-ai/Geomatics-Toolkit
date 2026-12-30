@@ -1,0 +1,111 @@
+{
+  "iso3": "SDN",
+  "country": "Sudan",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:sd Sudan عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي",
+      "leads": [
+        "https://cbos.gov.sd/sites/default/files/_%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%20%D9%84%D8%A8%D9%86%D9%83%20%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%20%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A%20%D9%84%D9%84%D8%B9%D8%A7%D9%85%20%202025.pdf#page=172",
+        "https://cbos.gov.sd/sites/default/files/%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%202021.pdf#page=194",
+        "https://ncc.gov.sd/assets/files/medical-statistics.pdf#page=2"
+      ]
+    },
+    {
+      "query": "Sudan \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Sudan annual report filetype:pdf",
+      "leads": [
+        "https://ccpsh.org/sites/default/files/uploaded_files/2025-10/PSE%2520in%2520Sudan-eng.pdf#page=22",
+        "https://documents1.worldbank.org/curated/en/099062823021014007/pdf/P175196027650f0c099be0717f6f5ffccf.pdf#page=25",
+        "https://www.gfdrr.org/sites/default/files/Sudan_RPDNRA-English_HighRes.pdf?trk=public_profile_project-title#page=44"
+      ]
+    },
+    {
+      "query": "site:sd Sudan عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://cbos.gov.sd/sites/default/files/_%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%20%D9%84%D8%A8%D9%86%D9%83%20%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%20%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A%20%D9%84%D9%84%D8%B9%D8%A7%D9%85%20%202025.pdf#page=172",
+        "https://ncc.gov.sd/assets/files/medical-statistics.pdf#page=2",
+        "https://ncc.gov.sd/assets/files/medical-statistics.pdf#page=7"
+      ]
+    },
+    {
+      "query": "\"Sudan\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.sd",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/099540409212319137/pdf/IDU0f37ed18102619046f80a9740379de7348107.pdf#page=29",
+        "https://iris.who.int/bitstream/handle/10665/378236/9789240097452-eng.pdf?sequence=1#page=16",
+        "https://www.emro.who.int/images/stories/sudan/WHO-Sudan-conflict-situation-report-15_June_16_July_2023.pdf?ua=1#page=2"
+      ]
+    },
+    {
+      "query": "site:gov.sd إجمالي عدد المستشفيات الحكومية والخاصة السودان 2021 عدد المستشفيات السودان احصاء",
+      "leads": [
+        "https://cbos.gov.sd/sites/default/files/_%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%20%D9%84%D8%A8%D9%86%D9%83%20%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%20%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A%20%D9%84%D9%84%D8%B9%D8%A7%D9%85%20%202025.pdf#page=172",
+        "https://cbos.gov.sd/sites/default/files/%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%202021.pdf#page=194",
+        "https://ncc.gov.sd/assets/files/medical-statistics.pdf#page=7"
+      ]
+    },
+    {
+      "query": "site:sd دليل المستشفيات الخاصة المرخصة التأمين الصحي المستشفيات",
+      "leads": [
+        "https://hrsw.gov.sd/?page_id=482",
+        "https://www.tpgazira.gov.sd/health.php",
+        "https://sanad.com.sd/services"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.cbs.gov.sd",
+      "utc": "2026-12-30T22:48:07.351029+00:00",
+      "error": "URLError"
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "SDN",
+    "country": "Sudan",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/SDN.json"
+  },
+  "accepted_evidence": {
+    "iso3": "SDN",
+    "country": "Sudan",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.cbs.gov.sd",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.cbs.gov.sd",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

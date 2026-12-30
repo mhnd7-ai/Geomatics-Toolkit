@@ -1,0 +1,91 @@
+{
+  "iso3": "RWA",
+  "country": "Rwanda",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:rw Rwanda ministry health annual statistics number hospitals public private total 2025",
+      "leads": [
+        "https://statistics.gov.rw/sites/default/files/documents/2026-01/RWANDA_STATISTICAL_YEARBOOK_2025_0.pdf#page=32",
+        "https://www.moh.gov.rw/fileadmin/user_upload/Moh/Publications/Reports/new_annual_Report/Annual_Statistical_Booklet_Fiscal_Year_2023-2024_Final_10102025.pdf#page=34",
+        "https://www.moh.gov.rw/fileadmin/user_upload/Moh/Publications/Reports/new_annual_Report/HSSP_V_signed.pdf#page=12"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.statistics.gov.rw/",
+      "utc": "2026-12-30T22:48:05.246555+00:00",
+      "http": 200,
+      "sha256": "90eab9b4973f9fb1d72e3380594df989c1840df3747738d3fd7ea41d36fbb5d8",
+      "links": [
+        "https://www.statistics.gov.rw/data-sources/surveys/Demographic-and-Health-Survey/demographic-and-health-survey-2025",
+        "https://www.statistics.gov.rw/about/national-institute-rwanda/user-and-producer-engagement-initiatives/african-statistics-day-asd",
+        "https://www.statistics.gov.rw/documents/standards-and-methods/procedures-visa-application-conduct-any-statistical-survey-rwanda",
+        "https://www.statistics.gov.rw/statistical-publications",
+        "https://www.statistics.gov.rw/statistical-publications/business-establishment-finance-trade/business-establishment-finance-trade/formal-external-trade-goods-august-2026",
+        "https://www.statistics.gov.rw/statistical-publications/business-establishment-finance-trade/business-establishment-finance-trade/formal-external-trade-goods-october-2026",
+        "https://www.statistics.gov.rw/statistical-publications/business-establishment-finance-trade/business-establishment-finance-trade/formal-external-trade-goods-report-q3-2026",
+        "https://www.statistics.gov.rw/statistical-publications/business-establishment-finance-trade/business-establishment-finance-trade/formal-external-trade-goods-september-2026",
+        "https://www.statistics.gov.rw/statistical-publications/business-establishment-finance-trade/finscope-survey-2024",
+        "https://www.statistics.gov.rw/statistical-publications/economy-agriculture-infrastructure/price-indices/producer-price-index/producer-price-index-ppi-august-2026",
+        "https://www.statistics.gov.rw/statistical-publications/economy-agriculture-infrastructure/price-indices/producer-price-index/producer-price-index-ppi-october-2026",
+        "https://www.statistics.gov.rw/statistical-publications/gender-and-youth/gender/gender-thematic-reports/agricultural-household-survey-2024-gender-thematic-report"
+      ]
+    },
+    {
+      "url": "https://www.statistics.gov.rw/sitemap.xml",
+      "utc": "2026-12-30T22:48:10.681270+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "FY 2023/24 Figure 25. Sum of six hospital types, all 17 types reconcile with table 10.",
+  "review": {
+    "iso3": "RWA",
+    "country": "Rwanda",
+    "previous": 70,
+    "current": 70,
+    "year": 2024,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Rwanda MOH",
+    "url": "https://www.moh.gov.rw/fileadmin/user_upload/Moh/Publications/Reports/new_annual_Report/Annual_Statistical_Booklet_Fiscal_Year_2023-2024_Final_10102025.pdf",
+    "evidence": "countries/RWA.json"
+  },
+  "accepted_evidence": {
+    "iso3": "RWA",
+    "country": "Rwanda",
+    "hospitals": 70,
+    "year": 2024,
+    "publisher": "Rwanda MOH",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://www.moh.gov.rw/fileadmin/user_upload/Moh/Publications/Reports/new_annual_Report/Annual_Statistical_Booklet_Fiscal_Year_2023-2024_Final_10102025.pdf",
+    "evidence": "source validated | bundled_snapshot",
+    "definition": "FY 2023/24 Figure 25. Sum of six hospital types, all 17 types reconcile with table 10.",
+    "office": "http://www.statistics.gov.rw/",
+    "retrieved": "2026-12-30T10:55:58+00:00",
+    "sha256": "4ae176ac84cf263b62d424e21c75c24603884e3b668f7cbd51017ffa9c2b056a",
+    "missing_reason": "",
+    "alternative": "http://www.statistics.gov.rw/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

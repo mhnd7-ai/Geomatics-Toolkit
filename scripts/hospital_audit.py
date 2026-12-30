@@ -96,6 +96,7 @@ def audit(root, output, offline=False):
         k: sum(r["status"] == k for r in expanded)
         for k in (
             "annual series",
+            "legacy publication snapshot",
             "publication snapshot only",
             "directory only",
             "missing",

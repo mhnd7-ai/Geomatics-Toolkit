@@ -1,0 +1,111 @@
+{
+  "iso3": "PLW",
+  "country": "Palau",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:net Palau ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.allm.net/en/news/20250228/",
+        "https://spccfpstore1.blob.core.windows.net/digitallibrary-docs/files/21/2193aa35930683d78878793565d79132.pdf?rscc=public%2C+max-age%3D864000%2C+max-stale%3D86400&rscd=inline%3B+filename%3D%22CRVS_Palau_2014.pdf%22&rsct=application%2Fpdf&se=2026-10-03T19%3A17%3A44Z&sig=KUDzaiGzfCyhIB6TqeqPoJjiMBZc7hL99qXDamIMNJU%3D&sp=r&sr=b&sv=2015-12-11#page=1",
+        "https://spccfpstore1.blob.core.windows.net/digitallibrary-docs/files/40/40f874eb40bb0151a9a2231d7f17a6d1.pdf?rscc=public%2C+max-age%3D864000%2C+max-stale%3D86400&rscd=inline%3B+filename%3D%22CRVS_Palau_2021.pdf%22&rsct=application%2Fpdf&se=2026-08-15T06%3A29%3A00Z&sig=zXU13ka6xqEyc9LayB%2Fa3bJy4PhzTB3NXyvKbdmYWf4%3D&sp=r&sr=b&sv=2015-12-11#page=7"
+      ]
+    },
+    {
+      "query": "Palau \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Palau annual report filetype:pdf",
+      "leads": [
+        "https://palau-data.sprep.org/system/files/health%20profiles.pdf#page=504",
+        "https://psro.dataforall.org/sites/default/files/2024-10/Western%20Pacific%20CHIPS%202007%20Revision.pdf#page=332",
+        "https://palau-data.sprep.org/system/files/health%20profiles.pdf#page=416"
+      ]
+    },
+    {
+      "query": "site:net Palau ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.allm.net/en/news/20250228/",
+        "https://www.ecoi.net/en/file/local/1290702/1930_1354635211_chips2011.pdf#page=328",
+        "https://spccfpstore1.blob.core.windows.net/digitallibrary-docs/files/40/40f874eb40bb0151a9a2231d7f17a6d1.pdf?rscc=public%2C+max-age%3D864000%2C+max-stale%3D86400&rscd=inline%3B+filename%3D%22CRVS_Palau_2021.pdf%22&rsct=application%2Fpdf&se=2026-08-15T06%3A29%3A00Z&sig=zXU13ka6xqEyc9LayB%2Fa3bJy4PhzTB3NXyvKbdmYWf4%3D&sp=r&sr=b&sv=2015-12-11#page=7"
+      ]
+    },
+    {
+      "query": "\"Palau\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.net",
+      "leads": [
+        "https://portal-uat.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/details-concerning-data-exposure-tobacco-smoke",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/details-concerning-data-exposure-tobacco-smoke"
+      ]
+    },
+    {
+      "query": "site:palaugov.pw \"only hospital\" Palau health statistics 2023 hospitals",
+      "leads": [
+        "https://www.palaugov.pw/wp-content/uploads/Palau-Development-Plan-PDP-2023-2026.pdf#page=17",
+        "https://www.palaugov.pw/wp-content/uploads/Palau-Development-Plan-2023-2026-UNOFFICIAL.pdf#page=17",
+        "https://www.palaugov.pw/wp-content/uploads/A-KOT-A-RECHAD-ER-BELAU-FORWARD-UPWARD.pdf#page=8"
+      ]
+    },
+    {
+      "query": "site:gov.pw Palau ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://55piflm.gov.pw/health",
+        "https://palaucourts.gov.pw/upload/P1408/2367082537401.pdf#page=5",
+        "https://palaucourts.gov.pw/upload/P1408/25625032010306.pdf#page=6"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.palaugov.net/stats/",
+      "utc": "2026-12-30T22:48:00.231738+00:00",
+      "error": "URLError"
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "PLW",
+    "country": "Palau",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/PLW.json"
+  },
+  "accepted_evidence": {
+    "iso3": "PLW",
+    "country": "Palau",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.palaugov.net/stats/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.palaugov.net/stats/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

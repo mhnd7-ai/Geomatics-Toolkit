@@ -1,0 +1,71 @@
+{
+  "iso3": "PHL",
+  "country": "Philippines",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ph Philippines ministry health annual statistics number hospitals public private total 2025",
+      "leads": [
+        "https://www.philhealth.gov.ph/about_us/statsncharts/SNC_2025_20260623.pdf#page=5",
+        "https://www.philhealth.gov.ph/about_us/statsncharts/SNC_2025.pdf#page=5",
+        "https://cpbrd.congress.gov.ph/wp-content/uploads/2025/08/HSP-07-RAMPING-UP-REFORMS-TOWARD-SHARED-PROSPERITY-AND-ENHANCE-WELL-BEING-compressed.pdf#page=16"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.psa.gov.ph/",
+      "utc": "2026-12-30T22:48:00.020019+00:00",
+      "http": 403
+    }
+  ],
+  "decision_note": "TABLE 9.18 Number of Regulated Hospitals by Type and by Region: 2020 to 2024",
+  "review": {
+    "iso3": "PHL",
+    "country": "Philippines",
+    "previous": 1312,
+    "current": 1312,
+    "year": 2024,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "PSA hospitals",
+    "url": "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/3S/C9/0203E2BNRH0.px",
+    "evidence": "countries/PHL.json"
+  },
+  "accepted_evidence": {
+    "iso3": "PHL",
+    "country": "Philippines",
+    "hospitals": 1312,
+    "year": 2024,
+    "publisher": "PSA hospitals",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/3S/C9/0203E2BNRH0.px",
+    "evidence": "source validated",
+    "definition": "TABLE 9.18 Number of Regulated Hospitals by Type and by Region: 2020 to 2024",
+    "office": "http://www.psa.gov.ph/",
+    "retrieved": "2026-12-30T22:52:47.992807+00:00",
+    "sha256": "701edce7e869d3f8ccab8e7ae993d94ca159a28c6eba3b6762337fdd30d11a66",
+    "missing_reason": "",
+    "alternative": "http://www.psa.gov.ph/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

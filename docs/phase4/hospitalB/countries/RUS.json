@@ -1,0 +1,71 @@
+{
+  "iso3": "RUS",
+  "country": "Russian Federation",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ru Russian Federation число больничных учреждений статистика 2025",
+      "leads": [
+        "https://rosstat.gov.ru/storage/mediabank/Zdravooxran_2025.pdf#page=88",
+        "https://www.rosstat.gov.ru/folder/13721",
+        "https://30.rosstat.gov.ru/storage/mediabank/%D0%9A%D1%80%D0%B0%D1%82%D0%BA%D0%B8%D0%B9%20%D1%81%D0%B1%D0%BE%D1%80%D0%BD%D0%B8%D0%BA%20%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0%20%D0%9A%D0%B0%D0%BB%D0%BC%D1%8B%D0%BA%D0%B8%D1%8F%20%D0%B2%20%D1%86%D0%B8%D1%84%D1%80%D0%B0%D1%85%202024-2025%20%D0%B3%D0%B3.pdf#page=45"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.gks.ru",
+      "utc": "2026-12-30T22:48:04.523174+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "Table 3.1, pp.73–74, end-year inpatient institutions",
+  "review": {
+    "iso3": "RUS",
+    "country": "Russian Federation",
+    "previous": 5044,
+    "current": 5044,
+    "year": 2024,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "recent",
+    "publisher": "CIS-Stat",
+    "url": "https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344",
+    "evidence": "countries/RUS.json"
+  },
+  "accepted_evidence": {
+    "iso3": "RUS",
+    "country": "Russian Federation",
+    "hospitals": 5044,
+    "year": 2024,
+    "publisher": "CIS-Stat",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344",
+    "evidence": "source validated",
+    "definition": "Table 3.1, pp.73–74, end-year inpatient institutions",
+    "office": "http://www.gks.ru",
+    "retrieved": "2026-12-30T22:54:09.537541+00:00",
+    "sha256": "8680c0285ddf809ff3a2292d8565c85487841e9e47cb8ac2855d919f0f20c3ba",
+    "missing_reason": "",
+    "alternative": "http://www.gks.ru",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

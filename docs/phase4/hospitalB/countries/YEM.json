@@ -1,0 +1,97 @@
+{
+  "iso3": "YEM",
+  "country": "Yemen",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ye Yemen عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي",
+      "leads": [
+        "https://journals.su.edu.ye/index.php/jhs/ar/article/download/1327/698/10133#page=13",
+        "https://21umas.edu.ye/wp-content/uploads/2022/12/%D8%AF%D9%88%D8%B1-%D8%A7%D9%86%D8%B8%D9%85%D8%A9-%D8%A7%D9%84%D8%AC%D9%88%D8%AF%D8%A9-%D9%81%D9%8A-%D8%AA%D8%AD%D8%B3%D9%8A%D9%86-%D8%A7%D8%AF%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%81%D9%82-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%8A%D9%85%D9%86-%D8%AF%D8%B1%D8%A7%D8%B3%D8%A9-%D8%AD%D8%A7%D9%84%D8%A9-%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89-48-%D8%A7%D9%84%D9%86%D9%85%D9%88%D8%B0%D8%AC%D9%8A.pdf#page=122",
+        "https://althawrah.ye/wp-content/uploads/2026/06/7-6-2026.pdf#page=2"
+      ]
+    },
+    {
+      "query": "Yemen \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Yemen annual report filetype:pdf",
+      "leads": [
+        "https://cdn.who.int/media/docs/default-source/evaluation-office/2022_de-emro_yemen-iahe-final-report--13-july-2022-%28english%29.pdf?download=true#page=79",
+        "https://ccpsh.org/sites/default/files/uploaded_files/2025-10/PSE%2520in%2520Yemen-eng.pdf#page=18",
+        "https://uploads.geobingan.info/attachment/4901d1e4573d467ba1b0704602625500.pdf#page=1"
+      ]
+    },
+    {
+      "query": "site:ye Yemen عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://aust.uni.ye/paperteachpdf/e67f91a6cb23520832654a7d6d1652a2.pdf#page=334",
+        "https://21umas.edu.ye/wp-content/uploads/2022/12/%D8%AF%D9%88%D8%B1-%D8%A7%D9%86%D8%B8%D9%85%D8%A9-%D8%A7%D9%84%D8%AC%D9%88%D8%AF%D8%A9-%D9%81%D9%8A-%D8%AA%D8%AD%D8%B3%D9%8A%D9%86-%D8%A7%D8%AF%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%81%D9%82-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%8A%D9%85%D9%86-%D8%AF%D8%B1%D8%A7%D8%B3%D8%A9-%D8%AD%D8%A7%D9%84%D8%A9-%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89-48-%D8%A7%D9%84%D9%86%D9%85%D9%88%D8%B0%D8%AC%D9%8A.pdf#page=122",
+        "https://journals.su.edu.ye/index.php/jhs/ar/article/download/1327/698/10133#page=13"
+      ]
+    },
+    {
+      "query": "\"Yemen\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/099112524175015864/pdf/BOSIB148e2ea8002719dfa10a07a55e303c.pdf#page=16",
+        "https://iris.who.int/bitstream/handle/10665/380707/9789292744656-eng.pdf?isAllowed=y&sequence=1#page=132",
+        "https://iris.who.int/bitstream/handle/10665/379751/9789240104440-eng.pdf#page=80"
+      ]
+    },
+    {
+      "query": "site:ye دليل المستشفيات الخاصة المرخصة التأمين الصحي المستشفيات",
+      "leads": [
+        "https://qau.edu.ye/journal/20433",
+        "https://www.daleel.ye/ar/offices/create",
+        "https://jums.edu.ye/jiblah-hospital/"
+      ]
+    }
+  ],
+  "index_checks": [],
+  "decision_note": "INTERNATIONAL_COMPILATION | Project update PDF p.16, November 2024 hospital denominator for Yemen. 140 supported, excludes PHCs. Project universe, ownership coverage unspecified. | SHA-256 of transcribed rows, not publisher file",
+  "review": {
+    "iso3": "YEM",
+    "country": "Yemen",
+    "previous": "",
+    "current": 277,
+    "year": 2024,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "recent",
+    "publisher": "World Bank Yemen project",
+    "url": "https://documents1.worldbank.org/curated/en/099112524175015864/pdf/BOSIB148e2ea8002719dfa10a07a55e303c.pdf",
+    "evidence": "countries/YEM.json"
+  },
+  "accepted_evidence": {
+    "iso3": "YEM",
+    "country": "Yemen",
+    "hospitals": 277,
+    "year": 2024,
+    "publisher": "World Bank Yemen project",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://documents1.worldbank.org/curated/en/099112524175015864/pdf/BOSIB148e2ea8002719dfa10a07a55e303c.pdf",
+    "evidence": "source validated | bundled_snapshot",
+    "definition": "INTERNATIONAL_COMPILATION | Project update PDF p.16, November 2024 hospital denominator for Yemen. 140 supported, excludes PHCs. Project universe, ownership coverage unspecified. | SHA-256 of transcribed rows, not publisher file",
+    "office": "https://oicnso.sesric.org/heads-of-nsos/58",
+    "retrieved": "2026-12-30",
+    "sha256": "0194f638e2d6fa0da9f91ca43d3e94162f13540b5b9eb921c5572a485c4cfbe3",
+    "missing_reason": "",
+    "alternative": "https://oicnso.sesric.org/heads-of-nsos/58",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": "67667e1149c9302f76594a82a5274711846daa041a579fcf14ef3977a2f1ecf4"
+}

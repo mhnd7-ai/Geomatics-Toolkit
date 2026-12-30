@@ -1,0 +1,93 @@
+{
+  "iso3": "NRU",
+  "country": "Nauru",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gov.nr Nauru ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.nmc.gov.nr/naoero-at-a-glance/",
+        "https://www.nmc.gov.nr/naoero-care/",
+        "https://www.nauru.gov.nr/government/departments/department-of-health-and-medicinal-service.aspx"
+      ]
+    },
+    {
+      "query": "Nauru \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Nauru annual report filetype:pdf",
+      "leads": [
+        "https://iris.who.int/bitstream/handle/10665/331918/9789290618935-eng.pdf?sequence=1#page=86",
+        "https://www.nauru.gov.nr/government/departments/department-of-health-and-medicinal-service.aspx",
+        "https://www.dfat.gov.au/sites/default/files/dfat-foi-lex3832.pdf#page=46"
+      ]
+    },
+    {
+      "query": "site:gov.nr Nauru ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.nmc.gov.nr/naoero-at-a-glance/",
+        "https://www.nauru.gov.nr/media/209190/nauru_bulletin__16_4nov2025__299_.pdf#page=11",
+        "https://www.nauru.gov.nr/media/219934/nauru_bulletin__4_2mar2026__306_.pdf#page=3"
+      ]
+    },
+    {
+      "query": "\"Nauru\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.int",
+      "leads": []
+    },
+    {
+      "query": "\"only hospital\" Nauru in 2022 national hospital hospital facilities site:who.int OR site:gov.nr OR site:worldbank.org",
+      "leads": [
+        "https://iris.who.int/bitstream/handle/10665/208114/9789290616740_eng.pdf#page=74",
+        "https://iris.who.int/bitstream/handle/10665/44547/9789241501255_eng.pdf?sequence=1#page=10",
+        "https://iris.who.int/bitstream/handle/10665/258761/sea-eh593.pdf?isAllowed=y&sequence=1#page=126"
+      ]
+    }
+  ],
+  "index_checks": [],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "NRU",
+    "country": "Nauru",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/NRU.json"
+  },
+  "accepted_evidence": {
+    "iso3": "NRU",
+    "country": "Nauru",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.spc.int/prism/country/nr/stats/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.spc.int/prism/country/nr/stats/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

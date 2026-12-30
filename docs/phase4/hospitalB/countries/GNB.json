@@ -1,0 +1,124 @@
+{
+  "iso3": "GNB",
+  "country": "Guinea-Bissau",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:com Guinea-Bissau ministério saúde número de hospitais públicos privados anuário estatístico",
+      "leads": [
+        "https://stat-guinebissau.com/Menu_principal/IV_RGPH/rgph1/projecoes/Guin%C3%A9_Bissau_Relat%C3%B3rio_do_HHFA_2023.pdf#page=49",
+        "https://stat-guinebissau.com/Menu_principal/IV_RGPH/rgph1/projecoes/Guin%C3%A9_Bissau_Relat%C3%B3rio_do_HHFA_2023.pdf#page=33",
+        "https://stat-guinebissau.com/Menu_principal/IV_RGPH/rgph1/projecoes/Guin%C3%A9_Bissau_Relat%C3%B3rio_do_HHFA_2023.pdf#page=50"
+      ]
+    },
+    {
+      "query": "Guinea-Bissau \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Guinea-Bissau annual report filetype:pdf",
+      "leads": [
+        "https://achpr.au.int/sites/default/files/files/2026-09/engguine-bissau-combined-periodic-report-1988-2025.pdf#page=42",
+        "https://www.apminebanconvention.org/fileadmin/_APMBC-DOCUMENTS/Art7Reports/2023-Guinea-Bissau-Art7Report-for2021.pdf#page=34",
+        "https://guineabissau.un.org/sites/default/files/2025-01/241030_Human%20Rights_budget%20analysis_GNB_English%20FINAL.pdf#page=40"
+      ]
+    },
+    {
+      "query": "site:com Guinea-Bissau ministério saúde número de hospitais públicos privados anuário estatístico before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://stat-guinebissau.com/Menu_principal/IV_RGPH/rgph1/projecoes/Guin%C3%A9_Bissau_Relat%C3%B3rio_do_HHFA_2023.pdf#page=33",
+        "https://stat-guinebissau.com/Menu_principal/IV_RGPH/rgph1/projecoes/Guin%C3%A9_Bissau_Relat%C3%B3rio_do_HHFA_2023.pdf#page=49",
+        "https://stat-guinebissau.com/Menu_principal/IV_RGPH/rgph1/projecoes/Guin%C3%A9_Bissau_Relat%C3%B3rio_do_HHFA_2023.pdf#page=50"
+      ]
+    },
+    {
+      "query": "\"Guinea-Bissau\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.com",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures",
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-158th-session-of-the-executive-board-2-february-2026"
+      ]
+    },
+    {
+      "query": "site:stat-guinebissau.com número de hospitais Guiné Bissau hospitais nacionais regionais setor privado",
+      "leads": [
+        "https://stat-guinebissau.com/Menu_principal/IV_RGPH/rgph1/projecoes/Guin%C3%A9_Bissau_Relat%C3%B3rio_do_HHFA_2023.pdf#page=50",
+        "https://stat-guinebissau.com/Menu_principal/IV_RGPH/rgph1/projecoes/Guin%C3%A9_Bissau_Relat%C3%B3rio_do_HHFA_2023.pdf#page=49",
+        "https://stat-guinebissau.com/Menu_principal/IV_RGPH/rgph1/projecoes/Guin%C3%A9_Bissau_Relat%C3%B3rio_do_HHFA_2023.pdf#page=30"
+      ]
+    },
+    {
+      "query": "site:gw Guinea-Bissau ministério saúde número de hospitais públicos privados anuário estatístico",
+      "leads": [
+        "https://www.inasa.gw/wp-content/uploads/2024/06/Anuario-estatistico-2022.pdf#page=19",
+        "https://convencaocidada.gw/assets/docs/anexos/8c55d60a-8e45-4687-950c-1a0970c09cab_Plano_Nacional_de_Desenvolvimento_Sanit%C3%A1rio_%28PNDS_III%29_2023-2028.pdf#page=42",
+        "https://www.convencaocidada.gw/assets/tematicas/anexos/Plano%20Nacional%20de%20Desenvolvimento%20Sanit%C3%A1rio%20%28PNDS%20III%29%202023-2028.pdf#page=42"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.stat-guinebissau.com/",
+      "utc": "2026-12-30T22:47:22.797107+00:00",
+      "http": 200,
+      "sha256": "192523c5d3616297b087110a2eea3fc89afacca3f2b8ef76dd373ace54a31b15",
+      "links": [
+        "https://www.stat-guinebissau.com/",
+        "https://www.stat-guinebissau.com/Menu_principal/Estatisticas/anuarios_est.html",
+        "https://www.stat-guinebissau.com/Menu_principal/IV_RGPH/rgph1/projecoes/Anuario Final_de_Estatisticas_Vitais.pdf"
+      ]
+    },
+    {
+      "url": "https://www.stat-guinebissau.com/sitemap.xml",
+      "utc": "2026-12-30T22:47:24.649075+00:00",
+      "http": 200,
+      "sha256": "9b939688ca6736fffe1487d627ffb0b691e5164cebb74bfd5526a8667319ab79",
+      "links": []
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "GNB",
+    "country": "Guinea-Bissau",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/GNB.json"
+  },
+  "accepted_evidence": {
+    "iso3": "GNB",
+    "country": "Guinea-Bissau",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.stat-guinebissau.com/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.stat-guinebissau.com/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

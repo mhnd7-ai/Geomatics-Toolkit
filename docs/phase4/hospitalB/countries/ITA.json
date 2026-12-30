@@ -1,0 +1,106 @@
+{
+  "iso3": "ITA",
+  "country": "Italy",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:it Italy numero di ospedali pubblici privati statistiche 2025",
+      "leads": [
+        "https://agensalute.it/2026/01/14/aodi-amsi-umem-oltre-1-milione-di-professionisti-reggono-sistema-privato-sono-loro-la-nostra-forza-silenziosa/",
+        "https://www.pubblicazioni.enea.it/download.html?catid=3&id=698%3Ala-consistenza-del-parco-immobiliare-nazionale&task=download.send#page=39",
+        "https://www.pubblicazioni.enea.it/download/send/3-edizioni-enea/698-la-consistenza-del-parco-immobiliare-nazionale.html#page=39"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.istat.it/",
+      "utc": "2026-12-30T22:47:29.518812+00:00",
+      "http": 200,
+      "sha256": "87e163d0e78a5bbfc9cf7fbf3a3dd08c797d64ab190c5bc94c6ef0c50498270b",
+      "links": [
+        "https://www.istat.it/statistiche-per-temi/societa-e-istituzioni/salute-e-sanita/",
+        "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/studenti-e-docenti/statistica-e-cittadinanza/",
+        "https://www.istat.it/bando-di-gara/cig-be7b1f2c2a-servizio-di-registrazione-su-supporti-informatici-dei-dati-dei-modelli-cartacei-ed-elettronici-e-servizi-strumentali-relativi-alle-indagini-statistiche-dellistat-della-durata/",
+        "https://www.istat.it/classificazioni-e-strumenti/metodi-e-software-del-processo-statistico/",
+        "https://www.istat.it/classificazioni-e-strumenti/metodi-e-software-del-processo-statistico/fase-di-analisi/",
+        "https://www.istat.it/classificazioni-e-strumenti/metodi-e-software-del-processo-statistico/fase-di-elaborazione/",
+        "https://www.istat.it/classificazioni-e-strumenti/metodi-e-software-del-processo-statistico/fase-di-progettazione/",
+        "https://www.istat.it/classificazioni-e-strumenti/metodi-e-software-del-processo-statistico/fase-di-raccolta/",
+        "https://www.istat.it/classificazioni-e-strumenti/schema-il-catalogo-nazionale-della-semantica-dei-dati/",
+        "https://www.istat.it/comunicati-e-analisi/pubblicazioni/rivista-di-statistica-ufficiale/",
+        "https://www.istat.it/comunicati-e-analisi/statistiche-sperimentali/",
+        "https://www.istat.it/comunicati-e-analisi/statistiche-sperimentali/analisi-e-quadri-interpretativi/"
+      ]
+    },
+    {
+      "url": "https://www.istat.it/sitemap.xml",
+      "utc": "2026-12-30T22:47:32.624787+00:00",
+      "http": 200,
+      "sha256": "18a2cb4a297d737a0c398532d6183ba3d609bfb6667e5b7f76ecfb1fcde19305",
+      "links": [
+        "https://www.istat.it/archives-sitemap.xml",
+        "https://www.istat.it/category-sitemap.xml",
+        "https://www.istat.it/page-sitemap.xml",
+        "https://www.istat.it/post-sitemap.xml",
+        "https://www.istat.it/post-sitemap10.xml",
+        "https://www.istat.it/post-sitemap11.xml",
+        "https://www.istat.it/post-sitemap12.xml",
+        "https://www.istat.it/post-sitemap13.xml",
+        "https://www.istat.it/post-sitemap14.xml",
+        "https://www.istat.it/post-sitemap15.xml",
+        "https://www.istat.it/post-sitemap16.xml",
+        "https://www.istat.it/post-sitemap2.xml"
+      ]
+    }
+  ],
+  "decision_note": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+  "review": {
+    "iso3": "ITA",
+    "country": "Italy",
+    "previous": 1055,
+    "current": 1055,
+    "year": 2024,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "recent",
+    "publisher": "OECD",
+    "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "countries/ITA.json"
+  },
+  "accepted_evidence": {
+    "iso3": "ITA",
+    "country": "Italy",
+    "hospitals": 1055,
+    "year": 2024,
+    "publisher": "OECD",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "source validated",
+    "definition": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+    "office": "https://www.istat.it/",
+    "retrieved": "2026-12-30T22:52:09.441973+00:00",
+    "sha256": "b22184d7185f88115d6f907bca4855f542d83b06a49abf22bdfce4d99f9ecabc",
+    "missing_reason": "",
+    "alternative": "https://www.istat.it/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

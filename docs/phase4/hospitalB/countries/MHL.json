@@ -1,0 +1,113 @@
+{
+  "iso3": "MHL",
+  "country": "Marshall Islands",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gov.mh Marshall Islands ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://mof.gov.mh/wp-content/uploads/2024/12/Annexure-J-National-baseline.pdf#page=27",
+        "https://mof.gov.mh/wp-content/uploads/2024/12/D19-ESIA-ESMP_Rev-2-reduced.pdf#page=98",
+        "https://mof.gov.mh/wp-content/uploads/2024/12/Annexure-J-National-baseline.pdf#page=26"
+      ]
+    },
+    {
+      "query": "Marshall Islands \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Marshall Islands annual report filetype:pdf",
+      "leads": [
+        "https://mchb.tvisdata.hrsa.gov/Admin/FileUpload/DownloadStateUploadedPdf?filetype=PrintVersion&state=MH&year=2024#page=62",
+        "https://mchb.tvisdata.hrsa.gov/Narratives/IIF4HealthReform/9cabf8ed-fec5-4495-b2cc-5f7ffc1737aa",
+        "https://unfccc.int/sites/default/files/resource/NAP-RMI-2023.pdf#page=55"
+      ]
+    },
+    {
+      "query": "site:gov.mh Marshall Islands ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://mof.gov.mh/wp-content/uploads/2024/12/Annexure-J-National-baseline.pdf#page=27",
+        "https://mof.gov.mh/wp-content/uploads/2024/12/D19-ESIA-ESMP_Rev-2-reduced.pdf#page=98",
+        "https://mof.gov.mh/wp-content/uploads/2024/12/Annexure-J-National-baseline.pdf#page=26"
+      ]
+    },
+    {
+      "query": "\"Marshall Islands\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    },
+    {
+      "query": "site:gov.mh two hospitals in 2019 Majuro Ebeye health annual report number hospitals 2022",
+      "leads": [
+        "https://mof.gov.mh/wp-content/uploads/2024/12/Annexure-J-National-baseline.pdf#page=27",
+        "https://mof.gov.mh/wp-content/uploads/2024/12/D19-ESIA-ESMP_Rev-2-reduced.pdf#page=98",
+        "https://mof.gov.mh/wp-content/uploads/2024/12/PA3000-RHD-RP-ES-0001-MIMIP-ESMP-Draft01-GV-180324-2129.pdf#page=28"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.rmiembassyus.org/",
+      "utc": "2026-12-30T22:47:47.286920+00:00",
+      "http": 200,
+      "sha256": "bd769aa27d727780efcbd9ff74692191145e7f038848a5db6b6ea5ee7f84ce28",
+      "links": []
+    },
+    {
+      "url": "https://www.rmiembassyus.org/sitemap.xml",
+      "utc": "2026-12-30T22:47:48.836584+00:00",
+      "http": 200,
+      "sha256": "5224a38c491c2d29bb1ed2a786325330b3eb1bdc2f37ebbfb6b9083a97b1e0a3",
+      "links": [
+        "https://www.rmiembassyus.org/news/health-alert-confirmed-two-cases-of-coronavirus-in-marshall-islands",
+        "https://www.rmiembassyus.org/news/health-alert-coronavirus-pneumonia"
+      ]
+    }
+  ],
+  "decision_note": "Two named hospitals repeated in national baseline, no verified observation year.",
+  "review": {
+    "iso3": "MHL",
+    "country": "Marshall Islands",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/MHL.json"
+  },
+  "accepted_evidence": {
+    "iso3": "MHL",
+    "country": "Marshall Islands",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.rmiembassyus.org/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.rmiembassyus.org/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": 2,
+    "snapshot_period": "2020-05-24",
+    "snapshot_publisher": "Marshall Islands / World Bank",
+    "snapshot_definition": "RMI ESMF section 5.2.1, named hospitals in Majuro and Ebeye. Excludes quarantine site. Observation year unspecified.",
+    "snapshot_source_url": "https://documents1.worldbank.org/curated/en/559481629137935248/pdf/Environmental-and-Social-Management-Framework-ESMF-RMI-COVID-19-Emergency-Response-Project-P173887.pdf",
+    "snapshot_retrieved": "2026-12-30T22:53:57.083855+00:00",
+    "snapshot_sha256": "2857f609d293784ef14f260d4e4893557d595a0f355f65981299224bfbd5b54b",
+    "snapshot_cache": "hit",
+    "status": "publication snapshot only"
+  },
+  "document_sha256": null
+}

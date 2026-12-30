@@ -1,0 +1,71 @@
+{
+  "iso3": "BLR",
+  "country": "Belarus",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:by Belarus ministry health annual statistics number hospitals public private total 2025",
+      "leads": [
+        "https://belmarket.by/news/ed7eae76-b724-45f4-9f10-1877c4236afe",
+        "https://www.belnovosti.by/obshchestvo/v-belarusi-obespechennost-vrachami-sostavlyaet-466-na-10-tys-chelovek-vyshe-chem-v",
+        "https://grodnoprofzdrav.by/ru/events/actual/skolko_v_belarusi_vrachej_i_medsester_i_kak_chasto_k_nim_obrashchayutsya_za_pomoshchyu_rasskazali_v_belstate__.html"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://belstat.gov.by",
+      "utc": "2026-12-30T22:46:59.332492+00:00",
+      "error": "TimeoutError"
+    }
+  ],
+  "decision_note": "Table 3.1, pp.73–74, end-year inpatient institutions",
+  "review": {
+    "iso3": "BLR",
+    "country": "Belarus",
+    "previous": 564,
+    "current": 564,
+    "year": 2024,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "recent",
+    "publisher": "CIS-Stat",
+    "url": "https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344",
+    "evidence": "countries/BLR.json"
+  },
+  "accepted_evidence": {
+    "iso3": "BLR",
+    "country": "Belarus",
+    "hospitals": 564,
+    "year": 2024,
+    "publisher": "CIS-Stat",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344",
+    "evidence": "source validated",
+    "definition": "Table 3.1, pp.73–74, end-year inpatient institutions",
+    "office": "http://belstat.gov.by",
+    "retrieved": "2026-12-30T22:54:09.537541+00:00",
+    "sha256": "8680c0285ddf809ff3a2292d8565c85487841e9e47cb8ac2855d919f0f20c3ba",
+    "missing_reason": "",
+    "alternative": "http://belstat.gov.by",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

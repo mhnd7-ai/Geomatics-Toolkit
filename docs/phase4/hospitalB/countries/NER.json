@@ -1,0 +1,125 @@
+{
+  "iso3": "NER",
+  "country": "Niger",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:org Niger annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://stat-niger.org/wp-content/uploads/annuaire_bulletin/annuaire/ministere_sante/Annuaire_Statistiques_Sanitaire_2025.pdf#page=6",
+        "https://www.stat-niger.org/wp-content/uploads/niger_en_chiffres/niger_chiffres_2023_2025_edition_2026.pdf#page=36",
+        "https://bsdd-creg.org/policy-briefs/"
+      ]
+    },
+    {
+      "query": "Niger \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Niger annual report filetype:pdf",
+      "leads": [
+        "https://umoatitres.org/wp-content/uploads/2026/05/UT_NI_2022_NIGER-VA-FINAL.pdf#page=14",
+        "https://www.umoatitres.org/wp-content/uploads/2023/02/UT_NI_2022_NIGER-VA-FINAL.pdf#page=14",
+        "https://www.abexpo.com/content/dam/Informa/medic-west-africa/english/2024/downloads/MWA24-HEALTHCARE%20INFRASTRUCTURE-Report.pdf#page=10"
+      ]
+    },
+    {
+      "query": "site:org Niger annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://stat-niger.org/wp-content/uploads/annuaire_bulletin/annuaire/ministere_sante/Annuaire_Statistiques_Sanitaire_2025.pdf#page=6",
+        "https://www.stat-niger.org/wp-content/uploads/niger_en_chiffres/niger_chiffres_2023_2025_edition_2026.pdf#page=36",
+        "https://stat-niger.org/wp-content/uploads/annuaire_bulletin/annuaire/ministere_sante/Annuaire_2022_V09_11_2023.pdf#page=5"
+      ]
+    },
+    {
+      "query": "\"Niger\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": [
+        "https://www.who.int/teams/digital-health-and-innovation/global-repository-on-national-digital-health-strategies",
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-156th-session-of-the-executive-board-3-february-2025",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    },
+    {
+      "query": "site:ne Niger annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://snis.ne/annuaires-statistiques/",
+        "https://www.bnee.ne/wp-content/uploads/2025/06/Rapport-PAR_-VF-CLEAN-revue-FFFF.pdf#page=56",
+        "https://www.msppas.ne/?page_id=176"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.stat-niger.org/",
+      "utc": "2026-12-30T22:47:52.757950+00:00",
+      "http": 200,
+      "sha256": "ea4e083587f2d0a48bbca6b263e515b99c20e13fbc6fe49bba76deb4fc05e035",
+      "links": [
+        "https://www.stat-niger.org/?rapport_enquete=enquetes-demographiques-et-de-sante-eds",
+        "https://www.stat-niger.org/",
+        "https://www.stat-niger.org/?p=6555",
+        "https://www.stat-niger.org/?page_id=1413",
+        "https://www.stat-niger.org/?page_id=1473",
+        "https://www.stat-niger.org/?page_id=1554",
+        "https://www.stat-niger.org/?page_id=1555",
+        "https://www.stat-niger.org/?page_id=500",
+        "https://www.stat-niger.org/?pub_demo_social=autres-publications-2",
+        "https://www.stat-niger.org/?pub_eco=bulletin-des-statistiques-du-commerce-exterieur",
+        "https://www.stat-niger.org/?pub_eco=bulletin-trimestriel-des-statistiques",
+        "https://www.stat-niger.org/anado/"
+      ]
+    },
+    {
+      "url": "https://www.stat-niger.org/sitemap.xml",
+      "utc": "2026-12-30T22:47:55.675139+00:00",
+      "http": 200,
+      "sha256": "04a00bf1c202c04ecddfbcf88096db8433ef97a047d7d9eccfa3c350b53dda98",
+      "links": []
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "NER",
+    "country": "Niger",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/NER.json"
+  },
+  "accepted_evidence": {
+    "iso3": "NER",
+    "country": "Niger",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.stat-niger.org/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.stat-niger.org/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

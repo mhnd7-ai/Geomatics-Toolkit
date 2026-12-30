@@ -1,0 +1,125 @@
+{
+  "iso3": "BWA",
+  "country": "Botswana",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:bw Botswana ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.moh.gov.bw/about_us_departments.html",
+        "https://www.statsbots.org.bw/sites/default/files/publications/Stats%20Update%20March%202023.pdf#page=2",
+        "https://www.statsbots.ote.bw/sites/default/files/publications/Stats%20Update%20September%202023_0.pdf#page=2"
+      ]
+    },
+    {
+      "query": "Botswana \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Botswana annual report filetype:pdf",
+      "leads": [
+        "https://www.healthdatacollaborative.org/fileadmin/uploads/hdc/Documents/2023/Documents/CEPA_Final_Report_HDC_External_evaluation_Country_Case_Studies_13102023.pdf#page=4",
+        "https://www.unaids.org/sites/default/files/media/documents/botswana-evaluation-hiv-primary-health-care_en.pdf#page=18",
+        "https://documents1.worldbank.org/curated/en/099060524132537700/pdf/P1799331bc3e990f1b37e1693ef01f1cdb.pdf#page=19"
+      ]
+    },
+    {
+      "query": "site:bw Botswana ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.statsbots.ote.bw/sites/default/files/publications/Stats%20Update%20September%202023_0.pdf#page=2",
+        "https://www.statsbots.org.bw/sites/default/files/publications/Stats%20Update%20June%202022.pdf#page=2",
+        "https://www.statsbots.ote.bw/sites/default/files/documents/Statistics%20Botswana%20Annual%20Report%202021-22.pdf#page=58"
+      ]
+    },
+    {
+      "query": "\"Botswana\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.bw",
+      "leads": [
+        "https://www.who.int/teams/digital-health-and-innovation/global-repository-on-national-digital-health-strategies"
+      ]
+    },
+    {
+      "query": "site:gov.bw \"hospitals\" number Botswana hospitals public and private total in 2022 district primary",
+      "leads": [
+        "https://dailynews.gov.bw/news-detail/81634",
+        "https://www.moh.gov.bw/about_us_departments.html",
+        "https://dailynews.gov.bw/common_up/dailynews/dailynews_pdf/09-09-2024_09-13-09_1725865989_dailynews_pdf.pdf#page=12"
+      ]
+    },
+    {
+      "query": "site:statsbots.org.bw total hospitals Botswana health facilities district primary hospital private  health statistics hospitals Botswana",
+      "leads": [
+        "https://www.statsbots.org.bw/sites/default/files/Botswana%20Maternal%20Mortality%20Ratio%202022.pdf#page=15",
+        "https://www.statsbots.org.bw/sites/default/files/Botswana%20Maternal%20Mortality%20Ratio%20%202019.pdf#page=12",
+        "https://www.statsbots.org.bw/sites/default/files/publications/Botswana%20Mortality%20Ratio%202021.pdf#page=15"
+      ]
+    },
+    {
+      "query": "site:bw insurance accreditation register hospital licensing private hospitals government hospital list",
+      "leads": [
+        "https://www.moh.gov.bw/health_care.html",
+        "https://dailynews.gov.bw/news-detail/87909",
+        "https://www.botswanatourism.co.bw/index.php/travel-info/health"
+      ]
+    },
+    {
+      "query": "site:gov.bw dipatela palo Botswana dipatela tsa puso",
+      "leads": [
+        "https://dailynews.gov.bw/news-detail/22355",
+        "https://dailynews.gov.bw/news-detail/8108",
+        "https://parliament.gov.bw/documents/DAILY-HANSARD-12-FEBRUARY-2025--Budget-Meeting--Mixed-Version--2nd-Meeting-of-the-1st-Session-of-the-13th-Parliament_04_17_53_12_06_2025.pdf#page=25"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.cso.gov.bw/",
+      "utc": "2026-12-30T22:47:02.908384+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "BWA",
+    "country": "Botswana",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/BWA.json"
+  },
+  "accepted_evidence": {
+    "iso3": "BWA",
+    "country": "Botswana",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.cso.gov.bw/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.cso.gov.bw/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

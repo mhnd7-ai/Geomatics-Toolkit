@@ -16,6 +16,7 @@ from .geo_store import Cache, safe_url
 from .health_data import number
 from .hospital_updates import PDF
 from .hospital_evidence import EDITIONS as HOSPITAL_EDITIONS
+from .hospital_national import RECORDS as NATIONAL_HOSPITALS
 from .hospital_sources import TABLES as HOSPITAL_TABLES
 from .psa_facilities import TABLES
 from .singapore_schools import METRICS as SG_METRICS, MOE, REGIONAL
@@ -58,6 +59,7 @@ ROUTES = {
     "eHealth Africa via HDX": ("NGA", "facility_records"),
 }
 ROUTES.update({k: (" ".join(v[-1]), "hospitals") for k,v in HOSPITAL_EDITIONS.items()})
+ROUTES.update({k: (v[0], "hospitals") for k,v in NATIONAL_HOSPITALS.items()})
 ROUTES.update({k: (v[0], "hospitals") for k, v in HOSPITAL_TABLES.items()})
 ROUTES.update({k: ("", v) for k, v in FIELDS.items()})
 ROUTES.update({k: (v[0], " ".join(v[-1])) for k, v in EDITIONS.items()})

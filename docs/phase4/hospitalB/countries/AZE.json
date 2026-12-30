@@ -1,0 +1,106 @@
+{
+  "iso3": "AZE",
+  "country": "Azerbaijan",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:az Azerbaijan ministry health annual statistics number hospitals public private total 2025",
+      "leads": [
+        "https://stat.gov.az/menu/6/statistical_yearbooks/source/healthcare_2026.pdf#page=29",
+        "https://stat.gov.az/menu/6/statistical_yearbooks/source/healthcare_2026.pdf#page=86",
+        "https://statistika.az/en/gosterici/DT_AF_001/xestexana-muessiselerinin-sayi-eded"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.stat.gov.az/?lang=en",
+      "utc": "2026-12-30T22:46:55.201896+00:00",
+      "http": 200,
+      "sha256": "bc616b58236415626ee0a3fd468c7c94683b1a0a084e7e5284b7656e874ba7c4",
+      "links": [
+        "https://www.stat.gov.az/source/healthcare/?lang=en",
+        "https://www.stat.gov.az/menu/15/?lang=en",
+        "https://www.stat.gov.az/menu/2/bmt_principles/BMTprinciples_en.pdf",
+        "https://www.stat.gov.az/menu/2/eurostat/EuroStatCode_en.pdf",
+        "https://www.stat.gov.az/menu/2/freedom_info/freedom_info.pdf",
+        "https://www.stat.gov.az/menu/2/reports/?lang=en",
+        "https://www.stat.gov.az/menu/2/ssc_board/?lang=en",
+        "https://www.stat.gov.az/menu/2/statistic_council/?lang=en",
+        "https://www.stat.gov.az/menu/2/structure/?lang=en",
+        "https://www.stat.gov.az/menu/2/work_program/?lang=en",
+        "https://www.stat.gov.az/menu/3/Legislation/?lang=en",
+        "https://www.stat.gov.az/menu/3/Legislation/statute_d_az.pdf"
+      ]
+    },
+    {
+      "url": "https://www.stat.gov.az/sitemap.xml",
+      "utc": "2026-12-30T22:46:58.955635+00:00",
+      "http": 200,
+      "sha256": "0e4b1879298fde3bca970f61f83c31ea13bfe3980776f79e4078ad7987dca59b",
+      "links": [
+        "https://www.stat.gov.az/source/healthcare/",
+        "https://www.stat.gov.az/menu/15/",
+        "https://www.stat.gov.az/menu/2/bmt_principles/BMTprinciples.pdf",
+        "https://www.stat.gov.az/menu/2/eurostat/EuroStatCode.pdf",
+        "https://www.stat.gov.az/menu/2/freedom_info/freedom_info.pdf",
+        "https://www.stat.gov.az/menu/2/regulations/stat_req.pdf",
+        "https://www.stat.gov.az/menu/2/ssc_board/",
+        "https://www.stat.gov.az/menu/2/statistic_council/",
+        "https://www.stat.gov.az/menu/2/structure/",
+        "https://www.stat.gov.az/menu/2/work_program/",
+        "https://www.stat.gov.az/menu/3/Legislation/",
+        "https://www.stat.gov.az/menu/3/Legislation/statute_d_az.pdf"
+      ]
+    }
+  ],
+  "decision_note": "Table 3.1, pp.73–74, end-year inpatient institutions",
+  "review": {
+    "iso3": "AZE",
+    "country": "Azerbaijan",
+    "previous": 350,
+    "current": 350,
+    "year": 2024,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "recent",
+    "publisher": "CIS-Stat",
+    "url": "https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344",
+    "evidence": "countries/AZE.json"
+  },
+  "accepted_evidence": {
+    "iso3": "AZE",
+    "country": "Azerbaijan",
+    "hospitals": 350,
+    "year": 2024,
+    "publisher": "CIS-Stat",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344",
+    "evidence": "source validated",
+    "definition": "Table 3.1, pp.73–74, end-year inpatient institutions",
+    "office": "https://www.stat.gov.az/?lang=en",
+    "retrieved": "2026-12-30T22:54:09.537541+00:00",
+    "sha256": "8680c0285ddf809ff3a2292d8565c85487841e9e47cb8ac2855d919f0f20c3ba",
+    "missing_reason": "",
+    "alternative": "https://www.stat.gov.az/?lang=en",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

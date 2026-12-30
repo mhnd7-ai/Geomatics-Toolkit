@@ -1,0 +1,106 @@
+{
+  "iso3": "LBY",
+  "country": "Libya",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ly Libya عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي",
+      "leads": [
+        "https://www.gia.gov.ly/wp-content/uploads/2025/01/2023czxs9iI_eAfVh3o_compressed.pdf#page=72",
+        "https://seha.ly/media/legislation/2022R1A7WwD.pdf#page=55",
+        "https://www.gia.gov.ly/wp-content/uploads/2025/01/2023czxs9iI_eAfVh3o_compressed.pdf#page=98"
+      ]
+    },
+    {
+      "query": "site:gov.ly المستشفيات العامة والخاصة عدد المستشفيات اجمالي",
+      "leads": [
+        "https://npc.gov.ly/vocihaf/2020/10/%D8%A7%D9%84%D8%A5%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D9%84%D9%84%D8%B5%D8%AD%D8%A9-%D9%81%D9%8A-%D9%84%D9%8A%D8%A8%D9%8A%D8%A72013.pdf#page=18",
+        "https://npc.gov.ly/vocihaf/2023/09/%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A-%D9%84%D9%84%D8%B5%D8%AD%D9%87-2023.pdf#page=51",
+        "https://www.gia.gov.ly/wp-content/uploads/2025/01/2023czxs9iI_eAfVh3o_compressed.pdf#page=72"
+      ]
+    },
+    {
+      "query": "site:ly Libya عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.gia.gov.ly/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9/",
+        "https://www.gia.gov.ly/wp-content/uploads/2025/01/2023czxs9iI_eAfVh3o_compressed.pdf#page=72",
+        "https://seha.ly/media/legislation/2022R1A7WwD.pdf#page=55"
+      ]
+    },
+    {
+      "query": "\"Libya\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.ly",
+      "leads": [
+        "https://www.emro.who.int/images/stories/sudan/WHO-Sudan-conflict-situation-report-15_June_16_July_2023.pdf?ua=1#page=2",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    },
+    {
+      "query": "site:libyahealthwatch.com مجموع المستشفيات القطاع الخاص والعام ليبيا عدد المستشفيات",
+      "leads": []
+    },
+    {
+      "query": "site:ly دليل المستشفيات الخاصة المرخصة التأمين الصحي المستشفيات",
+      "leads": [
+        "https://febp.ly/%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86-%D9%81%D9%8A-%D9%84%D9%8A%D8%A8%D9%8A%D8%A7-%D8%B1%D9%81%D8%A7%D9%87%D9%8A%D8%A9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%88%D8%B1%D9%82-%D9%88%D9%85%D8%B9%D8%A7/",
+        "https://security-legislation.ly/latest-laws/law-no-20-of-2010-on-health-insurance/",
+        "https://sic.ly/categories/%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5/%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A/"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.bsc.ly/",
+      "utc": "2026-12-30T22:47:38.173476+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "Ministry workforce and sector tables do not certify complete coverage of facilities.",
+  "review": {
+    "iso3": "LBY",
+    "country": "Libya",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/LBY.json"
+  },
+  "accepted_evidence": {
+    "iso3": "LBY",
+    "country": "Libya",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.bsc.ly/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.bsc.ly/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,103 @@
+{
+  "iso3": "BGD",
+  "country": "Bangladesh",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gov.bd Bangladesh সরকারি বেসরকারি মোট হাসপাতালের সংখ্যা স্বাস্থ্য অধিদপ্তর",
+      "leads": [
+        "https://dashboard.dghs.gov.bd/osource/images/docs/vpr/Press-release-of-19-03-2025.pdf#page=6",
+        "https://dashboard.dghs.gov.bd/osource/images/docs/vpr/Press-release-of-13-09-2024.pdf#page=6",
+        "https://dashboard.dghs.gov.bd/osource/images/docs/vpr/Press-release-of-23-10-2024.pdf#page=4"
+      ]
+    },
+    {
+      "query": "site:gov.bd total number of hospitals Bangladesh private public hospital count hospitals clinics separate census",
+      "leads": [
+        "https://www.boi.gov.bd/storage/app/uploads/public/67a/c8b/849/67ac8b84959cb378427533.pdf#page=3",
+        "https://www.boi.gov.bd/storage/app/uploads/public/62e/0db/1f2/62e0db1f2348e323730184.pdf#page=15",
+        "https://niport.gov.bd/sites/default/files/files/niport.portal.gov.bd/miscellaneous_info/3db77c6a_933c_41c0_9e0d_8f2f7eeda35f/2020-08-23-18-05-04fe707a844e61d6283d39ff2311b8a0.pdf#page=40"
+      ]
+    },
+    {
+      "query": "site:gov.bd Bangladesh সরকারি বেসরকারি মোট হাসপাতালের সংখ্যা স্বাস্থ্য অধিদপ্তর before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://dashboard.dghs.gov.bd/osource/images/docs/vpr/Press-release-of-19-03-2025.pdf#page=6",
+        "https://dashboard.dghs.gov.bd/osource/images/docs/vpr/Press-release-of-13-09-2024.pdf#page=6",
+        "https://dashboard.dghs.gov.bd/osource/images/docs/vpr/Press-release-of-23-10-2024.pdf#page=4"
+      ]
+    },
+    {
+      "query": "\"Bangladesh\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.bd",
+      "leads": [
+        "https://gedkp.gov.bd/wp-content/uploads/2025/04/7.-Final-Report-of-Task-Force-April-2025.pdf#page=209",
+        "https://dgda.gov.bd/sites/default/files/files/dgda.portal.gov.bd/annual_reports/ef26fc8c_ce3e_4ed0_8059_46f3f591a577/2024-07-08-11-17-90a26d9ef0cc3c5d578b495d0d74ca42.pdf#page=65",
+        "https://www.boi.gov.bd/storage/app/uploads/public/62e/0db/1f2/62e0db1f2348e323730184.pdf#page=39"
+      ]
+    },
+    {
+      "query": "site:gov.bd insurance accreditation register hospital licensing private hospitals government hospital list",
+      "leads": [
+        "https://hospitaldghs.gov.bd/component-wise-priority-activities/",
+        "https://hospitaldghs.gov.bd/qis/",
+        "https://hospitaldghs.gov.bd/about-us/"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.bbs.gov.bd/",
+      "utc": "2026-12-30T22:46:57.595861+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "Bed tables and combined private hospitals and clinics lack a comparable national hospital-only denominator.",
+  "review": {
+    "iso3": "BGD",
+    "country": "Bangladesh",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/BGD.json"
+  },
+  "accepted_evidence": {
+    "iso3": "BGD",
+    "country": "Bangladesh",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.bbs.gov.bd/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.bbs.gov.bd/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

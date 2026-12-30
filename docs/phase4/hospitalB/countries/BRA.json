@@ -1,0 +1,91 @@
+{
+  "iso3": "BRA",
+  "country": "Brazil",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:br Brazil ministério saúde número de hospitais públicos privados anuário estatístico 2027",
+      "leads": [
+        "https://tabnet.fiocruz.br/dash/dash_br01.html",
+        "https://www.anahp.com.br/wp-content/uploads/2026/12/Balanco_Observatorio_Anahp_Dezembro_VF_2.pdf#page=19",
+        "https://www.anahp.com.br/wp-content/uploads/2026/12/Observatorio_Anahp_Dezembro_v1.pdf#page=4"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ibge.gov.br/",
+      "utc": "2026-12-30T22:47:00.134771+00:00",
+      "http": 200,
+      "sha256": "c8b6a33c0c8df64fdb179be44b7fbfb729bcff36952defd1fb5dd56f0973daac",
+      "links": [
+        "https://www.ibge.gov.br/estatisticas/sociais/saude.html",
+        "https://www.ibge.gov.br/acesso-informacao/estatisticas.html",
+        "https://www.ibge.gov.br/estatisticas/downloads-estatisticas.html",
+        "https://www.ibge.gov.br/estatisticas/economicas/agricultura-e-pecuaria.html",
+        "https://www.ibge.gov.br/estatisticas/economicas/agricultura-e-pecuaria/19068-prognostico-da-safra.html",
+        "https://www.ibge.gov.br/estatisticas/economicas/agricultura-e-pecuaria/9201-levantamento-sistematico-da-producao-agricola.html",
+        "https://www.ibge.gov.br/estatisticas/economicas/comercio.html",
+        "https://www.ibge.gov.br/estatisticas/economicas/contas-nacionais.html",
+        "https://www.ibge.gov.br/estatisticas/economicas/financas-publicas.html",
+        "https://www.ibge.gov.br/estatisticas/economicas/industria.html",
+        "https://www.ibge.gov.br/estatisticas/economicas/industria/9294-pesquisa-industrial-mensal-producao-fisica-brasil.html",
+        "https://www.ibge.gov.br/estatisticas/economicas/outras-estatisticas-economicas.html"
+      ]
+    },
+    {
+      "url": "https://www.ibge.gov.br/sitemap.xml",
+      "utc": "2026-12-30T22:47:02.286217+00:00",
+      "http": 302
+    }
+  ],
+  "decision_note": "ANS Table 11 CNES/MS June 2026. General + specialized hospitals, all payers. Excludes emergency units.",
+  "review": {
+    "iso3": "BRA",
+    "country": "Brazil",
+    "previous": 6610,
+    "current": 6610,
+    "year": 2026,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Brazil ANS CNES",
+    "url": "https://dadosabertos.ans.gov.br/FTP/PDA/caderno_de_informacao/2026/caderno_set26.html",
+    "evidence": "countries/BRA.json"
+  },
+  "accepted_evidence": {
+    "iso3": "BRA",
+    "country": "Brazil",
+    "hospitals": 6610,
+    "year": 2026,
+    "publisher": "Brazil ANS CNES",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://dadosabertos.ans.gov.br/FTP/PDA/caderno_de_informacao/2026/caderno_set26.html",
+    "evidence": "source validated",
+    "definition": "ANS Table 11 CNES/MS June 2026. General + specialized hospitals, all payers. Excludes emergency units.",
+    "office": "https://www.ibge.gov.br/",
+    "retrieved": "2026-12-30T22:53:35.570355+00:00",
+    "sha256": "fc012bfc537c0539cc86b55713e4b44213a0c393d0904fa29901b5629ea9f77a",
+    "missing_reason": "",
+    "alternative": "https://www.ibge.gov.br/",
+    "directory_count": 6124,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

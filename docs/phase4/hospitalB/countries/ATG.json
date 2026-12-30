@@ -1,0 +1,113 @@
+{
+  "iso3": "ATG",
+  "country": "Antigua and Barbuda",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ag Antigua and Barbuda ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://health.gov.ag/wp-content/uploads/2020/12/medical-transfer-guidelines-Aug-11-2020.pdf#page=1",
+        "https://ab.gov.ag/pdf/budget/2016_Budget_Summary.pdf#page=151",
+        "https://health.gov.ag/health-information-education/"
+      ]
+    },
+    {
+      "query": "Antigua and Barbuda \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Antigua and Barbuda annual report filetype:pdf",
+      "leads": [
+        "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/ATG_Antigua-and-Barbuda_National-Strategic-Plan-For-Health_2016-2020.pdf#page=23",
+        "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/ATG_Antigua-and-Barbuda_National-Business-Plan-for-Health_2008-2010.pdf#page=12",
+        "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/antigua-and-barbuda"
+      ]
+    },
+    {
+      "query": "site:ag Antigua and Barbuda ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://ab.gov.ag/pdf/budget/2016_Budget_Summary.pdf#page=151",
+        "https://health.gov.ag/health-information-education/",
+        "https://environment.gov.ag/wp-content/uploads/2025/10/Final-SOE-Report-Oct-18-2021.pdf#page=58"
+      ]
+    },
+    {
+      "query": "\"Antigua and Barbuda\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.ag",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures",
+        "https://portal-uat.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/details-concerning-data-exposure-tobacco-smoke"
+      ]
+    },
+    {
+      "query": "site:gov.ag Antigua Barbuda number hospitals private hospitals total 2022 hospitals health infrastructure",
+      "leads": [
+        "https://health.gov.ag/wp-content/uploads/2020/12/medical-transfer-guidelines-Aug-11-2020.pdf#page=1",
+        "https://chogm26.gov.ag/detail_page.php?page_id=travel_tips",
+        "https://environment.gov.ag/wp-content/uploads/2025/10/Final-SOE-Report-Oct-18-2021.pdf#page=58"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://statistics.gov.ag/about-us/",
+      "utc": "2026-12-30T22:46:52.613146+00:00",
+      "http": 200,
+      "sha256": "457d58d878250c46d3cf45dc7be64652db3e95ad3ef63ceda62e6ea743bba35c",
+      "links": [
+        "https://statistics.gov.ag/external-sector-statistics/",
+        "https://statistics.gov.ag/wp-content/uploads/2022/09/Statistics-Division_2018-for-Website.pdf"
+      ]
+    },
+    {
+      "url": "https://statistics.gov.ag/sitemap.xml",
+      "utc": "2026-12-30T22:46:54.965741+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "Public hospitals only. Private practices cannot be counted as hospitals.",
+  "review": {
+    "iso3": "ATG",
+    "country": "Antigua and Barbuda",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/ATG.json"
+  },
+  "accepted_evidence": {
+    "iso3": "ATG",
+    "country": "Antigua and Barbuda",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "https://statistics.gov.ag/about-us/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "https://statistics.gov.ag/about-us/",
+    "directory_count": 3,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

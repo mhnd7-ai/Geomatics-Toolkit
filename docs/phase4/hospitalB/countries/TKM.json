@@ -1,0 +1,110 @@
+{
+  "iso3": "TKM",
+  "country": "Turkmenistan",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:tm Turkmenistan число больничных учреждений статистика 2024",
+      "leads": [
+        "https://www.stat.gov.tm/storage/forms/69/26-forma-20-zdrav-manual-pdf.pdf#page=1",
+        "https://www.stat.gov.tm/en/pdf/download?file=%2Fstorage%2Fforms%2F69%2F7-forma-20-zdrav-manual-pdf.pdf&filename=7-forma-20-zdrav-manual-pdf.pdf#page=1",
+        "https://www.stat.gov.tm/storage/forms/69/26-forma-20-zdrav-form-example-pdf.pdf#page=2"
+      ]
+    },
+    {
+      "query": "Turkmenistan \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Turkmenistan annual report filetype:pdf",
+      "leads": [
+        "https://www.servicesepc.org/upload/countryReport/Doing_business_in_Turkmenistan_220801_172940.pdf#page=18",
+        "https://leatherindia.org/wp-content/uploads/2023/01/Doing-business-in-Turkmenistan.pdf#page=18",
+        "https://docstore.ohchr.org/SelfServices/FilesHandler.ashx?enc=hJgNuic5TDO8mMF5giSB7%2BNpSfoCUqZFlRMdRVgwgebWSWDcDNqSjO65duXQ2KFvYkc7LBsHcxiq55yS0XtWzQ%3D%3D"
+      ]
+    },
+    {
+      "query": "site:tm Turkmenistan число больничных учреждений статистика before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.stat.gov.tm/en/pdf/download?file=%2Fstorage%2Fforms%2F69%2F7-forma-20-zdrav-manual-pdf.pdf&filename=7-forma-20-zdrav-manual-pdf.pdf#page=1",
+        "https://www.stat.gov.tm/storage/forms/69/26-forma-20-zdrav-manual-pdf.pdf#page=1",
+        "https://www.stat.gov.tm/storage/forms/69/26-forma-20-zdrav-form-example-pdf.pdf#page=2"
+      ]
+    },
+    {
+      "query": "\"Turkmenistan\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.tm",
+      "leads": [
+        "https://www.mejlis.gov.tm/news/81?lang=en"
+      ]
+    },
+    {
+      "query": "site:stat.gov.tm keselhanalaryň sany saglygy goraýyş hassahana 2024",
+      "leads": [
+        "https://stat.gov.tm/storage/forms/65/3-forma-14-saglyk-manual-pdf.pdf#page=2",
+        "https://www.stat.gov.tm/storage/forms/70/8-forma-22-saglyk-form-example-pdf.pdf#page=2",
+        "https://editor.stat.gov.tm/pdf/download?form_column=manual_pdf&form_id=65#page=1"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://stat.gov.tm/en/about-us",
+      "utc": "2026-12-30T22:48:16.705799+00:00",
+      "http": 200,
+      "sha256": "42d8ef6fe310aa23f6b8b6d9c0caef673157b00854795e631ff5d85a1ccf58f6",
+      "links": [
+        "https://stat.gov.tm/en"
+      ]
+    },
+    {
+      "url": "https://stat.gov.tm/sitemap.xml",
+      "utc": "2026-12-30T22:48:19.798345+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "HFA_471 number of hospitals, ALL series, country-specific definitions.",
+  "review": {
+    "iso3": "TKM",
+    "country": "Turkmenistan",
+    "previous": 118,
+    "current": 118,
+    "year": 2014,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "historical",
+    "publisher": "WHO Europe HFA_471",
+    "url": "https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/",
+    "evidence": "countries/TKM.json"
+  },
+  "accepted_evidence": {
+    "iso3": "TKM",
+    "country": "Turkmenistan",
+    "hospitals": 118,
+    "year": 2014,
+    "publisher": "WHO Europe HFA_471",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/",
+    "evidence": "source validated",
+    "definition": "HFA_471 number of hospitals, ALL series, country-specific definitions.",
+    "office": "https://stat.gov.tm/en/about-us",
+    "retrieved": "2026-12-30T22:52:11.304937+00:00",
+    "sha256": "fbb39446017cdd9108debc9e78b79c80c4d152239c069befc6767b751b381b03",
+    "missing_reason": "",
+    "alternative": "https://stat.gov.tm/en/about-us",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

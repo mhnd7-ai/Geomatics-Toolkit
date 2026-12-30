@@ -1,0 +1,110 @@
+{
+  "iso3": "PNG",
+  "country": "Papua New Guinea",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:pg Papua New Guinea ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.health.gov.pg/pdf/WG_2023.pdf#page=16",
+        "https://www.ncdpha.gov.pg/Health%20Strategies/National%20Digital%20Health%20Strategy_June25-signed_03062025.pdf#page=66",
+        "https://health.gov.pg/pdf/SOPdm_2024.pdf#page=21"
+      ]
+    },
+    {
+      "query": "Papua New Guinea \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Papua New Guinea annual report filetype:pdf",
+      "leads": [
+        "https://health.gov.pg/pdf/SOPdm_2024.pdf#page=21",
+        "https://sustainabledevelopment.un.org/content/documents/26453VNR_2020_Papua_New_Guinea_Report.pdf#page=16",
+        "https://bmjopen.bmj.com/content/bmjopen/5/12/e009841.full.pdf#page=3"
+      ]
+    },
+    {
+      "query": "site:pg Papua New Guinea ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.health.gov.pg/pdf/WG_2023.pdf#page=16",
+        "https://health.gov.pg/pdf/SOPdm_2024.pdf#page=21",
+        "https://www.ncdpha.gov.pg/Health%20Strategies/National%20Digital%20Health%20Strategy_June25-signed_03062025.pdf#page=66"
+      ]
+    },
+    {
+      "query": "\"Papua New Guinea\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.pg",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-158th-session-of-the-executive-board-2-february-2026"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.nso.gov.pg/",
+      "utc": "2026-12-30T22:48:00.337704+00:00",
+      "http": 200,
+      "sha256": "ac1e1404cdd337e5f5cb2766eb7496cd8790be122b824530b3423a1960afdecf",
+      "links": [
+        "https://www.nso.gov.pg/statistics/health/",
+        "https://www.nso.gov.pg/census-surveys/demographic-and-health-survey/",
+        "https://www.nso.gov.pg",
+        "https://www.nso.gov.pg/",
+        "https://www.nso.gov.pg/statistics/economy/",
+        "https://www.nso.gov.pg/statistics/education/",
+        "https://www.nso.gov.pg/statistics/population/",
+        "https://www.nso.gov.pg/statistics/social/"
+      ]
+    },
+    {
+      "url": "https://www.nso.gov.pg/sitemap.xml",
+      "utc": "2026-12-30T22:48:05.144724+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "PNG",
+    "country": "Papua New Guinea",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/PNG.json"
+  },
+  "accepted_evidence": {
+    "iso3": "PNG",
+    "country": "Papua New Guinea",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.nso.gov.pg/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.nso.gov.pg/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

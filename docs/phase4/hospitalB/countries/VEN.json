@@ -1,0 +1,99 @@
+{
+  "iso3": "VEN",
+  "country": "Venezuela, Bolivarian Republic of",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ve Venezuela, Bolivarian Republic of ministerio de salud número total de hospitales públicos privados anuario estadístico",
+      "leads": [
+        "https://consejoderechoshumanos.gob.ve/wp-content/uploads/2020/09/Venezuela_en_cifras_2018.pdf#page=133",
+        "https://www.cgr.gob.ve/descargar/pdf...informes...gestion...2013...0000_INFORME_COMPLETO.pdf/pdf...informes...gestion...2013...0000_INFORME_COMPLETO.pdf#page=28",
+        "https://consejoderechoshumanos.gob.ve/wp-content/uploads/2020/09/Venezuela_en_cifras_2018.pdf#page=132"
+      ]
+    },
+    {
+      "query": "Venezuela, Bolivarian Republic of \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Venezuela, Bolivarian Republic of annual report filetype:pdf",
+      "leads": [
+        "https://saludpublica.mx/index.php/spm/es/article/download/5048/10031/20203?inline=1",
+        "https://www.saludpublica.mx/index.php/spm/en/article/download/5048/10031/20203?inline=1",
+        "https://studylib.net/doc/26029422/ernesto-iadanza--ed.----clinical-engineering-handbook-aca..."
+      ]
+    },
+    {
+      "query": "site:ve Venezuela, Bolivarian Republic of ministerio de salud número total de hospitales públicos privados anuario estadístico before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://consejoderechoshumanos.gob.ve/wp-content/uploads/2020/09/Venezuela_en_cifras_2018.pdf#page=133",
+        "https://www.cgr.gob.ve/descargar/pdf...informes...gestion...2013...0000_INFORME_COMPLETO.pdf/pdf...informes...gestion...2013...0000_INFORME_COMPLETO.pdf#page=28",
+        "https://consejoderechoshumanos.gob.ve/wp-content/uploads/2020/09/Venezuela_en_cifras_2018.pdf#page=132"
+      ]
+    },
+    {
+      "query": "\"Venezuela, Bolivarian Republic of\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.ve",
+      "leads": []
+    },
+    {
+      "query": "site:ve registro hospitales privados acreditados ministerio salud hospitales públicos",
+      "leads": [
+        "https://telesalud.com.ve/",
+        "https://adan.org.ve/documentos/LeyOrganicaSalud.pdf#page=10",
+        "https://ayuda.org.ve/"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ine.gov.ve/",
+      "utc": "2026-12-30T22:48:24.348737+00:00",
+      "error": "URLError"
+    }
+  ],
+  "decision_note": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+  "review": {
+    "iso3": "VEN",
+    "country": "Venezuela, Bolivarian Republic of",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/VEN.json"
+  },
+  "accepted_evidence": {
+    "iso3": "VEN",
+    "country": "Venezuela, Bolivarian Republic of",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.ine.gov.ve/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.ine.gov.ve/",
+    "directory_count": 348,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

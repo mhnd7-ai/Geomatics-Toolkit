@@ -1,0 +1,91 @@
+{
+  "iso3": "HUN",
+  "country": "Hungary",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:hu Hungary ministry health annual statistics number hospitals public private total 2025",
+      "leads": [
+        "https://www.ksh.hu/evkonyvek/2025/magyar-statisztikai-evkonyv-2025/pdf/statevk2025_3_4.pdf#page=7",
+        "https://www.ksh.hu/evkonyvek/2024/magyar-statisztikai-evkonyv-2024/pdf/statevk2024_3_4.pdf#page=7",
+        "https://www.ksh.hu/stadat_files/ege/hu/ege0018.html"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ksh.hu/?lang=en",
+      "utc": "2026-12-30T22:47:27.019874+00:00",
+      "http": 200,
+      "sha256": "92ac539be44950833937f74b4807e468f1809cd6a185fe55f137766f79f9eca8",
+      "links": [
+        "https://www.ksh.hu/apps/shop.kiadvany?p_kiadvany_id=1122351&p_temakor_kod=KSH&p_lang=EN",
+        "https://www.ksh.hu/classification_bno_x",
+        "https://www.ksh.hu/health-care-accidents",
+        "https://www.ksh.hu/?lang=en",
+        "https://www.ksh.hu/apps/meta.menu?p_lang=EN&p_menu_id=110",
+        "https://www.ksh.hu/apps/meta.menu?p_lang=EN&p_menu_id=1110",
+        "https://www.ksh.hu/apps/meta.menu?p_lang=EN&p_menu_id=1410",
+        "https://www.ksh.hu/apps/shop.main?p_lang=EN",
+        "https://www.ksh.hu/classification_ewc_stat",
+        "https://www.ksh.hu/en/publications/snapshot/2025/",
+        "https://www.ksh.hu/hustatrev",
+        "https://www.ksh.hu/methods-and-guidelines"
+      ]
+    },
+    {
+      "url": "https://www.ksh.hu/sitemap.xml",
+      "utc": "2026-12-30T22:47:32.403662+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+  "review": {
+    "iso3": "HUN",
+    "country": "Hungary",
+    "previous": 155,
+    "current": 155,
+    "year": 2024,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "recent",
+    "publisher": "OECD",
+    "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "countries/HUN.json"
+  },
+  "accepted_evidence": {
+    "iso3": "HUN",
+    "country": "Hungary",
+    "hospitals": 155,
+    "year": 2024,
+    "publisher": "OECD",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "source validated",
+    "definition": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+    "office": "http://www.ksh.hu/?lang=en",
+    "retrieved": "2026-12-30T22:52:09.441973+00:00",
+    "sha256": "b22184d7185f88115d6f907bca4855f542d83b06a49abf22bdfce4d99f9ecabc",
+    "missing_reason": "",
+    "alternative": "http://www.ksh.hu/?lang=en",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

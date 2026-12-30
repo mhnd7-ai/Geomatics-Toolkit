@@ -1,0 +1,91 @@
+{
+  "iso3": "DOM",
+  "country": "Dominican Republic",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:do Dominican Republic ministerio de salud número total de hospitales públicos privados anuario estadístico",
+      "leads": [
+        "https://repositorio.msp.gob.do/bitstream/handle/123456789/2309/9789945644036.pdf?isAllowed=y&sequence=1#page=33",
+        "https://www.datos.gov.do/dataset/establecimientos-de-salud-sns",
+        "https://www.datos.gov.do/dataset/listado-de-centros-de-salud"
+      ]
+    },
+    {
+      "query": "Dominican Republic \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Dominican Republic annual report filetype:pdf",
+      "leads": [
+        "https://adtusalud.org/wp-content/uploads/2025/09/DR_MTA_DESITNATION-GUIDE-UPDATE-MEDIUM-QUALITY_20210708_V10.pdf#page=35",
+        "https://documents1.worldbank.org/curated/en/420311516172975669/pdf/Dominican-Republic-Implementing-a-health-protection-system-that-leaves-no-one-behind.pdf#page=22",
+        "https://www.nchl.org/wp-content/uploads/Dominican-Republic-Market-Overview-21-Aug-2019.pdf#page=2"
+      ]
+    },
+    {
+      "query": "site:do Dominican Republic ministerio de salud número total de hospitales públicos privados anuario estadístico before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://repositorio.msp.gob.do/bitstream/handle/123456789/2309/9789945644036.pdf?isAllowed=y&sequence=1#page=33",
+        "https://www.one.gob.do/media/x45j2k4n/tu-pa%C3%ADs-en-cifras-2021-b.pdf#page=4",
+        "https://www.one.gob.do/media/5cmeez2v/tu-pa%C3%ADs-en-cifras-2021-a.pdf#page=4"
+      ]
+    },
+    {
+      "query": "\"Dominican Republic\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.do",
+      "leads": []
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.one.gob.do/",
+      "utc": "2026-12-30T22:47:14.548763+00:00",
+      "http": 403
+    }
+  ],
+  "decision_note": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+  "review": {
+    "iso3": "DOM",
+    "country": "Dominican Republic",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/DOM.json"
+  },
+  "accepted_evidence": {
+    "iso3": "DOM",
+    "country": "Dominican Republic",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.one.gob.do/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.one.gob.do/",
+    "directory_count": 213,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

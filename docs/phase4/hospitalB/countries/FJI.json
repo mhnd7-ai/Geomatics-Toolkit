@@ -1,0 +1,126 @@
+{
+  "iso3": "FJI",
+  "country": "Fiji",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:fj Fiji ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.fiji.gov.fj/getattachment/834ca037-330c-4eb7-816b-cb41c5c61fcd/Fiscal-Review-Committee-Report.aspx#page=41",
+        "https://www.parliament.gov.fj/wp-content/uploads/2026/12/16Ministry-of-Health-and-Medical-Services-Annual-Report-2023-2024.pdf?ver=1794354122#page=11",
+        "https://fijiclimatechangeportal.gov.fj/wp-content/uploads/2021/12/TC-Winston-PDNA-2016.pdf#page=73"
+      ]
+    },
+    {
+      "query": "Fiji \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Fiji annual report filetype:pdf",
+      "leads": [
+        "https://www.health.gov.fj/wp-content/uploads/2014/05/5_Fiji-Specialised-Clinical-Services-Visiting-Team-Manual-2013.pdf#page=12",
+        "https://fijiclimatechangeportal.gov.fj/wp-content/uploads/2021/12/TC-Winston-PDNA-2016.pdf#page=73",
+        "https://www.health.gov.fj/wp-content/uploads/2023/12/Fiji-NHA-Report-2013-2018.pdf#page=73"
+      ]
+    },
+    {
+      "query": "site:fj Fiji ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://repository.fnu.ac.fj/id/eprint/220/1/silo.tips_a-case-study-on-the-public-and-private-mix-of-health-services-in-fiji.pdf#page=15",
+        "https://www.health.gov.fj/reseach-data-moh/",
+        "https://fijiclimatechangeportal.gov.fj/wp-content/uploads/2021/12/TC-Winston-PDNA-2016.pdf#page=73"
+      ]
+    },
+    {
+      "query": "\"Fiji\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.fj",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://www.who.int/about/accountability/results/who-results-report-2020-2021/outcome/2021/countries-prepared-for-health-emergencies",
+        "https://portal-uat.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/details-concerning-data-exposure-tobacco-smoke"
+      ]
+    },
+    {
+      "query": "\"hospitals\" \"private hospitals\" Fiji hospitals total in Fiji ministry health 2022 public hospitals",
+      "leads": [
+        "https://www.fnu.ac.fj/study/apply/international-students/health-and-safety/",
+        "https://www.trade.gov/country-commercial-guides/fiji-healthcare",
+        "https://fijiclimatechangeportal.gov.fj/wp-content/uploads/2021/12/TC-Winston-PDNA-2016.pdf#page=73"
+      ]
+    },
+    {
+      "query": "site:statsfiji.gov.fj hospitals total hospitals government and private hospitals table",
+      "leads": [
+        "https://www.statsfiji.gov.fj/document-library/",
+        "https://www.statsfiji.gov.fj/",
+        "https://www.statsfiji.gov.fj/fijis-experimental-statistical-business-register-2024/"
+      ]
+    },
+    {
+      "query": "site:statsfiji.gov.fj \"hospitals\" \"Private\"  Fiji number hospitals hospitals by division hospitals statistics table",
+      "leads": [
+        "https://www.statsfiji.gov.fj/download/123/employment-2015-16/730/2015-16_fiji-employment-and-unemployment-survey-report.pdf#page=5",
+        "https://www.statsfiji.gov.fj/download/123/employment-2015-16/731/2015-16_employment-and-unemployment_preliminary_findings_release_1.pdf#page=1",
+        "https://www.statsfiji.gov.fj/download/122/hies-2013-14/733/2013-14_household_income_and_expenditure_survey.pdf#page=1"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.statsfiji.gov.fj",
+      "utc": "2026-12-30T22:47:19.754003+00:00",
+      "http": 200,
+      "sha256": "ad8ea7fd5200388ee78efb5a4a8a2c443f98b2658d3ea1c9babb3ed7c6f134c5",
+      "links": []
+    },
+    {
+      "url": "https://www.statsfiji.gov.fj/sitemap.xml",
+      "utc": "2026-12-30T22:47:28.089265+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "25 public hospitals exclude private sector.",
+  "review": {
+    "iso3": "FJI",
+    "country": "Fiji",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/FJI.json"
+  },
+  "accepted_evidence": {
+    "iso3": "FJI",
+    "country": "Fiji",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.statsfiji.gov.fj",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.statsfiji.gov.fj",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

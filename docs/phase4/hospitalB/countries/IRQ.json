@@ -1,0 +1,118 @@
+{
+  "iso3": "IRQ",
+  "country": "Iraq",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gov.iq Iraq عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي",
+      "leads": [
+        "https://storage.moh.gov.iq/2024/12/22/2024_12_22_12143957322_3329907178196441.pdf#page=171",
+        "https://ur.gov.iq/api/storage/shared/moh/annual-report-2023.pdf#page=171",
+        "https://hci.mop.gov.iq/wp-content/uploads/2024/09/%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A-2020.pdf#page=159"
+      ]
+    },
+    {
+      "query": "site:gov.iq عدد المستشفيات الحكومية والأهلية العراق 2023 المجموع",
+      "leads": [
+        "https://mail.cosit.gov.iq/documents/environment/stat/Full%20Report/%D8%A7%D9%84%D8%A7%D8%AD%D8%B5%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A8%D9%8A%D8%A6%D9%8A%D8%A9%D8%A9%20%D9%84%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%202023.pdf#page=20",
+        "https://ur.gov.iq/api/storage/shared/moh/annual-report-2023.pdf#page=171",
+        "https://ur.gov.iq/api/storage/shared/moh/annual-report-2013.pdf#page=113"
+      ]
+    },
+    {
+      "query": "site:gov.iq Iraq عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://storage.moh.gov.iq/2024/12/22/2024_12_22_12143957322_3329907178196441.pdf#page=171",
+        "https://ur.gov.iq/api/storage/shared/moh/annual-report-2023.pdf#page=171",
+        "https://hci.mop.gov.iq/wp-content/uploads/2024/09/%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A-2020.pdf#page=159"
+      ]
+    },
+    {
+      "query": "\"Iraq\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.iq",
+      "leads": [
+        "https://iris.who.int/bitstream/handle/10665/375635/1020-3397-2023-2910-763-832-eng.pdf?sequence=1#page=41",
+        "https://iasj.mohesr.gov.iq/journals/journal/issue/5396"
+      ]
+    },
+    {
+      "query": "site:gov.iq \"339\" \"207\" المستشفيات مستشفى 2023 الحكومية المراكز التخصصية",
+      "leads": [
+        "https://hci.mop.gov.iq/wp-content/uploads/2024/09/%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A-2023%D9%86%D8%B3%D8%AE%D8%A9-%D9%85%D8%B9%D8%AA%D9%85%D8%AF%D8%A9.pdf#page=171",
+        "https://cosit.gov.iq/documents/environment/stat/Full%20Report/%D8%A7%D9%84%D8%A7%D8%AD%D8%B5%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A8%D9%8A%D8%A6%D9%8A%D8%A9%D8%A9%20%D9%84%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%202023.pdf#page=20",
+        "https://ftp.cosit.gov.iq/documents/environment/stat/Full%20Report/%D8%A7%D9%84%D8%A7%D8%AD%D8%B5%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A8%D9%8A%D8%A6%D9%8A%D8%A9%D8%A9%20%D9%84%D9%84%D8%B9%D8%B1%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%202023.pdf#page=19"
+      ]
+    },
+    {
+      "query": "site:gov.iq عدد المستشفيات 2024 مجموع المستشفيات الأهلية المستشفيات الحكومية العراق بدون المراكز",
+      "leads": [
+        "https://cosit.gov.iq/documents/environment/stat/Full%20Report/%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%202024.pdf#page=18",
+        "https://storage.moh.gov.iq/2024/12/22/2024_12_22_12143957322_3329907178196441.pdf#page=171",
+        "https://cosit.gov.iq/documents/environment/stat/Full%20Report/%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%202024.pdf#page=17"
+      ]
+    },
+    {
+      "query": "site:gov.iq دليل المستشفيات الخاصة المرخصة التأمين الصحي المستشفيات",
+      "leads": [
+        "https://ur.gov.iq/index/show-eservice/51438/all/all",
+        "https://www.thiqar.gov.iq/%D8%A7%D9%84%D9%86%D8%A7%D8%A6%D8%A8-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/%D8%A7%D9%84%D8%B9%D8%AA%D8%A7%D8%A8%D9%8A-%D9%8A%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D9%88%D9%81%D8%AF%D8%A7-%D9%85%D9%86-%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9-%D9%84%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9-%D8%A2%D9%84%D9%8A%D8%A7%D8%AA-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%A7%D9%84%D8%B6%D9%85%D8%A7%D9%86-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A",
+        "https://ur.gov.iq/index/show-eservice/51438/12/org"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://cosit.gov.iq/english/index.php",
+      "utc": "2026-12-30T22:47:28.870562+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "339 public units include specialist centres with beds in Ministry table. Adding 207 private hospitals is not defensible.",
+  "review": {
+    "iso3": "IRQ",
+    "country": "Iraq",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/IRQ.json"
+  },
+  "accepted_evidence": {
+    "iso3": "IRQ",
+    "country": "Iraq",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://cosit.gov.iq/english/index.php",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://cosit.gov.iq/english/index.php",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

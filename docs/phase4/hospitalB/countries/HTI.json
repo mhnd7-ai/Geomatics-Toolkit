@@ -1,0 +1,103 @@
+{
+  "iso3": "HTI",
+  "country": "Haiti",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ht Haiti annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://www.mspp.gouv.ht/wp-content/uploads/Rapport-Statistique-MSPP-2023_web.pdf#page=114",
+        "https://mspp.gouv.ht/site/downloads/Rapport%20Statistique%20MSPP%202023_web.pdf#page=114",
+        "https://www.mspp.gouv.ht/sites/default/files/publications/Rapport%20Statistique%20MSPP%202024-version%20web.pdf#page=123"
+      ]
+    },
+    {
+      "query": "Haiti \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Haiti annual report filetype:pdf",
+      "leads": [
+        "https://lastmilehealth.org/wp-content/uploads/2022/02/Haiti_ICH-Country-Snapshot_English.pdf#page=11",
+        "https://crisisresponse.iom.int/sites/g/files/tmzbdl1481/files/appeal/documents/Haiti%20Migration%20Governance%20Needs%20Assessment.pdf#page=28",
+        "https://documents1.worldbank.org/curated/en/790331522095815549/pdf/PUB-PUBLIC-Haiti-FullReport-English.pdf#page=32"
+      ]
+    },
+    {
+      "query": "site:ht Haiti annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.mspp.gouv.ht/wp-content/uploads/Rapport-Statistique-MSPP-2023_web.pdf#page=114",
+        "https://mspp.gouv.ht/site/downloads/Rapport%20Statistique%20MSPP%202023_web.pdf#page=114",
+        "https://www.mspp.gouv.ht/sites/default/files/publications/Rapport%20Statistique%20MSPP%202024-version%20web.pdf#page=123"
+      ]
+    },
+    {
+      "query": "\"Haiti\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.ht",
+      "leads": [
+        "https://www.who.int/teams/digital-health-and-innovation/global-repository-on-national-digital-health-strategies",
+        "https://www.worldbank.org/en/news/factsheet/2020/04/02/world-bank-response-to-covid-19-coronavirus-latin-america-and-caribbean",
+        "https://www.who.int/publications/m/item/virtual-press-conference-on-global-health-issues-transcript---27-september-2023"
+      ]
+    },
+    {
+      "query": "site:mspp.gouv.ht nombre total hôpitaux privés publics Haïti rapport statistique sanitaire 2023",
+      "leads": [
+        "https://www.mspp.gouv.ht/wp-content/uploads/Rapport-Statistique-MSPP-2023_web.pdf#page=114",
+        "https://mspp.gouv.ht/site/downloads/Rapport%20Statistique%20MSPP%202023_web.pdf#page=114",
+        "https://www.mspp.gouv.ht/wp-content/uploads/Rapport-Statistique-MSPP-2023_web.pdf#page=115"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ihsi.ht/",
+      "utc": "2026-12-30T22:47:26.607320+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+  "review": {
+    "iso3": "HTI",
+    "country": "Haiti",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/HTI.json"
+  },
+  "accepted_evidence": {
+    "iso3": "HTI",
+    "country": "Haiti",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.ihsi.ht/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.ihsi.ht/",
+    "directory_count": 103,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

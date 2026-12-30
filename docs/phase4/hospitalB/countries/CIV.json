@@ -1,0 +1,101 @@
+{
+  "iso3": "CIV",
+  "country": "Côte d'Ivoire",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ci Côte d'Ivoire annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://sante.gouv.ci/uploads/publications/177082455329.pdf#page=92",
+        "https://www.sante.gouv.ci/uploads/publications/177082455329.pdf#page=85",
+        "https://web.sante.gouv.ci/uploads/publications/177082455329.pdf#page=85"
+      ]
+    },
+    {
+      "query": "Côte d'Ivoire \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Côte d'Ivoire annual report filetype:pdf",
+      "leads": [
+        "https://voirama.ci/en/jeux-de-donnees/nombre-d-tablissements-sanitaires-espc-hg-chr-chu-par-r-gion-et-district-sanitaires-2024/",
+        "https://p4h.world/app/uploads/2023/02/Health-Systems-Assessment-for-Cote-d-Ivoire-Accelerating-Reforms-Toward-Universal-Health-Coverage.x69485.pdf#page=61",
+        "https://documents1.worldbank.org/curated/en/099072524162295410/pdf/P177350-4bacc8f5-9eea-4122-99f2-0da0078e3c4c.pdf#page=130"
+      ]
+    },
+    {
+      "query": "site:ci Côte d'Ivoire annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://sante.gouv.ci/uploads/publications/177082455329.pdf#page=92",
+        "https://www.sante.gouv.ci/uploads/publications/177082455329.pdf#page=85",
+        "https://web.sante.gouv.ci/uploads/publications/177082455329.pdf#page=85"
+      ]
+    },
+    {
+      "query": "\"Côte d'Ivoire\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.ci",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/099070925155035575/pdf/BOSIB-b46efbd4-e6f3-407d-8e57-15f99a719692.pdf#page=22",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ins.ci/",
+      "utc": "2026-12-30T22:47:06.570431+00:00",
+      "http": 200,
+      "sha256": "9278d16ed2fdcd5dc651615b0b8adc6b55fb667a9d106a9891b861d4561d9a24",
+      "links": []
+    },
+    {
+      "url": "https://www.ins.ci/sitemap.xml",
+      "utc": "2026-12-30T22:47:09.361532+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "CIV",
+    "country": "Côte d'Ivoire",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/CIV.json"
+  },
+  "accepted_evidence": {
+    "iso3": "CIV",
+    "country": "Côte d'Ivoire",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.ins.ci/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.ins.ci/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

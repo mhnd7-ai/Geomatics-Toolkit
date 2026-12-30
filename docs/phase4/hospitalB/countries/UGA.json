@@ -1,0 +1,111 @@
+{
+  "iso3": "UGA",
+  "country": "Uganda",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:org Uganda ministry health annual statistics number hospitals public private total 2024",
+      "leads": [
+        "https://www.ubos.org/wp-content/uploads/publications/10_2026Statistical_Abstract_2025_October_2026.pdf#page=167",
+        "https://www.ubos.org/wp-content/uploads/publications/04_2026National_Population_and_Housing_Census_2024_Community_Module_Report.pdf#page=31",
+        "https://www.ubos.org/wp-content/uploads/publications/10_2026Statistical_Abstract_2025_October_2026.pdf#page=168"
+      ]
+    },
+    {
+      "query": "Uganda \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Uganda annual report filetype:pdf",
+      "leads": [
+        "https://www.ubos.org/wp-content/uploads/publications/10_2026Statistical_Abstract_2025_October_2026.pdf#page=167",
+        "https://www.ubos.org/wp-content/uploads/publications/10_2026Statistical_Abstract_2025_October_2026.pdf#page=168",
+        "https://www.eoc.go.ug/wp-content/uploads/2026/05/eoc_ANNUAL-REPORT-FY-2024-2025_compressed.pdf#page=56"
+      ]
+    },
+    {
+      "query": "site:org Uganda ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.ubos.org/wp-content/uploads/publications/10_2026Statistical_Abstract_2025_October_2026.pdf#page=167",
+        "https://www.ubos.org/wp-content/uploads/publications/10_2026Statistical_Abstract_2025_October_2026.pdf#page=168",
+        "https://www.edisgov.org/assets/downloads/models/Uganda_Health_Sector_Report_2026.pdf#page=102"
+      ]
+    },
+    {
+      "query": "\"Uganda\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": [
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-158th-session-of-the-executive-board-2-february-2026",
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-acanu-media-briefing---11-december-2025",
+        "https://www.who.int/publications/m/item/virtual-press-conference-on-global-health-issues-transcript---27-september-2023"
+      ]
+    },
+    {
+      "query": "site:health.go.ug \"hospitals\" total hospitals in Uganda national hospitals general hospitals private census 2023 number hospitals regional referral hospitals",
+      "leads": [
+        "https://library.health.go.ug/file-download/download/public/1799#page=38",
+        "https://library.health.go.ug/index.php/file-download/download/public/1799#page=38",
+        "https://health.go.ug/wp-content/uploads/2024/04/HHFA-FInal-Report_07_-Nove-2023.pdf#page=37"
+      ]
+    },
+    {
+      "query": "site:go.ug Uganda ministry health annual statistics number hospitals public private total 2024",
+      "leads": [
+        "https://nhfr.health.go.ug/",
+        "https://library.health.go.ug/sites/default/files/resources/Annual-Health-Sector-Performance-Report-FY-24-25%20%281%29.pdf#page=40",
+        "https://library.health.go.ug/sites/default/files/resources/NATIONAL%20IMMUNISATION%20STRATEGY%20%28NIS%29%202024-2028.pdf#page=13"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ubos.org/",
+      "utc": "2026-12-30T22:48:18.879648+00:00",
+      "error": "TimeoutError"
+    }
+  ],
+  "decision_note": "2018 historical inventory p.15. General, national referral, other referral and regional referral. Regional hospital subtotals only. | SHA-256 of transcribed rows, not publisher file",
+  "review": {
+    "iso3": "UGA",
+    "country": "Uganda",
+    "previous": 181,
+    "current": 181,
+    "year": 2018,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "legacy",
+    "publisher": "Uganda MOH inventory",
+    "url": "https://library.health.go.ug/sites/default/files/resources/National%20Health%20Facility%20Master%20List%202018.pdf",
+    "evidence": "countries/UGA.json"
+  },
+  "accepted_evidence": {
+    "iso3": "UGA",
+    "country": "Uganda",
+    "hospitals": 181,
+    "year": 2018,
+    "publisher": "Uganda MOH inventory",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://library.health.go.ug/sites/default/files/resources/National%20Health%20Facility%20Master%20List%202018.pdf",
+    "evidence": "source validated | bundled_snapshot",
+    "definition": "2018 historical inventory p.15. General, national referral, other referral and regional referral. Regional hospital subtotals only. | SHA-256 of transcribed rows, not publisher file",
+    "office": "http://www.ubos.org/",
+    "retrieved": "2026-12-30",
+    "sha256": "4a09bca0280e29c37727ab434e6a10e3f22d3efadb60eb39a6519d96afe166cb",
+    "missing_reason": "",
+    "alternative": "http://www.ubos.org/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

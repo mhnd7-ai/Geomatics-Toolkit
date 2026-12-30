@@ -1,0 +1,101 @@
+{
+  "iso3": "VAT",
+  "country": "Holy See (Vatican City State)",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:va Holy See (Vatican City State) numero di ospedali pubblici privati statistiche",
+      "leads": [
+        "https://www.vaticannews.va/it/chiesa/news/2026-10/statistiche-della-chiesa-cattolica-battezzati-sacerdoti.html",
+        "https://www.humandevelopment.va/content/dam/sviluppoumano/pubblicazioni-documenti/archivio/salute/dolentium-hominum/DH_71_It.pdf#page=26",
+        "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/06/03/0472.pdf#page=3"
+      ]
+    },
+    {
+      "query": "Holy See (Vatican City State) \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Holy See (Vatican City State) annual report filetype:pdf",
+      "leads": [
+        "https://generisonline.com/an-overview-of-the-healthcare-system-in-vatican-city/",
+        "https://ignismission.com/en/ignispedia/le-role-de-leglise-dans-les-hopitaux",
+        "https://www.unav.edu/documents/30448903/167090281/Vatican%2BCity.pdf#page=4"
+      ]
+    },
+    {
+      "query": "site:va Holy See (Vatican City State) numero di ospedali pubblici privati statistiche before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.vaticannews.va/it/chiesa/news/2026-10/statistiche-della-chiesa-cattolica-battezzati-sacerdoti.html",
+        "https://www.humandevelopment.va/content/dam/sviluppoumano/pubblicazioni-documenti/archivio/salute/dolentium-hominum/DH_71_It.pdf#page=26",
+        "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2015/05/20/0386/00848.pdf#page=4"
+      ]
+    },
+    {
+      "query": "\"Holy See (Vatican City State)\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.va",
+      "leads": []
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.vaticanstate.va/en/state-and-government/general-informations/population.html",
+      "utc": "2026-12-30T22:48:22.618869+00:00",
+      "http": 200,
+      "sha256": "9e9ecbfb0c0f02d4193d40efc7a011c3439339c538999801d40a08caedfebfea",
+      "links": [
+        "https://www.vaticanstate.va/en/directorates/directorate-of-health-and-hygiene.html",
+        "https://www.vaticanstate.va/en/state-and-government/legislation-and-regulations/health-emergency-regulations.html"
+      ]
+    },
+    {
+      "url": "https://www.vaticanstate.va/sitemap.xml",
+      "utc": "2026-12-30T22:48:26.671887+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "Catholic institutions worldwide do not describe facilities within Vatican territory.",
+  "review": {
+    "iso3": "VAT",
+    "country": "Holy See (Vatican City State)",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/VAT.json"
+  },
+  "accepted_evidence": {
+    "iso3": "VAT",
+    "country": "Holy See (Vatican City State)",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "https://www.vaticanstate.va/en/state-and-government/general-informations/population.html",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "https://www.vaticanstate.va/en/state-and-government/general-informations/population.html",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}
