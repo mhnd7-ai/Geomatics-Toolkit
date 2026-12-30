@@ -10,6 +10,8 @@ from access821 import WINDOWS
 
 
 def exercise(root):
+    from check827e import exercise as test_optical
+    test_optical(root)
     from qgis.core import QgsApplication
     algorithm = QgsApplication.processingRegistry().algorithmById("surveytools:country_coverage")
     assert algorithm.parameterDefinition("DISCOVERY").defaultValue() is False
@@ -17,6 +19,7 @@ def exercise(root):
         OFFLINE=True, DISCOVERY=True, OUTPUT=str(root/"discovery827")))
     trial_report = json.loads(Path(trial["JSON"]).read_text())
     assert "facility_leads" in trial_report and "government_schools" in trial_report
+    assert len(trial_report["official_watch"]) == 195
     print("F8.2.7-A discovery option and offline execution passed", flush=True)
     output = processing.run("surveytools:country_coverage",dict(OFFLINE=True,OUTPUT=str(root/"audit195")))
     report = json.loads(Path(output["JSON"]).read_text())

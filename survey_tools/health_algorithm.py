@@ -188,8 +188,8 @@ class WorldCoverage(HealthTables):
     def initAlgorithm(self, config=None):
         self.addParameter(QgsProcessingParameterBoolean("REPORTS",label("Read HOT reports for 195 countries per sector","قراءة تقارير الخرائط حتى 195 دولة"),False))
         self.addParameter(QgsProcessingParameterBoolean("DISCOVERY",label(
-            "Discover and count schools and health facilities (additional downloads)",
-            "اكتشاف وحصر المدارس والمنشآت الصحية (تنزيلات إضافية)"),False))
+            "Discover UNSD, WHO and UIS sources and audit facility inventories (additional downloads)",
+            "اكتشاف المصادر الرسمية وحصر المدارس والمنشآت الصحية (تنزيلات إضافية)"),False))
         self.common(("CSV","JSON"))
 
     @monitored

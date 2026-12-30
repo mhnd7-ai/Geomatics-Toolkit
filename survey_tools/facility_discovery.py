@@ -111,6 +111,8 @@ def discover(cache, audit, check, reports=False, *, education_only=False, countr
             leads.setdefault((row["iso3"], row["url"]), row)
     audit["facility_leads"] = [leads[k] for k in sorted(leads)]
     if not education_only:
+        from .official_watch import watch
+        watch(cache,audit,check)
         audit["government_schools"] = read("Malaysia MOE", MOE, "schools_csv", malaysia) or []
     mapped = {r["iso3"] for r in leads.values() if r["status"] == "mapped_only"}
     for row in audit["countries"]:
@@ -138,7 +140,7 @@ def write_discovery(stage, audit):
             writer = csv.DictWriter(f, list(data[0]), lineterminator="\n")
             writer.writeheader()
             writer.writerows(data)
-    for name in ("facility_leads", "government_schools"):
+    for name in ("facility_leads", "government_schools", "official_watch"):
         rows = audit.get(name)
         if rows:
             with (stage / (name + ".csv")).open("w", encoding="utf-8-sig", newline="") as f:

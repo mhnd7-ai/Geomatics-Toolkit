@@ -50,8 +50,8 @@ class FacilitySatellite(QgsProcessingAlgorithm):
 
     def shortHelpString(self):
         return label(
-            "Use a single-point layer such as sites.geojson. Earth Engine modes send coordinates and temporary indices to Google. WorldCover 2021 is a separate land-cover check. Neither layer proves facility type or operation.",
-            "اختر طبقة نقاط مثل sites.geojson. أوضاع Earth Engine ترسل الإحداثيات وفهارس مؤقتة إلى Google. فحص الغطاء الأرضي لا يثبت نوع المنشأة أو تشغيلها.",
+            "Use a single-point layer such as sites.geojson. Earth Engine modes send coordinates and temporary indices to Google. WorldCover 2021 is a separate land-cover check. Optional Sentinel-2 sends a 0.1 degree cell to Earth Search and downloads up to two scenes (up to 420 MiB per file). No layer proves facility type or operation.",
+            "اختر طبقة نقاط مثل sites.geojson. أوضاع Earth Engine ترسل الإحداثيات وفهارس مؤقتة إلى Google. خيار Sentinel-2 يرسل مربع عُشر درجة وقد ينزل مشهدين بحد 420 ميجابايت لكل ملف. فحص الغطاء الأرضي لا يثبت نوع المنشأة أو تشغيلها.",
         )
 
     def initAlgorithm(self, config=None):
@@ -136,6 +136,16 @@ class FacilitySatellite(QgsProcessingAlgorithm):
                 "OUTPUT", label("New folder", "مجلد جديد")
             )
         )
+        add(
+            QgsProcessingParameterBoolean(
+                "OPTICAL",
+                label(
+                    "Include Sentinel-2 RGB chips (one 0.1° cell, up to 500 points)",
+                    "صور Sentinel-2 الملونة (مربع عُشر درجة، حتى 500 نقطة)",
+                ),
+                False,
+            )
+        )
         for name in ("SITES", "JSON"):
             self.addOutput(QgsProcessingOutputFile(name, name))
 
@@ -182,6 +192,11 @@ class FacilitySatellite(QgsProcessingAlgorithm):
             ids.append(feature.id())
         if not points:
             raise QgsProcessingException("No points")
+        from .sentinel_review import screen, search_url
+
+        optical = self.parameterAsBool(parameters, "OPTICAL", context)
+        if optical:
+            search_url(points)
         feedback.setProgress(10)
         audit = {
             "features": len(points),
@@ -239,6 +254,21 @@ class FacilitySatellite(QgsProcessingAlgorithm):
             )
         counts = Counter()
         with collection(dest, check) as stage:
+            chips = {}
+            if optical:
+                chips, audit["sentinel"] = screen(
+                    geo_store.Cache(offline=offline, download_mb=420, retries=1),
+                    points,
+                    stage,
+                    check,
+                )
+                if len(chips) < len(points):
+                    feedback.pushWarning(
+                        label(
+                            "Missing or obscured imagery. Check evidence.json",
+                            "صور ناقصة أو محجوبة. راجع التقرير",
+                        )
+                    )
             with (stage / "screened.geojson").open("w", encoding="utf-8") as out:
                 out.write('{"type":"FeatureCollection","features":[')
                 for i, p in enumerate(points):
@@ -272,6 +302,8 @@ class FacilitySatellite(QgsProcessingAlgorithm):
                         "dw_previous_n": v.get("prior_n"),
                         "dw_change": delta,
                     }
+                    if optical:
+                        props.update(chips.get(i, {"rgb_file": None}))
                     if i:
                         out.write(",")
                     json.dump(

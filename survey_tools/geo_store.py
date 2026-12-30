@@ -54,6 +54,8 @@ def managed():
 
 
 def safe_url(url):
+    if re.fullmatch(r"https://earth-search\.aws\.element84\.com/v1/collections/sentinel-2-l2a/items\?bbox=-?[0-9.]+,-?[0-9.]+,-?[0-9.]+,-?[0-9.]+\&limit=30", url) or re.fullmatch(r"https://sentinel-cogs\.s3\.us-west-2\.amazonaws\.com/sentinel-s2-l2a-cogs/[0-9]{1,2}/[A-Z]/[A-Z]{2}/20[0-9]{2}/[0-9]{1,2}/S2[ABC]_[0-9]{2}[A-Z]{3}_[0-9]{8}_[0-9]+_L2A/(TCI|SCL)\.tif",url):
+        return urlsplit(url).hostname
     p = urlsplit(url)
     if (
         p.scheme != "https"
@@ -235,7 +237,7 @@ def transfer(
                 from .publisher_routes import PAGES
                 hot_report = re.fullmatch(r"https://production-raw-data-api\.s3\.amazonaws\.com/ISO3/[A-Z]{3}/(health|education)_facilities/hotosm_[a-z]{3}_\1_facilities_report\.html",url)
                 from .coverage_expansion import EURO, INDIA
-                calendar = mime=="text/html" and (url in {"https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/","https://opendata.paho.org/en/core-indicators/download-dataset"} or url==EURO or hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
+                calendar = mime=="text/html" and (url in {"https://unstats.un.org/home/nso_sites/","https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/","https://opendata.paho.org/en/core-indicators/download-dataset"} or url==EURO or hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
                 pdf = mime=="application/pdf" and (url==INDIA or host in PUBLICATIONS or host in {"www.capmas.gov.eg","sis.gov.eg","www.sis.gov.eg"})
                 if not calendar and not pdf and mime not in {
                     "application/json",
@@ -356,7 +358,7 @@ def validate_file(path, kind):
     if kind == "zip":
         if not zipfile.is_zipfile(path):
             raise GeoError("Invalid archive")
-    elif kind in ("moh_directory","who_euro"):
+    elif kind in ("moh_directory","who_euro","un_offices"):
         if b"<" not in head:
             raise GeoError("Missing directory")
     elif kind == "hot_summary":

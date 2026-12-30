@@ -88,6 +88,7 @@ def world_coverage(tmp):
     print("F8.2.5 live",report["coverage"],"HDX",sum("osm_extract" in r for r in report["countries"]),flush=True)
     from survey_tools.facility_indicators import FIELDS
     print("F8.2.7-D coverage",{k:sum(k in row for row in report["countries"]) for k in FIELDS.values()},flush=True)
+    print("F8.2.7-E observed countries",sum(any(k in r for k in FIELDS.values()) for r in report["countries"]),flush=True)
     print("F8.2.7-C official sources", {r["iso"]: [r.get("schools"),r.get("authorized_beds")] for r in report["countries"] if r["iso"] in ("SGP","PHL")},flush=True)
     import check826
     check826.verify(tmp/"world195", report)

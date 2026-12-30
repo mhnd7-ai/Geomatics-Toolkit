@@ -57,6 +57,8 @@ def collect(cache, check, reports=False, *, history=None, include=lambda source:
             return {}
         values, receipt = retrieve(cache,[(url,kind,parse)],audit["failures"],check)
         if receipt:
+            if name.startswith("SCHBSP.") and "&end=" in url:
+                receipt["alternative"] = True
             audit["receipts"][name] = receipt
         return values or {}
 

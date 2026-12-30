@@ -9,7 +9,7 @@ from pathlib import Path
 import processing
 from qgis.core import Qgis
 
-from survey_tools.facility_ai import Centroids, normalize
+from survey_tools.facility_ai import Centroids, normalize, tokens
 
 
 def evaluate(rows, region=None):
@@ -23,8 +23,14 @@ def evaluate(rows, region=None):
             if int(hashlib.sha256(normalize(r["name"]).encode()).hexdigest(), 16) % 5
             == 0
         ]
-    hidden = {normalize(r["name"]) for r in test}
-    train = [r for r in named if normalize(r["name"]) not in hidden]
+    hidden = {tuple(tokens(r["name"])) for r in test}
+    original = {normalize(r["name"]) for r in test}
+    train = [
+        r
+        for r in named
+        if normalize(r["name"]) not in original
+        and tuple(tokens(r["name"])) not in hidden
+    ]
     model = Centroids(train, lambda: None)
     matrix = Counter()
     for row in test:

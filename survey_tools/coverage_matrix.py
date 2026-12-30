@@ -268,8 +268,7 @@ PUBLISHERS = {
 }
 UNITS = {
     "hospitals_per_100000":"per 100000 people",
-    "primary_schools_electricity_pct":"percent",
-    "primary_schools_internet_pct":"percent",
+    **{m:"percent" for m in FIELDS.values() if m.endswith("_pct")},
     "institutional_deliveries_pct": "% of deliveries",
     "population": "people",
     "population_estimate": "people",

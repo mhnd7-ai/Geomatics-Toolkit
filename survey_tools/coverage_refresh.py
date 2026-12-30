@@ -326,6 +326,9 @@ def update(
         history=history,
         include=lambda key: selected(key, country, metric),
     )
+    if not metric and not country:
+        from .official_watch import watch
+        watch(cache, audit, check)
     if metric == "mapped_education":
         from .facility_discovery import discover
         discover(cache, audit, check, True, education_only=True, country=country)
@@ -342,4 +345,12 @@ def update(
             history,
             audit["receipts"],
         )
+    if "official_watch" in audit:
+        from .geo_resume import atomic
+        complete = {"UNSD directory", "UIS definitions", "WHO definitions", *FIELDS} <= audit["receipts"].keys()
+        target = "official-watch.json" if complete else "official-watch-partial.json"
+        atomic(root / target, {k: audit[k] for k in (
+            "as_of", "official_watch", "official_catalogues", "receipts", "failures"
+        )})
+        result["watch_report"] = target
     return dict(result, failures=audit["failures"], sources=len(audit["receipts"]))

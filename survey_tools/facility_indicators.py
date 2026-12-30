@@ -4,6 +4,11 @@ import json
 from datetime import date
 
 FIELDS = {
+    "SCHBSP.1.WCOMPUT": "primary_schools_computers_pct",
+    "SCHBSP.1.WWATA": "primary_schools_drinking_water_pct",
+    "SCHBSP.1.WWASH": "primary_schools_handwashing_pct",
+    "SCHBSP.1.WTOILA": "primary_schools_single_sex_sanitation_pct",
+    "SCHBSP.1.WINFSTUDIS": "primary_schools_disability_access_pct",
     "DEVICES00": "hospitals_per_100000",
     "SCHBSP.1.WELEC": "primary_schools_electricity_pct",
     "SCHBSP.1.WINTERN": "primary_schools_internet_pct",
@@ -56,6 +61,14 @@ def integrate(load, put, results):
             else f"https://api.uis.unesco.org/api/public/data/indicators?indicator={code}&start=2008"
         )
         series = load(code, url, "json", lambda p, c=code: parse(p, c))
+        if not series and code.startswith("SCHBSP."):
+            # Same provider, definition and start year. Retry via a bounded date range.
+            series = load(
+                code,
+                url + f"&end={date.today().year}",
+                "json",
+                lambda p, c=code: parse(p, c),
+            )
         if series:
             values, notes = series
             put(metric, code, values)

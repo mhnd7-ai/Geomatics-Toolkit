@@ -144,7 +144,7 @@ class FacilityReview(QgsProcessingAlgorithm):
             raise QgsProcessingException("Choose a new folder and valid download ISO3")
         rows = []
         report = {
-            "model": "name-centroid-v1",
+            "model": "multilingual-centroid-v2",
             "official_totals": False,
             "failures": [],
             "receipts": {},

@@ -33,9 +33,40 @@ def normalize(name):
     )
 
 
+# Model-only normalization. Keep Indic vowel signs, fold Arabic variants and
+# Latin accents. None of these transformations participates in deduplication.
+def tokens(name):
+    chars = []
+    for c in unicodedata.normalize("NFKD", name.casefold()):
+        if c == "ـ" or (
+            unicodedata.category(c).startswith("M")
+            and (0x300 <= ord(c) <= 0x36F or 0x610 <= ord(c) <= 0x6FF)
+        ):
+            continue
+        chars.append(
+            c if c.isalnum() or unicodedata.category(c).startswith("M") else " "
+        )
+    return "".join(chars).split()
+
+
+LEXICON = {
+    token: kind
+    for kind, words in {
+        "school": "مدرسة مدارس المدرسة المدارس school schools escuela escola école schule පාසල பள்ளி பாடசாலை",
+        "hospital": "مستشفى المستشفى مستشفي مستشفيات hospital hôpital krankenhaus රෝහල மருத்துவமனை",
+        "pharmacy": "صيدلية الصيدلية صيدليات pharmacy pharmacie farmacia apotheke மருந்தகம்",
+        "university": "جامعة الجامعة university universidad université universidade universität විශ්වවිද්‍යාලය பல்கலைக்கழகம்",
+        "kindergarten": "روضة حضانة kindergarten preschool maternelle preescolar",
+        "clinic": "عيادة عيادات العيادة clinic clinique clínica klinik",
+        "laboratory": "مختبر معمل laboratory laboratoire laboratorio",
+    }.items()
+    for token in tokens(words)
+}
+
+
 def features(name):
     result = Counter()
-    for word in set(normalize(name).split()):
+    for word in set(tokens(name)):
         if len(word) < 2 or word.isnumeric():
             continue
         result["=" + word] = 3
@@ -59,7 +90,7 @@ class Centroids:
         for row in rows:
             check()
             if row["category"] != "unknown":
-                labels[normalize(row["name"])].add(row["category"])
+                labels[" ".join(tokens(row["name"]))].add(row["category"])
         for name, kinds in labels.items():
             check()
             if len(kinds) == 1 and (v := features(name)):
@@ -84,9 +115,44 @@ class Centroids:
         )
         best, kind = scores[0]
         gap = best - scores[1][0]
-        if best >= 0.32 and gap >= 0.15:
+        words = set(tokens(name))
+        cues = {LEXICON[w] for w in words if w in LEXICON}
+        if len(cues) > 1:
+            return None
+        votes = Counter()
+        for word in words:
+            if len(word) < 3 or word.isnumeric():
+                continue
+            frequencies = Counter(
+                {k: self.vectors[k]["=" + word] // 3 for k in self.length}
+            )
+            total = sum(frequencies.values())
+            if total >= 5:
+                leader, count = frequencies.most_common(1)[0]
+                if count / total >= 0.9:
+                    votes[leader] += 1
+        if len(votes) > 1 or (votes and cues and not cues.intersection(votes)):
+            return None
+        evidence = cues or set(votes)
+        if evidence:
+            choice = next(iter(evidence))
+            if choice not in self.length:
+                return None
+            similarity = next(value for value, key in scores if key == choice)
+            if choice != kind and best >= 0.5 and gap >= 0.3:
+                return None
+            return {
+                "suggestion": choice,
+                "cosine": round(similarity, 5),
+                "margin": round(
+                    similarity - max(v for v, k in scores if k != choice), 5
+                ),
+                "basis": "multilingual term" if cues else "learned token",
+            }
+        if best >= 0.45 and gap >= 0.22:
             return {
                 "suggestion": kind,
+                "basis": "centroid",
                 "cosine": round(best, 5),
                 "margin": round(gap, 5),
             }

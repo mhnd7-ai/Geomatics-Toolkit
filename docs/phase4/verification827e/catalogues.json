@@ -1,0 +1,271 @@
+{
+  "UIS": {
+    "SCHBSP.1.WCOMPUT": {
+      "title": "Proportion of primary schools with access to computers for pedagogical purposes (%)",
+      "state": "configured",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.1.WELEC": {
+      "title": "Proportion of primary schools with access to electricity (%)",
+      "state": "configured",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.1.WHIVSEXED": {
+      "title": "Percentage of primary schools providing life skills-based HIV and sexuality education",
+      "state": "review only",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.1.WINFSTUDIS": {
+      "title": "Proportion of primary schools with access to adapted infrastructure and materials for students with disabilities (%)",
+      "state": "configured",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.1.WINTERN": {
+      "title": "Proportion of primary schools with access to Internet for pedagogical purposes (%)",
+      "state": "configured",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.1.WTOILA": {
+      "title": "Proportion of primary schools with single-sex basic sanitation facilities (%)",
+      "state": "configured",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.1.WWASH": {
+      "title": "Proportion of primary schools with basic handwashing facilities (%)",
+      "state": "configured",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.1.WWATA": {
+      "title": "Proportion of primary schools with access to basic drinking water (%)",
+      "state": "configured",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.2.WCOMPUT": {
+      "title": "Proportion of lower secondary schools with access to computers for pedagogical purposes (%)",
+      "state": "review only",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.2.WELEC": {
+      "title": "Proportion of lower secondary schools with access to electricity (%)",
+      "state": "review only",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.2.WHIVSEXED": {
+      "title": "Percentage of lower secondary schools providing life skills-based HIV and sexuality education",
+      "state": "review only",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.2.WINFSTUDIS": {
+      "title": "Proportion of lower secondary schools with access to adapted infrastructure and materials for students with disabilities (%)",
+      "state": "review only",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.2.WINTERN": {
+      "title": "Proportion of lower secondary schools with access to Internet for pedagogical purposes (%)",
+      "state": "review only",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.2.WTOILA": {
+      "title": "Proportion of lower secondary schools with single-sex basic sanitation facilities (%)",
+      "state": "review only",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.2.WWASH": {
+      "title": "Proportion of lower secondary schools with basic handwashing facilities (%)",
+      "state": "review only",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.2.WWATA": {
+      "title": "Proportion of lower secondary schools with access to basic drinking water (%)",
+      "state": "review only",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.2T3.WCOMPUT": {
+      "title": "Proportion of secondary schools with access to computers for pedagogical purposes (%)",
+      "state": "review only",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.2T3.WINTERN": {
+      "title": "Proportion of secondary schools with access to Internet for pedagogical purposes (%)",
+      "state": "review only",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.3.WCOMPUT": {
+      "title": "Proportion of upper secondary schools with access to computers for pedagogical purposes (%)",
+      "state": "review only",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.3.WELEC": {
+      "title": "Proportion of upper secondary schools with access to electricity (%)",
+      "state": "review only",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.3.WHIVSEXED": {
+      "title": "Percentage of upper secondary schools providing life skills-based HIV and sexuality education",
+      "state": "review only",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.3.WINFSTUDIS": {
+      "title": "Proportion of upper secondary schools with access to adapted infrastructure and materials for students with disabilities (%)",
+      "state": "review only",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.3.WINTERN": {
+      "title": "Proportion of upper secondary schools with access to Internet for pedagogical purposes (%)",
+      "state": "review only",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.3.WTOILA": {
+      "title": "Proportion of upper secondary schools with single-sex basic sanitation facilities (%)",
+      "state": "review only",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.3.WWASH": {
+      "title": "Proportion of upper secondary schools with basic handwashing facilities (%)",
+      "state": "review only",
+      "update": "12/11/2026"
+    },
+    "SCHBSP.3.WWATA": {
+      "title": "Proportion of upper secondary schools with access to basic drinking water (%)",
+      "state": "review only",
+      "update": "12/11/2026"
+    }
+  },
+  "WHO": {
+    "GDO_q15x2_8": {
+      "title": "Existence of dementia training for retail and hospitality staff",
+      "state": "review only",
+      "update": null
+    },
+    "MH_24": {
+      "title": "Mental health units in general hospitals admissions (per 100,000)",
+      "state": "review only",
+      "update": null
+    },
+    "MH_5": {
+      "title": "Government expenditures on mental hospitals as a percentage of total government expenditures on mental health (%)",
+      "state": "review only",
+      "update": null
+    },
+    "MH_19": {
+      "title": "Mental hospital admissions (per 100,000)",
+      "state": "review only",
+      "update": null
+    },
+    "MH_13": {
+      "title": "Beds for mental health in general hospitals (per 100,000)",
+      "state": "review only",
+      "update": null
+    },
+    "MH_16": {
+      "title": "Beds in mental hospitals (per 100,000)",
+      "state": "review only",
+      "update": null
+    },
+    "MH_18": {
+      "title": "Mental health units in general hospitals (per 100,000)",
+      "state": "review only",
+      "update": null
+    },
+    "MH_17": {
+      "title": "Mental hospitals (per 100,000)",
+      "state": "review only",
+      "update": null
+    },
+    "GDO_q4x3x4_4": {
+      "title": "Existence of standards/ guidelines/ protocols of care in hospital for people with dementia",
+      "state": "review only",
+      "update": null
+    },
+    "GDO_q16x2_1": {
+      "title": "Availability of routine hospital admissions records for people with dementia for monitoring purposes",
+      "state": "review only",
+      "update": null
+    },
+    "GDO_q9_1": {
+      "title": "Dementia care facilities [hospitals]",
+      "state": "review only",
+      "update": null
+    },
+    "GDO_q9x1_3": {
+      "title": "Dementia-specific hospital beds (per 10,000 population)",
+      "state": "review only",
+      "update": null
+    },
+    "GDO_q9x1_5": {
+      "title": "Total dementia hospital admissions (per 100,000)",
+      "state": "review only",
+      "update": null
+    },
+    "GDO_q9x1_7": {
+      "title": "Estimated percentage of hospitals following national dementia standards",
+      "state": "review only",
+      "update": null
+    },
+    "GDO_q9x1_4": {
+      "title": "Geriatric-specific hospital beds (per 10,000 population)",
+      "state": "review only",
+      "update": null
+    },
+    "O_Avail_hosp": {
+      "title": "Treatment for tobacco dependence available in hospitals",
+      "state": "review only",
+      "update": null
+    },
+    "O_Ins_hosp": {
+      "title": "Treatment for tobacco dependence in hospitals cost covered",
+      "state": "review only",
+      "update": null
+    },
+    "RS_237": {
+      "title": "Existence of a formal pre-hospital care system",
+      "state": "review only",
+      "update": null
+    },
+    "SA_0000001466": {
+      "title": "Hospital discharges, alcoholic liver disease, per 100,000",
+      "state": "review only",
+      "update": null
+    },
+    "SA_0000001465": {
+      "title": "Hospital discharges, alcohol-related injuries and poisoning, per 100,000",
+      "state": "review only",
+      "update": null
+    },
+    "RS_238": {
+      "title": "Existence of a universal access telephone number for pre-hospital care",
+      "state": "review only",
+      "update": null
+    },
+    "TOBACCO_0000000362": {
+      "title": "Smoking cessation support is available in hospitals",
+      "state": "review only",
+      "update": null
+    },
+    "WHS6_102": {
+      "title": "Hospital beds (per 10 000 population)",
+      "state": "review only",
+      "update": null
+    },
+    "DEVICES03": {
+      "title": "Total density per 100 000 population: District/rural hospitals",
+      "state": "review only",
+      "update": null
+    },
+    "DEVICES04": {
+      "title": "Total density per 100 000 population: Provincial hospitals",
+      "state": "review only",
+      "update": null
+    },
+    "DEVICES00": {
+      "title": "Total density per 100 000 population: Hospitals",
+      "state": "configured",
+      "update": null
+    },
+    "DEVICES05": {
+      "title": "Total density per 100 000 population: Specialized hospitals",
+      "state": "review only",
+      "update": null
+    }
+  }
+}
