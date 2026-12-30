@@ -55,7 +55,8 @@ def managed():
 
 def safe_url(url):
     from .hospital_sources import URLS as hospital_urls
-    if url in hospital_urls:
+    from .hospital_evidence import DIGEST, ZURL
+    if url in hospital_urls or url in DIGEST or url == ZURL:
         return urlsplit(url).hostname
     if url.startswith(("https://www.ugc.gov.bd/","https://www.moh.gov.rw/","https://www.pcbs.gov.ps/")):
         from .infrastructure_data import UGC,PCBS,RWA
@@ -261,7 +262,8 @@ def transfer(
                 hot_report = re.fullmatch(r"https://production-raw-data-api\.s3\.amazonaws\.com/ISO3/[A-Z]{3}/(health|education)_facilities/hotosm_[a-z]{3}_\1_facilities_report\.html",url)
                 from .coverage_expansion import EURO, INDIA
                 calendar = mime=="text/html" and (host in {"dadosabertos.ans.gov.br","www.ugc.gov.bd","mohesr.gov.eg","internationalschools.edb.gov.hk","laichau.gov.vn","www.ugc.gov.in","www.pib.gov.in"} or url in {"https://unstats.un.org/home/nso_sites/","https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/","https://opendata.paho.org/en/core-indicators/download-dataset"} or url==EURO or hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
-                pdf = mime=="application/pdf" and (url==INDIA or host in PUBLICATIONS or host in {"www.capmas.gov.eg","sis.gov.eg","www.sis.gov.eg"})
+                from .hospital_evidence import DIGEST
+                pdf = mime=="application/pdf" and (url in DIGEST or url==INDIA or host in PUBLICATIONS or host in {"www.capmas.gov.eg","sis.gov.eg","www.sis.gov.eg"})
                 if not calendar and not pdf and mime not in {
                     "application/json",
                     "application/xml",
@@ -448,6 +450,9 @@ def validate_file(path, kind):
     elif kind == "tif":
         if head[:4] not in (b"II*\0", b"MM\0*", b"II+\0", b"MM\0+"):
             raise GeoError("Invalid TIFF")
+    elif kind.startswith("hospital_table_"):
+        if not head or path.stat().st_size > 8 * MB or b"<html" in head.lower():
+            raise GeoError("Invalid hospital table")
     elif kind != "pbf" or b"OSMHeader" not in head:
         raise GeoError("Invalid dataset")
 

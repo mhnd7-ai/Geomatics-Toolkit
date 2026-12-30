@@ -20,7 +20,30 @@ class HospitalAudit(unittest.TestCase):
         a, b = self.root / "a", self.root / "b"
         first = audit(state, a, True)
         second = audit(state, b, True)
-        self.assertEqual((first["covered"], first["missing"]), (84, 111))
+        self.assertEqual((first["covered"], first["missing"]), (88, 107))
+        # Preserve the exact original 84/111 reference and check every annual value.
+        baseline = Path(__file__).parent / "docs/phase4/hospitals827/hospitals.csv"
+
+        def accepted(path):
+            with path.open(encoding="utf-8-sig") as f:
+                return {
+                    r["iso3"]: (r["year"], r["hospitals"])
+                    for r in csv.DictReader(f)
+                    if r["hospitals"]
+                }
+
+        prior = accepted(baseline)
+        self.assertEqual((len(prior), 195 - len(prior)), (84, 111))
+        self.assertEqual(
+            accepted(a / "hospitals.csv"),
+            dict(
+                prior,
+                CUB=("2022", "150"),
+                VUT=("2016", "6"),
+                ZWE=("2022", "223"),
+                KEN=("2022", "912"),
+            ),
+        )
         self.assertEqual((second["changed"], second["review"]), (0, 0))
         self.assertTrue(second["failures"])
         self.assertEqual(

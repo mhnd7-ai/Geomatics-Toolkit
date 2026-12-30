@@ -280,6 +280,8 @@ UNITS = {
     "medicare_ids_release_year": "registered IDs",
 }
 LEVEL = {
+    "Zimbabwe MOHCC DHIS2": "province",
+    "World Bank Vanuatu": "province",
     "OurAirports":"municipality", "Brunei MOE":"district", "Hong Kong EDB":"region",
     REGIONAL: "planning region", "PSA beds": "region",
     "PSA hospitals": "region", "PSA schools": "region",
@@ -328,6 +330,10 @@ def scope(key, region):
         return "non-government facility inventory"
     if key in ("CMS records", "Geoscience Australia"):
         return "government registry"
+    if key=="World Bank Vanuatu":
+        return "international compilation"
+    if key in ("Zimbabwe MOHCC DHIS2", "Kenya Master Facility List") and not region:
+        return "official national statistics"
     if region:
         return (
             "administrative estimate"

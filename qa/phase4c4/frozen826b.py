@@ -33,6 +33,8 @@ def verify_discovery():
 def frozen(root):
     verify_discovery()
     verify()
+    from hospital_host import hospitals
+    hospitals()
     data = gzip.decompress((BASE / "matrix.json.gz").read_bytes())
     assert hashlib.sha256(data).hexdigest() == EXPECTED
     rows = json.loads(data)

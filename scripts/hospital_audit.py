@@ -10,7 +10,14 @@ from tempfile import TemporaryDirectory
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from survey_tools.coverage_refresh import ledger, update
-from survey_tools.stat_offices import OFFICES
+from survey_tools.hospital_evidence import breakdowns, matrix
+from survey_tools.stat_offices import INDIRECT, OFFICES
+
+DEFINITIONS = {
+    "OECD": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+    "WHO Europe HFA_471": "HFA_471 number of hospitals, ALL series, country-specific definitions.",
+    "CAPMAS hospitals": "CAPMAS hospital count, government and private, governorate aggregate.",
+}
 
 
 def audit(root, output, offline=False):
@@ -40,16 +47,24 @@ def audit(root, output, offline=False):
                 "source_url": receipts.get(r["hospitals_publisher"], {}).get("url", ""),
                 "evidence": r["hospitals_cache"],
                 "definition": receipts.get(r["hospitals_publisher"], {}).get(
-                    "locator", ""
+                    "locator", DEFINITIONS.get(r["hospitals_publisher"], "")
                 ),
-                "office": OFFICES.get(r["iso3"], ""),
+                "office": OFFICES.get(r["iso3"]) or INDIRECT.get(r["iso3"], ""),
+                "retrieved": receipts.get(r["hospitals_publisher"], {}).get(
+                    "retrieved", ""
+                ),
+                "sha256": receipts.get(r["hospitals_publisher"], {}).get("sha256", ""),
             }
             for r in csv.DictReader(stream)
         }
+    regional = []
     with ledger(root / "statistics.sqlite") as db:
         for (payload,) in db.execute("SELECT payload FROM current"):
             item = json.loads(payload)
-            if item["indicator"] != "hospitals" or item["area"]:
+            if item["indicator"] != "hospitals":
+                continue
+            if item["area"]:
+                regional.append(item)
                 continue
             old = rows[item["iso3"]]
             year = item["observation_year"]
@@ -66,27 +81,63 @@ def audit(root, output, offline=False):
                 origin="accepted ledger",
                 source_url=item["source_url"],
                 evidence=item["validation_status"],
-                definition=item["confidence_evidence"],
+                definition=DEFINITIONS.get(
+                    item["publisher"], item["confidence_evidence"]
+                ),
+                retrieved=item["retrieval_date"],
+                sha256=item["sha256"],
             )
     if len(rows) != 195:
         raise ValueError("Incomplete country index")
     gaps = [r for r in rows.values() if r["hospitals"] == ""]
     result.update(covered=len(rows) - len(gaps), missing=len(gaps))
+    expanded = list(matrix(rows, result["hospital_editions"]))
+    result["evidence_counts"] = {
+        k: sum(r["status"] == k for r in expanded)
+        for k in (
+            "annual series",
+            "publication snapshot only",
+            "directory only",
+            "missing",
+        )
+    }
     output.parent.mkdir(exist_ok=True, parents=True)
     with TemporaryDirectory(dir=output.parent) as tmp:
         stage = Path(tmp) / "report"
         stage.mkdir()
-        for filename, records in (("hospitals.csv", rows.values()), ("gaps.csv", gaps)):
+        for filename, records in (
+            ("hospitals.csv", rows.values()),
+            ("gaps.csv", gaps),
+            ("hospital_matrix.csv", expanded),
+        ):
             with (stage / filename).open(
                 "w", encoding="utf-8-sig", newline=""
             ) as stream:
                 writer = csv.DictWriter(
                     stream,
-                    fieldnames=next(iter(rows.values())).keys(),
+                    fieldnames=expanded[0].keys()
+                    if filename == "hospital_matrix.csv"
+                    else next(iter(rows.values())).keys(),
                     lineterminator="\n",
                 )
                 writer.writeheader()
                 writer.writerows(records)
+        (stage / "categories.json").write_text(
+            json.dumps(list(breakdowns(rows)), ensure_ascii=False, indent=2) + "\n",
+            encoding="utf8",
+        )
+        (stage / "regional.json").write_text(
+            json.dumps(
+                sorted(regional, key=lambda r: (r["iso3"], r["area"])),
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n",
+            encoding="utf8",
+        )
+        (stage / "hospital_matrix.json").write_text(
+            json.dumps(expanded, ensure_ascii=False, indent=2) + "\n", encoding="utf8"
+        )
         (stage / "run.json").write_text(
             json.dumps(result, indent=2) + "\n", encoding="utf-8"
         )

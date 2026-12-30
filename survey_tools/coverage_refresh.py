@@ -15,6 +15,7 @@ from .facility_counts import ROUTES as FACILITY_ROUTES, integrate
 from .geo_store import Cache, safe_url
 from .health_data import number
 from .hospital_updates import PDF
+from .hospital_evidence import EDITIONS as HOSPITAL_EDITIONS
 from .hospital_sources import TABLES as HOSPITAL_TABLES
 from .psa_facilities import TABLES
 from .singapore_schools import METRICS as SG_METRICS, MOE, REGIONAL
@@ -56,6 +57,7 @@ ROUTES = {
     "HDX": ("", "mapped"),
     "eHealth Africa via HDX": ("NGA", "facility_records"),
 }
+ROUTES.update({k: (" ".join(v[-1]), "hospitals") for k,v in HOSPITAL_EDITIONS.items()})
 ROUTES.update({k: (v[0], "hospitals") for k, v in HOSPITAL_TABLES.items()})
 ROUTES.update({k: ("", v) for k, v in FIELDS.items()})
 ROUTES.update({k: (v[0], " ".join(v[-1])) for k, v in EDITIONS.items()})
@@ -373,4 +375,9 @@ def update(
             "as_of", "official_watch", "official_catalogues", "receipts", "failures"
         )})
         result["watch_report"] = target
+    if metric == "hospitals":
+        result["hospital_editions"] = {
+            k: dict(v, receipt=audit["receipts"][k])
+            for k,v in audit["hospital_archive"].items()
+        }
     return dict(result, failures=audit["failures"], sources=len(audit["receipts"]))
