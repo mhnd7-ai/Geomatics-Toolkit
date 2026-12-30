@@ -6,6 +6,7 @@ import re
 from .hospital_updates import NATIONAL, PDF
 from .coverage_editions import EDITIONS
 from .coverage_expansion import METRICS
+from .psa_facilities import EDU
 
 # English ISO 3166-1 short names (iso-codes). Identifiers define scope.
 NAMES = {
@@ -250,6 +251,8 @@ MAPPED = (
     "osm_healthcare_laboratory",
     "osm_emergency_ambulance_station",
 )
+EDUCATION_MAP = ("osm_education_features", "osm_amenity_school", "osm_amenity_college",
+                 "osm_amenity_university", "osm_amenity_kindergarten")
 PUBLISHERS = {
     "SP.POP.TOTL": "World Bank",
     "WPP2024": "UN DESA",
@@ -271,6 +274,10 @@ UNITS = {
     "medicare_ids_release_year": "registered IDs",
 }
 LEVEL = {
+    "PSA hospitals": "region", "PSA schools": "region",
+    "Malaysia MOE": "district",
+    "DBE ZA": "province",
+    "HDX inventory ETH": "region",
     "eHealth Africa via HDX": "local government area",
     "Jordan DOS": "governorate",
     "Eurostat": "NUTS2",
@@ -318,7 +325,7 @@ def scope(key, region):
         )
     if key in ("WPP2024", "SP.POP.TOTL"):
         return "international estimate"
-    if key in NATIONAL or key in EDITIONS or key in ("CAPMAS hospitals", "Singapore MOH"):
+    if key in ("PSA hospitals", "PSA schools") or key in NATIONAL or key in EDITIONS or key in ("CAPMAS hospitals", "Singapore MOH"):
         return "official national statistics"
     return "international compilation"
 
@@ -389,7 +396,7 @@ def observation(audit, row, metric, key, value, year, area="", flag=""):
 def observations(audit):
     countries = {r["iso"]: r for r in audit["countries"]}
     for row in countries.values():
-        for metric in (*METRICS, *EXTRA):
+        for metric in (*METRICS, *EXTRA, *(EDU if row["iso"] == "PHL" else ())):
             key = row.get(metric + "_source", "")
             code = (
                 next(
@@ -416,6 +423,14 @@ def observations(audit):
             yield observation(
                 audit, row, metric, "HOT " + row["iso"], row.get(metric), None
             )
+        if "osm_education_date" in row:
+            for key in EDUCATION_MAP:
+                record = observation(audit, row, key, "Education HOT " + row["iso"], row.get(key), None)
+                record.update(source_category="observed mapped facilities",
+                              snapshot_date=row["osm_education_date"], license="ODbL",
+                              alternative_leads=row.get("education_report", ""))
+                yield record
+    yield from facility_observations(audit, countries)
     for r in audit["regional"]:
         flag = (
             audit.get("nuts", {}).get(r["area"], {}).get("flag", "")
@@ -434,10 +449,32 @@ def observations(audit):
         )
 
 
+def facility_observations(audit, countries=None):
+    if countries is None:
+        countries = {r["iso"]: r for r in audit["countries"]}
+    for iso, source, key, value, year, area, level in audit.get("facility_counts", []):
+        row = observation(audit, countries[iso], key, source, value, year, area)
+        if area:
+            row["administrative_level"] = level
+        if source.startswith("HDX inventory "):
+            row["publisher"] = "Ethiopia MoH via 3iS / HDX" if iso == "ETH" else "Giga via HDX"
+            row["source_category"] = "facility inventory"
+            row["validation_status"] += " | records only"
+            row["license"] = audit["receipts"][source]["license"]
+        else:
+            row["source_category"] = ("official administrative statistics" if area
+                                      else "official national statistics")
+            if source == "Malaysia MOE":
+                row["license"] = "CC BY 4.0"
+        yield row
+
+
 def gaps(audit):
     for row in audit["countries"]:
         iso = row["iso"]
         sources = ["OECD", "WHO Europe HFA_471"]
+        if iso == "PHL":
+            sources.append("PSA hospitals")
         if iso == "EGY":
             sources.append("CAPMAS hospitals")
         sources.extend(

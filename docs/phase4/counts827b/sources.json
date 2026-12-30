@@ -1,0 +1,200 @@
+{
+  "PSA hospitals dimensions": {
+    "url": "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/3S/C9/0203E2BNRH0.px",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:06:14.400289+00:00",
+    "sha256": "a718246851fa6f4ff3e8bf7ac5cfc52f9d9349180849e5d2461d7ea98220fb2d",
+    "stale": false
+  },
+  "PSA hospitals": {
+    "url": "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/3S/C9/0203E2BNRH0.px",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:06:17.566679+00:00",
+    "sha256": "701edce7e869d3f8ccab8e7ae993d94ca159a28c6eba3b6762337fdd30d11a66",
+    "stale": false,
+    "locator": "TABLE 9.18 Number of Regulated Hospitals by Type and by Region: 2020 to 2024"
+  },
+  "PSA schools dimensions": {
+    "url": "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/3S/C10/0151C2BSCH1.px",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:06:20.619988+00:00",
+    "sha256": "647c998959c4257d3b48bced85228bd8cacd42b6a804f836d9b2de3ecff7ea59",
+    "stale": false
+  },
+  "PSA schools": {
+    "url": "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/3S/C10/0151C2BSCH1.px",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:06:23.660269+00:00",
+    "sha256": "89c50c14f448c62466f1c6bb3f80d634f3421d986e70aec29b698fd020cd2603",
+    "stale": false,
+    "locator": "TABLE 10.10 Number of Public and Private Schools by Region and Level of Education: SY 2019-2020 to SY 2023-2024 (end year, levels overlap)"
+  },
+  "Malaysia MOE": {
+    "url": "https://storage.data.gov.my/education/schools_district.csv",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T01:30:42.374001+00:00",
+    "sha256": "9aba7949c32ed2cc09864b0d7f1650c179e2762e5ba06ec5e07cbe0aeb4b7f07",
+    "stale": false
+  },
+  "DBE ZA": {
+    "url": "https://www.education.gov.za/LinkClick.aspx?fileticket=RFeMphVi3kQ%3D&mid=1327&portalid=0&tabid=462",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:57.149777+00:00",
+    "sha256": "469ee026d9a55143c4150beb648a66ca8c85e87abda4e698ca78db1ff4e3f7ff",
+    "stale": false,
+    "locator": "School Realities 2024, Table 2"
+  },
+  "HDX inventory LKA metadata": {
+    "url": "https://data.humdata.org/api/3/action/package_show?id=4f6bd828-21de-403d-80e5-0c18b2d1ac46",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:15.120959+00:00",
+    "sha256": "284fbf5e4595c5e59debd7a06142c1295f56e88a6bb19e6da6d47214affdfc1f",
+    "stale": false
+  },
+  "HDX inventory LKA": {
+    "url": "https://data.humdata.org/dataset/4f6bd828-21de-403d-80e5-0c18b2d1ac46/resource/481d95c9-29fb-4432-bd02-a083fc527193/download/sri-lanka-school-geolocation-connectivity-data.csv",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:01:47.798583+00:00",
+    "sha256": "b706c8a7d39e9571631806ea8abad6fe4f12f2d246ecf400b0cc7f16b2cdbc32",
+    "stale": false,
+    "size": 783639,
+    "revision_date": "2026-08-06T10:19:19.893462",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "period": "[2024-01-01T00:00:00 TO 2024-12-31T23:59:59]",
+    "locator": "HDX reporting period [2024-01-01T00:00:00 TO 2024-12-31T23:59:59]"
+  },
+  "HDX inventory HND metadata": {
+    "url": "https://data.humdata.org/api/3/action/package_show?id=87b5f205-e115-4664-8646-592ec921528b",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:18.636755+00:00",
+    "sha256": "4411e3c3785c494bf4e50da254cf746b02c0641cab67b9a1fdd3e1a8021b7612",
+    "stale": false
+  },
+  "HDX inventory HND": {
+    "url": "https://data.humdata.org/dataset/87b5f205-e115-4664-8646-592ec921528b/resource/823fe9c2-7c11-4eab-9c5c-c9d3b84ff748/download/honduras-school-geolocation-connectivity-data.csv",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:01:57.770183+00:00",
+    "sha256": "169b1184200da7ffcff2c288cfbeef4834078e605bec1ed97793eae65a6a6b0a",
+    "stale": false,
+    "size": 984286,
+    "revision_date": "2026-08-06T10:19:15.364332",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "period": "[2025-01-01T00:00:00 TO 2026-06-15T23:59:59]",
+    "locator": "HDX reporting period [2025-01-01T00:00:00 TO 2026-06-15T23:59:59]"
+  },
+  "HDX inventory ZAF metadata": {
+    "url": "https://data.humdata.org/api/3/action/package_show?id=5ebc7891-fa40-4d0a-8210-30976436161b",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:21.408151+00:00",
+    "sha256": "5bb39110dda2495195772a3a8114a5f3be2dd09e397dc7b811175cc29e9d48f6",
+    "stale": false
+  },
+  "HDX inventory ZAF": {
+    "url": "https://data.humdata.org/dataset/5ebc7891-fa40-4d0a-8210-30976436161b/resource/a21139d3-fa52-44a1-9e39-a24b6055a7d3/download/south-africa-school-geolocation-connectivity-data.csv",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:06.192720+00:00",
+    "sha256": "732c12f78fd2c2705be386c2e4b540e3dbd7d72ed02709fa585b39e988deb5b6",
+    "stale": false,
+    "size": 1481117,
+    "revision_date": "2026-08-06T10:19:12.298342",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "period": "[2025-01-01T00:00:00 TO 2026-12-31T23:59:59]",
+    "locator": "HDX reporting period [2025-01-01T00:00:00 TO 2026-12-31T23:59:59]"
+  },
+  "HDX inventory BRA metadata": {
+    "url": "https://data.humdata.org/api/3/action/package_show?id=e7263e81-f153-4fc4-aea0-876d65e0e854",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:24.465758+00:00",
+    "sha256": "395a6a80bc57343810633bdc9f04aa232f76b6eb4ec49aafc8128a9313aa82de",
+    "stale": false
+  },
+  "HDX inventory BRA": {
+    "url": "https://data.humdata.org/dataset/e7263e81-f153-4fc4-aea0-876d65e0e854/resource/89803e94-06bb-42ae-a7c1-ff3c15b8fee8/download/brazil-school-geolocation-connectivity-data.csv",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:15.159730+00:00",
+    "sha256": "6c7f71eb3dd7214aab29aa38556a1a0651e1a1adfa867ededa74bb6bebbddfdb",
+    "stale": false,
+    "size": 13497433,
+    "revision_date": "2026-08-06T10:19:04.590669",
+    "license": "Creative Commons Attribution Share-Alike (CC BY-SA)",
+    "period": "[2025-01-01T00:00:00 TO 2025-12-31T23:59:59]",
+    "locator": "HDX reporting period [2025-01-01T00:00:00 TO 2025-12-31T23:59:59]"
+  },
+  "HDX inventory MEX metadata": {
+    "url": "https://data.humdata.org/api/3/action/package_show?id=ad3ede34-8314-4549-87e1-be8971df81a9",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:28.168874+00:00",
+    "sha256": "f6e3604b7c9a04d4012d2cceb7e89a4d8f93ffdd1849e0175ecb87f49dd57abe",
+    "stale": false
+  },
+  "HDX inventory MEX": {
+    "url": "https://data.humdata.org/dataset/ad3ede34-8314-4549-87e1-be8971df81a9/resource/5871ee31-4978-41df-88b5-ca7be6cb7207/download/mexico-school-geolocation-connectivity-data.csv",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:31.619345+00:00",
+    "sha256": "9185d2ffea96a3d79adff7e610a4354a5653ef9b09a81ebdc7527e2b76521d1e",
+    "stale": false,
+    "size": 14321166,
+    "revision_date": "2026-08-06T10:18:58.300959",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "period": "[2024-01-01T00:00:00 TO 2025-12-31T23:59:59]",
+    "locator": "HDX reporting period [2024-01-01T00:00:00 TO 2025-12-31T23:59:59]"
+  },
+  "HDX inventory DJI metadata": {
+    "url": "https://data.humdata.org/api/3/action/package_show?id=506010a5-289a-4a25-8547-c034dc02eae6",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:30.960853+00:00",
+    "sha256": "dcad93517b5eb465f29f419ef9ff91a18735b8d85780f0759643a8472a86e0ee",
+    "stale": false
+  },
+  "HDX inventory DJI": {
+    "url": "https://data.humdata.org/dataset/506010a5-289a-4a25-8547-c034dc02eae6/resource/a0a1147b-20be-4960-9748-e44de192a3a1/download/djibouti-school-geolocation-connectivity-data.csv",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:40.138212+00:00",
+    "sha256": "c641aa501c7b8bc9422f61a5670f309f4773a673607360170c8bfe25eedfebf6",
+    "stale": false,
+    "size": 22015,
+    "revision_date": "2026-06-24T15:59:53.349390",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "period": "[2025-10-01T00:00:00 TO 2026-05-01T23:59:59]",
+    "locator": "HDX reporting period [2025-10-01T00:00:00 TO 2026-05-01T23:59:59]"
+  },
+  "HDX inventory ETH metadata": {
+    "url": "https://data.humdata.org/api/3/action/package_show?id=0eddd032-1b41-4620-8c37-c6ae5e2fee8e",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:34.364874+00:00",
+    "sha256": "fc12f15a6fe6ad51cf6c27d0241d7f6e9137dbec328b33e916db733b83160856",
+    "stale": false
+  },
+  "HDX inventory ETH": {
+    "url": "https://data.humdata.org/dataset/0eddd032-1b41-4620-8c37-c6ae5e2fee8e/resource/99f6a92f-b850-4b31-9cd5-2e7fa5b8bfd2/download/ethiopian-health-facilities.csv",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:02:50.659915+00:00",
+    "sha256": "4e7c00e6cb4634e32563333ac5ae3f02f31b33f967e1d42d7ae7e71a05640a90",
+    "stale": false,
+    "size": 7651810,
+    "revision_date": "2025-03-04T13:02:50.644424",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "period": "[2025-02-20T00:00:00 TO 2025-02-20T23:59:59]",
+    "locator": "HDX reporting period [2025-02-20T00:00:00 TO 2025-02-20T23:59:59]"
+  }
+}

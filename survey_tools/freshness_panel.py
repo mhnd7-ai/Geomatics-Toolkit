@@ -22,7 +22,8 @@ from qgis.PyQt.QtWidgets import (
     QVBoxLayout,
 )
 
-from .coverage_refresh import INDICATORS, NAMES, freshness, ledger, update
+from .coverage_matrix import EDUCATION_MAP
+from .coverage_refresh import FACILITY_METRICS, INDICATORS, NAMES, freshness, ledger, update
 from .geo_store import default_root
 
 PREFIX = "SurveyTools/worldRefresh/"
@@ -58,6 +59,8 @@ class Job(QgsTask):
         self.cache = panel.cache
         self.mode = mode
         self.iso, self.metric = panel.filters() if mode == "selected" else ("", "")
+        if mode == "scheduled":
+            self.iso, self.metric = panel.schedule_scope()
         self.offline = panel.offline.isChecked()
         self.result = None
         self.problem = ""
@@ -116,7 +119,8 @@ class Freshness(QDialog):
         self.indicator = QComboBox()
         self.indicator.addItem("All indicators / كل المؤشرات", "")
         for metric in INDICATORS:
-            self.indicator.addItem(metric.replace("_", " "), metric)
+            text = "Facility counts / حصر المنشآت" if metric == "facility_counts" else metric.replace("_", " ")
+            self.indicator.addItem(text, metric)
         self.schedule = QComboBox()
         self.schedule.addItems(
             [
@@ -140,6 +144,16 @@ class Freshness(QDialog):
         self.offline.setChecked(str(settings.value(PREFIX + "offline", 0)) == "1")
         for field in (self.country, self.indicator, self.schedule, self.offline):
             filters.addWidget(field)
+        self.schedule_selected = QCheckBox("Schedule selected scope only / جدولة الاختيار فقط")
+        self.schedule_selected.setChecked(str(settings.value(PREFIX + "selected", 0)) == "1")
+        if self.schedule_selected.isChecked():
+            for box, key in ((self.country, "iso"), (self.indicator, "metric")):
+                index = box.findData(settings.value(PREFIX + key, ""))
+                if index < 0:
+                    self.schedule.setCurrentIndex(0)
+                else:
+                    box.setCurrentIndex(index)
+        layout.addWidget(self.schedule_selected)
         self.notice = QLabel()
         self.notice.setWordWrap(True)
         layout.addWidget(self.notice)
@@ -190,6 +204,9 @@ class Freshness(QDialog):
         self.indicator.currentIndexChanged.connect(self.display)
         self.schedule.currentIndexChanged.connect(self.configure)
         self.offline.toggled.connect(self.configure)
+        self.schedule_selected.toggled.connect(self.configure)
+        for box in (self.country, self.indicator):
+            box.currentIndexChanged.connect(self.scope_changed)
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.tick)
         self.timer.start(60000)
@@ -201,7 +218,18 @@ class Freshness(QDialog):
     def filters(self):
         return self.country.currentData(), self.indicator.currentData()
 
+    def schedule_scope(self):
+        return self.filters() if self.schedule_selected.isChecked() else ("", "")
+
+    def scope_changed(self):
+        if self.schedule_selected.isChecked():
+            self.configure()
+
     def configure(self):
+        iso, metric = self.schedule_scope()
+        self.settings.setValue(PREFIX + "selected", int(self.schedule_selected.isChecked()))
+        self.settings.setValue(PREFIX + "iso", iso)
+        self.settings.setValue(PREFIX + "metric", metric)
         self.settings.setValue(PREFIX + "hours", HOURS[self.schedule.currentIndex()])
         self.settings.setValue(PREFIX + "offline", int(self.offline.isChecked()))
         self.settings.setValue(PREFIX + "next", 0)
@@ -221,7 +249,8 @@ class Freshness(QDialog):
             due, label = 0, "Due / مستحق"
         if not self.schedule.currentIndex() or self.offline.isChecked():
             label = "Off / معطل"
-        self.next_label.setText("Next check / الفحص القادم · " + label)
+        scope = " / ".join(filter(None, self.schedule_scope())) or "All / الكل"
+        self.next_label.setText("Next check / الفحص القادم · " + label + " · " + scope)
         return due
 
     def tick(self):
@@ -252,7 +281,8 @@ class Freshness(QDialog):
         self.job = None
         for button in self.buttons:
             button.setEnabled(True)
-        if job.mode == "scheduled":
+        if (job.mode == "scheduled" and (job.iso, job.metric) == self.schedule_scope()
+                and self.schedule.currentIndex() and not self.offline.isChecked()):
             hours = (
                 HOURS[self.schedule.currentIndex()] if ok and not job.failures else 1
             )
@@ -269,6 +299,8 @@ class Freshness(QDialog):
         )
         if job.result:
             state += f" · Updated / تحديث {job.result['changed']} · Review / مراجعة {job.result['review']}"
+        if job.result and job.result.get("sources") == 0 and not job.failures:
+            state = "No matching source / لا يوجد مصدر مطابق"
         self.notice.setText(state + " · " + str(len(job.failures)))
         self.notice.setToolTip(
             "\n".join(f["url"].split("/")[2] + " " + f["reason"] for f in job.failures)
@@ -284,8 +316,12 @@ class Freshness(QDialog):
             and (
                 not metric
                 or x[0]["indicator"] == metric
+                or (metric == "facility_counts" and x[0]["indicator"] in FACILITY_METRICS
+                    and (x[0]["iso3"] == "PHL" or x[0]["indicator"] not in
+                         ("hospitals", "public_hospitals", "private_hospitals")))
+                or (metric == "mapped_education" and x[0]["indicator"] in EDUCATION_MAP)
                 or metric == "mapped"
-                and x[0]["indicator"].startswith("osm_")
+                and x[0]["indicator"].startswith("osm_") and x[0]["indicator"] not in EDUCATION_MAP
             )
         ]
         accepted = {

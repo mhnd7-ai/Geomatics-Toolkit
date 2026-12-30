@@ -106,6 +106,9 @@ def frozen(root):
     panel.buttons[1].click()
     wait()
     assert panel.rows
+    assert panel.indicator.findData("facility_counts") >= 0
+    panel.schedule_selected.setChecked(True)
+    assert panel.schedule_scope() == ("EGY", "hospitals")
     panel.schedule.setCurrentIndex(1)
     panel.tick()
     assert panel.job is None  # offline overrides automatic checks
@@ -118,9 +121,13 @@ def frozen(root):
         panel.tick()
         wait()
         assert call.call_count == 1
+        assert call.call_args.args[3:6] == ("EGY", "hospitals", False)
         panel.tick()
         assert panel.job is None
     panel.unload()
+    restored = Freshness(None, root, settings)
+    assert restored.schedule_scope() == ("EGY", "hospitals")
+    restored.unload()
     print("Freshness panel, local ledger and offline country task passed", flush=True)
 
 

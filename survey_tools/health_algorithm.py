@@ -188,8 +188,8 @@ class WorldCoverage(HealthTables):
     def initAlgorithm(self, config=None):
         self.addParameter(QgsProcessingParameterBoolean("REPORTS",label("Read HOT reports for 195 countries per sector","قراءة تقارير الخرائط حتى 195 دولة"),False))
         self.addParameter(QgsProcessingParameterBoolean("DISCOVERY",label(
-            "Discover school and hospital sources (HOT reports add education maps)",
-            "اكتشاف مصادر المدارس والمستشفيات (تقارير الخرائط تضيف التعليم)"),False))
+            "Discover and count schools and health facilities (additional downloads)",
+            "اكتشاف وحصر المدارس والمنشآت الصحية (تنزيلات إضافية)"),False))
         self.common(("CSV","JSON"))
 
     @monitored
@@ -205,7 +205,9 @@ class WorldCoverage(HealthTables):
         report = collect(cache,check,reports)
         if self.parameterAsBool(parameters,"DISCOVERY",context):
             from .facility_discovery import discover
+            from .facility_counts import integrate
             discover(cache,report,check,reports)
+            integrate(cache,report,check)
         if report["failures"]:
             feedback.pushWarning(label("Some providers unavailable","بعض المصادر غير متاحة"))
         with collection(dest,check) as stage:

@@ -96,6 +96,8 @@ def collect(cache, check, reports=False, *, history=None, include=lambda source:
     if include("CMS records"):
         medicare(cache,audit,check)
     audit["regional"] = region_data(load,audit,check)
+    from .psa_facilities import collect_psa
+    collect_psa(load, put, audit)
     from .coverage_editions import publications
     publications(load, put, audit, check)
     from .coverage_series import supplemental

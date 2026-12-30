@@ -94,7 +94,7 @@ def malaysia(path):
             for (k, s, d), v in sorted(values.items()) if s != "Malaysia" or d == "All Districts"]
 
 
-def discover(cache, audit, check, reports=False):
+def discover(cache, audit, check, reports=False, *, education_only=False, country=""):
     def read(name, url, kind, parse):
         value, receipt = retrieve(cache, [(url, kind, parse)], audit["failures"], check)
         if receipt:
@@ -103,24 +103,40 @@ def discover(cache, audit, check, reports=False):
 
     leads = {}
     for query, term in QUERIES.items():
+        if education_only and query != "education":
+            continue
         url = HDX + term + "&rows=1000"
-        rows = read("Discovery " + query, url, "json", lambda p: catalogue(p, query))
+        rows = read("Discovery " + query, url, "json", lambda p, q=query: catalogue(p, q))
         for row in rows or []:
             leads.setdefault((row["iso3"], row["url"]), row)
     audit["facility_leads"] = [leads[k] for k in sorted(leads)]
-    audit["government_schools"] = read("Malaysia MOE", MOE, "schools_csv", malaysia) or []
+    if not education_only:
+        audit["government_schools"] = read("Malaysia MOE", MOE, "schools_csv", malaysia) or []
     mapped = {r["iso3"] for r in leads.values() if r["status"] == "mapped_only"}
     for row in audit["countries"]:
         iso = row["iso"]
-        if iso in mapped:
+        if iso in mapped and (not country or country == iso):
             url = row["education_report"] = report_url(iso)
             if reports:
                 result = read("Education HOT " + iso, url, "hot_summary",
-                              lambda p: summary(p, iso))
+                              lambda p, code=iso: summary(p, code))
                 row.update(result or {})
 
 
 def write_discovery(stage, audit):
+    if "facility_counts" in audit:
+        from .coverage_matrix import observations
+        from .psa_facilities import TABLES
+        data = [r for r in observations(audit) if r["value"] is not None and
+                (r["publisher"] in (*TABLES, "Malaysia MOE", "DBE ZA")
+                 or r["source_category"] == "facility inventory")]
+    else:
+        data = []
+    if data:
+        with (stage / "facility_counts.csv").open("w", encoding="utf-8-sig", newline="") as f:
+            writer = csv.DictWriter(f, list(data[0]), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(data)
     for name in ("facility_leads", "government_schools"):
         rows = audit.get(name)
         if rows:

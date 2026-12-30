@@ -8,11 +8,13 @@ from datetime import date, datetime, timezone
 from urllib.parse import urlsplit
 
 from .coverage_editions import EDITIONS
-from .coverage_matrix import LEVEL, NAMES, UNITS, observations
+from .coverage_matrix import EDUCATION_MAP, LEVEL, NAMES, UNITS, observations
 from .coverage_world import collect
+from .facility_counts import ROUTES as FACILITY_ROUTES, integrate
 from .geo_store import Cache, safe_url
 from .health_data import number
 from .hospital_updates import PDF
+from .psa_facilities import TABLES
 
 # Empty country lists denote shared bulk tables.
 ROUTES = {
@@ -47,13 +49,20 @@ ROUTES = {
 }
 ROUTES.update({k: (v[0], " ".join(v[-1])) for k, v in EDITIONS.items()})
 ROUTES.update({k: (" ".join(v[-1]), "hospitals") for k, v in PDF.items()})
-INDICATORS = sorted({m for _, fields in ROUTES.values() for m in fields.split()})
+for _source, (_, _keys) in TABLES.items():
+    ROUTES[_source] = ROUTES[_source + " dimensions"] = ("PHL", " ".join(_keys))
+FACILITY_METRICS = {m for _, keys in FACILITY_ROUTES.values() for m in keys.split()}
+FACILITY_METRICS.update(key for _, keys in TABLES.values() for key in keys)
+INDICATORS = sorted({m for _, fields in ROUTES.values() for m in fields.split()}
+                    | FACILITY_METRICS | {"facility_counts", "mapped_education"})
 
 
 def selected(source, country, metric):
     if source.startswith("HOT "):
         return metric == "mapped" and (not country or country == source[4:])
     countries, fields = ROUTES[source]
+    if metric == "facility_counts":
+        return source.startswith("PSA ") and country in ("", "PHL")
     return (not country or not countries or country in countries.split()) and (
         not metric or metric in fields.split()
     )
@@ -149,8 +158,15 @@ def reason(row, previous):
             or previous["publisher"] != row["publisher"]
         ):
             return "source change"
+        inventory = row["source_category"] == "facility inventory"
+        newer_map = key in EDUCATION_MAP and row["snapshot_date"] > previous["snapshot_date"]
+        if key in EDUCATION_MAP and row["snapshot_date"] < previous["snapshot_date"]:
+            return "older snapshot"
+        if inventory and (not row["revision_date"] or
+                          row["revision_date"] < (previous["revision_date"] or "")):
+            return "older inventory"
         if previous["value"] != row["value"]:
-            if old == (year or 0):
+            if old == (year or 0) and not newer_map and not (inventory and row["revision_date"] > (previous["revision_date"] or "")):
                 return "revision"
             if abs(row["value"] - previous["value"]) > 0.35 * previous["value"]:
                 return "large change"
@@ -174,6 +190,8 @@ def commit(
             if (
                 metric
                 and name != metric
+                and not (metric == "mapped_education" and name in EDUCATION_MAP)
+                and not (metric == "facility_counts" and name in FACILITY_METRICS)
                 and not (metric == "mapped" and name.startswith("osm_"))
             ):
                 continue
@@ -231,7 +249,7 @@ def commit(
         for i, (iso, name, y, value, source) in enumerate(history):
             if i % 512 == 0:
                 check()
-            if (country and iso != country) or (metric and metric != name):
+            if (country and iso != country) or (metric and metric != name and metric != "facility_counts"):
                 continue
             receipt = receipts[source]
             db.execute(
@@ -301,6 +319,11 @@ def update(
         history=history,
         include=lambda key: selected(key, country, metric),
     )
+    if metric == "mapped_education":
+        from .facility_discovery import discover
+        discover(cache, audit, check, True, education_only=True, country=country)
+    if metric in ("", "facility_counts") or metric in FACILITY_METRICS:
+        integrate(cache, audit, check, country, "" if metric == "facility_counts" else metric)
     with ledger(root / "statistics.sqlite") as db:
         result = commit(
             db,
