@@ -884,7 +884,7 @@ class Cache:
             yield path, dict(item, cache="download")
 
 
-def extract(path, folder, check, max_bytes=512 * MB):
+def extract(path, folder, check, max_bytes=512 * MB, *, hospital_documents=False):
     """Extract only geodata and sidecars into an empty private directory."""
     if folder.is_symlink() or not folder.is_dir() or any(folder.iterdir()):
         raise GeoError("Use an empty private extraction folder")
@@ -923,7 +923,7 @@ def extract(path, folder, check, max_bytes=512 * MB):
             if (
                 e.is_dir()
                 or target.suffix.lower()
-                not in ".shp .dbf .prj .shx .cpg .geojson .json .gpkg .fgb .kml .csv .xlsx .tif .tiff .pbf".split()
+                not in (".shp .dbf .prj .shx .cpg .geojson .json .gpkg .fgb .kml .csv .xlsx .tif .tiff .pbf" + (" .pdf .html .htm .xml .sdmx .xls" if hospital_documents else "")).split()
             ):
                 continue
             target.parent.mkdir(parents=True, exist_ok=True)

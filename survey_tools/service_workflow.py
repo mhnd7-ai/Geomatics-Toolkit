@@ -168,6 +168,9 @@ class SurveyProvider(QgsProcessingProvider):
         self.addAlgorithm(FacilitySatellite())
         from .facility_review import FacilityReview
         self.addAlgorithm(FacilityReview())
+        from .hospital_algorithm import HospitalExtract, HospitalReview
+        self.addAlgorithm(HospitalExtract())
+        self.addAlgorithm(HospitalReview())
         for name in TITLES:
             self.addAlgorithm(AtlasData(name))
         self.addAlgorithm(ServiceAnalysis())

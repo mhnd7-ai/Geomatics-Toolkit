@@ -3,6 +3,8 @@
 from datetime import date
 
 URLS = {
+    "MYS": "https://www.moh.gov.my/images/04-penerbitan/health-facts/Health_Facts_2024_updt_23012025.pdf",
+    "BLZ": "https://mof.gov.bz/wp-content/uploads/2023/09/belize-offering-memorandum-final.pdf#page=41",
     "TZA": "https://www.nbs.go.tz/uploads/statistics/documents/sw-1720088450-2022%20PHC%20Initial%20Results%20-%20English.pdf",
     "BDI": "https://www.insbu.bi/documents/Annuaires/Annuaire_Statistique_Burundi_Edition_2023.pdf",
     "GNQ": "https://mpde.gq/wp-content/uploads/2024/05/1.5-Camino-Recorrido-2008-2017.pdf",
@@ -16,6 +18,7 @@ URLS = {
 }
 # Digests of retrieved PDFs where available. Kept separate from transcription hashes.
 DOCUMENTS = {
+    "MYS": "a008a7432c8d9210ebe5554c43b50f9a0ef224fbfdab11b4cab4589195dc2bcf",
     "TZA": "770a460d295b8377cc7f21c3e3ce906df5303554749ceb2c448da24bcce355d2",
     "BDI": "60ab9924872a6da36833222d40f1c20ab237221e37747bd0d5bb0ffd1b1cdbda",
     "STP": "75f216115da10be0a122e58cf222ee8386140c29111361bfcb54bbd1079b5119",
@@ -26,6 +29,19 @@ DOCUMENTS = {
 }
 # Source, country, reference year, published count, type, definition.
 RECORDS = {
+    "Malaysia Ministry of Health": (
+        "MYS", 2023, 362, "OFFICIAL_DERIVED",
+        "Health Facts 2024 PDF p.2 section 5, 2023 Hospital rows, Number column. "
+        "MOH 138, non-MOH Army 5 and University 7, licensed private 212. "
+        "Excludes separate Special Medical Institution class (11, including hospital-named sites), "
+        "maternity homes, nursing homes and hospices. Not a count of all inpatient sites.",
+    ),
+    "Belize Ministry of Finance": (
+        "BLZ", 2010, 15, "OFFICIAL_DERIVED",
+        "Historical only. Offering memorandum p. 41 indexed Ministry text, 31 December 2010. "
+        "Seven public (one referral, three regional, three district) plus eight private hospitals. "
+        "Approximate beds excluded. Direct PDF returned 404. Transcription hash only.",
+    ),
     "Tanzania NBS PHC": (
         "TZA",
         2022,
@@ -234,6 +250,10 @@ def integrate(include, put, audit, check):
         if not include(key):
             continue
         check()
+        if iso == "MYS" and n != 138 + 5 + 7 + 212:
+            raise ValueError("Malaysian hospital rows disagree")
+        if iso == "BLZ" and n != 1 + 3 + 3 + 8:
+            raise ValueError("Belize hospital sectors disagree")
         if iso == "ZMB" and (
             n != sum((7, 7, 36, 100, 62))
             or n + 1720 + 1388 != 3320

@@ -1,0 +1,162 @@
+{
+  "changed": 1,
+  "review": 0,
+  "unchanged": 260,
+  "hospital_editions": {
+    "Kenya Master Facility List": {
+      "period": "2022",
+      "basis": "observation",
+      "counts": {
+        "KEN": 912
+      },
+      "receipt": {
+        "url": "https://www.labourmarket.go.ke/media/resources/Final_Kenya_HLMA_Report_2023_v8.pdf",
+        "alternative": false,
+        "cache": "hit",
+        "retrieved": "2026-12-30T22:53:45.990184+00:00",
+        "sha256": "4b6b2666908b803681af9d1c82d6b6c3c7f56a1659b0ba7df1b07be8c1669343",
+        "stale": false,
+        "locator": "Kenya HLMA Table 2, derived KEPH L4+L5+L6. Hospital rows reconcile by ownership and level. All-facility ownership footer inconsistent by five, excluded."
+      }
+    },
+    "PAHO hospital directory": {
+      "period": "1996-1997",
+      "basis": "directory",
+      "counts": {
+        "BHS": 5,
+        "URY": 111,
+        "PER": 443,
+        "CRI": 33,
+        "PRY": 236,
+        "MEX": 3033,
+        "COL": 1053,
+        "BRA": 6124,
+        "CHL": 385,
+        "ARG": 2780,
+        "LCA": 6,
+        "SUR": 13,
+        "SLV": 77,
+        "HND": 89,
+        "PAN": 55,
+        "GTM": 145,
+        "VEN": 348,
+        "ECU": 299,
+        "NIC": 78,
+        "CUB": 243,
+        "BOL": 385,
+        "DOM": 213,
+        "BRB": 8,
+        "BLZ": 10,
+        "HTI": 103,
+        "TTO": 64,
+        "ATG": 3,
+        "DMA": 1,
+        "GRD": 5,
+        "GUY": 35,
+        "JAM": 31,
+        "KNA": 3,
+        "VCT": 1
+      },
+      "receipt": {
+        "url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+        "alternative": false,
+        "cache": "hit",
+        "retrieved": "2026-12-30T22:53:46.480790+00:00",
+        "sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+        "stale": false,
+        "locator": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown."
+      }
+    },
+    "PAHO Cuba": {
+      "period": "2022",
+      "basis": "observation",
+      "counts": {
+        "CUB": 150
+      },
+      "receipt": {
+        "url": "https://www.paho.org/sites/default/files/2025-01/ecp-cuba-2023-2027.pdf",
+        "alternative": false,
+        "cache": "hit",
+        "retrieved": "2026-12-30T22:53:51.781572+00:00",
+        "sha256": "e53a0355c157ec49a2d1d184a6b96e0c108b6e0204f26d8d0e20974634522c9a",
+        "stale": false,
+        "locator": "Country cooperation strategy PDF p.20, hospitales only. Excludes polyclinics and beds."
+      }
+    },
+    "World Bank Vanuatu": {
+      "period": "2016",
+      "basis": "observation",
+      "counts": {
+        "VUT": 6
+      },
+      "receipt": {
+        "url": "https://documents1.worldbank.org/curated/en/716131528786888780/pdf/Vanuatu-Health-financing-systems-assessment-spend-better.pdf",
+        "alternative": false,
+        "cache": "hit",
+        "retrieved": "2026-12-30T22:53:52.134774+00:00",
+        "sha256": "f3a56d806dea84d8441d58f79867ad5eb727b0d5f3fb07fe1300c25358b0e2f0",
+        "stale": false,
+        "locator": "Health Financing System Assessment Fig 4-2, MOH facility database. Six provincial rows of one each, including Torba mini-hospital."
+      }
+    },
+    "Barbados MOH / PAHO": {
+      "period": "2011-09",
+      "basis": "publication snapshot",
+      "counts": {
+        "BRB": 7
+      },
+      "receipt": {
+        "url": "https://www.paho.org/sites/default/files/2025-06/pharmaceutical-country-profile-barbados.pdf",
+        "alternative": false,
+        "cache": "hit",
+        "retrieved": "2026-12-30T22:53:56.720724+00:00",
+        "sha256": "15a68ecdb560d9a996cc83abb8ee7de77bd98ea69275bd7d617843cf93e296b4",
+        "stale": false,
+        "locator": "Pharmaceutical Country Profile Table 3, hospitals including four geriatric hospitals. Observation year unspecified."
+      }
+    },
+    "Marshall Islands / World Bank": {
+      "period": "2020-05-24",
+      "basis": "publication snapshot",
+      "counts": {
+        "MHL": 2
+      },
+      "receipt": {
+        "url": "https://documents1.worldbank.org/curated/en/559481629137935248/pdf/Environmental-and-Social-Management-Framework-ESMF-RMI-COVID-19-Emergency-Response-Project-P173887.pdf",
+        "alternative": false,
+        "cache": "hit",
+        "retrieved": "2026-12-30T22:53:57.083855+00:00",
+        "sha256": "2857f609d293784ef14f260d4e4893557d595a0f355f65981299224bfbd5b54b",
+        "stale": false,
+        "locator": "RMI ESMF section 5.2.1, named hospitals in Majuro and Ebeye. Excludes quarantine site. Observation year unspecified."
+      }
+    },
+    "Zimbabwe MOHCC DHIS2": {
+      "period": "2022",
+      "basis": "observation",
+      "counts": {
+        "ZWE": 223
+      },
+      "receipt": {
+        "url": "https://files.aho.afro.who.int/afahobckpcontainer/production/files/Zimbabwe_Comprehensive_HLMA_Report_2023_2023_v5.pdf",
+        "sha256": "aa8f3a4bedf26b0952c34157ead4daed4f7b843276fc1f8556d00376f20923b1",
+        "retrieved": "2026-12-30",
+        "locator": "MOHCC DHIS2 via WHO AFRO HLMA Table 4, hospital column only. All ten provinces. | SHA-256 of transcribed rows, not publisher file",
+        "cache": "bundled_snapshot",
+        "stale": false,
+        "alternative": true
+      }
+    }
+  },
+  "failures": [],
+  "sources": 53,
+  "covered": 100,
+  "missing": 95,
+  "evidence_counts": {
+    "annual series": 98,
+    "legacy publication snapshot": 2,
+    "publication snapshot only": 2,
+    "directory only": 22,
+    "missing": 71
+  }
+}

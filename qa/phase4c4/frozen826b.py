@@ -31,6 +31,8 @@ def verify_discovery():
 
 
 def frozen(root):
+    from hospital_c_host import verify_extraction
+    verify_extraction()
     verify_discovery()
     verify()
     from hospital_host import hospitals

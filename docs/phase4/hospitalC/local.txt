@@ -1,0 +1,19 @@
+dist/survey_tools-1.10.1.zip
+bff3e359d129315d0c1260b04d4c19a5a03a29f512c76c06f587264be20ae63c  dist/survey_tools-1.10.1.zip
+Hospital-C 3.40.6-Bratislava 8 national CSV, Cairo and Alexandria GPKG/SHP offline passed
+GEOMETRY 52 26 27
+Hospital-B 31 Tanzania regions, 18 Burundi provinces and Zambia passed
+Hospital-A 3.40.6-Bratislava 195 rows, six continents, offline ledger and regional controls passed
+FROZEN 3.40.6-Bratislava {'changed': 6047, 'review': 36, 'unchanged': 0} a7cfc82305496da9d3087fc122e55a84a13c0b0c91bca74ff2a98702c033b2e8
+Ran 99 tests in 16.892s
+OK
+4C.4 passed: five metrics, rates, NULL, zeros, thresholds, spatial assignment and protections
+exitQgis returned
+Ran 99 tests in 19.282s
+OK
+Reloaded package and removed provider
+Unloaded plugin. PASSED
+----------------------------------------------------------------------
+Ran 285 tests in 9.333s
+
+OK

@@ -20,7 +20,7 @@ class HospitalAudit(unittest.TestCase):
         a, b = self.root / "a", self.root / "b"
         first = audit(state, a, True)
         second = audit(state, b, True)
-        self.assertEqual((first["covered"], first["missing"]), (98, 97))
+        self.assertEqual((first["covered"], first["missing"]), (100, 95))
         self.assertEqual(sum(first["evidence_counts"].values()), 195)
         # Preserve the exact original 84/111 reference and check every annual value.
         baseline = Path(__file__).parent / "docs/phase4/hospitals827/hospitals.csv"
@@ -39,8 +39,16 @@ class HospitalAudit(unittest.TestCase):
             Path(__file__).parent / "docs/phase4/hospitalA/matrix/hospitals.csv"
         )
         self.assertEqual((len(phase_a), 195 - len(phase_a)), (88, 107))
+        phase_b = accepted(
+            Path(__file__).parent / "docs/phase4/hospitalB/matrix/hospitals.csv"
+        )
+        self.assertEqual((len(phase_b), 195 - len(phase_b)), (98, 97))
         self.assertEqual(
             accepted(a / "hospitals.csv"),
+            dict(phase_b, BLZ=("2010", "15"), MYS=("2023", "362")),
+        )
+        self.assertEqual(
+            phase_b,
             dict(
                 phase_a,
                 BDI=("2020", "149"),

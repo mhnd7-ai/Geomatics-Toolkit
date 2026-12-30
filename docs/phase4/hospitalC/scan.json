@@ -1,0 +1,555 @@
+{
+  "automatic": {
+    "ocr-4": {
+      "expected": 34,
+      "returned": 0,
+      "matches": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "missed": [
+        [
+          "dodoma",
+          26
+        ],
+        [
+          "arusha",
+          43
+        ],
+        [
+          "kilimanjaro",
+          33
+        ],
+        [
+          "tanga",
+          22
+        ],
+        [
+          "morogoro",
+          44
+        ],
+        [
+          "pwani",
+          22
+        ],
+        [
+          "daressalaam",
+          76
+        ],
+        [
+          "lindi",
+          16
+        ],
+        [
+          "mtwara",
+          17
+        ],
+        [
+          "ruvuma",
+          25
+        ],
+        [
+          "iringa",
+          19
+        ],
+        [
+          "mbeya",
+          34
+        ],
+        [
+          "singida",
+          23
+        ],
+        [
+          "tabora",
+          24
+        ],
+        [
+          "rukwa",
+          11
+        ],
+        [
+          "kigoma",
+          20
+        ],
+        [
+          "shinyanga",
+          15
+        ],
+        [
+          "kagera",
+          21
+        ],
+        [
+          "mwanza",
+          41
+        ],
+        [
+          "mara",
+          33
+        ],
+        [
+          "manyara",
+          16
+        ],
+        [
+          "njombe",
+          22
+        ],
+        [
+          "katavi",
+          9
+        ],
+        [
+          "simiyu",
+          18
+        ],
+        [
+          "geita",
+          20
+        ],
+        [
+          "songwe",
+          12
+        ],
+        [
+          "kaskaziniunguja",
+          1
+        ],
+        [
+          "kusiniunguja",
+          1
+        ],
+        [
+          "mjinimagharibi",
+          7
+        ],
+        [
+          "kaskazinipemba",
+          2
+        ],
+        [
+          "kusinipemba",
+          3
+        ],
+        [
+          "tanzania",
+          676
+        ],
+        [
+          "tanzaniamainland",
+          662
+        ],
+        [
+          "tanzaniazanzibar",
+          14
+        ]
+      ],
+      "unexpected": []
+    },
+    "ocr-6": {
+      "expected": 34,
+      "returned": 0,
+      "matches": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "missed": [
+        [
+          "dodoma",
+          26
+        ],
+        [
+          "arusha",
+          43
+        ],
+        [
+          "kilimanjaro",
+          33
+        ],
+        [
+          "tanga",
+          22
+        ],
+        [
+          "morogoro",
+          44
+        ],
+        [
+          "pwani",
+          22
+        ],
+        [
+          "daressalaam",
+          76
+        ],
+        [
+          "lindi",
+          16
+        ],
+        [
+          "mtwara",
+          17
+        ],
+        [
+          "ruvuma",
+          25
+        ],
+        [
+          "iringa",
+          19
+        ],
+        [
+          "mbeya",
+          34
+        ],
+        [
+          "singida",
+          23
+        ],
+        [
+          "tabora",
+          24
+        ],
+        [
+          "rukwa",
+          11
+        ],
+        [
+          "kigoma",
+          20
+        ],
+        [
+          "shinyanga",
+          15
+        ],
+        [
+          "kagera",
+          21
+        ],
+        [
+          "mwanza",
+          41
+        ],
+        [
+          "mara",
+          33
+        ],
+        [
+          "manyara",
+          16
+        ],
+        [
+          "njombe",
+          22
+        ],
+        [
+          "katavi",
+          9
+        ],
+        [
+          "simiyu",
+          18
+        ],
+        [
+          "geita",
+          20
+        ],
+        [
+          "songwe",
+          12
+        ],
+        [
+          "kaskaziniunguja",
+          1
+        ],
+        [
+          "kusiniunguja",
+          1
+        ],
+        [
+          "mjinimagharibi",
+          7
+        ],
+        [
+          "kaskazinipemba",
+          2
+        ],
+        [
+          "kusinipemba",
+          3
+        ],
+        [
+          "tanzania",
+          676
+        ],
+        [
+          "tanzaniamainland",
+          662
+        ],
+        [
+          "tanzaniazanzibar",
+          14
+        ]
+      ],
+      "unexpected": []
+    },
+    "ocr-adaptive": {
+      "expected": 34,
+      "returned": 0,
+      "matches": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "missed": [
+        [
+          "dodoma",
+          26
+        ],
+        [
+          "arusha",
+          43
+        ],
+        [
+          "kilimanjaro",
+          33
+        ],
+        [
+          "tanga",
+          22
+        ],
+        [
+          "morogoro",
+          44
+        ],
+        [
+          "pwani",
+          22
+        ],
+        [
+          "daressalaam",
+          76
+        ],
+        [
+          "lindi",
+          16
+        ],
+        [
+          "mtwara",
+          17
+        ],
+        [
+          "ruvuma",
+          25
+        ],
+        [
+          "iringa",
+          19
+        ],
+        [
+          "mbeya",
+          34
+        ],
+        [
+          "singida",
+          23
+        ],
+        [
+          "tabora",
+          24
+        ],
+        [
+          "rukwa",
+          11
+        ],
+        [
+          "kigoma",
+          20
+        ],
+        [
+          "shinyanga",
+          15
+        ],
+        [
+          "kagera",
+          21
+        ],
+        [
+          "mwanza",
+          41
+        ],
+        [
+          "mara",
+          33
+        ],
+        [
+          "manyara",
+          16
+        ],
+        [
+          "njombe",
+          22
+        ],
+        [
+          "katavi",
+          9
+        ],
+        [
+          "simiyu",
+          18
+        ],
+        [
+          "geita",
+          20
+        ],
+        [
+          "songwe",
+          12
+        ],
+        [
+          "kaskaziniunguja",
+          1
+        ],
+        [
+          "kusiniunguja",
+          1
+        ],
+        [
+          "mjinimagharibi",
+          7
+        ],
+        [
+          "kaskazinipemba",
+          2
+        ],
+        [
+          "kusinipemba",
+          3
+        ],
+        [
+          "tanzania",
+          676
+        ],
+        [
+          "tanzaniamainland",
+          662
+        ],
+        [
+          "tanzaniazanzibar",
+          14
+        ]
+      ],
+      "unexpected": []
+    }
+  },
+  "reviewer_column_4_of_4": {
+    "ocr-4": {
+      "expected": 34,
+      "returned": 31,
+      "matches": 30,
+      "precision": 0.967741935483871,
+      "recall": 0.8823529411764706,
+      "f1": 0.9230769230769231,
+      "missed": [
+        [
+          "mtwara",
+          17
+        ],
+        [
+          "kaskaziniunguja",
+          1
+        ],
+        [
+          "kaskazinipemba",
+          2
+        ],
+        [
+          "tanzaniamainland",
+          662
+        ]
+      ],
+      "unexpected": [
+        [
+          "mwara",
+          17
+        ]
+      ]
+    },
+    "ocr-6": {
+      "expected": 34,
+      "returned": 30,
+      "matches": 29,
+      "precision": 0.9666666666666667,
+      "recall": 0.8529411764705882,
+      "f1": 0.90625,
+      "missed": [
+        [
+          "mtwara",
+          17
+        ],
+        [
+          "kaskaziniunguja",
+          1
+        ],
+        [
+          "kaskazinipemba",
+          2
+        ],
+        [
+          "tanzania",
+          676
+        ],
+        [
+          "tanzaniamainland",
+          662
+        ]
+      ],
+      "unexpected": [
+        [
+          "mwara",
+          17
+        ]
+      ]
+    },
+    "ocr-adaptive": {
+      "expected": 34,
+      "returned": 31,
+      "matches": 29,
+      "precision": 0.9354838709677419,
+      "recall": 0.8529411764705882,
+      "f1": 0.8923076923076924,
+      "missed": [
+        [
+          "iringa",
+          19
+        ],
+        [
+          "kaskaziniunguja",
+          1
+        ],
+        [
+          "kaskazinipemba",
+          2
+        ],
+        [
+          "tanzania",
+          676
+        ],
+        [
+          "tanzaniamainland",
+          662
+        ]
+      ],
+      "unexpected": [
+        [
+          "tringa",
+          19
+        ],
+        [
+          "kaskaziniunguj",
+          1
+        ]
+      ]
+    }
+  }
+}
