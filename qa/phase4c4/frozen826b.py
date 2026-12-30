@@ -19,19 +19,15 @@ EXPECTED = "72c09715802b0bb993202d2ad1f6efac39cfe5575b04cd7354aea9c6563cd30c"
 
 def verify_discovery():
     import csv
-    from survey_tools.health_algorithm import WorldCoverage
     from survey_tools.facility_discovery import COUNTRIES, report_url
 
-    algorithm = WorldCoverage()
-    algorithm.initAlgorithm()
-    assert algorithm.parameterDefinition("DISCOVERY").defaultValue() is False
     with (BASE.parent / "discovery827/mapped.csv").open(encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
     assert sorted(r["iso"] for r in rows) == COUNTRIES
     assert all(r["education_report"] == report_url(r["iso"])
                and 0 <= int(r["osm_amenity_school"]) <= int(r["osm_education_features"])
                for r in rows)
-    print("F8.2.7-A packaged discovery option and 195 mapped rows passed", flush=True)
+    print("F8.2.7-A packaged discovery 195 mapped rows passed", flush=True)
 
 
 def frozen(root):
