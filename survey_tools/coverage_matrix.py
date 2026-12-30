@@ -3,6 +3,7 @@
 import csv
 import re
 
+from .hospital_updates import NATIONAL, PDF
 from .coverage_editions import EDITIONS
 from .coverage_expansion import METRICS
 
@@ -317,7 +318,7 @@ def scope(key, region):
         )
     if key in ("WPP2024", "SP.POP.TOTL"):
         return "international estimate"
-    if key in EDITIONS or key in ("CAPMAS hospitals", "Singapore MOH"):
+    if key in NATIONAL or key in EDITIONS or key in ("CAPMAS hospitals", "Singapore MOH"):
         return "official national statistics"
     return "international compilation"
 
@@ -358,6 +359,8 @@ def observation(audit, row, metric, key, value, year, area="", flag=""):
         "observation_year": None
         if metric.startswith("osm_") or metric == "medicare_ids_release_year"
         else year,
+        "publication_year": receipt.get("publication_year"),
+        "revision_date": receipt.get("revision_date"),
         "publication_date": audit["national"]["medicare"]["released"]
         if key == "CMS records"
         else "",
@@ -442,6 +445,9 @@ def gaps(audit):
             for k, (country, _, _, _, _, stats) in EDITIONS.items()
             if country == iso and "hospitals" in stats
         )
+        sources.extend(k for k, spec in PDF.items() if iso in spec[-1])
+        if iso in ("BHR", "QAT"):
+            sources.append("Bahrain NHRA" if iso=="BHR" else "Qatar Open Data")
         scanned = audit["hospital_matches"]
         yield {
             "iso3": iso,

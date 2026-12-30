@@ -83,6 +83,11 @@ class HealthPanel(QDialog):
         self.open_result = QPushButton("Open snapshot / فتح النسخة")
         for button in (self.start,self.stop,self.open_result):
             row.addWidget(button)
+        from .freshness_panel import Freshness
+        self.statistics = Freshness(self, self.root, self.settings)
+        self.world_button = QPushButton("Data freshness / حداثة البيانات")
+        self.world_button.clicked.connect(self.statistics.open_status)
+        row.addWidget(self.world_button)
         layout.addLayout(row)
         footer = QLabel("Census tables only. Schedules run while QGIS is open.  |  تحديث جداول السكان فقط أثناء تشغيل QGIS")
         footer.setWordWrap(True)
@@ -156,6 +161,7 @@ class HealthPanel(QDialog):
             self.job.cancel()
 
     def unload(self):
+        self.statistics.unload()
         self.timer.stop()
         self.cancel()
         self.job = None

@@ -191,3 +191,5 @@ See the [usage guide](USAGE.md) for application-specific examples and [contribut
 [Global coverage and regional data (F8.2.5)](docs/phase4/coverage825.md)
 
 [Global data coverage and gaps · التغطية العالمية والفجوات (F8.2.6-A)](docs/phase4/coverage826.md)
+
+[Statistical refresh and historical series · التحديث والسلاسل الزمنية (F8.2.6-B)](docs/phase4/refresh826b.md)

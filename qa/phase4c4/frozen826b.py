@@ -1,0 +1,120 @@
+"""Host-independent data acceptance under both packaged QGIS runtimes, before live checks."""
+
+import gzip
+import hashlib
+import json
+import tempfile
+from pathlib import Path
+
+from qgis.core import Qgis, QgsApplication
+from qgis.PyQt.QtCore import QEventLoop, QSettings, QTimer
+from regions826b import SAMPLES, verify
+
+from survey_tools.coverage_refresh import commit, ledger
+from survey_tools.freshness_panel import Freshness
+
+BASE = Path(__file__).resolve().parents[2] / "docs/phase4/coverage826b"
+EXPECTED = "72c09715802b0bb993202d2ad1f6efac39cfe5575b04cd7354aea9c6563cd30c"
+
+
+def frozen(root):
+    verify()
+    data = gzip.decompress((BASE / "matrix.json.gz").read_bytes())
+    assert hashlib.sha256(data).hexdigest() == EXPECTED
+    rows = json.loads(data)
+    receipts = json.loads((BASE / "sources.json").read_text(encoding="utf8"))[
+        "receipts"
+    ]
+    sources = {(r["url"], r["sha256"]) for r in receipts.values()}
+    assert all(
+        (r["source_url"], r["sha256"]) in sources
+        for r in rows
+        if r["value"] is not None
+    )
+    with ledger(root / "world" / "statistics.sqlite") as db:
+        counts = commit(db, rows, lambda: None)
+        current = [
+            json.loads(r[0])
+            for r in db.execute("SELECT payload FROM current ORDER BY id")
+        ]
+        assert counts["review"] == 36
+        assert all(
+            r[0] == "unreconciled or stale"
+            for r in db.execute("select reason from revisions")
+        )
+        assert commit(db, rows, lambda: None)["unchanged"] == len(current)
+    values = {(r["iso3"], r["area"], r["indicator"]): r["value"] for r in current}
+    assert len({k[0] for k in values}) == 195
+    assert all((iso, "", "population") in values for iso in SAMPLES)
+    assert sum(not area and key == "hospitals" for _, area, key in values) == 71
+    assert (
+        sum(
+            iso == "EGY" and bool(area) and key == "hospitals"
+            for iso, area, key in values
+        )
+        == 27
+    )
+    assert values["EGY", "Alexandria", "hospitals"] == 137
+    assert (
+        sum(
+            v
+            for (c, area, key), v in values.items()
+            if c == "JOR" and area and key == "hospitals"
+        )
+        == 120
+    )
+    digest = hashlib.sha256(
+        json.dumps(current, sort_keys=True, ensure_ascii=False).encode()
+    ).hexdigest()
+    print("FROZEN", Qgis.QGIS_VERSION, counts, digest, flush=True)
+    assert digest == "a7cfc82305496da9d3087fc122e55a84a13c0b0c91bca74ff2a98702c033b2e8"
+    settings = QSettings(str(root / "qa.ini"), QSettings.IniFormat)
+    panel = Freshness(None, root, settings)
+    panel.cache = root / "empty"
+    panel.country.setCurrentIndex(panel.country.findData("EGY"))
+    panel.indicator.setCurrentIndex(panel.indicator.findData("hospitals"))
+    panel.offline.setChecked(True)
+
+    def wait():
+        loop = QEventLoop()
+        timer = QTimer()
+        timer.timeout.connect(lambda: loop.quit() if panel.job is None else None)
+        timer.start(20)
+        timeout = QTimer()
+        timeout.setSingleShot(True)
+        timeout.timeout.connect(loop.quit)
+        timeout.start(30000)
+        loop.exec()
+        assert panel.job is None and panel.table.rowCount() >= 28, panel.notice.text()
+
+    panel.open_status()
+    wait()
+    panel.buttons[1].click()
+    wait()
+    assert panel.rows
+    panel.schedule.setCurrentIndex(1)
+    panel.tick()
+    assert panel.job is None  # offline overrides automatic checks
+    panel.offline.setChecked(False)
+    from unittest.mock import patch
+
+    with patch(
+        "survey_tools.freshness_panel.update", return_value={"changed": 0, "review": 0}
+    ) as call:
+        panel.tick()
+        wait()
+        assert call.call_count == 1
+        panel.tick()
+        assert panel.job is None
+    panel.unload()
+    print("Freshness panel, local ledger and offline country task passed", flush=True)
+
+
+QgsApplication.setPrefixPath("/usr", True)
+app = QgsApplication([], True)
+app.initQgis()
+try:
+    with tempfile.TemporaryDirectory() as folder:
+        frozen(Path(folder))
+finally:
+    app.exitQgis()

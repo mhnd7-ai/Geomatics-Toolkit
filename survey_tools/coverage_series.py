@@ -119,6 +119,23 @@ def singapore(path):
     return result
 
 
+PAHO_RELEASES="https://opendata.paho.org/en/core-indicators/download-dataset"
+
+
+def release_links(path):
+    if path.stat().st_size>2_000_000:
+        raise ValueError("Unexpected PAHO index")
+    urls=re.findall(r'href="(https://opendata[.]paho[.]org/sites/default/files/data/\d{4}-\d{2}/paho-core-indicators-\d{4}-(\d{8})[.]zip)"',path.read_text(encoding="utf8"))
+    releases={}
+    for url,stamp in urls:
+        period=date(int(stamp[:4]),int(stamp[4:6]),int(stamp[6:]))
+        if period<=date.today() and releases.setdefault(stamp,url)!=url:
+            raise ValueError("Ambiguous release")
+    if not releases:
+        raise ValueError("Unknown PAHO table")
+    return releases
+
+
 def supplemental(load, put, audit, check):
     unicef = load("UNICEF", UNICEF, "unicef", deliveries)
     put("institutional_deliveries_pct", "UNICEF", unicef.get("series", {}))
@@ -131,7 +148,15 @@ def supplemental(load, put, audit, check):
             lambda p: nigeria(p, check),
         )
     )
-    for metric, data in load("PAHO", PAHO, "zip", lambda p: americas(p, check)).items():
+    releases=load("PAHO index",PAHO_RELEASES,"moh_directory",release_links)
+    newest=max(releases,default="")
+    route=releases[newest] if newest>"20261023" else PAHO
+    table=load("PAHO",route,"zip",lambda p:americas(p,check))
+    if not table and route!=PAHO:
+        table=load("PAHO",PAHO,"zip",lambda p:americas(p,check))
+        if table:
+            audit["receipts"]["PAHO"].update(alternative=True,cache="prior edition")
+    for metric, data in table.items():
         put(metric, "PAHO", data)
     for metric, value in load("Singapore MOH", SG, "moh_directory", singapore).items():
         put(metric, "Singapore MOH", {("SGP", 2025): value})

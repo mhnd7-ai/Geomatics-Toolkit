@@ -29,10 +29,11 @@ HOSTS = set(
     "services.ga.gov.au gateway.euro.who.int nhm.tn.gov.in data.cms.gov ec.europa.eu population.un.org api.uis.unesco.org sdmx.oecd.org www.mohp.gov.eg health.data.ny.gov www150.statcan.gc.ca www.opendata.nhs.scot production-raw-data-api.s3.amazonaws.com ghoapi.azureedge.net api.worldbank.org storage.data.gov.my api.data.gov.my storage.dosm.gov.my www.scotlandscensus.gov.uk www.nisra.gov.uk services-eu1.arcgis.com unstats.un.org www.capmas.gov.eg:8080 api.census.gov services1.arcgis.com services5.arcgis.com ws.cso.ie servicodados.ibge.gov.br sis.gov.eg www.sis.gov.eg www.nomisweb.co.uk geoftp.ibge.gov.br www2.census.gov www.inegi.org.mx apisidra.ibge.gov.br gis.earthdata.nasa.gov data.source.coop data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de hub.worldpop.org data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
 )
 PUBLICATIONS = frozenset(
+    "new.cisstat.org www.geostat.ge stat.uz www.armstat.am stat.gov.kz www.moh.gov.om "
     "hdc.gov.mn www.ecuadorencifras.gob.ec dosweb.dos.gov.jo www.nhc.gov.cn www.kemkes.go.id "
     "fcsc.gov.ae www.stats.gov.sa www.dosm.gov.my www.pbs.gov.pk".split()
 )
-HOSTS.update(PUBLICATIONS, {"sdmx.data.unicef.org", "opendata.paho.org", "www.moh.gov.sg"})
+HOSTS.update(PUBLICATIONS, {"www.data.gov.qa","www.data.gov.bh","sdmx.data.unicef.org", "opendata.paho.org", "www.moh.gov.sg"})
 AGENT = "Geomatics-Toolkit/1.10.1 (+https://github.com/mhnd7-ai/Geomatics-Toolkit)"
 MB = 1024**2
 
@@ -162,7 +163,7 @@ def delay(value):
 
 
 def transfer(
-    url, path, check, progress, *, limit, connect=12, read=40, retries=2, opener=None
+    url, path, check, progress, *, limit, connect=12, read=40, retries=2, opener=None, validators=None
 ):
     host = safe_url(url)
     opener = opener or build_opener(Redirect(), Transport(read), *proxy_handlers(host))
@@ -178,6 +179,11 @@ def transfer(
         headers = {"User-Agent": AGENT, "Accept-Encoding": "identity"}
         if offset:
             headers.update({"Range": f"bytes={offset}-", "If-Range": etag})
+        elif validators:
+            for field, header in (("etag", "If-None-Match"), ("modified", "If-Modified-Since")):
+                value = validators.get(field)
+                if isinstance(value, str) and value.isascii() and value.isprintable() and len(value) <= 1024:
+                    headers[header] = value
         pause = 2**attempt + secrets.randbelow(500) / 1000
         try:
             request = (
@@ -217,7 +223,7 @@ def transfer(
                 from .publisher_routes import PAGES
                 hot_report = re.fullmatch(r"https://production-raw-data-api\.s3\.amazonaws\.com/ISO3/[A-Z]{3}/health_facilities/hotosm_[a-z]{3}_health_facilities_report\.html",url)
                 from .coverage_expansion import EURO, INDIA
-                calendar = mime=="text/html" and (url=="https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/" or url==EURO or hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
+                calendar = mime=="text/html" and (url in {"https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/","https://opendata.paho.org/en/core-indicators/download-dataset"} or url==EURO or hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
                 pdf = mime=="application/pdf" and (url==INDIA or host in PUBLICATIONS or host in {"www.capmas.gov.eg","sis.gov.eg","www.sis.gov.eg"})
                 if not calendar and not pdf and mime not in {
                     "application/json",
@@ -287,6 +293,8 @@ def transfer(
                 )
         except HTTPError as exc:
             exc.close()
+            if exc.code == 304 and not offset and ("If-None-Match" in headers or "If-Modified-Since" in headers):
+                return {"unchanged": True}
             # A gateway may reject the encoded query string. Retry the same
             # read-only query once as form data, preserving cache identity.
             if (public_query and exc.code == 502 and not attempt and retries
@@ -457,6 +465,41 @@ class Cache:
         self.offline, self.refresh = offline, refresh
 
     @contextmanager
+    def read_series(self, url, kind, check, *, validate):
+        """Pin one already committed immutable file without holding the writer lock.
+
+        No metadata or pin is trusted across generations. A racing replacement
+        either matches the inspected digest or falls back to serialized fetch.
+        The snapshot lives outside the writer's staging/eviction namespace.
+        """
+        safe_url(url)
+        key = hashlib.sha256((kind + " " + url).encode()).hexdigest()
+        if self.offline or not self.refresh:
+            blob = self.root / (key + ".blob")
+            if blob.exists() and not blob.is_symlink():
+                with TemporaryDirectory(prefix="read-", dir=self.root.parent) as folder:
+                    snap = Path(folder) / blob.name
+                    try:
+                        os.link(blob, snap)
+                    except OSError:
+                        # FAT / remote profiles may not support hard links.
+                        try:
+                            if blob.stat().st_size <= self.request["limit"]:
+                                shutil.copyfile(blob, snap)
+                        except OSError:
+                            snap.unlink(missing_ok=True)
+                    if snap.is_file() and not snap.is_symlink():
+                        item = self.inspect(key, check, snapshot=snap)
+                        if (not item.get("corrupt") and not item["expired"]
+                                and item["bytes"] <= self.request["limit"]
+                                and (self.offline or not item["stale"] or item.get("collection"))):
+                            validate(snap)
+                            yield snap, dict(item, cache="hit")
+                            return
+        with self.fetch(url, kind, check, validate=validate) as result:
+            yield result
+
+    @contextmanager
     def locked(self, check):
         from .recovery import acquire
 
@@ -537,11 +580,11 @@ class Cache:
             recovery_event("atlas_cache","recovered_circuit")
             return 0
 
-    def inspect(self, key, check):
+    def inspect(self, key, check, *, snapshot=None):
         if not re.fullmatch("[a-f0-9]{64}", key):
             raise GeoError("Invalid cache key")
         meta = self.root / (key + ".json")
-        path = meta.with_suffix(".blob")
+        path = snapshot or meta.with_suffix(".blob")
         try:
             if meta.is_symlink() or path.is_symlink() or meta.stat().st_size > 65536:
                 raise ValueError
@@ -697,7 +740,12 @@ class Cache:
                     wait(max(0,min(interval,stamp.stat().st_mtime+interval-time.time())),check)
                 stamp.touch()
                 try:
-                    info = transfer(url,p,check,progress,**self.request)
+                    options = self.request
+                    if (not item.get("corrupt") and item["bytes"]<=self.request["limit"]
+                            and item.get("version") == version
+                            and (item.get("etag") or item.get("modified"))):
+                        options = dict(options, validators=item)
+                    info = transfer(url,p,check,progress,**options)
                 except Throttled as exc:
                     until = time.time()+min(exc.seconds,315360000)
                     os.utime(stamp,(until,until))
@@ -705,13 +753,25 @@ class Cache:
                 except NetworkError:
                     atomic(circuit,dict(time=time.time(),count=abs(failures)+1))
                     raise
-                try:
-                    validate_file(p,kind)
+                if info.get("unchanged"):
+                    if "validators" not in options:
+                        raise GeoError("Unexpected not modified response")
+                    validate_file(path, kind)
                     if validate:
-                        validate(p)
-                except Exception:
-                    Partial(p).clear()
-                    raise
+                        validate(path)
+                    check()
+                    renewed = {k:v for k,v in item.items() if k not in
+                               ("collection", "collections", "expired", "age_days", "stale")}
+                    renewed.update(created=time.time(), checked=datetime.now(timezone.utc).isoformat())
+                    atomic(path.with_suffix(".json"), renewed)
+                else:
+                    try:
+                        validate_file(p,kind)
+                        if validate:
+                            validate(p)
+                    except Exception:
+                        Partial(p).clear()
+                        raise
             except (GeoError,json.JSONDecodeError,UnicodeError) as exc:
                 # Do not mask explicit refresh, user cancellation, unsafe paths
                 # or route selection handled by the OSM provider.
@@ -730,6 +790,9 @@ class Cache:
             if failures < 0:
                 recovery_event("atlas_cache","recovered_probe")
             circuit.unlink(missing_ok=True)
+            if info.get("unchanged"):
+                yield path, dict(renewed, cache="revalidated", stale=False)
+                return
             with TemporaryDirectory(prefix="stage-",dir=self.root) as tmp:
                 item = dict(
                     info,

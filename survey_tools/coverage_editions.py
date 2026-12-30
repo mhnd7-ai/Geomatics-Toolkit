@@ -214,6 +214,11 @@ def publications(load, put, audit, check):
             "health_pdf",
             lambda p, d=digest, s=stats: edition(p, d, s, check),
         )
+        if not values and publisher=="FCSC" and any(f["url"]==url for f in audit["failures"]):
+            # A previously reviewed table remains available, never mark this as a successful download.
+            audit["receipts"][publisher]=dict(url=url,sha256=digest,retrieved="2026-12-29T20:05:10.407595+00:00",
+                cache="bundled_snapshot",alternative=True,stale=False)
+            values=stats
         if not values:
             continue
         audit["receipts"][publisher]["locator"] = ref

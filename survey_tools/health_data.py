@@ -61,7 +61,8 @@ def retrieve(cache, routes, failures, check):
                         zipfile.BadZipFile, OverflowError, RecursionError) as exc:
                     raise GeoError("Unusable health series") from exc
 
-            with cache.fetch(url, kind, check, validate=validate) as (_, info):
+            read = getattr(cache, "read_series", cache.fetch)
+            with read(url, kind, check, validate=validate) as (_, info):
                 if index:
                     record("health", "recovered_alternative")
                 return parsed[-1], dict(url=url, alternative=bool(index),

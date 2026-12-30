@@ -114,6 +114,7 @@ def region_data(load, audit, check):
         if iso=="IND" and data:
             delta = sum(data["regions"].values())-data["published"]
             audit["india_check"] = dict(state_sum_minus_published=delta,reported=data["published"],
+                                         matching_rows=[k for k,v in data["regions"].items() if v==delta],
                                          excluded_from_national=True)
             if delta:
                 metric += "_unreconciled"

@@ -44,7 +44,7 @@ def parse_bulk_indicator(path, school):
     return data
 
 
-def collect(cache, check, reports=False):
+def collect(cache, check, reports=False, *, history=None, include=lambda source: True):
     year = date.today().year
     results = {c:dict(iso=c,office_reference=OFFICES.get(c),alternative_reference=INDIRECT.get(c)) for c in COUNTRIES}
     audit = dict(receipts={},failures=[],references={},national={})
@@ -53,12 +53,18 @@ def collect(cache, check, reports=False):
     audit["replacements"] = []
 
     def load(name,url,kind,parse):
+        if not include(name):
+            return {}
         values, receipt = retrieve(cache,[(url,kind,parse)],audit["failures"],check)
         if receipt:
             audit["receipts"][name] = receipt
         return values or {}
 
     def put(name, source, data):
+        if history is not None:
+            for (country, period), value in data.items():
+                if country in results and 1900 <= period <= year:
+                    history.append((country, name, period, value, source))
         if name == "hospitals":
             audit["hospital_matches"][source] = sorted({c for c, y in data if c in results and 1900 <= y <= year})
         for (iso,y),v in sorted(data.items(),reverse=True):
@@ -81,17 +87,21 @@ def collect(cache, check, reports=False):
     put("hospitals","OECD",load("OECD",OECD,"hospitals",lambda p:parse_bulk_indicator(p,False)))
     put("hospitals","WHO Europe HFA_471",load("WHO Europe HFA_471",EURO,"who_euro",european_hospitals))
     audit["references"]["CAPMAS"] = load("CAPMAS",STATS,"json",bulletin)
-    egypt(cache,audit,check)
+    if include("CAPMAS"):
+        egypt(cache,audit,check)
     totals = audit["national"].get("capmas_hospitals")
     if totals:
         results["EGY"]["capmas_origin"] = totals.get("origin","parsed_pdf")
         put("hospitals","CAPMAS hospitals",{("EGY",totals["year"]):totals["value"]})
-    medicare(cache,audit,check)
+    if include("CMS records"):
+        medicare(cache,audit,check)
     audit["regional"] = region_data(load,audit,check)
     from .coverage_editions import publications
     publications(load, put, audit, check)
     from .coverage_series import supplemental
     supplemental(load, put, audit, check)
+    from .hospital_updates import modernize
+    modernize(load, put, audit, check)
     historic = UIS.replace("start=2020", "start=1990&end=2019")
     put(indicators[4], "UIS archive", load("UIS archive", historic, "json", lambda p: parse_bulk_indicator(p, True)))
     if "australia_ambulance_records" in audit["national"]:
