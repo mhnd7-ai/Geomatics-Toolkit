@@ -147,7 +147,7 @@ def report(root, out, *modes):
         for iso in ISOS:
             d = json.loads((root / f"{iso}-{mode}.json").read_text(encoding="utf8"))
             assert d["mode"] == mode and d["iso"] == iso
-            if mode in ("engine", "production", "processing"):
+            if mode in ("engine", "production", "processing", "cold", "warm"):
                 identities = [
                     (
                         r["page"],

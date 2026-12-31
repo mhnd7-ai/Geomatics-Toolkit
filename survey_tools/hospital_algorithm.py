@@ -41,8 +41,8 @@ class HospitalExtract(QgsProcessingAlgorithm):
 
     def shortHelpString(self):
         return label(
-            "Local files only. Each OCR pass is independent. Review source columns, scope and totals before use. No official statistics are changed.",
-            "ملفات محلية فقط. راجع الأعمدة والنطاق والمجاميع لكل قراءة ضوئية منفصلة. لا يتم تغيير الإحصاءات الرسمية.",
+            "Local only. smart checks native rows first, cached forces OCR. Both save local page evidence. Set LANG to auto or specify packs. Review source columns, scope and totals before use. No official statistics are changed.",
+            "ملفات محلية فقط. smart يفحص النص أولا وcached يفرض القراءة الضوئية. كلاهما يحفظ أدلة محلية. استخدم auto للغات. راجع الأعمدة والنطاق والمجاميع لكل قراءة ضوئية منفصلة. لا يتم تغيير الإحصاءات الرسمية.",
         )
 
     choices: ClassVar = {
@@ -64,7 +64,7 @@ class HospitalExtract(QgsProcessingAlgorithm):
             "gpkg",
             "shp",
         ),
-        "OCR": ("auto", "never", "always", "enhanced"),
+        "OCR": ("auto", "never", "always", "enhanced", "smart", "cached"),
         "CALENDAR": ("gregorian", "buddhist", "hijri", "solar_hijri"),
         "DECIMAL": (".", ","),
     }
@@ -147,8 +147,15 @@ class HospitalExtract(QgsProcessingAlgorithm):
             )
             if column is not None and column < 1:
                 raise ValueError("Use one-based field numbers")
+            cache_dir = None
+            if choice("OCR") in ("smart", "cached"):
+                from .geo_store import default_root
+
+                cache_dir = default_root().parent / "hospital-ocr-v1"
             records = extract_file(
                 field("INPUT"),
+                cache_dir=cache_dir,
+                diagnostic=lambda item: feedback.pushInfo(json.dumps(item)),
                 iso3=field("ISO3").upper(),
                 source=field("SOURCE"),
                 year=reference_year(field("YEAR")),

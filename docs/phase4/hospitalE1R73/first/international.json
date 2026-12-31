@@ -1,0 +1,3336 @@
+{
+  "full": {
+    "scores": {
+      "ALL": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 34,
+        "precision": 1.0,
+        "recall": 0.22727272727272727,
+        "f1": 0.37037037037037035,
+        "seconds": 144.567,
+        "rss_kib": 41196,
+        "child_kib": 276920,
+        "outside": 69,
+        "calls": 36
+      },
+      "DZA": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "seconds": 19.941,
+        "rss_kib": 37480,
+        "child_kib": 146976,
+        "outside": 10,
+        "calls": 8
+      },
+      "JOR": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 13,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "seconds": 26.79,
+        "rss_kib": 35432,
+        "child_kib": 130060,
+        "outside": 7,
+        "calls": 8
+      },
+      "MAR": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "seconds": 7.01,
+        "rss_kib": 33496,
+        "child_kib": 107492,
+        "outside": 9,
+        "calls": 4
+      },
+      "OMN": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "seconds": 48.498,
+        "rss_kib": 30664,
+        "child_kib": 100408,
+        "outside": 0,
+        "calls": 4
+      },
+      "SAU": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 13,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "seconds": 28.991,
+        "rss_kib": 29164,
+        "child_kib": 124600,
+        "outside": 43,
+        "calls": 8
+      },
+      "TUN": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "seconds": 13.337,
+        "rss_kib": 41196,
+        "child_kib": 276920,
+        "outside": 0,
+        "calls": 4
+      }
+    },
+    "documents": [
+      {
+        "iso": "SAU",
+        "mode": "full",
+        "file": "SAU.pdf",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "outside": 43,
+        "seconds": 22.532,
+        "rss_kib": 27916,
+        "child_kib": 124600,
+        "calls": 4,
+        "events": [
+          {
+            "event": "inspection",
+            "page": null,
+            "pages": 1,
+            "mode": "cached",
+            "version": "candidate-1"
+          },
+          {
+            "event": "recognize",
+            "page": 1,
+            "language": "eng"
+          },
+          {
+            "event": "low_confidence",
+            "page": 1,
+            "count": 8
+          },
+          {
+            "event": "candidates",
+            "page": 1,
+            "kind": "ocr",
+            "count": 43
+          }
+        ],
+        "review_required": true,
+        "readings": [
+          {
+            "value": 179177,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Riyadh",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.8987248200000001,
+              "bbox": {
+                "x": 1407,
+                "y": 465,
+                "width": 54,
+                "height": 12,
+                "page": 1
+              },
+              "validation": {
+                "implausible_high": true
+              }
+            }
+          },
+          {
+            "value": 27,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Lsten ki",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.23540939000000002,
+              "bbox": {
+                "x": 289,
+                "y": 503,
+                "width": 335,
+                "height": 13,
+                "page": 1
+              },
+              "validation": {
+                "low_confidence": true
+              }
+            }
+          },
+          {
+            "value": 17132,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "es",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.87082703,
+              "bbox": {
+                "x": 1108,
+                "y": 580,
+                "width": 45,
+                "height": 11,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 25,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Qassim",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.4489632,
+              "bbox": {
+                "x": 393,
+                "y": 598,
+                "width": 18,
+                "height": 13,
+                "page": 1
+              },
+              "validation": {
+                "low_confidence": true
+              }
+            }
+          },
+          {
+            "value": 106145,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "vail mums",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.81646973,
+              "bbox": {
+                "x": 1272,
+                "y": 635,
+                "width": 54,
+                "height": 12,
+                "page": 1
+              },
+              "validation": {
+                "implausible_high": true
+              }
+            }
+          },
+          {
+            "value": 47027,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "mum",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.95210045,
+              "bbox": {
+                "x": 1163,
+                "y": 675,
+                "width": 45,
+                "height": 12,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 15,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "AlJouf =",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.7165780599999999,
+              "bbox": {
+                "x": 359,
+                "y": 693,
+                "width": 17,
+                "height": 13,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 2024,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "AuBana tem",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96905281,
+              "bbox": {
+                "x": 1553,
+                "y": 723,
+                "width": 62,
+                "height": 21,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 22283,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "The number of pharmacists reached",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9643731699999999,
+              "bbox": {
+                "x": 1520,
+                "y": 754,
+                "width": 73,
+                "height": 21,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 24573,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Number of hospital beds amounts to",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9321859,
+              "bbox": {
+                "x": 1095,
+                "y": 782,
+                "width": 73,
+                "height": 21,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": null,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "The number of hospital beds in the Kingdom's hospitals reached",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9690213799999999,
+              "bbox": {
+                "x": 749,
+                "y": 832,
+                "width": 46,
+                "height": 18,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 33794,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "rate with",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.92442223,
+              "bbox": {
+                "x": 1477,
+                "y": 898,
+                "width": 53,
+                "height": 14,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": null,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Region with",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96879761,
+              "bbox": {
+                "x": 216,
+                "y": 917,
+                "width": 44,
+                "height": 18,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 10,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Fie? Number of hospital beds in the Kingdom per",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96900139,
+              "bbox": {
+                "x": 603,
+                "y": 953,
+                "width": 27,
+                "height": 19,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 22250,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "De Joa",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.95400223,
+              "bbox": {
+                "x": 1349,
+                "y": 993,
+                "width": 54,
+                "height": 14,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 11544,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "I I i Li",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96114868,
+              "bbox": {
+                "x": 1230,
+                "y": 1088,
+                "width": 55,
+                "height": 14,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 201,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "ettale",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.73465576,
+              "bbox": {
+                "x": 729,
+                "y": 1032,
+                "width": 29,
+                "height": 11,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 10739,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Saudi",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96745476,
+              "bbox": {
+                "x": 1222,
+                "y": 1068,
+                "width": 54,
+                "height": 15,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 10,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Re & FS & & se ¥ ‘",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.95774025,
+              "bbox": {
+                "x": 1324,
+                "y": 1175,
+                "width": 29,
+                "height": 21,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 10,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "& & reached",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96442795,
+              "bbox": {
+                "x": 1107,
+                "y": 1234,
+                "width": 26,
+                "height": 18,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 10,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "highest rate with",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96467461,
+              "bbox": {
+                "x": 1530,
+                "y": 1262,
+                "width": 25,
+                "height": 18,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": null,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "population, followed by Aseer Region with",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96923035,
+              "bbox": {
+                "x": 1365,
+                "y": 1290,
+                "width": 46,
+                "height": 18,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 129772,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Total number of physicians reaches",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96583771,
+              "bbox": {
+                "x": 620,
+                "y": 1318,
+                "width": 99,
+                "height": 23,
+                "page": 1
+              },
+              "validation": {
+                "implausible_high": true
+              }
+            }
+          },
+          {
+            "value": 10,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "and",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.87530182,
+              "bbox": {
+                "x": 1185,
+                "y": 1371,
+                "width": 23,
+                "height": 17,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 49828,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Total",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.95826363,
+              "bbox": {
+                "x": 421,
+                "y": 1503,
+                "width": 47,
+                "height": 13,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 74613,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "oe ¥ é &",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9617029599999999,
+              "bbox": {
+                "x": 503,
+                "y": 1585,
+                "width": 46,
+                "height": 13,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 27601,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Non-Saudi",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.94118439,
+              "bbox": {
+                "x": 348,
+                "y": 1607,
+                "width": 47,
+                "height": 13,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 47012,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "we",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.8903167000000001,
+              "bbox": {
+                "x": 412,
+                "y": 1628,
+                "width": 47,
+                "height": 13,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 2024,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "; x=...",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9665870700000001,
+              "bbox": {
+                "x": 1593,
+                "y": 1687,
+                "width": 61,
+                "height": 20,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 22227,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Saudi",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9400942999999999,
+              "bbox": {
+                "x": 331,
+                "y": 1710,
+                "width": 46,
+                "height": 13,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 10819,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "The total number of private sector pharmacies reached",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.94507378,
+              "bbox": {
+                "x": 1501,
+                "y": 1717,
+                "width": 73,
+                "height": 20,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 3333,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Riyadh Region ranked first with",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96758377,
+              "bbox": {
+                "x": 1263,
+                "y": 1746,
+                "width": 58,
+                "height": 21,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 2600,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Region with",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96510818,
+              "bbox": {
+                "x": 1051,
+                "y": 1774,
+                "width": 59,
+                "height": 21,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 465,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "The results showed that the total number of dentists in the Kingdom AbJouf lm",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.6000707200000001,
+              "bbox": {
+                "x": 1129,
+                "y": 1836,
+                "width": 24,
+                "height": 11,
+                "page": 1
+              },
+              "validation": {
+                "low_confidence": true
+              }
+            }
+          },
+          {
+            "value": 145,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "reached",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.6602667200000001,
+              "bbox": {
+                "x": 1127,
+                "y": 1859,
+                "width": 23,
+                "height": 11,
+                "page": 1
+              },
+              "validation": {
+                "low_confidence": true
+              }
+            }
+          },
+          {
+            "value": 730,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Jaze",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.50952492,
+              "bbox": {
+                "x": 1206,
+                "y": 1905,
+                "width": 24,
+                "height": 11,
+                "page": 1
+              },
+              "validation": {
+                "low_confidence": true
+              }
+            }
+          },
+          {
+            "value": 347,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Total",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.65862579,
+              "bbox": {
+                "x": 1154,
+                "y": 1951,
+                "width": 24,
+                "height": 11,
+                "page": 1
+              },
+              "validation": {
+                "low_confidence": true
+              }
+            }
+          },
+          {
+            "value": 744,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Ascer —",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.94855438,
+              "bbox": {
+                "x": 1208,
+                "y": 1996,
+                "width": 24,
+                "height": 11,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 1105,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "mTotal Eastern Regi)",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.41171000999999996,
+              "bbox": {
+                "x": 1089,
+                "y": 2019,
+                "width": 201,
+                "height": 11,
+                "page": 1
+              },
+              "validation": {
+                "low_confidence": true
+              }
+            }
+          },
+          {
+            "value": 645,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Non-Saudi",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.22383873,
+              "bbox": {
+                "x": 1089,
+                "y": 2065,
+                "width": 130,
+                "height": 11,
+                "page": 1
+              },
+              "validation": {
+                "low_confidence": true
+              }
+            }
+          },
+          {
+            "value": 3333,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "m Male Riyadh",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9586389200000001,
+              "bbox": {
+                "x": 1560,
+                "y": 2111,
+                "width": 33,
+                "height": 11,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 19598,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Table",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96822868,
+              "bbox": {
+                "x": 491,
+                "y": 2147,
+                "width": 46,
+                "height": 13,
+                "page": 1
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 9100,
+            "header": "Figure1. Total number of hospitals in the Kingdom government",
+            "area": "Saudi",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.91863922,
+              "bbox": {
+                "x": 366,
+                "y": 2169,
+                "width": 38,
+                "height": 13,
+                "page": 1
+              },
+              "validation": {}
+            }
+          }
+        ],
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "iso": "JOR",
+        "mode": "full",
+        "file": "JOR.pdf",
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "outside": 7,
+        "seconds": 20.608,
+        "rss_kib": 31080,
+        "child_kib": 130060,
+        "calls": 4,
+        "events": [
+          {
+            "event": "inspection",
+            "page": null,
+            "pages": 1,
+            "mode": "cached",
+            "version": "candidate-1"
+          },
+          {
+            "event": "recognize",
+            "page": 46,
+            "language": "eng+ara"
+          },
+          {
+            "event": "low_confidence",
+            "page": 46,
+            "count": 2
+          },
+          {
+            "event": "candidates",
+            "page": 46,
+            "kind": "ocr",
+            "count": 7
+          }
+        ],
+        "review_required": true,
+        "readings": [
+          {
+            "value": 7333,
+            "header": "Panett مستشفيات ا unspecified",
+            "area": "Physicians",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng+ara",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9425070999999999,
+              "bbox": {
+                "x": 1356,
+                "y": 1791,
+                "width": 68,
+                "height": 27,
+                "page": 46
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 1007,
+            "header": "Panett مستشفيات ا unspecified",
+            "area": "Dentists",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng+ara",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96715309,
+              "bbox": {
+                "x": 1352,
+                "y": 1841,
+                "width": 68,
+                "height": 27,
+                "page": 46
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 1503,
+            "header": "Panett مستشفيات ا unspecified",
+            "area": "Pharmacists",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng+ara",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9601178699999999,
+              "bbox": {
+                "x": 1357,
+                "y": 1888,
+                "width": 67,
+                "height": 27,
+                "page": 46
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 8002,
+            "header": "Panett مستشفيات ا unspecified",
+            "area": "Nurses (Male & Female)",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng+ara",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.56884769,
+              "bbox": {
+                "x": 1351,
+                "y": 1943,
+                "width": 69,
+                "height": 27,
+                "page": 46
+              },
+              "validation": {
+                "low_confidence": true
+              }
+            }
+          },
+          {
+            "value": 2201,
+            "header": "Panett مستشفيات ا unspecified",
+            "area": "Associate Nurse",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng+ara",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96510902,
+              "bbox": {
+                "x": 1356,
+                "y": 1998,
+                "width": 67,
+                "height": 27,
+                "page": 46
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 920,
+            "header": "Panett مستشفيات ا unspecified",
+            "area": "Nurse's Assistant",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng+ara",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9645401800000001,
+              "bbox": {
+                "x": 1375,
+                "y": 2072,
+                "width": 45,
+                "height": 22,
+                "page": 46
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 1575,
+            "header": "Panett مستشفيات ا unspecified",
+            "area": "No. of Midwives",
+            "ocr": {
+              "engine": "tesseract-psm4",
+              "language": "eng+ara",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.24764854,
+              "bbox": {
+                "x": 1357,
+                "y": 2147,
+                "width": 67,
+                "height": 27,
+                "page": 46
+              },
+              "validation": {
+                "low_confidence": true
+              }
+            }
+          }
+        ],
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "iso": "OMN",
+        "mode": "full",
+        "file": "OMN.pdf",
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "outside": 0,
+        "seconds": 48.498,
+        "rss_kib": 30664,
+        "child_kib": 100408,
+        "calls": 4,
+        "events": [
+          {
+            "event": "inspection",
+            "page": null,
+            "pages": 1,
+            "mode": "cached",
+            "version": "candidate-1"
+          },
+          {
+            "event": "recognize",
+            "page": 2,
+            "language": "eng+ara"
+          },
+          {
+            "event": "candidates",
+            "page": 2,
+            "kind": "ocr",
+            "count": 0
+          }
+        ],
+        "review_required": true,
+        "readings": [],
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "iso": "MAR",
+        "mode": "full",
+        "file": "MAR-3.pdf",
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "outside": 9,
+        "seconds": 7.01,
+        "rss_kib": 33496,
+        "child_kib": 107492,
+        "calls": 4,
+        "events": [
+          {
+            "event": "inspection",
+            "page": null,
+            "pages": 1,
+            "mode": "cached",
+            "version": "candidate-1"
+          },
+          {
+            "event": "recognize",
+            "page": 171,
+            "language": "fra"
+          },
+          {
+            "event": "low_confidence",
+            "page": 171,
+            "count": 1
+          },
+          {
+            "event": "candidates",
+            "page": 171,
+            "kind": "ocr",
+            "count": 18
+          }
+        ],
+        "review_required": true,
+        "readings": [
+          {
+            "value": 128,
+            "header": "Etablissements hospitaliers",
+            "area": "",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96907127,
+              "bbox": {
+                "x": 677,
+                "y": 780,
+                "width": 31,
+                "height": 14,
+                "page": 171
+              },
+              "validation": {
+                "layout": {
+                  "scope": "series"
+                }
+              }
+            }
+          },
+          {
+            "value": 141,
+            "header": "Etablissements hospitaliers",
+            "area": "",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96902954,
+              "bbox": {
+                "x": 753,
+                "y": 780,
+                "width": 31,
+                "height": 14,
+                "page": 171
+              },
+              "validation": {
+                "layout": {
+                  "scope": "series"
+                }
+              }
+            }
+          },
+          {
+            "value": 155,
+            "header": "Etablissements hospitaliers",
+            "area": "",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96859459,
+              "bbox": {
+                "x": 829,
+                "y": 780,
+                "width": 31,
+                "height": 14,
+                "page": 171
+              },
+              "validation": {
+                "layout": {
+                  "scope": "series"
+                }
+              }
+            }
+          },
+          {
+            "value": 159,
+            "header": "Etablissements hospitaliers",
+            "area": "",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96885712,
+              "bbox": {
+                "x": 911,
+                "y": 780,
+                "width": 31,
+                "height": 14,
+                "page": 171
+              },
+              "validation": {
+                "layout": {
+                  "scope": "series"
+                }
+              }
+            }
+          },
+          {
+            "value": 162,
+            "header": "Etablissements hospitaliers",
+            "area": "",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9645113399999999,
+              "bbox": {
+                "x": 994,
+                "y": 780,
+                "width": 31,
+                "height": 14,
+                "page": 171
+              },
+              "validation": {
+                "layout": {
+                  "scope": "series"
+                }
+              }
+            }
+          },
+          {
+            "value": 165,
+            "header": "Etablissements hospitaliers",
+            "area": "",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96821526,
+              "bbox": {
+                "x": 1077,
+                "y": 780,
+                "width": 31,
+                "height": 14,
+                "page": 171
+              },
+              "validation": {
+                "layout": {
+                  "scope": "series"
+                }
+              }
+            }
+          },
+          {
+            "value": 170,
+            "header": "Etablissements hospitaliers",
+            "area": "",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9690849300000001,
+              "bbox": {
+                "x": 1160,
+                "y": 780,
+                "width": 30,
+                "height": 14,
+                "page": 171
+              },
+              "validation": {
+                "layout": {
+                  "scope": "series"
+                }
+              }
+            }
+          },
+          {
+            "value": 170,
+            "header": "Etablissements hospitaliers",
+            "area": "",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96897034,
+              "bbox": {
+                "x": 1242,
+                "y": 780,
+                "width": 31,
+                "height": 14,
+                "page": 171
+              },
+              "validation": {
+                "layout": {
+                  "scope": "series"
+                }
+              }
+            }
+          },
+          {
+            "value": 177,
+            "header": "Etablissements hospitaliers",
+            "area": "",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96801003,
+              "bbox": {
+                "x": 1325,
+                "y": 780,
+                "width": 30,
+                "height": 14,
+                "page": 171
+              },
+              "validation": {
+                "layout": {
+                  "scope": "series"
+                }
+              }
+            }
+          },
+          {
+            "value": 4347,
+            "header": "d'hospitalisation (en",
+            "area": "",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.94878151,
+              "bbox": {
+                "x": 660,
+                "y": 1208,
+                "width": 48,
+                "height": 14,
+                "page": 171
+              },
+              "validation": {
+                "layout": {
+                  "scope": "series"
+                }
+              }
+            }
+          },
+          {
+            "value": 4757,
+            "header": "d'hospitalisation (en",
+            "area": "",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9428935199999999,
+              "bbox": {
+                "x": 736,
+                "y": 1208,
+                "width": 48,
+                "height": 14,
+                "page": 171
+              },
+              "validation": {
+                "layout": {
+                  "scope": "series"
+                }
+              }
+            }
+          },
+          {
+            "value": 4817,
+            "header": "d'hospitalisation (en",
+            "area": "",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9428935199999999,
+              "bbox": {
+                "x": 812,
+                "y": 1208,
+                "width": 48,
+                "height": 14,
+                "page": 171
+              },
+              "validation": {
+                "layout": {
+                  "scope": "series"
+                }
+              }
+            }
+          },
+          {
+            "value": 4898,
+            "header": "d'hospitalisation (en",
+            "area": "",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.92232529,
+              "bbox": {
+                "x": 894,
+                "y": 1208,
+                "width": 48,
+                "height": 14,
+                "page": 171
+              },
+              "validation": {
+                "layout": {
+                  "scope": "series"
+                }
+              }
+            }
+          },
+          {
+            "value": 3876,
+            "header": "d'hospitalisation (en",
+            "area": "",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9492041,
+              "bbox": {
+                "x": 977,
+                "y": 1208,
+                "width": 49,
+                "height": 14,
+                "page": 171
+              },
+              "validation": {
+                "layout": {
+                  "scope": "series"
+                }
+              }
+            }
+          },
+          {
+            "value": 4032,
+            "header": "d'hospitalisation (en",
+            "area": "",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.93900322,
+              "bbox": {
+                "x": 1060,
+                "y": 1208,
+                "width": 48,
+                "height": 14,
+                "page": 171
+              },
+              "validation": {
+                "layout": {
+                  "scope": "series"
+                }
+              }
+            }
+          },
+          {
+            "value": 4290,
+            "header": "d'hospitalisation (en",
+            "area": "",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9275411200000001,
+              "bbox": {
+                "x": 1143,
+                "y": 1208,
+                "width": 47,
+                "height": 14,
+                "page": 171
+              },
+              "validation": {
+                "layout": {
+                  "scope": "series"
+                }
+              }
+            }
+          },
+          {
+            "value": 4264,
+            "header": "d'hospitalisation (en",
+            "area": "",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.8730816699999999,
+              "bbox": {
+                "x": 1225,
+                "y": 1208,
+                "width": 49,
+                "height": 14,
+                "page": 171
+              },
+              "validation": {
+                "layout": {
+                  "scope": "series"
+                }
+              }
+            }
+          },
+          {
+            "value": null,
+            "header": "d'hospitalisation (en",
+            "area": "",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.13794113,
+              "bbox": {
+                "x": 1346,
+                "y": 1219,
+                "width": 11,
+                "height": 2,
+                "page": 171
+              },
+              "validation": {
+                "layout": {
+                  "scope": "series"
+                },
+                "low_confidence": true
+              }
+            }
+          }
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "iso": "TUN",
+        "mode": "full",
+        "file": "TUN.pdf",
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "outside": 0,
+        "seconds": 13.337,
+        "rss_kib": 41196,
+        "child_kib": 276920,
+        "calls": 4,
+        "events": [
+          {
+            "event": "inspection",
+            "page": null,
+            "pages": 1,
+            "mode": "cached",
+            "version": "candidate-1"
+          },
+          {
+            "event": "recognize",
+            "page": 89,
+            "language": "fra+ara"
+          },
+          {
+            "event": "candidates",
+            "page": 89,
+            "kind": "ocr",
+            "count": 0
+          }
+        ],
+        "review_required": true,
+        "readings": [],
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "iso": "DZA",
+        "mode": "full",
+        "file": "A4.pdf",
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "outside": 10,
+        "seconds": 11.42,
+        "rss_kib": 32616,
+        "child_kib": 146976,
+        "calls": 4,
+        "events": [
+          {
+            "event": "inspection",
+            "page": null,
+            "pages": 1,
+            "mode": "cached",
+            "version": "candidate-1"
+          },
+          {
+            "event": "recognize",
+            "page": 20,
+            "language": "fra"
+          },
+          {
+            "event": "candidates",
+            "page": 20,
+            "kind": "ocr",
+            "count": 11
+          }
+        ],
+        "review_required": true,
+        "readings": [
+          {
+            "value": 2020,
+            "header": "et les forfaits hôpitaux n'ont pas connu d'augmentation significative comparativement aux unspecified",
+            "area": "années",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96213326,
+              "bbox": {
+                "x": 1424,
+                "y": 559,
+                "width": 83,
+                "height": 30,
+                "page": 20
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": null,
+            "header": "et les forfaits hôpitaux n'ont pas connu d'augmentation significative comparativement aux unspecified",
+            "area": "contibutions de l'Etat et de",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.89653366,
+              "bbox": {
+                "x": 772,
+                "y": 618,
+                "width": 69,
+                "height": 33,
+                "page": 20
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 2000,
+            "header": "et les forfaits hôpitaux n'ont pas connu d'augmentation significative comparativement aux unspecified",
+            "area": "Cette disposition est soumise à partir des années",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9607582100000001,
+              "bbox": {
+                "x": 1043,
+                "y": 909,
+                "width": 83,
+                "height": 30,
+                "page": 20
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 50,
+            "header": "et les forfaits hôpitaux n'ont pas connu d'augmentation significative comparativement aux unspecified",
+            "area": "qui est de",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.95007294,
+              "bbox": {
+                "x": 391,
+                "y": 968,
+                "width": 41,
+                "height": 30,
+                "page": 20
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 2018,
+            "header": "et les forfaits hôpitaux n'ont pas connu d'augmentation significative comparativement aux unspecified",
+            "area": "sanitaire de",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9481602499999999,
+              "bbox": {
+                "x": 410,
+                "y": 1201,
+                "width": 82,
+                "height": 30,
+                "page": 20
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 72558,
+            "header": "et les forfaits hôpitaux n'ont pas connu d'augmentation significative comparativement aux unspecified",
+            "area": "lits d'hospitalisation, ainsi que des structures de",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.73163254,
+              "bbox": {
+                "x": 775,
+                "y": 1434,
+                "width": 110,
+                "height": 29,
+                "page": 20
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 299,
+            "header": "et les forfaits hôpitaux n'ont pas connu d'augmentation significative comparativement aux unspecified",
+            "area": "proximité comprenant",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.94803932,
+              "bbox": {
+                "x": 1590,
+                "y": 1493,
+                "width": 59,
+                "height": 29,
+                "page": 20
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 246,
+            "header": "et les forfaits hôpitaux n'ont pas connu d'augmentation significative comparativement aux unspecified",
+            "area": "établissements hospitaliers et",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.95763718,
+              "bbox": {
+                "x": 673,
+                "y": 1551,
+                "width": 59,
+                "height": 29,
+                "page": 20
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": null,
+            "header": "et les forfaits hôpitaux n'ont pas connu d'augmentation significative comparativement aux unspecified",
+            "area": "de santé dont",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.9148472599999999,
+              "bbox": {
+                "x": 449,
+                "y": 1668,
+                "width": 110,
+                "height": 30,
+                "page": 20
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 1209,
+            "header": "et les forfaits hôpitaux n'ont pas connu d'augmentation significative comparativement aux unspecified",
+            "area": "disposait ainsi d'un médecin généraliste pour",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.96272629,
+              "bbox": {
+                "x": 930,
+                "y": 1726,
+                "width": 81,
+                "height": 30,
+                "page": 20
+              },
+              "validation": {}
+            }
+          },
+          {
+            "value": 1,
+            "header": "et les forfaits hôpitaux n'ont pas connu d'augmentation significative comparativement aux unspecified",
+            "area": "habitants et d'un personnel paramédical pour",
+            "ocr": {
+              "engine": "tesseract-psm6",
+              "language": "fra",
+              "dpi": 300,
+              "preprocessing": "none",
+              "confidence": 0.72204086,
+              "bbox": {
+                "x": 1288,
+                "y": 1844,
+                "width": 15,
+                "height": 28,
+                "page": 20
+              },
+              "validation": {}
+            }
+          }
+        ],
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      {
+        "iso": "DZA",
+        "mode": "full",
+        "file": "A3.pdf",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "outside": 0,
+        "seconds": 8.521,
+        "rss_kib": 37480,
+        "child_kib": 117620,
+        "calls": 4,
+        "events": [
+          {
+            "event": "inspection",
+            "page": null,
+            "pages": 1,
+            "mode": "cached",
+            "version": "candidate-1"
+          },
+          {
+            "event": "recognize",
+            "page": 10,
+            "language": "fra"
+          },
+          {
+            "event": "candidates",
+            "page": 10,
+            "kind": "ocr",
+            "count": 0
+          }
+        ],
+        "review_required": true,
+        "readings": [],
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "iso": "JOR",
+        "mode": "full",
+        "file": "205040.pdf",
+        "tp": 0,
+        "fp": 0,
+        "fn": 10,
+        "outside": 0,
+        "seconds": 6.182,
+        "rss_kib": 35432,
+        "child_kib": 123816,
+        "calls": 4,
+        "events": [
+          {
+            "event": "inspection",
+            "page": null,
+            "pages": 1,
+            "mode": "cached",
+            "version": "candidate-1"
+          },
+          {
+            "event": "recognize",
+            "page": 185,
+            "language": "eng+ara"
+          },
+          {
+            "event": "candidates",
+            "page": 185,
+            "kind": "ocr",
+            "count": 0
+          }
+        ],
+        "review_required": true,
+        "readings": [],
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "iso": "SAU",
+        "mode": "full",
+        "file": "health-history.pdf",
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "outside": 0,
+        "seconds": 6.459,
+        "rss_kib": 29164,
+        "child_kib": 123136,
+        "calls": 4,
+        "events": [
+          {
+            "event": "inspection",
+            "page": null,
+            "pages": 1,
+            "mode": "cached",
+            "version": "candidate-1"
+          },
+          {
+            "event": "recognize",
+            "page": 118,
+            "language": "ara"
+          },
+          {
+            "event": "candidates",
+            "page": 118,
+            "kind": "ocr",
+            "count": 0
+          }
+        ],
+        "review_required": true,
+        "readings": [],
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ],
+    "post_pilot_holdout": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 22,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "seconds": 12.641,
+      "rss_kib": 35432,
+      "child_kib": 123816,
+      "outside": 0,
+      "calls": 8
+    }
+  },
+  "assisted": {
+    "scores": {
+      "ALL": {
+        "tp": 25,
+        "fp": 20,
+        "fn": 19,
+        "precision": 0.5555555555555556,
+        "recall": 0.5681818181818182,
+        "f1": 0.5617977528089888,
+        "seconds": 9.256,
+        "rss_kib": 41196,
+        "child_kib": 246144,
+        "outside": 0,
+        "calls": 44
+      },
+      "DZA": {
+        "tp": 1,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.2,
+        "recall": 0.3333333333333333,
+        "f1": 0.25,
+        "seconds": 1.037,
+        "rss_kib": 37480,
+        "child_kib": 37480,
+        "outside": 0,
+        "calls": 7
+      },
+      "JOR": {
+        "tp": 3,
+        "fp": 10,
+        "fn": 10,
+        "precision": 0.23076923076923078,
+        "recall": 0.23076923076923078,
+        "f1": 0.23076923076923078,
+        "seconds": 2.078,
+        "rss_kib": 35432,
+        "child_kib": 42372,
+        "outside": 0,
+        "calls": 5
+      },
+      "MAR": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "seconds": 0.256,
+        "rss_kib": 33644,
+        "child_kib": 33644,
+        "outside": 0,
+        "calls": 1
+      },
+      "OMN": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "seconds": 1.223,
+        "rss_kib": 27496,
+        "child_kib": 33280,
+        "outside": 0,
+        "calls": 3
+      },
+      "SAU": {
+        "tp": 8,
+        "fp": 4,
+        "fn": 5,
+        "precision": 0.6666666666666666,
+        "recall": 0.6153846153846154,
+        "f1": 0.64,
+        "seconds": 1.782,
+        "rss_kib": 29164,
+        "child_kib": 29164,
+        "outside": 0,
+        "calls": 25
+      },
+      "TUN": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "seconds": 2.88,
+        "rss_kib": 41196,
+        "child_kib": 246144,
+        "outside": 0,
+        "calls": 3
+      }
+    },
+    "documents": [
+      {
+        "iso": "SAU",
+        "mode": "assisted",
+        "file": "SAU.pdf",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "outside": 0,
+        "seconds": 0.47,
+        "rss_kib": 27392,
+        "child_kib": 27392,
+        "calls": 3,
+        "events": [],
+        "review_required": true,
+        "readings": [
+          {
+            "window": [
+              3230,
+              1190,
+              3700,
+              1370
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [],
+                "confidence": 0,
+                "tokens": []
+              },
+              {
+                "psm": 6,
+                "values": [],
+                "confidence": 0,
+                "tokens": []
+              },
+              {
+                "psm": 8,
+                "values": [
+                  null,
+                  516,
+                  null
+                ],
+                "confidence": 0.33563384999999996,
+                "tokens": [
+                  "is",
+                  "516",
+                  "I"
+                ]
+              }
+            ],
+            "values": [],
+            "review": "required",
+            "disagreement": true
+          }
+        ],
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "iso": "JOR",
+        "mode": "assisted",
+        "file": "JOR.pdf",
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "outside": 0,
+        "seconds": 0.439,
+        "rss_kib": 31080,
+        "child_kib": 31504,
+        "calls": 2,
+        "events": [],
+        "review_required": true,
+        "readings": [
+          {
+            "window": [
+              3800,
+              1660,
+              6500,
+              1940
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  121,
+                  120,
+                  119
+                ],
+                "confidence": 0.48663857,
+                "tokens": [
+                  "121",
+                  "120",
+                  "119"
+                ]
+              },
+              {
+                "psm": 6,
+                "values": [
+                  121,
+                  120,
+                  119
+                ],
+                "confidence": 0.96498817,
+                "tokens": [
+                  "121",
+                  "120",
+                  "119"
+                ]
+              }
+            ],
+            "values": [
+              121,
+              120,
+              119
+            ],
+            "review": "required",
+            "disagreement": false
+          }
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "iso": "OMN",
+        "mode": "assisted",
+        "file": "OMN.pdf",
+        "tp": 2,
+        "fp": 1,
+        "fn": 1,
+        "outside": 0,
+        "seconds": 1.223,
+        "rss_kib": 27496,
+        "child_kib": 33280,
+        "calls": 3,
+        "events": [],
+        "review_required": true,
+        "readings": [
+          {
+            "window": [
+              7150,
+              1700,
+              7670,
+              1940
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  94,
+                  92,
+                  null
+                ],
+                "confidence": 0.28415915999999997,
+                "tokens": [
+                  "1و",
+                  "|",
+                  "92",
+                  "|",
+                  "94"
+                ]
+              },
+              {
+                "psm": 6,
+                "values": [
+                  94,
+                  92,
+                  null
+                ],
+                "confidence": 0.28415915999999997,
+                "tokens": [
+                  "1و",
+                  "|",
+                  "92",
+                  "|",
+                  "94"
+                ]
+              },
+              {
+                "psm": 8,
+                "values": [
+                  null,
+                  92,
+                  null
+                ],
+                "confidence": 0.48498210999999997,
+                "tokens": [
+                  "1و",
+                  "|",
+                  "92",
+                  "|",
+                  "4و"
+                ]
+              }
+            ],
+            "values": [
+              94,
+              92,
+              null
+            ],
+            "review": "required",
+            "disagreement": true
+          }
+        ],
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666
+      },
+      {
+        "iso": "MAR",
+        "mode": "assisted",
+        "file": "MAR-3.pdf",
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "outside": 0,
+        "seconds": 0.256,
+        "rss_kib": 33644,
+        "child_kib": 33644,
+        "calls": 1,
+        "events": [],
+        "review_required": true,
+        "readings": [
+          {
+            "window": [
+              3740,
+              3100,
+              7820,
+              3230
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  128,
+                  141,
+                  155,
+                  159,
+                  162,
+                  165,
+                  170,
+                  170,
+                  177
+                ],
+                "confidence": 0.9611730199999999,
+                "tokens": [
+                  "128",
+                  "141",
+                  "155",
+                  "159",
+                  "162",
+                  "165",
+                  "170",
+                  "170",
+                  "177"
+                ]
+              }
+            ],
+            "values": [
+              128,
+              141,
+              155,
+              159,
+              162,
+              165,
+              170,
+              170,
+              177
+            ],
+            "review": "required",
+            "disagreement": false
+          }
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "iso": "TUN",
+        "mode": "assisted",
+        "file": "TUN.pdf",
+        "tp": 2,
+        "fp": 1,
+        "fn": 1,
+        "outside": 0,
+        "seconds": 2.88,
+        "rss_kib": 41196,
+        "child_kib": 246144,
+        "calls": 3,
+        "events": [],
+        "review_required": true,
+        "readings": [
+          {
+            "window": [
+              3450,
+              6480,
+              3800,
+              6650
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  10
+                ],
+                "confidence": 0.8710027300000001,
+                "tokens": [
+                  "10"
+                ]
+              }
+            ],
+            "values": [
+              10
+            ],
+            "review": "required",
+            "disagreement": false
+          },
+          {
+            "window": [
+              4300,
+              6480,
+              4700,
+              6650
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  35
+                ],
+                "confidence": 0.96170738,
+                "tokens": [
+                  "35"
+                ]
+              }
+            ],
+            "values": [
+              35
+            ],
+            "review": "required",
+            "disagreement": false
+          },
+          {
+            "window": [
+              6150,
+              6480,
+              6550,
+              6650
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  24
+                ],
+                "confidence": 0.96532539,
+                "tokens": [
+                  "24"
+                ]
+              }
+            ],
+            "values": [
+              24
+            ],
+            "review": "required",
+            "disagreement": false
+          }
+        ],
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666
+      },
+      {
+        "iso": "DZA",
+        "mode": "assisted",
+        "file": "A4.pdf",
+        "tp": 1,
+        "fp": 2,
+        "fn": 1,
+        "outside": 0,
+        "seconds": 0.579,
+        "rss_kib": 32620,
+        "child_kib": 32620,
+        "calls": 4,
+        "events": [],
+        "review_required": true,
+        "readings": [
+          {
+            "window": [
+              780,
+              5710,
+              1180,
+              5970
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  232
+                ],
+                "confidence": 0.96917183,
+                "tokens": [
+                  "232"
+                ]
+              }
+            ],
+            "values": [
+              232
+            ],
+            "review": "required",
+            "disagreement": false
+          },
+          {
+            "window": [
+              6325,
+              5960,
+              6730,
+              6190
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  null,
+                  299
+                ],
+                "confidence": 0.85111694,
+                "tokens": [
+                  ">",
+                  "299"
+                ]
+              },
+              {
+                "psm": 6,
+                "values": [
+                  null,
+                  299
+                ],
+                "confidence": 0.85111694,
+                "tokens": [
+                  ">",
+                  "299"
+                ]
+              },
+              {
+                "psm": 8,
+                "values": [
+                  null
+                ],
+                "confidence": 0.0,
+                "tokens": [
+                  "2299."
+                ]
+              }
+            ],
+            "values": [
+              null,
+              299
+            ],
+            "review": "required",
+            "disagreement": true
+          }
+        ],
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      {
+        "iso": "DZA",
+        "mode": "assisted",
+        "file": "A3.pdf",
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "outside": 0,
+        "seconds": 0.458,
+        "rss_kib": 37480,
+        "child_kib": 37480,
+        "calls": 3,
+        "events": [],
+        "review_required": true,
+        "readings": [
+          {
+            "window": [
+              3990,
+              2280,
+              4340,
+              2510
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  null,
+                  null
+                ],
+                "confidence": 0.22570274,
+                "tokens": [
+                  ":",
+                  "36,"
+                ]
+              },
+              {
+                "psm": 6,
+                "values": [
+                  null,
+                  null
+                ],
+                "confidence": 0.22570274,
+                "tokens": [
+                  ":",
+                  "36,"
+                ]
+              },
+              {
+                "psm": 8,
+                "values": [
+                  null
+                ],
+                "confidence": 0.0,
+                "tokens": [
+                  "36,"
+                ]
+              }
+            ],
+            "values": [
+              null,
+              null
+            ],
+            "review": "required",
+            "disagreement": true
+          }
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "iso": "JOR",
+        "mode": "assisted",
+        "file": "205040.pdf",
+        "tp": 0,
+        "fp": 10,
+        "fn": 10,
+        "outside": 0,
+        "seconds": 1.639,
+        "rss_kib": 35432,
+        "child_kib": 42372,
+        "calls": 3,
+        "events": [],
+        "review_required": true,
+        "readings": [
+          {
+            "window": [
+              3230,
+              2520,
+              3480,
+              8050
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "confidence": 0.20438454,
+                "tokens": [
+                  "res",
+                  "es",
+                  "eo",
+                  "te",
+                  "ee",
+                  "a",
+                  "ee",
+                  "el",
+                  "ع",
+                  "حم‎"
+                ]
+              },
+              {
+                "psm": 6,
+                "values": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "confidence": 0.20438454,
+                "tokens": [
+                  "res",
+                  "es",
+                  "eo",
+                  "te",
+                  "ee",
+                  "a",
+                  "ee",
+                  "el",
+                  "ع",
+                  "حم‎"
+                ]
+              },
+              {
+                "psm": 8,
+                "values": [
+                  null
+                ],
+                "confidence": 0.0,
+                "tokens": [
+                  "nnn"
+                ]
+              }
+            ],
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "review": "required",
+            "disagreement": true
+          }
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "iso": "SAU",
+        "mode": "assisted",
+        "file": "health-history.pdf",
+        "tp": 8,
+        "fp": 4,
+        "fn": 4,
+        "outside": 0,
+        "seconds": 1.312,
+        "rss_kib": 29164,
+        "child_kib": 29164,
+        "calls": 22,
+        "events": [],
+        "review_required": true,
+        "readings": [
+          {
+            "window": [
+              4800,
+              4456,
+              5300,
+              4693
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  3
+                ],
+                "confidence": 0.60491875,
+                "tokens": [
+                  "3"
+                ]
+              },
+              {
+                "psm": 6,
+                "values": [
+                  3
+                ],
+                "confidence": 0.60491875,
+                "tokens": [
+                  "3"
+                ]
+              },
+              {
+                "psm": 8,
+                "values": [
+                  null
+                ],
+                "confidence": 0.58721947,
+                "tokens": [
+                  "|",
+                  "[|"
+                ]
+              }
+            ],
+            "values": [
+              3
+            ],
+            "review": "required",
+            "disagreement": true
+          },
+          {
+            "window": [
+              4800,
+              4779,
+              5300,
+              5015
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  32
+                ],
+                "confidence": 0.9353893999999999,
+                "tokens": [
+                  "32"
+                ]
+              }
+            ],
+            "values": [
+              32
+            ],
+            "review": "required",
+            "disagreement": false
+          },
+          {
+            "window": [
+              4800,
+              5102,
+              5300,
+              5338
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  31
+                ],
+                "confidence": 0.81411522,
+                "tokens": [
+                  "31"
+                ]
+              },
+              {
+                "psm": 6,
+                "values": [
+                  31
+                ],
+                "confidence": 0.81411522,
+                "tokens": [
+                  "31"
+                ]
+              },
+              {
+                "psm": 8,
+                "values": [
+                  1,
+                  null
+                ],
+                "confidence": 0.15713013,
+                "tokens": [
+                  "|",
+                  "1",
+                  "["
+                ]
+              }
+            ],
+            "values": [
+              31
+            ],
+            "review": "required",
+            "disagreement": true
+          },
+          {
+            "window": [
+              4800,
+              5424,
+              5300,
+              5661
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  40
+                ],
+                "confidence": 0.95129234,
+                "tokens": [
+                  "40"
+                ]
+              }
+            ],
+            "values": [
+              40
+            ],
+            "review": "required",
+            "disagreement": false
+          },
+          {
+            "window": [
+              4800,
+              5747,
+              5300,
+              5983
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  41
+                ],
+                "confidence": 0.90082062,
+                "tokens": [
+                  "41"
+                ]
+              }
+            ],
+            "values": [
+              41
+            ],
+            "review": "required",
+            "disagreement": false
+          },
+          {
+            "window": [
+              4800,
+              6070,
+              5300,
+              6306
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  43
+                ],
+                "confidence": 0.92954681,
+                "tokens": [
+                  "43"
+                ]
+              }
+            ],
+            "values": [
+              43
+            ],
+            "review": "required",
+            "disagreement": false
+          },
+          {
+            "window": [
+              4800,
+              6392,
+              5300,
+              6629
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  55
+                ],
+                "confidence": 0.9500622599999999,
+                "tokens": [
+                  "55"
+                ]
+              }
+            ],
+            "values": [
+              55
+            ],
+            "review": "required",
+            "disagreement": false
+          },
+          {
+            "window": [
+              4800,
+              6715,
+              5300,
+              6952
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  6
+                ],
+                "confidence": 0.8230397,
+                "tokens": [
+                  "6"
+                ]
+              },
+              {
+                "psm": 6,
+                "values": [
+                  6
+                ],
+                "confidence": 0.8230397,
+                "tokens": [
+                  "6"
+                ]
+              },
+              {
+                "psm": 8,
+                "values": [
+                  6
+                ],
+                "confidence": 0.53733475,
+                "tokens": [
+                  "06"
+                ]
+              }
+            ],
+            "values": [
+              6
+            ],
+            "review": "required",
+            "disagreement": false
+          },
+          {
+            "window": [
+              4800,
+              7038,
+              5300,
+              7274
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  64
+                ],
+                "confidence": 0.94103088,
+                "tokens": [
+                  "64"
+                ]
+              }
+            ],
+            "values": [
+              64
+            ],
+            "review": "required",
+            "disagreement": false
+          },
+          {
+            "window": [
+              4800,
+              7361,
+              5300,
+              7597
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  66
+                ],
+                "confidence": 0.95955963,
+                "tokens": [
+                  "66"
+                ]
+              }
+            ],
+            "values": [
+              66
+            ],
+            "review": "required",
+            "disagreement": false
+          },
+          {
+            "window": [
+              4800,
+              7683,
+              5300,
+              7920
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  12
+                ],
+                "confidence": 0.74286766,
+                "tokens": [
+                  "12"
+                ]
+              },
+              {
+                "psm": 6,
+                "values": [
+                  12
+                ],
+                "confidence": 0.74286766,
+                "tokens": [
+                  "12"
+                ]
+              },
+              {
+                "psm": 8,
+                "values": [
+                  5
+                ],
+                "confidence": 0.43558188999999997,
+                "tokens": [
+                  "|",
+                  "5",
+                  "|"
+                ]
+              }
+            ],
+            "values": [
+              12
+            ],
+            "review": "required",
+            "disagreement": true
+          },
+          {
+            "window": [
+              4800,
+              8006,
+              5300,
+              8242
+            ],
+            "trials": [
+              {
+                "psm": 7,
+                "values": [
+                  15
+                ],
+                "confidence": 0.53969559,
+                "tokens": [
+                  "15"
+                ]
+              },
+              {
+                "psm": 6,
+                "values": [
+                  15
+                ],
+                "confidence": 0.53969559,
+                "tokens": [
+                  "15"
+                ]
+              },
+              {
+                "psm": 8,
+                "values": [
+                  0
+                ],
+                "confidence": 0.54900848,
+                "tokens": [
+                  "00"
+                ]
+              }
+            ],
+            "values": [
+              15
+            ],
+            "review": "required",
+            "disagreement": true
+          }
+        ],
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666
+      }
+    ],
+    "post_pilot_holdout": {
+      "tp": 8,
+      "fp": 14,
+      "fn": 14,
+      "precision": 0.36363636363636365,
+      "recall": 0.36363636363636365,
+      "f1": 0.36363636363636365,
+      "seconds": 2.951,
+      "rss_kib": 35432,
+      "child_kib": 42372,
+      "outside": 0,
+      "calls": 25
+    }
+  }
+}

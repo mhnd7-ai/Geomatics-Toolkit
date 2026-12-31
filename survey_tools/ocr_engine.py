@@ -1497,6 +1497,9 @@ def validate_hospital_statistics(
         warnings = []
         validation_results = {"layout": candidate.layout} if candidate.layout else {}
 
+        if candidate.layout.get("incomplete_passes"):
+            warnings.append("Incomplete OCR passes. Retry before use")
+
         # Check for reasonable hospital counts
         if candidate.normalized_value is not None:
             val = candidate.normalized_value
@@ -1585,6 +1588,15 @@ def create_extraction_candidate(
     )
 
 
+def pdf_length(path):
+    info = subprocess.run(["pdfinfo", str(path)], capture_output=True, text=True,
+                          timeout=30, check=True).stdout
+    match = re.search(r"(?m)^Pages:\s*(\d+)", info)
+    if not match:
+        raise ValueError("Cannot determine PDF length")
+    return int(match.group(1))
+
+
 class OCREngine:
     """Main OCR engine orchestrating the full pipeline."""
 
@@ -1617,19 +1629,7 @@ class OCREngine:
         if not re.fullmatch(r"[a-zA-Z_]+(?:[+][a-zA-Z_]+)*", self.languages):
             raise ValueError("Invalid OCR languages")
 
-        # Get page count
-        info = subprocess.run(
-            ["pdfinfo", str(pdf_path)],
-            capture_output=True,
-            text=True,
-            timeout=30,
-            check=True,
-        ).stdout
-        total_match = re.search(r"(?m)^Pages:\s*(\d+)", info)
-        if not total_match:
-            raise ValueError("Cannot determine PDF length")
-        total_pages = int(total_match.group(1))
-
+        total_pages = getattr(self, "page_count", None) or pdf_length(pdf_path)
         requested = range(1, total_pages + 1) if pages is None else tuple(pages)
         if (not requested or len(requested) > 500 or
                 any(type(p) is not int or not 1 <= p <= total_pages for p in requested)):
@@ -1840,6 +1840,9 @@ class OCREngine:
                                 f"Unresolved facility columns on page {page_num}"
                             )
                 if best_result:
+                    if failures and hasattr(self, "report_event"):
+                        self.report_event("degraded", failures=len(failures))
+                        best_result.warnings.append("Some OCR passes failed")
                     yield best_result
                 else:
                     yield OCRResult(
@@ -1863,14 +1866,18 @@ class OCREngine:
         pages: Optional[List[int]] = None,
         ocr_mode: str = "always",
     ) -> List[ExtractionCandidate]:
-        """Extract hospital statistics candidates from PDF with full provenance."""
+        candidates, empty = self.collect(pdf_path, context, pages, ocr_mode)
+        return self.finalize(candidates, empty)
+
+    def collect(self, pdf_path, context, pages, ocr_mode="always"):
+        """Page-local evidence, before any cross-page inference."""
         from .hospital_extract import reference_year
 
         context = dict(context, year=reference_year(context.get("year")))
         all_candidates = []
         empty_pages = []
 
-        from .ocr_layout import consolidate, layout, reconcile
+        from .ocr_layout import layout
 
         iso = context.get("iso3") if context.get("column") is None else None
         for ocr_result in self.process_pdf(
@@ -2069,6 +2076,12 @@ class OCREngine:
                 all_candidates.extend(self._line_candidates(ocr_result, context))
             if len(all_candidates) == start:
                 empty_pages.append(str(ocr_result.page))
+
+        return all_candidates, empty_pages
+
+    @staticmethod
+    def finalize(all_candidates, empty_pages):
+        from .ocr_layout import consolidate, reconcile
 
         validated = validate_hospital_statistics(all_candidates)
         validated = list(consolidate(validated))

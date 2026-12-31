@@ -23,7 +23,7 @@ CASES = {
 }
 
 
-def processing(path, iso, url, pages, lang):
+def processing(path, iso, url, pages, lang, mode="processing"):
     from qgis.core import (
         Qgis,
         QgsApplication,
@@ -49,7 +49,7 @@ def processing(path, iso, url, pages, lang):
                     "INPUT": str(path),
                     "ISO3": iso,
                     "SOURCE": url,
-                    "OCR": 3,
+                    "OCR": 3 if mode == "processing" else 5,
                     "LANG": lang,
                     "PAGES": ",".join(map(str, pages)),
                     "OUTPUT": str(output),
@@ -126,13 +126,13 @@ def measure(root, iso, mode):
         if mode != "native":
             assert tool != "pdftotext"
         if tool == "tesseract":
-            calls.append(cmd[cmd.index("--psm") + 1])
+            calls.append(cmd[cmd.index("--psm") + 1] if "--psm" in cmd else "info")
         return run(cmd, *args, **kwargs)
 
     start = time.monotonic()
     with patch.object(subprocess, "run", trace):
-        if mode == "processing":
-            version, rows = processing(path, iso, url, pages, lang)
+        if mode in ("processing", "cold", "warm"):
+            version, rows = processing(path, iso, url, pages, lang, mode)
         elif mode == "engine":
             items = OCREngine(languages=lang).extract_candidates(
                 path, {"iso3": iso, "source_url": url, "sha256": sha}, pages
@@ -166,8 +166,12 @@ def measure(root, iso, mode):
                     ocr="never" if mode == "native" else "enhanced",
                 )
             )
+    if mode == "warm":
+        assert not calls
+    if mode == "cold":
+        assert calls
     seconds = time.monotonic() - start
-    if mode in ("processing", "production", "engine", "native"):
+    if mode in ("processing", "cold", "warm", "production", "engine", "native"):
         assert rows, "empty output"
         assert all(r["review"] == "required" and r["sha256"] == sha for r in rows)
     assert all(r["method"].startswith("ocr-") == (mode != "native") for r in rows)
@@ -191,7 +195,17 @@ if __name__ == "__main__":
     parser.add_argument("iso", choices=CASES)
     parser.add_argument(
         "mode",
-        choices=("engine", "processing", "native", "production", "adaptive", "6", "4"),
+        choices=(
+            "engine",
+            "processing",
+            "cold",
+            "warm",
+            "native",
+            "production",
+            "adaptive",
+            "6",
+            "4",
+        ),
     )
     parser.add_argument("out", type=Path)
     args = parser.parse_args()

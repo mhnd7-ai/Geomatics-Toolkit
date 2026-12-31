@@ -112,6 +112,12 @@ def verify():
             run("string", scan, 3, YEAR="2024")
             assert all(r["method"].startswith("ocr-") for r in run("always", scan, 2))
             assert all(r["method"] == "pdf-text" for r in run("never", mixed, 1))
+            smart = run("smart", mixed, 4)
+            assert all((r["method"] == "pdf-text") == (r["page"] == 2) for r in smart)
+            cold = run("cold", scan, 5, LANG="auto")
+            warm = run("warm", scan, 5, LANG="auto")
+            assert [r["ocr"] for r in cold] == [r["ocr"] for r in warm]
+            print("R7.3 registered Processing mixed and cached", Qgis.QGIS_VERSION, flush=True)
             auto = run("auto", mixed, 0)
             assert all((r["method"] == "pdf-text") == (r["page"] == 2) for r in auto)
             print(

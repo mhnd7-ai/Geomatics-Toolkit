@@ -1,0 +1,86 @@
+Python 3.12.14 standalone: python -m unittest discover -v
+test_network_and_storage_faults (test_hospital_engine.HospitalEngine.test_network_and_storage_faults) ... ok
+test_display_coordinates (test_ocr_automation.PageRotation.test_display_coordinates) ... ok
+test_concurrent_single_writer (test_ocr_automation.Recovery.test_concurrent_single_writer) ... ok
+test_empty_layout_not_committed (test_ocr_automation.Recovery.test_empty_layout_not_committed) ... ok
+test_identity (test_ocr_automation.Recovery.test_identity) ... ok
+test_interrupted_resume_and_corruption (test_ocr_automation.Recovery.test_interrupted_resume_and_corruption) ... ok
+test_missing_or_invalid (test_ocr_automation.Recovery.test_missing_or_invalid) ... ok
+test_offline_scripts_and_geometry (test_ocr_automation.Recovery.test_offline_scripts_and_geometry) ... ok
+test_source_change_never_commits (test_ocr_automation.Recovery.test_source_change_never_commits) ... ok
+test_timeout_success_and_exhaustion (test_ocr_automation.Recovery.test_timeout_success_and_exhaustion) ... ok
+test_arabic_numeral_parsing_in_context (test_ocr_engine.OCREngineTests.test_arabic_numeral_parsing_in_context) ... ok
+test_engine_initialization (test_ocr_engine.OCREngineTests.test_engine_initialization) ... ok
+test_detect_data_row_pattern (test_ocr_engine.OCRParsingTests.test_detect_data_row_pattern) ... ok
+test_detect_language (test_ocr_engine.OCRParsingTests.test_detect_language) ... ok
+test_is_data_row_text (test_ocr_engine.OCRParsingTests.test_is_data_row_text) ... ok
+test_is_header_text (test_ocr_engine.OCRParsingTests.test_is_header_text) ... ok
+test_normalize_arabic_numerals (test_ocr_engine.OCRParsingTests.test_normalize_arabic_numerals) ... ok
+test_normalize_arabic_text (test_ocr_engine.OCRParsingTests.test_normalize_arabic_text) ... ok
+test_normalize_egypt_governorate_name (test_ocr_engine.OCRParsingTests.test_normalize_egypt_governorate_name) ... ok
+test_parse_numeric_value (test_ocr_engine.OCRParsingTests.test_parse_numeric_value) ... ok
+test_extraction_candidate_provenance (test_ocr_engine.OCRProvenanceTests.test_extraction_candidate_provenance) ... ok
+test_assign_words_to_columns (test_ocr_engine.OCRTableReconstructionTests.test_assign_words_to_columns) ... ok
+test_cluster_words_by_position (test_ocr_engine.OCRTableReconstructionTests.test_cluster_words_by_position) ... ok
+test_cluster_words_by_position_adaptive (test_ocr_engine.OCRTableReconstructionTests.test_cluster_words_by_position_adaptive) ... ok
+test_detect_table_columns (test_ocr_engine.OCRTableReconstructionTests.test_detect_table_columns) ... ok
+test_detect_table_columns_robust (test_ocr_engine.OCRTableReconstructionTests.test_detect_table_columns_robust) ... ok
+test_find_nearest_cluster_key (test_ocr_engine.OCRTableReconstructionTests.test_find_nearest_cluster_key) ... ok
+test_reconstruct_table_from_words (test_ocr_engine.OCRTableReconstructionTests.test_reconstruct_table_from_words) ... ok
+test_bidi (test_ocr_layout.LayoutTests.test_bidi) ... ok
+test_duplicate_trail_conflicts_and_incomplete_scope (test_ocr_layout.LayoutTests.test_duplicate_trail_conflicts_and_incomplete_scope) ... ok
+test_fuzzy_and_tied (test_ocr_layout.LayoutTests.test_fuzzy_and_tied) ... ok
+test_partition_mismatch (test_ocr_layout.LayoutTests.test_partition_mismatch) ... ok
+test_rows (test_ocr_layout.LayoutTests.test_rows) ... ok
+test_year_gaps (test_ocr_layout.LayoutTests.test_year_gaps) ... ok
+test_no_native_substitution (test_ocr_pipeline.Pipeline.test_no_native_substitution) ... ok
+test_reject_before_recognition (test_ocr_pipeline.Pipeline.test_reject_before_recognition) ... ok
+test_single_recognition_per_unique_page_and_diagnostics (test_ocr_pipeline.Pipeline.test_single_recognition_per_unique_page_and_diagnostics) ... ok
+test_structured_only (test_ocr_pipeline.Pipeline.test_structured_only) ... ok
+test_years (test_ocr_pipeline.Pipeline.test_years) ... ok
+Ran 334 tests in 8.445s
+OK
+Bandit survey_tools scripts -ll -ii
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 37832
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 34
+		Medium: 0
+		High: 0
+ZIP builds via Python 3.12 and system Python, cmp, unzip -qt; 3.40.6 package hosts
+fad6add393a6a80f336c63fad5e163a15c207bc12c1d005594211260d419257d  dist/survey_tools-1.10.1.zip
+R7.3 registered Processing mixed and cached 3.40.6-Bratislava
+R7.1 registered Processing 3.40.6-Bratislava 8 cases passed
+R7.2 registered Processing 3.40.6-Bratislava hospital vs beds, total and directions passed
+Hospital-D 3.40.6-Bratislava 195 country points, 27 governorates, PDF PNG QML GPKG offline passed
+Hospital-C offline image-only PDF OCR passed
+Hospital-C 3.40.6-Bratislava 8 national CSV, Cairo and Alexandria GPKG/SHP offline passed
+Hospital-A 3.40.6-Bratislava 195 rows, six continents, offline ledger and regional controls passed
+Ran 99 tests in 12.481s
+OK
+exitQgis returned
+3.40.6 clean profile QGIS Desktop via Xvfb, code 0
+1.8.1 project, references and batch resume PASSED
+Reloaded package and removed provider
+Unloaded plugin. PASSED
+Unloaded plugin. PASSED
+3.44.16 registered Processing in isolated image
+R7.3 registered Processing mixed and cached 3.44.16-Solothurn
+R7.1 registered Processing 3.44.16-Solothurn 8 cases passed
+3.40.6 fault injection (truncated profile copy)
+EGY cold 56 14.094
+EGY warm 56 0.857
+TZA cold 34 8.818
+TZA warm 34 1.072
+BDI cold 43 16.126
+BDI warm 43 1.74
+STP cold 8 8.798
+STP warm 8 0.823

@@ -319,6 +319,10 @@ def enhanced_cells(local, check, pages, language, context):
         )
     except SubprocessError as exc:
         raise ValueError(f"Enhanced OCR tool failed: {exc}") from exc
+    yield from candidate_cells(candidates, check)
+
+
+def candidate_cells(candidates, check):
     if not candidates:
         raise ValueError(
             "Enhanced OCR found no hospital candidates. Check pages, language and numeric field."
@@ -370,6 +374,8 @@ def extract_file(
     width=None,
     check=lambda: None,
     model=None,
+    cache_dir=None,
+    diagnostic=None,
 ):
 
     if (
@@ -377,7 +383,7 @@ def extract_file(
         or iso3 not in NAMES
         or not source.strip()
         or calendar not in {"gregorian", "buddhist", "hijri", "solar_hijri"}
-        or ocr not in {"auto", "always", "never", "enhanced"}
+        or ocr not in {"auto", "always", "never", "enhanced", "smart", "cached"}
     ):
         raise ValueError("Invalid evidence settings")
     if (column is None) != (width is None):
@@ -407,7 +413,7 @@ def extract_file(
                     raise ValueError("Invalid PDF signature")
         if fmt != "pdf":
             stream = table_cells(local, fmt, check, model)
-        elif ocr == "enhanced":
+        elif ocr in ("enhanced", "smart", "cached"):
             # The recognizer owns page iteration. Never reopen a native text stream.
             supplied = reference_year(year)
             if (
@@ -416,7 +422,16 @@ def extract_file(
                 and not period(supplied, calendar)
             ):
                 raise ValueError("Invalid reference year for calendar")
-            stream = enhanced_cells(
+            handler = enhanced_cells
+            if ocr != "enhanced":
+                from functools import partial
+
+                from .ocr_automation import automated
+
+                handler = partial(
+                    automated, mode=ocr, cache_dir=cache_dir, diagnostic=diagnostic
+                )
+            stream = handler(
                 local,
                 check,
                 pages,
