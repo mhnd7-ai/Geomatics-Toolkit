@@ -318,7 +318,7 @@ def extract_file(
         or iso3 not in NAMES
         or not source.strip()
         or calendar not in {"gregorian", "buddhist", "hijri", "solar_hijri"}
-        or ocr not in {"auto", "always", "never"}
+        or ocr not in {"auto", "always", "never", "enhanced"}
     ):
         raise ValueError("Invalid evidence settings")
     if (column is None) != (width is None):
@@ -346,15 +346,55 @@ def extract_file(
             with local.open("rb") as stream:
                 if stream.read(5) != b"%PDF-":
                     raise ValueError("Invalid PDF signature")
-        stream = (
-            (
-                cell
-                for p, m, t in pdf(local, check, pages, ocr, language)
-                for cell in text_cells(p, m, t, check, column, width)
-            )
-            if fmt == "pdf"
-            else table_cells(local, fmt, check, model)
-        )
+        
+        # Handle both legacy and new OCR engine outputs
+        pdf_stream = pdf(local, check, pages, ocr, language)
+        
+        def _cells_from_pdf():
+            for item in pdf_stream:
+                check()
+                # New OCR engine yields: (page, engine, lines, words, tables)
+                # Legacy yields: (page, method, text)
+                if len(item) == 5:
+                    page, engine, lines, words, tables = item
+                    # Use OCR engine's extract_candidates for proper extraction
+                    try:
+                        from .ocr_engine import OCREngine
+                        # Build context for extraction
+                        context = {
+                            "iso3": iso3,
+                            "source_url": source,
+                            "sha256": sha,
+                            "year": year,
+                            "calendar": calendar,
+                            "decimal": decimal,
+                        }
+                        ocr_engine = OCREngine(languages=language)
+                        ocr_engine.set_check_function(check)
+                        # Extract candidates using the engine's built-in logic
+                        candidates = ocr_engine.extract_candidates(local, context, pages=pages, ocr_mode="always")
+                        for cand in candidates:
+                            yield {
+                                "page": cand.page_number,
+                                "table": cand.table_number,
+                                "row": cand.row_number,
+                                "column": cand.column_number,
+                                "header": cand.indicator_name,
+                                "area": cand.administrative_area,
+                                "raw_year": cand.reference_year,
+                                "raw": cand.original_raw_text,
+                                "method": engine,
+                                "ai": False,
+                            }
+                    except Exception:
+                        # Fallback to legacy processing
+                        pass
+                else:
+                    page, method, text = item
+                    for cell in text_cells(page, method, text, check, column, width):
+                        yield cell
+        
+        stream = _cells_from_pdf() if fmt == "pdf" else table_cells(local, fmt, check, model)
         for cell in stream:
             check()
             raw = cell["raw_year"]

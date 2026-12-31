@@ -25,8 +25,18 @@ try:
     import numpy as np
     from PIL import Image, ImageEnhance, ImageFilter, ImageOps
     CV2_AVAILABLE = True
+    NUMPY_AVAILABLE = True
 except ImportError:
     CV2_AVAILABLE = False
+    NUMPY_AVAILABLE = False
+    # Create dummy modules for type annotations
+    import sys
+    class _DummyCV2:
+        pass
+    class _DummyNP:
+        pass
+    sys.modules.setdefault('cv2', _DummyCV2())
+    sys.modules.setdefault('numpy', _DummyNP())
 
 try:
     import pytesseract
@@ -575,8 +585,15 @@ def preprocess_image(
             return Path(tmp.name)
 
 
-def basic_preprocess(img: np.ndarray) -> np.ndarray:
+def _check_cv2() -> None:
+    """Raise error if OpenCV is not available."""
+    if not CV2_AVAILABLE:
+        raise RuntimeError("OpenCV (cv2) is required for image preprocessing but not installed")
+
+
+def basic_preprocess(img: "np.ndarray") -> "np.ndarray":
     """Basic preprocessing: denoise + threshold."""
+    _check_cv2()
     # Denoise
     denoised = cv2.fastNlMeansDenoising(img, h=10)
     # Adaptive threshold
@@ -586,8 +603,9 @@ def basic_preprocess(img: np.ndarray) -> np.ndarray:
     return binary
 
 
-def enhanced_preprocess(img: np.ndarray) -> np.ndarray:
+def enhanced_preprocess(img: "np.ndarray") -> "np.ndarray":
     """Enhanced preprocessing: CLAHE + denoise + adaptive threshold + morphological."""
+    _check_cv2()
     # CLAHE for contrast enhancement
     clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
     enhanced = clahe.apply(img)
@@ -607,8 +625,9 @@ def enhanced_preprocess(img: np.ndarray) -> np.ndarray:
     return cleaned
 
 
-def arabic_optimized_preprocess(img: np.ndarray) -> np.ndarray:
+def arabic_optimized_preprocess(img: "np.ndarray") -> "np.ndarray":
     """Preprocessing optimized for Arabic text."""
+    _check_cv2()
     # CLAHE with larger tiles for Arabic
     clahe = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(16, 16))
     enhanced = clahe.apply(img)
@@ -632,8 +651,9 @@ def arabic_optimized_preprocess(img: np.ndarray) -> np.ndarray:
     return cleaned
 
 
-def table_optimized_preprocess(img: np.ndarray) -> np.ndarray:
+def table_optimized_preprocess(img: "np.ndarray") -> "np.ndarray":
     """Preprocessing optimized for table structure detection."""
+    _check_cv2()
     # CLAHE
     clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
     enhanced = clahe.apply(img)
@@ -666,8 +686,9 @@ def table_optimized_preprocess(img: np.ndarray) -> np.ndarray:
     return result
 
 
-def low_quality_preprocess(img: np.ndarray) -> np.ndarray:
+def low_quality_preprocess(img: "np.ndarray") -> "np.ndarray":
     """Aggressive preprocessing for low quality images."""
+    _check_cv2()
     # Upscale 2x
     h, w = img.shape
     upscaled = cv2.resize(img, (w * 2, h * 2), interpolation=cv2.INTER_CUBIC)
@@ -692,11 +713,9 @@ def low_quality_preprocess(img: np.ndarray) -> np.ndarray:
     return cleaned
 
 
-def deskew_image(img: np.ndarray) -> Tuple[np.ndarray, float]:
+def deskew_image(img: "np.ndarray") -> Tuple["np.ndarray", float]:
     """Detect and correct skew angle."""
-    if not CV2_AVAILABLE:
-        return img, 0.0
-
+    _check_cv2()
     # Use minAreaRect on text contours
     _, binary = cv2.threshold(img, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
     coords = np.column_stack(np.where(binary > 0))
@@ -722,11 +741,9 @@ def deskew_image(img: np.ndarray) -> Tuple[np.ndarray, float]:
     return rotated, angle
 
 
-def detect_orientation(img: np.ndarray) -> int:
+def detect_orientation(img: "np.ndarray") -> int:
     """Detect page orientation (0, 90, 180, 270 degrees)."""
-    if not CV2_AVAILABLE:
-        return 0
-
+    _check_cv2()
     # Use Tesseract's OSD (Orientation and Script Detection) if available
     # For now, use a simple heuristic based on text line angles
     _, binary = cv2.threshold(img, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
@@ -1318,7 +1335,7 @@ def is_header_text(text: str) -> bool:
         'hospital', 'bed', 'icu', 'governorate', 'region', 'province', 'district',
         'المحافظات', 'المستشفيات', 'أسرة', 'العناية', 'الحضانات', 'التنفس', 'الغسيل', 'الكلى',
         'number', 'count', 'total', 'الإجمالي', 'القطاع', 'government', 'private',
-        'الحكومى', 'الخاص', 'year', 'السنة', 'العام'
+        'الحكومى', 'الحكومي', 'الخاص', 'year', 'السنة', 'العام'
     ]
     text_lower = text.lower()
     return any(kw in text_lower for kw in header_keywords)
@@ -1342,8 +1359,8 @@ def detect_data_row_pattern(row_words: List[OCRWord]) -> bool:
     numeric_count = sum(1 for t in texts if parse_numeric_value(t) is not None)
     name_count = sum(1 for t in texts if parse_numeric_value(t) is None and not is_header_text(t))
     
-    # Data row: at least 2 names and 3 numeric columns
-    return name_count >= 2 and numeric_count >= 3
+    # Data row: at least 1 name and 2 numeric columns (hospital tables typically have 1 name + multiple numeric cols)
+    return name_count >= 1 and numeric_count >= 2
 
 
 def cluster_positions(positions: List[int], tolerance: int = 10) -> Dict[int, List]:
@@ -1405,6 +1422,9 @@ def parse_numeric_value(text: str, decimal_sep: str = ".") -> Optional[Union[int
     # Remove thousands separators
     thousands_sep = "," if decimal_sep == "." else "."
     text = text.replace(thousands_sep, "").replace(" ", "").replace("٬", "").replace("_", "")
+
+    # Handle decimal separator - Arabic decimal separator (٫) should become "."
+    text = text.replace("٫", ".")
 
     # Handle decimal separator
     if decimal_sep == ",":

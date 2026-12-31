@@ -134,6 +134,20 @@ def pdf(path, check, pages, ocr, language):
         raise ValueError("Select up to 500 valid PDF pages")
     if not re.fullmatch("[a-zA-Z_]+(?:[+][a-zA-Z_]+)*", language):
         raise ValueError("Invalid OCR languages")
+
+    # Try to use new OCR engine for "enhanced" mode
+    if ocr == "enhanced":
+        try:
+            from .ocr_engine import OCREngine, PreprocessingStrategy
+            engine = OCREngine(languages=language)
+            engine.set_check_function(check)
+            for result in engine.process_pdf(path, pages=numbers, ocr_mode="always"):
+                check()
+                yield result.page, result.engine, result.lines, result.words, result.tables
+        except (ImportError, RuntimeError) as e:
+            # Fall back to legacy OCR
+            pass
+
     with TemporaryDirectory() as tmp:
         prefix = Path(tmp) / "page"
         for n in numbers:
