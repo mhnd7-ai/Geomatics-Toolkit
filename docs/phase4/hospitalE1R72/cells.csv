@@ -1,0 +1,913 @@
+iso,mode,result,page,row,column,method,area,header,year,value,validation
+EGY,native,TP,30,17,7,pdf-text,Total,مستشفيات government,2024,677,{}
+EGY,native,TP,30,19,7,pdf-text,Cairo,مستشفيات government,2024,105,{}
+EGY,native,TP,30,21,7,pdf-text,Alexandria,مستشفيات government,2024,37,{}
+EGY,native,TP,30,23,5,pdf-text,Port Said                            -,مستشفيات government,2024,6,{}
+EGY,native,TP,30,25,5,pdf-text,Suez,مستشفيات government,2024,9,{}
+EGY,native,TP,30,27,6,pdf-text,Ismailia,مستشفيات government,2024,14,{}
+EGY,native,TP,30,29,7,pdf-text,Damietta,مستشفيات government,2024,23,{}
+EGY,native,TP,30,31,7,pdf-text,Dakahlia,مستشفيات government,2024,45,{}
+EGY,native,TP,30,33,7,pdf-text,Alsharqia,مستشفيات government,2024,40,{}
+EGY,native,TP,30,35,7,pdf-text,Kaliobeya,مستشفيات government,2024,29,{}
+EGY,native,TP,30,37,7,pdf-text,Kafr El Sheikh,مستشفيات government,2024,30,{}
+EGY,native,TP,30,39,7,pdf-text,Algharbia,مستشفيات government,2024,37,{}
+EGY,native,TP,30,41,7,pdf-text,Monoufia,مستشفيات government,2024,32,{}
+EGY,native,TP,30,43,7,pdf-text,Albuhayra,مستشفيات government,2024,30,{}
+EGY,native,TP,30,45,7,pdf-text,Giza,مستشفيات government,2024,38,{}
+EGY,native,TP,30,47,7,pdf-text,Bani Sweif,مستشفيات government,2024,13,{}
+EGY,native,TP,30,49,7,pdf-text,Fayoum,مستشفيات government,2024,13,{}
+EGY,native,TP,30,51,7,pdf-text,Menia,مستشفيات government,2024,40,{}
+EGY,native,TP,30,53,7,pdf-text,Asyut,مستشفيات government,2024,34,{}
+EGY,native,TP,30,55,7,pdf-text,Sohag,مستشفيات government,2024,28,{}
+EGY,native,TP,30,57,7,pdf-text,Qena,مستشفيات government,2024,19,{}
+EGY,native,TP,30,59,7,pdf-text,Aswan,مستشفيات government,2024,13,{}
+EGY,native,TP,30,61,7,pdf-text,Red Sea,مستشفيات government,2024,8,{}
+EGY,native,TP,30,63,7,pdf-text,Elwady El Geded,مستشفيات government,2024,7,{}
+EGY,native,TP,30,65,7,pdf-text,Matrouh,مستشفيات government,2024,15,{}
+EGY,native,TP,30,67,6,pdf-text,North Sinai,مستشفيات government,2024,5,{}
+EGY,native,TP,30,69,7,pdf-text,South of Sinaa,مستشفيات government,2024,5,{}
+EGY,native,TP,30,71,6,pdf-text,Luxour,مستشفيات government,2024,2,{}
+EGY,native,TP,96,10,6,pdf-text,Total,Number of Hospitals private,2024,1153,{}
+EGY,native,TP,96,11,6,pdf-text,Cairo,Number of Hospitals private,2024,266,{}
+EGY,native,TP,96,13,6,pdf-text,Alexandria,Number of Hospitals private,2024,100,{}
+EGY,native,TP,96,15,6,pdf-text,Port Said,Number of Hospitals private,2024,13,{}
+EGY,native,TP,96,17,6,pdf-text,Suez,Number of Hospitals private,2024,12,{}
+EGY,native,TP,96,18,6,pdf-text,Damietta,Number of Hospitals private,2024,11,{}
+EGY,native,TP,96,20,6,pdf-text,Dakahlia,Number of Hospitals private,2024,143,{}
+EGY,native,TP,96,22,6,pdf-text,Sharkia,Number of Hospitals private,2024,43,{}
+EGY,native,TP,96,24,6,pdf-text,Kalyoubia,Number of Hospitals private,2024,43,{}
+EGY,native,TP,96,25,6,pdf-text,Kafr El Sheikh,Number of Hospitals private,2024,24,{}
+EGY,native,TP,96,27,6,pdf-text,Gharbia,Number of Hospitals private,2024,75,{}
+EGY,native,TP,96,29,6,pdf-text,Menoufia,Number of Hospitals private,2024,47,{}
+EGY,native,TP,96,31,6,pdf-text,Behera,Number of Hospitals private,2024,43,{}
+EGY,native,TP,96,32,6,pdf-text,Ismailia,Number of Hospitals private,2024,33,{}
+EGY,native,TP,96,34,6,pdf-text,Giza,Number of Hospitals private,2024,128,{}
+EGY,native,TP,96,36,6,pdf-text,Beni Suef,Number of Hospitals private,2024,14,{}
+EGY,native,TP,96,38,6,pdf-text,Fayoum,Number of Hospitals private,2024,11,{}
+EGY,native,TP,96,39,6,pdf-text,Menia,Number of Hospitals private,2024,14,{}
+EGY,native,TP,96,41,6,pdf-text,Assuit,Number of Hospitals private,2024,41,{}
+EGY,native,TP,96,43,6,pdf-text,Sohag,Number of Hospitals private,2024,27,{}
+EGY,native,TP,96,45,6,pdf-text,Qena,Number of Hospitals private,2024,10,{}
+EGY,native,TP,96,46,6,pdf-text,Aswan,Number of Hospitals private,2024,12,{}
+EGY,native,TP,97,10,6,pdf-text,Luxur,Number of Hospitals private,2024,5,{}
+EGY,native,TP,97,12,6,pdf-text,Red Sea,Number of Hospitals private,2024,15,{}
+EGY,native,TP,97,14,6,pdf-text,El Wadi El Gidid,Number of Hospitals private,2024,8,{}
+EGY,native,TP,97,16,6,pdf-text,Matrouh,Number of Hospitals private,2024,4,{}
+EGY,native,TP,97,17,6,pdf-text,North Sinai,Number of Hospitals private,2024,8,{}
+EGY,native,TP,97,19,5,pdf-text,South Sinai,Number of Hospitals private,2024,3,{}
+TZA,native,TP,29,5,5,pdf-text,Tanzania,Hospital unspecified,,676,{}
+TZA,native,TP,29,7,5,pdf-text,Tanzania Mainland,Hospital unspecified,,662,{}
+TZA,native,TP,29,8,5,pdf-text,Dodoma,Hospital unspecified,,26,{}
+TZA,native,TP,29,9,5,pdf-text,Arusha,Hospital unspecified,,43,{}
+TZA,native,TP,29,10,5,pdf-text,Kilimanjaro,Hospital unspecified,,33,{}
+TZA,native,TP,29,11,5,pdf-text,Tanga,Hospital unspecified,,22,{}
+TZA,native,TP,29,12,5,pdf-text,Morogoro,Hospital unspecified,,44,{}
+TZA,native,TP,29,13,5,pdf-text,Pwani,Hospital unspecified,,22,{}
+TZA,native,TP,29,14,5,pdf-text,Dar es Salaam,Hospital unspecified,,76,{}
+TZA,native,TP,29,15,5,pdf-text,Lindi,Hospital unspecified,,16,{}
+TZA,native,TP,29,16,5,pdf-text,Mtwara,Hospital unspecified,,17,{}
+TZA,native,TP,29,17,5,pdf-text,Ruvuma,Hospital unspecified,,25,{}
+TZA,native,TP,29,18,5,pdf-text,Iringa,Hospital unspecified,,19,{}
+TZA,native,TP,29,19,5,pdf-text,Mbeya,Hospital unspecified,,34,{}
+TZA,native,TP,29,20,5,pdf-text,Singida,Hospital unspecified,,23,{}
+TZA,native,TP,29,21,5,pdf-text,Tabora,Hospital unspecified,,24,{}
+TZA,native,TP,29,22,5,pdf-text,Rukwa,Hospital unspecified,,11,{}
+TZA,native,TP,29,23,5,pdf-text,Kigoma,Hospital unspecified,,20,{}
+TZA,native,TP,29,24,5,pdf-text,Shinyanga,Hospital unspecified,,15,{}
+TZA,native,TP,29,25,5,pdf-text,Kagera,Hospital unspecified,,21,{}
+TZA,native,TP,29,26,5,pdf-text,Mwanza,Hospital unspecified,,41,{}
+TZA,native,TP,29,27,5,pdf-text,Mara,Hospital unspecified,,33,{}
+TZA,native,TP,29,28,5,pdf-text,Manyara,Hospital unspecified,,16,{}
+TZA,native,TP,29,29,5,pdf-text,Njombe,Hospital unspecified,,22,{}
+TZA,native,TP,29,30,5,pdf-text,Katavi,Hospital unspecified,,9,{}
+TZA,native,TP,29,31,5,pdf-text,Simiyu,Hospital unspecified,,18,{}
+TZA,native,TP,29,32,5,pdf-text,Geita,Hospital unspecified,,20,{}
+TZA,native,TP,29,33,5,pdf-text,Songwe,Hospital unspecified,,12,{}
+TZA,native,TP,29,35,5,pdf-text,Tanzania Zanzibar,Hospital unspecified,,14,{}
+TZA,native,TP,29,36,5,pdf-text,Kaskazini Unguja,Hospital unspecified,,1,{}
+TZA,native,TP,29,37,5,pdf-text,Kusini Unguja,Hospital unspecified,,1,{}
+TZA,native,TP,29,38,5,pdf-text,Mjini Magharibi,Hospital unspecified,,7,{}
+TZA,native,TP,29,39,5,pdf-text,Kaskazini Pemba,Hospital unspecified,,2,{}
+TZA,native,TP,29,40,5,pdf-text,Kusini Pemba,Hospital unspecified,,3,{}
+BDI,native,TP,127,61,2,pdf-text,,Nombre total d'hôpitaux (National),2013,69,{}
+BDI,native,TP,127,61,3,pdf-text,,Nombre total d'hôpitaux (National),2014,73,{}
+BDI,native,TP,127,61,4,pdf-text,,Nombre total d'hôpitaux (National),2015,73,{}
+BDI,native,TP,127,61,5,pdf-text,,Nombre total d'hôpitaux (National),2016,90,{}
+BDI,native,TP,127,61,6,pdf-text,,Nombre total d'hôpitaux (National),2017,93,{}
+BDI,native,TP,127,61,7,pdf-text,,Nombre total d'hôpitaux (National),2018,109,{}
+BDI,native,TP,127,61,8,pdf-text,,Nombre total d'hôpitaux (National),2019,140,{}
+BDI,native,TP,127,61,9,pdf-text,,Nombre total d'hôpitaux (National),2020,149,{}
+BDI,native,TP,127,61,10,pdf-text,,Nombre total d'hôpitaux (National),2021,176,{}
+BDI,native,TP,127,61,11,pdf-text,,Nombre total d'hôpitaux (National),2022,246,{}
+BDI,native,TP,127,61,12,pdf-text,,Nombre total d'hôpitaux (National),2023,278,{}
+BDI,native,unlabelled sector,127,62,2,pdf-text,,dont : Hôpitaux publics,2013,44,{}
+BDI,native,unlabelled sector,127,62,3,pdf-text,,dont : Hôpitaux publics,2014,44,{}
+BDI,native,unlabelled sector,127,62,4,pdf-text,,dont : Hôpitaux publics,2015,45,{}
+BDI,native,unlabelled sector,127,62,5,pdf-text,,dont : Hôpitaux publics,2016,44,{}
+BDI,native,unlabelled sector,127,62,6,pdf-text,,dont : Hôpitaux publics,2017,44,{}
+BDI,native,unlabelled sector,127,62,7,pdf-text,,dont : Hôpitaux publics,2018,51,{}
+BDI,native,unlabelled sector,127,62,8,pdf-text,,dont : Hôpitaux publics,2019,57,{}
+BDI,native,unlabelled sector,127,62,9,pdf-text,,dont : Hôpitaux publics,2020,57,{}
+BDI,native,unlabelled sector,127,62,10,pdf-text,,dont : Hôpitaux publics,2021,57,{}
+BDI,native,unlabelled sector,127,62,11,pdf-text,,dont : Hôpitaux publics,2022,99,{}
+BDI,native,unlabelled sector,127,62,12,pdf-text,,dont : Hôpitaux publics,2023,113,{}
+BDI,native,unlabelled sector,127,63,2,pdf-text,,Hôpitaux privés,2013,25,{}
+BDI,native,unlabelled sector,127,63,3,pdf-text,,Hôpitaux privés,2014,20,{}
+BDI,native,unlabelled sector,127,63,4,pdf-text,,Hôpitaux privés,2015,18,{}
+BDI,native,unlabelled sector,127,63,5,pdf-text,,Hôpitaux privés,2016,31,{}
+BDI,native,unlabelled sector,127,63,6,pdf-text,,Hôpitaux privés,2017,31,{}
+BDI,native,unlabelled sector,127,63,7,pdf-text,,Hôpitaux privés,2018,42,{}
+BDI,native,unlabelled sector,127,63,8,pdf-text,,Hôpitaux privés,2019,58,{}
+BDI,native,unlabelled sector,127,63,9,pdf-text,,Hôpitaux privés,2020,69,{}
+BDI,native,unlabelled sector,127,63,10,pdf-text,,Hôpitaux privés,2021,92,{}
+BDI,native,unlabelled sector,127,63,11,pdf-text,,Hôpitaux privés,2022,113,{}
+BDI,native,unlabelled sector,127,63,12,pdf-text,,Hôpitaux privés,2023,127,{}
+STP,native,TP,38,40,2,pdf-text,,Hospitais,2015,2,{}
+STP,native,TP,38,40,3,pdf-text,,Hospitais,2016,2,{}
+STP,native,TP,38,40,4,pdf-text,,Hospitais,2017,2,{}
+STP,native,TP,38,40,5,pdf-text,,Hospitais,2018,2,{}
+STP,native,TP,38,40,6,pdf-text,,Hospitais,2019,2,{}
+STP,native,TP,38,40,7,pdf-text,,Hospitais,2020,2,{}
+STP,native,TP,38,40,8,pdf-text,,Hospitais,2021,2,{}
+STP,native,TP,38,40,9,pdf-text,,Hospitais,2022,2,{}
+EGY,4,TP,96,10,6,ocr-4,Total,Number of Hospitals private,,1153,{}
+EGY,4,TP,96,11,6,ocr-4,Cairo,Number of Hospitals private,,266,{}
+EGY,4,TP,96,12,6,ocr-4,Alexandria,Number of Hospitals private,,100,{}
+EGY,4,TP,96,13,6,ocr-4,Port Said,Number of Hospitals private,,13,{}
+EGY,4,TP,96,14,6,ocr-4,Suez,Number of Hospitals private,,12,{}
+EGY,4,TP,96,15,6,ocr-4,Damietta,Number of Hospitals private,,11,{}
+EGY,4,TP,96,16,6,ocr-4,Dakahlia,Number of Hospitals private,,143,{}
+EGY,4,TP,96,17,6,ocr-4,Sharkia,Number of Hospitals private,,43,{}
+EGY,4,TP,96,18,6,ocr-4,Kalyoubia,Number of Hospitals private,,43,{}
+EGY,4,TP,96,19,6,ocr-4,Kafr El Sheikh,Number of Hospitals private,,24,{}
+EGY,4,TP,96,20,6,ocr-4,Gharbia,Number of Hospitals private,,75,{}
+EGY,4,TP,96,21,6,ocr-4,Menoufia,Number of Hospitals private,,47,{}
+EGY,4,TP,96,22,6,ocr-4,Behera,Number of Hospitals private,,43,{}
+EGY,4,TP,96,23,6,ocr-4,Ismailia,Number of Hospitals private,,33,{}
+EGY,4,TP,96,24,6,ocr-4,Giza,Number of Hospitals private,,128,{}
+EGY,4,TP,96,25,6,ocr-4,Beni Suef,Number of Hospitals private,,14,{}
+EGY,4,TP,96,26,6,ocr-4,Fayoum,Number of Hospitals private,,11,{}
+EGY,4,TP,96,27,6,ocr-4,Menia,Number of Hospitals private,,14,{}
+EGY,4,TP,96,28,6,ocr-4,Assuit,Number of Hospitals private,,41,{}
+EGY,4,TP,96,29,6,ocr-4,Sohag,Number of Hospitals private,,27,{}
+EGY,4,TP,96,30,6,ocr-4,Qena,Number of Hospitals private,,10,{}
+EGY,4,TP,96,32,6,ocr-4,Aswan,Number of Hospitals private,,12,{}
+EGY,4,FN,,,,,alexandria,government,,37,
+EGY,4,FN,,,,,aswan,government,,13,
+EGY,4,FN,,,,,asyut,government,,34,
+EGY,4,FN,,,,,behera,government,,30,
+EGY,4,FN,,,,,benisuef,government,,13,
+EGY,4,FN,,,,,cairo,government,,105,
+EGY,4,FN,,,,,dakahlia,government,,45,
+EGY,4,FN,,,,,damietta,government,,23,
+EGY,4,FN,,,,,elwadielgidid,government,,7,
+EGY,4,FN,,,,,elwadielgidid,private,,8,
+EGY,4,FN,,,,,fayoum,government,,13,
+EGY,4,FN,,,,,gharbia,government,,37,
+EGY,4,FN,,,,,giza,government,,38,
+EGY,4,FN,,,,,ismailia,government,,14,
+EGY,4,FN,,,,,kafrelsheikh,government,,30,
+EGY,4,FN,,,,,kalyoubia,government,,29,
+EGY,4,FN,,,,,luxor,government,,2,
+EGY,4,FN,,,,,luxor,private,,5,
+EGY,4,FN,,,,,matrouh,government,,15,
+EGY,4,FN,,,,,matrouh,private,,4,
+EGY,4,FN,,,,,menia,government,,40,
+EGY,4,FN,,,,,menoufia,government,,32,
+EGY,4,FN,,,,,northsinai,government,,5,
+EGY,4,FN,,,,,northsinai,private,,8,
+EGY,4,FN,,,,,portsaid,government,,6,
+EGY,4,FN,,,,,qena,government,,19,
+EGY,4,FN,,,,,redsea,government,,8,
+EGY,4,FN,,,,,redsea,private,,15,
+EGY,4,FN,,,,,sharkia,government,,40,
+EGY,4,FN,,,,,sohag,government,,28,
+EGY,4,FN,,,,,southsinai,government,,5,
+EGY,4,FN,,,,,southsinai,private,,3,
+EGY,4,FN,,,,,suez,government,,9,
+EGY,4,FN,,,,,total,government,,677,
+TZA,4,FN,,,,,dodoma,all,,26,
+TZA,4,FN,,,,,arusha,all,,43,
+TZA,4,FN,,,,,kilimanjaro,all,,33,
+TZA,4,FN,,,,,tanga,all,,22,
+TZA,4,FN,,,,,morogoro,all,,44,
+TZA,4,FN,,,,,pwani,all,,22,
+TZA,4,FN,,,,,daressalaam,all,,76,
+TZA,4,FN,,,,,lindi,all,,16,
+TZA,4,FN,,,,,mtwara,all,,17,
+TZA,4,FN,,,,,ruvuma,all,,25,
+TZA,4,FN,,,,,iringa,all,,19,
+TZA,4,FN,,,,,mbeya,all,,34,
+TZA,4,FN,,,,,singida,all,,23,
+TZA,4,FN,,,,,tabora,all,,24,
+TZA,4,FN,,,,,rukwa,all,,11,
+TZA,4,FN,,,,,kigoma,all,,20,
+TZA,4,FN,,,,,shinyanga,all,,15,
+TZA,4,FN,,,,,kagera,all,,21,
+TZA,4,FN,,,,,mwanza,all,,41,
+TZA,4,FN,,,,,mara,all,,33,
+TZA,4,FN,,,,,manyara,all,,16,
+TZA,4,FN,,,,,njombe,all,,22,
+TZA,4,FN,,,,,katavi,all,,9,
+TZA,4,FN,,,,,simiyu,all,,18,
+TZA,4,FN,,,,,geita,all,,20,
+TZA,4,FN,,,,,songwe,all,,12,
+TZA,4,FN,,,,,kaskaziniunguja,all,,1,
+TZA,4,FN,,,,,kusiniunguja,all,,1,
+TZA,4,FN,,,,,mjinimagharibi,all,,7,
+TZA,4,FN,,,,,kaskazinipemba,all,,2,
+TZA,4,FN,,,,,kusinipemba,all,,3,
+TZA,4,FN,,,,,tanzania,all,,676,
+TZA,4,FN,,,,,tanzaniamainland,all,,662,
+TZA,4,FN,,,,,tanzaniazanzibar,all,,14,
+BDI,4,TP,127,58,2,ocr-4,,Nombre total d'hôpitaux (National),2013,69,{}
+BDI,4,TP,127,58,3,ocr-4,,Nombre total d'hôpitaux (National),2014,73,{}
+BDI,4,TP,127,58,4,ocr-4,,Nombre total d'hôpitaux (National),2015,73,{}
+BDI,4,TP,127,58,5,ocr-4,,Nombre total d'hôpitaux (National),2016,90,{}
+BDI,4,TP,127,58,6,ocr-4,,Nombre total d'hôpitaux (National),2017,93,{}
+BDI,4,TP,127,58,7,ocr-4,,Nombre total d'hôpitaux (National),2018,109,{}
+BDI,4,TP,127,58,8,ocr-4,,Nombre total d'hôpitaux (National),2019,140,{}
+BDI,4,TP,127,58,9,ocr-4,,Nombre total d'hôpitaux (National),2020,149,{}
+BDI,4,TP,127,58,10,ocr-4,,Nombre total d'hôpitaux (National),2021,176,{}
+BDI,4,TP,127,58,11,ocr-4,,Nombre total d'hôpitaux (National),2022,246,{}
+BDI,4,TP,127,58,12,ocr-4,,Nombre total d'hôpitaux (National),2023,278,{}
+STP,4,TP,38,35,2,ocr-4,,Hospitais,2015,2,{}
+STP,4,TP,38,35,3,ocr-4,,Hospitais,2016,2,{}
+STP,4,TP,38,35,4,ocr-4,,Hospitais,2017,2,{}
+STP,4,TP,38,35,5,ocr-4,,Hospitais,2018,2,{}
+STP,4,TP,38,35,6,ocr-4,,Hospitais,2019,2,{}
+STP,4,TP,38,35,7,ocr-4,,Hospitais,2020,2,{}
+STP,4,TP,38,35,8,ocr-4,,Hospitais,2021,2,{}
+STP,4,TP,38,35,9,ocr-4,,Hospitais,2022,2,{}
+EGY,6,TP,96,6,6,ocr-6,Cairo,Number of Hospitals private,,266,{}
+EGY,6,TP,96,7,6,ocr-6,Alexandria,Number of Hospitals private,,100,{}
+EGY,6,TP,96,8,6,ocr-6,Port Said,Number of Hospitals private,,13,{}
+EGY,6,TP,96,9,6,ocr-6,Suez,Number of Hospitals private,,12,{}
+EGY,6,TP,96,10,6,ocr-6,Damietta,Number of Hospitals private,,11,{}
+EGY,6,TP,96,11,6,ocr-6,Dakahlia,Number of Hospitals private,,143,{}
+EGY,6,TP,96,12,6,ocr-6,Sharkia,Number of Hospitals private,,43,{}
+EGY,6,TP,96,13,6,ocr-6,Kalyoubia,Number of Hospitals private,,43,{}
+EGY,6,TP,96,14,6,ocr-6,Kafr El Sheikh,Number of Hospitals private,,24,{}
+EGY,6,TP,96,15,6,ocr-6,Gharbia,Number of Hospitals private,,75,{}
+EGY,6,TP,96,16,6,ocr-6,Menoufia,Number of Hospitals private,,47,{}
+EGY,6,TP,96,17,6,ocr-6,Behera,Number of Hospitals private,,43,{}
+EGY,6,TP,96,18,6,ocr-6,Ismailia,Number of Hospitals private,,33,{}
+EGY,6,TP,96,19,6,ocr-6,Giza,Number of Hospitals private,,128,{}
+EGY,6,TP,96,20,6,ocr-6,Beni Suef,Number of Hospitals private,,14,{}
+EGY,6,TP,96,21,6,ocr-6,Fayoum,Number of Hospitals private,,11,{}
+EGY,6,TP,96,22,6,ocr-6,Menia,Number of Hospitals private,,14,{}
+EGY,6,TP,96,23,6,ocr-6,Assuit,Number of Hospitals private,,41,{}
+EGY,6,TP,96,24,6,ocr-6,Sohag,Number of Hospitals private,,27,{}
+EGY,6,TP,96,25,6,ocr-6,Qena,Number of Hospitals private,,10,{}
+EGY,6,TP,96,26,6,ocr-6,Aswan,Number of Hospitals private,,12,{}
+EGY,6,TP,97,8,6,ocr-6,Luxur,Number of Hospitals private,2024,5,{}
+EGY,6,TP,97,9,6,ocr-6,Red Sea,Number of Hospitals private,2024,15,{}
+EGY,6,TP,97,10,6,ocr-6,El Wadi El Gidid,Number of Hospitals private,2024,8,{}
+EGY,6,TP,97,11,6,ocr-6,Matrouh,Number of Hospitals private,2024,4,{}
+EGY,6,TP,97,12,6,ocr-6,North Sinai,Number of Hospitals private,2024,8,{}
+EGY,6,TP,97,13,5,ocr-6,South Sinai,Number of Hospitals private,2024,3,{}
+EGY,6,FN,,,,,alexandria,government,,37,
+EGY,6,FN,,,,,aswan,government,,13,
+EGY,6,FN,,,,,asyut,government,,34,
+EGY,6,FN,,,,,behera,government,,30,
+EGY,6,FN,,,,,benisuef,government,,13,
+EGY,6,FN,,,,,cairo,government,,105,
+EGY,6,FN,,,,,dakahlia,government,,45,
+EGY,6,FN,,,,,damietta,government,,23,
+EGY,6,FN,,,,,elwadielgidid,government,,7,
+EGY,6,FN,,,,,fayoum,government,,13,
+EGY,6,FN,,,,,gharbia,government,,37,
+EGY,6,FN,,,,,giza,government,,38,
+EGY,6,FN,,,,,ismailia,government,,14,
+EGY,6,FN,,,,,kafrelsheikh,government,,30,
+EGY,6,FN,,,,,kalyoubia,government,,29,
+EGY,6,FN,,,,,luxor,government,,2,
+EGY,6,FN,,,,,matrouh,government,,15,
+EGY,6,FN,,,,,menia,government,,40,
+EGY,6,FN,,,,,menoufia,government,,32,
+EGY,6,FN,,,,,northsinai,government,,5,
+EGY,6,FN,,,,,portsaid,government,,6,
+EGY,6,FN,,,,,qena,government,,19,
+EGY,6,FN,,,,,redsea,government,,8,
+EGY,6,FN,,,,,sharkia,government,,40,
+EGY,6,FN,,,,,sohag,government,,28,
+EGY,6,FN,,,,,southsinai,government,,5,
+EGY,6,FN,,,,,suez,government,,9,
+EGY,6,FN,,,,,total,government,,677,
+EGY,6,FN,,,,,total,private,,1153,
+TZA,6,FN,,,,,dodoma,all,,26,
+TZA,6,FN,,,,,arusha,all,,43,
+TZA,6,FN,,,,,kilimanjaro,all,,33,
+TZA,6,FN,,,,,tanga,all,,22,
+TZA,6,FN,,,,,morogoro,all,,44,
+TZA,6,FN,,,,,pwani,all,,22,
+TZA,6,FN,,,,,daressalaam,all,,76,
+TZA,6,FN,,,,,lindi,all,,16,
+TZA,6,FN,,,,,mtwara,all,,17,
+TZA,6,FN,,,,,ruvuma,all,,25,
+TZA,6,FN,,,,,iringa,all,,19,
+TZA,6,FN,,,,,mbeya,all,,34,
+TZA,6,FN,,,,,singida,all,,23,
+TZA,6,FN,,,,,tabora,all,,24,
+TZA,6,FN,,,,,rukwa,all,,11,
+TZA,6,FN,,,,,kigoma,all,,20,
+TZA,6,FN,,,,,shinyanga,all,,15,
+TZA,6,FN,,,,,kagera,all,,21,
+TZA,6,FN,,,,,mwanza,all,,41,
+TZA,6,FN,,,,,mara,all,,33,
+TZA,6,FN,,,,,manyara,all,,16,
+TZA,6,FN,,,,,njombe,all,,22,
+TZA,6,FN,,,,,katavi,all,,9,
+TZA,6,FN,,,,,simiyu,all,,18,
+TZA,6,FN,,,,,geita,all,,20,
+TZA,6,FN,,,,,songwe,all,,12,
+TZA,6,FN,,,,,kaskaziniunguja,all,,1,
+TZA,6,FN,,,,,kusiniunguja,all,,1,
+TZA,6,FN,,,,,mjinimagharibi,all,,7,
+TZA,6,FN,,,,,kaskazinipemba,all,,2,
+TZA,6,FN,,,,,kusinipemba,all,,3,
+TZA,6,FN,,,,,tanzania,all,,676,
+TZA,6,FN,,,,,tanzaniamainland,all,,662,
+TZA,6,FN,,,,,tanzaniazanzibar,all,,14,
+BDI,6,TP,127,57,2,ocr-6,,Nombre total d'hôpitaux (National),2013,69,{}
+BDI,6,TP,127,57,3,ocr-6,,Nombre total d'hôpitaux (National),2014,73,{}
+BDI,6,TP,127,57,4,ocr-6,,Nombre total d'hôpitaux (National),2015,73,{}
+BDI,6,TP,127,57,5,ocr-6,,Nombre total d'hôpitaux (National),2016,90,{}
+BDI,6,TP,127,57,6,ocr-6,,Nombre total d'hôpitaux (National),2017,93,{}
+BDI,6,TP,127,57,7,ocr-6,,Nombre total d'hôpitaux (National),2018,109,{}
+BDI,6,TP,127,57,8,ocr-6,,Nombre total d'hôpitaux (National),2019,140,{}
+BDI,6,TP,127,57,9,ocr-6,,Nombre total d'hôpitaux (National),2020,149,{}
+BDI,6,TP,127,57,10,ocr-6,,Nombre total d'hôpitaux (National),2021,176,{}
+BDI,6,TP,127,57,11,ocr-6,,Nombre total d'hôpitaux (National),2022,246,{}
+BDI,6,TP,127,57,12,ocr-6,,Nombre total d'hôpitaux (National),2023,278,{}
+STP,6,FN,,,,,2015,national,,2,
+STP,6,FN,,,,,2016,national,,2,
+STP,6,FN,,,,,2017,national,,2,
+STP,6,FN,,,,,2018,national,,2,
+STP,6,FN,,,,,2019,national,,2,
+STP,6,FN,,,,,2020,national,,2,
+STP,6,FN,,,,,2021,national,,2,
+STP,6,FN,,,,,2022,national,,2,
+EGY,adaptive,TP,97,8,6,ocr-adaptive,Luxur,Number of Hospitals private,2024,5,{}
+EGY,adaptive,TP,97,9,6,ocr-adaptive,Red Sea,Number of Hospitals private,2024,15,{}
+EGY,adaptive,TP,97,10,6,ocr-adaptive,El Wadi El Gidid,Number of Hospitals private,2024,8,{}
+EGY,adaptive,TP,97,11,6,ocr-adaptive,Matrouh,Number of Hospitals private,2024,4,{}
+EGY,adaptive,TP,97,12,6,ocr-adaptive,North Sinai,Number of Hospitals private,2024,8,{}
+EGY,adaptive,TP,97,13,5,ocr-adaptive,South Sinai,Number of Hospitals private,2024,3,{}
+EGY,adaptive,FN,,,,,alexandria,government,,37,
+EGY,adaptive,FN,,,,,alexandria,private,,100,
+EGY,adaptive,FN,,,,,aswan,government,,13,
+EGY,adaptive,FN,,,,,aswan,private,,12,
+EGY,adaptive,FN,,,,,asyut,government,,34,
+EGY,adaptive,FN,,,,,asyut,private,,41,
+EGY,adaptive,FN,,,,,behera,government,,30,
+EGY,adaptive,FN,,,,,behera,private,,43,
+EGY,adaptive,FN,,,,,benisuef,government,,13,
+EGY,adaptive,FN,,,,,benisuef,private,,14,
+EGY,adaptive,FN,,,,,cairo,government,,105,
+EGY,adaptive,FN,,,,,cairo,private,,266,
+EGY,adaptive,FN,,,,,dakahlia,government,,45,
+EGY,adaptive,FN,,,,,dakahlia,private,,143,
+EGY,adaptive,FN,,,,,damietta,government,,23,
+EGY,adaptive,FN,,,,,damietta,private,,11,
+EGY,adaptive,FN,,,,,elwadielgidid,government,,7,
+EGY,adaptive,FN,,,,,fayoum,government,,13,
+EGY,adaptive,FN,,,,,fayoum,private,,11,
+EGY,adaptive,FN,,,,,gharbia,government,,37,
+EGY,adaptive,FN,,,,,gharbia,private,,75,
+EGY,adaptive,FN,,,,,giza,government,,38,
+EGY,adaptive,FN,,,,,giza,private,,128,
+EGY,adaptive,FN,,,,,ismailia,government,,14,
+EGY,adaptive,FN,,,,,ismailia,private,,33,
+EGY,adaptive,FN,,,,,kafrelsheikh,government,,30,
+EGY,adaptive,FN,,,,,kafrelsheikh,private,,24,
+EGY,adaptive,FN,,,,,kalyoubia,government,,29,
+EGY,adaptive,FN,,,,,kalyoubia,private,,43,
+EGY,adaptive,FN,,,,,luxor,government,,2,
+EGY,adaptive,FN,,,,,matrouh,government,,15,
+EGY,adaptive,FN,,,,,menia,government,,40,
+EGY,adaptive,FN,,,,,menia,private,,14,
+EGY,adaptive,FN,,,,,menoufia,government,,32,
+EGY,adaptive,FN,,,,,menoufia,private,,47,
+EGY,adaptive,FN,,,,,northsinai,government,,5,
+EGY,adaptive,FN,,,,,portsaid,government,,6,
+EGY,adaptive,FN,,,,,portsaid,private,,13,
+EGY,adaptive,FN,,,,,qena,government,,19,
+EGY,adaptive,FN,,,,,qena,private,,10,
+EGY,adaptive,FN,,,,,redsea,government,,8,
+EGY,adaptive,FN,,,,,sharkia,government,,40,
+EGY,adaptive,FN,,,,,sharkia,private,,43,
+EGY,adaptive,FN,,,,,sohag,government,,28,
+EGY,adaptive,FN,,,,,sohag,private,,27,
+EGY,adaptive,FN,,,,,southsinai,government,,5,
+EGY,adaptive,FN,,,,,suez,government,,9,
+EGY,adaptive,FN,,,,,suez,private,,12,
+EGY,adaptive,FN,,,,,total,government,,677,
+EGY,adaptive,FN,,,,,total,private,,1153,
+TZA,adaptive,TP,29,4,6,ocr-adaptive,Tanzania,Hospital unspecified,,676,{}
+TZA,adaptive,TP,29,6,6,ocr-adaptive,Tanzania M ainland,Hospital unspecified,,662,{}
+TZA,adaptive,TP,29,7,5,ocr-adaptive,Dodoma,Hospital unspecified,,26,{}
+TZA,adaptive,TP,29,8,5,ocr-adaptive,A rusha,Hospital unspecified,,43,{}
+TZA,adaptive,TP,29,9,5,ocr-adaptive,K ilim anjaro,Hospital unspecified,,33,{}
+TZA,adaptive,TP,29,10,5,ocr-adaptive,Tanga,Hospital unspecified,,22,{}
+TZA,adaptive,TP,29,11,5,ocr-adaptive,M orogoro,Hospital unspecified,,44,{}
+TZA,adaptive,TP,29,12,5,ocr-adaptive,Pw ani,Hospital unspecified,,22,{}
+TZA,adaptive,TP,29,13,5,ocr-adaptive,D ares Salaam,Hospital unspecified,,76,{}
+TZA,adaptive,TP,29,14,5,ocr-adaptive,Lindi,Hospital unspecified,,16,{}
+TZA,adaptive,FP,29,15,5,ocr-adaptive,M wara,Hospital unspecified,,17,{}
+TZA,adaptive,TP,29,16,5,ocr-adaptive,Ruvum a,Hospital unspecified,,25,{}
+TZA,adaptive,FP,29,17,5,ocr-adaptive,Tringa,Hospital unspecified,,19,{}
+TZA,adaptive,TP,29,18,5,ocr-adaptive,M beya,Hospital unspecified,,34,{}
+TZA,adaptive,TP,29,19,5,ocr-adaptive,Singida,Hospital unspecified,,23,{}
+TZA,adaptive,TP,29,20,5,ocr-adaptive,T abora,Hospital unspecified,,24,{}
+TZA,adaptive,TP,29,21,5,ocr-adaptive,Rukwa,Hospital unspecified,,11,{}
+TZA,adaptive,TP,29,22,5,ocr-adaptive,K igoma,Hospital unspecified,,20,{}
+TZA,adaptive,TP,29,23,5,ocr-adaptive,Shinyanga,Hospital unspecified,,15,{}
+TZA,adaptive,TP,29,24,5,ocr-adaptive,K agera,Hospital unspecified,,21,{}
+TZA,adaptive,FP,29,25,5,ocr-adaptive,M wanza,Hospital unspecified,,4,{}
+TZA,adaptive,TP,29,26,5,ocr-adaptive,M ara,Hospital unspecified,,33,{}
+TZA,adaptive,TP,29,27,5,ocr-adaptive,M anyara,Hospital unspecified,,16,{}
+TZA,adaptive,TP,29,28,5,ocr-adaptive,N jom be,Hospital unspecified,,22,{}
+TZA,adaptive,TP,29,29,5,ocr-adaptive,K atavi,Hospital unspecified,,9,{}
+TZA,adaptive,TP,29,30,5,ocr-adaptive,Sim iyu,Hospital unspecified,,18,{}
+TZA,adaptive,TP,29,31,5,ocr-adaptive,G eita,Hospital unspecified,,20,{}
+TZA,adaptive,TP,29,32,5,ocr-adaptive,Songwe,Hospital unspecified,,12,{}
+TZA,adaptive,TP,29,34,5,ocr-adaptive,T anzania Z anzibar,Hospital unspecified,,14,{}
+TZA,adaptive,TP,29,35,4,ocr-adaptive,K askaziniU nguja,Hospital unspecified,,1,{}
+TZA,adaptive,TP,29,36,5,ocr-adaptive,K usiniU nguja,Hospital unspecified,,1,{}
+TZA,adaptive,TP,29,37,5,ocr-adaptive,M jiniM agharibi,Hospital unspecified,,7,{}
+TZA,adaptive,TP,29,38,5,ocr-adaptive,K askaziniPem ba,Hospital unspecified,,2,{}
+TZA,adaptive,TP,29,39,5,ocr-adaptive,K usiniPem ba,Hospital unspecified,,3,{}
+TZA,adaptive,FN,,,,,mtwara,all,,17,
+TZA,adaptive,FN,,,,,iringa,all,,19,
+TZA,adaptive,FN,,,,,mwanza,all,,41,
+BDI,adaptive,TP,127,57,2,ocr-adaptive,,Nombre total d'hôpitaux (National),2013,69,{}
+BDI,adaptive,TP,127,57,3,ocr-adaptive,,Nombre total d'hôpitaux (National),2014,73,{}
+BDI,adaptive,TP,127,57,4,ocr-adaptive,,Nombre total d'hôpitaux (National),2015,73,{}
+BDI,adaptive,TP,127,57,5,ocr-adaptive,,Nombre total d'hôpitaux (National),2016,90,{}
+BDI,adaptive,TP,127,57,6,ocr-adaptive,,Nombre total d'hôpitaux (National),2017,93,{}
+BDI,adaptive,TP,127,57,7,ocr-adaptive,,Nombre total d'hôpitaux (National),2018,109,{}
+BDI,adaptive,TP,127,57,8,ocr-adaptive,,Nombre total d'hôpitaux (National),2019,140,{}
+BDI,adaptive,TP,127,57,9,ocr-adaptive,,Nombre total d'hôpitaux (National),2020,149,{}
+BDI,adaptive,TP,127,57,10,ocr-adaptive,,Nombre total d'hôpitaux (National),2021,176,{}
+BDI,adaptive,TP,127,57,11,ocr-adaptive,,Nombre total d'hôpitaux (National),2022,246,{}
+BDI,adaptive,TP,127,57,12,ocr-adaptive,,Nombre total d'hôpitaux (National),2023,278,{}
+BDI,adaptive,unlabelled sector,127,58,2,ocr-adaptive,,dont : Hôpitaux publics,2013,44,{}
+BDI,adaptive,unlabelled sector,127,58,3,ocr-adaptive,,dont : Hôpitaux publics,2014,44,{}
+BDI,adaptive,unlabelled sector,127,58,4,ocr-adaptive,,dont : Hôpitaux publics,2015,45,{}
+BDI,adaptive,unlabelled sector,127,58,5,ocr-adaptive,,dont : Hôpitaux publics,2016,44,{}
+BDI,adaptive,unlabelled sector,127,58,6,ocr-adaptive,,dont : Hôpitaux publics,2017,44,{}
+BDI,adaptive,unlabelled sector,127,58,7,ocr-adaptive,,dont : Hôpitaux publics,2018,51,{}
+BDI,adaptive,unlabelled sector,127,58,8,ocr-adaptive,,dont : Hôpitaux publics,2019,57,{}
+BDI,adaptive,unlabelled sector,127,58,9,ocr-adaptive,,dont : Hôpitaux publics,2020,57,{}
+BDI,adaptive,unlabelled sector,127,58,10,ocr-adaptive,,dont : Hôpitaux publics,2021,57,{}
+BDI,adaptive,unlabelled sector,127,58,11,ocr-adaptive,,dont : Hôpitaux publics,2022,99,{}
+BDI,adaptive,unlabelled sector,127,58,12,ocr-adaptive,,dont : Hôpitaux publics,2023,113,{}
+BDI,adaptive,unlabelled sector,127,59,2,ocr-adaptive,,Hôpitaux privés,2013,25,{}
+BDI,adaptive,unlabelled sector,127,59,3,ocr-adaptive,,Hôpitaux privés,2014,20,{}
+BDI,adaptive,unlabelled sector,127,59,4,ocr-adaptive,,Hôpitaux privés,2015,18,{}
+BDI,adaptive,unlabelled sector,127,59,5,ocr-adaptive,,Hôpitaux privés,2016,31,{}
+BDI,adaptive,unlabelled sector,127,59,6,ocr-adaptive,,Hôpitaux privés,2017,31,{}
+BDI,adaptive,unlabelled sector,127,59,7,ocr-adaptive,,Hôpitaux privés,2018,4,{}
+BDI,adaptive,unlabelled sector,127,59,8,ocr-adaptive,,Hôpitaux privés,2019,58,{}
+BDI,adaptive,unlabelled sector,127,59,9,ocr-adaptive,,Hôpitaux privés,2020,69,{}
+BDI,adaptive,unlabelled sector,127,59,10,ocr-adaptive,,Hôpitaux privés,2021,92,{}
+BDI,adaptive,unlabelled sector,127,59,11,ocr-adaptive,,Hôpitaux privés,2022,113,{}
+BDI,adaptive,unlabelled sector,127,59,12,ocr-adaptive,,Hôpitaux privés,2023,127,{}
+STP,adaptive,FN,,,,,2015,national,,2,
+STP,adaptive,FN,,,,,2016,national,,2,
+STP,adaptive,FN,,,,,2017,national,,2,
+STP,adaptive,FN,,,,,2018,national,,2,
+STP,adaptive,FN,,,,,2019,national,,2,
+STP,adaptive,FN,,,,,2020,national,,2,
+STP,adaptive,FN,,,,,2021,national,,2,
+STP,adaptive,FN,,,,,2022,national,,2,
+EGY,engine,TP,30,14,7,ocr-tesseract-psm4,Total,Hospitals government,2024,677,"{""layout"": {""labels"": [""Total"", ""الاجمالى""], ""scope"": ""total"", ""sector"": ""government"", ""table_number"": ""2""}, ""reconciliation"": ""incomplete or ambiguous partition""}"
+EGY,engine,TP,30,15,7,ocr-tesseract-psm4,Cairo,Hospitals government,2024,105,"{""layout"": {""labels"": [""Cairo"", ""القاهرة""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,16,7,ocr-tesseract-psm4,Alexandria,Hospitals government,2024,37,"{""layout"": {""labels"": [""Alexandria"", ""الإسكندرية""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,17,7,ocr-tesseract-psm4,Port Said,Hospitals government,2024,6,"{""layout"": {""labels"": [""Port Said"", ""بورسعيد""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,18,7,ocr-tesseract-psm4,Suez,Hospitals government,2024,9,"{""layout"": {""labels"": [""Suez"", ""السويس""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,19,7,ocr-tesseract-psm4,Ismailia,Hospitals government,2024,14,"{""layout"": {""labels"": [""Ismailia"", ""الإسماعيلية""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,20,7,ocr-tesseract-psm4,Damietta,Hospitals government,2024,23,"{""layout"": {""labels"": [""Damietta"", ""دمياط""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,21,7,ocr-tesseract-psm4,Dakahlia,Hospitals government,2024,45,"{""layout"": {""labels"": [""Dakahlia"", ""الدقهلية""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,22,7,ocr-tesseract-psm4,Sharkia,Hospitals government,2024,40,"{""layout"": {""labels"": [""Alshargia"", ""الشرقية""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,23,7,ocr-tesseract-psm4,Kalyoubia,Hospitals government,2024,29,"{""layout"": {""labels"": [""Kaliobeya"", ""القليوبية""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,24,7,ocr-tesseract-psm4,Kafr El Sheikh,Hospitals government,2024,30,"{""layout"": {""labels"": [""Kafr El Sheikh"", ""الشيخ كفر""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,25,7,ocr-tesseract-psm4,Gharbia,Hospitals government,2024,37,"{""layout"": {""labels"": [""Algharbia"", ""الغربية""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,26,7,ocr-tesseract-psm4,Menoufia,Hospitals government,2024,32,"{""layout"": {""labels"": [""Monoufia"", ""منوفية ا""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 0.933, ""alternatives"": []}}"
+EGY,engine,TP,30,27,7,ocr-tesseract-psm4,Behera,Hospitals government,2024,30,"{""layout"": {""labels"": [""Albuhayra"", ""البحيرة""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,28,7,ocr-tesseract-psm4,Giza,Hospitals government,2024,38,"{""layout"": {""labels"": [""Giza"", ""اججيزة""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,29,7,ocr-tesseract-psm4,Beni Suef,Hospitals government,2024,13,"{""layout"": {""labels"": [""Bani Sweif"", ""سويف بنى""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,30,7,ocr-tesseract-psm4,Fayoum,Hospitals government,2024,13,"{""layout"": {""labels"": [""Fayoum"", ""الفيوم""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,31,7,ocr-tesseract-psm4,Menia,Hospitals government,2024,40,"{""layout"": {""labels"": [""Menia"", ""المنيا""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,32,7,ocr-tesseract-psm4,Asyut,Hospitals government,2024,34,"{""layout"": {""labels"": [""Asyut"", ""أسيوط""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,33,7,ocr-tesseract-psm4,Sohag,Hospitals government,2024,28,"{""layout"": {""labels"": [""Sohag"", ""سوهاج""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,34,7,ocr-tesseract-psm4,Qena,Hospitals government,2024,19,"{""layout"": {""labels"": [""Qena"", ""قنا""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,35,7,ocr-tesseract-psm4,Aswan,Hospitals government,2024,13,"{""layout"": {""labels"": [""Aswan"", ""أسوان""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,FP,30,36,7,ocr-tesseract-psm4,Unresolved: Red Sea,Hospitals government,2024,8,"{""layout"": {""labels"": [""Red Sea"", ""مطروح""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 0.0, ""alternatives"": [""Matrouh"", ""Red Sea""], ""quarantine"": ""ambiguous or unknown geographic label""}}"
+EGY,engine,TP,30,37,7,ocr-tesseract-psm4,El Wadi El Gidid,Hospitals government,2024,7,"{""layout"": {""labels"": [""Elwady اع Geded"", ""الجديد الوادى""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,FP,30,38,7,ocr-tesseract-psm4,Unresolved: Matrouh,Hospitals government,2024,15,"{""layout"": {""labels"": [""Matrouh"", ""الأحمر البحر""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 0.0, ""alternatives"": [""Matrouh"", ""Red Sea""], ""quarantine"": ""ambiguous or unknown geographic label""}}"
+EGY,engine,TP,30,39,7,ocr-tesseract-psm4,North Sinai,Hospitals government,2024,5,"{""layout"": {""labels"": [""North Sinai"", ""سيناء Sie""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,40,7,ocr-tesseract-psm4,South Sinai,Hospitals government,2024,5,"{""layout"": {""labels"": [""South of Sinaa"", ""سيناء جنوب""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,30,41,7,ocr-tesseract-psm4,Luxor,Hospitals government,2024,2,"{""layout"": {""labels"": [""Luxour"", ""الأقصر""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,6,6,ocr-tesseract-psm4,Total,Hospitals private,2024,1153,"{""layout"": {""labels"": [""Total"", ""الإجمالي""], ""scope"": ""total"", ""sector"": ""private"", ""table_number"": ""32""}, ""regional_sum"": 1153, ""reconciliation"": ""matched""}"
+EGY,engine,TP,96,7,6,ocr-tesseract-psm4,Cairo,Hospitals private,2024,266,"{""layout"": {""labels"": [""Cairo"", ""القاهرة""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,8,6,ocr-tesseract-psm4,Alexandria,Hospitals private,2024,100,"{""layout"": {""labels"": [""Alexandria"", ""الاسكندرية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,9,6,ocr-tesseract-psm4,Port Said,Hospitals private,2024,13,"{""layout"": {""labels"": [""Port Said"", ""سعيد بور""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,10,6,ocr-tesseract-psm4,Suez,Hospitals private,2024,12,"{""layout"": {""labels"": [""Suez"", ""السويس""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,11,6,ocr-tesseract-psm4,Damietta,Hospitals private,2024,11,"{""layout"": {""labels"": [""Damietta"", ""دمياط""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,12,6,ocr-tesseract-psm4,Dakahlia,Hospitals private,2024,143,"{""layout"": {""labels"": [""Dakahlia"", ""الدقهلية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,13,6,ocr-tesseract-psm4,Sharkia,Hospitals private,2024,43,"{""layout"": {""labels"": [""Sharkia"", ""الشرقية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,14,6,ocr-tesseract-psm4,Kalyoubia,Hospitals private,2024,43,"{""layout"": {""labels"": [""Kalyoubia"", ""القليوبية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,15,6,ocr-tesseract-psm4,Kafr El Sheikh,Hospitals private,2024,24,"{""layout"": {""labels"": [""Kafr El Sheikh"", ""الشيخ كفر""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,16,6,ocr-tesseract-psm4,Gharbia,Hospitals private,2024,75,"{""layout"": {""labels"": [""Gharbia"", ""الغربية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,17,6,ocr-tesseract-psm4,Menoufia,Hospitals private,2024,47,"{""layout"": {""labels"": [""Menoufia"", ""المنوفية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,18,6,ocr-tesseract-psm4,Behera,Hospitals private,2024,43,"{""layout"": {""labels"": [""Behera"", ""البحيرة""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,19,6,ocr-tesseract-psm4,Ismailia,Hospitals private,2024,33,"{""layout"": {""labels"": [""Ismailia"", ""الاسماعيلية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,20,6,ocr-tesseract-psm4,Giza,Hospitals private,2024,128,"{""layout"": {""labels"": [""Giza"", ""الجيزة""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,21,6,ocr-tesseract-psm4,Beni Suef,Hospitals private,2024,14,"{""layout"": {""labels"": [""Beni Suef"", ""سويف بنى""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,22,6,ocr-tesseract-psm4,Fayoum,Hospitals private,2024,11,"{""layout"": {""labels"": [""Fayoum"", ""الفيوم""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,23,6,ocr-tesseract-psm4,Menia,Hospitals private,2024,14,"{""layout"": {""labels"": [""Menia"", ""المنيا""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,24,6,ocr-tesseract-psm4,Asyut,Hospitals private,2024,41,"{""layout"": {""labels"": [""Assuit"", ""اسيوط""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,25,6,ocr-tesseract-psm4,Sohag,Hospitals private,2024,27,"{""layout"": {""labels"": [""Sohag"", ""سوهاج""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,26,6,ocr-tesseract-psm4,Qena,Hospitals private,2024,10,"{""layout"": {""labels"": [""Qena"", ""قنا""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,96,27,6,ocr-tesseract-psm4,Aswan,Hospitals private,2024,12,"{""layout"": {""labels"": [""Aswan"", ""اسوان""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,97,8,6,ocr-tesseract-psm4,Luxor,Hospitals private,2024,5,"{""layout"": {""labels"": [""Luxur"", ""الاقصر""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,97,9,6,ocr-tesseract-psm4,Red Sea,Hospitals private,2024,15,"{""layout"": {""labels"": [""Red Sea"", ""الاحمر البحر""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,97,10,6,ocr-tesseract-psm4,El Wadi El Gidid,Hospitals private,2024,8,"{""layout"": {""labels"": [""El Wadi اع Gidid"", ""الجديد الوادى""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,97,11,6,ocr-tesseract-psm4,Matrouh,Hospitals private,2024,4,"{""layout"": {""labels"": [""Matrouh"", ""مطروح""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,97,12,6,ocr-tesseract-psm4,North Sinai,Hospitals private,2024,8,"{""layout"": {""labels"": [""North Sinai"", ""سيناء شمال""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,TP,97,13,6,ocr-tesseract-psm4,South Sinai,Hospitals private,2024,3,"{""layout"": {""labels"": [""South Sinai"", ""سيناء جنوب""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,engine,FN,,,,,matrouh,government,,15,
+EGY,engine,FN,,,,,redsea,government,,8,
+TZA,engine,TP,29,3,5,ocr-tesseract-psm6,Tanzania,Hospitals,,676,"{""layout"": {""labels"": [""Tanzania"", """"], ""scope"": ""total"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,4,5,ocr-tesseract-psm6,Tanzania Mainland,Hospitals,,662,"{""layout"": {""labels"": [""TanzaniaM anland"", """"], ""scope"": ""subtotal"", ""sector"": """", ""match_score"": 0.968, ""alternatives"": []}}"
+TZA,engine,TP,29,5,5,ocr-tesseract-psm6,Dodoma,Hospitals,,26,"{""layout"": {""labels"": [""D odom a"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,6,5,ocr-tesseract-psm6,Arusha,Hospitals,,43,"{""layout"": {""labels"": [""A rusha"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,7,5,ocr-tesseract-psm6,Kilimanjaro,Hospitals,,33,"{""layout"": {""labels"": [""K ilim anjaro"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,8,5,ocr-tesseract-psm6,Tanga,Hospitals,,22,"{""layout"": {""labels"": [""Tanga"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,9,5,ocr-tesseract-psm6,Morogoro,Hospitals,,44,"{""layout"": {""labels"": [""M orogoro"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,10,5,ocr-tesseract-psm6,Pwani,Hospitals,,22,"{""layout"": {""labels"": [""Pw ani"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,11,5,ocr-tesseract-psm6,Dar es Salaam,Hospitals,,76,"{""layout"": {""labels"": [""D ares Salaam"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,12,5,ocr-tesseract-psm6,Lindi,Hospitals,,16,"{""layout"": {""labels"": [""Lindi"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,13,5,ocr-tesseract-psm6,Mtwara,Hospitals,,17,"{""layout"": {""labels"": [""M tw ara"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,14,5,ocr-tesseract-psm6,Ruvuma,Hospitals,,25,"{""layout"": {""labels"": [""Ruvuma"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,15,5,ocr-tesseract-psm6,Iringa,Hospitals,,19,"{""layout"": {""labels"": [""Iringa"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,16,5,ocr-tesseract-psm6,Mbeya,Hospitals,,34,"{""layout"": {""labels"": [""M beya"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,17,5,ocr-tesseract-psm6,Singida,Hospitals,,23,"{""layout"": {""labels"": [""Singida"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,18,5,ocr-tesseract-psm6,Tabora,Hospitals,,24,"{""layout"": {""labels"": [""Tabora"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,19,5,ocr-tesseract-psm6,Rukwa,Hospitals,,11,"{""layout"": {""labels"": [""Rukwa"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,20,5,ocr-tesseract-psm6,Kigoma,Hospitals,,20,"{""layout"": {""labels"": [""K igoma"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,21,5,ocr-tesseract-psm6,Shinyanga,Hospitals,,15,"{""layout"": {""labels"": [""Shinyanga"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,22,5,ocr-tesseract-psm6,Kagera,Hospitals,,21,"{""layout"": {""labels"": [""K agera"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,23,5,ocr-tesseract-psm6,Mwanza,Hospitals,,41,"{""layout"": {""labels"": [""M wanza"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}, ""low_confidence"": true}"
+TZA,engine,TP,29,24,5,ocr-tesseract-psm6,Mara,Hospitals,,33,"{""layout"": {""labels"": [""M ara"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,25,5,ocr-tesseract-psm6,Manyara,Hospitals,,16,"{""layout"": {""labels"": [""M anyara"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,26,5,ocr-tesseract-psm6,Njombe,Hospitals,,22,"{""layout"": {""labels"": [""N jm be"", """"], ""scope"": ""region"", ""sector"": """", ""corroboration"": [[""300/4"", ""N jom be"", ""Njombe""], [""400/6"", ""N jom be"", ""Njombe""], [""400/4"", ""N jom be"", ""Njombe""]], ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,27,5,ocr-tesseract-psm6,Katavi,Hospitals,,9,"{""layout"": {""labels"": [""K atavi"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,28,5,ocr-tesseract-psm6,Simiyu,Hospitals,,18,"{""layout"": {""labels"": [""Sim iyu"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,29,5,ocr-tesseract-psm6,Geita,Hospitals,,20,"{""layout"": {""labels"": [""G eita"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,30,5,ocr-tesseract-psm6,Songwe,Hospitals,,12,"{""layout"": {""labels"": [""Songwe"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,31,5,ocr-tesseract-psm6,Tanzania Zanzibar,Hospitals,,14,"{""layout"": {""labels"": [""Tanzania Z anzibar"", """"], ""scope"": ""subtotal"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,32,5,ocr-tesseract-psm6,Kaskazini Unguja,Hospitals,,1,"{""layout"": {""labels"": [""K askaziniU nguja"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,33,5,ocr-tesseract-psm6,Kusini Unguja,Hospitals,,1,"{""layout"": {""labels"": [""K usiniU nguja"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,34,5,ocr-tesseract-psm6,Mjini Magharibi,Hospitals,,7,"{""layout"": {""labels"": [""M jiniM agharibi"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,35,5,ocr-tesseract-psm6,Kaskazini Pemba,Hospitals,,2,"{""layout"": {""labels"": [""K askaziniPem ba"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,engine,TP,29,36,5,ocr-tesseract-psm6,Kusini Pemba,Hospitals,,3,"{""layout"": {""labels"": [""K usiniPem ba"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+BDI,engine,TP,127,55,2,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2013,69,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,TP,127,55,3,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2014,73,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,TP,127,55,4,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2015,73,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,TP,127,55,5,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2016,90,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,TP,127,55,6,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2017,93,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,TP,127,55,7,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2018,109,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,TP,127,55,8,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2019,140,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,TP,127,55,9,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2020,149,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,TP,127,55,10,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2021,176,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,TP,127,55,11,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2022,246,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,TP,127,55,12,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2023,278,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,56,2,ocr-tesseract-psm6,,dont : Hôpitaux publics,2013,44,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,56,3,ocr-tesseract-psm6,,dont : Hôpitaux publics,2014,44,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,56,4,ocr-tesseract-psm6,,dont : Hôpitaux publics,2015,45,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,56,5,ocr-tesseract-psm6,,dont : Hôpitaux publics,2016,44,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,56,6,ocr-tesseract-psm6,,dont : Hôpitaux publics,2017,44,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,56,7,ocr-tesseract-psm6,,dont : Hôpitaux publics,2018,,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,56,8,ocr-tesseract-psm6,,dont : Hôpitaux publics,2019,57,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,56,9,ocr-tesseract-psm6,,dont : Hôpitaux publics,2020,57,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,56,10,ocr-tesseract-psm6,,dont : Hôpitaux publics,2021,57,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,56,11,ocr-tesseract-psm6,,dont : Hôpitaux publics,2022,99,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,56,12,ocr-tesseract-psm6,,dont : Hôpitaux publics,2023,113,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,57,2,ocr-tesseract-psm6,,Hôpitaux privés,2013,25,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,57,3,ocr-tesseract-psm6,,Hôpitaux privés,2014,20,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,57,4,ocr-tesseract-psm6,,Hôpitaux privés,2015,18,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,57,5,ocr-tesseract-psm6,,Hôpitaux privés,2016,31,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,57,6,ocr-tesseract-psm6,,Hôpitaux privés,2017,31,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,57,7,ocr-tesseract-psm6,,Hôpitaux privés,2018,42,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,57,8,ocr-tesseract-psm6,,Hôpitaux privés,2019,58,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,57,9,ocr-tesseract-psm6,,Hôpitaux privés,2020,69,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,57,10,ocr-tesseract-psm6,,Hôpitaux privés,2021,92,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,57,11,ocr-tesseract-psm6,,Hôpitaux privés,2022,113,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,57,12,ocr-tesseract-psm6,,Hôpitaux privés,2023,127,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,58,3,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2014,9,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,58,4,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2015,10,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,58,5,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2016,15,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,58,6,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2017,18,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,58,7,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2018,17,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,58,8,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2019,25,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,58,9,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2020,23,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,58,10,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2021,26,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,58,11,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2022,34,"{""layout"": {""scope"": ""series""}}"
+BDI,engine,unlabelled sector,127,58,12,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2023,38,"{""layout"": {""scope"": ""series""}}"
+STP,engine,TP,38,25,2,ocr-tesseract-psm4,,Hospitais,2015,2,"{""layout"": {""scope"": ""series""}}"
+STP,engine,TP,38,25,3,ocr-tesseract-psm4,,Hospitais,2016,2,"{""layout"": {""scope"": ""series""}}"
+STP,engine,TP,38,25,4,ocr-tesseract-psm4,,Hospitais,2017,2,"{""layout"": {""scope"": ""series""}}"
+STP,engine,TP,38,25,5,ocr-tesseract-psm4,,Hospitais,2018,2,"{""layout"": {""scope"": ""series""}}"
+STP,engine,TP,38,25,6,ocr-tesseract-psm4,,Hospitais,2019,2,"{""layout"": {""scope"": ""series""}}"
+STP,engine,TP,38,25,7,ocr-tesseract-psm4,,Hospitais,2020,2,"{""layout"": {""scope"": ""series""}}"
+STP,engine,TP,38,25,8,ocr-tesseract-psm4,,Hospitais,2021,2,"{""layout"": {""scope"": ""series""}}"
+STP,engine,TP,38,25,9,ocr-tesseract-psm4,,Hospitais,2022,2,"{""layout"": {""scope"": ""series""}}"
+EGY,production,TP,30,14,7,ocr-tesseract-psm4,Total,Hospitals government,2024,677,"{""layout"": {""labels"": [""Total"", ""الاجمالى""], ""scope"": ""total"", ""sector"": ""government"", ""table_number"": ""2""}, ""reconciliation"": ""incomplete or ambiguous partition""}"
+EGY,production,TP,30,15,7,ocr-tesseract-psm4,Cairo,Hospitals government,2024,105,"{""layout"": {""labels"": [""Cairo"", ""القاهرة""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,16,7,ocr-tesseract-psm4,Alexandria,Hospitals government,2024,37,"{""layout"": {""labels"": [""Alexandria"", ""الإسكندرية""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,17,7,ocr-tesseract-psm4,Port Said,Hospitals government,2024,6,"{""layout"": {""labels"": [""Port Said"", ""بورسعيد""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,18,7,ocr-tesseract-psm4,Suez,Hospitals government,2024,9,"{""layout"": {""labels"": [""Suez"", ""السويس""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,19,7,ocr-tesseract-psm4,Ismailia,Hospitals government,2024,14,"{""layout"": {""labels"": [""Ismailia"", ""الإسماعيلية""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,20,7,ocr-tesseract-psm4,Damietta,Hospitals government,2024,23,"{""layout"": {""labels"": [""Damietta"", ""دمياط""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,21,7,ocr-tesseract-psm4,Dakahlia,Hospitals government,2024,45,"{""layout"": {""labels"": [""Dakahlia"", ""الدقهلية""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,22,7,ocr-tesseract-psm4,Sharkia,Hospitals government,2024,40,"{""layout"": {""labels"": [""Alshargia"", ""الشرقية""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,23,7,ocr-tesseract-psm4,Kalyoubia,Hospitals government,2024,29,"{""layout"": {""labels"": [""Kaliobeya"", ""القليوبية""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,24,7,ocr-tesseract-psm4,Kafr El Sheikh,Hospitals government,2024,30,"{""layout"": {""labels"": [""Kafr El Sheikh"", ""الشيخ كفر""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,25,7,ocr-tesseract-psm4,Gharbia,Hospitals government,2024,37,"{""layout"": {""labels"": [""Algharbia"", ""الغربية""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,26,7,ocr-tesseract-psm4,Menoufia,Hospitals government,2024,32,"{""layout"": {""labels"": [""Monoufia"", ""منوفية ا""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 0.933, ""alternatives"": []}}"
+EGY,production,TP,30,27,7,ocr-tesseract-psm4,Behera,Hospitals government,2024,30,"{""layout"": {""labels"": [""Albuhayra"", ""البحيرة""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,28,7,ocr-tesseract-psm4,Giza,Hospitals government,2024,38,"{""layout"": {""labels"": [""Giza"", ""اججيزة""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,29,7,ocr-tesseract-psm4,Beni Suef,Hospitals government,2024,13,"{""layout"": {""labels"": [""Bani Sweif"", ""سويف بنى""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,30,7,ocr-tesseract-psm4,Fayoum,Hospitals government,2024,13,"{""layout"": {""labels"": [""Fayoum"", ""الفيوم""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,31,7,ocr-tesseract-psm4,Menia,Hospitals government,2024,40,"{""layout"": {""labels"": [""Menia"", ""المنيا""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,32,7,ocr-tesseract-psm4,Asyut,Hospitals government,2024,34,"{""layout"": {""labels"": [""Asyut"", ""أسيوط""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,33,7,ocr-tesseract-psm4,Sohag,Hospitals government,2024,28,"{""layout"": {""labels"": [""Sohag"", ""سوهاج""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,34,7,ocr-tesseract-psm4,Qena,Hospitals government,2024,19,"{""layout"": {""labels"": [""Qena"", ""قنا""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,35,7,ocr-tesseract-psm4,Aswan,Hospitals government,2024,13,"{""layout"": {""labels"": [""Aswan"", ""أسوان""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,FP,30,36,7,ocr-tesseract-psm4,Unresolved: Red Sea,Hospitals government,2024,8,"{""layout"": {""labels"": [""Red Sea"", ""مطروح""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 0.0, ""alternatives"": [""Matrouh"", ""Red Sea""], ""quarantine"": ""ambiguous or unknown geographic label""}}"
+EGY,production,TP,30,37,7,ocr-tesseract-psm4,El Wadi El Gidid,Hospitals government,2024,7,"{""layout"": {""labels"": [""Elwady اع Geded"", ""الجديد الوادى""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,FP,30,38,7,ocr-tesseract-psm4,Unresolved: Matrouh,Hospitals government,2024,15,"{""layout"": {""labels"": [""Matrouh"", ""الأحمر البحر""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 0.0, ""alternatives"": [""Matrouh"", ""Red Sea""], ""quarantine"": ""ambiguous or unknown geographic label""}}"
+EGY,production,TP,30,39,7,ocr-tesseract-psm4,North Sinai,Hospitals government,2024,5,"{""layout"": {""labels"": [""North Sinai"", ""سيناء Sie""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,40,7,ocr-tesseract-psm4,South Sinai,Hospitals government,2024,5,"{""layout"": {""labels"": [""South of Sinaa"", ""سيناء جنوب""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,30,41,7,ocr-tesseract-psm4,Luxor,Hospitals government,2024,2,"{""layout"": {""labels"": [""Luxour"", ""الأقصر""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,6,6,ocr-tesseract-psm4,Total,Hospitals private,2024,1153,"{""layout"": {""labels"": [""Total"", ""الإجمالي""], ""scope"": ""total"", ""sector"": ""private"", ""table_number"": ""32""}, ""regional_sum"": 1153, ""reconciliation"": ""matched""}"
+EGY,production,TP,96,7,6,ocr-tesseract-psm4,Cairo,Hospitals private,2024,266,"{""layout"": {""labels"": [""Cairo"", ""القاهرة""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,8,6,ocr-tesseract-psm4,Alexandria,Hospitals private,2024,100,"{""layout"": {""labels"": [""Alexandria"", ""الاسكندرية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,9,6,ocr-tesseract-psm4,Port Said,Hospitals private,2024,13,"{""layout"": {""labels"": [""Port Said"", ""سعيد بور""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,10,6,ocr-tesseract-psm4,Suez,Hospitals private,2024,12,"{""layout"": {""labels"": [""Suez"", ""السويس""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,11,6,ocr-tesseract-psm4,Damietta,Hospitals private,2024,11,"{""layout"": {""labels"": [""Damietta"", ""دمياط""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,12,6,ocr-tesseract-psm4,Dakahlia,Hospitals private,2024,143,"{""layout"": {""labels"": [""Dakahlia"", ""الدقهلية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,13,6,ocr-tesseract-psm4,Sharkia,Hospitals private,2024,43,"{""layout"": {""labels"": [""Sharkia"", ""الشرقية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,14,6,ocr-tesseract-psm4,Kalyoubia,Hospitals private,2024,43,"{""layout"": {""labels"": [""Kalyoubia"", ""القليوبية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,15,6,ocr-tesseract-psm4,Kafr El Sheikh,Hospitals private,2024,24,"{""layout"": {""labels"": [""Kafr El Sheikh"", ""الشيخ كفر""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,16,6,ocr-tesseract-psm4,Gharbia,Hospitals private,2024,75,"{""layout"": {""labels"": [""Gharbia"", ""الغربية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,17,6,ocr-tesseract-psm4,Menoufia,Hospitals private,2024,47,"{""layout"": {""labels"": [""Menoufia"", ""المنوفية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,18,6,ocr-tesseract-psm4,Behera,Hospitals private,2024,43,"{""layout"": {""labels"": [""Behera"", ""البحيرة""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,19,6,ocr-tesseract-psm4,Ismailia,Hospitals private,2024,33,"{""layout"": {""labels"": [""Ismailia"", ""الاسماعيلية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,20,6,ocr-tesseract-psm4,Giza,Hospitals private,2024,128,"{""layout"": {""labels"": [""Giza"", ""الجيزة""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,21,6,ocr-tesseract-psm4,Beni Suef,Hospitals private,2024,14,"{""layout"": {""labels"": [""Beni Suef"", ""سويف بنى""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,22,6,ocr-tesseract-psm4,Fayoum,Hospitals private,2024,11,"{""layout"": {""labels"": [""Fayoum"", ""الفيوم""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,23,6,ocr-tesseract-psm4,Menia,Hospitals private,2024,14,"{""layout"": {""labels"": [""Menia"", ""المنيا""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,24,6,ocr-tesseract-psm4,Asyut,Hospitals private,2024,41,"{""layout"": {""labels"": [""Assuit"", ""اسيوط""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,25,6,ocr-tesseract-psm4,Sohag,Hospitals private,2024,27,"{""layout"": {""labels"": [""Sohag"", ""سوهاج""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,26,6,ocr-tesseract-psm4,Qena,Hospitals private,2024,10,"{""layout"": {""labels"": [""Qena"", ""قنا""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,96,27,6,ocr-tesseract-psm4,Aswan,Hospitals private,2024,12,"{""layout"": {""labels"": [""Aswan"", ""اسوان""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,97,8,6,ocr-tesseract-psm4,Luxor,Hospitals private,2024,5,"{""layout"": {""labels"": [""Luxur"", ""الاقصر""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,97,9,6,ocr-tesseract-psm4,Red Sea,Hospitals private,2024,15,"{""layout"": {""labels"": [""Red Sea"", ""الاحمر البحر""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,97,10,6,ocr-tesseract-psm4,El Wadi El Gidid,Hospitals private,2024,8,"{""layout"": {""labels"": [""El Wadi اع Gidid"", ""الجديد الوادى""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,97,11,6,ocr-tesseract-psm4,Matrouh,Hospitals private,2024,4,"{""layout"": {""labels"": [""Matrouh"", ""مطروح""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,97,12,6,ocr-tesseract-psm4,North Sinai,Hospitals private,2024,8,"{""layout"": {""labels"": [""North Sinai"", ""سيناء شمال""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,TP,97,13,6,ocr-tesseract-psm4,South Sinai,Hospitals private,2024,3,"{""layout"": {""labels"": [""South Sinai"", ""سيناء جنوب""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,production,FN,,,,,matrouh,government,,15,
+EGY,production,FN,,,,,redsea,government,,8,
+TZA,production,TP,29,3,5,ocr-tesseract-psm6,Tanzania,Hospitals,,676,"{""layout"": {""labels"": [""Tanzania"", """"], ""scope"": ""total"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,4,5,ocr-tesseract-psm6,Tanzania Mainland,Hospitals,,662,"{""layout"": {""labels"": [""TanzaniaM anland"", """"], ""scope"": ""subtotal"", ""sector"": """", ""match_score"": 0.968, ""alternatives"": []}}"
+TZA,production,TP,29,5,5,ocr-tesseract-psm6,Dodoma,Hospitals,,26,"{""layout"": {""labels"": [""D odom a"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,6,5,ocr-tesseract-psm6,Arusha,Hospitals,,43,"{""layout"": {""labels"": [""A rusha"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,7,5,ocr-tesseract-psm6,Kilimanjaro,Hospitals,,33,"{""layout"": {""labels"": [""K ilim anjaro"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,8,5,ocr-tesseract-psm6,Tanga,Hospitals,,22,"{""layout"": {""labels"": [""Tanga"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,9,5,ocr-tesseract-psm6,Morogoro,Hospitals,,44,"{""layout"": {""labels"": [""M orogoro"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,10,5,ocr-tesseract-psm6,Pwani,Hospitals,,22,"{""layout"": {""labels"": [""Pw ani"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,11,5,ocr-tesseract-psm6,Dar es Salaam,Hospitals,,76,"{""layout"": {""labels"": [""D ares Salaam"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,12,5,ocr-tesseract-psm6,Lindi,Hospitals,,16,"{""layout"": {""labels"": [""Lindi"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,13,5,ocr-tesseract-psm6,Mtwara,Hospitals,,17,"{""layout"": {""labels"": [""M tw ara"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,14,5,ocr-tesseract-psm6,Ruvuma,Hospitals,,25,"{""layout"": {""labels"": [""Ruvuma"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,15,5,ocr-tesseract-psm6,Iringa,Hospitals,,19,"{""layout"": {""labels"": [""Iringa"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,16,5,ocr-tesseract-psm6,Mbeya,Hospitals,,34,"{""layout"": {""labels"": [""M beya"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,17,5,ocr-tesseract-psm6,Singida,Hospitals,,23,"{""layout"": {""labels"": [""Singida"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,18,5,ocr-tesseract-psm6,Tabora,Hospitals,,24,"{""layout"": {""labels"": [""Tabora"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,19,5,ocr-tesseract-psm6,Rukwa,Hospitals,,11,"{""layout"": {""labels"": [""Rukwa"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,20,5,ocr-tesseract-psm6,Kigoma,Hospitals,,20,"{""layout"": {""labels"": [""K igoma"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,21,5,ocr-tesseract-psm6,Shinyanga,Hospitals,,15,"{""layout"": {""labels"": [""Shinyanga"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,22,5,ocr-tesseract-psm6,Kagera,Hospitals,,21,"{""layout"": {""labels"": [""K agera"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,23,5,ocr-tesseract-psm6,Mwanza,Hospitals,,41,"{""layout"": {""labels"": [""M wanza"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}, ""low_confidence"": true}"
+TZA,production,TP,29,24,5,ocr-tesseract-psm6,Mara,Hospitals,,33,"{""layout"": {""labels"": [""M ara"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,25,5,ocr-tesseract-psm6,Manyara,Hospitals,,16,"{""layout"": {""labels"": [""M anyara"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,26,5,ocr-tesseract-psm6,Njombe,Hospitals,,22,"{""layout"": {""labels"": [""N jm be"", """"], ""scope"": ""region"", ""sector"": """", ""corroboration"": [[""300/4"", ""N jom be"", ""Njombe""], [""400/6"", ""N jom be"", ""Njombe""], [""400/4"", ""N jom be"", ""Njombe""]], ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,27,5,ocr-tesseract-psm6,Katavi,Hospitals,,9,"{""layout"": {""labels"": [""K atavi"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,28,5,ocr-tesseract-psm6,Simiyu,Hospitals,,18,"{""layout"": {""labels"": [""Sim iyu"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,29,5,ocr-tesseract-psm6,Geita,Hospitals,,20,"{""layout"": {""labels"": [""G eita"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,30,5,ocr-tesseract-psm6,Songwe,Hospitals,,12,"{""layout"": {""labels"": [""Songwe"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,31,5,ocr-tesseract-psm6,Tanzania Zanzibar,Hospitals,,14,"{""layout"": {""labels"": [""Tanzania Z anzibar"", """"], ""scope"": ""subtotal"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,32,5,ocr-tesseract-psm6,Kaskazini Unguja,Hospitals,,1,"{""layout"": {""labels"": [""K askaziniU nguja"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,33,5,ocr-tesseract-psm6,Kusini Unguja,Hospitals,,1,"{""layout"": {""labels"": [""K usiniU nguja"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,34,5,ocr-tesseract-psm6,Mjini Magharibi,Hospitals,,7,"{""layout"": {""labels"": [""M jiniM agharibi"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,35,5,ocr-tesseract-psm6,Kaskazini Pemba,Hospitals,,2,"{""layout"": {""labels"": [""K askaziniPem ba"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,production,TP,29,36,5,ocr-tesseract-psm6,Kusini Pemba,Hospitals,,3,"{""layout"": {""labels"": [""K usiniPem ba"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+BDI,production,TP,127,55,2,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2013,69,"{""layout"": {""scope"": ""series""}}"
+BDI,production,TP,127,55,3,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2014,73,"{""layout"": {""scope"": ""series""}}"
+BDI,production,TP,127,55,4,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2015,73,"{""layout"": {""scope"": ""series""}}"
+BDI,production,TP,127,55,5,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2016,90,"{""layout"": {""scope"": ""series""}}"
+BDI,production,TP,127,55,6,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2017,93,"{""layout"": {""scope"": ""series""}}"
+BDI,production,TP,127,55,7,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2018,109,"{""layout"": {""scope"": ""series""}}"
+BDI,production,TP,127,55,8,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2019,140,"{""layout"": {""scope"": ""series""}}"
+BDI,production,TP,127,55,9,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2020,149,"{""layout"": {""scope"": ""series""}}"
+BDI,production,TP,127,55,10,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2021,176,"{""layout"": {""scope"": ""series""}}"
+BDI,production,TP,127,55,11,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2022,246,"{""layout"": {""scope"": ""series""}}"
+BDI,production,TP,127,55,12,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2023,278,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,56,2,ocr-tesseract-psm6,,dont : Hôpitaux publics,2013,44,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,56,3,ocr-tesseract-psm6,,dont : Hôpitaux publics,2014,44,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,56,4,ocr-tesseract-psm6,,dont : Hôpitaux publics,2015,45,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,56,5,ocr-tesseract-psm6,,dont : Hôpitaux publics,2016,44,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,56,6,ocr-tesseract-psm6,,dont : Hôpitaux publics,2017,44,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,56,7,ocr-tesseract-psm6,,dont : Hôpitaux publics,2018,,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,56,8,ocr-tesseract-psm6,,dont : Hôpitaux publics,2019,57,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,56,9,ocr-tesseract-psm6,,dont : Hôpitaux publics,2020,57,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,56,10,ocr-tesseract-psm6,,dont : Hôpitaux publics,2021,57,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,56,11,ocr-tesseract-psm6,,dont : Hôpitaux publics,2022,99,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,56,12,ocr-tesseract-psm6,,dont : Hôpitaux publics,2023,113,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,57,2,ocr-tesseract-psm6,,Hôpitaux privés,2013,25,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,57,3,ocr-tesseract-psm6,,Hôpitaux privés,2014,20,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,57,4,ocr-tesseract-psm6,,Hôpitaux privés,2015,18,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,57,5,ocr-tesseract-psm6,,Hôpitaux privés,2016,31,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,57,6,ocr-tesseract-psm6,,Hôpitaux privés,2017,31,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,57,7,ocr-tesseract-psm6,,Hôpitaux privés,2018,42,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,57,8,ocr-tesseract-psm6,,Hôpitaux privés,2019,58,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,57,9,ocr-tesseract-psm6,,Hôpitaux privés,2020,69,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,57,10,ocr-tesseract-psm6,,Hôpitaux privés,2021,92,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,57,11,ocr-tesseract-psm6,,Hôpitaux privés,2022,113,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,57,12,ocr-tesseract-psm6,,Hôpitaux privés,2023,127,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,58,3,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2014,9,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,58,4,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2015,10,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,58,5,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2016,15,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,58,6,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2017,18,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,58,7,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2018,17,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,58,8,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2019,25,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,58,9,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2020,23,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,58,10,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2021,26,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,58,11,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2022,34,"{""layout"": {""scope"": ""series""}}"
+BDI,production,unlabelled sector,127,58,12,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2023,38,"{""layout"": {""scope"": ""series""}}"
+STP,production,TP,38,25,2,ocr-tesseract-psm4,,Hospitais,2015,2,"{""layout"": {""scope"": ""series""}}"
+STP,production,TP,38,25,3,ocr-tesseract-psm4,,Hospitais,2016,2,"{""layout"": {""scope"": ""series""}}"
+STP,production,TP,38,25,4,ocr-tesseract-psm4,,Hospitais,2017,2,"{""layout"": {""scope"": ""series""}}"
+STP,production,TP,38,25,5,ocr-tesseract-psm4,,Hospitais,2018,2,"{""layout"": {""scope"": ""series""}}"
+STP,production,TP,38,25,6,ocr-tesseract-psm4,,Hospitais,2019,2,"{""layout"": {""scope"": ""series""}}"
+STP,production,TP,38,25,7,ocr-tesseract-psm4,,Hospitais,2020,2,"{""layout"": {""scope"": ""series""}}"
+STP,production,TP,38,25,8,ocr-tesseract-psm4,,Hospitais,2021,2,"{""layout"": {""scope"": ""series""}}"
+STP,production,TP,38,25,9,ocr-tesseract-psm4,,Hospitais,2022,2,"{""layout"": {""scope"": ""series""}}"
+EGY,processing,TP,30,14,7,ocr-tesseract-psm4,Total,Hospitals government,2024,677,"{""layout"": {""labels"": [""Total"", ""الاجمالى""], ""scope"": ""total"", ""sector"": ""government"", ""table_number"": ""2""}, ""reconciliation"": ""incomplete or ambiguous partition""}"
+EGY,processing,TP,30,15,7,ocr-tesseract-psm4,Cairo,Hospitals government,2024,105,"{""layout"": {""labels"": [""Cairo"", ""القاهرة""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,16,7,ocr-tesseract-psm4,Alexandria,Hospitals government,2024,37,"{""layout"": {""labels"": [""Alexandria"", ""الإسكندرية""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,17,7,ocr-tesseract-psm4,Port Said,Hospitals government,2024,6,"{""layout"": {""labels"": [""Port Said"", ""بورسعيد""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,18,7,ocr-tesseract-psm4,Suez,Hospitals government,2024,9,"{""layout"": {""labels"": [""Suez"", ""السويس""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,19,7,ocr-tesseract-psm4,Ismailia,Hospitals government,2024,14,"{""layout"": {""labels"": [""Ismailia"", ""الإسماعيلية""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,20,7,ocr-tesseract-psm4,Damietta,Hospitals government,2024,23,"{""layout"": {""labels"": [""Damietta"", ""دمياط""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,21,7,ocr-tesseract-psm4,Dakahlia,Hospitals government,2024,45,"{""layout"": {""labels"": [""Dakahlia"", ""الدقهلية""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,22,7,ocr-tesseract-psm4,Sharkia,Hospitals government,2024,40,"{""layout"": {""labels"": [""Alshargia"", ""الشرقية""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,23,7,ocr-tesseract-psm4,Kalyoubia,Hospitals government,2024,29,"{""layout"": {""labels"": [""Kaliobeya"", ""القليوبية""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,24,7,ocr-tesseract-psm4,Kafr El Sheikh,Hospitals government,2024,30,"{""layout"": {""labels"": [""Kafr El Sheikh"", ""الشيخ كفر""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,25,7,ocr-tesseract-psm4,Gharbia,Hospitals government,2024,37,"{""layout"": {""labels"": [""Algharbia"", ""الغربية""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,26,7,ocr-tesseract-psm4,Menoufia,Hospitals government,2024,32,"{""layout"": {""labels"": [""Monoufia"", ""منوفية ا""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 0.933, ""alternatives"": []}}"
+EGY,processing,TP,30,27,7,ocr-tesseract-psm4,Behera,Hospitals government,2024,30,"{""layout"": {""labels"": [""Albuhayra"", ""البحيرة""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,28,7,ocr-tesseract-psm4,Giza,Hospitals government,2024,38,"{""layout"": {""labels"": [""Giza"", ""اججيزة""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,29,7,ocr-tesseract-psm4,Beni Suef,Hospitals government,2024,13,"{""layout"": {""labels"": [""Bani Sweif"", ""سويف بنى""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,30,7,ocr-tesseract-psm4,Fayoum,Hospitals government,2024,13,"{""layout"": {""labels"": [""Fayoum"", ""الفيوم""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,31,7,ocr-tesseract-psm4,Menia,Hospitals government,2024,40,"{""layout"": {""labels"": [""Menia"", ""المنيا""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,32,7,ocr-tesseract-psm4,Asyut,Hospitals government,2024,34,"{""layout"": {""labels"": [""Asyut"", ""أسيوط""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,33,7,ocr-tesseract-psm4,Sohag,Hospitals government,2024,28,"{""layout"": {""labels"": [""Sohag"", ""سوهاج""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,34,7,ocr-tesseract-psm4,Qena,Hospitals government,2024,19,"{""layout"": {""labels"": [""Qena"", ""قنا""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,35,7,ocr-tesseract-psm4,Aswan,Hospitals government,2024,13,"{""layout"": {""labels"": [""Aswan"", ""أسوان""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,FP,30,36,7,ocr-tesseract-psm4,Unresolved: Red Sea,Hospitals government,2024,8,"{""layout"": {""labels"": [""Red Sea"", ""مطروح""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 0.0, ""alternatives"": [""Matrouh"", ""Red Sea""], ""quarantine"": ""ambiguous or unknown geographic label""}}"
+EGY,processing,TP,30,37,7,ocr-tesseract-psm4,El Wadi El Gidid,Hospitals government,2024,7,"{""layout"": {""labels"": [""Elwady اع Geded"", ""الجديد الوادى""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,FP,30,38,7,ocr-tesseract-psm4,Unresolved: Matrouh,Hospitals government,2024,15,"{""layout"": {""labels"": [""Matrouh"", ""الأحمر البحر""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 0.0, ""alternatives"": [""Matrouh"", ""Red Sea""], ""quarantine"": ""ambiguous or unknown geographic label""}}"
+EGY,processing,TP,30,39,7,ocr-tesseract-psm4,North Sinai,Hospitals government,2024,5,"{""layout"": {""labels"": [""North Sinai"", ""سيناء Sie""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,40,7,ocr-tesseract-psm4,South Sinai,Hospitals government,2024,5,"{""layout"": {""labels"": [""South of Sinaa"", ""سيناء جنوب""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,30,41,7,ocr-tesseract-psm4,Luxor,Hospitals government,2024,2,"{""layout"": {""labels"": [""Luxour"", ""الأقصر""], ""scope"": ""region"", ""sector"": ""government"", ""table_number"": ""2"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,6,6,ocr-tesseract-psm4,Total,Hospitals private,2024,1153,"{""layout"": {""labels"": [""Total"", ""الإجمالي""], ""scope"": ""total"", ""sector"": ""private"", ""table_number"": ""32""}, ""regional_sum"": 1153, ""reconciliation"": ""matched""}"
+EGY,processing,TP,96,7,6,ocr-tesseract-psm4,Cairo,Hospitals private,2024,266,"{""layout"": {""labels"": [""Cairo"", ""القاهرة""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,8,6,ocr-tesseract-psm4,Alexandria,Hospitals private,2024,100,"{""layout"": {""labels"": [""Alexandria"", ""الاسكندرية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,9,6,ocr-tesseract-psm4,Port Said,Hospitals private,2024,13,"{""layout"": {""labels"": [""Port Said"", ""سعيد بور""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,10,6,ocr-tesseract-psm4,Suez,Hospitals private,2024,12,"{""layout"": {""labels"": [""Suez"", ""السويس""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,11,6,ocr-tesseract-psm4,Damietta,Hospitals private,2024,11,"{""layout"": {""labels"": [""Damietta"", ""دمياط""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,12,6,ocr-tesseract-psm4,Dakahlia,Hospitals private,2024,143,"{""layout"": {""labels"": [""Dakahlia"", ""الدقهلية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,13,6,ocr-tesseract-psm4,Sharkia,Hospitals private,2024,43,"{""layout"": {""labels"": [""Sharkia"", ""الشرقية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,14,6,ocr-tesseract-psm4,Kalyoubia,Hospitals private,2024,43,"{""layout"": {""labels"": [""Kalyoubia"", ""القليوبية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,15,6,ocr-tesseract-psm4,Kafr El Sheikh,Hospitals private,2024,24,"{""layout"": {""labels"": [""Kafr El Sheikh"", ""الشيخ كفر""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,16,6,ocr-tesseract-psm4,Gharbia,Hospitals private,2024,75,"{""layout"": {""labels"": [""Gharbia"", ""الغربية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,17,6,ocr-tesseract-psm4,Menoufia,Hospitals private,2024,47,"{""layout"": {""labels"": [""Menoufia"", ""المنوفية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,18,6,ocr-tesseract-psm4,Behera,Hospitals private,2024,43,"{""layout"": {""labels"": [""Behera"", ""البحيرة""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,19,6,ocr-tesseract-psm4,Ismailia,Hospitals private,2024,33,"{""layout"": {""labels"": [""Ismailia"", ""الاسماعيلية""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,20,6,ocr-tesseract-psm4,Giza,Hospitals private,2024,128,"{""layout"": {""labels"": [""Giza"", ""الجيزة""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,21,6,ocr-tesseract-psm4,Beni Suef,Hospitals private,2024,14,"{""layout"": {""labels"": [""Beni Suef"", ""سويف بنى""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,22,6,ocr-tesseract-psm4,Fayoum,Hospitals private,2024,11,"{""layout"": {""labels"": [""Fayoum"", ""الفيوم""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,23,6,ocr-tesseract-psm4,Menia,Hospitals private,2024,14,"{""layout"": {""labels"": [""Menia"", ""المنيا""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,24,6,ocr-tesseract-psm4,Asyut,Hospitals private,2024,41,"{""layout"": {""labels"": [""Assuit"", ""اسيوط""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,25,6,ocr-tesseract-psm4,Sohag,Hospitals private,2024,27,"{""layout"": {""labels"": [""Sohag"", ""سوهاج""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,26,6,ocr-tesseract-psm4,Qena,Hospitals private,2024,10,"{""layout"": {""labels"": [""Qena"", ""قنا""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,96,27,6,ocr-tesseract-psm4,Aswan,Hospitals private,2024,12,"{""layout"": {""labels"": [""Aswan"", ""اسوان""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,97,8,6,ocr-tesseract-psm4,Luxor,Hospitals private,2024,5,"{""layout"": {""labels"": [""Luxur"", ""الاقصر""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,97,9,6,ocr-tesseract-psm4,Red Sea,Hospitals private,2024,15,"{""layout"": {""labels"": [""Red Sea"", ""الاحمر البحر""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,97,10,6,ocr-tesseract-psm4,El Wadi El Gidid,Hospitals private,2024,8,"{""layout"": {""labels"": [""El Wadi اع Gidid"", ""الجديد الوادى""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,97,11,6,ocr-tesseract-psm4,Matrouh,Hospitals private,2024,4,"{""layout"": {""labels"": [""Matrouh"", ""مطروح""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,97,12,6,ocr-tesseract-psm4,North Sinai,Hospitals private,2024,8,"{""layout"": {""labels"": [""North Sinai"", ""سيناء شمال""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,TP,97,13,6,ocr-tesseract-psm4,South Sinai,Hospitals private,2024,3,"{""layout"": {""labels"": [""South Sinai"", ""سيناء جنوب""], ""scope"": ""region"", ""sector"": ""private"", ""table_number"": ""32"", ""match_score"": 1.0, ""alternatives"": []}}"
+EGY,processing,FN,,,,,matrouh,government,,15,
+EGY,processing,FN,,,,,redsea,government,,8,
+TZA,processing,TP,29,3,5,ocr-tesseract-psm6,Tanzania,Hospitals,,676,"{""layout"": {""labels"": [""Tanzania"", """"], ""scope"": ""total"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,4,5,ocr-tesseract-psm6,Tanzania Mainland,Hospitals,,662,"{""layout"": {""labels"": [""TanzaniaM anland"", """"], ""scope"": ""subtotal"", ""sector"": """", ""match_score"": 0.968, ""alternatives"": []}}"
+TZA,processing,TP,29,5,5,ocr-tesseract-psm6,Dodoma,Hospitals,,26,"{""layout"": {""labels"": [""D odom a"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,6,5,ocr-tesseract-psm6,Arusha,Hospitals,,43,"{""layout"": {""labels"": [""A rusha"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,7,5,ocr-tesseract-psm6,Kilimanjaro,Hospitals,,33,"{""layout"": {""labels"": [""K ilim anjaro"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,8,5,ocr-tesseract-psm6,Tanga,Hospitals,,22,"{""layout"": {""labels"": [""Tanga"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,9,5,ocr-tesseract-psm6,Morogoro,Hospitals,,44,"{""layout"": {""labels"": [""M orogoro"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,10,5,ocr-tesseract-psm6,Pwani,Hospitals,,22,"{""layout"": {""labels"": [""Pw ani"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,11,5,ocr-tesseract-psm6,Dar es Salaam,Hospitals,,76,"{""layout"": {""labels"": [""D ares Salaam"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,12,5,ocr-tesseract-psm6,Lindi,Hospitals,,16,"{""layout"": {""labels"": [""Lindi"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,13,5,ocr-tesseract-psm6,Mtwara,Hospitals,,17,"{""layout"": {""labels"": [""M tw ara"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,14,5,ocr-tesseract-psm6,Ruvuma,Hospitals,,25,"{""layout"": {""labels"": [""Ruvuma"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,15,5,ocr-tesseract-psm6,Iringa,Hospitals,,19,"{""layout"": {""labels"": [""Iringa"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,16,5,ocr-tesseract-psm6,Mbeya,Hospitals,,34,"{""layout"": {""labels"": [""M beya"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,17,5,ocr-tesseract-psm6,Singida,Hospitals,,23,"{""layout"": {""labels"": [""Singida"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,18,5,ocr-tesseract-psm6,Tabora,Hospitals,,24,"{""layout"": {""labels"": [""Tabora"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,19,5,ocr-tesseract-psm6,Rukwa,Hospitals,,11,"{""layout"": {""labels"": [""Rukwa"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,20,5,ocr-tesseract-psm6,Kigoma,Hospitals,,20,"{""layout"": {""labels"": [""K igoma"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,21,5,ocr-tesseract-psm6,Shinyanga,Hospitals,,15,"{""layout"": {""labels"": [""Shinyanga"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,22,5,ocr-tesseract-psm6,Kagera,Hospitals,,21,"{""layout"": {""labels"": [""K agera"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,23,5,ocr-tesseract-psm6,Mwanza,Hospitals,,41,"{""layout"": {""labels"": [""M wanza"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}, ""low_confidence"": true}"
+TZA,processing,TP,29,24,5,ocr-tesseract-psm6,Mara,Hospitals,,33,"{""layout"": {""labels"": [""M ara"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,25,5,ocr-tesseract-psm6,Manyara,Hospitals,,16,"{""layout"": {""labels"": [""M anyara"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,26,5,ocr-tesseract-psm6,Njombe,Hospitals,,22,"{""layout"": {""labels"": [""N jm be"", """"], ""scope"": ""region"", ""sector"": """", ""corroboration"": [[""300/4"", ""N jom be"", ""Njombe""], [""400/6"", ""N jom be"", ""Njombe""], [""400/4"", ""N jom be"", ""Njombe""]], ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,27,5,ocr-tesseract-psm6,Katavi,Hospitals,,9,"{""layout"": {""labels"": [""K atavi"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,28,5,ocr-tesseract-psm6,Simiyu,Hospitals,,18,"{""layout"": {""labels"": [""Sim iyu"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,29,5,ocr-tesseract-psm6,Geita,Hospitals,,20,"{""layout"": {""labels"": [""G eita"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,30,5,ocr-tesseract-psm6,Songwe,Hospitals,,12,"{""layout"": {""labels"": [""Songwe"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,31,5,ocr-tesseract-psm6,Tanzania Zanzibar,Hospitals,,14,"{""layout"": {""labels"": [""Tanzania Z anzibar"", """"], ""scope"": ""subtotal"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,32,5,ocr-tesseract-psm6,Kaskazini Unguja,Hospitals,,1,"{""layout"": {""labels"": [""K askaziniU nguja"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,33,5,ocr-tesseract-psm6,Kusini Unguja,Hospitals,,1,"{""layout"": {""labels"": [""K usiniU nguja"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,34,5,ocr-tesseract-psm6,Mjini Magharibi,Hospitals,,7,"{""layout"": {""labels"": [""M jiniM agharibi"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,35,5,ocr-tesseract-psm6,Kaskazini Pemba,Hospitals,,2,"{""layout"": {""labels"": [""K askaziniPem ba"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+TZA,processing,TP,29,36,5,ocr-tesseract-psm6,Kusini Pemba,Hospitals,,3,"{""layout"": {""labels"": [""K usiniPem ba"", """"], ""scope"": ""region"", ""sector"": """", ""match_score"": 1.0, ""alternatives"": []}}"
+BDI,processing,TP,127,55,2,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2013,69,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,TP,127,55,3,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2014,73,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,TP,127,55,4,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2015,73,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,TP,127,55,5,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2016,90,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,TP,127,55,6,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2017,93,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,TP,127,55,7,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2018,109,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,TP,127,55,8,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2019,140,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,TP,127,55,9,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2020,149,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,TP,127,55,10,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2021,176,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,TP,127,55,11,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2022,246,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,TP,127,55,12,ocr-tesseract-psm6,,Nombre total d'hôpitaux (National),2023,278,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,56,2,ocr-tesseract-psm6,,dont : Hôpitaux publics,2013,44,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,56,3,ocr-tesseract-psm6,,dont : Hôpitaux publics,2014,44,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,56,4,ocr-tesseract-psm6,,dont : Hôpitaux publics,2015,45,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,56,5,ocr-tesseract-psm6,,dont : Hôpitaux publics,2016,44,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,56,6,ocr-tesseract-psm6,,dont : Hôpitaux publics,2017,44,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,56,7,ocr-tesseract-psm6,,dont : Hôpitaux publics,2018,,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,56,8,ocr-tesseract-psm6,,dont : Hôpitaux publics,2019,57,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,56,9,ocr-tesseract-psm6,,dont : Hôpitaux publics,2020,57,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,56,10,ocr-tesseract-psm6,,dont : Hôpitaux publics,2021,57,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,56,11,ocr-tesseract-psm6,,dont : Hôpitaux publics,2022,99,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,56,12,ocr-tesseract-psm6,,dont : Hôpitaux publics,2023,113,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,57,2,ocr-tesseract-psm6,,Hôpitaux privés,2013,25,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,57,3,ocr-tesseract-psm6,,Hôpitaux privés,2014,20,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,57,4,ocr-tesseract-psm6,,Hôpitaux privés,2015,18,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,57,5,ocr-tesseract-psm6,,Hôpitaux privés,2016,31,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,57,6,ocr-tesseract-psm6,,Hôpitaux privés,2017,31,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,57,7,ocr-tesseract-psm6,,Hôpitaux privés,2018,42,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,57,8,ocr-tesseract-psm6,,Hôpitaux privés,2019,58,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,57,9,ocr-tesseract-psm6,,Hôpitaux privés,2020,69,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,57,10,ocr-tesseract-psm6,,Hôpitaux privés,2021,92,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,57,11,ocr-tesseract-psm6,,Hôpitaux privés,2022,113,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,57,12,ocr-tesseract-psm6,,Hôpitaux privés,2023,127,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,58,3,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2014,9,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,58,4,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2015,10,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,58,5,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2016,15,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,58,6,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2017,18,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,58,7,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2018,17,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,58,8,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2019,25,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,58,9,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2020,23,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,58,10,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2021,26,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,58,11,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2022,34,"{""layout"": {""scope"": ""series""}}"
+BDI,processing,unlabelled sector,127,58,12,ocr-tesseract-psm6,,Hôpitaux confessionnels et associatifs,2023,38,"{""layout"": {""scope"": ""series""}}"
+STP,processing,TP,38,25,2,ocr-tesseract-psm4,,Hospitais,2015,2,"{""layout"": {""scope"": ""series""}}"
+STP,processing,TP,38,25,3,ocr-tesseract-psm4,,Hospitais,2016,2,"{""layout"": {""scope"": ""series""}}"
+STP,processing,TP,38,25,4,ocr-tesseract-psm4,,Hospitais,2017,2,"{""layout"": {""scope"": ""series""}}"
+STP,processing,TP,38,25,5,ocr-tesseract-psm4,,Hospitais,2018,2,"{""layout"": {""scope"": ""series""}}"
+STP,processing,TP,38,25,6,ocr-tesseract-psm4,,Hospitais,2019,2,"{""layout"": {""scope"": ""series""}}"
+STP,processing,TP,38,25,7,ocr-tesseract-psm4,,Hospitais,2020,2,"{""layout"": {""scope"": ""series""}}"
+STP,processing,TP,38,25,8,ocr-tesseract-psm4,,Hospitais,2021,2,"{""layout"": {""scope"": ""series""}}"
+STP,processing,TP,38,25,9,ocr-tesseract-psm4,,Hospitais,2022,2,"{""layout"": {""scope"": ""series""}}"

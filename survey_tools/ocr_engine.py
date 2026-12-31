@@ -207,6 +207,7 @@ class ExtractionCandidate:
     extraction_timestamp: str = ""
     warnings: List[str] = field(default_factory=list)
     document_year: str = ""
+    layout: Dict = field(default_factory=dict)
 
     def to_dict(self) -> Dict:
         d = asdict(self)
@@ -321,30 +322,22 @@ EGYPT_GOVERNORATES_AR_TO_EN = {
     # Abbreviated OCR variants
     "القاه": "Cairo",
     "الاسك": "Alexandria",
-    "بور": "Port Said",
     "السويس": "Suez",
     "الاسماع": "Ismailia",
     "الاسماعيل": "Ismailia",
     "الدقهل": "Dakahlia",
     "الشرقيه": "Sharkia",
     "القليوب": "Kalyoubia",
-    "كفر": "Kafr El Sheikh",
     "الغربية": "Gharbia",
     "المنوفيه": "Menoufia",
     "البحيرة": "Behera",
     "الجيزه": "Giza",
     "الجيز": "Giza",
-    "بني": "Beni Suef",
     "المنيا": "Menia",
     "اسيوط": "Asyut",
     "سوهاج": "Sohag",
     "اسوان": "Aswan",
     "مطروح": "Matrouh",
-    "الوادي": "El Wadi El Gidid",
-    "الوادى": "El Wadi El Gidid",
-    "البحر": "Red Sea",
-    "شمال": "North Sinai",
-    "جنوب": "South Sinai",
     "الاقصر": "Luxor",
     " الاقصر": "Luxor",
     # English OCR variants and common misspellings
@@ -357,16 +350,11 @@ EGYPT_GOVERNORATES_AR_TO_EN = {
     "Beni Suwayf": "Beni Suef",
     "Bani Sweif": "Beni Suef",
     "Beni Sweif": "Beni Suef",
-    "El Wady": "El Wadi El Gidid",
-    "Elwady": "El Wadi El Gidid",
-    "El Wadi": "El Wadi El Gidid",
-    "Elwadi": "El Wadi El Gidid",
     "Al Wadi Al Jadid": "El Wadi El Gidid",
     "Al Wadi Al Gidid": "El Wadi El Gidid",
     "New Valley": "El Wadi El Gidid",
-    "Sinaa": "South Sinai",
-    "Sinai": "South Sinai",
     "North Sina": "North Sinai",
+    "South of Sinaa": "South Sinai",
     "South Sina": "South Sinai",
     "Luxour": "Luxor",
     "Luxur": "Luxor",
@@ -466,47 +454,8 @@ def normalize_egypt_governorate_name(name: str) -> str:
     if not name:
         return name
     
-    # Clean the name
-    name = name.strip()
-    name = re.sub(r"[\u200e\u200f]", "", name)  # Remove LTR/RTL marks
-    name = re.sub(r"\s+", " ", name)  # Normalize whitespace
-    
-    # Try exact match first
-    if name in EGYPT_GOVERNORATES_AR_TO_EN:
-        return EGYPT_GOVERNORATES_AR_TO_EN[name]
-    
-    # Try case-insensitive match for English names
-    name_lower = name.lower()
-    for ar_name, en_name in EGYPT_GOVERNORATES_AR_TO_EN.items():
-        if name_lower == ar_name.lower() or name_lower == en_name.lower():
-            return en_name
-    
-    # Special handling for North/South Sinai - check for directional qualifier + Sinai
-    # This prevents "North Sinai" from matching "South Sinai" and vice versa
-    if "north" in name_lower and "sinai" in name_lower:
-        return "North Sinai"
-    if "south" in name_lower and "sinai" in name_lower:
-        return "South Sinai"
-    if "شمال" in name and "سيناء" in name:
-        return "North Sinai"
-    if "جنوب" in name and "سيناء" in name:
-        return "South Sinai"
-    
-    # Try partial match for abbreviated OCR results (but be more careful)
-    # Sort by length descending to match longer names first
-    sorted_names = sorted(EGYPT_GOVERNORATES_AR_TO_EN.items(), key=lambda x: -len(x[0]))
-    for ar_name, en_name in sorted_names:
-        # Only match if the Arabic name is a significant portion of the input
-        if ar_name in name and len(ar_name) >= 3:
-            return en_name
-        # For English names, require word boundary or significant match
-        en_lower = en_name.lower()
-        if en_lower in name_lower and len(en_lower) >= 4:
-            # Check it's not a substring match that's too short
-            return en_name
-    
-    # Return original if no match
-    return name
+    from .ocr_layout import egypt
+    return egypt().resolve(name)[0] or name
 
 
 def detect_language(text: str) -> str:
@@ -1546,7 +1495,7 @@ def validate_hospital_statistics(
 
     for candidate in candidates:
         warnings = []
-        validation_results = {}
+        validation_results = {"layout": candidate.layout} if candidate.layout else {}
 
         # Check for reasonable hospital counts
         if candidate.normalized_value is not None:
@@ -1661,6 +1610,7 @@ class OCREngine:
         pages: Optional[List[int]] = None,
         ocr_mode: str = "auto",
         strategy: PreprocessingStrategy = PreprocessingStrategy.AUTO,
+        layout_iso: Optional[str] = None,
     ) -> Generator[OCRResult, None, None]:
         """Process PDF pages through the OCR pipeline."""
         self.check_fn()
@@ -1721,6 +1671,9 @@ class OCREngine:
                         continue
 
                 # Render page at multiple DPIs and select best
+                from .ocr_layout import key, layout, rank
+                alternate_labels = []
+                best_rank = (0, 0, 0)
                 failures = []
                 best_result = None
                 best_confidence = 0.0
@@ -1739,18 +1692,19 @@ class OCREngine:
                         failures.append(str(exc)[:300])
                         continue
 
-                    # Assess quality
-                    quality = assess_image_quality(img_path)
-
-                    # Select preprocessing strategy
-                    if strategy == PreprocessingStrategy.AUTO:
-                        prep_strategy = select_preprocessing_strategy(quality, self.languages)
-                    else:
-                        prep_strategy = strategy
-
-                    # Preprocess
-                    processed_path = tmp_path / f"page_{page_num}_{dpi}_processed.png"
-                    preprocess_image(img_path, prep_strategy, processed_path)
+                    # Preserve a raw pass. Adaptive binarization can erase headers,
+                    # especially French year columns and Arabic bilingual totals.
+                    prep_strategy = strategy
+                    if not CV2_AVAILABLE or (strategy == PreprocessingStrategy.AUTO and dpi == 300):
+                        prep_strategy = PreprocessingStrategy.NONE
+                    elif strategy == PreprocessingStrategy.AUTO:
+                        prep_strategy = select_preprocessing_strategy(
+                            assess_image_quality(img_path), self.languages
+                        )
+                    processed_path = img_path
+                    if prep_strategy != PreprocessingStrategy.NONE:
+                        processed_path = tmp_path / f"page_{page_num}_{dpi}_processed.png"
+                        preprocess_image(img_path, prep_strategy, processed_path)
 
                     # Run OCR with fewer PSM modes for speed (6 and 4 are best for tables)
                     for psm in [6, 4]:
@@ -1812,7 +1766,18 @@ class OCREngine:
                                 confidence=combined_score,
                             )
 
-                            if combined_score > best_confidence:
+                            if layout_iso:
+                                alternate_labels.append((dpi, psm, lines))
+                            quality_rank = (
+                                rank(layout(result, layout_iso))
+                                if layout_iso
+                                else (0, 0, 0)
+                            )
+                            if (quality_rank, combined_score) > (
+                                best_rank,
+                                best_confidence,
+                            ):
+                                best_rank = quality_rank
                                 best_confidence = combined_score
                                 best_result = result
 
@@ -1820,6 +1785,60 @@ class OCREngine:
                             failures.append(str(exc)[:300])
                             continue
 
+                # Shaded header bars sometimes disappear entirely in both PSMs.
+                if best_result and layout_iso and not best_rank[0]:
+                    heading = key(" ".join(l.text for l in best_result.lines[:5]))
+                    if "healthfacilities" in heading and "region" in heading:
+                        self.check_fn()
+                        fallback = tmp_path / "contrast"
+                        subprocess.run(
+                            [
+                                "pdftoppm",
+                                "-f",
+                                str(page_num),
+                                "-l",
+                                str(page_num),
+                                "-scale-to",
+                                str(int(300 * 8.27)),
+                                "-gray",
+                                "-singlefile",
+                                str(pdf_path),
+                                str(fallback),
+                            ],
+                            check=True,
+                            timeout=60,
+                        )
+                        pgm = fallback.with_suffix(".pgm")
+                        magic, size, scale, pixels = pgm.read_bytes().split(b"\n", 3)
+                        if magic != b"P5" or scale != b"255":
+                            raise ValueError("Unsupported grayscale raster")
+                        lut = bytes(0 if i < 100 else 255 for i in range(256))
+                        pgm.write_bytes(
+                            b"\n".join((magic, size, scale, pixels.translate(lut)))
+                        )
+                        self.check_fn()
+                        _, words, lines = run_tesseract(
+                            pgm, self.languages, psm=6, dpi=300
+                        )
+                        trial = OCRResult(
+                            page_num,
+                            "tesseract-psm6",
+                            self.languages,
+                            300,
+                            "contrast-100",
+                            words,
+                            lines,
+                            [],
+                            0.0,
+                            sum(w.confidence for w in words) / max(1, len(words)),
+                        )
+                        trial.other_passes = alternate_labels
+                        if layout(trial, layout_iso):
+                            best_result = trial
+                        else:
+                            raise ValueError(
+                                f"Unresolved facility columns on page {page_num}"
+                            )
                 if best_result:
                     yield best_result
                 else:
@@ -1851,12 +1870,19 @@ class OCREngine:
         all_candidates = []
         empty_pages = []
 
-        for ocr_result in self.process_pdf(pdf_path, pages, ocr_mode=ocr_mode):
+        from .ocr_layout import consolidate, layout, reconcile
+
+        iso = context.get("iso3") if context.get("column") is None else None
+        for ocr_result in self.process_pdf(
+            pdf_path, pages, ocr_mode=ocr_mode, layout_iso=iso
+        ):
             self.check_fn()
 
             if ocr_result.engine == "failed":
                 detail = " / ".join(dict.fromkeys(ocr_result.warnings))
-                raise ValueError(f"Enhanced OCR failed on page {ocr_result.page}: {detail}")
+                raise ValueError(
+                    f"Enhanced OCR failed on page {ocr_result.page}: {detail}"
+                )
             start = len(all_candidates)
             context["ocr_engine"] = ocr_result.engine
             context["ocr_language"] = ocr_result.language
@@ -1864,6 +1890,27 @@ class OCREngine:
             context["preprocessing"] = ocr_result.preprocessing
             context["page"] = ocr_result.page
 
+            aligned = layout(ocr_result, iso) if iso else []
+            if aligned:
+                for row, col, w, label, area, date, meta in aligned:
+                    self.check_fn()
+                    cell = TableCell(
+                        row, col, w.text, w.text, bbox=w.bbox, confidence=w.confidence
+                    )
+                    info = dict(
+                        context,
+                        area=area,
+                        indicator=label.strip(),
+                        table_id=ocr_result.page,
+                        year=int(date) if date else context.get("year"),
+                    )
+                    candidate = create_extraction_candidate(
+                        Table([]), cell, area, label, info
+                    )
+                    candidate.document_year = date
+                    candidate.layout = meta
+                    all_candidates.append(candidate)
+                continue
             # A reviewed numeric column supersedes heuristic column selection.
             tables = ocr_result.tables if context.get("column") is None else ()
             for table in tables:
@@ -1913,90 +1960,31 @@ class OCREngine:
                         combined_row_idx = row_idx
                         i += 1
                     combined_header_rows.append(combined_row_idx)
-                
+
                 # Use combined header rows, last one is the main header
-                last_header_row = combined_header_rows[-1] if combined_header_rows else (filtered_header_rows[-1] if filtered_header_rows else 0)
-                
+                last_header_row = (
+                    combined_header_rows[-1]
+                    if combined_header_rows
+                    else (filtered_header_rows[-1] if filtered_header_rows else 0)
+                )
+
                 # Column headers from all header rows (prefer explicit labels)
                 col_headers = {}
                 for h in header_cells:
                     if h.row in filtered_header_rows and h.col not in col_headers:
                         col_headers[h.col] = h.text
 
-                # Find the hospital count column
-                hospital_col = None
-                
-                # Get data rows
-                data_rows = [r for r in set(c.row for c in table.cells) if r > last_header_row]
-                
-                # Priority 1: Column with explicit hospital label in headers
-                for col_idx, header_text in col_headers.items():
-                    if any(kw in header_text.lower() for kw in ['hospital', 'مستشفى', 'hospitals', 'المستشفيات']):
-                        # Verify this column has small integer values (hospital counts)
-                        col_values = []
-                        for cell in table.cells:
-                            if cell.col == col_idx and cell.row > last_header_row:
-                                val = parse_numeric_value(cell.text)
-                                if val is not None:
-                                    col_values.append(val)
-                        # Hospital counts are typically < 500 per governorate
-                        if col_values and max(col_values) < 1000:
-                            hospital_col = col_idx
-                            break
-                
-                # Priority 2: Analyze data rows directly to find hospital column
-                if hospital_col is None and data_rows:
-                    # Find name columns (rightmost non-numeric columns in data rows)
-                    name_cols = set()
-                    for row_idx in data_rows[:5]:  # Check first few data rows
-                        row_cells = [c for c in table.cells if c.row == row_idx and not c.header]
-                        for cell in row_cells:
-                            if parse_numeric_value(cell.text) is None and cell.text.strip():
-                                name_cols.add(cell.col)
-                    
-                    if name_cols:
-                        # Hospital column is typically the rightmost numeric column before name columns
-                        max_name_col = max(name_cols)
-                        numeric_cols = set()
-                        for cell in table.cells:
-                            if cell.row > last_header_row and parse_numeric_value(cell.text) is not None:
-                                numeric_cols.add(cell.col)
-                        # Find numeric columns before the name columns
-                        candidate_cols = [c for c in numeric_cols if c < max_name_col]
-                        if candidate_cols:
-                            hospital_col = max(candidate_cols)
-                    
-                    # If still not found, score numeric columns by value pattern
-                    if hospital_col is None:
-                        numeric_cols = set()
-                        for cell in table.cells:
-                            if cell.row > last_header_row and parse_numeric_value(cell.text) is not None:
-                                numeric_cols.add(cell.col)
-                        
-                        # Score columns by value range (hospital counts are small integers < 500)
-                        best_col = None
-                        best_score = -1
-                        for col_idx in numeric_cols:
-                            col_values = []
-                            for cell in table.cells:
-                                if cell.col == col_idx and cell.row > last_header_row:
-                                    val = parse_numeric_value(cell.text)
-                                    if val is not None:
-                                        col_values.append(val)
-                            if col_values:
-                                # Prefer columns with values mostly < 500
-                                small_count = sum(1 for v in col_values if 0 < v < 500)
-                                score = small_count / len(col_values) if col_values else 0
-                                # Also prefer columns that are rightmost (before name columns)
-                                if name_cols:
-                                    max_name_col = max(name_cols)
-                                    if col_idx < max_name_col:
-                                        score += 0.2
-                                if score > best_score:
-                                    best_score = score
-                                    best_col = col_idx
-                        if best_col is not None and best_score > 0.5:
-                            hospital_col = best_col
+                # An unlabeled small integer is not evidence of a hospital.
+                from .hospital_extract import EXCLUDE, HOSPITAL
+
+                candidates = [
+                    index
+                    for index, text in col_headers.items()
+                    if HOSPITAL.search(text) and not EXCLUDE.search(text)
+                ]
+                if len(candidates) != 1:
+                    continue
+                hospital_col = candidates[0]
 
                 # Group NON-HEADER cells by row (data cells only)
                 rows = {}
@@ -2083,6 +2071,8 @@ class OCREngine:
                 empty_pages.append(str(ocr_result.page))
 
         validated = validate_hospital_statistics(all_candidates)
+        validated = list(consolidate(validated))
+        reconcile(validated)
         if empty_pages and validated:
             validated[0].warnings.append(
                 "No hospital candidates on pages: " + ", ".join(empty_pages)

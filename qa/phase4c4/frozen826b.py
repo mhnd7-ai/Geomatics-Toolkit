@@ -143,6 +143,8 @@ app.initQgis()
 try:
     from hospital_r71 import verify as verify_processing
     verify_processing()
+    from host_r72 import verify as verify_layout
+    verify_layout()
     with tempfile.TemporaryDirectory() as folder:
         frozen(Path(folder))
 finally:
