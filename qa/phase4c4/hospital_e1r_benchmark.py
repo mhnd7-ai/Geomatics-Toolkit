@@ -113,7 +113,8 @@ def run(root):
             elif mode == "always":
                 methods = ["ocr-4", "ocr-6", "ocr-adaptive"]
             elif mode == "enhanced":
-                methods = ["ocr-enhanced"]
+                # Enhanced OCR engine returns engine names like "tesseract-psm6", "tesseract-psm4"
+                methods = ["tesseract-psm6", "tesseract-psm4", "tesseract-psm11", "tesseract-psm12"]
             else:
                 methods = []
 

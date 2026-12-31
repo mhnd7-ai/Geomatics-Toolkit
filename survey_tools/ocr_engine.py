@@ -1899,32 +1899,35 @@ class OCREngine:
                 for row_idx in sorted(data_row_indices):
                     row_cells = rows[row_idx]
                     
-                    # Find row header (governorate name) - prefer Arabic name column (rightmost) for Egyptian tables
+                    # Find row header (governorate name) - prefer readable names (Latin script preferred over garbled Arabic)
                     row_header = None
                     cols_in_row = sorted(row_cells.keys())
                     
-                    # For Egyptian tables: Arabic name is typically in the rightmost column
-                    # English name is in leftmost column
-                    # Check rightmost non-numeric first (Arabic name)
-                    for col_idx in reversed(cols_in_row):
+                    # Collect all non-numeric candidates with their script quality scores
+                    name_candidates = []
+                    for col_idx in cols_in_row:
                         cell = row_cells[col_idx]
                         if cell.text and parse_numeric_value(cell.text) is None:
-                            # Check if text is primarily Arabic script (more reliable for Egyptian tables)
-                            arabic_chars = sum(1 for c in cell.text if '\u0600' <= c <= '\u06FF')
-                            latin_chars = sum(1 for c in cell.text if 'A' <= c <= 'Z' or 'a' <= c <= 'z')
-                            if arabic_chars > 0:
-                                row_header = cell.text
-                                break
+                            text = cell.text.strip()
+                            if not text:
+                                continue
+                            arabic_chars = sum(1 for c in text if '\u0600' <= c <= '\u06FF')
+                            latin_chars = sum(1 for c in text if 'A' <= c <= 'Z' or 'a' <= c <= 'z')
+                            total_chars = len(text)
+                            # Score: prefer Latin script, then clean Arabic (high Arabic ratio), avoid garbled mix
+                            if latin_chars > 0 and latin_chars / total_chars > 0.5:
+                                score = 100 + latin_chars  # High priority for readable Latin
+                            elif arabic_chars > 0 and arabic_chars / total_chars > 0.7:
+                                score = 50 + arabic_chars  # Medium priority for clean Arabic
+                            else:
+                                score = arabic_chars + latin_chars  # Low priority for garbled
+                            name_candidates.append((score, col_idx, text))
                     
-                    # Fallback: leftmost non-numeric (English name)
-                    if row_header is None:
-                        for col_idx in cols_in_row:
-                            cell = row_cells[col_idx]
-                            if cell.text and parse_numeric_value(cell.text) is None:
-                                latin_chars = sum(1 for c in cell.text if 'A' <= c <= 'Z' or 'a' <= c <= 'z')
-                                if latin_chars > 0:
-                                    row_header = cell.text
-                                    break
+                    # Sort by score descending, prefer leftmost for ties (English names typically leftmost)
+                    name_candidates.sort(key=lambda x: (-x[0], x[1]))
+                    
+                    if name_candidates:
+                        row_header = name_candidates[0][2]
                     
                     # Final fallback: any non-numeric text
                     if row_header is None:
