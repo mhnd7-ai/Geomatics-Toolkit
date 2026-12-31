@@ -14,6 +14,13 @@ from scripts.build_plugin import PLUGIN, build as build_qgis
 ROOT = PLUGIN.parent
 
 
+def _normalize_text(content, name):
+    """Normalize line endings for text files to handle cross-platform zip differences."""
+    if name.endswith((".py", ".json", ".txt", ".md", ".cfg", ".ini")):
+        return content.replace(b"\r\n", b"\n")
+    return content
+
+
 def bundle_payload(data):
     """Compare file contents, including nested CUIX, independent of ZIP host metadata."""
     with ZipFile(BytesIO(data)) as archive:
@@ -46,7 +53,8 @@ def prepare(output, tag):
         if rebuilt.testzip() or original.testzip():
             raise ValueError("Corrupt QGIS package")
         if sorted(rebuilt.namelist()) != sorted(original.namelist()) or any(
-            rebuilt.read(name) != original.read(name) for name in rebuilt.namelist()
+            _normalize_text(rebuilt.read(name), name) != _normalize_text(original.read(name), name)
+            for name in rebuilt.namelist()
         ):
             raise ValueError("Tracked QGIS ZIP does not match source")
 
