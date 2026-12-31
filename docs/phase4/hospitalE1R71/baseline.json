@@ -1,0 +1,23 @@
+{
+  "sha256": "0cb5f690c7072273f54c5c5ffcce1a6b40a33b0e0a876110e16ef7b32183b3a9",
+  "opencv": false,
+  "elapsed_s": 32.92,
+  "calls": {
+    "pdfinfo": 3,
+    "pdftotext": 8,
+    "pdftoppm": 6,
+    "tesseract": 12
+  },
+  "candidates": 55,
+  "pages": {
+    "30": 28,
+    "96": 21,
+    "97": 6
+  },
+  "outputs": 56,
+  "methods": {
+    "pdf-text": 56
+  },
+  "missing_or_invalid_count": 0,
+  "same_order_and_identity": false
+}

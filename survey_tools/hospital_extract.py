@@ -295,6 +295,65 @@ def text_cells(page, method, text, check, column=None, width=None):
         }
 
 
+def reference_year(value):
+    """Normalize optional Processing input without guessing a calendar."""
+    if value is None or isinstance(value, str) and not value.strip():
+        return None
+    if type(value) not in (int, str) or not re.fullmatch(
+        r"[1-9][0-9]{3}", clean(value).strip()
+    ):
+        raise ValueError("Invalid reference year. Supply four digits or leave blank.")
+    return int(clean(value).strip())
+
+
+def enhanced_cells(local, check, pages, language, context):
+    from subprocess import SubprocessError
+
+    from .ocr_engine import OCREngine
+
+    engine = OCREngine(languages=language)
+    engine.set_check_function(check)
+    try:
+        candidates = engine.extract_candidates(
+            local, context, pages=pages, ocr_mode="always"
+        )
+    except SubprocessError as exc:
+        raise ValueError(f"Enhanced OCR tool failed: {exc}") from exc
+    if not candidates:
+        raise ValueError(
+            "Enhanced OCR found no hospital candidates. Check pages, language and numeric field."
+        )
+    for c in candidates:
+        check()
+        bbox = (
+            dict(c.bounding_box.to_dict(), page=c.page_number)
+            if c.bounding_box
+            else None
+        )
+        yield {
+            "page": c.page_number,
+            "table": c.table_number,
+            "row": c.row_number,
+            "column": c.column_number,
+            "header": c.indicator_name,
+            "area": c.administrative_area,
+            "raw_year": c.document_year,
+            "raw": c.original_raw_text,
+            "method": "ocr-" + c.ocr_engine,
+            "ai": False,
+            "warnings": c.warnings,
+            "ocr": {
+                "engine": c.ocr_engine,
+                "language": c.ocr_language,
+                "dpi": c.rendering_dpi,
+                "preprocessing": c.preprocessing_strategy,
+                "confidence": c.confidence_score,
+                "bbox": bbox,
+                "validation": c.validation_results,
+            },
+        }
+
+
 def extract_file(
     path,
     *,
@@ -346,89 +405,45 @@ def extract_file(
             with local.open("rb") as stream:
                 if stream.read(5) != b"%PDF-":
                     raise ValueError("Invalid PDF signature")
-        
-# For enhanced OCR mode, pre-extract all candidates once
-        enhanced_candidates_by_page = {}
-        pdf_ocr_mode = ocr
-        if ocr == "enhanced" and fmt == "pdf":
-            try:
-                from .ocr_engine import OCREngine
-                context = {
+        if fmt != "pdf":
+            stream = table_cells(local, fmt, check, model)
+        elif ocr == "enhanced":
+            # The recognizer owns page iteration. Never reopen a native text stream.
+            supplied = reference_year(year)
+            if (
+                supplied
+                and calendar in ("gregorian", "buddhist")
+                and not period(supplied, calendar)
+            ):
+                raise ValueError("Invalid reference year for calendar")
+            stream = enhanced_cells(
+                local,
+                check,
+                pages,
+                language,
+                {
                     "iso3": iso3,
                     "source_url": source,
                     "sha256": sha,
-                    "year": year,
+                    "year": period(supplied, calendar),
                     "calendar": calendar,
                     "decimal": decimal,
-                }
-                ocr_engine = OCREngine(languages=language)
-                ocr_engine.set_check_function(check)
-                candidates = ocr_engine.extract_candidates(local, context, pages=pages, ocr_mode="always")
-                for cand in candidates:
-                    enhanced_candidates_by_page.setdefault(cand.page_number, []).append(cand)
-            except (KeyboardInterrupt, InterruptedError):
-                raise
-            except Exception as e:
-                import sys
-                print(f"Enhanced OCR extraction failed: {e}", file=sys.stderr)
-            # Prevent duplicate processing in pdf() - we already extracted candidates
-            pdf_ocr_mode = "enhanced_precomputed"
-        
-        # Handle both legacy and new OCR engine outputs
-        pdf_stream = pdf(local, check, pages, pdf_ocr_mode, language)
-        
-        def _cells_from_pdf():
-            for item in pdf_stream:
-                check()
-                # New OCR engine yields: (page, engine, lines, words, tables)
-                # Legacy yields: (page, method, text)
-                if len(item) == 5:
-                    page, engine, lines, words, tables = item
-                    # For enhanced mode, use pre-computed candidates
-                    if ocr == "enhanced" and page in enhanced_candidates_by_page:
-                        for cand in enhanced_candidates_by_page[page]:
-                            yield {
-                                "page": cand.page_number,
-                                "table": cand.table_number,
-                                "row": cand.row_number,
-                                "column": cand.column_number,
-                                "header": cand.indicator_name,
-                                "area": cand.administrative_area,
-                                "raw_year": cand.observation_year,
-                                "raw": cand.original_raw_text,
-                                "method": engine,
-                                "ai": False,
-                            }
-                    else:
-                        # Fallback to legacy table reconstruction for non-enhanced or when enhanced fails
-                        for table in tables:
-                            for cell in table.cells:
-                                if cell.header:
-                                    continue
-                                yield {
-                                    "page": page,
-                                    "table": table.table_id,
-                                    "row": cell.row,
-                                    "column": cell.col,
-                                    "header": cell.text,
-                                    "area": "",
-                                    "raw_year": "",
-                                    "raw": cell.text,
-                                    "method": engine,
-                                    "ai": False,
-                                }
-                else:
-                    page, method, text = item
-                    for cell in text_cells(page, method, text, check, column, width):
-                        yield cell
-        
-        stream = _cells_from_pdf() if fmt == "pdf" else table_cells(local, fmt, check, model)
+                    "column": column,
+                    "width": width,
+                },
+            )
+        else:
+            stream = (
+                cell
+                for page, method, text in pdf(local, check, pages, ocr, language)
+                for cell in text_cells(page, method, text, check, column, width)
+            )
         for cell in stream:
             check()
             raw = cell["raw_year"]
             label = raw or (clean(year) if year else "")
             y = period(label, calendar)
-            warnings = []
+            warnings = list(cell.get("warnings", ()))
             hint = cell.get("country_hint", "").upper()
             if hint and hint != iso3:
                 raise ValueError("Country conflict. Filter the source by ISO3 first.")

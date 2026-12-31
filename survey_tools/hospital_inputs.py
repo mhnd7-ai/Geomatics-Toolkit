@@ -120,6 +120,21 @@ def vector(path, kind, check):
 
 
 def pdf(path, check, pages, ocr, language):
+    if ocr == "enhanced":
+        from .ocr_engine import OCREngine
+
+        engine = OCREngine(languages=language)
+        engine.set_check_function(check)
+        for result in engine.process_pdf(path, pages=pages, ocr_mode="always"):
+            check()
+            if result.engine == "failed":
+                detail = " / ".join(result.warnings)
+                raise ValueError(f"Enhanced OCR failed on page {result.page}: {detail}")
+            yield result.page, result.engine, result.lines, result.words, result.tables
+        return
+    if ocr not in ("auto", "always", "never"):
+        raise ValueError("Unknown PDF extraction mode")
+
     info = run_tool("pdfinfo", str(path))
     total = re.search(r"(?m)^Pages:\s*(\d+)", info)
     if not total:
@@ -134,24 +149,6 @@ def pdf(path, check, pages, ocr, language):
         raise ValueError("Select up to 500 valid PDF pages")
     if not re.fullmatch("[a-zA-Z_]+(?:[+][a-zA-Z_]+)*", language):
         raise ValueError("Invalid OCR languages")
-
-    # Try to use new OCR engine for "enhanced" mode
-    # "enhanced_precomputed" means candidates were already extracted in hospital_extract.py
-    if ocr == "enhanced":
-        try:
-            from .ocr_engine import OCREngine, PreprocessingStrategy
-            engine = OCREngine(languages=language)
-            engine.set_check_function(check)
-            for result in engine.process_pdf(path, pages=numbers, ocr_mode="always"):
-                check()
-                yield result.page, result.engine, result.lines, result.words, result.tables
-        except (ImportError, RuntimeError) as e:
-            # Fall back to legacy OCR
-            pass
-    elif ocr == "enhanced_precomputed":
-        # Skip enhanced OCR processing - candidates were pre-computed
-        # Fall through to legacy OCR for any pages not covered by pre-computed candidates
-        pass
 
     with TemporaryDirectory() as tmp:
         prefix = Path(tmp) / "page"

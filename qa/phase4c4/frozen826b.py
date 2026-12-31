@@ -141,6 +141,8 @@ QgsApplication.setPrefixPath("/usr", True)
 app = QgsApplication([], True)
 app.initQgis()
 try:
+    from hospital_r71 import verify as verify_processing
+    verify_processing()
     with tempfile.TemporaryDirectory() as folder:
         frozen(Path(folder))
 finally:

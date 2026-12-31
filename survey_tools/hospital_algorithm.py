@@ -15,7 +15,7 @@ from qgis.core import (
 )
 
 from .facility_ai import Centroids
-from .hospital_extract import extract_file
+from .hospital_extract import extract_file, reference_year
 from .hospital_resolution import review_passes
 from .pages import collection
 from .service_workflow import check_cancelled, label
@@ -151,7 +151,7 @@ class HospitalExtract(QgsProcessingAlgorithm):
                 field("INPUT"),
                 iso3=field("ISO3").upper(),
                 source=field("SOURCE"),
-                year=field("YEAR"),
+                year=reference_year(field("YEAR")),
                 pages=[int(x) for x in field("PAGES").split(",")]
                 if field("PAGES")
                 else None,

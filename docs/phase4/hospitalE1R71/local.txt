@@ -1,0 +1,33 @@
+Baseline 1136136
+----------------------------------------------------------------------
+Ran 314 tests in 8.484s
+
+OK
+----------------------------------------------------------------------
+Ran 5 tests in 0.012s
+
+FAILED (failures=9, errors=3)
+registeredold:Enhanced OCR extraction failed: '>' not supported between instances of 'str' and 'int'
+registeredold: 3.40.6-Bratislava enhanced True 28 [('Total', 677, 'pdf-text', 2024), ('Cairo', 105, 'pdf-text', 2024), ('Alexandria', 37, 'pdf-text', 2024), ('Port Said                            -', 6, 'pdf-text', 2024), ('Suez', 9, 'pdf-text', 2024)] 28 candidates. Review required. | 28 قراءة تحتاج مراجعة.
+oldhost: 3.40.6-Bratislava always True 12 [('Alexandria', 137, 'ocr-6', 2024), ('Cairo', 371, 'ocr-6', 2024), ('Alexandria', 137, 'ocr-4', 2024), ('Cairo', 371, 'ocr-4', 2024), ('Alexandria', 137, 'ocr-adaptive', 2024)] 12 candidates. Review required. | 12 قراءة تحتاج مراجعة.
+oldhost: 3.40.6-Bratislava enhanced False 0 [] No hospital fields identified. Check headers, format and OCR. | لم يتم تحديد أعمدة مستشفيات. راجع العناوين والصيغة والقراءة الضوئية.
+R7.1
+----------------------------------------------------------------------
+Ran 319 tests in 9.106s
+
+OK
+dist/survey_tools-1.10.1.zip
+5f4aa9a83d481b30bdeaf3357a1dba725da8e64bb2be0a3ead45f20e6562f306  dist/survey_tools-1.10.1.zip
+R7.1 registered Processing 3.40.6-Bratislava 8 cases passed
+Hospital-D 3.40.6-Bratislava 195 country points, 27 governorates, PDF PNG QML GPKG offline passed
+Hospital-C offline image-only PDF OCR passed
+Hospital-C 3.40.6-Bratislava 8 national CSV, Cairo and Alexandria GPKG/SHP offline passed
+Ran 99 tests in 15.560s
+
+OK
+registeredzip: 3.40.6-Bratislava enhanced True 28 [('Cairo', 105, 'ocr-tesseract-psm6', 2024), ('Alexandria', 37, 'ocr-tesseract-psm6', 2024), ('Port', 6, 'ocr-tesseract-psm6', 2024), ('Suez', 9, 'ocr-tesseract-psm6', 2024), ('Ismailia', 14, 'ocr-tesseract-psm6', 2024)] 28 candidates. Review required. | 28 قراءة تحتاج مراجعة.
+Ran 99 tests in 18.281s
+OK
+Reloaded package and removed provider
+Unloaded plugin. PASSED
+OpenCV True seconds 33.25 Counter({'tesseract': 12, 'pdftoppm': 6, 'pdfinfo': 1}) 54 Counter({'ocr-tesseract-psm6': 48, 'ocr-tesseract-psm4': 6})

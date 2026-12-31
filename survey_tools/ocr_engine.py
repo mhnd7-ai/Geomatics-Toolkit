@@ -29,14 +29,6 @@ try:
 except ImportError:
     CV2_AVAILABLE = False
     NUMPY_AVAILABLE = False
-    # Create dummy modules for type annotations
-    import sys
-    class _DummyCV2:
-        pass
-    class _DummyNP:
-        pass
-    sys.modules.setdefault('cv2', _DummyCV2())
-    sys.modules.setdefault('numpy', _DummyNP())
 
 try:
     import pytesseract
@@ -213,6 +205,8 @@ class ExtractionCandidate:
     validation_results: Dict = field(default_factory=dict)
     review_status: str = "required"
     extraction_timestamp: str = ""
+    warnings: List[str] = field(default_factory=list)
+    document_year: str = ""
 
     def to_dict(self) -> Dict:
         d = asdict(self)
@@ -1544,6 +1538,10 @@ def validate_hospital_statistics(
     candidates: List[ExtractionCandidate],
 ) -> List[ExtractionCandidate]:
     """Apply statistical validation rules to hospital extraction candidates."""
+    from datetime import date
+
+    from .hospital_extract import reference_year
+
     validated = []
 
     for candidate in candidates:
@@ -1563,9 +1561,9 @@ def validate_hospital_statistics(
                 warnings.append("Zero hospital count - verify if missing or explicit zero")
                 validation_results["zero_count"] = True
 
-        # Validate year
+        candidate.observation_year = reference_year(candidate.observation_year)
         if candidate.observation_year is not None:
-            current_year = 2026
+            current_year = date.today().year
             if candidate.observation_year > current_year:
                 warnings.append(f"Future observation year: {candidate.observation_year}")
                 validation_results["future_year"] = True
@@ -1603,7 +1601,7 @@ def create_extraction_candidate(
 
     # Determine value and normalization
     raw_text = cell.raw_text
-    normalized = parse_numeric_value(raw_text)
+    normalized = parse_numeric_value(raw_text, context.get("decimal", "."))
 
     # Determine numeral representation
     numeral_repr = "arabic_indic" if re.search(r"[\u0660-\u0669\u06F0-\u06F9]", raw_text) else "latin"
@@ -1665,8 +1663,9 @@ class OCREngine:
         strategy: PreprocessingStrategy = PreprocessingStrategy.AUTO,
     ) -> Generator[OCRResult, None, None]:
         """Process PDF pages through the OCR pipeline."""
-        # Detect document type
-        doc_type = detect_document_type(pdf_path, self.check_fn)
+        self.check_fn()
+        if not re.fullmatch(r"[a-zA-Z_]+(?:[+][a-zA-Z_]+)*", self.languages):
+            raise ValueError("Invalid OCR languages")
 
         # Get page count
         info = subprocess.run(
@@ -1681,8 +1680,11 @@ class OCREngine:
             raise ValueError("Cannot determine PDF length")
         total_pages = int(total_match.group(1))
 
-        page_numbers = pages or list(range(1, total_pages + 1))
-        page_numbers = [p for p in page_numbers if 1 <= p <= total_pages]
+        requested = range(1, total_pages + 1) if pages is None else tuple(pages)
+        if (not requested or len(requested) > 500 or
+                any(type(p) is not int or not 1 <= p <= total_pages for p in requested)):
+            raise ValueError("Select up to 500 valid PDF pages")
+        page_numbers = sorted(set(requested))
 
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp_path = Path(tmpdir)
@@ -1719,6 +1721,7 @@ class OCREngine:
                         continue
 
                 # Render page at multiple DPIs and select best
+                failures = []
                 best_result = None
                 best_confidence = 0.0
 
@@ -1732,7 +1735,8 @@ class OCREngine:
 
                     try:
                         render_pdf_page(pdf_path, page_num, dpi, img_path)
-                    except subprocess.CalledProcessError:
+                    except subprocess.SubprocessError as exc:
+                        failures.append(str(exc)[:300])
                         continue
 
                     # Assess quality
@@ -1812,7 +1816,8 @@ class OCREngine:
                                 best_confidence = combined_score
                                 best_result = result
 
-                        except Exception as e:
+                        except (ValueError, subprocess.SubprocessError) as exc:
+                            failures.append(str(exc)[:300])
                             continue
 
                 if best_result:
@@ -1829,7 +1834,7 @@ class OCREngine:
                         tables=[],
                         processing_time=0.0,
                         confidence=0.0,
-                        warnings=["All OCR attempts failed"],
+                        warnings=failures or ["No readable OCR words"],
                     )
 
     def extract_candidates(
@@ -1840,18 +1845,28 @@ class OCREngine:
         ocr_mode: str = "always",
     ) -> List[ExtractionCandidate]:
         """Extract hospital statistics candidates from PDF with full provenance."""
+        from .hospital_extract import reference_year
+
+        context = dict(context, year=reference_year(context.get("year")))
         all_candidates = []
+        empty_pages = []
 
         for ocr_result in self.process_pdf(pdf_path, pages, ocr_mode=ocr_mode):
             self.check_fn()
 
+            if ocr_result.engine == "failed":
+                detail = " / ".join(dict.fromkeys(ocr_result.warnings))
+                raise ValueError(f"Enhanced OCR failed on page {ocr_result.page}: {detail}")
+            start = len(all_candidates)
             context["ocr_engine"] = ocr_result.engine
             context["ocr_language"] = ocr_result.language
             context["dpi"] = ocr_result.dpi
             context["preprocessing"] = ocr_result.preprocessing
             context["page"] = ocr_result.page
 
-            for table in ocr_result.tables:
+            # A reviewed numeric column supersedes heuristic column selection.
+            tables = ocr_result.tables if context.get("column") is None else ()
+            for table in tables:
                 context["table_id"] = table.table_id
 
                 # Identify header rows and build column header map
@@ -2062,8 +2077,57 @@ class OCREngine:
                         candidate = create_extraction_candidate(table, cell, row_header, col_header, context)
                         all_candidates.append(candidate)
 
-        # Validate candidates
-        return validate_hospital_statistics(all_candidates)
+            if len(all_candidates) == start:
+                all_candidates.extend(self._line_candidates(ocr_result, context))
+            if len(all_candidates) == start:
+                empty_pages.append(str(ocr_result.page))
+
+        validated = validate_hospital_statistics(all_candidates)
+        if empty_pages and validated:
+            validated[0].warnings.append(
+                "No hospital candidates on pages: " + ", ".join(empty_pages)
+            )
+        return validated
+
+    def _line_candidates(self, result, context):
+        """Reuse the winning OCR lines for narrow tables. Never rerun recognition."""
+        from .hospital_extract import text_cells, period
+
+        text = "\n".join(line.text for line in result.lines)
+        for item in text_cells(
+            result.page,
+            "ocr",
+            text,
+            self.check_fn,
+            context.get("column"),
+            context.get("width"),
+        ):
+            line = result.lines[item["row"] - 1]
+            matches = [w for w in line.words if w.text == item["raw"]]
+            token = matches[0] if len(matches) == 1 else line
+            cell = TableCell(
+                item["row"],
+                item["column"],
+                item["raw"],
+                item["raw"],
+                bbox=token.bbox,
+                confidence=token.confidence,
+            )
+            info = dict(
+                context,
+                area=item["area"],
+                indicator=item["header"],
+                table_id=item["table"],
+            )
+            if item["raw_year"]:
+                info["year"] = period(
+                    item["raw_year"], context.get("calendar", "gregorian")
+                )
+            candidate = create_extraction_candidate(
+                Table([]), cell, item["area"], item["header"], info
+            )
+            candidate.document_year = item["raw_year"]
+            yield candidate
 
 
 # Convenience function for backwards compatibility
