@@ -4,8 +4,8 @@ import json
 from datetime import date
 from pathlib import Path
 
-# Load national records from configurable file
-NATIONAL_RECORDS_PATH = Path(__file__).resolve().parents[1] / "docs/phase4/hospitalE1/national_records.json"
+# Load national records from configurable file (packaged in survey_tools/config/)
+NATIONAL_RECORDS_PATH = Path(__file__).parent / "config/national_records.json"
 with NATIONAL_RECORDS_PATH.open(encoding="utf8") as f:
     NATIONAL_RECORDS = json.load(f)
 
