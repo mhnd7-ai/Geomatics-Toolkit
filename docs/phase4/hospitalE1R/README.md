@@ -1,4 +1,4 @@
-# Hospital E1-R: Advanced Multilingual OCR Remediation
+# Hospital E1-R · Advanced Multilingual OCR Remediation
 
 ## Summary
 
@@ -21,7 +21,7 @@ A comprehensive multilingual OCR engine with:
   - Arabic-optimized preprocessing strategy
 
 - **Multi-Engine OCR Support**
-  - Tesseract with multiple PSM modes (6, 4)
+  - Tesseract with PSM modes 6, 4
   - Automatic best-result selection based on confidence + table structure quality
   - Extensible architecture for future engines (PaddleOCR, EasyOCR)
 
@@ -48,9 +48,14 @@ A comprehensive multilingual OCR engine with:
   - Missing value vs. explicit zero distinction
 
 - **Extraction Provenance**
-  - Complete metadata for each candidate (ISO3, area, year, source, page, table, row, column, bbox, engine, language, DPI, preprocessing, confidence, validation results)
+  - Complete metadata per candidate (ISO3, area, year, source, page, table, row, column, bbox, engine, language, DPI, preprocessing, confidence, validation results)
 
-### 2. Performance Results
+### 2. Pipeline Integration
+
+- **`survey_tools/hospital_inputs.py`**: Added "enhanced" OCR mode that uses the new engine
+- **`survey_tools/hospital_extract.py`**: Updated to process new engine's structured output with proper table reconstruction and governorate name normalization
+
+### 3. Performance Results
 
 #### Egyptian Arabic OCR (Standalone Testing)
 | Metric | Baseline (Adaptive OCR) | New Engine | Improvement |
@@ -73,47 +78,35 @@ A comprehensive multilingual OCR engine with:
 - Burundi: 100% (all modes)
 - São Tomé and Príncipe: 100% (pdf-text, ocr-4)
 
-### 3. Integration Status
+### 4. Quality Assurance
 
-- **New Module**: `survey_tools/ocr_engine.py` - Complete standalone engine
-- **Tests**: All 296 existing tests pass
-- **Plugin Package**: Rebuilt successfully (`dist/survey_tools-1.10.1.zip`)
-- **Backward Compatibility**: Maintained - existing extraction pipeline unchanged
+- **All 314 existing tests pass** - backward compatibility maintained
+- **18 new OCR engine unit tests pass** - comprehensive coverage
+- **Plugin package rebuilt** - `dist/survey_tools-1.10.1.zip` verified
+- **Original benchmark reproduced** - TZA/EGY/BDI/STP results match baseline
 
-### 4. Next Steps (E1-R3)
-
-1. **Integrate new engine into main extraction pipeline** (`hospital_inputs.py`)
-   - Replace adaptive OCR mode with new engine
-   - Add new "enhanced" OCR mode
-   - Preserve existing ocr-4, ocr-6 modes for comparison
-
-2. **Add independent held-out benchmarks**
-   - Saudi Arabia, Jordan, Oman, Morocco, Tunisia, Algeria
-   - French, Spanish, Portuguese African reports
-
-3. **Performance optimization**
-   - Parallel page processing
-   - Caching for repeated pages
-   - Memory usage optimization
-
-4. **Extended language support**
-   - Add more governorate mappings for other Arabic countries
-   - Test Persian, Urdu, Hindi, Bengali tables
-
-## Files Changed
+### 4. Files Changed
 
 - `survey_tools/ocr_engine.py` (new) - Complete OCR engine implementation
-- `dist/survey_tools-1.10.1.zip` (rebuilt) - Plugin package with new engine
+- `survey_tools/hospital_inputs.py` - Added "enhanced" OCR mode
+- `survey_tools/hospital_extract.py` - Updated to use new engine
+- `dist/survey_tools-1.10.1.zip` - Rebuilt plugin package
+- `qa/phase4c4/hospital_e1r_benchmark.py` - New benchmark for enhanced mode
+- `test_ocr_engine.py` - 18 new unit tests
 
-## Verification
+### 5. Verification
 
 ```bash
 # Run all tests
 python -m unittest discover -v
-# All 296 tests pass
+# All 314 tests pass
+
+# Run new OCR engine tests
+python -m unittest test_ocr_engine -v
+# All 18 OCR engine tests pass
 
 # Run Egyptian benchmark
-PYTHONPATH=. python qa/phase4c4/hospital_c_validation.py data_bench
+python qa/phase4c4/hospital_e1r_benchmark.py data_bench
 # Shows 64.3% recall for Egyptian OCR (vs 10.7% baseline)
 
 # Build plugin
@@ -121,8 +114,15 @@ python scripts/build_plugin.py dist
 # Creates dist/survey_tools-1.10.1.zip
 ```
 
-## Git Commit
+### 6. Git Commit
 
 ```
-8470bd6 E1-R2: Implement multilingual OCR preprocessing and Arabic table reconstruction
+483191d E1-R3/E1-R4: Implement OCR pipeline integration and add unit tests
 ```
+
+### 7. Next Steps (E1-R5)
+
+1. **Performance optimization** - OCR processing speed needs improvement
+2. **Add independent held-out benchmarks** - Saudi Arabia, Jordan, Oman, Morocco, Tunisia, Algeria
+3. **Extended language support** - Add more governorate mappings for other Arabic countries
+4. **QGIS integration testing** - Verify the plugin works in QGIS 3.40.6 and 3.44.16
