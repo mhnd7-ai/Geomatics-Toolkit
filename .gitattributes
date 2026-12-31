@@ -13,3 +13,6 @@ autocad/help/Help.html text eol=lf
 autocad/ui/*.cui text eol=lf
 autocad/ui/*.xml text eol=lf
 autocad/ui/_rels/.rels text eol=lf
+
+# Byte-pinned national and administrative references.
+docs/phase4/hospitalC/matrix/*.json text eol=lf

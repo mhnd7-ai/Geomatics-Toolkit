@@ -4,6 +4,8 @@
 
 **QGIS 3.44.16 is recommended.** QGIS 3.40.6 remains supported and monitored. See [multi-domain indicators](docs/phase4/indicators.md) and [health services](docs/phase4/health.md).
 
+[Hospital D · Offline dashboard, scheduled refresh and audit · لوحة المستشفيات والتحديث والتدقيق](docs/phase4/hospitalD/README.md)
+
 [Hospital C · استخراج ومراجعة بيانات المستشفيات](docs/phase4/hospitalC/README.md)
 
 [Hospital B · مراجعة المستشفيات لكل دولة](docs/phase4/hospitalB/README.md)

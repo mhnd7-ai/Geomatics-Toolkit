@@ -1,0 +1,101 @@
+Linux, Python 3.12.14. Independent test invocations, not additive.
+test_anomalies (test_hospital_engine.HospitalEngine.test_anomalies) ... ok
+test_checkpoint_resume (test_hospital_engine.HospitalEngine.test_checkpoint_resume) ... ok
+test_drift_never_follows_links (test_hospital_engine.HospitalEngine.test_drift_never_follows_links) ... ok
+test_due (test_hospital_engine.HospitalEngine.test_due) ... ok
+test_network_and_storage_faults (test_hospital_engine.HospitalEngine.test_network_and_storage_faults) ... ok
+test_new_edition_and_revision (test_hospital_engine.HospitalEngine.test_new_edition_and_revision) ... ok
+test_offline_and_integrity (test_hospital_engine.HospitalEngine.test_offline_and_integrity) ... ok
+test_rollback_and_competing_process (test_hospital_engine.HospitalEngine.test_rollback_and_competing_process) ... ok
+Ran 294 tests in 9.026s
+OK
+Packaged Linux QGIS, clean frozen inputs and regression suite
+f9682c04256b657865c65653d8d2dfb5b8d2cbd778f1a476c438db992be89538  dist/survey_tools-1.10.1.zip
+Hospital-D 3.40.6-Bratislava 195 country points, 27 governorates, PDF PNG QML GPKG offline passed
+Hospital-C offline image-only PDF OCR passed
+Hospital-C 3.40.6-Bratislava 8 national CSV, Cairo and Alexandria GPKG/SHP offline passed
+Hospital-B 31 Tanzania regions, 18 Burundi provinces and Zambia passed
+Hospital-A 3.40.6-Bratislava 195 rows, six continents, offline ledger and regional controls passed
+Ran 99 tests in 14.981s
+OK
+exitQgis returned
+Installed Desktop under Xvfb, native exit 0
+Ran 99 tests in 20.460s
+OK
+Reloaded package and removed provider
+Unloaded plugin. PASSED
+bandit -r survey_tools scripts -ll -ii
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 5
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 1
+		High: 4
+Files skipped (0):
+pip-audit -r requirements-runtime.lock --require-hashes --disable-pip
+No known vulnerabilities found
+Live global run. Columns show the route, state, failure reasons, national rows, matches, candidate review count. Bundled-only routes excluded below.
+OECD live [] 48 46 2
+WHO Europe HFA_471 live [] 50 0 50
+CAPMAS live [] 1 1 0
+Qatar hospital catalogue live [] 0 0 0
+Bahrain catalogue live [] 0 0 0
+Lai Chau government live [] 1 1 0
+Bahrain NHRA live [] 1 1 0
+Qatar Open Data live [] 1 1 0
+Kenya Master Facility List live [] 1 1 0
+PAHO hospital directory live [] 0 0 0
+PAHO Cuba live [] 1 1 0
+World Bank Vanuatu live [] 1 0 1
+Barbados MOH / PAHO live [] 0 0 0
+Marshall Islands / World Bank live [] 0 0 0
+Brazil ANS CNES live [] 1 1 0
+Singapore hospital series live [] 1 1 0
+Bhutan NSB live [] 1 1 0
+Brunei DEPS live [] 1 1 0
+Jordan DOS live [] 1 0 1
+NHC China live [] 1 1 0
+Kemenkes live [] 1 1 0
+FCSC live [] 1 1 0
+CIS-Stat live [] 5 5 0
+Armstat live [] 1 1 0
+Geostat live [] 1 1 0
+Kazakhstan BNS live [] 1 1 0
+Uzbekistan Statistics Agency live [] 1 1 0
+Oman MOH live [] 1 1 0
+PSA hospitals live [] 1 1 0
+Final engine replay from saved live inputs with original receipts. Route, matches, lost match IDs.
+OECD 46 set()
+WHO Europe HFA_471 0 set()
+CAPMAS 1 set()
+Qatar hospital catalogue 0 set()
+Bahrain catalogue 0 set()
+Lai Chau government 1 set()
+Bahrain NHRA 1 set()
+Qatar Open Data 1 set()
+Kenya Master Facility List 1 set()
+PAHO hospital directory 0 set()
+PAHO Cuba 1 set()
+World Bank Vanuatu 0 set()
+Barbados MOH / PAHO 0 set()
+Marshall Islands / World Bank 0 set()
+Brazil ANS CNES 1 set()
+Singapore hospital series 1 set()
+Bhutan NSB 1 set()
+Brunei DEPS 1 set()
+Jordan DOS 0 set()
+NHC China 1 set()
+Kemenkes 1 set()
+FCSC 1 set()
+CIS-Stat 5 set()
+Armstat 1 set()
+Geostat 1 set()
+Kazakhstan BNS 1 set()
+Uzbekistan Statistics Agency 1 set()
+Oman MOH 1 set()
+PSA hospitals 1 set()

@@ -312,3 +312,37 @@ class HospitalReview(QgsProcessingAlgorithm):
                     "راجع الملف المحلي ومجلد الإخراج",
                 )
             ) from exc
+
+class HospitalDashboard(HospitalReview):
+    def name(self):return "hospital_dashboard"
+    def displayName(self):return label("Hospital data dashboard and refresh","لوحة بيانات المستشفيات والتحديث")
+    def createInstance(self):return HospitalDashboard()
+    def shortHelpString(self):
+        return label("Select hospital_matrix.json in the reviewed Hospital C matrix folder. Open index.html in the new report. Country restricts checks only. Map points are country labels.","اختر ملف hospital_matrix.json من مجلد مصفوفة المرحلة C وافتح index.html من التقرير الجديد. اختيار الدولة يحدد نطاق الفحص فقط. نقاط العرض تمثل الدول.")
+    def initAlgorithm(self,config=None):
+        self.addParameter(QgsProcessingParameterFile("INPUT",label("Hospital C matrix JSON","مصفوفة المستشفيات")))
+        self.addParameter(QgsProcessingParameterFile("STATE",label("Private state directory","مجلد حالة التحديث"),behavior=QgsProcessingParameterFile.Folder))
+        self.addParameter(QgsProcessingParameterString("ISO3",label("Country (blank = all)","كود الدولة أو اتركه فارغاً للكل"),optional=True))
+        self.addParameter(QgsProcessingParameterEnum("MODE",label("Mode","الوضع"),options=["Offline report | تقرير محلي","Refresh online | تحديث عبر الإنترنت","Due online | التحديثات المستحقة"],defaultValue=0))
+        self.addParameter(QgsProcessingParameterFolderDestination("OUTPUT",label("New report folder","مجلد التقرير الجديد")))
+    def processAlgorithm(self,parameters,context,feedback):
+        import sqlite3
+        from .hospital_dashboard import snapshot,export
+        from .hospital_engine import refresh
+        def check():check_cancelled(feedback)
+        def field(k):return self.parameterAsString(parameters,k,context).strip()
+        mode=self.parameterAsEnum(parameters,"MODE",context)
+        root=Path(field("STATE"))
+        folder=Path(field("INPUT")).parent
+        def progress(k,i,n):
+            feedback.setProgress(90*i/n)
+            feedback.setProgressText(k)
+        try:
+            if mode:
+                refresh(root,folder,country=field("ISO3").upper(),offline=False,due=mode==2,resume=True,check=check,progress=progress)
+            data=snapshot(root,folder)
+            export(data,field("OUTPUT"),check,True)
+            feedback.setProgress(100)
+            return {"OUTPUT":field("OUTPUT")}
+        except (OSError,ValueError,RuntimeError,sqlite3.Error) as exc:
+            raise QgsProcessingException(str(exc)) from exc
