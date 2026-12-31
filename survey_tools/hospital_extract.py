@@ -383,7 +383,21 @@ def extract_file(
         or iso3 not in NAMES
         or not source.strip()
         or calendar not in {"gregorian", "buddhist", "hijri", "solar_hijri"}
-        or ocr not in {"auto", "always", "never", "enhanced", "smart", "cached", "discover", "geometry", "vision"}
+        or ocr
+        not in {
+            "auto",
+            "always",
+            "never",
+            "enhanced",
+            "smart",
+            "cached",
+            "discover",
+            "geometry",
+            "vision",
+            "intelligent",
+            "ai_pixels",
+            "local_pixels",
+        }
     ):
         raise ValueError("Invalid evidence settings")
     if (column is None) != (width is None):
@@ -413,11 +427,19 @@ def extract_file(
                     raise ValueError("Invalid PDF signature")
         if fmt != "pdf":
             stream = table_cells(local, fmt, check, model)
+        elif ocr in ("intelligent", "ai_pixels", "local_pixels"):
+            from .hospital_intelligence import intelligence
+
+            if column is not None:
+                raise ValueError("Clear COLUMN to infer headers")
+            stream = intelligence(local, pages, ocr, check, diagnostic)
         elif ocr in ("discover", "geometry", "vision"):
             from .hospital_discovery import discover
 
             if column is not None:
-                raise ValueError("Discovery identifies columns automatically. Clear COLUMN.")
+                raise ValueError(
+                    "Discovery identifies columns automatically. Clear COLUMN."
+                )
             stream = discover(local, pages, language, ocr, check, diagnostic)
         elif ocr in ("enhanced", "smart", "cached"):
             # The recognizer owns page iteration. Never reopen a native text stream.
@@ -496,7 +518,8 @@ def extract_file(
                 reference_year=label,
                 year=y,
                 year_basis="document" if raw else "provided" if year else "unknown",
-                category="+".join(cell.get("ownership", [])) or category(cell["header"]),
+                category="+".join(cell.get("ownership", []))
+                or category(cell["header"]),
                 value=v,
                 review="required",
                 warnings=warnings,

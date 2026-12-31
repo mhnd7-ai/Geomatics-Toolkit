@@ -1,0 +1,79 @@
+{
+  "mode": "local_pixels",
+  "iso": "JOR",
+  "file": "1.pdf",
+  "tp": 0,
+  "fp": 2,
+  "fn": 3,
+  "correct_with_year": 0,
+  "unlabelled_same_page": 0,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 121,
+      "year": 2025,
+      "calendar": "gregorian",
+      "raw_year": "2025",
+      "header": "No. of Hospitals",
+      "ownership": [],
+      "method": "ocr-discovery",
+      "rule": "year strip",
+      "cell_box": [
+        4162.437,
+        1737.203,
+        4404.963,
+        1821.846
+      ],
+      "table_box": [
+        1415.68,
+        1729.141,
+        8793.006,
+        1874.244
+      ],
+      "area": ""
+    },
+    {
+      "value": 120,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "No. of Hospitals",
+      "ownership": [],
+      "method": "ocr-discovery",
+      "rule": "year strip",
+      "cell_box": [
+        4991.54,
+        1733.172,
+        5234.067,
+        1821.846
+      ],
+      "table_box": [
+        1415.68,
+        1729.141,
+        8793.006,
+        1874.244
+      ],
+      "area": ""
+    }
+  ],
+  "seconds": 2.956,
+  "rss_kib": 29424,
+  "child_kib": 55188,
+  "pages_checked": 1,
+  "sources": {
+    "ocr-discovery": 2
+  },
+  "pages_with_records": [
+    1
+  ],
+  "inventory": {
+    "event": "document",
+    "page": 1,
+    "inventory": {
+      "pixels": 1
+    },
+    "classification": "pixels"
+  },
+  "cpu_seconds": 2.944,
+  "quarantine": 0
+}

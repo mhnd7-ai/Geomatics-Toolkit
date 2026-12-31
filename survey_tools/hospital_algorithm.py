@@ -41,8 +41,8 @@ class HospitalExtract(QgsProcessingAlgorithm):
 
     def shortHelpString(self):
         return label(
-            "Local only. discover searches all pages when PAGES is empty. geometry uses existing PDF text, vision uses pixels only. smart checks native rows first, cached forces OCR. Both save local page evidence. Set LANG to auto or specify packs. Review source columns, scope and totals before use. No official statistics are changed.",
-            "ملفات محلية فقط. discover يكتشف الصفحات تلقائيا. geometry للنص الموجود وvision للصور فقط. smart يفحص النص أولا وcached يفرض القراءة الضوئية. كلاهما يحفظ أدلة محلية. استخدم auto للغات. راجع الأعمدة والنطاق والمجاميع لكل قراءة ضوئية منفصلة. لا يتم تغيير الإحصاءات الرسمية.",
+            "Local only. intelligent uses discovery first. ai_pixels uses optional local models, local_pixels uses Tesseract. All three detect languages. discover searches all pages when PAGES is empty. geometry uses existing PDF text, vision uses pixels only. smart checks native rows first, cached forces OCR. Both save local page evidence. Set LANG to auto or specify packs. Review source columns, scope and totals before use. No official statistics are changed.",
+            "ملفات محلية فقط. intelligent يفحص النص أولًا، وai_pixels يستخدم النماذج المحلية الاختيارية وlocal_pixels يستخدم Tesseract مع اكتشاف اللغة. discover يكتشف الصفحات تلقائيا. geometry للنص الموجود وvision للصور فقط. smart يفحص النص أولا وcached يفرض القراءة الضوئية. كلاهما يحفظ أدلة محلية. استخدم auto للغات. راجع الأعمدة والنطاق والمجاميع لكل قراءة ضوئية منفصلة. لا يتم تغيير الإحصاءات الرسمية.",
         )
 
     choices: ClassVar = {
@@ -64,7 +64,7 @@ class HospitalExtract(QgsProcessingAlgorithm):
             "gpkg",
             "shp",
         ),
-        "OCR": ("auto", "never", "always", "enhanced", "smart", "cached", "discover", "geometry", "vision"),
+        "OCR": ("auto", "never", "always", "enhanced", "smart", "cached", "discover", "geometry", "vision", "intelligent", "ai_pixels", "local_pixels"),
         "CALENDAR": ("gregorian", "buddhist", "hijri", "solar_hijri"),
         "DECIMAL": (".", ","),
     }

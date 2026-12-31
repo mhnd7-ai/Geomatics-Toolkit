@@ -161,7 +161,9 @@ def image_words(path, p, lang, dpi, check, emit, turns=0):
         ]
 
 
-def discover(path, pages, language, mode, check, diagnostic=None):
+def discover(
+    path, pages, language, mode, check, diagnostic=None, *, adaptive_language=False
+):
     """discover: native plus real fallback. geometry: no raster OCR. vision: pixels only."""
 
     def emit(event, **details):
@@ -231,7 +233,20 @@ def discover(path, pages, language, mode, check, diagnostic=None):
             ):
                 if env is None:
                     env = retry(environment, check, emit)
-                lang = choose(language, phrase(words), env["packs"], path, page, emit)
+                packs = env["packs"]
+                try:
+                    lang = choose(language, phrase(words), packs, path, page, emit)
+                except ValueError as exc:
+                    if not (
+                        adaptive_language
+                        and language == "auto"
+                        and str(exc).startswith("Missing OCR language packs:")
+                    ):
+                        raise
+                    lang = "+".join(k for k in ("eng", "ara", "fra") if k in packs)
+                    if not lang:
+                        raise
+                    emit("script_fallback", language=lang, reason=str(exc))
                 dpi = 300 if mode == "vision" or pages is not None else 150
                 image = image_words(path, page, lang, dpi, check, emit)
                 correction = 0
@@ -239,6 +254,17 @@ def discover(path, pages, language, mode, check, diagnostic=None):
                     correction = rotation // 90
                     image = image_words(path, page, lang, dpi, check, emit, correction)
                 meta = classify(image)
+                if adaptive_language and dpi < 300 and lang == "eng":
+                    hint = terms(phrase(image))
+                    if "fra" in packs and re.search(
+                        r"etablissements|hospitaliers|ministere|sante|hopitaux|publique",
+                        hint,
+                    ):
+                        lang = "fra"
+                        emit("language_hint", language=lang)
+                    if "por" in packs and re.search(r"hospitais|saude", hint):
+                        lang = "por"
+                        emit("language_hint", language=lang)
                 if dpi < 300 and meta["hospital_terms"]:
                     image = image_words(path, page, lang, 300, check, emit, correction)
                     meta = classify(image)

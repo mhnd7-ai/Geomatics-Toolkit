@@ -1,0 +1,60 @@
+{
+  "mode": "intelligent",
+  "iso": "DZA",
+  "file": "A3.pdf",
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 0,
+  "unlabelled_same_page": 0,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 36,
+      "year": null,
+      "calendar": "gregorian",
+      "raw_year": "",
+      "header": "Établissements Hospitaliers Spécialisés Mère Enfant (EHS), pour atteindre à",
+      "ownership": [
+        "specialized"
+      ],
+      "method": "ocr-discovery",
+      "rule": "wrapped total",
+      "cell_box": [
+        4067.971,
+        2337.767,
+        4315.139,
+        2490.931
+      ],
+      "table_box": [
+        1462.41,
+        2047.561,
+        8511.843,
+        2503.023
+      ],
+      "area": ""
+    }
+  ],
+  "seconds": 502.114,
+  "rss_kib": 30904,
+  "child_kib": 865032,
+  "pages_checked": 127,
+  "sources": {
+    "ocr-discovery": 1
+  },
+  "pages_with_records": [
+    10
+  ],
+  "inventory": {
+    "event": "models",
+    "page": 114,
+    "rotation_ccw": 0,
+    "script": "Latin",
+    "cells": 12,
+    "panels": 1,
+    "seconds": 13.376795968997612,
+    "records": 0
+  },
+  "cpu_seconds": 389.087,
+  "quarantine": 0
+}

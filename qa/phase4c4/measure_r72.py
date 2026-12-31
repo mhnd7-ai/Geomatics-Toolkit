@@ -49,7 +49,7 @@ def processing(path, iso, url, pages, lang, mode="processing"):
                     "INPUT": str(path),
                     "ISO3": iso,
                     "SOURCE": url,
-                    "OCR": {"processing": 3, "discover": 6}.get(mode, 5),
+                    "OCR": {"processing": 3, "discover": 6, "ai_pixels": 10, "local_pixels": 11}.get(mode, 5),
                     "LANG": lang,
                     "PAGES": ",".join(map(str, pages)),
                     "OUTPUT": str(output),

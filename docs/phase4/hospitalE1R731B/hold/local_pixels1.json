@@ -1,0 +1,28 @@
+{
+  "mode": "local_pixels",
+  "iso": "JOR",
+  "file": "1.pdf",
+  "tp": 0,
+  "fp": 0,
+  "fn": 8,
+  "correct_with_year": 0,
+  "unlabelled_same_page": 0,
+  "other_pages": 0,
+  "matches": [],
+  "seconds": 6.232,
+  "rss_kib": 30220,
+  "child_kib": 56068,
+  "pages_checked": 1,
+  "sources": {},
+  "pages_with_records": [],
+  "inventory": {
+    "event": "document",
+    "page": 1,
+    "inventory": {
+      "pixels": 1
+    },
+    "classification": "pixels"
+  },
+  "cpu_seconds": 3.925,
+  "quarantine": 0
+}

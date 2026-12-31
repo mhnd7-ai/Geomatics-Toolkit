@@ -1,0 +1,355 @@
+{
+  "mode": "intelligent",
+  "iso": "SAU",
+  "file": "health-history.pdf",
+  "tp": 12,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 12,
+  "unlabelled_same_page": 0,
+  "other_pages": 627,
+  "matches": [
+    {
+      "value": 31,
+      "year": 1402,
+      "calendar": "hijri",
+      "raw_year": "1402 ـه",
+      "header": "تايفشتسملا",
+      "ownership": [
+        "private"
+      ],
+      "method": "pdf-native",
+      "rule": "column",
+      "cell_box": [
+        4982.149,
+        4457.663,
+        5125.989,
+        4673.249
+      ],
+      "table_box": [
+        2024.262,
+        4168.921,
+        8050.762,
+        8249.542
+      ],
+      "area": ""
+    },
+    {
+      "value": 32,
+      "year": 1403,
+      "calendar": "hijri",
+      "raw_year": "1403 ـه",
+      "header": "تايفشتسملا",
+      "ownership": [
+        "private"
+      ],
+      "method": "pdf-native",
+      "rule": "column",
+      "cell_box": [
+        4982.149,
+        4781.761,
+        5125.989,
+        4997.348
+      ],
+      "table_box": [
+        2024.262,
+        4168.921,
+        8050.762,
+        8249.542
+      ],
+      "area": ""
+    },
+    {
+      "value": 31,
+      "year": 1404,
+      "calendar": "hijri",
+      "raw_year": "1404 ـه",
+      "header": "تايفشتسملا",
+      "ownership": [
+        "private"
+      ],
+      "method": "pdf-native",
+      "rule": "column",
+      "cell_box": [
+        4982.149,
+        5105.86,
+        5125.989,
+        5321.446
+      ],
+      "table_box": [
+        2024.262,
+        4168.921,
+        8050.762,
+        8249.542
+      ],
+      "area": ""
+    },
+    {
+      "value": 40,
+      "year": 1405,
+      "calendar": "hijri",
+      "raw_year": "1405 ـه",
+      "header": "تايفشتسملا",
+      "ownership": [
+        "private"
+      ],
+      "method": "pdf-native",
+      "rule": "column",
+      "cell_box": [
+        4982.149,
+        5429.958,
+        5125.989,
+        5645.544
+      ],
+      "table_box": [
+        2024.262,
+        4168.921,
+        8050.762,
+        8249.542
+      ],
+      "area": ""
+    },
+    {
+      "value": 41,
+      "year": 1406,
+      "calendar": "hijri",
+      "raw_year": "1406 ـه",
+      "header": "تايفشتسملا",
+      "ownership": [
+        "private"
+      ],
+      "method": "pdf-native",
+      "rule": "column",
+      "cell_box": [
+        4982.149,
+        5754.056,
+        5125.989,
+        5969.643
+      ],
+      "table_box": [
+        2024.262,
+        4168.921,
+        8050.762,
+        8249.542
+      ],
+      "area": ""
+    },
+    {
+      "value": 43,
+      "year": 1407,
+      "calendar": "hijri",
+      "raw_year": "1407 ـه",
+      "header": "تايفشتسملا",
+      "ownership": [
+        "private"
+      ],
+      "method": "pdf-native",
+      "rule": "column",
+      "cell_box": [
+        4982.149,
+        6078.155,
+        5125.989,
+        6293.741
+      ],
+      "table_box": [
+        2024.262,
+        4168.921,
+        8050.762,
+        8249.542
+      ],
+      "area": ""
+    },
+    {
+      "value": 55,
+      "year": 1408,
+      "calendar": "hijri",
+      "raw_year": "1408 ـه",
+      "header": "تايفشتسملا",
+      "ownership": [
+        "private"
+      ],
+      "method": "pdf-native",
+      "rule": "column",
+      "cell_box": [
+        4982.149,
+        6402.253,
+        5125.989,
+        6617.84
+      ],
+      "table_box": [
+        2024.262,
+        4168.921,
+        8050.762,
+        8249.542
+      ],
+      "area": ""
+    },
+    {
+      "value": 61,
+      "year": 1409,
+      "calendar": "hijri",
+      "raw_year": "1409 ـه",
+      "header": "تايفشتسملا",
+      "ownership": [
+        "private"
+      ],
+      "method": "pdf-native",
+      "rule": "column",
+      "cell_box": [
+        4982.149,
+        6726.351,
+        5125.989,
+        6941.938
+      ],
+      "table_box": [
+        2024.262,
+        4168.921,
+        8050.762,
+        8249.542
+      ],
+      "area": ""
+    },
+    {
+      "value": 64,
+      "year": 1410,
+      "calendar": "hijri",
+      "raw_year": "1410 ـه",
+      "header": "تايفشتسملا",
+      "ownership": [
+        "private"
+      ],
+      "method": "pdf-native",
+      "rule": "column",
+      "cell_box": [
+        4982.149,
+        7050.45,
+        5125.989,
+        7266.036
+      ],
+      "table_box": [
+        2024.262,
+        4168.921,
+        8050.762,
+        8249.542
+      ],
+      "area": ""
+    },
+    {
+      "value": 66,
+      "year": 1411,
+      "calendar": "hijri",
+      "raw_year": "1411 ـه",
+      "header": "تايفشتسملا",
+      "ownership": [
+        "private"
+      ],
+      "method": "pdf-native",
+      "rule": "column",
+      "cell_box": [
+        4982.149,
+        7374.548,
+        5125.989,
+        7590.135
+      ],
+      "table_box": [
+        2024.262,
+        4168.921,
+        8050.762,
+        8249.542
+      ],
+      "area": ""
+    },
+    {
+      "value": 72,
+      "year": 1412,
+      "calendar": "hijri",
+      "raw_year": "1412 ـه",
+      "header": "تايفشتسملا",
+      "ownership": [
+        "private"
+      ],
+      "method": "pdf-native",
+      "rule": "column",
+      "cell_box": [
+        4982.149,
+        7698.647,
+        5125.989,
+        7914.233
+      ],
+      "table_box": [
+        2024.262,
+        4168.921,
+        8050.762,
+        8249.542
+      ],
+      "area": ""
+    },
+    {
+      "value": 75,
+      "year": 1413,
+      "calendar": "hijri",
+      "raw_year": "1413 ـه",
+      "header": "تايفشتسملا",
+      "ownership": [
+        "private"
+      ],
+      "method": "pdf-native",
+      "rule": "column",
+      "cell_box": [
+        4982.149,
+        8022.745,
+        5125.989,
+        8238.332
+      ],
+      "table_box": [
+        2024.262,
+        4168.921,
+        8050.762,
+        8249.542
+      ],
+      "area": ""
+    }
+  ],
+  "seconds": 14.187,
+  "rss_kib": 28248,
+  "child_kib": 28248,
+  "pages_checked": 232,
+  "sources": {
+    "pdf-native": 639
+  },
+  "pages_with_records": [
+    39,
+    40,
+    50,
+    86,
+    87,
+    99,
+    115,
+    116,
+    118,
+    119,
+    134,
+    135,
+    136,
+    137,
+    140,
+    144,
+    145,
+    146,
+    153,
+    154,
+    159,
+    160
+  ],
+  "inventory": {
+    "event": "document",
+    "page": 232,
+    "inventory": {
+      "image-text-layer": 1,
+      "native": 231
+    },
+    "classification": "mixed"
+  },
+  "cpu_seconds": 6.293,
+  "quarantine": 0
+}

@@ -1,0 +1,109 @@
+{
+  "mode": "intelligent",
+  "iso": "TUN",
+  "file": "TUN.pdf",
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 3,
+  "unlabelled_same_page": 53,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 110,
+      "year": 2023,
+      "calendar": "gregorian",
+      "raw_year": "2023",
+      "header": "تايفشتسملا ةيلحملا",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-native",
+      "rule": "column",
+      "cell_box": [
+        3546.62,
+        6510.899,
+        3714.341,
+        6636.236
+      ],
+      "table_box": [
+        781.48,
+        986.864,
+        8980.624,
+        6655.584
+      ],
+      "area": "Total"
+    },
+    {
+      "value": 35,
+      "year": 2023,
+      "calendar": "gregorian",
+      "raw_year": "2023",
+      "header": "تايفشتسملا ةيوهجلا",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-native",
+      "rule": "column",
+      "cell_box": [
+        4405.141,
+        6510.899,
+        4571.384,
+        6636.236
+      ],
+      "table_box": [
+        781.48,
+        986.864,
+        8980.624,
+        6655.584
+      ],
+      "area": "Total"
+    },
+    {
+      "value": 24,
+      "year": 2023,
+      "calendar": "gregorian",
+      "raw_year": "2023",
+      "header": "تايفشتسملا ةماعلا",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-native",
+      "rule": "column",
+      "cell_box": [
+        6251.193,
+        6510.899,
+        6428.589,
+        6636.236
+      ],
+      "table_box": [
+        781.48,
+        986.864,
+        8980.624,
+        6655.584
+      ],
+      "area": "Total"
+    }
+  ],
+  "seconds": 78.159,
+  "rss_kib": 28396,
+  "child_kib": 249856,
+  "pages_checked": 332,
+  "sources": {
+    "pdf-native": 56
+  },
+  "pages_with_records": [
+    89
+  ],
+  "inventory": {
+    "event": "document",
+    "page": 332,
+    "inventory": {
+      "native": 300,
+      "no-text": 32
+    },
+    "classification": "mixed"
+  },
+  "cpu_seconds": 76.521,
+  "quarantine": 0
+}

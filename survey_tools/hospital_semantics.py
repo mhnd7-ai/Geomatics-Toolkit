@@ -206,6 +206,8 @@ def interpret(words, page, method, turns=0, previous=None):
         ):
             return
         calendar, year_number = date_info(year)
+        if year and not calendar:
+            calendar = "ambiguous"
         title = phrase(rows[origin]) if origin >= 0 else previous["title"]
         owner = owners(header) or owners(context)
         record = {
@@ -255,6 +257,22 @@ def interpret(words, page, method, turns=0, previous=None):
         text = phrase(row)
         t = terms(text)
         dates = year_cells(row)
+        if method == "ocr-ppocr" and columns and not dates:
+            # In an explicitly headed year column keep ambiguous years as
+            # evidence. A dash in the scan is not proof of a Hijri marker.
+            origin = columns[0][0]
+            anchors = [
+                v
+                for v in rows[origin]
+                if terms(v.text) in ("السنة", "year", "annee", "ano")
+            ]
+            if len(anchors) == 1:
+                dates = [
+                    (w, w.text)
+                    for w in row
+                    if abs(w.cx - anchors[0].cx) < height * 2
+                    and re.fullmatch(r"[-– ]*1[34]\d{2}", norm(w.text))
+                ]
         if PUB.search(t):
             publication = dates[0][1] if len(dates) == 1 else ""
             timeline = []
@@ -456,7 +474,22 @@ def interpret(words, page, method, turns=0, previous=None):
                 and not DATE.fullmatch(norm(before.text))
                 and not re.search(r"beds|lits|leitos", terms(phrase(after[:1])))
             ) and norm(token.text) in ("eph", "ehu", "chu"):
-                add(before, i, token.text, "", "", token, "facility acronym", i)
+                # A dated parenthetical breakdown can wrap across lines.
+                # Never carry that year into a following sentence or sector.
+                date = ""
+                if i and k == 1 and ")" in text and "(" not in text:
+                    prior = phrase(rows[i - 1])
+                    match = re.search(
+                        r"\b(?:compte en|counted in) ((?:19|20)\d{2}),[^.()]*\((?:dont|including) [^().]*$",
+                        terms(prior),
+                    )
+                    if match and not re.search(
+                        r"\b(?:19|20)\d{2}\b", text.split(")")[0]
+                    ):
+                        date = match[1]
+                add(before, i, token.text, "", date, token, "facility acronym", i)
+                if date and before in evidence:
+                    evidence[before][0]["date_context"] = prior
             if (
                 k == 1
                 and i

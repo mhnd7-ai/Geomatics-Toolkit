@@ -1,0 +1,58 @@
+{
+  "mode": "local_pixels",
+  "iso": "DZA",
+  "file": "6.pdf",
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 0,
+  "unlabelled_same_page": 0,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 36,
+      "year": null,
+      "calendar": "gregorian",
+      "raw_year": "",
+      "header": "Etablissements Hospitaliers Spécialisés Mére Enfant (EHS), pour atteindre a",
+      "ownership": [
+        "specialized"
+      ],
+      "method": "ocr-discovery",
+      "rule": "wrapped total",
+      "cell_box": [
+        4073.12,
+        2341.798,
+        4320.288,
+        2494.962
+      ],
+      "table_box": [
+        1462.41,
+        2067.715,
+        8516.993,
+        2507.054
+      ],
+      "area": ""
+    }
+  ],
+  "seconds": 3.175,
+  "rss_kib": 30216,
+  "child_kib": 55700,
+  "pages_checked": 1,
+  "sources": {
+    "ocr-discovery": 1
+  },
+  "pages_with_records": [
+    1
+  ],
+  "inventory": {
+    "event": "document",
+    "page": 1,
+    "inventory": {
+      "pixels": 1
+    },
+    "classification": "pixels"
+  },
+  "cpu_seconds": 3.154,
+  "quarantine": 0
+}

@@ -1,0 +1,125 @@
+{
+  "mode": "local_pixels",
+  "iso": "JOR",
+  "file": "0.pdf",
+  "tp": 4,
+  "fp": 0,
+  "fn": 9,
+  "correct_with_year": 0,
+  "unlabelled_same_page": 7,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 60,
+      "year": 2010,
+      "calendar": "gregorian",
+      "raw_year": "2010",
+      "header": "المستشفيات No.of",
+      "ownership": [],
+      "method": "ocr-discovery",
+      "rule": "column",
+      "cell_box": [
+        2740.741,
+        2047.561,
+        2871.795,
+        2116.082
+      ],
+      "table_box": [
+        262.108,
+        1511.487,
+        9401.709,
+        4494.156
+      ],
+      "area": "Amman*"
+    },
+    {
+      "value": 3,
+      "year": null,
+      "calendar": "gregorian",
+      "raw_year": "",
+      "header": "المستشفيات No.of",
+      "ownership": [],
+      "method": "ocr-discovery",
+      "rule": "column",
+      "cell_box": [
+        2809.117,
+        2906.086,
+        2871.795,
+        2970.576
+      ],
+      "table_box": [
+        262.108,
+        1511.487,
+        9401.709,
+        4494.156
+      ],
+      "area": "'"
+    },
+    {
+      "value": 18,
+      "year": null,
+      "calendar": "gregorian",
+      "raw_year": "",
+      "header": "المستشفيات No.of",
+      "ownership": [],
+      "method": "ocr-discovery",
+      "rule": "column",
+      "cell_box": [
+        2740.741,
+        3188.231,
+        2871.795,
+        3256.751
+      ],
+      "table_box": [
+        262.108,
+        1511.487,
+        9401.709,
+        4494.156
+      ],
+      "area": "Irbid"
+    },
+    {
+      "value": 5,
+      "year": null,
+      "calendar": "gregorian",
+      "raw_year": "",
+      "header": "المستشفيات No.of",
+      "ownership": [],
+      "method": "ocr-discovery",
+      "rule": "column",
+      "cell_box": [
+        2814.815,
+        4328.9,
+        2871.795,
+        4397.42
+      ],
+      "table_box": [
+        262.108,
+        1511.487,
+        9401.709,
+        4494.156
+      ],
+      "area": "الكرك‎"
+    }
+  ],
+  "seconds": 11.487,
+  "rss_kib": 29328,
+  "child_kib": 60052,
+  "pages_checked": 1,
+  "sources": {
+    "ocr-discovery": 11
+  },
+  "pages_with_records": [
+    1
+  ],
+  "inventory": {
+    "event": "document",
+    "page": 1,
+    "inventory": {
+      "pixels": 1
+    },
+    "classification": "pixels"
+  },
+  "cpu_seconds": 5.899,
+  "quarantine": 0
+}

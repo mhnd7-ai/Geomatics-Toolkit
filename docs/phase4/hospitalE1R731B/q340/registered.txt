@@ -1,0 +1,9 @@
+EGY processing 56 44.742
+TZA processing 34 10.916
+BDI processing 43 19.614
+STP processing 8 8.786
+R7.3.1-A registered mixed, geometry, vision 3.40.6-Bratislava
+R7.3 registered Processing mixed and cached 3.40.6-Bratislava
+R7.1 registered Processing 3.40.6-Bratislava 8 cases passed
+{"version": "3.40.6-Bratislava", "mode": "local_pixels", "page": "0.pdf", "sha256": "9123cb6c7a5061822ad3ba520ecbdb990940945d0c27e04dc7fbce65e9e6b5d5", "values": [516], "seconds": 11.507954730001074, "rss_kib": 196020, "child_kib": 196020, "methods": ["ocr-discovery"]}
+{"version": "3.40.6-Bratislava", "mode": "ai_pixels", "page": "8.pdf", "sha256": "b07827aac45d706a8f1a7e8623bb90e4922f0ac4f40c22623ae799b6a3b24164", "values": [31, 32, 31, 40, 41, 43, 55, 61, 64, 66, 72, 75], "seconds": 24.870019482001226, "rss_kib": 198156, "child_kib": 751668, "methods": ["ocr-ppocr", "ocr-ppocr", "ocr-ppocr", "ocr-ppocr", "ocr-ppocr", "ocr-ppocr", "ocr-ppocr", "ocr-ppocr", "ocr-ppocr", "ocr-ppocr", "ocr-ppocr", "ocr-ppocr"]}

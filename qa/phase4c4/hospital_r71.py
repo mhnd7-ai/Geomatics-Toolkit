@@ -1,6 +1,6 @@
 """Exercise registered Processing plugin using synthetic image-only and mixed pages."""
-
 import json
+import os
 import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -114,6 +114,9 @@ def verify():
             assert all(r["cell_box"] and r["table_box"] for r in discovered)
             assert len(run("geometry", mixed, 7)) == 2
             assert len(run("vision", scan, 8)) == 4
+            assert len(run("local", scan, 11)) == 4
+            if not os.environ.get("SURVEY_DOCUMENT_PYTHON"):
+                assert len(run("optional", scan, 10)) == 4
             print(
                 "R7.3.1-A registered mixed, geometry, vision",
                 Qgis.QGIS_VERSION,

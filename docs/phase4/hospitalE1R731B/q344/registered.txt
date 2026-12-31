@@ -1,0 +1,9 @@
+EGY processing 56 39.679
+TZA processing 34 12.043
+BDI processing 43 19.604
+STP processing 8 9.271
+R7.3.1-A registered mixed, geometry, vision 3.44.16-Solothurn
+R7.3 registered Processing mixed and cached 3.44.16-Solothurn
+R7.1 registered Processing 3.44.16-Solothurn 8 cases passed
+{"version": "3.44.16-Solothurn", "mode": "local_pixels", "page": "0.pdf", "sha256": "9123cb6c7a5061822ad3ba520ecbdb990940945d0c27e04dc7fbce65e9e6b5d5", "values": [516], "seconds": 10.681855097001971, "rss_kib": 260260, "child_kib": 260260, "methods": ["ocr-discovery"]}
+{"version": "3.44.16-Solothurn", "mode": "ai_pixels", "page": "8.pdf", "sha256": "b07827aac45d706a8f1a7e8623bb90e4922f0ac4f40c22623ae799b6a3b24164", "values": [31, 32, 31, 40, 41, 43, 55, 61, 64, 66, 72, 75], "seconds": 24.398310919001233, "rss_kib": 262228, "child_kib": 822868, "methods": ["ocr-ppocr", "ocr-ppocr", "ocr-ppocr", "ocr-ppocr", "ocr-ppocr", "ocr-ppocr", "ocr-ppocr", "ocr-ppocr", "ocr-ppocr", "ocr-ppocr", "ocr-ppocr", "ocr-ppocr"]}
