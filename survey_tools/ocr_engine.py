@@ -241,6 +241,109 @@ ARABIC_DECIMAL_SEP = "٫"
 LATIN_THOUSANDS_SEP = ","
 LATIN_DECIMAL_SEP = "."
 
+# Egyptian governorate Arabic to English mapping (for name normalization)
+EGYPT_GOVERNORATES_AR_TO_EN = {
+    "القاهرة": "Cairo",
+    "الإسكندرية": "Alexandria",
+    "بورسعيد": "Port Said",
+    "السويس": "Suez",
+    "الإسماعيلية": "Ismailia",
+    "دمياط": "Damietta",
+    "الدقهلية": "Dakahlia",
+    "الشرقية": "Sharkia",
+    "القليوبية": "Kalyoubia",
+    "كفر الشيخ": "Kafr El Sheikh",
+    "الغربية": "Gharbia",
+    "المنوفية": "Menoufia",
+    "البحيرة": "Behera",
+    "الجيزة": "Giza",
+    "بني سويف": "Beni Suef",
+    "الفيوم": "Fayoum",
+    "المنيا": "Menia",
+    "أسيوط": "Asyut",
+    "سوهاج": "Sohag",
+    "قنا": "Qena",
+    "أسوان": "Aswan",
+    "مطروح": "Matrouh",
+    "الوادي الجديد": "El Wadi El Gidid",
+    "البحر الأحمر": "Red Sea",
+    "شمال سيناء": "North Sinai",
+    "جنوب سيناء": "South Sinai",
+    "الأقصر": "Luxor",
+    # Common OCR variants
+    "القاهره": "Cairo",
+    "الاسكندريه": "Alexandria",
+    "الاسكندرية": "Alexandria",
+    "بور سعيد": "Port Said",
+    "السويس": "Suez",
+    "الاسماعيليه": "Ismailia",
+    "الاسماعيلية": "Ismailia",
+    "دمياط": "Damietta",
+    "الدقهليه": "Dakahlia",
+    "الدقهلية": "Dakahlia",
+    "الشرقيه": "Sharkia",
+    "الشرقية": "Sharkia",
+    "القليوبيه": "Kalyoubia",
+    "القليوبية": "Kalyoubia",
+    "كفر الشيخ": "Kafr El Sheikh",
+    "كفرالشيخ": "Kafr El Sheikh",
+    "الغربيه": "Gharbia",
+    "الغربية": "Gharbia",
+    "المنوفيه": "Menoufia",
+    "المنوفية": "Menoufia",
+    "البحيره": "Behera",
+    "البحيرة": "Behera",
+    "الجيزه": "Giza",
+    "الجيزة": "Giza",
+    "بني سويف": "Beni Suef",
+    "بنى سويف": "Beni Suef",
+    "الفيوم": "Fayoum",
+    "المنيا": "Menia",
+    "اسيوط": "Asyut",
+    "أسيوط": "Asyut",
+    "سوهاج": "Sohag",
+    "قنا": "Qena",
+    "اسوان": "Aswan",
+    "أسوان": "Aswan",
+    "مطروح": "Matrouh",
+    "الوادي الجديد": "El Wadi El Gidid",
+    "الوادى الجديد": "El Wadi El Gidid",
+    "البحر الاحمر": "Red Sea",
+    "البحر الأحمر": "Red Sea",
+    "شمال سيناء": "North Sinai",
+    "جنوب سيناء": "South Sinai",
+    "الاقصر": "Luxor",
+    "الأقصر": "Luxor",
+    # Abbreviated OCR variants
+    "القاه": "Cairo",
+    "الاسك": "Alexandria",
+    "بور": "Port Said",
+    "السويس": "Suez",
+    "الاسماع": "Ismailia",
+    "الاسماعيل": "Ismailia",
+    "الدقهل": "Dakahlia",
+    "الشرقيه": "Sharkia",
+    "القليوب": "Kalyoubia",
+    "كفر": "Kafr El Sheikh",
+    "الغربية": "Gharbia",
+    "المنوفيه": "Menoufia",
+    "البحيرة": "Behera",
+    "الجيزه": "Giza",
+    "بني": "Beni Suef",
+    "المنيا": "Menia",
+    "اسيوط": "Asyut",
+    "سوهاج": "Sohag",
+    "اسوان": "Aswan",
+    "مطروح": "Matrouh",
+    "الوادي": "El Wadi El Gidid",
+    "الوادى": "El Wadi El Gidid",
+    "البحر": "Red Sea",
+    "شمال": "North Sinai",
+    "جنوب": "South Sinai",
+    "الاقصر": "Luxor",
+    " الاقصر": "Luxor",
+}
+
 DIGIT_MAP = {}
 for i, d in enumerate(ARABIC_INDIC_DIGITS):
     DIGIT_MAP[d] = str(i)
@@ -270,6 +373,37 @@ def normalize_arabic_text(text: str) -> str:
     # Remove diacritics (harakat)
     text = re.sub(r"[\u064B-\u065F\u0670]", "", text)
     return text
+
+
+def normalize_egypt_governorate_name(name: str) -> str:
+    """Normalize Egyptian governorate name to canonical English form."""
+    if not name:
+        return name
+    
+    # Clean the name
+    name = name.strip()
+    name = re.sub(r"[\u200e\u200f]", "", name)  # Remove LTR/RTL marks
+    name = re.sub(r"\s+", " ", name)  # Normalize whitespace
+    
+    # Try exact match first
+    if name in EGYPT_GOVERNORATES_AR_TO_EN:
+        return EGYPT_GOVERNORATES_AR_TO_EN[name]
+    
+    # Try case-insensitive match for English names
+    name_lower = name.lower()
+    for ar_name, en_name in EGYPT_GOVERNORATES_AR_TO_EN.items():
+        if name_lower == ar_name.lower() or name_lower == en_name.lower():
+            return en_name
+    
+    # Try partial match for abbreviated OCR results
+    for ar_name, en_name in EGYPT_GOVERNORATES_AR_TO_EN.items():
+        if ar_name in name or name in ar_name:
+            return en_name
+        if en_name.lower() in name.lower() or name.lower() in en_name.lower():
+            return en_name
+    
+    # Return original if no match
+    return name
 
 
 def detect_language(text: str) -> str:
@@ -1469,7 +1603,8 @@ class OCREngine:
                 best_result = None
                 best_confidence = 0.0
 
-                for dpi in [200, 300, 400, 600]:
+                # Use fewer DPI options for speed (300 and 400 are typically best for tables)
+                for dpi in [300, 400]:
                     if dpi > self.max_dpi:
                         break
 
@@ -1494,8 +1629,8 @@ class OCREngine:
                     processed_path = tmp_path / f"page_{page_num}_{dpi}_processed.png"
                     preprocess_image(img_path, prep_strategy, processed_path)
 
-                    # Run OCR with multiple PSM modes
-                    for psm in [6, 4, 11, 12]:
+                    # Run OCR with fewer PSM modes for speed (6 and 4 are best for tables)
+                    for psm in [6, 4]:
                         self.check_fn()
                         try:
                             text, words, lines = run_tesseract(
@@ -1520,9 +1655,11 @@ class OCREngine:
                             # Score table structure quality
                             table_score = 0.0
                             for table in tables:
-                                # Prefer tables with 8+ columns (typical for hospital tables)
+                                # Base score for having a table detected
+                                table_score += 0.5
+                                # Prefer tables with 7+ columns (typical for hospital tables)
                                 max_col = max((c.col for c in table.cells), default=0)
-                                if max_col >= 7:
+                                if max_col >= 6:
                                     table_score += 1.0
                                 # Prefer tables with consistent row structure
                                 data_cells = [c for c in table.cells if not c.header]
@@ -1618,7 +1755,33 @@ class OCREngine:
                 if not filtered_header_rows:
                     filtered_header_rows = header_row_indices
                 
-                last_header_row = filtered_header_rows[-1] if filtered_header_rows else 0
+                # Combine multi-row headers: if adjacent rows have complementary headers, merge them
+                combined_header_rows = []
+                i = 0
+                while i < len(filtered_header_rows):
+                    row_idx = filtered_header_rows[i]
+                    row_header_cells = [c for c in header_cells if c.row == row_idx]
+                    # Check if next row has headers for columns not covered by this row
+                    if i + 1 < len(filtered_header_rows):
+                        next_row_idx = filtered_header_rows[i + 1]
+                        next_row_cells = [c for c in header_cells if c.row == next_row_idx]
+                        # If this row has few cells and next row fills gaps, combine them
+                        this_cols = set(c.col for c in row_header_cells)
+                        next_cols = set(c.col for c in next_row_cells)
+                        if len(this_cols) < 4 and len(next_cols) > len(this_cols):
+                            # Combine these two rows
+                            combined_row_idx = row_idx
+                            i += 2  # Skip next row
+                        else:
+                            combined_row_idx = row_idx
+                            i += 1
+                    else:
+                        combined_row_idx = row_idx
+                        i += 1
+                    combined_header_rows.append(combined_row_idx)
+                
+                # Use combined header rows, last one is the main header
+                last_header_row = combined_header_rows[-1] if combined_header_rows else (filtered_header_rows[-1] if filtered_header_rows else 0)
                 
                 # Column headers from all header rows (prefer explicit labels)
                 col_headers = {}
@@ -1629,7 +1792,10 @@ class OCREngine:
                 # Find the hospital count column
                 hospital_col = None
                 
-                # Priority 1: Column with explicit hospital label
+                # Get data rows
+                data_rows = [r for r in set(c.row for c in table.cells) if r > last_header_row]
+                
+                # Priority 1: Column with explicit hospital label in headers
                 for col_idx, header_text in col_headers.items():
                     if any(kw in header_text.lower() for kw in ['hospital', 'مستشفى', 'hospitals', 'المستشفيات']):
                         # Verify this column has small integer values (hospital counts)
@@ -1644,10 +1810,9 @@ class OCREngine:
                             hospital_col = col_idx
                             break
                 
-                # Priority 2: Column before the rightmost name column in data rows
-                if hospital_col is None:
+                # Priority 2: Analyze data rows directly to find hospital column
+                if hospital_col is None and data_rows:
                     # Find name columns (rightmost non-numeric columns in data rows)
-                    data_rows = [r for r in set(c.row for c in table.cells) if r > last_header_row]
                     name_cols = set()
                     for row_idx in data_rows[:5]:  # Check first few data rows
                         row_cells = [c for c in table.cells if c.row == row_idx and not c.header]
@@ -1666,37 +1831,44 @@ class OCREngine:
                         candidate_cols = [c for c in numeric_cols if c < max_name_col]
                         if candidate_cols:
                             hospital_col = max(candidate_cols)
-                
-                # Priority 3: Column with small integer values (hospital counts)
-                if hospital_col is None:
-                    numeric_cols = set()
-                    for cell in table.cells:
-                        if cell.row > last_header_row and parse_numeric_value(cell.text) is not None:
-                            numeric_cols.add(cell.col)
                     
-                    # Score columns by value range (hospital counts are small integers)
-                    best_col = None
-                    best_score = -1
-                    for col_idx in numeric_cols:
-                        col_values = []
+                    # If still not found, score numeric columns by value pattern
+                    if hospital_col is None:
+                        numeric_cols = set()
                         for cell in table.cells:
-                            if cell.col == col_idx and cell.row > last_header_row:
-                                val = parse_numeric_value(cell.text)
-                                if val is not None:
-                                    col_values.append(val)
-                        if col_values:
-                            # Prefer columns with values mostly < 500
-                            small_count = sum(1 for v in col_values if 0 < v < 500)
-                            score = small_count / len(col_values) if col_values else 0
-                            if score > best_score:
-                                best_score = score
-                                best_col = col_idx
-                    if best_col is not None and best_score > 0.5:
-                        hospital_col = best_col
+                            if cell.row > last_header_row and parse_numeric_value(cell.text) is not None:
+                                numeric_cols.add(cell.col)
+                        
+                        # Score columns by value range (hospital counts are small integers < 500)
+                        best_col = None
+                        best_score = -1
+                        for col_idx in numeric_cols:
+                            col_values = []
+                            for cell in table.cells:
+                                if cell.col == col_idx and cell.row > last_header_row:
+                                    val = parse_numeric_value(cell.text)
+                                    if val is not None:
+                                        col_values.append(val)
+                            if col_values:
+                                # Prefer columns with values mostly < 500
+                                small_count = sum(1 for v in col_values if 0 < v < 500)
+                                score = small_count / len(col_values) if col_values else 0
+                                # Also prefer columns that are rightmost (before name columns)
+                                if name_cols:
+                                    max_name_col = max(name_cols)
+                                    if col_idx < max_name_col:
+                                        score += 0.2
+                                if score > best_score:
+                                    best_score = score
+                                    best_col = col_idx
+                        if best_col is not None and best_score > 0.5:
+                            hospital_col = best_col
 
-                # Group cells by row
+                # Group NON-HEADER cells by row (data cells only)
                 rows = {}
                 for cell in table.cells:
+                    if cell.header:
+                        continue
                     if cell.row not in rows:
                         rows[cell.row] = {}
                     rows[cell.row][cell.col] = cell
@@ -1707,14 +1879,44 @@ class OCREngine:
                 for row_idx in sorted(data_row_indices):
                     row_cells = rows[row_idx]
                     
-                    # Find row header (governorate name) - rightmost non-numeric column
+                    # Find row header (governorate name) - prefer Arabic name column (rightmost) for Egyptian tables
                     row_header = None
                     cols_in_row = sorted(row_cells.keys())
+                    
+                    # For Egyptian tables: Arabic name is typically in the rightmost column
+                    # English name is in leftmost column
+                    # Check rightmost non-numeric first (Arabic name)
                     for col_idx in reversed(cols_in_row):
                         cell = row_cells[col_idx]
                         if cell.text and parse_numeric_value(cell.text) is None:
-                            row_header = cell.text
-                            break
+                            # Check if text is primarily Arabic script (more reliable for Egyptian tables)
+                            arabic_chars = sum(1 for c in cell.text if '\u0600' <= c <= '\u06FF')
+                            latin_chars = sum(1 for c in cell.text if 'A' <= c <= 'Z' or 'a' <= c <= 'z')
+                            if arabic_chars > 0:
+                                row_header = cell.text
+                                break
+                    
+                    # Fallback: leftmost non-numeric (English name)
+                    if row_header is None:
+                        for col_idx in cols_in_row:
+                            cell = row_cells[col_idx]
+                            if cell.text and parse_numeric_value(cell.text) is None:
+                                latin_chars = sum(1 for c in cell.text if 'A' <= c <= 'Z' or 'a' <= c <= 'z')
+                                if latin_chars > 0:
+                                    row_header = cell.text
+                                    break
+                    
+                    # Final fallback: any non-numeric text
+                    if row_header is None:
+                        for col_idx in reversed(cols_in_row):
+                            cell = row_cells[col_idx]
+                            if cell.text and parse_numeric_value(cell.text) is None:
+                                row_header = cell.text
+                                break
+                    
+                    # Normalize governorate name for Egyptian tables
+                    if row_header and context.get("iso3") == "EGY":
+                        row_header = normalize_egypt_governorate_name(row_header)
                     
                     # Extract hospital count from hospital column
                     if hospital_col is not None and hospital_col in row_cells:
