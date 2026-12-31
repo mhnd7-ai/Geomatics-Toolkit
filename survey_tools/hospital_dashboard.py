@@ -4,7 +4,7 @@ import csv
 import html
 import json
 from collections import Counter
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -97,7 +97,7 @@ def snapshot(root, folder):
                 "last_verified": live.get(iso),
                 "sha256": r["sha256"],
                 "reason": r["missing_reason"],
-                "old": bool(valid and date.today().year - r["year"] > 5),
+                "old": bool(valid and datetime.now(timezone.utc).year - r["year"] > 5),
                 "categories": encode(groups),
                 "lon": x,
                 "lat": y,

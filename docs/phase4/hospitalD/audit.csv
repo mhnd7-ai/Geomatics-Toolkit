@@ -1,4 +1,4 @@
-﻿iso3,country,decision,status,value,year,older_than_five,publication_only,checked,publisher,url,gap_evidence,directory
+iso3,country,decision,status,value,year,older_than_five,publication_only,checked,publisher,url,gap_evidence,directory
 AFG,Afghanistan,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,https://afg.gov.af/ministry/nsia
 AGO,Angola,PARTIAL,missing,,,False,,False,,,2021 Table 4.2 hospital columns sum to 230 across 18 provinces. Table 4.3 lists private clinics without comparable hospital coverage.,https://www.ine.gov.ao/
 ALB,Albania,INTERNATIONAL_COMPILATION,annual series,65,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.instat.gov.al/

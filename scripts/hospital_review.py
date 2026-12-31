@@ -13,47 +13,16 @@ from survey_tools.hospital_national import DOCUMENTS, RECORDS, provinces
 ROOT = Path(__file__).resolve().parents[1] / "docs/phase4"
 BASE = ROOT / "hospitalB"
 AS_OF = date(2026, 12, 30)
-CONFLICT = {"IND", "MDG", "GMB"}
-PARTIAL = {
-    "IRQ",
-    "KWT",
-    "BGD",
-    "PAK",
-    "THA",
-    "GBR",
-    "NOR",
-    "DNK",
-    "IRN",
-    "NGA",
-    "ZAF",
-    "MAR",
-    "DZA",
-    "TUN",
-    "LBY",
-    "ETH",
-    "AGO",
-    "BLZ",
-    "SLB",
-    "KNA",
-    "SLE",
-    "LBN",
-    "NAM",
-    "URY",
-    "GHA",
-    "BOL",
-    "CMR",
-    "BHS",
-    "JAM",
-    "ATG",
-    "FJI",
-    "MYS",
-    "MNG",
-    "BEN",
-    "KHM",
-    "GTM",
-    "MDV",
-    "VCT",
-}
+
+# Load classifications from configurable file
+CLASSIFICATIONS_PATH = ROOT / "hospitalE1" / "classifications.json"
+with CLASSIFICATIONS_PATH.open(encoding="utf8") as f:
+    CLASSIFICATIONS = json.load(f)
+
+CONFLICT = set(CLASSIFICATIONS["conflict_countries"])
+PARTIAL = set(CLASSIFICATIONS["partial_countries"])
+SPECIAL_CASES = CLASSIFICATIONS["special_cases"]
+PUBLISHER_CLASSIFICATIONS = CLASSIFICATIONS["publisher_classifications"]
 
 
 def by_iso(path):
@@ -89,10 +58,10 @@ def review(row):
         return "PARTIAL" if iso in PARTIAL else "UNAVAILABLE"
     if row["status"] == "legacy publication snapshot":
         return "HISTORICAL"
-    if row["publisher"] in RECORDS:
-        return RECORDS[row["publisher"]][3]
-    if iso == "KEN":
-        return "OFFICIAL_DERIVED"
+    if row["publisher"] in PUBLISHER_CLASSIFICATIONS:
+        return PUBLISHER_CLASSIFICATIONS[row["publisher"]]
+    if iso in SPECIAL_CASES:
+        return SPECIAL_CASES[iso]["classification"]
     if row["scope"] == "official national statistics":
         return "OFFICIAL_NATIONAL"
     if row["scope"] == "international compilation":

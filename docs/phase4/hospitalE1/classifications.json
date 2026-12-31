@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "description": "Hospital review classifications and exceptions. Editable and verifiable.",
+  "conflict_countries": [
+    "IND", "MDG", "GMB"
+  ],
+  "partial_countries": [
+    "IRQ", "KWT", "BGD", "PAK", "THA", "GBR", "NOR", "DNK", "IRN", "NGA",
+    "ZAF", "MAR", "DZA", "TUN", "LBY", "ETH", "AGO", "BLZ", "SLB", "KNA",
+    "SLE", "LBN", "NAM", "URY", "GHA", "BOL", "CMR", "BHS", "JAM", "ATG",
+    "FJI", "MYS", "MNG", "BEN", "KHM", "GTM", "MDV", "VCT"
+  ],
+  "special_cases": {
+    "KEN": {
+      "classification": "OFFICIAL_DERIVED",
+      "reason": "Derived from multiple official levels"
+    },
+    "ZMB": {
+      "classification": "OFFICIAL_DERIVED",
+      "reason": "NHSP revised Feb 2023 PDF p.30. December 2021, levels 4/3/2/1 plus mini hospitals (7+7+36+100+62). Excludes centres and posts. Standard levels alone 150."
+    }
+  },
+  "publisher_classifications": {
+    "Malaysia Ministry of Health": "OFFICIAL_DERIVED",
+    "Belize Ministry of Finance": "OFFICIAL_DERIVED",
+    "Tanzania NBS PHC": "OFFICIAL_NATIONAL",
+    "Burundi INSBU": "OFFICIAL_NATIONAL",
+    "Equatorial Guinea MPDE": "OFFICIAL_NATIONAL",
+    "São Tomé and Príncipe MOH": "OFFICIAL_NATIONAL",
+    "Eritrea national report to UN": "OFFICIAL_NATIONAL",
+    "Somalia National Economic Council": "OFFICIAL_NATIONAL",
+    "World Bank FSM PER": "INTERNATIONAL_COMPILATION",
+    "WHO EMRO Syria CCS": "INTERNATIONAL_COMPILATION",
+    "World Bank Yemen project": "INTERNATIONAL_COMPILATION",
+    "Zambia Ministry of Health NHSP": "OFFICIAL_DERIVED"
+  }
+}

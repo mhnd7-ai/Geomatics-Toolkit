@@ -15,6 +15,7 @@ from survey_tools.hospital_dashboard import export, snapshot
 from survey_tools.hospital_engine import (
     PERIOD,
     baseline,
+    current,
     enqueue,
     refresh,
     session,
@@ -26,8 +27,10 @@ MATRIX = BASE / "docs/phase4/hospitalC/matrix"
 
 def rediscover(root, iso):
     # Only pinned public directory URLs. No crawl of third-party links, code or documents.
-    index, _, _ = baseline(MATRIX)
+    # Use current accepted data (Hospital D verified editions) instead of Hospital C baseline.
+    seed, _, _ = baseline(MATRIX)
     with session(root) as db:
+        accepted = current(db, seed)
         db.execute(
             "CREATE TABLE IF NOT EXISTS research(iso TEXT PRIMARY KEY,checked REAL)"
         )
@@ -38,7 +41,8 @@ def rediscover(root, iso):
                 "SELECT iso FROM research WHERE checked>?", (now - 7 * 86400,)
             )
         }
-        for code, record in index.items():
+        for code, record in accepted.items():
+            # Skip if recently checked or if country has a hospital count (unless specific country requested)
             if code in recent or (code != iso if iso else record["hospitals"] != ""):
                 continue
             with db:
