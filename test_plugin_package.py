@@ -8,6 +8,13 @@ from zipfile import ZipFile
 from scripts.build_plugin import PLUGIN, build
 
 
+def _normalize_text(content, name):
+    """Normalize line endings for text files to handle cross-platform zip differences."""
+    if name.endswith((".py", ".json", ".txt", ".md", ".cfg", ".ini")):
+        return content.replace(b"\r\n", b"\n")
+    return content
+
+
 class PackageTests(unittest.TestCase):
     def test_download_matches_sources(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -15,7 +22,9 @@ class PackageTests(unittest.TestCase):
             with ZipFile(PLUGIN.parent / "dist" / built.name) as actual, ZipFile(built) as expected:
                 self.assertEqual(sorted(actual.namelist()), sorted(expected.namelist()))
                 for name in expected.namelist():
-                    self.assertEqual(actual.read(name), expected.read(name), name)
+                    actual_content = _normalize_text(actual.read(name), name)
+                    expected_content = _normalize_text(expected.read(name), name)
+                    self.assertEqual(actual_content, expected_content, name)
 
     def test_installable_and_reproducible(self):
         with tempfile.TemporaryDirectory() as directory:
