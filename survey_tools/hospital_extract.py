@@ -349,6 +349,7 @@ def extract_file(
         
 # For enhanced OCR mode, pre-extract all candidates once
         enhanced_candidates_by_page = {}
+        pdf_ocr_mode = ocr
         if ocr == "enhanced" and fmt == "pdf":
             try:
                 from .ocr_engine import OCREngine
@@ -370,9 +371,11 @@ def extract_file(
             except Exception as e:
                 import sys
                 print(f"Enhanced OCR extraction failed: {e}", file=sys.stderr)
+            # Prevent duplicate processing in pdf() - we already extracted candidates
+            pdf_ocr_mode = "enhanced_precomputed"
         
         # Handle both legacy and new OCR engine outputs
-        pdf_stream = pdf(local, check, pages, ocr, language)
+        pdf_stream = pdf(local, check, pages, pdf_ocr_mode, language)
         
         def _cells_from_pdf():
             for item in pdf_stream:
@@ -419,7 +422,6 @@ def extract_file(
                     for cell in text_cells(page, method, text, check, column, width):
                         yield cell
         
-        stream = _cells_from_pdf() if fmt == "pdf" else table_cells(local, fmt, check, model)
         stream = _cells_from_pdf() if fmt == "pdf" else table_cells(local, fmt, check, model)
         for cell in stream:
             check()

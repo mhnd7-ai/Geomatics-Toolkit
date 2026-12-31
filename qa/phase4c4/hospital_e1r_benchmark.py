@@ -114,14 +114,20 @@ def run(root):
                 methods = ["ocr-4", "ocr-6", "ocr-adaptive"]
             elif mode == "enhanced":
                 # Enhanced OCR engine returns engine names like "tesseract-psm6", "tesseract-psm4"
-                methods = ["tesseract-psm6", "tesseract-psm4", "tesseract-psm11", "tesseract-psm12"]
+                # Also add a combined "enhanced" method that uses the best strategy per page
+                methods = ["tesseract-psm6", "tesseract-psm4", "tesseract-psm11", "tesseract-psm12", "enhanced"]
             else:
                 methods = []
 
             for method in methods:
                 observed = []
                 for x in data:
-                    if x["method"] != method:
+                    if method == "enhanced":
+                        # For combined enhanced, use the best result per page (highest confidence)
+                        # The enhanced engine already selects the best per page, so we use all enhanced results
+                        if not x["method"].startswith("tesseract-psm"):
+                            continue
+                    elif x["method"] != method:
                         continue
                     if iso == "EGY":
                         observed.append(

@@ -56,12 +56,13 @@ def egypt(cache, audit, check):
     from copy import deepcopy
     from .capmas_health_2024 import OBSERVATIONS, SOURCE
     _latest_egypt(cache,audit,check)
-    if "capmas_hospitals" in audit["national"]:
-        return
-    archived = deepcopy(OBSERVATIONS)
-    archived["origin"] = "bundled_snapshot"
-    audit["national"]["capmas_hospitals"] = archived
-    audit["receipts"]["CAPMAS hospitals"] = dict(SOURCE)
+    cap = audit["national"].get("capmas_hospitals")
+    # Use bundled snapshot if no data, or if governorates parsing failed
+    if not cap or not cap.get("governorates"):
+        archived = deepcopy(OBSERVATIONS)
+        archived["origin"] = "bundled_snapshot"
+        audit["national"]["capmas_hospitals"] = archived
+        audit["receipts"]["CAPMAS hospitals"] = dict(SOURCE)
 
 
 def _latest_egypt(cache, audit, check):

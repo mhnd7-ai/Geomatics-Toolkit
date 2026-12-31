@@ -64,7 +64,7 @@ class HospitalExtract(QgsProcessingAlgorithm):
             "gpkg",
             "shp",
         ),
-        "OCR": ("auto", "never", "always"),
+        "OCR": ("auto", "never", "always", "enhanced"),
         "CALENDAR": ("gregorian", "buddhist", "hijri", "solar_hijri"),
         "DECIMAL": (".", ","),
     }

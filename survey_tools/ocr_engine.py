@@ -339,6 +339,7 @@ EGYPT_GOVERNORATES_AR_TO_EN = {
     "المنوفيه": "Menoufia",
     "البحيرة": "Behera",
     "الجيزه": "Giza",
+    "الجيز": "Giza",
     "بني": "Beni Suef",
     "المنيا": "Menia",
     "اسيوط": "Asyut",
@@ -352,6 +353,87 @@ EGYPT_GOVERNORATES_AR_TO_EN = {
     "جنوب": "South Sinai",
     "الاقصر": "Luxor",
     " الاقصر": "Luxor",
+    # English OCR variants and common misspellings
+    "Alshargia": "Sharkia",
+    "Alsharqia": "Sharkia",
+    "Al Sharqia": "Sharkia",
+    "Ash Sharqiyah": "Sharkia",
+    "Bani Suef": "Beni Suef",
+    "Bani Suwayf": "Beni Suef",
+    "Beni Suwayf": "Beni Suef",
+    "Bani Sweif": "Beni Suef",
+    "Beni Sweif": "Beni Suef",
+    "El Wady": "El Wadi El Gidid",
+    "Elwady": "El Wadi El Gidid",
+    "El Wadi": "El Wadi El Gidid",
+    "Elwadi": "El Wadi El Gidid",
+    "Al Wadi Al Jadid": "El Wadi El Gidid",
+    "Al Wadi Al Gidid": "El Wadi El Gidid",
+    "New Valley": "El Wadi El Gidid",
+    "Sinaa": "South Sinai",
+    "Sinai": "South Sinai",
+    "North Sina": "North Sinai",
+    "South Sina": "South Sinai",
+    "Luxour": "Luxor",
+    "Luxur": "Luxor",
+    "El Luxor": "Luxor",
+    "Al Uqsur": "Luxor",
+    "Al Menya": "Menia",
+    "El Menya": "Menia",
+    "El Minya": "Menia",
+    "Al Minya": "Menia",
+    "Al Fayoum": "Fayoum",
+    "El Fayoum": "Fayoum",
+    "Al Qalyubia": "Kalyoubia",
+    "El Qalyubia": "Kalyoubia",
+    "Al Qalyubiya": "Kalyoubia",
+    "El Qalyubiya": "Kalyoubia",
+    "Al Gharbia": "Gharbia",
+    "El Gharbia": "Gharbia",
+    "Al Dakahlia": "Dakahlia",
+    "El Dakahlia": "Dakahlia",
+    "Al Behera": "Behera",
+    "El Behera": "Behera",
+    "Al Menoufia": "Menoufia",
+    "El Menoufia": "Menoufia",
+    "Al Kafr El Sheikh": "Kafr El Sheikh",
+    "El Kafr El Sheikh": "Kafr El Sheikh",
+    "Al Ismailia": "Ismailia",
+    "El Ismailia": "Ismailia",
+    "Al Port Said": "Port Said",
+    "El Port Said": "Port Said",
+    "Al Suez": "Suez",
+    "El Suez": "Suez",
+    "Al Damietta": "Damietta",
+    "El Damietta": "Damietta",
+    "Al Red Sea": "Red Sea",
+    "El Red Sea": "Red Sea",
+    "Al Matrouh": "Matrouh",
+    "El Matrouh": "Matrouh",
+    "Al Aswan": "Aswan",
+    "El Aswan": "Aswan",
+    "Al Qena": "Qena",
+    "El Qena": "Qena",
+    "Al Sohag": "Sohag",
+    "El Sohag": "Sohag",
+    "Al Asyut": "Asyut",
+    "El Asyut": "Asyut",
+    "Al Menia": "Menia",
+    "El Menia": "Menia",
+    "Al Fayum": "Fayoum",
+    "El Fayum": "Fayoum",
+    "Al Bani Suef": "Beni Suef",
+    "El Bani Suef": "Beni Suef",
+    "Al Wadi El Gidid": "El Wadi El Gidid",
+    "El Wadi El Gidid": "El Wadi El Gidid",
+    "Al Sharkia": "Sharkia",
+    "El Sharkia": "Sharkia",
+    "Al Giza": "Giza",
+    "El Giza": "Giza",
+    "Al Cairo": "Cairo",
+    "El Cairo": "Cairo",
+    "Al Alexandria": "Alexandria",
+    "El Alexandria": "Alexandria",
 }
 
 DIGIT_MAP = {}
@@ -405,11 +487,28 @@ def normalize_egypt_governorate_name(name: str) -> str:
         if name_lower == ar_name.lower() or name_lower == en_name.lower():
             return en_name
     
-    # Try partial match for abbreviated OCR results
-    for ar_name, en_name in EGYPT_GOVERNORATES_AR_TO_EN.items():
-        if ar_name in name or name in ar_name:
+    # Special handling for North/South Sinai - check for directional qualifier + Sinai
+    # This prevents "North Sinai" from matching "South Sinai" and vice versa
+    if "north" in name_lower and "sinai" in name_lower:
+        return "North Sinai"
+    if "south" in name_lower and "sinai" in name_lower:
+        return "South Sinai"
+    if "شمال" in name and "سيناء" in name:
+        return "North Sinai"
+    if "جنوب" in name and "سيناء" in name:
+        return "South Sinai"
+    
+    # Try partial match for abbreviated OCR results (but be more careful)
+    # Sort by length descending to match longer names first
+    sorted_names = sorted(EGYPT_GOVERNORATES_AR_TO_EN.items(), key=lambda x: -len(x[0]))
+    for ar_name, en_name in sorted_names:
+        # Only match if the Arabic name is a significant portion of the input
+        if ar_name in name and len(ar_name) >= 3:
             return en_name
-        if en_name.lower() in name.lower() or name.lower() in en_name.lower():
+        # For English names, require word boundary or significant match
+        en_lower = en_name.lower()
+        if en_lower in name_lower and len(en_lower) >= 4:
+            # Check it's not a substring match that's too short
             return en_name
     
     # Return original if no match
@@ -1941,12 +2040,23 @@ class OCREngine:
                     if row_header and context.get("iso3") == "EGY":
                         row_header = normalize_egypt_governorate_name(row_header)
                     
+                    # Detect total rows (national totals) - they should have empty area
+                    is_total_row = False
+                    if row_header:
+                        row_header_lower = row_header.lower()
+                        total_indicators = ["total", "الإجمالي", "sum", "مجموع", "grand total", "الإجمالى"]
+                        if any(indicator in row_header_lower for indicator in total_indicators):
+                            is_total_row = True
+                            # For national totals, area should be empty
+                            row_header = ""
+                    
                     # Extract hospital count from hospital column
                     if hospital_col is not None and hospital_col in row_cells:
                         cell = row_cells[hospital_col]
                         col_header = col_headers.get(hospital_col, "hospitals")
                         
-                        context["area"] = row_header or ""
+                        # Use empty area for national totals
+                        context["area"] = "" if is_total_row else (row_header or "")
                         context["indicator"] = col_header
                         
                         candidate = create_extraction_candidate(table, cell, row_header, col_header, context)

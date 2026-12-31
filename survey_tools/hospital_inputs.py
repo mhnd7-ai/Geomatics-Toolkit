@@ -136,6 +136,7 @@ def pdf(path, check, pages, ocr, language):
         raise ValueError("Invalid OCR languages")
 
     # Try to use new OCR engine for "enhanced" mode
+    # "enhanced_precomputed" means candidates were already extracted in hospital_extract.py
     if ocr == "enhanced":
         try:
             from .ocr_engine import OCREngine, PreprocessingStrategy
@@ -147,6 +148,10 @@ def pdf(path, check, pages, ocr, language):
         except (ImportError, RuntimeError) as e:
             # Fall back to legacy OCR
             pass
+    elif ocr == "enhanced_precomputed":
+        # Skip enhanced OCR processing - candidates were pre-computed
+        # Fall through to legacy OCR for any pages not covered by pre-computed candidates
+        pass
 
     with TemporaryDirectory() as tmp:
         prefix = Path(tmp) / "page"
