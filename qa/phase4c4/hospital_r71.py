@@ -1,6 +1,7 @@
 """Exercise registered Processing plugin using synthetic image-only and mixed pages."""
 
 import json
+import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -58,7 +59,7 @@ def verify():
                     SOURCE="Synthetic QA",
                     OUTPUT=str(out),
                     OCR=mode,
-                    COLUMN="" if name == "missing" else "1/1",
+                    COLUMN="" if name == "missing" or mode >= 6 else "1/1",
                     **extra,
                 )
                 feedback = QgsProcessingFeedback()
@@ -82,7 +83,7 @@ def verify():
                     return
                 assert ok, feedback.textLog()
                 expected = {"Alexandria": 137, "Cairo": 371, "North": 24, "South": 52}
-                if mode == 1:
+                if mode in (1, 7):
                     expected = {"North": 24, "South": 52}
                 assert {r["area"]: r["value"] for r in records} == expected, records
                 assert all(
@@ -105,6 +106,19 @@ def verify():
                     )
                 return records
 
+            discovered = run("discovery", mixed, 6)
+            assert len(discovered) == 4 and {r["method"] for r in discovered} == {
+                "pdf-native" if shutil.which("pdfimages") else "pdf-text-layer",
+                "ocr-discovery",
+            }
+            assert all(r["cell_box"] and r["table_box"] for r in discovered)
+            assert len(run("geometry", mixed, 7)) == 2
+            assert len(run("vision", scan, 8)) == 4
+            print(
+                "R7.3.1-A registered mixed, geometry, vision",
+                Qgis.QGIS_VERSION,
+                flush=True,
+            )
             run("invalid", scan, 3, YEAR="bad")
             run("missing", scan, 3)
             run("blank", scan, 3, YEAR="")
@@ -117,7 +131,11 @@ def verify():
             cold = run("cold", scan, 5, LANG="auto")
             warm = run("warm", scan, 5, LANG="auto")
             assert [r["ocr"] for r in cold] == [r["ocr"] for r in warm]
-            print("R7.3 registered Processing mixed and cached", Qgis.QGIS_VERSION, flush=True)
+            print(
+                "R7.3 registered Processing mixed and cached",
+                Qgis.QGIS_VERSION,
+                flush=True,
+            )
             auto = run("auto", mixed, 0)
             assert all((r["method"] == "pdf-text") == (r["page"] == 2) for r in auto)
             print(

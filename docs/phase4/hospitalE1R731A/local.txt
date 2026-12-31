@@ -1,0 +1,30 @@
+Linux • packaged local runs • 1.10.1 Experimental
+python -m unittest discover -v (Python 3.12.14)
+Ran 344 tests in 23.123s
+
+OK
+bandit -r survey_tools scripts -ll -ii
+	Total issues (by severity):
+		Undefined: 0
+		Low: 36
+		Medium: 0
+		High: 0
+scripts/build_plugin.py (Python 3.12.14 and 3.13.5) cmp exit 0, unzip -qt exit 0
+2d376b6a486cb7c77ec4a259cf38a8b131e20bd8444b3262b594a0cb6d213a85  dist/survey_tools-1.10.1.zip
+3.40.6 extracted ZIP, frozen826b.py, tests/qgis_workflows.py and host.py
+R7.3.1-A registered mixed, geometry, vision 3.40.6-Bratislava
+R7.3 registered Processing mixed and cached 3.40.6-Bratislava
+R7.1 registered Processing 3.40.6-Bratislava 8 cases passed
+R7.2 registered Processing 3.40.6-Bratislava hospital vs beds, total and directions passed
+Ran 99 tests in 16.670s
+OK
+4C.4 passed: five metrics, rates, NULL, zeros, thresholds, spatial assignment and protections
+exitQgis returned
+3.40.6 Xvfb clean profile tests/qgis_desktop.py
+Reloaded package and removed provider
+Unloaded plugin. PASSED
+3.44.16 isolated Ubuntu PyQGIS, hospital_r71.py
+R7.3.1-A registered mixed, geometry, vision 3.44.16-Solothurn
+R7.3 registered Processing mixed and cached 3.44.16-Solothurn
+R7.1 registered Processing 3.44.16-Solothurn 8 cases passed
+Both q340/cells.csv and q344/cells.csv identical to original 3.40.6 enhanced Processing rerun (cmp exit 0).
