@@ -90,7 +90,14 @@ def main():
         action="store_true",
         help="Add GPKG, QML, PDF and PNG with QGIS Python",
     )
+    ap.add_argument("--publications",type=Path,help="Review only the configured statistical publications, independent of the official ledger")
     args = ap.parse_args()
+    if args.publications:
+        from survey_tools.hospital_watch import review
+        for item in json.loads(args.publications.read_text(encoding="utf8")):
+            if not args.country or args.country==item["iso"]:
+                print(json.dumps(review(args.state,item,offline=not args.online,due=args.due)))
+        return
     if args.discover and not args.online:
         ap.error("--discover requires --online")
     if args.output and args.output.exists():

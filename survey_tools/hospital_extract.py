@@ -376,6 +376,7 @@ def extract_file(
     model=None,
     cache_dir=None,
     diagnostic=None,
+    adaptive_options=None,
 ):
 
     if (
@@ -395,6 +396,7 @@ def extract_file(
             "geometry",
             "vision",
             "intelligent",
+            "adaptive",
             "ai_pixels",
             "local_pixels",
         }
@@ -427,6 +429,22 @@ def extract_file(
                     raise ValueError("Invalid PDF signature")
         if fmt != "pdf":
             stream = table_cells(local, fmt, check, model)
+        elif ocr == "adaptive":
+            from .hospital_adaptive import adaptive
+
+            if column is not None:
+                raise ValueError("Adaptive detects headers")
+            stream = adaptive(
+                local,
+                pages,
+                sha,
+                iso3,
+                source,
+                cache_dir,
+                adaptive_options,
+                check,
+                diagnostic,
+            )
         elif ocr in ("intelligent", "ai_pixels", "local_pixels"):
             from .hospital_intelligence import intelligence
 
@@ -506,7 +524,7 @@ def extract_file(
                 warnings.append("OCR needs independent review")
             if cell["ai"]:
                 warnings.append("model suggestion only")
-            yield dict(
+            result = dict(
                 cell,
                 iso3=iso3,
                 source=source,
@@ -524,6 +542,13 @@ def extract_file(
                 review="required",
                 warnings=warnings,
             )
+            if ocr == "adaptive" and fmt == "pdf":
+                from .hospital_patterns import audit
+
+                audit([result])
+                if result.get("quarantine"):
+                    result["issues"].append(result["quarantine"])
+            yield result
         if local != path and fingerprint(local, check) != sha:
             raise ValueError("Input changed during extraction")
     if fingerprint(path, check) != digest:

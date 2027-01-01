@@ -1,18 +1,20 @@
 """Locally verified structural templates. Never learn counts from a source."""
 
 import hashlib
+import itertools
 import json
 import re
 from urllib.parse import urlsplit
+
 from .hospital_semantics import (
+    box,
     indicator,
-    terms,
-    owners,
-    phrase,
     lines,
     number,
+    owners,
+    phrase,
+    terms,
     year_cells,
-    box,
 )
 
 VERSION = 1
@@ -58,6 +60,11 @@ def derive(words, title, labels):
         if heading(label) not in labels or indicator(label) != "hospital":
             continue
         above = heading(phrase([w for line in rows[max(0, i - 6) : i] for w in line]))
+        if len(set(owners(above))) or re.search(
+            r"\b(?:per|ratio|density|excluding|including|outpatient|percent|rate|districts)\b|نسب",
+            above,
+        ):
+            continue
         if title not in above and title not in " ".join(re.findall("[a-z]+", above)):
             continue
         if any(indicator(w.text) not in ("unknown", "hospital") for w in row):
@@ -66,7 +73,7 @@ def derive(words, title, labels):
             continue
         if len({v for _, v in dates}) != len(dates):
             continue
-        spacing = min(y.cx - x.cx for x, y in zip(nums, nums[1:]))
+        spacing = min(y.cx - x.cx for x, y in itertools.pairwise(nums))
         if any(abs(w.cx - a.cx) > spacing * 0.43 for w, (a, _) in zip(nums, dates)):
             continue
         hits.append((row, label, nums, dates))
@@ -128,30 +135,35 @@ def learn(
     if any(not re.fullmatch(r"(19|20)\d\d", v) for _, v in dates):
         raise ValueError("Only explicit Gregorian strips can train this strategy")
     geo = box(row)
-    return dict(
-        schema=VERSION,
-        source=list(identity(url)),
-        iso=iso,
-        publisher=publisher,
-        family=family,
-        language=language,
-        title=heading(title),
-        aliases=anchors,
-        header=heading(label),
-        ownership=owners(label),
-        definition=definition,
-        boundary=boundary,
-        unit="hospitals",
-        calendar="gregorian",
-        strategy="aligned year strip",
-        rules=["one title", "one exact count row", "one year per column"],
-        geometry=geo,
-        columns=len(nums),
-        direction=dates[0][1] < dates[-1][1],
-        rotation=rotation,
-        fingerprint=digest([geo, heading(label), len(nums), rotation]),
-        verification=dict(reviewer=reviewer, sha256=sha, page=page, pages=pages),
-    )
+    return {
+        "schema": VERSION,
+        "source": list(identity(url)),
+        "iso": iso,
+        "publisher": publisher,
+        "family": family,
+        "language": language,
+        "title": heading(title),
+        "aliases": anchors,
+        "header": heading(label),
+        "ownership": owners(label),
+        "definition": definition,
+        "boundary": boundary,
+        "unit": "hospitals",
+        "calendar": "gregorian",
+        "strategy": "aligned year strip",
+        "rules": ["one title", "one exact count row", "one year per column"],
+        "geometry": geo,
+        "columns": len(nums),
+        "direction": dates[0][1] < dates[-1][1],
+        "rotation": rotation,
+        "fingerprint": digest([geo, heading(label), len(nums), rotation]),
+        "verification": {
+            "reviewer": reviewer,
+            "sha256": sha,
+            "page": page,
+            "pages": pages,
+        },
+    }
 
 
 def match(t, words, context, page, pages, rotation):
@@ -191,16 +203,21 @@ def match(t, words, context, page, pages, rotation):
         if flag:
             changes.append(key)
     return [
-        dict(
-            raw=n.text,
-            raw_year=y,
-            cell_box=box([n]),
-            header=label,
-            page=page,
-            review="required",
-            template=digest(t),
-            changes=changes,
-        )
+        {
+            "raw": n.text,
+            "raw_year": y,
+            "cell_box": box([n]),
+            "header": label,
+            "page": page,
+            "review": "required",
+            "template": digest(t),
+            "header_box": box([row[0]]),
+            "row_box": box(row),
+            "table_box": box(row + [a for a, _ in dates]),
+            "definition": t["definition"],
+            "boundary": t["boundary"],
+            "changes": changes,
+        }
         for n, (_, y) in zip(nums, dates)
     ], "compatible"
 
@@ -229,14 +246,17 @@ def locate(templates, context, inventory, count, check, emit):
         for t in usable:
             result, reason = match(t, words, context, page, count, rotation)
             emit(
-                dict(
-                    event="template_check", page=page, result=reason, template=digest(t)
-                )
+                {
+                    "event": "template_check",
+                    "page": page,
+                    "result": reason,
+                    "template": digest(t),
+                }
             )
             if result:
                 matches.append(result)
     if len(matches) != 1:
-        emit(dict(event="rediscover", reason="absent or multiple matching tables"))
+        emit({"event": "rediscover", "reason": "absent or multiple matching tables"})
         return []
     return matches[0]
 

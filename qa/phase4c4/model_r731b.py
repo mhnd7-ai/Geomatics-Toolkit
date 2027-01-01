@@ -41,12 +41,14 @@ if __name__ == "__main__":
         from measure_r72 import processing
 
         mode = "local_pixels" if "local" in sys.argv else "ai_pixels"
+        if "adaptive" in sys.argv:
+            mode = "adaptive"
         start = time.monotonic()
         version, rows = processing(path, d["iso"], d["url"], (), "auto", mode)
         assert all(
             r["review"] == "required" and r["method"].startswith("ocr-") for r in rows
         )
-        if mode == "ai_pixels":
+        if mode == "ai_pixels" or (mode == "adaptive" and "local" not in sys.argv):
             assert any(r.get("models") for r in rows)
         values = [r["value"] for r in rows]
         assert values == d["reference"], values

@@ -1,9 +1,14 @@
 """Disposable page checkpoints and append-only evidence use separate SQLite files."""
 
-import sqlite3, json, time, hashlib, zlib
-from contextlib import contextmanager, closing
+import hashlib
+import json
+import sqlite3
+import time
+import zlib
+from contextlib import closing, contextmanager
 from pathlib import Path
-from .hospital_patterns import digest, VERSION
+
+from .hospital_patterns import VERSION, digest
 
 
 @contextmanager
@@ -123,3 +128,23 @@ def checkpoint(folder, key, limit, compute, emit, check):
             }
         )
         return result
+
+
+def trim(folder, limit, check=lambda: None):
+    """Shared quota on regenerable page payloads, never on the review ledger."""
+    if type(limit) != int or limit < 0:
+        raise ValueError("Bad byte budget")
+    with store(folder) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        total = db.execute(
+            "SELECT coalesce(sum(length(data)),0) FROM pages"
+        ).fetchone()[0]
+        for k, n in db.execute(
+            "SELECT k,length(data) FROM pages ORDER BY touched,k"
+        ).fetchall():
+            if total <= limit:
+                break
+            check()
+            db.execute("DELETE FROM pages WHERE k=?", (k,))
+            total -= n
+    return usage(folder)

@@ -133,25 +133,28 @@ def support(record, panel, size, turns):
         }
 
 
-def infer(session, path, page, packs, check, emit):
+def infer(session, path, page, packs, check, emit, *, prepared=None):
     image = session.directory / "page.pgm"
-    run(
-        [
-            "pdftoppm",
-            "-singlefile",
-            "-gray",
-            "-f",
-            str(page),
-            "-l",
-            str(page),
-            "-scale-to",
-            "3308",
-            str(path),
-            str(image.with_suffix("")),
-        ],
-        check,
-    )
-    turns, script = orientation(image, packs, check)
+    if prepared is None:
+        run(
+            [
+                "pdftoppm",
+                "-singlefile",
+                "-gray",
+                "-f",
+                str(page),
+                "-l",
+                str(page),
+                "-scale-to",
+                "3308",
+                str(path),
+                str(image.with_suffix("")),
+            ],
+            check,
+        )
+        turns, script = orientation(image, packs, check)
+    else:
+        turns, script = prepared
     reply = session.infer(turns)
     size = reply["size"]
     clean = session.directory / "clean.png"
