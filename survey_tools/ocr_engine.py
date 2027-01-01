@@ -1192,7 +1192,7 @@ def detect_table_columns_robust(words: List[OCRWord], min_rows: int = 5) -> List
     data_row_x_positions = {}
     for row_y, row_words in row_clusters.items():
         # Check if row has numeric content
-        has_numeric = any(re.match(r'^[\d\-\.٬٫]+$', w.text) for w in row_words)
+        has_numeric = any(parse_numeric_value(w.text) is not None for w in row_words)
         if has_numeric and len(row_words) >= 5:
             x_positions = sorted(set(round(w.bbox.x / 10) * 10 for w in row_words))
             data_row_x_positions[row_y] = x_positions
@@ -1222,7 +1222,7 @@ def detect_table_columns_robust(words: List[OCRWord], min_rows: int = 5) -> List
     # Look at all words in data rows, not just numeric ones
     all_data_row_x = {}
     for row_y, row_words in row_clusters.items():
-        has_numeric = any(re.match(r'^[\d\-\.٬٫]+$', w.text) for w in row_words)
+        has_numeric = any(parse_numeric_value(w.text) is not None for w in row_words)
         if has_numeric and len(row_words) >= 5:
             x_positions = sorted(set(round(w.bbox.x / 10) * 10 for w in row_words))
             all_data_row_x[row_y] = x_positions
@@ -1325,7 +1325,7 @@ def reconstruct_table_from_words(words: List[OCRWord], region: BoundingBox) -> T
         row_words = row_clusters[row_y]
         if detect_data_row_pattern(row_words):
             data_row_indices.add(row_idx)
-        elif row_idx < 15:  # Top 15 rows are likely headers
+        elif not data_row_indices and any(is_header_text(w.text) for w in row_words):
             header_row_indices.add(row_idx)
     
     # If no data rows detected, fall back to header detection
@@ -1348,7 +1348,7 @@ def reconstruct_table_from_words(words: List[OCRWord], region: BoundingBox) -> T
             if col_key is not None:
                 col_idx = sorted_cols.index(col_key)
                 # Determine if header cell
-                is_header = is_header_row or (is_header_row and is_header_text(word.text))
+                is_header = is_header_row
                 cell = TableCell(
                     row=row_idx,
                     col=col_idx,
@@ -1373,14 +1373,13 @@ def reconstruct_table(lines: List[OCRLine], region: BoundingBox) -> Table:
 
 def is_header_text(text: str) -> bool:
     """Check if text looks like a table header."""
-    header_keywords = [
-        'hospital', 'bed', 'icu', 'governorate', 'region', 'province', 'district',
-        'المحافظات', 'المستشفيات', 'أسرة', 'العناية', 'الحضانات', 'التنفس', 'الغسيل', 'الكلى',
-        'number', 'count', 'total', 'الإجمالي', 'القطاع', 'government', 'private',
-        'الحكومى', 'الحكومي', 'الخاص', 'year', 'السنة', 'العام'
-    ]
-    text_lower = text.lower()
-    return any(kw in text_lower for kw in header_keywords)
+    from .hospital_semantics import terms
+
+    return bool(re.search(
+        r"\b(?:hospitals?|hospitales|hospitais|hopita(?:l|ux)|krankenhauser|beds?|betten|camas?|lits?|icu|governorates?|regions?|province|district|year[s]?|annee|ano|jahr|total|government|private|public|number|count)\b"
+        r"|مستشف|محافظ|اسر[ةه]|حكوم|الخاص|اجمالي|المجموع|السنة|العام|البيان|عدد|病院|病床",
+        terms(text)
+    ))
 
 
 def is_data_row_text(text: str) -> bool:
@@ -1399,7 +1398,7 @@ def detect_data_row_pattern(row_words: List[OCRWord]) -> bool:
     
     texts = [w.text for w in row_words]
     numeric_count = sum(1 for t in texts if parse_numeric_value(t) is not None)
-    name_count = sum(1 for t in texts if parse_numeric_value(t) is None and not is_header_text(t))
+    name_count = sum(1 for t in texts if any(c.isalpha() for c in t) and not is_header_text(t))
     
     # Data row: at least 1 name and 2 numeric columns (hospital tables typically have 1 name + multiple numeric cols)
     return name_count >= 1 and numeric_count >= 2
@@ -1452,35 +1451,31 @@ def parse_numeric_value(text: str, decimal_sep: str = ".") -> Optional[Union[int
     if not text:
         return None
 
-    # Clean text
-    text = normalize_arabic_numerals(text)
+    # Keep Arabic punctuation distinct until the locale is known.
     text = text.strip()
+    original = text
+    text = normalize_arabic_numerals(text)
 
     # Handle missing value indicators
     missing_indicators = ["..", "...", "—", "–", "-", "NA", "N/A", "n/a", "null", "NULL", "—", "–"]
     if text in missing_indicators:
         return None
 
-    # Remove thousands separators
-    thousands_sep = "," if decimal_sep == "." else "."
-    text = text.replace(thousands_sep, "").replace(" ", "").replace("٬", "").replace("_", "")
-
-    # Handle decimal separator - Arabic decimal separator (٫) should become "."
-    text = text.replace("٫", ".")
-
-    # Handle decimal separator
-    if decimal_sep == ",":
-        text = text.replace(".", "").replace(",", ".")
-    else:
-        text = text.replace(",", "")
-
-    # Try to parse
-    try:
-        if "." in text:
-            return float(text)
-        return int(text)
-    except ValueError:
+    if decimal_sep not in (".", ",") or len(text)>64:
         return None
+    # Legacy OCR tokens sometimes have an irregular Arabic grouping mark.
+    # Keep the decoder compatible. Final count acceptance uses strict integer().
+    if re.fullmatch(r"\d{1,3}٬\d{4}",original):
+        return int(original.replace("٬",""))
+    sep = "," if decimal_sep == "." else "."
+    text=original.replace("٬", sep).replace("٫", decimal_sep).replace("\u00a0", " ").replace("\u202f", " ")
+    text=normalize_arabic_numerals(text)
+    if not re.fullmatch(
+        rf"[+-]?(?:[0-9]+|[0-9]{{1,3}}(?P<group>[{re.escape(sep)} ])[0-9]{{3}}(?:(?P=group)[0-9]{{3}})*)(?:{re.escape(decimal_sep)}[0-9]+)?",text
+    ):
+        return None
+    raw=text.replace(sep,"").replace(" ","").replace(decimal_sep,".")
+    return float(raw) if "." in raw else int(raw)
 
 
 def validate_hospital_statistics(
@@ -1867,6 +1862,9 @@ class OCREngine:
         ocr_mode: str = "always",
     ) -> List[ExtractionCandidate]:
         candidates, empty = self.collect(pdf_path, context, pages, ocr_mode)
+        if context.get("iso3")=="EGY":
+            from .ocr_layout import corroborate
+            corroborate(pdf_path,candidates,self.check_fn)
         return self.finalize(candidates, empty)
 
     def collect(self, pdf_path, context, pages, ocr_mode="always"):

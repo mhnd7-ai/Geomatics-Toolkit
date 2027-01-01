@@ -4,7 +4,7 @@ import csv
 import html
 import json
 from collections import Counter
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -76,8 +76,13 @@ def snapshot(root, folder):
             for a in facets
             if a["iso3"] == iso and a["year"] == r["year"]
         }
-        if (iso == "EGY" and valid and r["year"] == OBSERVATIONS["year"]
-                and r["sha256"] == SOURCE["sha256"] and r["hospitals"] == OBSERVATIONS["value"]):
+        if (
+            iso == "EGY"
+            and valid
+            and r["year"] == OBSERVATIONS["year"]
+            and r["sha256"] == SOURCE["sha256"]
+            and r["hospitals"] == OBSERVATIONS["value"]
+        ):
             for sector, entry in OBSERVATIONS["sectors"].items():
                 groups.setdefault(sector, entry["hospitals"])
         if iso == "MYS" and r["year"] == 2023:

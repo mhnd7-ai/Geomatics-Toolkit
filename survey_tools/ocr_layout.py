@@ -246,6 +246,10 @@ def layout(result, iso):
             info["scope"] = "total"
         elif iso == "EGY":
             area, score, choices = egypt().resolve(left, right)
+            if choices:
+                neighbours = [w for w in nums if x(w) < center - tol]
+                if neighbours and any(abs(x(neighbours[-1]) - b) < tol for b in beds):
+                    info["adjacent_beds"] = clean(neighbours[-1].text)
             info.update(match_score=score, alternatives=choices)
             if not area:
                 info["quarantine"] = "ambiguous or unknown geographic label"
@@ -453,3 +457,117 @@ def reconcile(records):
             for c in group:
                 c.validation_results["quarantine"] = "regional sum conflict"
                 c.warnings.append("Regional sum conflict")
+
+
+def cross_check(rows, witness, page):
+    """Resolve swapped bilingual labels only with independent bed AND count pairs."""
+    if len(rows) != 2:
+        return False
+    choices = set(rows[0].layout["alternatives"])
+    if len(choices) != 2 or set(rows[1].layout["alternatives"]) != choices:
+        return False
+    evidence = defaultdict(list)
+    for line in witness.splitlines():
+        for area in choices:
+            hit = re.match(
+                r"^(?:The\s+)?" + re.escape(area) + r"\s+(\d+)\s+(\d+)\b",
+                line.strip(),
+                re.IGNORECASE,
+            )
+            if hit:
+                evidence[area].append(hit.groups())
+    if any(len(evidence[k]) != 1 for k in choices):
+        return False
+    resolved = []
+    for c in rows:
+        pair = (c.layout.get("adjacent_beds"), clean(c.original_raw_text))
+        names = [a for a in choices if evidence[a][0] == pair]
+        if len(names) != 1:
+            return False
+        resolved.append(names[0])
+    if set(resolved) != choices:
+        return False
+    for c, name in zip(rows, resolved):
+        c.administrative_area = name
+        c.layout.update(
+            corroboration={
+                "page": page,
+                "area": name,
+                "basis": "same year, beds and hospitals",
+            },
+            original_conflict=c.layout.pop("quarantine"),
+        )
+    return True
+
+
+def corroborate(path, candidates, check):
+    """Bounded OCR-only follow-up. Never use the benchmark or a PDF text layer."""
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    from .document_provider import ProviderError, run
+    from .ocr_engine import pdf_length
+
+    pending = defaultdict(list)
+    for c in candidates:
+        info = c.layout or {}
+        if (
+            info.get("sector") == "government"
+            and len(info.get("alternatives", [])) == 2
+            and info.get("adjacent_beds")
+            and c.document_year
+            and info.get("quarantine") == "ambiguous or unknown geographic label"
+        ):
+            pending[c.page_number, c.document_year].append(c)
+    for (start, year), group in list(pending.items())[:1]:
+        if len(group) != 2:
+            continue
+        with TemporaryDirectory() as temp:
+            prefix = str(Path(temp) / "evidence")
+
+            def read(p, thumb, prefix=prefix):
+                options = (
+                    ["-scale-to", "1800", "-H", "265"]
+                    if thumb
+                    else ["-scale-to", "3308"]
+                )
+                run(
+                    [
+                        "pdftoppm",
+                        "-singlefile",
+                        "-gray",
+                        "-f",
+                        str(p),
+                        "-l",
+                        str(p),
+                        *options,
+                        str(path),
+                        prefix,
+                    ],
+                    check,
+                )
+                return run(
+                    ["tesseract", prefix + ".pgm", "stdout", "-l", "eng", "--psm", "6"],
+                    check,
+                )
+
+            try:
+                for p in range(start + 1, min(start + 20, pdf_length(path)) + 1):
+                    check()
+                    title = read(p, True)
+                    if not (
+                        year in title
+                        and re.search(
+                            "beds in hospitals of the ministry of health",
+                            title,
+                            re.IGNORECASE,
+                        )
+                    ):
+                        continue
+                    body = read(p, False)
+                    if year in body and cross_check(group, body, p):
+                        break
+            except (ProviderError, OSError) as exc:
+                check()
+                for c in group:
+                    c.layout["corroboration_error"] = str(exc)

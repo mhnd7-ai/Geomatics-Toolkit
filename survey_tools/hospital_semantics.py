@@ -5,8 +5,7 @@ import unicodedata
 from dataclasses import dataclass
 from statistics import median
 
-
-_SYMBOL_DIGITS = {0xF030+i: str(i) for i in range(10)}
+_SYMBOL_DIGITS = {0xF030 + i: str(i) for i in range(10)}
 
 
 def norm(text):
@@ -48,7 +47,7 @@ def terms(text):
 
 
 HOSP = re.compile(
-    r"\b(?:hospital(?:s|es)?|krankenhauser|hospitais|hospitaliers?|hopita(?:l|ux)|hopit|eph|chu|ehu)\b|مستشف|病院"
+    r"\b(?:hospitals?|hospitais|hospitaliers?|hopita(?:l|ux)|hopit|eph|chu|ehu)\b|مستشف"
 )
 EXCLUDE = {
     "beds": r"\b(?:betten|camas?|beds?|bods|lits?|leitos?|icu)\b|اسر[ةه]|سرير|病床|ベッド",
@@ -78,11 +77,15 @@ PUB = re.compile("published|publication|edition|اصدار|النشر|publicacao
 TOTAL = re.compile(r"\b(?:total|ensemble|national|countrywide)\b|اجمالي|المجموع")
 
 
-def indicator(text):
+def indicator(text, *, structured=False):
     t = terms(text)
     for kind, expr in EXCLUDE.items():
         if re.search(expr, t):
             return kind
+    # Extended vocabulary needs a structural anchor, never a free-standing
+    # mention in a directory, bibliography or clinical note.
+    if structured and re.search(r"\b(?:hospitales|krankenhauser)\b|病院", t):
+        return "hospital"
     return "hospital" if HOSP.search(t) else "unknown"
 
 

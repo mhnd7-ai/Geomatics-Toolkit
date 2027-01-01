@@ -16,8 +16,8 @@ from .document_provider import (
     version,
 )
 from .document_worker import WEIGHTS
+from .hospital_columns import grid_retry, narrative, supplement
 from .hospital_discovery import discover, inventory
-from .hospital_columns import supplement, grid_retry
 from .hospital_fusion import annotate, reconcile, totals
 from .hospital_intelligence import infer, tess
 from .hospital_patterns import digest, identity, locate
@@ -29,7 +29,7 @@ from .hospital_repair import (
     remove_grid,
     strip,
 )
-from .hospital_semantics import interpret, phrase, terms
+from .hospital_semantics import interpret, lines, phrase, terms
 from .hospital_state import checkpoint, history, trim
 from .hospital_templates import VERIFIED
 from .ocr_automation import environment
@@ -199,7 +199,7 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
     key = digest(
         [
             sha,
-            "adaptive-3",
+            "adaptive-5",
             env,
             stamp,
             WEIGHTS,
@@ -213,7 +213,7 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
     )
     with LocalModels(poll, limits["timeout"]) as local:
 
-        def raster(p):
+        def raster(p, partial_layer=False):
             nonlocal calls, allowed
             events = []
 
@@ -255,6 +255,19 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
             signal = any(
                 e.get("hospital_terms") or e.get("kind") == "table" for e in events
             )
+            grid_checked = False
+            if "eng" in env["packs"] and (partial_layer or len(rows) >= 6):
+                grid_checked = True
+                grid = grid_retry(path, p, image, [], poll, report)
+                if grid:
+                    report(
+                        {
+                            "event": "reclassified",
+                            "page": p,
+                            "prior": [(a["raw"], a["cell_box"]) for a in rows],
+                        }
+                    )
+                    return grid
             if not rotated and "eng" in env["packs"]:
                 cleaned, size, pixels = remove_grid(image)
                 words = tess(cleaned, "eng", size, poll)
@@ -265,12 +278,21 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
                         re.IGNORECASE,
                     )
                 )
-                if signal:
-                    specialized = grid_retry(path,p,image,words,poll,report)
+                if not grid_checked and signal:
+                    specialized = grid_retry(path, p, image, words, poll, report)
                     if specialized:
                         for prior in rows:
-                            report(dict(event="superseded",page=p,raw=prior["raw"],box=prior["cell_box"],reason="paired count and bed columns"))
+                            report(
+                                {
+                                    "event": "superseded",
+                                    "page": p,
+                                    "raw": prior["raw"],
+                                    "box": prior["cell_box"],
+                                    "reason": "paired count and bed columns",
+                                }
+                            )
                         return specialized
+                repair.extend(narrative(lines(words), p, "ocr-statement"))
                 repair.extend(partition(words, p))
                 repair.extend(strip(words, p, size, pixels, local.directory, poll))
                 if (
@@ -383,7 +405,12 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
                 if not words or (
                     scan
                     and not rows
-                    and (len(words)<32 or re.search(r"hosp|مستشف|病院|kranken", phrase(words), re.IGNORECASE))
+                    and (
+                        len(words) < 32
+                        or re.search(
+                            r"hosp|مستشف|病院|kranken", phrase(words), re.IGNORECASE
+                        )
+                    )
                 ):
                     previous = None
                     try:
@@ -393,7 +420,7 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
                                 [key, p, allowed and calls < limits["max_model_pages"]]
                             ),
                             limits["max_mb"] * 1048576,
-                            lambda p=p: raster(p),
+                            lambda p=p, partial=bool(words): raster(p, partial),
                             emit,
                             poll,
                         )
@@ -404,7 +431,7 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
                             isinstance(exc, OSError) and exc.errno == 28
                         ):
                             cache = None
-                            rows = raster(p)
+                            rows = raster(p, bool(words))
                         else:
                             rows = list(
                                 discover(

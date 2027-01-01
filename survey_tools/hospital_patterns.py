@@ -280,7 +280,10 @@ def audit(rows, *, prior=(), regions=(), limit=0.5):
             issues.append("missing evidence")
         if type(r.get("value")) is not int or r["value"] < 0:
             issues.append("invalid count")
-        if r.get("unit") != "hospitals" or indicator(r.get("header", "")) != "hospital":
+        if (
+            r.get("unit") != "hospitals"
+            or indicator(r.get("header", ""), structured=True) != "hospital"
+        ):
             issues.append("definition or unit")
         if not r.get("year"):
             issues.append("unresolved period")

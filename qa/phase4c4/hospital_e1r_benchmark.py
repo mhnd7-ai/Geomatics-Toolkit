@@ -1,6 +1,7 @@
 """Benchmark for Hospital E1-R new OCR engine. Tests the enhanced OCR mode."""
 
 import json
+import re
 import sys
 import time
 from collections import Counter
@@ -142,7 +143,7 @@ def run(root):
                         )
                     elif iso == "TZA":
                         observed.append((name(x["area"]), x["value"]))
-                    elif iso == "STP" or "national" in x["header"].lower():
+                    elif iso == "STP" or not re.search("public|priv|confession", x["header"], re.IGNORECASE):
                         observed.append((x["year"], x["value"]))
                 results[method] = score(ref, observed)
             results[mode + "_seconds"] = time.monotonic() - start
