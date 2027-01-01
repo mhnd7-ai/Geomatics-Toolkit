@@ -6,8 +6,11 @@ from dataclasses import dataclass
 from statistics import median
 
 
+_SYMBOL_DIGITS = {0xF030+i: str(i) for i in range(10)}
+
+
 def norm(text):
-    text = unicodedata.normalize("NFKD", text).casefold()
+    text = unicodedata.normalize("NFKD", text.translate(_SYMBOL_DIGITS)).casefold()
     return "".join(
         str(unicodedata.decimal(c)) if c.isdecimal() else c
         for c in text
@@ -45,10 +48,10 @@ def terms(text):
 
 
 HOSP = re.compile(
-    r"\b(?:hospitals?|hospitais|hospitaliers?|hopita(?:l|ux)|hopit|eph|chu|ehu)\b|مستشف"
+    r"\b(?:hospital(?:s|es)?|krankenhauser|hospitais|hospitaliers?|hopita(?:l|ux)|hopit|eph|chu|ehu)\b|مستشف|病院"
 )
 EXCLUDE = {
-    "beds": r"\b(?:beds?|bods|lits?|leitos?|icu)\b|اسر[ةه]|سرير",
+    "beds": r"\b(?:betten|camas?|beds?|bods|lits?|leitos?|icu)\b|اسر[ةه]|سرير|病床|ベッド",
     "clinics": r"clinic|clinique|polyclinique|عياد",
     "centres": r"cent(?:er|re|ro)s?\b|مركز|مراكز",
     "laboratories": r"labora|مختبر|معامل",

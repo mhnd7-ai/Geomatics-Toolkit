@@ -14,6 +14,8 @@ from .hospital_locations import LAND, POINTS
 
 
 def snapshot(root, folder):
+    from .capmas_health_2024 import OBSERVATIONS, SOURCE
+
     seed, regions, facets = baseline(folder)
     with session(root) as db:
         rows = current(db, seed)
@@ -74,8 +76,10 @@ def snapshot(root, folder):
             for a in facets
             if a["iso3"] == iso and a["year"] == r["year"]
         }
-        if iso == "EGY" and r["year"] == 2024:
-            groups.update(government=677, private=1153)
+        if (iso == "EGY" and valid and r["year"] == OBSERVATIONS["year"]
+                and r["sha256"] == SOURCE["sha256"] and r["hospitals"] == OBSERVATIONS["value"]):
+            for sector, entry in OBSERVATIONS["sectors"].items():
+                groups.setdefault(sector, entry["hospitals"])
         if iso == "MYS" and r["year"] == 2023:
             groups.update(ministry=138, university=7, military=5, private=212)
         if iso == "BLZ" and r["year"] == 2010:

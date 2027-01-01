@@ -43,6 +43,14 @@ ALIASES = dict(
 )
 
 
+def matches_method(actual, method):
+    if method == "enhanced":
+        return actual.removeprefix("ocr-").startswith("tesseract-psm")
+    if method.startswith("tesseract-psm"):
+        return actual.removeprefix("ocr-") == method
+    return actual == method
+
+
 def name(s):
     s = " ".join(s.strip(" -").split())
     return ALIASES.get(s, s).casefold().replace(" ", "")
@@ -122,12 +130,7 @@ def run(root):
             for method in methods:
                 observed = []
                 for x in data:
-                    if method == "enhanced":
-                        # For combined enhanced, use the best result per page (highest confidence)
-                        # The enhanced engine already selects the best per page, so we use all enhanced results
-                        if not x["method"].startswith("tesseract-psm"):
-                            continue
-                    elif x["method"] != method:
+                    if not matches_method(x["method"], method):
                         continue
                     if iso == "EGY":
                         observed.append(

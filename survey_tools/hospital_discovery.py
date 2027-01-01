@@ -84,7 +84,7 @@ def inventory(path, start, end, ocr_only=False):
                         (b - y) * 10000 / height,
                     )
                 )
-        yield p, rotations[p], words, images.get(p, 0) > 0.7 * width * height
+        yield p, rotations[p], words, images.get(p, 0) > (0.22 if len(words)<32 else 0.7) * width * height
 
 
 def classify(words):

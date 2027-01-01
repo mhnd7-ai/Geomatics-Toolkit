@@ -17,6 +17,7 @@ from .document_provider import (
 )
 from .document_worker import WEIGHTS
 from .hospital_discovery import discover, inventory
+from .hospital_columns import supplement, grid_retry
 from .hospital_fusion import annotate, reconcile, totals
 from .hospital_intelligence import infer, tess
 from .hospital_patterns import digest, identity, locate
@@ -198,7 +199,7 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
     key = digest(
         [
             sha,
-            "adaptive-2",
+            "adaptive-3",
             env,
             stamp,
             WEIGHTS,
@@ -264,6 +265,12 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
                         re.IGNORECASE,
                     )
                 )
+                if signal:
+                    specialized = grid_retry(path,p,image,words,poll,report)
+                    if specialized:
+                        for prior in rows:
+                            report(dict(event="superseded",page=p,raw=prior["raw"],box=prior["cell_box"],reason="paired count and bed columns"))
+                        return specialized
                 repair.extend(partition(words, p))
                 repair.extend(strip(words, p, size, pixels, local.directory, poll))
                 if (
@@ -371,10 +378,12 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
                     )
                     if not rows:
                         rows = list(prose(words, p, "pdf-narrative"))
+                    if not turns:
+                        rows = supplement(words, p, "pdf-structure", rows, emit)
                 if not words or (
                     scan
                     and not rows
-                    and re.search(r"hosp|مستشف", phrase(words), re.IGNORECASE)
+                    and (len(words)<32 or re.search(r"hosp|مستشف|病院|kranken", phrase(words), re.IGNORECASE))
                 ):
                     previous = None
                     try:
