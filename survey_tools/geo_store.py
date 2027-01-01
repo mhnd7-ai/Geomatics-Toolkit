@@ -53,7 +53,11 @@ def managed():
     return None
 
 
+MY_CATALOGUE = "https://data.gov.my/data-catalogue/hospital_beds"
+
 def safe_url(url):
+    if url == MY_CATALOGUE:
+        return "data.gov.my"
     from .hospital_sources import URLS as hospital_urls
     from .hospital_evidence import DIGEST, ZURL
     from .hospital_national import URLS as national_urls
@@ -264,7 +268,7 @@ def transfer(
                 from .publisher_routes import PAGES
                 hot_report = re.fullmatch(r"https://production-raw-data-api\.s3\.amazonaws\.com/ISO3/[A-Z]{3}/(health|education)_facilities/hotosm_[a-z]{3}_\1_facilities_report\.html",url)
                 from .coverage_expansion import EURO, INDIA
-                calendar = mime=="text/html" and (host in {"dadosabertos.ans.gov.br","www.ugc.gov.bd","mohesr.gov.eg","internationalschools.edb.gov.hk","laichau.gov.vn","www.ugc.gov.in","www.pib.gov.in"} or url in {"https://unstats.un.org/home/nso_sites/","https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/","https://opendata.paho.org/en/core-indicators/download-dataset"} or url==EURO or hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
+                calendar = mime=="text/html" and (host in {"dadosabertos.ans.gov.br","www.ugc.gov.bd","mohesr.gov.eg","internationalschools.edb.gov.hk","laichau.gov.vn","www.ugc.gov.in","www.pib.gov.in"} or url in {"https://unstats.un.org/home/nso_sites/","https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/","https://opendata.paho.org/en/core-indicators/download-dataset"} or url==MY_CATALOGUE or url==EURO or hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
                 from .hospital_evidence import DIGEST
                 pdf = mime=="application/pdf" and (url in DIGEST or url==INDIA or host in PUBLICATIONS or host in {"www.capmas.gov.eg","sis.gov.eg","www.sis.gov.eg"})
                 if not calendar and not pdf and mime not in {
@@ -420,6 +424,12 @@ def validate_file(path, kind):
     elif kind == "schools_csv":
         if not head.startswith(b"state,district,stage,type,date,schools"):
             raise GeoError("Unexpected school dataset columns")
+    elif kind == "my_beds_catalogue":
+        if path.stat().st_size > 2 * MB or b"<html" not in head.lower():
+            raise GeoError("Unexpected catalogue")
+    elif kind == "my_beds_parquet":
+        if not head.startswith(b"PAR1"):
+            raise GeoError("Unexpected MOH format")
     elif kind == "health_csv":
         if not head.startswith((b"HospitalCode,HospitalName,", b"date,state,district,type,beds", b"state,date,sex,age,ethnicity,population")):
             raise GeoError("Unexpected health dataset columns")
