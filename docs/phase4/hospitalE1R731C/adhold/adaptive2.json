@@ -1,0 +1,82 @@
+{
+  "mode": "adaptive",
+  "iso": "MUS",
+  "file": "2.pdf",
+  "tp": 2,
+  "fp": 0,
+  "fn": 1,
+  "correct_with_year": 2,
+  "unlabelled_same_page": 1,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 2,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "District Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "dated enumeration",
+      "cell_box": [
+        1222.222,
+        5949.214,
+        1320.513,
+        6058.041
+      ],
+      "table_box": [
+        1222.222,
+        5740.629,
+        8803.419,
+        6091.294
+      ],
+      "area": "island of Mauritius"
+    },
+    {
+      "value": 6,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "Specialised Hospitals",
+      "ownership": [
+        "specialized"
+      ],
+      "method": "ocr-repair",
+      "rule": "dated enumeration",
+      "cell_box": [
+        3081.197,
+        5949.214,
+        3179.487,
+        6061.064
+      ],
+      "table_box": [
+        1222.222,
+        5740.629,
+        8803.419,
+        6091.294
+      ],
+      "area": "island of Mauritius"
+    }
+  ],
+  "seconds": 12.357,
+  "rss_kib": 61552,
+  "child_kib": 71568,
+  "pages_checked": 2,
+  "sources": {
+    "ocr-repair": 3
+  },
+  "pages_with_records": [
+    1
+  ],
+  "inventory": {
+    "event": "page",
+    "page": 1,
+    "records": 3,
+    "native": false
+  },
+  "diagnostics": [],
+  "cpu_seconds": 9.857,
+  "quarantine_cells": [],
+  "structured_cells": 0,
+  "quarantine": 0
+}

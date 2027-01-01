@@ -1,0 +1,57 @@
+{
+  "mode": "adaptive",
+  "iso": "SAU",
+  "file": "0.pdf",
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 1,
+  "unlabelled_same_page": 0,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 516,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "Total number of hospitals reaches",
+      "ownership": [],
+      "method": "ocr-discovery",
+      "rule": "statement",
+      "cell_box": [
+        3361.823,
+        1225.312,
+        3623.932,
+        1305.925
+      ],
+      "table_box": [
+        1054.131,
+        1221.282,
+        9025.641,
+        1326.078
+      ],
+      "area": ""
+    }
+  ],
+  "seconds": 9.059,
+  "rss_kib": 33288,
+  "child_kib": 68736,
+  "pages_checked": 2,
+  "sources": {
+    "ocr-discovery": 1
+  },
+  "pages_with_records": [
+    1
+  ],
+  "inventory": {
+    "event": "page",
+    "page": 1,
+    "records": 1,
+    "native": false
+  },
+  "diagnostics": [],
+  "cpu_seconds": 8.004,
+  "quarantine_cells": [],
+  "structured_cells": 0,
+  "quarantine": 0
+}

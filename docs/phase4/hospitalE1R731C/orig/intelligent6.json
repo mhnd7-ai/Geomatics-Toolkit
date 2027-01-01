@@ -1,0 +1,334 @@
+{
+  "mode": "intelligent",
+  "iso": "DZA",
+  "file": "A3.pdf",
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 0,
+  "unlabelled_same_page": 0,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 36,
+      "year": null,
+      "calendar": "gregorian",
+      "raw_year": "",
+      "header": "Établissements Hospitaliers Spécialisés Mère Enfant (EHS), pour atteindre à",
+      "ownership": [
+        "specialized"
+      ],
+      "method": "ocr-discovery",
+      "rule": "wrapped total",
+      "cell_box": [
+        4067.971,
+        2337.767,
+        4315.139,
+        2490.931
+      ],
+      "table_box": [
+        1462.41,
+        2047.561,
+        8511.843,
+        2503.023
+      ],
+      "area": ""
+    }
+  ],
+  "seconds": 347.83,
+  "rss_kib": 33956,
+  "child_kib": 873964,
+  "pages_checked": 127,
+  "sources": {
+    "ocr-discovery": 1
+  },
+  "pages_with_records": [
+    10
+  ],
+  "inventory": {
+    "worker": {
+      "versions": {
+        "rapid-table": "0.3.0",
+        "rapidocr-onnxruntime": "1.4.4",
+        "onnxruntime": "1.22.1"
+      },
+      "opencv": "5.1.0",
+      "models": {
+        "rapid_table/models/slanet-plus.onnx": "d57a942af6a2f57d6a4a0372573c696a2379bf5857c45e2ac69993f3b334514b",
+        "rapidocr_onnxruntime/models/ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+        "rapidocr_onnxruntime/models/ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+        "rapidocr_onnxruntime/models/ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9"
+      },
+      "model_bytes": 23947312,
+      "startup": 0.6178659059987694
+    },
+    "event": "models",
+    "page": 114,
+    "rotation_ccw": 0,
+    "script": "Latin",
+    "cells": 12,
+    "panels": 1,
+    "seconds": 9.909546955001133,
+    "records": 0
+  },
+  "diagnostics": [
+    {
+      "event": "script_fallback",
+      "page": 4,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 5,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 15,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 23,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 25,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 26,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 27,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 28,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 29,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 30,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 31,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 32,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 33,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 39,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 40,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 41,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 42,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 44,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 70,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 76,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 89,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 107,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 109,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 111,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "event": "script_fallback",
+      "page": 118,
+      "language": "eng+ara+fra",
+      "reason": "Missing OCR language packs: rus"
+    },
+    {
+      "worker": {
+        "versions": {
+          "rapid-table": "0.3.0",
+          "rapidocr-onnxruntime": "1.4.4",
+          "onnxruntime": "1.22.1"
+        },
+        "opencv": "5.1.0",
+        "models": {
+          "rapid_table/models/slanet-plus.onnx": "d57a942af6a2f57d6a4a0372573c696a2379bf5857c45e2ac69993f3b334514b",
+          "rapidocr_onnxruntime/models/ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+          "rapidocr_onnxruntime/models/ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+          "rapidocr_onnxruntime/models/ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9"
+        },
+        "model_bytes": 23947312,
+        "startup": 0.6178659059987694
+      },
+      "event": "models",
+      "page": 21,
+      "rotation_ccw": 0,
+      "script": "Latin",
+      "cells": 12,
+      "panels": 1,
+      "seconds": 10.485083517996827,
+      "records": 0
+    },
+    {
+      "worker": {
+        "versions": {
+          "rapid-table": "0.3.0",
+          "rapidocr-onnxruntime": "1.4.4",
+          "onnxruntime": "1.22.1"
+        },
+        "opencv": "5.1.0",
+        "models": {
+          "rapid_table/models/slanet-plus.onnx": "d57a942af6a2f57d6a4a0372573c696a2379bf5857c45e2ac69993f3b334514b",
+          "rapidocr_onnxruntime/models/ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+          "rapidocr_onnxruntime/models/ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+          "rapidocr_onnxruntime/models/ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9"
+        },
+        "model_bytes": 23947312,
+        "startup": 0.6178659059987694
+      },
+      "event": "models",
+      "page": 23,
+      "rotation_ccw": 0,
+      "script": "Latin",
+      "cells": 18,
+      "panels": 1,
+      "seconds": 8.761718376998033,
+      "records": 0
+    },
+    {
+      "worker": {
+        "versions": {
+          "rapid-table": "0.3.0",
+          "rapidocr-onnxruntime": "1.4.4",
+          "onnxruntime": "1.22.1"
+        },
+        "opencv": "5.1.0",
+        "models": {
+          "rapid_table/models/slanet-plus.onnx": "d57a942af6a2f57d6a4a0372573c696a2379bf5857c45e2ac69993f3b334514b",
+          "rapidocr_onnxruntime/models/ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+          "rapidocr_onnxruntime/models/ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+          "rapidocr_onnxruntime/models/ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9"
+        },
+        "model_bytes": 23947312,
+        "startup": 0.6178659059987694
+      },
+      "event": "models",
+      "page": 72,
+      "rotation_ccw": 0,
+      "script": "Latin",
+      "cells": 16,
+      "panels": 1,
+      "seconds": 8.07973518899962,
+      "records": 0
+    },
+    {
+      "worker": {
+        "versions": {
+          "rapid-table": "0.3.0",
+          "rapidocr-onnxruntime": "1.4.4",
+          "onnxruntime": "1.22.1"
+        },
+        "opencv": "5.1.0",
+        "models": {
+          "rapid_table/models/slanet-plus.onnx": "d57a942af6a2f57d6a4a0372573c696a2379bf5857c45e2ac69993f3b334514b",
+          "rapidocr_onnxruntime/models/ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+          "rapidocr_onnxruntime/models/ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+          "rapidocr_onnxruntime/models/ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9"
+        },
+        "model_bytes": 23947312,
+        "startup": 0.6178659059987694
+      },
+      "event": "models",
+      "page": 114,
+      "rotation_ccw": 0,
+      "script": "Latin",
+      "cells": 12,
+      "panels": 1,
+      "seconds": 9.909546955001133,
+      "records": 0
+    }
+  ],
+  "cpu_seconds": 338.498,
+  "quarantine_cells": [],
+  "structured_cells": 0,
+  "quarantine": 0
+}

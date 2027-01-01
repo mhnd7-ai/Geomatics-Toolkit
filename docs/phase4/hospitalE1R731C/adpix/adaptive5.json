@@ -1,0 +1,83 @@
+{
+  "mode": "adaptive",
+  "iso": "DZA",
+  "file": "5.pdf",
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 1,
+  "unlabelled_same_page": 0,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 232,
+      "year": 2020,
+      "calendar": "gregorian",
+      "raw_year": "2020",
+      "header": "EPH",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "facility acronym",
+      "cell_box": [
+        870.617,
+        5782.95,
+        1106.409,
+        5900.846
+      ],
+      "table_box": [
+        870.617,
+        5776.904,
+        6653.567,
+        5928.053
+      ],
+      "area": ""
+    },
+    {
+      "value": 299,
+      "year": null,
+      "calendar": "gregorian",
+      "raw_year": "",
+      "header": "établissements hospitaliers",
+      "ownership": [
+        "private"
+      ],
+      "method": "ocr-discovery",
+      "rule": "wrapped statement",
+      "cell_box": [
+        6412.737,
+        6017.735,
+        6650.544,
+        6138.654
+      ],
+      "table_box": [
+        862.555,
+        6017.735,
+        6650.544,
+        6166.868
+      ],
+      "area": ""
+    }
+  ],
+  "seconds": 11.434,
+  "rss_kib": 66824,
+  "child_kib": 87660,
+  "pages_checked": 2,
+  "sources": {
+    "ocr-discovery": 1,
+    "ocr-repair": 1
+  },
+  "pages_with_records": [
+    1
+  ],
+  "inventory": {
+    "event": "page",
+    "page": 1,
+    "records": 2,
+    "native": false
+  },
+  "diagnostics": [],
+  "cpu_seconds": 8.136,
+  "quarantine_cells": [],
+  "structured_cells": 0,
+  "quarantine": 0
+}

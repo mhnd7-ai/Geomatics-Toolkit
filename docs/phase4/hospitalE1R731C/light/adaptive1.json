@@ -1,0 +1,231 @@
+{
+  "mode": "adaptive",
+  "iso": "JOR",
+  "file": "1.pdf",
+  "tp": 8,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 8,
+  "unlabelled_same_page": 0,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 116,
+      "year": 2017,
+      "calendar": "gregorian",
+      "raw_year": "2017",
+      "header": "No.of Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "year strip retry",
+      "cell_box": [
+        3351.584,
+        3313.18,
+        3500.196,
+        3376.663
+      ],
+      "table_box": [
+        903.402,
+        3174.123,
+        9034.024,
+        3415.961
+      ],
+      "area": ""
+    },
+    {
+      "value": 116,
+      "year": 2018,
+      "calendar": "gregorian",
+      "raw_year": "2018",
+      "header": "No.of Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "year strip retry",
+      "cell_box": [
+        4086.82,
+        3313.18,
+        4235.432,
+        3376.663
+      ],
+      "table_box": [
+        903.402,
+        3174.123,
+        9034.024,
+        3415.961
+      ],
+      "area": ""
+    },
+    {
+      "value": 118,
+      "year": 2019,
+      "calendar": "gregorian",
+      "raw_year": "2019",
+      "header": "No.of Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "year strip retry",
+      "cell_box": [
+        4861.165,
+        3313.18,
+        5009.777,
+        3376.663
+      ],
+      "table_box": [
+        903.402,
+        3177.146,
+        9034.024,
+        3415.961
+      ],
+      "area": ""
+    },
+    {
+      "value": 117,
+      "year": 2020,
+      "calendar": "gregorian",
+      "raw_year": "2020",
+      "header": "No.of Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "year strip retry",
+      "cell_box": [
+        5643.332,
+        3316.203,
+        5791.944,
+        3376.663
+      ],
+      "table_box": [
+        903.402,
+        3174.123,
+        9034.024,
+        3415.961
+      ],
+      "area": ""
+    },
+    {
+      "value": 118,
+      "year": 2021,
+      "calendar": "gregorian",
+      "raw_year": "2021",
+      "header": "No.of Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "year strip retry",
+      "cell_box": [
+        6409.855,
+        3319.226,
+        6566.289,
+        3376.663
+      ],
+      "table_box": [
+        903.402,
+        3174.123,
+        9034.024,
+        3415.961
+      ],
+      "area": ""
+    },
+    {
+      "value": 120,
+      "year": 2022,
+      "calendar": "gregorian",
+      "raw_year": "2022",
+      "header": "No.of Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "year strip retry",
+      "cell_box": [
+        7172.468,
+        3319.226,
+        7324.99,
+        3376.663
+      ],
+      "table_box": [
+        903.402,
+        3177.146,
+        9034.024,
+        3415.961
+      ],
+      "area": ""
+    },
+    {
+      "value": 119,
+      "year": 2023,
+      "calendar": "gregorian",
+      "raw_year": "2023",
+      "header": "No.of Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "year strip retry",
+      "cell_box": [
+        7950.724,
+        3313.18,
+        8103.246,
+        3373.64
+      ],
+      "table_box": [
+        903.402,
+        3174.123,
+        9034.024,
+        3415.961
+      ],
+      "area": ""
+    },
+    {
+      "value": 120,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "No.of Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "year strip retry",
+      "cell_box": [
+        8881.502,
+        3319.226,
+        9034.024,
+        3376.663
+      ],
+      "table_box": [
+        903.402,
+        3177.146,
+        9034.024,
+        3415.961
+      ],
+      "area": ""
+    }
+  ],
+  "seconds": 10.826,
+  "rss_kib": 65028,
+  "child_kib": 75796,
+  "pages_checked": 2,
+  "sources": {
+    "ocr-repair": 8
+  },
+  "pages_with_records": [
+    1
+  ],
+  "inventory": {
+    "event": "page",
+    "page": 1,
+    "records": 8,
+    "native": false
+  },
+  "diagnostics": [],
+  "cpu_seconds": 8.183,
+  "quarantine_cells": [
+    [
+      4861.165,
+      3313.18,
+      5009.777,
+      3376.663
+    ],
+    [
+      5643.332,
+      3316.203,
+      5791.944,
+      3376.663
+    ]
+  ],
+  "structured_cells": 0,
+  "quarantine": 2
+}

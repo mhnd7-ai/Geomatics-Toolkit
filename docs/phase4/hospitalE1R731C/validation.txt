@@ -1,0 +1,29 @@
+----------------------------------------------------------------------
+Ran 364 tests in 9.613s
+
+OK
+Ran 99 tests in 11.902s
+OK
+4C.4 passed: five metrics, rates, NULL, zeros, thresholds, spatial assignment and protections
+exitQgis returned
+Unloaded plugin. PASSED
+dist/survey_tools-1.10.1.zip
+<temp>/survey_tools-1.10.1.zip
+No errors detected in compressed data of <temp>/survey_tools-1.10.1.zip.
+909b23d0f1d3c6243d0d93935c4070294ea6631d45084574f75c3ca0b464e817  dist/survey_tools-1.10.1.zip
+	Total lines of code: 40973
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 40
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 1
+		High: 39
+Files skipped (0):

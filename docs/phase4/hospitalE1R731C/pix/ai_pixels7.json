@@ -1,0 +1,331 @@
+{
+  "mode": "ai_pixels",
+  "iso": "JOR",
+  "file": "7.pdf",
+  "tp": 10,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 10,
+  "unlabelled_same_page": 8,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 16,
+      "year": 1984,
+      "calendar": "gregorian",
+      "raw_year": "1984",
+      "header": "Hospitals (1) Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "ocr-ppocr",
+      "rule": "ownership",
+      "cell_box": [
+        6548.635,
+        2131.197,
+        6732.082,
+        2264.208
+      ],
+      "table_box": [
+        6471.843,
+        562.273,
+        7098.976,
+        8760.58
+      ],
+      "area": ""
+    },
+    {
+      "value": 24,
+      "year": 1985,
+      "calendar": "gregorian",
+      "raw_year": "1985",
+      "header": "Hospitals (1) Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "ocr-ppocr",
+      "rule": "ownership",
+      "cell_box": [
+        6561.433,
+        2696.493,
+        6727.816,
+        2817.412
+      ],
+      "table_box": [
+        6471.843,
+        562.273,
+        7098.976,
+        8760.58
+      ],
+      "area": ""
+    },
+    {
+      "value": 24,
+      "year": 1986,
+      "calendar": "gregorian",
+      "raw_year": "1986",
+      "header": "Hospitals (1) Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "ocr-ppocr",
+      "rule": "ownership",
+      "cell_box": [
+        6540.102,
+        3246.675,
+        6727.816,
+        3376.663
+      ],
+      "table_box": [
+        6471.843,
+        562.273,
+        7098.976,
+        8760.58
+      ],
+      "area": ""
+    },
+    {
+      "value": 25,
+      "year": 1987,
+      "calendar": "gregorian",
+      "raw_year": "1987",
+      "header": "Hospitals (1) Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "ocr-ppocr",
+      "rule": "ownership",
+      "cell_box": [
+        6557.167,
+        3805.925,
+        6710.751,
+        3932.89
+      ],
+      "table_box": [
+        6471.843,
+        562.273,
+        7098.976,
+        8760.58
+      ],
+      "area": ""
+    },
+    {
+      "value": 26,
+      "year": 1988,
+      "calendar": "gregorian",
+      "raw_year": "1988",
+      "header": "Hospitals (1) Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "ocr-ppocr",
+      "rule": "ownership",
+      "cell_box": [
+        6540.102,
+        4356.106,
+        6719.283,
+        4495.163
+      ],
+      "table_box": [
+        6471.843,
+        562.273,
+        7098.976,
+        8760.58
+      ],
+      "area": ""
+    },
+    {
+      "value": 25,
+      "year": 1989,
+      "calendar": "gregorian",
+      "raw_year": "1989",
+      "header": "Hospitals (1) Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "ocr-ppocr",
+      "rule": "ownership",
+      "cell_box": [
+        6548.635,
+        4924.426,
+        6710.751,
+        5045.345
+      ],
+      "table_box": [
+        6471.843,
+        562.273,
+        7098.976,
+        8760.58
+      ],
+      "area": ""
+    },
+    {
+      "value": 28,
+      "year": 1990,
+      "calendar": "gregorian",
+      "raw_year": "1990",
+      "header": "Hospitals (1) Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "ocr-ppocr",
+      "rule": "ownership",
+      "cell_box": [
+        6527.304,
+        5474.607,
+        6710.751,
+        5610.641
+      ],
+      "table_box": [
+        6471.843,
+        562.273,
+        7098.976,
+        8760.58
+      ],
+      "area": ""
+    },
+    {
+      "value": 19,
+      "year": 1991,
+      "calendar": "gregorian",
+      "raw_year": "1991",
+      "header": "Hospitals (1) Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "ocr-ppocr",
+      "rule": "ownership",
+      "cell_box": [
+        6527.304,
+        6051.995,
+        6697.952,
+        6157.799
+      ],
+      "table_box": [
+        6471.843,
+        562.273,
+        7098.976,
+        8760.58
+      ],
+      "area": ""
+    },
+    {
+      "value": 19,
+      "year": 1992,
+      "calendar": "gregorian",
+      "raw_year": "1992",
+      "header": "Hospitals (1) Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "ocr-ppocr",
+      "rule": "ownership",
+      "cell_box": [
+        6535.836,
+        6587.062,
+        6689.42,
+        6714.027
+      ],
+      "table_box": [
+        6471.843,
+        562.273,
+        7098.976,
+        8760.58
+      ],
+      "area": ""
+    },
+    {
+      "value": 19,
+      "year": 1993,
+      "calendar": "gregorian",
+      "raw_year": "1993",
+      "header": "Hospitals (1) Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "ocr-ppocr",
+      "rule": "ownership",
+      "cell_box": [
+        6497.44,
+        7131.197,
+        6689.42,
+        7264.208
+      ],
+      "table_box": [
+        6471.843,
+        562.273,
+        7098.976,
+        8760.58
+      ],
+      "area": ""
+    }
+  ],
+  "seconds": 11.466,
+  "rss_kib": 32720,
+  "child_kib": 727880,
+  "pages_checked": 1,
+  "sources": {
+    "ocr-ppocr": 18
+  },
+  "pages_with_records": [
+    1
+  ],
+  "inventory": {
+    "worker": {
+      "versions": {
+        "rapid-table": "0.3.0",
+        "rapidocr-onnxruntime": "1.4.4",
+        "onnxruntime": "1.22.1"
+      },
+      "opencv": "5.1.0",
+      "models": {
+        "rapid_table/models/slanet-plus.onnx": "d57a942af6a2f57d6a4a0372573c696a2379bf5857c45e2ac69993f3b334514b",
+        "rapidocr_onnxruntime/models/ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+        "rapidocr_onnxruntime/models/ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+        "rapidocr_onnxruntime/models/ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9"
+      },
+      "model_bytes": 23947312,
+      "startup": 0.4742334379989188
+    },
+    "event": "models",
+    "page": 1,
+    "rotation_ccw": 90,
+    "script": "Arabic",
+    "cells": 1,
+    "panels": 1,
+    "seconds": 7.37584108900046,
+    "records": 24
+  },
+  "diagnostics": [
+    {
+      "worker": {
+        "versions": {
+          "rapid-table": "0.3.0",
+          "rapidocr-onnxruntime": "1.4.4",
+          "onnxruntime": "1.22.1"
+        },
+        "opencv": "5.1.0",
+        "models": {
+          "rapid_table/models/slanet-plus.onnx": "d57a942af6a2f57d6a4a0372573c696a2379bf5857c45e2ac69993f3b334514b",
+          "rapidocr_onnxruntime/models/ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+          "rapidocr_onnxruntime/models/ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+          "rapidocr_onnxruntime/models/ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9"
+        },
+        "model_bytes": 23947312,
+        "startup": 0.4742334379989188
+      },
+      "event": "models",
+      "page": 1,
+      "rotation_ccw": 90,
+      "script": "Arabic",
+      "cells": 1,
+      "panels": 1,
+      "seconds": 7.37584108900046,
+      "records": 24
+    }
+  ],
+  "cpu_seconds": 11.353,
+  "quarantine_cells": [],
+  "structured_cells": 0,
+  "quarantine": 0
+}
