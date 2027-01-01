@@ -1,0 +1,31 @@
+name: Hospital optional worker
+on:
+  pull_request:
+    paths:
+      - 'qa/phase4c4/worker_r731d.py'
+      - 'survey_tools/document_worker.py'
+      - '.github/workflows/hospital-worker.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Exercise isolated CPU worker on synthetic image
+        shell: pwsh
+        run: |
+          python -m venv "$env:RUNNER_TEMP/ocr"
+          $python = "$env:RUNNER_TEMP/ocr/Scripts/python.exe"
+          & $python -m pip install --only-binary=:all: rapid-table==0.3.0 rapidocr-onnxruntime==1.4.4 onnxruntime==1.22.1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Expand-Archive dist/survey_tools-1.10.1.zip "$env:RUNNER_TEMP/plugin"
+          $env:PYTHONPATH = "$env:RUNNER_TEMP/plugin"
+          & $python qa/phase4c4/worker_r731d.py
