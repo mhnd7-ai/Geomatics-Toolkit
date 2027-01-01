@@ -4,10 +4,10 @@ import unittest
 from types import SimpleNamespace
 
 from qa.phase4c4.hospital_e1r_benchmark import matches_method
-from survey_tools.hospital_columns import period, series, narrative, ownership
+from survey_tools.hospital_columns import narrative, ownership, period, series
 from survey_tools.hospital_semantics import Word, indicator, norm
+from survey_tools.ocr_engine import is_header_text, parse_numeric_value
 from survey_tools.ocr_layout import cross_check
-from survey_tools.ocr_engine import parse_numeric_value, is_header_text
 
 
 def row(*items):
@@ -69,11 +69,11 @@ class HospitalD1A(unittest.TestCase):
     def test_corroboration(self):
         cases = [
             SimpleNamespace(
-                layout=dict(
-                    alternatives=["Lake", "Island"],
-                    adjacent_beds=b,
-                    quarantine="conflict",
-                ),
+                layout={
+                    "alternatives": ["Lake", "Island"],
+                    "adjacent_beds": b,
+                    "quarantine": "conflict",
+                },
                 original_raw_text="7",
             )
             for b in ["25", "32"]
