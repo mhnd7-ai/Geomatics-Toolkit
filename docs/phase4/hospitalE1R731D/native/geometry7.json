@@ -1,0 +1,293 @@
+{
+  "mode": "geometry",
+  "iso": "JOR",
+  "file": "205040.pdf",
+  "tp": 10,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 10,
+  "unlabelled_same_page": 18,
+  "other_pages": 41,
+  "matches": [
+    {
+      "value": 16,
+      "year": 1984,
+      "calendar": "gregorian",
+      "raw_year": "1984",
+      "header": "Hospitals <n Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-image-text-layer",
+      "rule": "ownership",
+      "cell_box": [
+        6592.664,
+        2154.289,
+        6674.188,
+        2234.566
+      ],
+      "table_box": [
+        6255.774,
+        608.093,
+        7025.382,
+        8345.037
+      ],
+      "area": ""
+    },
+    {
+      "value": 24,
+      "year": 1985,
+      "calendar": "gregorian",
+      "raw_year": "1985",
+      "header": "Hospitals <n Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-image-text-layer",
+      "rule": "ownership",
+      "cell_box": [
+        6586.626,
+        2711.352,
+        6668.149,
+        2793.725
+      ],
+      "table_box": [
+        6255.774,
+        608.093,
+        7025.382,
+        8345.037
+      ],
+      "area": ""
+    },
+    {
+      "value": 24,
+      "year": 1986,
+      "calendar": "gregorian",
+      "raw_year": "1986",
+      "header": "Hospitals <n Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-image-text-layer",
+      "rule": "ownership",
+      "cell_box": [
+        6586.017,
+        3266.157,
+        6657.214,
+        3343.147
+      ],
+      "table_box": [
+        6255.774,
+        608.093,
+        7025.382,
+        8345.037
+      ],
+      "area": ""
+    },
+    {
+      "value": 25,
+      "year": 1987,
+      "calendar": "gregorian",
+      "raw_year": "1987",
+      "header": "Hospitals <n Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-image-text-layer",
+      "rule": "ownership",
+      "cell_box": [
+        6586.944,
+        3822.279,
+        6653.526,
+        3894.28
+      ],
+      "table_box": [
+        6255.774,
+        608.093,
+        7025.382,
+        8345.037
+      ],
+      "area": ""
+    },
+    {
+      "value": 26,
+      "year": 1988,
+      "calendar": "gregorian",
+      "raw_year": "1988",
+      "header": "Hospitals <n Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-image-text-layer",
+      "rule": "ownership",
+      "cell_box": [
+        6574.548,
+        4379.426,
+        6656.072,
+        4466.134
+      ],
+      "table_box": [
+        6255.774,
+        608.093,
+        7025.382,
+        8345.037
+      ],
+      "area": ""
+    },
+    {
+      "value": 25,
+      "year": 1989,
+      "calendar": "gregorian",
+      "raw_year": "1989",
+      "header": "Hospitals <n Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-image-text-layer",
+      "rule": "ownership",
+      "cell_box": [
+        6568.51,
+        4939.753,
+        6650.033,
+        5022.125
+      ],
+      "table_box": [
+        6255.774,
+        608.093,
+        7025.382,
+        8345.037
+      ],
+      "area": ""
+    },
+    {
+      "value": 28,
+      "year": 1990,
+      "calendar": "gregorian",
+      "raw_year": "1990",
+      "header": "Hospitals <n Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-image-text-layer",
+      "rule": "ownership",
+      "cell_box": [
+        6562.471,
+        5495.764,
+        6643.994,
+        5582.472
+      ],
+      "table_box": [
+        6255.774,
+        608.093,
+        7025.382,
+        8345.037
+      ],
+      "area": ""
+    },
+    {
+      "value": 19,
+      "year": 1991,
+      "calendar": "gregorian",
+      "raw_year": "1991",
+      "header": "Hospitals <n Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-image-text-layer",
+      "rule": "ownership",
+      "cell_box": [
+        6556.432,
+        6068.116,
+        6637.956,
+        6132.275
+      ],
+      "table_box": [
+        6255.774,
+        608.093,
+        7025.382,
+        8345.037
+      ],
+      "area": ""
+    },
+    {
+      "value": 19,
+      "year": 1992,
+      "calendar": "gregorian",
+      "raw_year": "1992",
+      "header": "Hospitals <n Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-image-text-layer",
+      "rule": "ownership",
+      "cell_box": [
+        6557.706,
+        6606.814,
+        6633.946,
+        6687.091
+      ],
+      "table_box": [
+        6255.774,
+        608.093,
+        7025.382,
+        8345.037
+      ],
+      "area": ""
+    },
+    {
+      "value": 19,
+      "year": 1993,
+      "calendar": "gregorian",
+      "raw_year": "1993",
+      "header": "Hospitals <n Government",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-image-text-layer",
+      "rule": "ownership",
+      "cell_box": [
+        6544.355,
+        7154.29,
+        6625.878,
+        7234.567
+      ],
+      "table_box": [
+        6255.774,
+        608.093,
+        7025.382,
+        8345.037
+      ],
+      "area": ""
+    }
+  ],
+  "seconds": 20.235,
+  "rss_kib": 28832,
+  "child_kib": 28704,
+  "pages_checked": 618,
+  "sources": {
+    "pdf-image-text-layer": 69
+  },
+  "pages_with_records": [
+    55,
+    140,
+    185,
+    315,
+    350,
+    422,
+    515
+  ],
+  "inventory": {
+    "event": "document",
+    "page": 618,
+    "inventory": {
+      "image-text-layer": 597,
+      "no-text": 21
+    },
+    "classification": "mixed"
+  },
+  "diagnostics": [],
+  "cpu_seconds": 8.151,
+  "quarantine_cells": [],
+  "structured_cells": 0,
+  "quarantine": 0
+}

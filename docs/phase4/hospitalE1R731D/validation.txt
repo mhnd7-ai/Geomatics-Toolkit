@@ -1,0 +1,41 @@
+Python 3.12.14
+----------------------------------------------------------------------
+Ran 367 tests in 13.801s
+
+OK
+/dev/shm/r7/tmp.Lm1yngCbpX/survey_tools-1.10.1.zip
+No errors detected in compressed data of /dev/shm/r7/tmp.Lm1yngCbpX/survey_tools-1.10.1.zip.
+909b23d0f1d3c6243d0d93935c4070294ea6631d45084574f75c3ca0b464e817  dist/survey_tools-1.10.1.zip
+R7.3.1-A registered mixed, geometry, vision 3.40.6-Bratislava
+R7.3 registered Processing mixed and cached 3.40.6-Bratislava
+R7.1 registered Processing 3.40.6-Bratislava 8 cases passed
+R7.2 registered Processing 3.40.6-Bratislava hospital vs beds, total and directions passed
+Hospital-D 3.40.6-Bratislava 195 country points, 27 governorates, PDF PNG QML GPKG offline passed
+Hospital-C offline image-only PDF OCR passed
+Hospital-C 3.40.6-Bratislava 8 national CSV, Cairo and Alexandria GPKG/SHP offline passed
+F8.2.7-A packaged discovery 195 mapped rows passed
+Hospital-B 31 Tanzania regions, 18 Burundi provinces and Zambia passed
+Hospital-A 3.40.6-Bratislava 195 rows, six continents, offline ledger and regional controls passed
+Ran 99 tests in 25.895s
+OK
+F8.2.7-A discovery option and offline execution passed
+3.40.6 Desktop second run
+Ran 99 tests in 24.001s
+OK
+Reloaded package and removed provider
+Unloaded plugin. PASSED
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 82
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 1
+		High: 81
+Files skipped (0):

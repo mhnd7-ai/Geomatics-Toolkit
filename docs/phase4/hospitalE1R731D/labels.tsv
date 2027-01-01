@@ -1,0 +1,73 @@
+file	page	period	area	scope	counts
+IND	2	2023-12-02	India	AB-PMJAY panel total/private	26775 11734
+IND	4	2021-12-31	India	gov rural/urban/combined	33662 26959 60621
+IND	4	2021-12-31	Andhra Pradesh	gov rural/urban/combined	1291 153 1444
+IND	4	2021-12-31	Arunachal Pradesh	gov rural/urban/combined	208 10 218
+IND	4	2021-12-31	Assam	gov rural/urban/combined	1178 61 1239
+IND	4	2021-12-31	Bihar	gov rural/urban/combined	1946 186 2132
+IND	4	2020-09-01	Chhattisgarh	gov rural/urban/combined	198 49 247
+IND	4	2019-12-31	Goa	gov rural/urban/combined	18 25 43
+IND	4	2021-12-31	Gujarat	gov rural/urban/combined	1825 420 2245
+IND	4	2021-12-31	Haryana	gov rural/urban/combined	498 92 590
+IND	4	2021-12-31	Himachal Pradesh	gov rural/urban/combined	726 99 825
+IND	4	2021-12-31	Jammu & Kashmir	gov rural/urban/combined	1435 342 1777
+IND	4	2021-12-31	Jharkhand	gov rural/urban/combined	4516 73 4589
+IND	4	2021-12-31	Karnataka	gov rural/urban/combined	4036 21761 25797
+IND	4	2020-03-31	Kerala	gov rural/urban/combined	1075 209 1284
+IND	4	2020-09-01	Madhya Pradesh	gov rural/urban/combined	330 135 465
+IND	4	2020-09-01	Maharashtra	gov rural/urban/combined	365 149 514
+IND	4	2021-12-31	Manipur	gov rural/urban/combined	7 6 13
+IND	4	2021-12-31	Meghalaya	gov rural/urban/combined	142 15 157
+IND	4	2021-12-31	Mizoram	gov rural/urban/combined	72 71 143
+IND	4	2021-12-31	Nagaland	gov rural/urban/combined	164 13 177
+IND	4	2022-12-31	Odisha	gov rural/urban/combined	1655 197 1852
+IND	4	2021-12-31	Punjab	gov rural/urban/combined	507 151 658
+IND	4	2022-12-31	Rajasthan	gov rural/urban/combined	2170 867 3036
+IND	4	2021-12-31	Sikkim	gov rural/urban/combined	24 9 33
+IND	4	2021-12-31	Tamil Nadu	gov rural/urban/combined	1863 582 2445
+IND	5	2021-12-31	Telangana	gov rural/urban/combined	791 235 1026
+IND	5	2021-12-31	Tripura	gov rural/urban/combined	104 53 157
+IND	5	2021-22	Uttar Pradesh	gov rural/urban/combined	4545 358 4903
+IND	5	2021-03-31	Uttarakhand	gov rural/urban/combined	538 120 658
+IND	5	2019-01-01	West Bengal	gov rural/urban/combined	1304 290 1594
+IND	5	2021-12-31	A&N Island	gov rural/urban/combined	27 3 30
+IND	5	2021-12-31	Chandigarh	gov urban/combined	50 50
+IND	5	2020-09-01	D&N Haveli	gov rural/urban/combined	10 1 11
+IND	5	2020-09-01	Daman & Diu	gov rural/urban/combined	0 4 4
+IND	5	2021-12-31	Delhi	gov urban/combined	121 121
+IND	5	2021-12-31	Lakshadweep	gov rural/combined	10 10
+IND	5	2021-12-31	Puducherry	gov rural/urban/combined	84 49 133
+ESP	91	2023	Andalucía	public SNS/private/total	44 53 97
+ESP	91	2023	Aragón	public SNS/private/total	22 7 29
+ESP	91	2023	Asturias	public SNS/private/total	14 12 26
+ESP	91	2023	Balears	public SNS/private/total	14 11 25
+ESP	91	2023	Canarias	public SNS/private/total	14 21 35
+ESP	91	2023	Cantabria	public SNS/private/total	6 1 7
+ESP	91	2023	Castilla y León	public SNS/private/total	18 20 38
+ESP	91	2023	Castilla - La Mancha	public SNS/private/total	20 7 27
+ESP	91	2023	Cataluña	public SNS/private/total	155 40 195
+ESP	91	2023	Comunitat Valenciana	public SNS/private/total	38 21 59
+ESP	91	2023	Extremadura	public SNS/private/total	11 6 17
+ESP	91	2023	Galicia	public SNS/private/total	18 15 33
+ESP	91	2023	Madrid	public SNS/private/total	42 43 85
+ESP	91	2023	Murcia	public SNS/private/total	17 8 25
+ESP	91	2023	Navarra	public SNS/private/total	6 5 11
+ESP	91	2023	País Vasco	public SNS/private/total	24 12 36
+ESP	91	2023	Rioja	public SNS/private/total	6 1 7
+ESP	91	2023	Ceuta y Melilla	public SNS/private/total	2 0 2
+ESP	91	2023	Spain	public SNS/private/total	471 283 754
+JPN	1	2023	Japan	all/psychiatric/general	8122 1057 7065
+JPN	1	2022	Japan	all/psychiatric/general	8156 1056 7100
+DEB	9	2015	Bayern	all	360
+DEB	9	2016	Bayern	all	357
+DEB	9	2017	Bayern	all	354
+DEB	9	2018	Bayern	all	354
+DEB	9	2019	Bayern	all	347
+DEB	9	2020	Bayern	all	353
+DEB	9	2021	Bayern	all	351
+DEB	9	2022	Bayern	all	353
+DEB	9	2023	Bayern	all	352
+DEB	9	2024	Bayern	all	347
+AUS	3	2017-18	Australia	public	693
+AUS	3	2016-17	Australia	private	657
+IRL	20	2023	Ireland	HIPE public acute	49

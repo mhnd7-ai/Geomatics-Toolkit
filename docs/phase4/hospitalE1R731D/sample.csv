@@ -1,0 +1,192 @@
+file,page,box,area,header,value,year,scope,review
+MAR-3.pdf,172,"[7578.781, 2754.833, 7708.054, 2851.707]",Tanger - Tétouan - Al Hoceima,Hôpitaux,24,,local_or_unknown,required
+MAR-3.pdf,172,"[7578.781, 2890.575, 7708.054, 2987.449]",L'Oriental,Hôpitaux,20,,local_or_unknown,required
+MAR-3.pdf,172,"[7578.781, 3025.961, 7708.054, 3122.834]",Fès - Meknès,Hôpitaux,21,,local_or_unknown,required
+MAR-3.pdf,172,"[7578.781, 3159.921, 7708.054, 3256.794]",Rabat - Salé - Kénitra,Hôpitaux,21,,local_or_unknown,required
+MAR-3.pdf,172,"[7578.781, 3295.307, 7708.054, 3392.18]",BéniMellal - Khénifra,Hôpitaux,12,,local_or_unknown,required
+MAR-3.pdf,172,"[7578.781, 3429.267, 7708.054, 3526.14]",Casablanca- Settat,Hôpitaux,27,,local_or_unknown,required
+MAR-3.pdf,172,"[7578.781, 3564.653, 7708.054, 3661.526]",Marrakech - Safi,Hôpitaux,20,,local_or_unknown,required
+MAR-3.pdf,172,"[7578.781, 3700.038, 7708.054, 3796.911]",Drâa- Tafilalet,Hôpitaux,12,,local_or_unknown,required
+MAR-3.pdf,172,"[7645.3, 3833.998, 7710.069, 3930.872]",Souss - Massa,Hôpitaux,9,,local_or_unknown,required
+MAR-3.pdf,172,"[7645.3, 3969.384, 7710.069, 4066.257]",Guelmim - Oued Noun,Hôpitaux,5,,local_or_unknown,required
+MAR-3.pdf,172,"[7645.3, 4103.344, 7710.069, 4200.218]",Laâyoune - Sakia El Hamra,Hôpitaux,5,,local_or_unknown,required
+MAR-3.pdf,172,"[7645.3, 4238.73, 7710.069, 4335.603]",Dakhla - Oued Ed-Dahab,Hôpitaux,1,,local_or_unknown,required
+MAR-3.pdf,172,"[7514.278, 4372.69, 7708.055, 4469.563]",Total,Hôpitaux,177,,total,required
+TUN.pdf,89,"[4530.871, 1559.318, 4571.458, 1684.655]",Tunis,تايفشتسملا ةيوهجلا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[6303.755, 1559.318, 6428.605, 1684.655]",Tunis,تايفشتسملا ةماعلا,12,2023,local_or_unknown,required
+TUN.pdf,89,"[3673.728, 1761.338, 3714.314, 1886.675]",Ariana,تايفشتسملا ةيلحملا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[4530.871, 1761.338, 4571.458, 1886.675]",Ariana,تايفشتسملا ةيوهجلا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[6388.013, 1761.338, 6428.6, 1886.675]",Ariana,تايفشتسملا ةماعلا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[4530.871, 1963.36, 4571.458, 2088.697]",Ben Arous,تايفشتسملا ةيوهجلا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[6388.012, 1963.36, 6428.598, 2088.697]",Ben Arous,تايفشتسملا ةماعلا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[3673.728, 2165.38, 3714.314, 2290.717]",Manouba,تايفشتسملا ةيلحملا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[6344.309, 2165.38, 6428.573, 2290.717]",Manouba,تايفشتسملا ةماعلا,2,2023,local_or_unknown,required
+TUN.pdf,89,"[3629.238, 2367.401, 3714.307, 2492.738]",Nabeul,تايفشتسملا ةيلحملا,8,2023,local_or_unknown,required
+TUN.pdf,89,"[4488.217, 2367.401, 4571.406, 2492.738]",Nabeul,تايفشتسملا ةيوهجلا,3,2023,local_or_unknown,required
+TUN.pdf,89,"[3630.025, 2569.422, 3714.289, 2694.759]",Zaghouan,تايفشتسملا ةيلحملا,2,2023,local_or_unknown,required
+TUN.pdf,89,"[4530.871, 2569.422, 4571.458, 2694.759]",Zaghouan,تايفشتسملا ةيوهجلا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[6388.013, 2569.422, 6428.6, 2694.759]",Zaghouan,تايفشتسملا ةماعلا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[3631.206, 2775.049, 3714.26, 2900.386]",Bizerte,تايفشتسملا ةيلحملا,5,2023,local_or_unknown,required
+TUN.pdf,89,"[4487.167, 2775.049, 4571.431, 2900.386]",Bizerte,تايفشتسملا ةيوهجلا,2,2023,local_or_unknown,required
+TUN.pdf,89,"[3631.206, 2980.676, 3714.26, 3106.013]",Béja,تايفشتسملا ةيلحملا,5,2023,local_or_unknown,required
+TUN.pdf,89,"[4487.167, 2980.676, 4571.431, 3106.013]",Béja,تايفشتسملا ةيوهجلا,2,2023,local_or_unknown,required
+TUN.pdf,89,"[3621.166, 3182.696, 3714.299, 3308.033]",Jendouba,تايفشتسملا ةيلحملا,4,2023,local_or_unknown,required
+TUN.pdf,89,"[4487.167, 3182.696, 4571.431, 3308.033]",Jendouba,تايفشتسملا ةيوهجلا,2,2023,local_or_unknown,required
+TUN.pdf,89,"[5530.87, 3182.696, 5571.456, 3308.033]",Jendouba,تايفشتسملا ةماعلا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[3628.384, 3384.718, 3714.26, 3510.055]",Le Kef,تايفشتسملا ةيلحملا,6,2023,local_or_unknown,required
+TUN.pdf,89,"[4530.871, 3384.718, 4571.458, 3510.055]",Le Kef,تايفشتسملا ةيوهجلا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[3629.238, 3586.738, 3714.307, 3712.075]",Siliana,تايفشتسملا ةيلحملا,8,2023,local_or_unknown,required
+TUN.pdf,89,"[4530.871, 3586.738, 4571.458, 3712.075]",Siliana,تايفشتسملا ةيوهجلا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[3631.337, 3788.759, 3714.257, 3914.096]",Kairouan,تايفشتسملا ةيلحملا,9,2023,local_or_unknown,required
+TUN.pdf,89,"[4530.871, 3788.759, 4571.458, 3914.096]",Kairouan,تايفشتسملا ةيوهجلا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[3628.384, 3990.78, 3714.26, 4116.117]",Kasserine,تايفشتسملا ةيلحملا,6,2023,local_or_unknown,required
+TUN.pdf,89,"[4530.871, 3990.78, 4571.458, 4116.117]",Kasserine,تايفشتسملا ةيوهجلا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[3629.238, 4192.8, 3714.307, 4318.137]",Sidi Bouzid,تايفشتسملا ةيلحملا,8,2023,local_or_unknown,required
+TUN.pdf,89,"[4530.871, 4192.8, 4571.458, 4318.137]",Sidi Bouzid,تايفشتسملا ةيوهجلا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[3631.206, 4394.82, 3714.26, 4520.157]",Sousse,تايفشتسملا ةيلحملا,5,2023,local_or_unknown,required
+TUN.pdf,89,"[4530.871, 4394.82, 4571.458, 4520.157]",Sousse,تايفشتسملا ةيوهجلا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[3631.337, 4596.84, 3714.257, 4722.177]",Monastir,تايفشتسملا ةيلحملا,9,2023,local_or_unknown,required
+TUN.pdf,89,"[4487.167, 4596.84, 4571.431, 4722.177]",Monastir,تايفشتسملا ةيوهجلا,2,2023,local_or_unknown,required
+TUN.pdf,89,"[6344.309, 4596.84, 6428.573, 4722.177]",Monastir,تايفشتسملا ةماعلا,2,2023,local_or_unknown,required
+TUN.pdf,89,"[3587.175, 4798.86, 3714.309, 4924.197]",Mahdia,تايفشتسملا ةيلحملا,10,2023,local_or_unknown,required
+TUN.pdf,89,"[6388.012, 4798.86, 6428.598, 4924.197]",Mahdia,تايفشتسملا ةماعلا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[3630.025, 5000.88, 3714.289, 5126.217]",Sfax,تايفشتسملا ةيلحملا,2,2023,local_or_unknown,required
+TUN.pdf,89,"[4488.217, 5000.88, 4571.406, 5126.217]",Sfax,تايفشتسملا ةيوهجلا,3,2023,local_or_unknown,required
+TUN.pdf,89,"[6344.309, 5000.88, 6428.573, 5126.217]",Sfax,تايفشتسملا ةماعلا,2,2023,local_or_unknown,required
+TUN.pdf,89,"[3628.384, 5202.901, 3714.26, 5328.238]",Gafsa,تايفشتسملا ةيلحملا,6,2023,local_or_unknown,required
+TUN.pdf,89,"[4487.167, 5202.901, 4571.431, 5328.238]",Gafsa,تايفشتسملا ةيوهجلا,2,2023,local_or_unknown,required
+TUN.pdf,89,"[3631.075, 5404.921, 3714.264, 5530.258]",Tozeur,تايفشتسملا ةيلحملا,3,2023,local_or_unknown,required
+TUN.pdf,89,"[4487.167, 5404.921, 4571.431, 5530.258]",Tozeur,تايفشتسملا ةيوهجلا,2,2023,local_or_unknown,required
+TUN.pdf,89,"[3631.075, 5606.94, 3714.264, 5732.277]",Kébili,تايفشتسملا ةيلحملا,3,2023,local_or_unknown,required
+TUN.pdf,89,"[4530.871, 5606.94, 4571.458, 5732.277]",Kébili,تايفشتسملا ةيوهجلا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[3621.166, 5808.961, 3714.299, 5934.298]",Gabès,تايفشتسملا ةيلحملا,4,2023,local_or_unknown,required
+TUN.pdf,89,"[4530.871, 5808.961, 4571.458, 5934.298]",Gabès,تايفشتسملا ةيوهجلا,1,2023,local_or_unknown,required
+TUN.pdf,89,"[3631.075, 6010.981, 3714.264, 6136.318]",Médenine,تايفشتسملا ةيلحملا,3,2023,local_or_unknown,required
+TUN.pdf,89,"[4478.308, 6010.981, 4571.441, 6136.318]",Médenine,تايفشتسملا ةيوهجلا,4,2023,local_or_unknown,required
+TUN.pdf,89,"[3630.025, 6213.002, 3714.289, 6338.339]",Tataouine,تايفشتسملا ةيلحملا,2,2023,local_or_unknown,required
+TUN.pdf,89,"[4530.871, 6213.002, 4571.458, 6338.339]",Tataouine,تايفشتسملا ةيوهجلا,1,2023,local_or_unknown,required
+205040.pdf,185,"[6883.793, 2146.361, 6960.033, 2233.011]",,Hospitals <n,41,1984,local_or_unknown,required
+205040.pdf,185,"[6876.481, 2710.878, 6958.004, 2793.491]",,Hospitals <n,52,1985,local_or_unknown,required
+205040.pdf,185,"[6875.877, 3265.58, 6947.074, 3342.57]",,Hospitals <n,52,1986,local_or_unknown,required
+205040.pdf,185,"[6875.877, 3821.642, 6947.074, 3898.632]",,Hospitals <n,54,1987,local_or_unknown,required
+205040.pdf,185,"[6864.403, 4383.249, 6945.927, 4465.861]",,Hospitals <n,54,1988,local_or_unknown,required
+205040.pdf,185,"[6865.677, 4939.279, 6941.917, 5021.891]",,Hospitals <n,50,1989,local_or_unknown,required
+205040.pdf,185,"[6859.639, 5495.265, 6935.878, 5582.226]",,Hospitals <n,53,1990,local_or_unknown,required
+205040.pdf,185,"[6841.523, 7150.615, 6917.762, 7228.88]",,Hospitals <n,50,1993,local_or_unknown,required
+205040.pdf,185,"[6296.771, 2146.748, 6378.294, 2233.456]",,Hospitals <n Private,25,1984,local_or_unknown,required
+205040.pdf,185,"[6290.732, 2707.056, 6372.255, 2793.764]",,Hospitals <n Private,28,1985,local_or_unknown,required
+205040.pdf,185,"[6297.089, 3261.716, 6363.671, 3349.451]",,Hospitals <n Private,28,1986,local_or_unknown,required
+205040.pdf,185,"[6290.128, 3822.175, 6361.325, 3899.165]",,Hospitals <n Private,29,1987,local_or_unknown,required
+205040.pdf,185,"[6278.619, 4379.426, 6360.142, 4466.134]",,Hospitals <n Private,28,1988,local_or_unknown,required
+205040.pdf,185,"[6278.649, 4939.753, 6360.173, 5022.125]",,Hospitals <n Private,25,1989,local_or_unknown,required
+205040.pdf,185,"[6273.89, 5495.783, 6350.129, 5578.156]",,Hospitals <n Private,25,1990,local_or_unknown,required
+205040.pdf,185,"[6267.851, 6060.408, 6344.091, 6134.11]",,Hospitals <n Private,28,1991,local_or_unknown,required
+205040.pdf,185,"[6261.813, 6599.291, 6338.052, 6681.663]",,Hospitals <n Private,28,1992,local_or_unknown,required
+205040.pdf,185,"[6255.774, 7146.347, 6332.014, 7229.49]",,Hospitals <n Private,31,1993,local_or_unknown,required
+health-history.pdf,115,"[4849.564, 2613.287, 4993.403, 2828.874]",,تايفشتسملا,72,1402,local_or_unknown,required
+health-history.pdf,115,"[4849.434, 2937.386, 4993.274, 3152.972]",,تايفشتسملا,74,1403,local_or_unknown,required
+health-history.pdf,115,"[4849.305, 3261.484, 4993.144, 3477.071]",,تايفشتسملا,86,1404,local_or_unknown,required
+health-history.pdf,115,"[4813.216, 3585.583, 5028.975, 3801.169]",,تايفشتسملا,105,1405,local_or_unknown,required
+health-history.pdf,115,"[4813.087, 3909.681, 5028.845, 4125.268]",,تايفشتسملا,141,1406,local_or_unknown,required
+health-history.pdf,115,"[4812.957, 4233.779, 5028.716, 4449.366]",,تايفشتسملا,157,1407,local_or_unknown,required
+health-history.pdf,115,"[4812.828, 4557.878, 5028.587, 4773.464]",,تايفشتسملا,162,1408,local_or_unknown,required
+health-history.pdf,115,"[4812.699, 4881.976, 5028.457, 5097.563]",,تايفشتسملا,162,1409,local_or_unknown,required
+health-history.pdf,115,"[4812.569, 5206.075, 5028.328, 5421.661]",,تايفشتسملا,163,1410,local_or_unknown,required
+health-history.pdf,115,"[4812.44, 5530.173, 5028.199, 5745.759]",,تايفشتسملا,166,1411,local_or_unknown,required
+health-history.pdf,115,"[4812.311, 5854.271, 5028.069, 6069.858]",,تايفشتسملا,170,1412,local_or_unknown,required
+health-history.pdf,115,"[4812.181, 6178.37, 5027.94, 6393.956]",,تايفشتسملا,174,1413,local_or_unknown,required
+health-history.pdf,115,"[4812.052, 6502.468, 5027.811, 6718.055]",,تايفشتسملا,173,1414,local_or_unknown,required
+health-history.pdf,115,"[4811.922, 6826.567, 5027.681, 7042.153]",,تايفشتسملا,175,1415,local_or_unknown,required
+health-history.pdf,115,"[4811.793, 7150.665, 5027.552, 7366.251]",,تايفشتسملا,180,1416,local_or_unknown,required
+health-history.pdf,115,"[4811.664, 7474.763, 5027.423, 7690.35]",,تايفشتسملا,182,1417,local_or_unknown,required
+health-history.pdf,115,"[4811.534, 7798.862, 5027.293, 8014.448]",,تايفشتسملا,186,1418,local_or_unknown,required
+health-history.pdf,115,"[4811.405, 8122.96, 5027.164, 8338.547]",,تايفشتسملا,188,1419,local_or_unknown,required
+health-history.pdf,140,"[7391.527, 6582.013, 7715.165, 6797.6]",ءابطلأا,يف ة رسلأا ددع تايفشتسملا,3699,,local_or_unknown,required
+health-history.pdf,140,"[7391.527, 6906.111, 7715.165, 7121.698]",ضيرمتلا,يف ة رسلأا ددع تايفشتسملا,7789,,local_or_unknown,required
+health-history.pdf,140,"[7445.466, 7230.21, 7661.225, 7445.796]",ةلدايصلا,يف ة رسلأا ددع تايفشتسملا,351,,local_or_unknown,required
+health-history.pdf,140,"[7391.527, 7642.124, 7715.165, 7857.71]",ةيبطلا تائفلا,يف ة رسلأا ددع تايفشتسملا,4672,,local_or_unknown,required
+health-history.pdf,144,"[2208.388, 3199.278, 2326.075, 3375.667]",ضايرلا,تايفشتسم,27,,local_or_unknown,required
+health-history.pdf,144,"[3608.245, 3199.278, 3725.932, 3375.667]",ضايرلا,تايفشتسم,26,,local_or_unknown,required
+health-history.pdf,144,"[5008.102, 3199.278, 5125.789, 3375.667]",ضايرلا,تايفشتسم,24,,local_or_unknown,required
+health-history.pdf,144,"[6407.959, 3199.278, 6525.646, 3375.667]",ضايرلا,تايفشتسم,28,,local_or_unknown,required
+health-history.pdf,144,"[7807.816, 3199.278, 7925.503, 3375.667]",ضايرلا,تايفشتسم,28,,local_or_unknown,required
+health-history.pdf,144,"[2237.81, 3578.815, 2296.653, 3755.203]",ةكم,تايفشتسم,8,,local_or_unknown,required
+health-history.pdf,144,"[3637.667, 3578.815, 3696.51, 3755.203]",ةكم,تايفشتسم,8,,local_or_unknown,required
+health-history.pdf,144,"[5037.524, 3578.815, 5096.367, 3755.203]",ةكم,تايفشتسم,8,,local_or_unknown,required
+health-history.pdf,144,"[6437.381, 3578.815, 6496.224, 3755.203]",ةكم,تايفشتسم,8,,local_or_unknown,required
+health-history.pdf,144,"[7837.238, 3578.815, 7896.081, 3755.203]",ةكم,تايفشتسم,8,,local_or_unknown,required
+health-history.pdf,144,"[2208.388, 3958.338, 2326.075, 4134.727]",ةدج,تايفشتسم,31,,local_or_unknown,required
+health-history.pdf,144,"[3608.245, 3958.338, 3725.932, 4134.727]",ةدج,تايفشتسم,31,,local_or_unknown,required
+health-history.pdf,144,"[5008.102, 3958.338, 5125.789, 4134.727]",ةدج,تايفشتسم,33,,local_or_unknown,required
+health-history.pdf,144,"[6407.959, 3958.338, 6525.646, 4134.727]",ةدج,تايفشتسم,33,,local_or_unknown,required
+health-history.pdf,144,"[7807.816, 3958.338, 7925.503, 4134.727]",ةدج,تايفشتسم,33,,local_or_unknown,required
+health-history.pdf,144,"[2237.704, 4239.881, 2296.547, 4416.27]",فئاطلا,تايفشتسم,4,,local_or_unknown,required
+health-history.pdf,144,"[3637.561, 4239.881, 3696.404, 4416.27]",فئاطلا,تايفشتسم,4,,local_or_unknown,required
+health-history.pdf,144,"[5037.418, 4239.881, 5096.261, 4416.27]",فئاطلا,تايفشتسم,4,,local_or_unknown,required
+health-history.pdf,144,"[6437.275, 4239.881, 6496.118, 4416.27]",فئاطلا,تايفشتسم,4,,local_or_unknown,required
+health-history.pdf,144,"[7837.238, 4239.881, 7896.081, 4416.27]",فئاطلا,تايفشتسم,4,,local_or_unknown,required
+health-history.pdf,144,"[2208.388, 4619.405, 2326.075, 4795.794]",ةنيدملا,تايفشتسم,11,,local_or_unknown,required
+health-history.pdf,144,"[3608.245, 4619.405, 3725.932, 4795.794]",ةنيدملا,تايفشتسم,11,,local_or_unknown,required
+health-history.pdf,144,"[5008.102, 4619.405, 5125.789, 4795.794]",ةنيدملا,تايفشتسم,13,,local_or_unknown,required
+health-history.pdf,144,"[6407.959, 4619.405, 6525.646, 4795.794]",ةنيدملا,تايفشتسم,13,,local_or_unknown,required
+health-history.pdf,144,"[7807.816, 4619.405, 7925.503, 4795.794]",ةنيدملا,تايفشتسم,11,,local_or_unknown,required
+health-history.pdf,144,"[2237.81, 4998.929, 2296.653, 5175.318]",ميصقلا,تايفشتسم,5,,local_or_unknown,required
+health-history.pdf,144,"[3637.667, 4998.929, 3696.51, 5175.318]",ميصقلا,تايفشتسم,3,,local_or_unknown,required
+health-history.pdf,144,"[5037.524, 4998.929, 5096.367, 5175.318]",ميصقلا,تايفشتسم,3,,local_or_unknown,required
+health-history.pdf,144,"[6437.381, 4998.929, 6496.224, 5175.318]",ميصقلا,تايفشتسم,3,,local_or_unknown,required
+health-history.pdf,144,"[7837.238, 4998.929, 7896.081, 5175.318]",ميصقلا,تايفشتسم,3,,local_or_unknown,required
+health-history.pdf,144,"[2208.388, 5280.472, 2326.075, 5456.86]",ةيقرشلا,تايفشتسم,18,,local_or_unknown,required
+health-history.pdf,144,"[3608.245, 5280.472, 3725.932, 5456.86]",ةيقرشلا,تايفشتسم,18,,local_or_unknown,required
+health-history.pdf,144,"[5008.102, 5280.472, 5125.789, 5456.86]",ةيقرشلا,تايفشتسم,17,,local_or_unknown,required
+health-history.pdf,144,"[6407.959, 5280.472, 6525.646, 5456.86]",ةيقرشلا,تايفشتسم,17,,local_or_unknown,required
+health-history.pdf,144,"[7807.816, 5280.472, 7925.503, 5456.86]",ةيقرشلا,تايفشتسم,17,,local_or_unknown,required
+health-history.pdf,144,"[2237.81, 5562.001, 2296.653, 5738.39]",ءاسحلأا,تايفشتسم,4,,local_or_unknown,required
+health-history.pdf,144,"[3637.667, 5562.001, 3696.51, 5738.39]",ءاسحلأا,تايفشتسم,4,,local_or_unknown,required
+health-history.pdf,144,"[5037.524, 5562.001, 5096.367, 5738.39]",ءاسحلأا,تايفشتسم,5,,local_or_unknown,required
+health-history.pdf,144,"[6437.381, 5562.001, 6496.224, 5738.39]",ءاسحلأا,تايفشتسم,5,,local_or_unknown,required
+health-history.pdf,144,"[7837.238, 5562.001, 7896.081, 5738.39]",ءاسحلأا,تايفشتسم,5,,local_or_unknown,required
+health-history.pdf,144,"[2237.81, 5941.538, 2296.653, 6117.927]",رفح,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[3637.667, 5941.538, 3696.51, 6117.927]",رفح,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[5037.524, 5941.538, 5096.367, 6117.927]",رفح,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[6437.381, 5941.538, 6496.224, 6117.927]",رفح,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[7837.238, 5941.538, 7896.081, 6117.927]",رفح,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[2237.81, 6321.062, 2296.653, 6497.451]",ريسع,تايفشتسم,9,,local_or_unknown,required
+health-history.pdf,144,"[3608.245, 6321.062, 3725.932, 6497.451]",ريسع,تايفشتسم,10,,local_or_unknown,required
+health-history.pdf,144,"[5037.524, 6321.062, 5096.367, 6497.451]",ريسع,تايفشتسم,9,,local_or_unknown,required
+health-history.pdf,144,"[6437.381, 6321.062, 6496.224, 6497.451]",ريسع,تايفشتسم,9,,local_or_unknown,required
+health-history.pdf,144,"[7837.238, 6321.062, 7896.081, 6497.451]",ريسع,تايفشتسم,7,,local_or_unknown,required
+health-history.pdf,144,"[2237.81, 6602.592, 2296.653, 6778.981]",ةشيب,تايفشتسم,0,,local_or_unknown,required
+health-history.pdf,144,"[3637.667, 6602.592, 3696.51, 6778.981]",ةشيب,تايفشتسم,0,,local_or_unknown,required
+health-history.pdf,144,"[5037.524, 6602.592, 5096.367, 6778.981]",ةشيب,تايفشتسم,0,,local_or_unknown,required
+health-history.pdf,144,"[6437.381, 6602.592, 6496.224, 6778.981]",ةشيب,تايفشتسم,0,,local_or_unknown,required
+health-history.pdf,144,"[7837.238, 6602.592, 7896.081, 6778.981]",ةشيب,تايفشتسم,0,,local_or_unknown,required
+health-history.pdf,144,"[2237.81, 6884.135, 2296.653, 7060.524]",كوبت,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[3637.667, 6884.135, 3696.51, 7060.524]",كوبت,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[5037.524, 6884.135, 5096.367, 7060.524]",كوبت,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[6437.381, 6884.135, 6496.224, 7060.524]",كوبت,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[7837.238, 6884.135, 7896.081, 7060.524]",كوبت,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[2237.81, 7165.665, 2296.653, 7342.053]",لئاح,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[3637.667, 7165.665, 3696.51, 7342.053]",لئاح,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[5037.524, 7165.665, 5096.367, 7342.053]",لئاح,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[6437.381, 7165.665, 6496.224, 7342.053]",لئاح,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[7837.238, 7165.665, 7896.081, 7342.053]",لئاح,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[2237.81, 7545.201, 2296.653, 7721.59]",دودحلا,تايفشتسم,0,,local_or_unknown,required
+health-history.pdf,144,"[3637.667, 7545.201, 3696.51, 7721.59]",دودحلا,تايفشتسم,0,,local_or_unknown,required
+health-history.pdf,144,"[5037.524, 7545.201, 5096.367, 7721.59]",دودحلا,تايفشتسم,0,,local_or_unknown,required
+health-history.pdf,144,"[6437.381, 7545.201, 6496.224, 7721.59]",دودحلا,تايفشتسم,0,,local_or_unknown,required
+health-history.pdf,144,"[7837.238, 7545.201, 7896.081, 7721.59]",دودحلا,تايفشتسم,0,,local_or_unknown,required
+health-history.pdf,144,"[2237.81, 7924.725, 2296.653, 8101.114]",نازاج,تايفشتسم,2,,local_or_unknown,required
+health-history.pdf,144,"[3637.667, 7924.725, 3696.51, 8101.114]",نازاج,تايفشتسم,2,,local_or_unknown,required
+health-history.pdf,144,"[5037.524, 7924.725, 5096.367, 8101.114]",نازاج,تايفشتسم,2,,local_or_unknown,required
+health-history.pdf,144,"[6437.381, 7924.725, 6496.224, 8101.114]",نازاج,تايفشتسم,2,,local_or_unknown,required
+health-history.pdf,144,"[7837.238, 7924.725, 7896.081, 8101.114]",نازاج,تايفشتسم,2,,local_or_unknown,required
+health-history.pdf,144,"[2237.81, 8206.255, 2296.653, 8382.644]",نارجن,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[3637.667, 8206.255, 3696.51, 8382.644]",نارجن,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[5037.524, 8206.255, 5096.367, 8382.644]",نارجن,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[6437.381, 8206.255, 6496.224, 8382.644]",نارجن,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[7837.238, 8206.255, 7896.081, 8382.644]",نارجن,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[2237.81, 8487.798, 2296.653, 8664.187]",ةحابلا,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[3637.667, 8487.798, 3696.51, 8664.187]",ةحابلا,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[5037.524, 8487.798, 5096.367, 8664.187]",ةحابلا,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[6437.381, 8487.798, 6496.224, 8664.187]",ةحابلا,تايفشتسم,1,,local_or_unknown,required
+health-history.pdf,144,"[7837.238, 8487.798, 7896.081, 8664.187]",ةحابلا,تايفشتسم,1,,local_or_unknown,required

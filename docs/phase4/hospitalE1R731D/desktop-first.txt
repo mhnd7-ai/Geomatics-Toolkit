@@ -1,0 +1,14 @@
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/r7/tree/tests/qgis_workflows.py", line 1510, in test_keyboard_accessibility
+    self.assertTrue(hub.query.hasFocus())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 99 tests in 32.953s
+
+FAILED (failures=1)
+Traceback (most recent call last):
+  File "<string>", line 126, in probe
+AssertionError

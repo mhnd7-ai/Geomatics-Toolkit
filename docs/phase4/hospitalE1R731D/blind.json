@@ -1,0 +1,182 @@
+{
+ "pix0": [
+  "SAU",
+  "https://www.stats.gov.sa/documents/20117/2435273/Healthcare%2BEstablishments%2Band%2BWorkforce%2BStatistics%2BPublication%2B2024%2BEN%2B%281%29.pdf/a9775b6f-5333-c2d7-4f32-dcb5d8c549b0",
+  "9123cb6c7a5061822ad3ba520ecbdb990940945d0c27e04dc7fbce65e9e6b5d5"
+ ],
+ "pix1": [
+  "JOR",
+  "https://dosweb.dos.gov.jo/databank/JordanInFigures/Jorinfo_2025.pdf",
+  "531ee05bc5851ad380642536ee53411fc058b61b1d3de003a433f8a0a1c65a16"
+ ],
+ "pix2": [
+  "OMN",
+  "https://www.moh.gov.om/media/lnwjoogy/health-facts-2024.pdf",
+  "3134220a86408d59fe6ac5615adadc146d9a840f916708d76534996c3baf973d"
+ ],
+ "pix3": [
+  "MAR",
+  "https://www.hcp.ma/file/248623/",
+  "b774b1e24797b5073b45250c6a4dc2649b0a57d46c532779aa5ee3dcf8f56f46"
+ ],
+ "pix4": [
+  "TUN",
+  "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/annuaire-2023avec%20lien.pdf",
+  "6edf2dfff957872562468421b0629ccd55d1958ed63f57ac0c58edebafdad328"
+ ],
+ "pix5": [
+  "DZA",
+  "https://www.afro.who.int/sites/default/files/2023-05/RAPPORT%20BIENNAL%20V.Finale%2029.03.2023.pdf",
+  "bf6ce9c368dd4ef656099cd0649a10aceb156a46b25e73122f6dbdaf6390cf02"
+ ],
+ "pix6": [
+  "DZA",
+  "https://www.unicef.org/algeria/media/2406/file/Standards_2022.pdf.pdf",
+  "0acf6777da36111b2580e2e516e88a4734723fe827374f349401d3a4bd6dd646"
+ ],
+ "pix7": [
+  "JOR",
+  "https://digitallibrary.un.org/record/205040/files/E_ESCWA_STAT_1994_15-EN.pdf",
+  "4eabb9806ddf9e3e63daf84397bd54c1784f2e961dbf4faf0ff9a7d0dc60dce4"
+ ],
+ "pix8": [
+  "SAU",
+  "https://www.moh.gov.sa/Documents/health-history.pdf",
+  "b07827aac45d706a8f1a7e8623bb90e4922f0ac4f40c22623ae799b6a3b24164"
+ ],
+ "hold0": [
+  "JOR",
+  "https://dosweb.dos.gov.jo/databank/yearbook/YearBook_2024.pdf",
+  "237c397709d03ee41a702b764168d52f1f95c336bf608eff871a7c4539992bc5"
+ ],
+ "hold1": [
+  "JOR",
+  "https://dosweb.dos.gov.jo/databank/yearbook/YearBook_2024.pdf",
+  "9898d419a5dc1baee32487c8d45992fadac01455a6af18790e7a38dfa65cb24a"
+ ],
+ "hold2": [
+  "MUS",
+  "https://health.govmu.org/health/wp-content/uploads/2024/10/Health-Statistics-Report-2023.pdf",
+  "6880199414ef49cb9fa86cca1fefdb1a1dcb73b2dfd65335e27aa59c150f2af4"
+ ],
+ "IND": [
+  "IND",
+  "https://sansad.in/getFile/loksabhaquestions/annex/1714/AU2161.pdf?source=pqals",
+  "49a612767dc05b7f6cf4dfd94937af72a3f7d66a38e969ef8d5b835ffa8e72b5"
+ ],
+ "JPN": [
+  "JPN",
+  "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/23/dl/02sisetu05.pdf",
+  "944ac7bb168567bebfd767b10fcf80b672dcf829b374748f9ec6126c370154b6"
+ ],
+ "MEX": [
+  "MEX",
+  "https://www.inegi.org.mx/contenidos/programas/salud/doc/salud_2023_nota_tecnica.pdf",
+  "f5afd6d02b359aa988b91ce20dbb47ef970f280615b9f8e17445bcfaeaaab4ee"
+ ],
+ "ESP": [
+  "ESP",
+  "https://www.sanidad.gob.es/estadEstudios/sistInfSanit/atHospitalaria/siae/Informes/docs/2023_INFORME_ANUAL_SIAE.pdf",
+  "f5d530a6d7e9f4e62b9005950a38ae8f17f9e734bf6aa49121c9307646351dfd"
+ ],
+ "IRL": [
+  "IRL",
+  "https://assets.gov.ie/static/documents/Projections_of_national_demand_and_bed_capacity_requirements_for_public_acute_hospital.pdf",
+  "85a1df4aec9003525d7730f33d1a87bdf985ca64729443d7897ae5f945a14bdb"
+ ],
+ "DEB": [
+  "DEU",
+  "https://www.statistik.bayern.de/mam/produkte/veroffentlichungen/statistische_berichte/a4200c_202400.pdf",
+  "343ffa80a091b4709ff7d90bd3cdb86430a02693e204deb920cb5c26365c8f1a"
+ ],
+ "AUS": [
+  "AUS",
+  "https://www.aihw.gov.au/getmedia/46e61c7f-9761-4594-ad51-1125f4c92452/hospitals-at-a-glance-2017-18.pdf?inline=true&v=20220719153004",
+  "8be98ee93b6ec392250d3c3773b8c0428de7c750138c16caece01867a5334b92"
+ ],
+ "scanIND": [
+  "IND",
+  "https://sansad.in/getFile/loksabhaquestions/annex/1714/AU2161.pdf?source=pqals",
+  "854d8114e59c36867b024e505e44116c5f6b9d8a50c2ec01fe29c6bc73c31530"
+ ],
+ "scanAUS": [
+  "AUS",
+  "https://www.aihw.gov.au/getmedia/46e61c7f-9761-4594-ad51-1125f4c92452/hospitals-at-a-glance-2017-18.pdf?inline=true&v=20220719153004",
+  "b2be9e72c437a98bacc5f6c59450910189a2a90d8a679e4d7e1df41a5c585acc"
+ ],
+ "EGY30": [
+  "EGY",
+  "https://www.capmas.gov.eg:8080/Publication/Pdf/fe3d253e-f2bd-4333-ab12-c041bad1738c.pdf",
+  "bea5191357dbabffe0327b7d56a38fceb7d65135dfd833cec3b3e93f398d7db7"
+ ],
+ "EGY96": [
+  "EGY",
+  "https://www.capmas.gov.eg:8080/Publication/Pdf/fe3d253e-f2bd-4333-ab12-c041bad1738c.pdf",
+  "972f6214fc5d511ad63772acc657d2ec5f55a41cdaa4b7b648f0bfea0262fd62"
+ ],
+ "EGY97": [
+  "EGY",
+  "https://www.capmas.gov.eg:8080/Publication/Pdf/fe3d253e-f2bd-4333-ab12-c041bad1738c.pdf",
+  "d85870e6bd5b4b581cf2cc1f3ebe0769b81fee03fd4f606f405aadf06d6c92c0"
+ ],
+ "TZA29": [
+  "TZA",
+  "https://www.nbs.go.tz/uploads/statistics/documents/sw-1720088450-2022%20PHC%20Initial%20Results%20-%20English.pdf",
+  "7700f72aeac38912630acabba8d1eb6112169b336cc08770c0da244d7dc95552"
+ ],
+ "BDI127": [
+  "BDI",
+  "https://www.insbu.bi/documents/Annuaires/Annuaire_Statistique_Burundi_Edition_2023.pdf",
+  "b4a4b9248d9b3ddc4ec24c03ad402710b3a94046f2dcf91843ec02680e6af70e"
+ ],
+ "STP38": [
+  "STP",
+  "https://minsaude.st/wp-content/uploads/2023/08/Anuario-de-SAUDE-STP-2022.pdf",
+  "7dae16f3e1be91d91c83de3b8ea21af6978d6addc5a45daaf4d292e43d5e5cba"
+ ],
+ "dev0": [
+  "SAU",
+  "https://www.stats.gov.sa/documents/20117/2435273/Healthcare%2BEstablishments%2Band%2BWorkforce%2BStatistics%2BPublication%2B2024%2BEN%2B%281%29.pdf/a9775b6f-5333-c2d7-4f32-dcb5d8c549b0",
+  "b173f8e82fccc8d26c53d929c06ea01bee737ab9a829751127f94d4c155207d3"
+ ],
+ "dev1": [
+  "JOR",
+  "https://dosweb.dos.gov.jo/databank/JordanInFigures/Jorinfo_2025.pdf",
+  "8a28d1fb4d4fea6fe637dcc3fde1533211042f350bf6b038cf48a4fa4f4995f7"
+ ],
+ "dev2": [
+  "OMN",
+  "https://www.moh.gov.om/media/lnwjoogy/health-facts-2024.pdf",
+  "e398dd06bc309c7b694002d96e4437d0ef4ae15c399301136b1f286375512c04"
+ ],
+ "dev3": [
+  "MAR",
+  "https://www.hcp.ma/file/248623/",
+  "5274142b6336d35064f34ff4316dcd939d7dabe9c64d55ec01b843b76175f10e"
+ ],
+ "dev4": [
+  "TUN",
+  "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/annuaire-2023avec%20lien.pdf",
+  "45ee5d23797e9cae1de2181c9c6def84b998dc136939689dcb5cd8fe79e77012"
+ ],
+ "dev5": [
+  "DZA",
+  "https://www.afro.who.int/sites/default/files/2023-05/RAPPORT%20BIENNAL%20V.Finale%2029.03.2023.pdf",
+  "ba811459db5e850f75913e12bb5a131ae325ace2a4599f6789210a27786be84b"
+ ],
+ "dev6": [
+  "DZA",
+  "https://www.unicef.org/algeria/media/2406/file/Standards_2022.pdf.pdf",
+  "4c27b06804176017594d5410a5ed615a1c1e2c5b76fa53f241f246e4d4aa0dc8"
+ ],
+ "dev7": [
+  "JOR",
+  "https://digitallibrary.un.org/record/205040/files/E_ESCWA_STAT_1994_15-EN.pdf",
+  "fb275fd3fc1882e57711dbee2a8dcff52a480fa81fd20950bc905800bf8e7e69"
+ ],
+ "dev8": [
+  "SAU",
+  "https://www.moh.gov.sa/Documents/health-history.pdf",
+  "96d43af49719b74dcb996a67d0aa47de55f28ee528935f3c4dee53cb7c124602"
+ ]
+}

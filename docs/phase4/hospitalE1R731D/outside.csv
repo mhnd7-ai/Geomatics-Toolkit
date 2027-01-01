@@ -1,0 +1,70 @@
+image,box,area,header,year,value,reference,audit
+2,"[7197.703, 2882.012, 7273.277, 3075.435]",,Hospitals,2024,52,52,sector omitted
+2,"[7379.081, 2882.012, 7451.632, 3075.435]",,Hospitals,2023,50,50,sector omitted
+2,"[7557.437, 2882.012, 7629.988, 3075.435]",,Hospitals,2022,50,50,sector omitted
+2,"[7209.794, 4825.919, 7258.162, 5000.0]",,Hospitals,2024,8,8,sector omitted
+2,"[7388.15, 4825.919, 7436.518, 5000.0]",,Hospitals,2023,6,6,sector omitted
+2,"[7566.505, 4825.919, 7614.873, 5000.0]",,Hospitals,2022,6,6,sector omitted
+2,"[7203.748, 6373.308, 7270.254, 6547.389]",,Hospitals,2024,34,34,sector omitted
+2,"[7379.081, 6373.308, 7451.632, 6557.06]",,Hospitals,2023,36,36,sector omitted
+2,"[7557.437, 6353.965, 7626.965, 6566.731]",,Hospitals,2022,35,35,sector omitted
+4,"[6271.911, 1562.878, 6464.301, 1698.912]",Tunis,dole Hopitaux generaux,2023,12,12,consistent
+4,"[4497.649, 1571.947, 4621.633, 1692.866]",Tunis,régionaux Hopitaux,2023,1,1,consistent
+4,"[3629.756, 1768.44, 3770.842, 1895.405]",Ariana,Hopit. De circonscription,2023,1,1,consistent
+4,"[6340.316, 1768.44, 6477.127, 1901.451]",Ariana,dole Hopitaux generaux,2023,1,1,consistent
+4,"[4489.098, 1768.44, 4621.633, 1901.451]",Ariana,régionaux Hopitaux,2023,1,1,consistent
+4,"[6340.316, 1970.979, 6477.127, 2100.967]",Ben Arous,dole Hopitaux generaux,2023,1,1,consistent
+4,"[4489.098, 1970.979, 4621.633, 2100.967]",Ben Arous,régionaux Hopitaux,2023,1,1,consistent
+4,"[3629.756, 2176.542, 3762.292, 2309.553]",Manouba,Hopit. De circonscription,2023,1,1,consistent
+4,"[6327.49, 2173.519, 6464.301, 2309.553]",Manouba,dole Hopitaux generaux,2023,2,2,consistent
+4,"[3608.38, 2373.035, 3749.466, 2506.046]",Nabeul,Hopit. De circonscription,2023,8,8,consistent
+4,"[4459.171, 2373.035, 4608.807, 2506.046]",Nabeul,régionaux Hopitaux,2023,3,3,consistent
+4,"[3608.38, 2575.574, 3749.466, 2717.654]",Zaghouan,Hopit. De circonscription,2023,2,2,consistent
+4,"[6348.867, 2584.643, 6468.576, 2696.493]",Zaghouan,dole Hopitaux generaux,2023,1,1,consistent
+4,"[4501.924, 2584.643, 4617.358, 2705.562]",Zaghouan,régionaux Hopitaux,2023,1,1,consistent
+4,"[3608.38, 2778.114, 3749.466, 2923.216]",Bizerte,Hopit. De circonscription,2023,5,5,consistent
+4,"[4467.721, 2778.114, 4608.807, 2923.216]",Bizerte,régionaux Hopitaux,2023,2,2,consistent
+4,"[3608.38, 2989.722, 3749.466, 3125.756]",Beja,Hopit. De circonscription,2023,5,5,consistent
+4,"[4467.721, 2989.722, 4608.807, 3128.779]",Beja,régionaux Hopitaux,2023,2,2,consistent
+4,"[3599.829, 3189.238, 3749.466, 3322.249]",Jendouba,Hopit. De circonscription,2023,4,4,consistent
+4,"[5498.076, 3195.284, 5609.235, 3307.134]",Jendouba,dole Hopitaux generaux,2023,1,-,ambiguous
+4,"[4467.721, 3186.215, 4608.807, 3325.272]",Jendouba,régionaux Hopitaux,2023,2,2,consistent
+4,"[3608.38, 3391.778, 3749.466, 3527.811]",Le Kef,Hopit. De circonscription,2023,6,6,consistent
+4,"[4489.098, 3397.823, 4621.633, 3533.857]",Le Kef,régionaux Hopitaux,2023,1,1,consistent
+4,"[3608.38, 3594.317, 3749.466, 3730.351]",Siliana,Hopit. De circonscription,2023,8,8,consistent
+4,"[4489.098, 3594.317, 4621.633, 3724.305]",Siliana,régionaux Hopitaux,2023,1,1,consistent
+4,"[3608.38, 3799.879, 3749.466, 3935.913]",Kairouan,Hopit. De circonscription,2023,6,9,numeric mismatch
+4,"[4501.924, 3811.971, 4617.358, 3926.844]",Kairouan,régionaux Hopitaux,2023,1,1,consistent
+4,"[3608.38, 3996.372, 3749.466, 4132.406]",Kasserine,Hopit. De circonscription,2023,6,6,consistent
+4,"[4497.649, 4002.418, 4608.807, 4117.291]",Kasserine,régionaux Hopitaux,2023,1,1,consistent
+4,"[3599.829, 4204.958, 3749.466, 4334.946]",Sidi Bouzid,Hopit. De circonscription,2023,8,8,consistent
+4,"[4501.924, 4207.981, 4617.358, 4334.946]",Sidi Bouzid,régionaux Hopitaux,2023,1,1,consistent
+4,"[3608.38, 4401.451, 3749.466, 4540.508]",Sousse,Hopit. De circonscription,2023,5,5,consistent
+4,"[4489.098, 4401.451, 4621.633, 4537.485]",Sousse,régionaux Hopitaux,2023,1,1,consistent
+4,"[3608.38, 4613.059, 3749.466, 4743.047]",Monastir,Hopit. De circonscription,2023,9,9,consistent
+4,"[6327.49, 4613.059, 6464.301, 4743.047]",Monastir,dole Hopitaux generaux,2023,2,2,consistent
+4,"[4467.721, 4607.013, 4608.807, 4749.093]",Monastir,régionaux Hopitaux,2023,2,2,consistent
+4,"[3557.076, 4803.507, 3749.466, 4939.541]",Mahdia,Hopit. De circonscription,2023,10,10,consistent
+4,"[6348.867, 4812.576, 6477.127, 4933.495]",Mahdia,dole Hopitaux generaux,2023,1,1,consistent
+4,"[3608.38, 5015.115, 3749.466, 5151.149]",Sfax,Hopit. De circonscription,2023,2,2,consistent
+4,"[6327.49, 5015.115, 6464.301, 5151.149]",Sfax,dole Hopitaux generaux,2023,2,2,consistent
+4,"[4467.721, 5015.115, 4608.807, 5151.149]",Sfax,régionaux Hopitaux,2023,3,3,consistent
+4,"[3608.38, 5205.562, 3749.466, 5341.596]",Gafsa,Hopit. De circonscription,2023,6,6,consistent
+4,"[3608.38, 5414.148, 3749.466, 5550.181]",Tozeur,Hopit. De circonscription,2023,3,3,consistent
+4,"[4467.721, 5417.17, 4608.807, 5553.204]",Tozeur,régionaux Hopitaux,2023,2,2,consistent
+4,"[3608.38, 5613.664, 3749.466, 5749.698]",Kebili,Hopit. De circonscription,2023,3,3,consistent
+4,"[4489.098, 5613.664, 4621.633, 5746.675]",Kebili,régionaux Hopitaux,2023,1,1,consistent
+4,"[3599.829, 5822.249, 3749.466, 5952.237]",Gabes,Hopit. De circonscription,2023,4,4,consistent
+4,"[4489.098, 5822.249, 4621.633, 5952.237]",Gabes,régionaux Hopitaux,2023,1,1,consistent
+4,"[3608.38, 6018.742, 3749.466, 6154.776]",Medenine,Hopit. De circonscription,2023,3,3,consistent
+4,"[4459.171, 6021.765, 4600.257, 6154.776]",Medenine,régionaux Hopitaux,2023,4,4,consistent
+4,"[3608.38, 6224.305, 3749.466, 6357.316]",Tataouine,Hopit. De circonscription,2023,2,2,consistent
+4,"[4497.649, 6230.351, 4617.358, 6342.201]",Tataouine,régionaux Hopitaux,2023,1,1,consistent
+7,"[6838.737, 2128.174, 7030.717, 2264.208]",,Hospitals (1),1984,41,41,consistent
+7,"[6838.737, 2690.447, 7030.717, 2823.458]",,Hospitals (1),1985,52,52,consistent
+7,"[6834.471, 3246.675, 7022.184, 3376.663]",,Hospitals (1),1986,52,52,consistent
+7,"[6834.471, 3799.879, 7017.918, 3941.959]",,Hospitals (1),1987,54,54,consistent
+7,"[6825.939, 4365.175, 7017.918, 4495.163]",,Hospitals (1),1988,54,54,consistent
+7,"[6825.939, 4918.38, 7009.386, 5051.391]",,Hospitals (1),1989,50,50,consistent
+7,"[6834.471, 5483.676, 6996.587, 5604.595]",,Hospitals (1),1990,53,53,consistent
+7,"[6813.14, 7131.197, 6975.256, 7252.116]",,Hospitals (1),1993,50,50,consistent
