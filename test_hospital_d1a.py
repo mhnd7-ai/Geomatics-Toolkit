@@ -96,3 +96,76 @@ class HospitalD1A(unittest.TestCase):
         self.assertEqual(parse_numeric_value("۱٬۲۰۳٫۵"), 1203.5)
         self.assertEqual(parse_numeric_value("1.203,5", ","), 1203.5)
         self.assertEqual(parse_numeric_value("٠"), 0)
+
+    def test_adjacent_beds_blank_and_disagreement(self):
+        from survey_tools.hospital_columns import paired
+
+        def line(y, cells):
+            return [Word(text, x - 10, y, 20, 8) for x, text in cells]
+
+        words = line(10, [(10, "Government"), (110, "hospitals"), (210, "Hospitals")])
+        words += line(40, [(300, "Rural"), (500, "Urban"), (700, "Total")])
+        words += line(70, list(zip(range(300, 900, 100), ["No.", "Beds"] * 3)))
+        words += line(
+            100,
+            [
+                (180, "West"),
+                (400, "17"),
+                (500, "3"),
+                (600, "56"),
+                (700, "3"),
+                (800, "73"),
+                (910, "10.11.2014"),
+            ],
+        )
+        words += line(
+            140,
+            [
+                (180, "East"),
+                (300, "2"),
+                (400, "41"),
+                (500, "3"),
+                (600, "76"),
+                (700, "6"),
+                (800, "117"),
+                (910, "10.11.2015"),
+            ],
+        )
+        result = paired(words, 2)
+        self.assertEqual([r["raw"] for r in result], ["3", "3", "2", "3", "6"])
+        self.assertEqual([r["raw_year"] for r in result], ["2014"] * 2 + ["2015"] * 3)
+        self.assertEqual(
+            [r["header"].split()[-1] for r in result[:2]], ["urban", "total"]
+        )
+        self.assertTrue(all(r.get("quarantine") for r in result[2:]))
+
+    def test_official_snapshot_does_not_leak_to_another_edition(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        from survey_tools.capmas_health_2024 import OBSERVATIONS
+        from survey_tools.hospital_dashboard import snapshot
+        from survey_tools.hospital_engine import baseline
+
+        folder = Path(__file__).parent / "docs/phase4/hospitalC/matrix"
+        seed, _, _ = baseline(folder)
+        with TemporaryDirectory() as tmp:
+
+            def groups():
+                rows = snapshot(Path(tmp), folder)["countries"]
+                self.assertEqual(len(rows), 195)
+                return json.loads(
+                    next(r["categories"] for r in rows if r["iso3"] == "EGY")
+                )
+
+            self.assertEqual(
+                groups()["private"], OBSERVATIONS["sectors"]["private"]["hospitals"]
+            )
+            for change in [{"year": OBSERVATIONS["year"] - 1}, {"sha256": "b" * 64}]:
+                with patch(
+                    "survey_tools.hospital_dashboard.current",
+                    return_value=seed | {"EGY": seed["EGY"] | change},
+                ):
+                    self.assertNotIn("private", groups())

@@ -1,0 +1,71 @@
+python -m unittest discover -v (base then D1-A)
+----------------------------------------------------------------------
+Ran 367 tests in 26.128s
+
+OK
+----------------------------------------------------------------------
+Ran 377 tests in 35.171s
+
+OK
+D1-A targeted cases
+test_adjacent_beds_blank_and_disagreement (test_hospital_d1a.HospitalD1A.test_adjacent_beds_blank_and_disagreement) ... ok
+test_annual (test_hospital_d1a.HospitalD1A.test_annual) ... ok
+test_corroboration (test_hospital_d1a.HospitalD1A.test_corroboration) ... ok
+test_dates (test_hospital_d1a.HospitalD1A.test_dates) ... ok
+test_headers (test_hospital_d1a.HospitalD1A.test_headers) ... ok
+test_method (test_hospital_d1a.HospitalD1A.test_method) ... ok
+test_narrative (test_hospital_d1a.HospitalD1A.test_narrative) ... ok
+test_numbers (test_hospital_d1a.HospitalD1A.test_numbers) ... ok
+test_official_snapshot_does_not_leak_to_another_edition (test_hospital_d1a.HospitalD1A.test_official_snapshot_does_not_leak_to_another_edition) ... ok
+test_owners (test_hospital_d1a.HospitalD1A.test_owners) ... ok
+QGIS 3.40.6 frozen and workflows
+R7.3.1-A registered mixed, geometry, vision 3.40.6-Bratislava
+R7.3 registered Processing mixed and cached 3.40.6-Bratislava
+R7.1 registered Processing 3.40.6-Bratislava 8 cases passed
+R7.2 registered Processing 3.40.6-Bratislava hospital vs beds, total and directions passed
+Hospital-D 3.40.6-Bratislava 195 country points, 27 governorates, PDF PNG QML GPKG offline passed
+Freshness panel, local ledger and offline country task passed
+Ran 99 tests in 78.093s
+OK
+exitQgis returned
+QGIS 3.44.16 workflows
+Ran 99 tests in 120.906s
+OK
+Desktop Xvfb evidence4
+Loaded package from /tmp/qa/profile4/profiles/default/python/plugins/survey_tools/__init__.py
+Ran 99 tests in 136.847s
+OK
+Reloaded package and removed provider
+Unloaded plugin. PASSED
+Desktop Xvfb q/work/evidence
+Loaded package from /work/profile/profiles/default/python/plugins/survey_tools/__init__.py
+Ran 99 tests in 83.953s
+OK
+Reloaded package and removed provider
+Unloaded plugin. PASSED
+Final native exit codes for 340, 344
+0
+0
+Bandit survey_tools scripts -ll -ii
+Code scanned:
+	Total lines of code: 41567
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 40
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 1
+		High: 39
+Files skipped (0):
+pip-audit --strict --require-hashes -r requirements-runtime.lock
+No known vulnerabilities found
+Archive verification and build digest
+No errors detected in compressed data of /tmp/qa/survey_tools-1.10.1.zip.
+fab7bc374c1b80481ad41e57ef12fb3f9cf1166477a35f4468b28d5921f77ac9  dist/survey_tools-1.10.1.zip
