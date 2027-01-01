@@ -69,6 +69,16 @@ def pred(x):
         if x["unit"] == "hospitals" and x["indicator"] == "hospital"
         else "?"
     )
+    if h != "?":
+        sector = (
+            "government"
+            if h.startswith(("public ", "Government hospitals", "Hospitales Públicos"))
+            else "private"
+            if "private" in h or h == "Hospitales Privados"
+            else "unspecified"
+        )
+        if sector != x["category"]:
+            h = "?"
     t = str(x["year"] or x["reference_year"] or "").replace("–", "-")
     return x["page"], x["value"], t, key(a), h
 
@@ -110,6 +120,15 @@ def summarize(run):
         fn=len(expected) - tp,
         quarantined=len(rows) - len(valid),
         outside_page=sum(x[0] not in {r[0] for r in expected} for x in data),
+        scalar_year=hits(
+            [(p, n, t[:4]) for p, n, t, _, _ in expected],
+            [
+                (p, n, str(r["year"]))
+                for (p, n, *_), r in zip(data, rows, strict=True)
+                if r["year"]
+            ],
+            range(3),
+        ),
         model_rows=sum(bool(x.get("models")) for x in rows),
         error=bool(run["error"]),
         seconds=run["elapsed"],
