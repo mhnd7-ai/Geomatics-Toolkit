@@ -32,4 +32,23 @@ silent
 printf "TASK_MANAGER_DTOR thread=%d manager=%p\n", $_thread, $rdi
 continue
 end
+# Match x86-64 this pointers with the optional QA_TRACE_TASKS probe.
+break *($base+0x116e250)
+commands
+silent
+printf "PROXY_FINALIZE thread=%d task=%p success=%d\n", $_thread, $rdi, (int)$sil
+continue
+end
+break *($base+0x116e4c0)
+commands
+silent
+printf "PROXY_DELETE thread=%d task=%p\n", $_thread, $rdi
+continue
+end
+break *($base+0x116e480)
+commands
+silent
+printf "PROXY_DTOR thread=%d task=%p\n", $_thread, $rdi
+continue
+end
 continue

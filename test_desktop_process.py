@@ -54,3 +54,29 @@ class DesktopVerdict(unittest.TestCase):
                     self.assertEqual(info["exit_code"], 139)
                 with self.assertRaises(FileExistsError):
                     probe.launch(root, cmd, 1)
+
+    def test_native_crash_report_with_zero_launcher_status(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "desktop.txt").write_text(LOG)
+            (root / "native.log").write_bytes(b"QGIS died on signal 11")
+            self.assertFalse(probe.verify(root, 0))
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux native signal")
+    def test_real_signal_after_complete_markers(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            # Isolated fixture only. Do not produce a core or fault the host.
+            script = (
+                "import os, resource, signal; from pathlib import Path; "
+                "resource.setrlimit(resource.RLIMIT_CORE, (0, 0)); "
+                f"Path({str(root / 'desktop.txt')!r}).write_text({LOG!r}); "
+                "os.kill(os.getpid(), signal.SIGSEGV)"
+            )
+            self.assertFalse(
+                probe.launch(root, [sys.executable, "-I", "-c", script], 10)
+            )
+            info = json.loads((root / "process.json").read_text())
+            self.assertTrue(info["cleanup"])
+            self.assertEqual(info["exit_code"], -11)
+            self.assertFalse(info["timeout"])

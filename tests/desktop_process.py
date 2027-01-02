@@ -16,9 +16,31 @@ def verify(folder, code, timeout=False, **stats):
     count = re.search(r"^Ran (\d+) tests? in ", log, re.MULTILINE)
     cleanup = log.endswith("DESKTOP_ASSERTIONS_DONE\nQGIS_ABOUT_TO_QUIT\n")
     cases = int(count[1]) if count else 0
-    passed = bool(code == 0 and not timeout and cleanup and cases and "\nOK\n" in log)
+    # A launcher can return its own status after the child reported a fault.
+    # Keep the observed code intact, even when the two signals disagree.
+    native = folder / "native.log"
+    fault = None
+    if native.is_file():
+        with native.open("rb") as stream:
+            for line in stream:
+                match = re.search(
+                    rb"QGIS died on signal [0-9]+|Fatal Python error: (?:Segmentation fault|Aborted)",
+                    line,
+                )
+                if match:
+                    fault = match[0].decode("ascii")
+                    break
+    passed = bool(
+        code == 0
+        and not timeout
+        and not fault
+        and cleanup
+        and cases
+        and "\nOK\n" in log
+    )
     result = dict(
         exit_code=code,
+        native_fault=fault,
         timeout=timeout,
         cases=cases,
         cleanup=cleanup,

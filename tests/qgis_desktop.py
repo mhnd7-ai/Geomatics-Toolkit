@@ -20,13 +20,25 @@ def probe():
     from qgis.core import Qgis
     import threading
     project = QgsProject.instance()
+    def trace_tasks(stage):
+        if not os.environ.get("QA_TRACE_TASKS"):
+            return
+        from qgis.PyQt import sip
+        manager = QgsApplication.taskManager()
+        tasks = [(t.metaObject().className(), hex(sip.unwrapinstance(t)), int(t.status()))
+                 for t in manager.activeTasks()]
+        print("DESKTOP_TASKS", stage, hex(sip.unwrapinstance(manager)), tasks,
+              file=sys.stderr, flush=True)
+
     def quitting():
+        trace_tasks("aboutToQuit")
         with (evidence / "desktop.txt").open("a", encoding="utf-8") as stream:
             print("QGIS_ABOUT_TO_QUIT", file=stream)
     QgsApplication.instance().aboutToQuit.connect(quitting)
     with (evidence / "desktop.txt").open("x", encoding="utf-8") as log:
         try:
-            assert __debug__, "Desktop assertions disabled"
+            if not __debug__:
+                raise RuntimeError("Desktop assertions disabled")
             print(Qgis.QGIS_VERSION, sys.version, os.getpid(), file=log, flush=True)
             utils.updateAvailablePlugins()
             assert utils.loadPlugin("survey_tools") and utils.startPlugin("survey_tools")
@@ -130,10 +142,11 @@ def probe():
                 print("Exported layout", pdf.name, pdf.stat().st_size, "bytes", file=log)
             project.removeAllMapLayers()
             suite_class = runpy.run_path(str(root / "tests/qgis_workflows.py"))["DialogTests"]
-            result = unittest.TextTestRunner(stream=log, verbosity=2).run(
-                unittest.defaultTestLoader.loadTestsFromTestCase(suite_class)
-            )
-            assert result.testsRun and result.wasSuccessful()
+            suite = unittest.defaultTestLoader.loadTestsFromTestCase(suite_class)
+            required = suite.countTestCases()
+            result = unittest.TextTestRunner(stream=log, verbosity=2).run(suite)
+            assert required > 0 and result.testsRun == required
+            assert result.wasSuccessful() and not result.skipped
             if os.environ.get("QA_EXTRACTION"):
                 runpy.run_path(str(root / "tests/desktop_extraction.py"))["exercise"](root, registry, log)
             runpy.run_path(str(root / "tests/qgis_kit.py"))["verify"](root, log)
@@ -158,6 +171,7 @@ def probe():
                   [(type(t).__name__, t.description(), int(t.status())) for t in QgsApplication.taskManager().activeTasks()],
                   "pool", QThreadPool.globalInstance().activeThreadCount(),
                   "Python threads", [t.name for t in threading.enumerate()], file=log)
+            trace_tasks("cleared")
             print("DESKTOP_ASSERTIONS_DONE", file=log, flush=True)
         except BaseException:
             traceback.print_exc(file=log)
