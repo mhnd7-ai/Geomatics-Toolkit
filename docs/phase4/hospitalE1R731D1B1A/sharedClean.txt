@@ -1,0 +1,8 @@
+=== exitcode ===
+0 8
+=== control.txt ===
+3.40.6-Bratislava
+Render and task cancellation finished
+CONTROL_DONE
+=== native.log ===
+Warning: QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/dev/shm/runtime-agent'

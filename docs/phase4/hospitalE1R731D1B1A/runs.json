@@ -1,0 +1,185 @@
+[
+  {
+    "run": "original",
+    "exit_code": 1,
+    "seconds": 6
+  },
+  {
+    "run": "first",
+    "exit_code": 0,
+    "seconds": 33
+  },
+  {
+    "run": "origg",
+    "exit_code": 0,
+    "seconds": 35
+  },
+  {
+    "run": "clean",
+    "exit_code": 0,
+    "seconds": 6
+  },
+  {
+    "run": "liteA",
+    "exit_code": 0,
+    "timeout": false,
+    "cases": 99,
+    "cleanup": true,
+    "passed": true,
+    "seconds": 37.22,
+    "maxrss_kib": 797112,
+    "cpu_seconds": 35.928117
+  },
+  {
+    "run": "liteB",
+    "exit_code": 0,
+    "timeout": false,
+    "cases": 99,
+    "cleanup": true,
+    "passed": true,
+    "seconds": 37.25,
+    "maxrss_kib": 797556,
+    "cpu_seconds": 36.181134
+  },
+  {
+    "run": "clean2",
+    "exit_code": 0,
+    "seconds": 8
+  },
+  {
+    "run": "aiA",
+    "exit_code": 0,
+    "timeout": false,
+    "cases": 99,
+    "cleanup": true,
+    "passed": true,
+    "seconds": 39.967,
+    "maxrss_kib": 804188,
+    "cpu_seconds": 38.722009
+  },
+  {
+    "run": "aiB",
+    "exit_code": 0,
+    "timeout": false,
+    "cases": 99,
+    "cleanup": true,
+    "passed": true,
+    "seconds": 45.056,
+    "maxrss_kib": 797688,
+    "cpu_seconds": 45.986419999999995
+  },
+  {
+    "run": "clean3",
+    "exit_code": 0,
+    "seconds": 7
+  },
+  {
+    "run": "finalLite",
+    "exit_code": 0,
+    "timeout": false,
+    "cases": 101,
+    "cleanup": true,
+    "passed": true,
+    "seconds": 37.961,
+    "maxrss_kib": 801892,
+    "cpu_seconds": 36.748308
+  },
+  {
+    "run": "finalAI",
+    "exit_code": 0,
+    "timeout": false,
+    "cases": 101,
+    "cleanup": true,
+    "passed": true,
+    "seconds": 44.088,
+    "maxrss_kib": 801788,
+    "cpu_seconds": 44.702292
+  },
+  {
+    "run": "trace1",
+    "exit_code": 0,
+    "timeout": false,
+    "cases": 101,
+    "cleanup": true,
+    "passed": true,
+    "seconds": 46.522,
+    "maxrss_kib": 806844,
+    "cpu_seconds": 48.052488999999994
+  },
+  {
+    "run": "auth1",
+    "exit_code": 0,
+    "seconds": 10
+  },
+  {
+    "run": "sharedClean",
+    "exit_code": 0,
+    "seconds": 8
+  },
+  {
+    "run": "sharedA",
+    "exit_code": 0,
+    "timeout": false,
+    "cases": 99,
+    "cleanup": true,
+    "passed": true,
+    "seconds": 35.085,
+    "maxrss_kib": 800236,
+    "cpu_seconds": 31.940621999999998
+  },
+  {
+    "run": "sharedB",
+    "exit_code": 0,
+    "timeout": false,
+    "cases": 99,
+    "cleanup": true,
+    "passed": true,
+    "seconds": 35.32,
+    "maxrss_kib": 799080,
+    "cpu_seconds": 31.949685000000002
+  },
+  {
+    "run": "sharedC",
+    "exit_code": 0,
+    "timeout": false,
+    "cases": 101,
+    "cleanup": true,
+    "passed": true,
+    "seconds": 35.493,
+    "maxrss_kib": 806072,
+    "cpu_seconds": 31.980298
+  },
+  {
+    "run": "normal",
+    "exit_code": 0,
+    "timeout": false,
+    "cases": 101,
+    "cleanup": true,
+    "passed": true,
+    "seconds": 40.068,
+    "maxrss_kib": 802632,
+    "cpu_seconds": 39.074567
+  },
+  {
+    "run": "plain344",
+    "exit_code": 0,
+    "timeout": false,
+    "cases": 101,
+    "cleanup": true,
+    "passed": true,
+    "seconds": 40.233,
+    "maxrss_kib": 980488,
+    "cpu_seconds": 39.112154
+  },
+  {
+    "run": "ai344",
+    "exit_code": 0,
+    "timeout": false,
+    "cases": 101,
+    "cleanup": true,
+    "passed": true,
+    "seconds": 43.842,
+    "maxrss_kib": 967552,
+    "cpu_seconds": 41.044926000000004
+  }
+]

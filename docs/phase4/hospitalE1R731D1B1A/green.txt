@@ -1,0 +1,9 @@
+Application path not initialized
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/dev/shm/runtime-agent'
+test_repeat_menu_unload_after_deferred_delete (__main__.DialogTests.test_repeat_menu_unload_after_deferred_delete) ... ok
+test_overlapping_provider_releases (__main__.DialogTests.test_overlapping_provider_releases) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.161s
+
+OK

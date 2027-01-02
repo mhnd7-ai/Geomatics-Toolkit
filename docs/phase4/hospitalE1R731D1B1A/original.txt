@@ -1,0 +1,8 @@
+=== exitcode ===
+1 6
+=== desktop.txt ===
+Traceback (most recent call last):
+  File "<string>", line 35, in probe
+AssertionError
+=== native.txt ===
+Warning: QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/dev/shm/runtime-agent'
