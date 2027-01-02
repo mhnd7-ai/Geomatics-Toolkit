@@ -1,0 +1,93 @@
+[
+  {
+    "iso": "EGY",
+    "city": "Alexandria",
+    "lonlat": [
+      29.94805,
+      31.201965
+    ],
+    "mapped_ids_10km": 58,
+    "source": "https://production-raw-data-api.s3.amazonaws.com/ISO3/EGY/health_facilities/hotosm_egy_health_facilities_osm_geojson.zip",
+    "date": "2026-12-02",
+    "sha256": "f73bb524b102cc309e49b0cef5dcc85f75b35e6701e89b3707b44c5cbe85f920",
+    "license": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  {
+    "iso": "EGY",
+    "city": "Cairo",
+    "lonlat": [
+      31.248022,
+      30.051906
+    ],
+    "mapped_ids_10km": 180,
+    "source": "https://production-raw-data-api.s3.amazonaws.com/ISO3/EGY/health_facilities/hotosm_egy_health_facilities_osm_geojson.zip",
+    "date": "2026-12-02",
+    "sha256": "f73bb524b102cc309e49b0cef5dcc85f75b35e6701e89b3707b44c5cbe85f920",
+    "license": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  {
+    "iso": "JPN",
+    "city": "Tokyo",
+    "lonlat": [
+      139.749462,
+      35.686963
+    ],
+    "mapped_ids_10km": 253,
+    "source": "https://production-raw-data-api.s3.amazonaws.com/ISO3/JPN/health_facilities/hotosm_jpn_health_facilities_osm_geojson.zip",
+    "date": "2026-10-12",
+    "sha256": "1bc1df9572dd9ae7e2b0d4506c0dd2ef1dff9a9c2f5907b9143ff95d0ee6da49",
+    "license": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  {
+    "iso": "DEU",
+    "city": "Berlin",
+    "lonlat": [
+      13.399603,
+      52.523765
+    ],
+    "mapped_ids_10km": 32,
+    "source": "https://production-raw-data-api.s3.amazonaws.com/ISO3/DEU/health_facilities/hotosm_deu_health_facilities_osm_geojson.zip",
+    "date": "2026-10-09",
+    "sha256": "dfd5b47d12546cc76e4a309679dcd1f46e522695ab3c7e9b68ad961b81e63286",
+    "license": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  {
+    "iso": "MEX",
+    "city": "Mexico City",
+    "lonlat": [
+      -99.132934,
+      19.444388
+    ],
+    "mapped_ids_10km": 161,
+    "source": "https://production-raw-data-api.s3.amazonaws.com/ISO3/MEX/health_facilities/hotosm_mex_health_facilities_osm_geojson.zip",
+    "date": "2026-10-12",
+    "sha256": "2168fe176dcf718fd94de475fe0b9dec72d842d36434d3624f35fea76869040f",
+    "license": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  {
+    "iso": "BRA",
+    "city": "São Paulo",
+    "lonlat": [
+      -46.626966,
+      -23.556734
+    ],
+    "mapped_ids_10km": 206,
+    "source": "https://production-raw-data-api.s3.amazonaws.com/ISO3/BRA/health_facilities/hotosm_bra_health_facilities_osm_geojson.zip",
+    "date": "2026-10-08",
+    "sha256": "abf75cc477dec916b348d18475c9a98fe5c89d588a5776f61da5f6c75e125772",
+    "license": "© OpenStreetMap contributors, ODbL 1.0"
+  },
+  {
+    "iso": "AUS",
+    "city": "Sydney",
+    "lonlat": [
+      151.183234,
+      -33.918065
+    ],
+    "mapped_ids_10km": 50,
+    "source": "https://production-raw-data-api.s3.amazonaws.com/ISO3/AUS/health_facilities/hotosm_aus_health_facilities_osm_geojson.zip",
+    "date": "2026-10-08",
+    "sha256": "6e3a72ec50ec1296bd9f045ae9f45e32576552957729185a680f46b188500017",
+    "license": "© OpenStreetMap contributors, ODbL 1.0"
+  }
+]

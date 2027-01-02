@@ -23,6 +23,7 @@ from .resilience import monitored
 from .service_workflow import check_cancelled, label
 
 STYLE = {
+    "laboratory": ("#563584","معامل"), "ambulance_station": ("#995832","محطات إسعاف"),
     "hospital": ("#c63540","مستشفيات"), "clinic": ("#147899","عيادات"),
     "pharmacy": ("#147444","صيدليات"), "doctors": ("#73418d","أطباء"),
     "dentist": ("#bd5b16","أسنان"), "health_post": ("#40629e","نقاط صحية"),
@@ -70,7 +71,7 @@ def sheet(p, area, rows, stats, number, total, ar, context, check):
     counts = Counter(r["category"] for r in rows)
     for i,kind in enumerate(sorted(counts)):
         color,arabic = STYLE[kind]
-        y = 405+i*88
+        y = 405+i*73
         p.fillRect(1960,y+14,35,35,QColor(color))
         text(p,2010,y,850,70,tr(kind.replace("_"," "),arabic)+f"   {counts[kind]}",36,INK,False,ar)
     for i,line in enumerate((
@@ -221,6 +222,17 @@ def export(areas, field, records, audit, dest, radius, speed, raster, ar, contex
             audit["hospital_coverage"] = coverage(Path(roster), audit["country"], hospitals, check)
         if cover_cache:
             audit["worldcover"] = satellite(cover_cache, [points[i] for i in sorted(interior)], check, tile_limit)
+        # Keep nearby outside references out of area counts.
+        import csv
+        with (stage/"mapped_regions.csv").open("w",encoding="utf-8-sig",newline="") as stream:
+            writer = csv.writer(stream)
+            columns = sorted(audit.get("categories",TYPES))
+            writer.writerow(["area","mapped_objects",*columns])
+            for item in summaries:
+                title = item["area"]
+                if title.lstrip().startswith(("=","+","-","@")):
+                    title = "'"+title
+                writer.writerow([title,item["count"],*(item["categories"].get(k,0) for k in columns)])
         audit.update(areas=summaries, scope="Interior points plus nearest references. Not a census of all sites.",
                      coverage="strict containment; overlapping polygons counted separately",sites=len(ids),
                      timing="straight line at user speed, not routing. Optional raster sampled independently.",

@@ -1,0 +1,48 @@
+{
+  "old": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "refresh_and_export_seconds": [
+      [
+        2.0866,
+        0.0482
+      ],
+      [
+        1.8079,
+        0.0352
+      ],
+      [
+        1.8792,
+        0.0557
+      ]
+    ],
+    "medians": [
+      1.8792,
+      0.0482
+    ],
+    "peak_rss_kib": 25328
+  },
+  "new": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "refresh_and_export_seconds": [
+      [
+        0.1475,
+        0.0529
+      ],
+      [
+        0.1207,
+        0.0437
+      ],
+      [
+        0.1125,
+        0.0331
+      ]
+    ],
+    "medians": [
+      0.1207,
+      0.0437
+    ],
+    "peak_rss_kib": 25576
+  }
+}

@@ -9,7 +9,8 @@ permissions:
 jobs:
   world:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Includes Debian QGIS installation, live-source retries and the full offline replay.
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -24,13 +25,14 @@ jobs:
           apt-get update
           extra=""
           if [ "${{ matrix.version }}" = "34006" ]; then extra="qgis python3-qgis"; fi
-          apt-get install -y --no-install-recommends ca-certificates fonts-dejavu-core $extra
+          apt-get install -y --no-install-recommends ca-certificates fonts-dejavu-core poppler-utils tesseract-ocr tesseract-ocr-eng $extra
           /usr/bin/python3 -c 'from qgis.core import Qgis; assert Qgis.QGIS_VERSION_INT == ${{ matrix.version }}'
           /usr/bin/python3 scripts/build_plugin.py /tmp/build
           set -- /tmp/build/survey_tools-*.zip
           test "$#" -eq 1
           cmp "dist/$(basename "$1")" "$1"
           /usr/bin/python3 -m zipfile -e "$1" /tmp/package
+          HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH="/tmp/package:/usr/share/qgis/python/plugins" /usr/bin/python3 qa/phase4c4/frozen826b.py
           HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH="/tmp/package:/usr/share/qgis/python/plugins" /usr/bin/python3 qa/phase4c1/host.py --world
           HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH="/tmp/package:/usr/share/qgis/python/plugins" /usr/bin/python3 qa/phase4c2/host.py --world
           HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH=/tmp/package /usr/bin/python3 qa/phase4c3a/host.py /tmp/package

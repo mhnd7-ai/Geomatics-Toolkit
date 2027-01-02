@@ -1,0 +1,102 @@
+{
+  "iso3": "SEN",
+  "country": "Senegal",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:sn Senegal annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://informationsanitaire.sec.gouv.sn/fr/dataset/e8df985f-ed0b-4159-82ff-ba81ec6e0196/resource/c6b30365-6000-4019-be42-39d8943f684a/download/plan-strategique-national-du-systeme-dinformation-sanitaire-et-sociale-2022-2026.pdf#page=16",
+        "https://www.esante.sn/",
+        "https://www.sante.gouv.sn/sites/default/files/Annuaire%20des%20statistiques%20sanitaires%20et%20sociales%202020.pdf#page=20"
+      ]
+    },
+    {
+      "query": "Senegal \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Senegal annual report filetype:pdf",
+      "leads": [
+        "https://media.path.org/documents/Senegal_BMES_Report_1230024.pdf#page=10",
+        "https://semareprohealth.org/sites/default/files/2023-10/SEMA%20Senegal%20HMF%20Assessment%20Report_EN_v6%20%281%29.pdf#page=10",
+        "https://www.exemplars.health/-/media/files/n-mmr/senegal/8-universal-health-coverage.pdf#page=17"
+      ]
+    },
+    {
+      "query": "site:sn Senegal annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.sante.gouv.sn/sites/default/files/Annuaire%20des%20statistiques%20sanitaires%20et%20sociales%202020.pdf#page=20",
+        "https://sante.gouv.sn/sites/default/files/Annuaire_statistique_2019.pdf#page=22",
+        "https://www.ansd.sn/sites/default/files/2022-11/SPA33_1.pdf#page=89"
+      ]
+    },
+    {
+      "query": "\"Senegal\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.sn",
+      "leads": [
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-acanu-media-briefing---11-december-2025",
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-156th-session-of-the-executive-board-3-february-2025"
+      ]
+    },
+    {
+      "query": "site:sn registre agrément hôpitaux privés assurance maladie hôpitaux publics",
+      "leads": [
+        "https://bo.senegalservices.sn/storage/texte_references/arrete_charte_malade_dans_ets-pub_sante.pdf#page=9",
+        "https://bibliotheque.cesag.sn/documents_numeriques/M0176MPSG14.pdf#page=27",
+        "https://www.wallonie-bruxelles.sn//fr/sante"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ansd.sn/",
+      "utc": "2026-12-30T22:48:07.467654+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "SEN",
+    "country": "Senegal",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/SEN.json"
+  },
+  "accepted_evidence": {
+    "iso3": "SEN",
+    "country": "Senegal",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.ansd.sn/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.ansd.sn/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

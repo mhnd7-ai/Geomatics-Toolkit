@@ -1,0 +1,263 @@
+{
+  "mode": "intelligent",
+  "iso": "MAR",
+  "file": "MAR-3.pdf",
+  "tp": 9,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 9,
+  "unlabelled_same_page": 0,
+  "other_pages": 17,
+  "matches": [
+    {
+      "value": 128,
+      "year": 2005,
+      "calendar": "gregorian",
+      "raw_year": "2005",
+      "header": "Etablissements hospitaliers",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-native",
+      "rule": "year strip",
+      "cell_box": [
+        3852.886,
+        3122.868,
+        4046.663,
+        3219.742
+      ],
+      "table_box": [
+        2143.049,
+        3122.868,
+        7738.291,
+        3219.742
+      ],
+      "area": ""
+    },
+    {
+      "value": 141,
+      "year": 2010,
+      "calendar": "gregorian",
+      "raw_year": "2010",
+      "header": "Etablissements hospitaliers",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-native",
+      "rule": "year strip",
+      "cell_box": [
+        4284.25,
+        3122.868,
+        4478.027,
+        3219.742
+      ],
+      "table_box": [
+        2143.049,
+        3122.868,
+        7738.291,
+        3219.742
+      ],
+      "area": ""
+    },
+    {
+      "value": 155,
+      "year": 2015,
+      "calendar": "gregorian",
+      "raw_year": "2015",
+      "header": "Etablissements hospitaliers",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-native",
+      "rule": "year strip",
+      "cell_box": [
+        4717.631,
+        3122.868,
+        4911.408,
+        3219.742
+      ],
+      "table_box": [
+        2143.049,
+        3122.868,
+        7738.291,
+        3219.742
+      ],
+      "area": ""
+    },
+    {
+      "value": 159,
+      "year": 2019,
+      "calendar": "gregorian",
+      "raw_year": "2019",
+      "header": "Etablissements hospitaliers",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-native",
+      "rule": "year strip",
+      "cell_box": [
+        5187.294,
+        3122.868,
+        5381.071,
+        3219.742
+      ],
+      "table_box": [
+        2143.049,
+        3122.868,
+        7738.291,
+        3219.742
+      ],
+      "area": ""
+    },
+    {
+      "value": 162,
+      "year": 2020,
+      "calendar": "gregorian",
+      "raw_year": "2020",
+      "header": "Etablissements hospitaliers",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-native",
+      "rule": "year strip",
+      "cell_box": [
+        5659.309,
+        3122.868,
+        5853.086,
+        3219.742
+      ],
+      "table_box": [
+        2143.049,
+        3122.868,
+        7738.291,
+        3219.742
+      ],
+      "area": ""
+    },
+    {
+      "value": 165,
+      "year": 2021,
+      "calendar": "gregorian",
+      "raw_year": "2021",
+      "header": "Etablissements hospitaliers",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-native",
+      "rule": "year strip",
+      "cell_box": [
+        6130.988,
+        3122.868,
+        6324.765,
+        3219.742
+      ],
+      "table_box": [
+        2143.049,
+        3122.868,
+        7738.291,
+        3219.742
+      ],
+      "area": ""
+    },
+    {
+      "value": 170,
+      "year": 2022,
+      "calendar": "gregorian",
+      "raw_year": "2022",
+      "header": "Etablissements hospitaliers",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-native",
+      "rule": "year strip",
+      "cell_box": [
+        6602.667,
+        3122.868,
+        6796.444,
+        3219.742
+      ],
+      "table_box": [
+        2143.049,
+        3122.868,
+        7738.291,
+        3219.742
+      ],
+      "area": ""
+    },
+    {
+      "value": 170,
+      "year": 2023,
+      "calendar": "gregorian",
+      "raw_year": "2023",
+      "header": "Etablissements hospitaliers",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-native",
+      "rule": "year strip",
+      "cell_box": [
+        7072.331,
+        3122.868,
+        7266.108,
+        3219.742
+      ],
+      "table_box": [
+        2143.049,
+        3122.868,
+        7738.291,
+        3219.742
+      ],
+      "area": ""
+    },
+    {
+      "value": 177,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "Etablissements hospitaliers",
+      "ownership": [
+        "government"
+      ],
+      "method": "pdf-native",
+      "rule": "year strip",
+      "cell_box": [
+        7544.514,
+        3122.868,
+        7738.291,
+        3219.742
+      ],
+      "table_box": [
+        2143.049,
+        3122.868,
+        7738.291,
+        3219.742
+      ],
+      "area": ""
+    }
+  ],
+  "seconds": 5.825,
+  "rss_kib": 32356,
+  "child_kib": 31076,
+  "pages_checked": 296,
+  "sources": {
+    "pdf-native": 26
+  },
+  "pages_with_records": [
+    171,
+    172,
+    186
+  ],
+  "inventory": {
+    "event": "document",
+    "page": 296,
+    "inventory": {
+      "native": 296
+    },
+    "classification": "native"
+  },
+  "diagnostics": [],
+  "cpu_seconds": 5.737,
+  "quarantine_cells": [],
+  "structured_cells": 0,
+  "quarantine": 0
+}

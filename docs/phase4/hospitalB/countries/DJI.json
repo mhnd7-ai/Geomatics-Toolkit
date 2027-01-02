@@ -1,0 +1,100 @@
+{
+  "iso3": "DJI",
+  "country": "Djibouti",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:dj Djibouti annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://www.presidence.dj/conseil-des-ministres/2026-12-29",
+        "https://www.adi.dj/public/article/139253",
+        "https://chu.dj/a-propos"
+      ]
+    },
+    {
+      "query": "Djibouti \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Djibouti annual report filetype:pdf",
+      "leads": [
+        "https://ccpsh.org/sites/default/files/uploaded_files/2025-10/PSE%2520in%2520Djibouti-eng.pdf#page=18",
+        "https://applications.emro.who.int/docs/9789292742102-eng.pdf#page=18",
+        "https://ccpsh.org/sites/default/files/uploaded_files/2025-10/PSE%2520in%2520Djibouti-eng.pdf#page=15"
+      ]
+    },
+    {
+      "query": "site:dj Djibouti annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://sante.gouv.dj/publications",
+        "https://www.presidence.dj/conseil-des-ministres/2026-12-29",
+        "https://chu.dj/hopitaux"
+      ]
+    },
+    {
+      "query": "\"Djibouti\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.dj",
+      "leads": [
+        "https://applications.emro.who.int/docs/EPI/2020/2224-4220-2020-1333-eng.pdf#page=1"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ministere-finances.dj/",
+      "utc": "2026-12-30T22:47:13.321008+00:00",
+      "http": 200,
+      "sha256": "07fa125ceac3b7630b1272c356251b16b638b102fd4aedc2fd0a33d8bc848608",
+      "links": []
+    },
+    {
+      "url": "https://www.ministere-finances.dj/sitemap.xml",
+      "utc": "2026-12-30T22:47:17.033278+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "DJI",
+    "country": "Djibouti",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/DJI.json"
+  },
+  "accepted_evidence": {
+    "iso3": "DJI",
+    "country": "Djibouti",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.ministere-finances.dj/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.ministere-finances.dj/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,91 @@
+{
+  "iso3": "KGZ",
+  "country": "Kyrgyzstan",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:kg Kyrgyzstan ministry health annual statistics number hospitals public private total 2025",
+      "leads": [
+        "https://stat.gov.kg/media/publicationarchive/bc22772c-9849-49dc-bc0a-3b6d8c69e406.pdf#page=66",
+        "https://stat.gov.kg/media/publicationarchive/1fa7a5e0-477b-4004-b901-13eac6793513.pdf#page=151",
+        "https://stat.gov.kg/media/publicationarchive/44c00376-238a-44c7-ba58-2f72c1065eb9.pdf#page=151"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.stat.kg",
+      "utc": "2026-12-30T22:47:35.161122+00:00",
+      "http": 200,
+      "sha256": "774093d9d532fa0cf5a872db5b1c7fd03a3d99ed46836729f1244732e0f0d6e3",
+      "links": [
+        "https://www.stat.kg/kg/about/istoriya-statistiki/",
+        "https://www.stat.kg/kg/about/kachestvo-statistiki/",
+        "https://www.stat.kg/kg/about/pravovye-osnovy-organov-gosudarstvennoj-statistiki/",
+        "https://www.stat.kg/kg/about/sovet-po-statistike/",
+        "https://www.stat.kg/kg/formy-statisticheskoj-otchetnosti/",
+        "https://www.stat.kg/kg/gendernaya-statistika/",
+        "https://www.stat.kg/kg/metodologicheskie-polozheniya-po-statistike/",
+        "https://www.stat.kg/kg/nacionalnyj-statisticheskij-komitet-kyrgyzskoj-respubliki-obyavlyaet-otkrytyj-konkurs/",
+        "https://www.stat.kg/kg/news/nacstatkom-ukreplyaet-tehnicheskuyu-bazu-organov-statistiki-v-ramkah-proekta-vsemirnogo-banka/",
+        "https://www.stat.kg/kg/news/pozdravlenie-predsedatelya-nacionalnogo-statisticheskogo-komiteta-kyrgyzskoj-respubliki-kudajbergenova-baktybeka-zhaparovicha-s-nastupayushim-novym-godom/",
+        "https://www.stat.kg/kg/news/statistika-stanovitsya-blizhe-v-dzhalal-abadskoj-oblasti-proshyol-den-otkrytyh-dverej-nacstatkoma/",
+        "https://www.stat.kg/kg/news/v-gorode-osh-sostoyalsya-den-otkrytyh-dverej-nacionalnogo-statisticheskogo-komiteta/"
+      ]
+    },
+    {
+      "url": "https://www.stat.kg/sitemap.xml",
+      "utc": "2026-12-30T22:47:38.313274+00:00",
+      "http": 302
+    }
+  ],
+  "decision_note": "Table 3.1, pp.73–74, end-year inpatient institutions",
+  "review": {
+    "iso3": "KGZ",
+    "country": "Kyrgyzstan",
+    "previous": 186,
+    "current": 186,
+    "year": 2024,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "recent",
+    "publisher": "CIS-Stat",
+    "url": "https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344",
+    "evidence": "countries/KGZ.json"
+  },
+  "accepted_evidence": {
+    "iso3": "KGZ",
+    "country": "Kyrgyzstan",
+    "hospitals": 186,
+    "year": 2024,
+    "publisher": "CIS-Stat",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344",
+    "evidence": "source validated",
+    "definition": "Table 3.1, pp.73–74, end-year inpatient institutions",
+    "office": "http://www.stat.kg",
+    "retrieved": "2026-12-30T22:54:09.537541+00:00",
+    "sha256": "8680c0285ddf809ff3a2292d8565c85487841e9e47cb8ac2855d919f0f20c3ba",
+    "missing_reason": "",
+    "alternative": "http://www.stat.kg",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

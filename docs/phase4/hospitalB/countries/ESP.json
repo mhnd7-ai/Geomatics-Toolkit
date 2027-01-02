@@ -1,0 +1,93 @@
+{
+  "iso3": "ESP",
+  "country": "Spain",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:es Spain ministerio de salud número total de hospitales públicos privados anuario estadístico 2025",
+      "leads": [
+        "https://dana.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/tablasEstadisticas/InfAnual2025/INFORME_ANUAL_2025.pdf#page=95",
+        "https://www.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/tablasEstadisticas/InfAnual2025/INFORME_ANUAL_2025.pdf#page=95",
+        "https://dana.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/tablasEstadisticas/InfAnual2025/ResumenEjecutivo.pdf#page=17"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ine.es/",
+      "utc": "2026-12-30T22:47:17.895464+00:00",
+      "http": 200,
+      "sha256": "87ab9d2782db3135b6aaa87dac41008c77dbe0daabeca55a755d3f61af2ab6ca",
+      "links": [
+        "https://www.ine.es/dyngs/PUB/index.htm?cid=1440",
+        "https://www.ine.es/dyngs/masINE/noticia.htm?cid=15"
+      ]
+    },
+    {
+      "url": "https://www.ine.es/sitemap.xml",
+      "utc": "2026-12-30T22:47:20.048395+00:00",
+      "http": 200,
+      "sha256": "9f53855a7cfec42e50fb6ac3e929004853fc819d09783cd9e36ea64fdfafc50b",
+      "links": [
+        "https://www.ine.es/colencine/colencine_enchog_salud.htm",
+        "https://www.ine.es/daco/daco42/sanitarias/notaemh.htm",
+        "https://www.ine.es/en/daco/daco42/sanitarias/cie_mc_emh_en.xls",
+        "https://www.ine.es/en/daco/daco42/sanitarias/notaemh_en.htm",
+        "https://www.ine.es/censos2011_datos/cen11_datos_publicaciones.htm",
+        "https://www.ine.es/en/censos2011_datos/cen11_datos_publicaciones_en.htm",
+        "https://www.ine.es/en/prodyser/pubweb/anuarios_mnu_en.htm",
+        "https://www.ine.es/prodyser/publicaciones",
+        "https://www.ine.es/prodyser/pubweb/anuarios_mnu.htm"
+      ]
+    }
+  ],
+  "decision_note": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+  "review": {
+    "iso3": "ESP",
+    "country": "Spain",
+    "previous": 750,
+    "current": 750,
+    "year": 2024,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "recent",
+    "publisher": "OECD",
+    "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "countries/ESP.json"
+  },
+  "accepted_evidence": {
+    "iso3": "ESP",
+    "country": "Spain",
+    "hospitals": 750,
+    "year": 2024,
+    "publisher": "OECD",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "source validated",
+    "definition": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+    "office": "http://www.ine.es/",
+    "retrieved": "2026-12-30T22:52:09.441973+00:00",
+    "sha256": "b22184d7185f88115d6f907bca4855f542d83b06a49abf22bdfce4d99f9ecabc",
+    "missing_reason": "",
+    "alternative": "http://www.ine.es/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

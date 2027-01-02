@@ -1,0 +1,16 @@
+Python 3.12.14
+Ran 355 tests in 17.087s
+
+OK
+	No issues identified.
+e785aa84d67649412771e77b3926abc48e3d8a4e7e45a36a8b9521d374bcafbb  dist/survey_tools-1.10.1.zip
+R7.3.1-A registered mixed, geometry, vision 3.40.6-Bratislava
+R7.3 registered Processing mixed and cached 3.40.6-Bratislava
+R7.1 registered Processing 3.40.6-Bratislava 8 cases passed
+R7.2 registered Processing 3.40.6-Bratislava hospital vs beds, total and directions passed
+Ran 99 tests in 16.631s
+OK
+4C.4 passed: five metrics, rates, NULL, zeros, thresholds, spatial assignment and protections
+exitQgis returned
+Unloaded plugin. PASSED
+Unloaded plugin. PASSED

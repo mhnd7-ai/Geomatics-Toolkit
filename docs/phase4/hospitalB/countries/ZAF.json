@@ -1,0 +1,110 @@
+{
+  "iso3": "ZAF",
+  "country": "South Africa",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gov.za South Africa ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.gov.za/sites/default/files/gcis_document/202410/ndohannual-report-2023-24.pdf#page=48",
+        "https://www.gov.za/sites/default/files/gcis_document/202210/47343gon2673.pdf#page=59",
+        "https://www.statssa.gov.za/publications/P0318/P03182025.pdf#page=92"
+      ]
+    },
+    {
+      "query": "site:gov.za number of hospitals in South Africa public hospitals private hospitals in total",
+      "leads": [
+        "https://www.gov.za/sites/default/files/gcis_document/202210/47343gon2673.pdf#page=59",
+        "https://www.gov.za/sites/default/files/gcis_document/201911/42861gon1533.pdf#page=46",
+        "https://www.gov.za/sites/default/files/gcis_document/201911/42861gon1533.pdf#page=60"
+      ]
+    },
+    {
+      "query": "site:gov.za South Africa ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.gov.za/sites/default/files/gcis_document/202410/ndohannual-report-2023-24.pdf#page=48",
+        "https://www.gov.za/sites/default/files/gcis_document/202210/47343gon2673.pdf#page=59",
+        "https://www.statssa.gov.za/publications/P0318/P03182025.pdf#page=92"
+      ]
+    },
+    {
+      "query": "\"South Africa\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.za",
+      "leads": [
+        "https://www.gov.za/news/speeches/premier-panyaza-lesufi-gauteng-state-province-address-19-feb-2024",
+        "https://parliament.gov.za/storage/app/media/PBO/Budget_Analysis/2025/17-02-2025/PBO_Pre-budget_brief_spending_and_revenue_Feb_2025.pdf#page=6",
+        "https://www.gov.za/news/speeches/premier-oscar-mabuyane-eastern-cape-state-province-address-2025-21-feb-2025"
+      ]
+    },
+    {
+      "query": "site:gov.za insurance accreditation register hospital licensing private hospitals government hospital list",
+      "leads": [
+        "https://www.gov.za/sites/default/files/gcis_document/201911/42861gon1533.pdf#page=228",
+        "https://www2.kznhealth.gov.za/app/APP-2023-24.pdf#page=12",
+        "https://www.health.gov.za/nhi-faq/"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.statssa.gov.za",
+      "utc": "2026-12-30T22:48:25.042599+00:00",
+      "http": 200,
+      "sha256": "d02032286070b4dd9d8fbd985a7bdca8af8edf52b89ff177db3bfcb2c8a9c43d",
+      "links": []
+    },
+    {
+      "url": "https://www.statssa.gov.za/sitemap.xml",
+      "utc": "2026-12-30T22:48:29.000187+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "404 public hospitals in infrastructure plan. No matching complete private universe verified.",
+  "review": {
+    "iso3": "ZAF",
+    "country": "South Africa",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/ZAF.json"
+  },
+  "accepted_evidence": {
+    "iso3": "ZAF",
+    "country": "South Africa",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.statssa.gov.za",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.statssa.gov.za",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

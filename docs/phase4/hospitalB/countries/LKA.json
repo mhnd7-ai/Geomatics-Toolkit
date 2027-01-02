@@ -1,0 +1,133 @@
+{
+  "iso3": "LKA",
+  "country": "Sri Lanka",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:lk Sri Lanka රජයේ පෞද්ගලික රෝහල් සංඛ්‍යාව",
+      "leads": [
+        "https://www.health.gov.lk/wp-content/uploads/2022/10/M_of-Health-Mass-Media_S-PR-2025-compressed.pdf#page=11",
+        "https://www.parliament.lk/uploads/businessdocs/sinhala/24565_sinhala_2026-11-06.pdf#page=11",
+        "https://www.lankadeepa.lk/latest_news/%E0%B6%B4%E0%B6%AF%E0%B6%9C%E0%B6%BD%E0%B6%9A-%E0%B7%80%E0%B6%AF%E0%B6%BA-%E0%B7%83%E0%B7%83%E0%B6%B1%E0%B6%A7-%E0%B6%BB%E0%B6%A2%E0%B6%BA-%E0%B7%83%E0%B6%BA%E0%B6%B1%E0%B6%9A-%E0%B6%B4%E0%B7%84%E0%B6%AB%E0%B7%80-%E0%B6%AF%E0%B6%B8-%E0%B6%9C%E0%B6%B1-%E0%B6%B6%E0%B6%BD%E0%B6%B1%E0%B6%B1-%E0%B6%9A%E0%B6%B8%E0%B6%A7%E0%B7%80%E0%B6%9A/1-630124"
+      ]
+    },
+    {
+      "query": "site:gov.lk total private and public hospitals sri lanka 2022 total hospitals",
+      "leads": [
+        "https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/2022/en/7_Chapter_03.pdf#page=32",
+        "https://www.health.gov.lk/health-institutions-in-sri-lanka/",
+        "https://health.gov.lk/wp-content/uploads/2022/10/APR-2023-English-with-org-compressed.pdf#page=8"
+      ]
+    },
+    {
+      "query": "site:lk Sri Lanka රජයේ පෞද්ගලික රෝහල් සංඛ්‍යාව before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.health.gov.lk/wp-content/uploads/2022/10/M_of-Health-Mass-Media_S-PR-2025-compressed.pdf#page=11",
+        "https://mahopradeshiyasabha.lk/wp-content/uploads/2024/11/2024-%E0%B7%83%E0%B6%B8%E0%B7%8A%E0%B6%B4%E0%B6%AD%E0%B7%8A-%E0%B6%B4%E0%B7%90%E0%B6%AD%E0%B7%92%E0%B6%9A%E0%B6%A9.docx.pdf#page=11",
+        "https://www.uda.gov.lk/attachments/devplan_detailed/for_public_comments/Seethawaka%20PS%20Development%20Plan%20-%20Vol.%20I%20%282019-2030%29.pdf#page=117"
+      ]
+    },
+    {
+      "query": "\"Sri Lanka\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.lk",
+      "leads": [
+        "https://www.previousmoh.health.gov.lk/moh_final/english/public/elfinder/files/projects/PSSP/Situational%20Analysis_Central%20Province.pdf#page=8",
+        "https://www.previousmoh.health.gov.lk/moh_final/english/public/elfinder/files/projects/PSSP/Situational%20Analysis_Nothern%20Province.pdf#page=9",
+        "https://media.gov.lk/media-gallery/latest-news/3561-cabinet-decisions-16"
+      ]
+    },
+    {
+      "query": "site:lk insurance accreditation register hospital licensing private hospitals government hospital list",
+      "leads": [
+        "https://www.moj.gov.lk/images/pdf/2025/Insurance/Full_Hospital_List.pdf#page=1",
+        "https://www.fairfirst.lk/partner-hospitals/",
+        "https://www.aialife.com.lk/content/dam/lk/en/help-support/hospital-list/Hospital%20Name_30_06_2023.pdf#page=2"
+      ]
+    },
+    {
+      "query": "site:gov.lk இலங்கையில் மருத்துவமனைகள் எண்ணிக்கை தனியார் அரசு",
+      "leads": [
+        "https://www.health.gov.lk/wp-content/uploads/2022/10/M_of-Health_T-PR-2024-compressed.pdf#page=11",
+        "https://www.health.gov.lk/wp-content/uploads/2025/06/Hospital-List-Final-22.1.2025-2.pdf#page=3",
+        "https://www.health.gov.lk/wp-content/uploads/2022/10/M_of-Health-Mass-Media_T-PR-2025-compressed.pdf#page=11"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.statistics.gov.lk/",
+      "utc": "2026-12-30T22:47:39.969561+00:00",
+      "http": 200,
+      "sha256": "de0dd1bbbbe66330ca808bac2d686ab010faf3d9d5502f54e753e8ebd30ad1f2",
+      "links": [
+        "https://www.statistics.gov.lk/Health/StaticalInformation",
+        "https://www.statistics.gov.lk/",
+        "https://www.statistics.gov.lk/Agriculture/StaticalInformation/HighlandCrops",
+        "https://www.statistics.gov.lk/Agriculture/StaticalInformation/LivestockStatistics",
+        "https://www.statistics.gov.lk/ChildStatistics/StaticalInformation",
+        "https://www.statistics.gov.lk/ComputerLiteracy/StaticalInformation/Bulletins/2026-FirstSixMonths",
+        "https://www.statistics.gov.lk/GenderStatistics/StaticalInformation",
+        "https://www.statistics.gov.lk/Industry/StaticalInformation/OngoingSurveyDocuments/ASCI",
+        "https://www.statistics.gov.lk/Industry/StaticalInformation/OngoingSurveyDocuments/ASFS",
+        "https://www.statistics.gov.lk/Industry/StaticalInformation/OngoingSurveyDocuments/ASI",
+        "https://www.statistics.gov.lk/Industry/StaticalInformation/OngoingSurveyDocuments/ASS",
+        "https://www.statistics.gov.lk/Industry/StaticalInformation/OngoingSurveyDocuments/AST"
+      ]
+    },
+    {
+      "url": "https://www.statistics.gov.lk/sitemap.xml",
+      "utc": "2026-12-30T22:47:46.556412+00:00",
+      "http": 200,
+      "sha256": "86c2febf87fbef53937e5b931b7fb6a171e85f0d2762fa98d89da85c6a5d1ffc",
+      "links": []
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "LKA",
+    "country": "Sri Lanka",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/LKA.json"
+  },
+  "accepted_evidence": {
+    "iso3": "LKA",
+    "country": "Sri Lanka",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.statistics.gov.lk/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.statistics.gov.lk/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

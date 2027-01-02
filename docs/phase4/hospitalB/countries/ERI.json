@@ -1,0 +1,93 @@
+{
+  "iso3": "ERI",
+  "country": "Eritrea",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:er Eritrea ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://dl.zena.gov.er/books/books/Statistics/0",
+        "https://dl.zena.gov.er/blogs/post/22",
+        "https://eritel.com.er/faqs.php"
+      ]
+    },
+    {
+      "query": "Eritrea \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Eritrea annual report filetype:pdf",
+      "leads": [
+        "https://documents.un.org/doc/undoc/gen/g24/030/88/pdf/g2403088.pdf#page=5",
+        "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/ERI_Eritrea_National-Strategic-Plan-TB-Control_2021-2026.pdf#page=14",
+        "https://platform.who.int/docs/default-source/mca-documents/policy-documents/plan-strategy/ERI-RH-43-01-PLAN-STRATEGY-2016-eng-National-HIV-Strategic-Plan-2017-2021.pdf#page=13"
+      ]
+    },
+    {
+      "query": "site:er Eritrea ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://dl.zena.gov.er/books/books/Statistics/0",
+        "https://dl.zena.gov.er/newspaper/9999/all",
+        "https://dl.zena.gov.er/"
+      ]
+    },
+    {
+      "query": "\"Eritrea\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": []
+    },
+    {
+      "query": "site:gov.er ሆስፒታላት ኤርትራ ጥዕና",
+      "leads": [
+        "https://dl.zena.gov.er/blogs/post/18",
+        "https://dl.zena.gov.er/newspaper/newspaper/Eritrea%20Profile",
+        "https://dl.zena.gov.er/books/books/%E1%88%98%E1%8C%BD%E1%88%94%E1%89%B3%E1%89%B5/0"
+      ]
+    }
+  ],
+  "index_checks": [],
+  "decision_note": "OFFICIAL_NATIONAL | Para 16, December infrastructure. 30 hospitals + 54 health centres + 263 stations/clinics = 347 facilities. | SHA-256 of transcribed rows, not publisher file",
+  "review": {
+    "iso3": "ERI",
+    "country": "Eritrea",
+    "previous": "",
+    "current": 30,
+    "year": 2023,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Eritrea national report to UN",
+    "url": "https://documents.un.org/doc/undoc/gen/g24/030/88/pdf/g2403088.pdf",
+    "evidence": "countries/ERI.json"
+  },
+  "accepted_evidence": {
+    "iso3": "ERI",
+    "country": "Eritrea",
+    "hospitals": 30,
+    "year": 2023,
+    "publisher": "Eritrea national report to UN",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://documents.un.org/doc/undoc/gen/g24/030/88/pdf/g2403088.pdf",
+    "evidence": "source validated | bundled_snapshot",
+    "definition": "OFFICIAL_NATIONAL | Para 16, December infrastructure. 30 hospitals + 54 health centres + 263 stations/clinics = 347 facilities. | SHA-256 of transcribed rows, not publisher file",
+    "office": "https://www.undp.org/eritrea/news/driving-data-digital-technology-eritrea-strengthens-data-systems-landmark-survey",
+    "retrieved": "2026-12-30",
+    "sha256": "cf59a1cc1ac41df136d00d7da5925d7ca8e0547be653613ec3802d8bbc1821fe",
+    "missing_reason": "",
+    "alternative": "https://www.undp.org/eritrea/news/driving-data-digital-technology-eritrea-strengthens-data-systems-landmark-survey",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": "91f8aa4aab4a5741e64cbcd8233bc09356128aacb3eda68dea551b44dfba00e5"
+}

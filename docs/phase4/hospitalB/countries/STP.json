@@ -1,0 +1,122 @@
+{
+  "iso3": "STP",
+  "country": "Sao Tome and Principe",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:st Sao Tome and Principe ministério saúde número de hospitais públicos privados anuário estatístico",
+      "leads": [
+        "https://minsaude.st/wp-content/uploads/2023/08/Anuario-de-SAUDE-STP-2022.pdf#page=38",
+        "https://www.ine.st/phocadownload/userupload/Documentos/STPemNumeros/STPemNumeros%20%202017.pdf#page=20",
+        "https://www.ine.st/phocadownload/userupload/Documentos/DADOS_LOCALIDADE_PROJECOES/Publica%C3%A7%C3%A3o%20sobre%20Projec%C3%A7%C3%B5es%20Demogr%C3%A1ficas%202012-2035.pdf#page=103"
+      ]
+    },
+    {
+      "query": "Sao Tome and Principe \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Sao Tome and Principe annual report filetype:pdf",
+      "leads": [
+        "https://minsaude.st/wp-content/uploads/2023/08/SIDS-PRICING-SURVEY-FINAL-AUGUST-2019.pdf#page=21",
+        "https://bwcimplementation.org/sites/default/files/resource/ST_Health%20Law_EN.pdf#page=13",
+        "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/STP_Sao-Tome-and-Principe_National-Health-Development-Plan_2023-2032.pdf#page=44"
+      ]
+    },
+    {
+      "query": "site:st Sao Tome and Principe ministério saúde número de hospitais públicos privados anuário estatístico before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://minsaude.st/wp-content/uploads/2023/08/Anuario-de-SAUDE-STP-2022.pdf#page=38",
+        "https://www.ine.st/phocadownload/userupload/Documentos/STPemNumeros/STPemNumeros%20%202017.pdf#page=20",
+        "https://minsaude.st/wp-content/uploads/2026/09/Anuario-Estatistico2024.pdf#page=3"
+      ]
+    },
+    {
+      "query": "\"Sao Tome and Principe\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.st",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    },
+    {
+      "query": "site:minsaude.st Anuário da Saúde 2024 2023 hospitais quantidade hospitais 2023",
+      "leads": [
+        "https://minsaude.st/documentos/",
+        "https://minsaude.st/tabs/documentos/",
+        "https://minsaude.st/wp-content/uploads/2026/09/Anuario-Estatistico2024.pdf#page=50"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ine.st/",
+      "utc": "2026-12-30T22:48:11.694216+00:00",
+      "http": 200,
+      "sha256": "10508ac177554dc769df93bf6183baeac39534ba599e9ee1588b1b202d185154",
+      "links": [
+        "https://www.ine.st/index.php/component/content/article/93-noticias/147-iv-conselho-nacional-de-estatistica-cne?Itemid=435",
+        "https://www.ine.st/index.php/informacoes-estatisticas/comercio-externo",
+        "https://www.ine.st/index.php/informacoes-estatisticas/conjuntura",
+        "https://www.ine.st/index.php/informacoes-estatisticas/demografia",
+        "https://www.ine.st/index.php/informacoes-estatisticas/economia",
+        "https://www.ine.st/index.php/informacoes-estatisticas/educacao",
+        "https://www.ine.st/index.php/informacoes-estatisticas/emprego",
+        "https://www.ine.st/index.php/informacoes-estatisticas/inqueritos/ids",
+        "https://www.ine.st/index.php/informacoes-estatisticas/inqueritos/iof",
+        "https://www.ine.st/index.php/informacoes-estatisticas/inqueritos/mics",
+        "https://www.ine.st/index.php/informacoes-estatisticas/inqueritos/quibb",
+        "https://www.ine.st/index.php/informacoes-estatisticas/ipc"
+      ]
+    },
+    {
+      "url": "https://www.ine.st/sitemap.xml",
+      "utc": "2026-12-30T22:48:15.427585+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "2022 Table 13 reviewed. Later flipbook index found, values not verified.",
+  "review": {
+    "iso3": "STP",
+    "country": "Sao Tome and Principe",
+    "previous": "",
+    "current": 2,
+    "year": 2022,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "São Tomé and Príncipe MOH",
+    "url": "https://minsaude.st/wp-content/uploads/2023/08/Anuario-de-SAUDE-STP-2022.pdf",
+    "evidence": "countries/STP.json"
+  },
+  "accepted_evidence": {
+    "iso3": "STP",
+    "country": "Sao Tome and Principe",
+    "hospitals": 2,
+    "year": 2022,
+    "publisher": "São Tomé and Príncipe MOH",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://minsaude.st/wp-content/uploads/2023/08/Anuario-de-SAUDE-STP-2022.pdf",
+    "evidence": "source validated | bundled_snapshot",
+    "definition": "OFFICIAL_NATIONAL | Ministry yearbook Table 13, operational hospitals 2015–2022. One referral and one regional. Health centres and posts excluded. | SHA-256 of transcribed rows, not publisher file",
+    "office": "http://www.ine.st/",
+    "retrieved": "2026-12-30",
+    "sha256": "50ae618e5205574277f62a64a9b0718f5f9702a820f6d29fbf0be284d4404903",
+    "missing_reason": "",
+    "alternative": "http://www.ine.st/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": "75f216115da10be0a122e58cf222ee8386140c29111361bfcb54bbd1079b5119"
+}

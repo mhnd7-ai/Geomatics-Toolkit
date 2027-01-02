@@ -1,0 +1,109 @@
+{
+  "iso3": "PRY",
+  "country": "Paraguay",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:py Paraguay ministerio de salud número total de hospitales públicos privados anuario estadístico",
+      "leads": [
+        "https://www.mspbs.gov.py/dependencias/portal/adjunto/f07ac6-LIBRODERESUMENESDECONGRESO.pdf#page=19",
+        "https://www.mspbs.gov.py/dependencias/portal/adjunto/7a81cc-MANUALDEORGANIZACINDELOSSERVICIOSDESALUD.pdf#page=35",
+        "https://informacionpublica.paraguay.gov.py/public/transparencia/14415_6347543-MANUALDEORGANIZACINDELOSSERVICIOSDESALUD-pdf-MANUALDEORGANIZACINDELOSSERVICIOSDESALUD-.pdf#page=35"
+      ]
+    },
+    {
+      "query": "Paraguay \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Paraguay annual report filetype:pdf",
+      "leads": [
+        "https://www.cird.org.py/wp-content/uploads/sites/10/2018/08/Paraguay_Health_Service_Delivery.pdf#page=14",
+        "https://www.oecd.org/content/dam/oecd/en/publications/reports/2018/11/multi-dimensional-review-of-paraguay_g1g95409/9789264306202-en.pdf#page=116",
+        "https://informacionpublica.paraguay.gov.py/public/3697217-Guia-de-Inversiones-Paraguay-Ingles_2021pdf-Guia-de-Inversiones-Paraguay-Ingles_2021.pdf#page=78"
+      ]
+    },
+    {
+      "query": "site:py Paraguay ministerio de salud número total de hospitales públicos privados anuario estadístico before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.mspbs.gov.py/dependencias/portal/adjunto/f07ac6-LIBRODERESUMENESDECONGRESO.pdf#page=19",
+        "https://www.datos.gov.py/dataset/anuario-2021-salud-y-bienestar-social/resource/2864d9d8-5209-4e74-be27-4532c70547e4",
+        "https://informacionpublica.paraguay.gov.py/public/1172037-GuiaRIISS_pdf-GuiaRIISS_.pdf#page=32"
+      ]
+    },
+    {
+      "query": "\"Paraguay\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.py",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    },
+    {
+      "query": "site:py registro hospitales privados acreditados ministerio salud hospitales públicos",
+      "leads": [
+        "https://www.rdn.com.py/2025/10/13/medicos-denuncian-inauguracion-de-hospitales-sin-habilitacion-ni-registro/",
+        "https://www.abc.com.py/nacionales/2025/10/13/obras-de-fachada-medicos-denuncian-que-se-inauguran-hospitales-sin-registro-ni-habilitacion/",
+        "https://www.mspbs.gov.py/dependencias/planificacion/adjunto/17613e-ManualdeOrganizacinAprobadoORIGINAL.pdf#page=34"
+      ]
+    },
+    {
+      "query": "site:gov.py \"hospitales\" número hospitales privados públicos total establecimientos registro hospitales nacionales",
+      "leads": [
+        "https://superintendenciadesalud.gov.py/antecedentes/",
+        "https://www.mspbs.gov.py/dependencias/portal/adjunto/8dc4c3-GestinAmbientalySocial.pdf#page=39",
+        "https://www.mspbs.gov.py/dependencias/planificacion/adjunto/17613e-ManualdeOrganizacinAprobadoORIGINAL.pdf#page=35"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.dgeec.gov.py/",
+      "utc": "2026-12-30T22:48:01.479235+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+  "review": {
+    "iso3": "PRY",
+    "country": "Paraguay",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/PRY.json"
+  },
+  "accepted_evidence": {
+    "iso3": "PRY",
+    "country": "Paraguay",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.dgeec.gov.py/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.dgeec.gov.py/",
+    "directory_count": 236,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

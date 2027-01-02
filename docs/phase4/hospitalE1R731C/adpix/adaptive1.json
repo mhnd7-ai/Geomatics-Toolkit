@@ -1,0 +1,130 @@
+{
+  "mode": "adaptive",
+  "iso": "JOR",
+  "file": "1.pdf",
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 3,
+  "unlabelled_same_page": 0,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 121,
+      "year": 2025,
+      "calendar": "gregorian",
+      "raw_year": "2025",
+      "header": "No. of Hospitals",
+      "ownership": [],
+      "method": "ocr-ppocr",
+      "rule": "year strip",
+      "cell_box": [
+        4130.343,
+        1714.027,
+        4439.272,
+        1850.06
+      ],
+      "table_box": [
+        1396.53,
+        1698.912,
+        8819.298,
+        1892.382
+      ],
+      "area": ""
+    },
+    {
+      "value": 120,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "No. of Hospitals",
+      "ownership": [],
+      "method": "ocr-ppocr",
+      "rule": "year strip",
+      "cell_box": [
+        4959.797,
+        1707.981,
+        5268.726,
+        1844.015
+      ],
+      "table_box": [
+        1396.53,
+        1698.912,
+        8819.298,
+        1892.382
+      ],
+      "area": ""
+    },
+    {
+      "value": 119,
+      "year": 2023,
+      "calendar": "gregorian",
+      "raw_year": "2023",
+      "header": "No. of Hospitals",
+      "ownership": [],
+      "method": "ocr-ppocr",
+      "rule": "year strip",
+      "cell_box": [
+        5937.368,
+        1707.981,
+        6237.833,
+        1844.015
+      ],
+      "table_box": [
+        1396.53,
+        1698.912,
+        8819.298,
+        1892.382
+      ],
+      "area": ""
+    }
+  ],
+  "seconds": 28.613,
+  "rss_kib": 61860,
+  "child_kib": 629168,
+  "pages_checked": 2,
+  "sources": {
+    "ocr-ppocr": 3
+  },
+  "pages_with_records": [
+    1
+  ],
+  "inventory": {
+    "event": "page",
+    "page": 1,
+    "records": 3,
+    "native": false
+  },
+  "diagnostics": [
+    {
+      "worker": {
+        "versions": {
+          "rapid-table": "0.3.0",
+          "rapidocr-onnxruntime": "1.4.4",
+          "onnxruntime": "1.22.1"
+        },
+        "opencv": "5.1.0",
+        "models": {
+          "rapid_table/models/slanet-plus.onnx": "d57a942af6a2f57d6a4a0372573c696a2379bf5857c45e2ac69993f3b334514b",
+          "rapidocr_onnxruntime/models/ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+          "rapidocr_onnxruntime/models/ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+          "rapidocr_onnxruntime/models/ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9"
+        },
+        "model_bytes": 23947312,
+        "startup": 0.6882496470025217
+      },
+      "event": "models",
+      "page": 1,
+      "rotation_ccw": 0,
+      "script": "Latin",
+      "cells": 196,
+      "panels": 1,
+      "seconds": 16.818842109001707,
+      "records": 6
+    }
+  ],
+  "cpu_seconds": 23.777,
+  "quarantine_cells": [],
+  "structured_cells": 3,
+  "quarantine": 0
+}

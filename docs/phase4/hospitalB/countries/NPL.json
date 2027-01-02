@@ -1,0 +1,103 @@
+{
+  "iso3": "NPL",
+  "country": "Nepal",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:np Nepal सरकारी निजी अस्पताल संख्या स्वास्थ्य",
+      "leads": [
+        "https://hmis.gov.np/media/40/Annual-Health-Report-208081_compressed.pdf#page=45",
+        "https://hib.gov.np/public/uploads/shares/Annual_Report_Fy_2079_80.pdf#page=49",
+        "https://trishuliprawaha.com.np/2026/03/19922.html"
+      ]
+    },
+    {
+      "query": "site:gov.np Nepal total number of hospitals government private hospitals number health facilities census",
+      "leads": [
+        "https://hmis.gov.np/media/79/Health-Factsheet-2026-Web.pdf#page=21",
+        "https://nepal.gov.np/api/updates/1da33951-5236-4718-86ff-7f078930908c/attachments/28b9d896-1279-4649-ad00-2234a71b305d#page=113",
+        "https://giwmscdnone.gov.np/media/pdf_upload/NJAR%202026%20-UPDATED_3vjlidv.pdf#page=113"
+      ]
+    },
+    {
+      "query": "site:np Nepal सरकारी निजी अस्पताल संख्या स्वास्थ्य before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://giwmscdnone.gov.np/media/pdf_upload/%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A5%81%E0%A4%A6%E0%A4%BE%E0%A4%AF%E0%A4%BF%E0%A4%95_0vcho1x.pdf#page=168",
+        "https://nhfr.mohp.gov.np/",
+        "https://giwmscdnone.gov.np/media/pdf_upload/Annual_Report_Fy_2079_80_tdybq1s.pdf#page=49"
+      ]
+    },
+    {
+      "query": "\"Nepal\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.np",
+      "leads": [
+        "https://iris.who.int/bitstream/handle/10665/374234/9789290209904-eng.pdf?sequence=4#page=29",
+        "https://giwmscdnone.gov.np/media/pdf_upload/PRI10999_Status%20of%20Adult%20Mortality%201.6%20%281%29_2xek2gd.pdf#page=2",
+        "https://fwd.gov.np/wp-content/uploads/2023/12/NJAR-Report-2021-Final.pdf#page=24"
+      ]
+    },
+    {
+      "query": "Nepal total number hospitals Nepal 2022 private government hospitals site:gov.np hospitals were total country",
+      "leads": [
+        "https://giwmscdnone.gov.np/media/pdf_upload/Statistical%20Pocket%20book%20-%20Nepal%202024-compressed_cdxhdwp_9ucxoce.pdf#page=172",
+        "https://mof.gov.np/uploads/document/file/1674635120_Economic_Survey_2022.pdf#page=136",
+        "https://ibn.gov.np/uploads/documents/health-sector-full-versionpdf-1746-552-1730779800.pdf#page=8"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.cbs.gov.np/",
+      "utc": "2026-12-30T22:47:55.842548+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "NPL",
+    "country": "Nepal",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/NPL.json"
+  },
+  "accepted_evidence": {
+    "iso3": "NPL",
+    "country": "Nepal",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.cbs.gov.np/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.cbs.gov.np/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

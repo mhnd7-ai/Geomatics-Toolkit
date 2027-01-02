@@ -19,9 +19,8 @@ for ((i=1; i<=cycles; i++)); do
     fi
     start=$(date +%s)
     unzip -q "dist/survey_tools-$version.zip" -d "$(dirname "$QA_PLUGIN")"
-    timeout 90 xvfb-run -a qgis --nologo --noversioncheck --profiles-path "$scratch/profile" \
-        --code "$QA_ROOT/tests/qgis_desktop.py" >"$QA_EVIDENCE/qgis.log" 2>&1
-    grep -Fq 'Unloaded plugin. PASSED' "$QA_EVIDENCE/desktop.txt"
+    python3 tests/desktop_process.py 90 xvfb-run -a qgis --nologo --noversioncheck --profiles-path "$scratch/profile" \
+        --code "$QA_ROOT/tests/qgis_desktop.py"
     count=$(awk '/Ran .*tests/{print $2}' "$QA_EVIDENCE/desktop.txt")
     [[ "$count" -gt 0 ]]
     echo "$i $(($(date +%s)-start)) 0 $count" | tee -a "$scratch/cycles.txt"

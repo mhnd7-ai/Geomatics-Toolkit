@@ -1,0 +1,196 @@
+﻿iso3,country,previous,current,year,classification,source_type,freshness,publisher,url,evidence
+AFG,Afghanistan,,,,UNAVAILABLE,,undated,,,countries/AFG.json
+AGO,Angola,,,,PARTIAL,,undated,,,countries/AGO.json
+ALB,Albania,65,65,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/ALB.json
+AND,Andorra,2,2,2009,INTERNATIONAL_COMPILATION,international compilation,historical,WHO Europe HFA_471,https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/,countries/AND.json
+ARE,United Arab Emirates,175,175,2023,OFFICIAL_NATIONAL,official national statistics,recent,FCSC,https://fcsc.gov.ae/wp-content/uploads/2025/12/UAE-Unified-Numbers-En.pdf,countries/ARE.json
+ARG,Argentina,3619,3619,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/ARG.json
+ARM,Armenia,117,117,2025,OFFICIAL_NATIONAL,official national statistics,recent,Armstat,https://www.armstat.am/file/article/armenia_2026_5.pdf,countries/ARM.json
+ATG,Antigua and Barbuda,,,,HISTORICAL,,undated,,,countries/ATG.json
+AUS,Australia,1337,1337,2025,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/AUS.json
+AUT,Austria,256,256,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/AUT.json
+AZE,Azerbaijan,350,350,2024,INTERNATIONAL_COMPILATION,international compilation,recent,CIS-Stat,https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344,countries/AZE.json
+BDI,Burundi,,149,2020,OFFICIAL_NATIONAL,official national statistics,legacy,Burundi INSBU,https://www.insbu.bi/documents/Annuaires/Annuaire_Statistique_Burundi_Edition_2023.pdf,countries/BDI.json
+BEL,Belgium,162,162,2025,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/BEL.json
+BEN,Benin,,,,PARTIAL,,undated,,,countries/BEN.json
+BFA,Burkina Faso,,,,UNAVAILABLE,,undated,,,countries/BFA.json
+BGD,Bangladesh,,,,PARTIAL,,undated,,,countries/BGD.json
+BGR,Bulgaria,341,341,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/BGR.json
+BHR,Bahrain,34,34,2025,OFFICIAL_NATIONAL,official national statistics,recent,Bahrain NHRA,https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/31-nhra-number-of-hospitals-by-sectors-health-units/records?limit=100,countries/BHR.json
+BHS,Bahamas,,,,HISTORICAL,,undated,,,countries/BHS.json
+BIH,Bosnia and Herzegovina,39,39,2013,INTERNATIONAL_COMPILATION,international compilation,historical,WHO Europe HFA_471,https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/,countries/BIH.json
+BLR,Belarus,564,564,2024,INTERNATIONAL_COMPILATION,international compilation,recent,CIS-Stat,https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344,countries/BLR.json
+BLZ,Belize,,,,HISTORICAL,,undated,,,countries/BLZ.json
+BOL,"Bolivia, Plurinational State of",,,,HISTORICAL,,undated,,,countries/BOL.json
+BRA,Brazil,6610,6610,2026,OFFICIAL_NATIONAL,official national statistics,recent,Brazil ANS CNES,https://dadosabertos.ans.gov.br/FTP/PDA/caderno_de_informacao/2026/caderno_set26.html,countries/BRA.json
+BRB,Barbados,,,,HISTORICAL,,undated,,,countries/BRB.json
+BRN,Brunei Darussalam,7,7,2024,OFFICIAL_NATIONAL,official national statistics,recent,Brunei DEPS,https://www.deps.gov.bn/wp-content/uploads/2025/10/BDSYB_2024.pdf,countries/BRN.json
+BTN,Bhutan,59,59,2024,OFFICIAL_NATIONAL,official national statistics,recent,Bhutan NSB,https://nsb.gov.bt/wp-content/uploads/2026/09/Statistical-Yearbook-2025.pdf,countries/BTN.json
+BWA,Botswana,,,,UNAVAILABLE,,undated,,,countries/BWA.json
+CAF,Central African Republic,,,,UNAVAILABLE,,undated,,,countries/CAF.json
+CAN,Canada,705,705,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/CAN.json
+CHE,Switzerland,270,270,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/CHE.json
+CHL,Chile,336,336,2025,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/CHL.json
+CHN,China,38710,38710,2024,OFFICIAL_NATIONAL,official national statistics,recent,NHC China,https://www.nhc.gov.cn/guihuaxxs/c100133/202512/f1c3a3c617484a27a1a26a468afbaeee/files/2024%E5%B9%B4%E6%88%91%E5%9B%BD%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7%E4%BA%8B%E4%B8%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20251201161542231.pdf,countries/CHN.json
+CIV,Côte d'Ivoire,,,,UNAVAILABLE,,undated,,,countries/CIV.json
+CMR,Cameroon,,,,PARTIAL,,undated,,,countries/CMR.json
+COD,"Congo, The Democratic Republic of the",,,,UNAVAILABLE,,undated,,,countries/COD.json
+COG,Congo,,,,UNAVAILABLE,,undated,,,countries/COG.json
+COL,Colombia,10928,10928,2025,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/COL.json
+COM,Comoros,,,,UNAVAILABLE,,undated,,,countries/COM.json
+CPV,Cabo Verde,,,,UNAVAILABLE,,undated,,,countries/CPV.json
+CRI,Costa Rica,42,42,2025,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/CRI.json
+CUB,Cuba,150,150,2022,INTERNATIONAL_COMPILATION,international compilation,recent,PAHO Cuba,https://www.paho.org/sites/default/files/2025-01/ecp-cuba-2023-2027.pdf,countries/CUB.json
+CYP,Cyprus,58,58,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/CYP.json
+CZE,Czechia,272,272,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/CZE.json
+DEU,Germany,2908,2908,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/DEU.json
+DJI,Djibouti,,,,UNAVAILABLE,,undated,,,countries/DJI.json
+DMA,Dominica,,,,HISTORICAL,,undated,,,countries/DMA.json
+DNK,Denmark,,,,PARTIAL,,undated,,,countries/DNK.json
+DOM,Dominican Republic,,,,HISTORICAL,,undated,,,countries/DOM.json
+DZA,Algeria,,,,PARTIAL,,undated,,,countries/DZA.json
+ECU,Ecuador,,,,HISTORICAL,,undated,,,countries/ECU.json
+EGY,Egypt,1830,1830,2024,OFFICIAL_NATIONAL,official national statistics,recent,CAPMAS hospitals,https://www.capmas.gov.eg:8080/Publication/Pdf/fe3d253e-f2bd-4333-ab12-c041bad1738c.pdf,countries/EGY.json
+ERI,Eritrea,,30,2023,OFFICIAL_NATIONAL,official national statistics,recent,Eritrea national report to UN,https://documents.un.org/doc/undoc/gen/g24/030/88/pdf/g2403088.pdf,countries/ERI.json
+ESP,Spain,750,750,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/ESP.json
+EST,Estonia,28,28,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/EST.json
+ETH,Ethiopia,,,,PARTIAL,,undated,,,countries/ETH.json
+FIN,Finland,207,207,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/FIN.json
+FJI,Fiji,,,,PARTIAL,,undated,,,countries/FJI.json
+FRA,France,2962,2962,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/FRA.json
+FSM,"Micronesia, Federated States of",,5,2011,INTERNATIONAL_COMPILATION,international compilation,historical,World Bank FSM PER,https://documents1.worldbank.org/curated/en/459201506345399463/pdf/107082-REVISED-FSM-PER-FINAL-19-11-17.pdf,countries/FSM.json
+GAB,Gabon,,,,UNAVAILABLE,,undated,,,countries/GAB.json
+GBR,United Kingdom,,,,PARTIAL,,undated,,,countries/GBR.json
+GEO,Georgia,239,239,2024,OFFICIAL_NATIONAL,official national statistics,recent,Geostat,https://www.geostat.ge/media/72306/INDICATORS-OF-HEALTH-CARE---%282024%29.pdf,countries/GEO.json
+GHA,Ghana,,,,PARTIAL,,undated,,,countries/GHA.json
+GIN,Guinea,,,,UNAVAILABLE,,undated,,,countries/GIN.json
+GMB,Gambia,,,,CONFLICT,,undated,,,countries/GMB.json
+GNB,Guinea-Bissau,,,,UNAVAILABLE,,undated,,,countries/GNB.json
+GNQ,Equatorial Guinea,,18,2017,OFFICIAL_NATIONAL,official national statistics,legacy,Equatorial Guinea MPDE,https://mpde.gq/wp-content/uploads/2024/05/1.5-Camino-Recorrido-2008-2017.pdf,countries/GNQ.json
+GRC,Greece,266,266,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/GRC.json
+GRD,Grenada,,,,HISTORICAL,,undated,,,countries/GRD.json
+GTM,Guatemala,,,,HISTORICAL,,undated,,,countries/GTM.json
+GUY,Guyana,,,,HISTORICAL,,undated,,,countries/GUY.json
+HND,Honduras,,,,HISTORICAL,,undated,,,countries/HND.json
+HRV,Croatia,68,68,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/HRV.json
+HTI,Haiti,,,,HISTORICAL,,undated,,,countries/HTI.json
+HUN,Hungary,155,155,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/HUN.json
+IDN,Indonesia,3155,3155,2023,OFFICIAL_NATIONAL,official national statistics,recent,Kemenkes,https://www.kemkes.go.id/app_asset/file_content_download/172231123666a86244b83fd8.51637104.pdf,countries/IDN.json
+IND,India,,,,CONFLICT,,undated,,,countries/IND.json
+IRL,Ireland,85,85,2025,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/IRL.json
+IRN,"Iran, Islamic Republic of",,,,PARTIAL,,undated,,,countries/IRN.json
+IRQ,Iraq,,,,PARTIAL,,undated,,,countries/IRQ.json
+ISL,Iceland,8,8,2025,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/ISL.json
+ISR,Israel,87,87,2025,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/ISR.json
+ITA,Italy,1055,1055,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/ITA.json
+JAM,Jamaica,,,,HISTORICAL,,undated,,,countries/JAM.json
+JOR,Jordan,121,121,2025,OFFICIAL_NATIONAL,official national statistics,recent,Jordan DOS 2025,https://dosweb.dos.gov.jo/databank/yearbook/YearBook_2025.pdf,countries/JOR.json
+JPN,Japan,8060,8060,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/JPN.json
+KAZ,Kazakhstan,830,830,2024,OFFICIAL_NATIONAL,official national statistics,recent,Kazakhstan BNS,https://stat.gov.kz/upload/iblock/b04/4sue4c25cb98rufaisgr80z860rz13nd/%D0%95-03-%D0%93%20%28%D0%B0%D0%BD%D0%B3%29.pdf,countries/KAZ.json
+KEN,Kenya,912,912,2022,OFFICIAL_DERIVED,official national statistics,recent,Kenya Master Facility List,https://www.labourmarket.go.ke/media/resources/Final_Kenya_HLMA_Report_2023_v8.pdf,countries/KEN.json
+KGZ,Kyrgyzstan,186,186,2024,INTERNATIONAL_COMPILATION,international compilation,recent,CIS-Stat,https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344,countries/KGZ.json
+KHM,Cambodia,,,,PARTIAL,,undated,,,countries/KHM.json
+KIR,Kiribati,4,4,,HISTORICAL,official national statistics,undated,Kiribati KDP,https://mfed.gov.ki/sites/default/files/2025-09/KDP%202024-2027_Launched_17.09.25_3.pdf,countries/KIR.json
+KNA,Saint Kitts and Nevis,,,,HISTORICAL,,undated,,,countries/KNA.json
+KOR,"Korea, Republic of",4220,4220,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/KOR.json
+KWT,Kuwait,,,,PARTIAL,,undated,,,countries/KWT.json
+LAO,Lao People's Democratic Republic,,,,UNAVAILABLE,,undated,,,countries/LAO.json
+LBN,Lebanon,,,,PARTIAL,,undated,,,countries/LBN.json
+LBR,Liberia,,,,UNAVAILABLE,,undated,,,countries/LBR.json
+LBY,Libya,,,,PARTIAL,,undated,,,countries/LBY.json
+LCA,Saint Lucia,,,,HISTORICAL,,undated,,,countries/LCA.json
+LIE,Liechtenstein,3,3,2024,OFFICIAL_NATIONAL,official national statistics,recent,Liechtenstein AS,https://www.statistikportal.li/statistikportal/publications/101-statistisches-jahrbuch/2026/01/1/101.2026.01.1_01_statistisches-jahrbuch-2026.pdf,countries/LIE.json
+LKA,Sri Lanka,,,,UNAVAILABLE,,undated,,,countries/LKA.json
+LSO,Lesotho,,,,UNAVAILABLE,,undated,,,countries/LSO.json
+LTU,Lithuania,69,69,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/LTU.json
+LUX,Luxembourg,10,10,2025,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/LUX.json
+LVA,Latvia,55,55,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/LVA.json
+MAR,Morocco,,,,PARTIAL,,undated,,,countries/MAR.json
+MCO,Monaco,3,3,2014,INTERNATIONAL_COMPILATION,international compilation,historical,WHO Europe HFA_471,https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/,countries/MCO.json
+MDA,"Moldova, Republic of",89,89,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/MDA.json
+MDG,Madagascar,,,,CONFLICT,,undated,,,countries/MDG.json
+MDV,Maldives,,,,PARTIAL,,undated,,,countries/MDV.json
+MEX,Mexico,5131,5131,2025,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/MEX.json
+MHL,Marshall Islands,,,,HISTORICAL,,undated,,,countries/MHL.json
+MKD,North Macedonia,68,68,2020,INTERNATIONAL_COMPILATION,international compilation,legacy,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/MKD.json
+MLI,Mali,,,,UNAVAILABLE,,undated,,,countries/MLI.json
+MLT,Malta,11,11,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/MLT.json
+MMR,Myanmar,,,,UNAVAILABLE,,undated,,,countries/MMR.json
+MNE,Montenegro,11,11,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/MNE.json
+MNG,Mongolia,,,,PARTIAL,,undated,,,countries/MNG.json
+MOZ,Mozambique,,,,UNAVAILABLE,,undated,,,countries/MOZ.json
+MRT,Mauritania,,,,UNAVAILABLE,,undated,,,countries/MRT.json
+MUS,Mauritius,,,,UNAVAILABLE,,undated,,,countries/MUS.json
+MWI,Malawi,,,,UNAVAILABLE,,undated,,,countries/MWI.json
+MYS,Malaysia,,,,PARTIAL,,undated,,,countries/MYS.json
+NAM,Namibia,,,,PARTIAL,,undated,,,countries/NAM.json
+NER,Niger,,,,UNAVAILABLE,,undated,,,countries/NER.json
+NGA,Nigeria,,,,PARTIAL,,undated,,,countries/NGA.json
+NIC,Nicaragua,,,,HISTORICAL,,undated,,,countries/NIC.json
+NLD,Netherlands,724,724,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/NLD.json
+NOR,Norway,,,,PARTIAL,,undated,,,countries/NOR.json
+NPL,Nepal,,,,UNAVAILABLE,,undated,,,countries/NPL.json
+NRU,Nauru,,,,UNAVAILABLE,,undated,,,countries/NRU.json
+NZL,New Zealand,171,171,2025,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/NZL.json
+OMN,Oman,94,94,2024,OFFICIAL_NATIONAL,official national statistics,recent,Oman MOH,https://www.moh.gov.om/media/lnwjoogy/health-facts-2024.pdf,countries/OMN.json
+PAK,Pakistan,,,,PARTIAL,,undated,,,countries/PAK.json
+PAN,Panama,62,62,2025,OFFICIAL_NATIONAL,official national statistics,recent,Panama INEC,https://www.inec.gob.pa/archivos/P070554752026082511184901.pdf,countries/PAN.json
+PER,Peru,621,621,2025,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/PER.json
+PHL,Philippines,1312,1312,2024,OFFICIAL_NATIONAL,official national statistics,recent,PSA hospitals,https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/3S/C9/0203E2BNRH0.px,countries/PHL.json
+PLW,Palau,,,,UNAVAILABLE,,undated,,,countries/PLW.json
+PNG,Papua New Guinea,,,,UNAVAILABLE,,undated,,,countries/PNG.json
+POL,Poland,1246,1246,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/POL.json
+PRK,"Korea, Democratic People's Republic of",,,,UNAVAILABLE,,undated,,,countries/PRK.json
+PRT,Portugal,242,242,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/PRT.json
+PRY,Paraguay,,,,HISTORICAL,,undated,,,countries/PRY.json
+PSE,"Palestine, State of",93,93,2022,OFFICIAL_NATIONAL,official national statistics,recent,Palestine PCBS,https://www.pcbs.gov.ps/media/qyhjk3jc/book2758.pdf,countries/PSE.json
+QAT,Qatar,27,27,2024,OFFICIAL_NATIONAL,official national statistics,recent,Qatar Open Data,https://www.data.gov.qa/api/explore/v2.1/catalog/datasets/health-care-facility-classification-by-type-2024/records?limit=100,countries/QAT.json
+ROU,Romania,573,573,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/ROU.json
+RUS,Russian Federation,5044,5044,2024,INTERNATIONAL_COMPILATION,international compilation,recent,CIS-Stat,https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344,countries/RUS.json
+RWA,Rwanda,70,70,2024,OFFICIAL_NATIONAL,official national statistics,recent,Rwanda MOH,https://www.moh.gov.rw/fileadmin/user_upload/Moh/Publications/Reports/new_annual_Report/Annual_Statistical_Booklet_Fiscal_Year_2023-2024_Final_10102025.pdf,countries/RWA.json
+SAU,Saudi Arabia,516,516,2024,OFFICIAL_NATIONAL,official national statistics,recent,GASTAT,https://www.stats.gov.sa/documents/20117/2435273/Healthcare%2BEstablishments%2Band%2BWorkforce%2BStatistics%2BPublication%2B2024%2BEN%2B%281%29.pdf/a9775b6f-5333-c2d7-4f32-dcb5d8c549b0,countries/SAU.json
+SDN,Sudan,,,,UNAVAILABLE,,undated,,,countries/SDN.json
+SEN,Senegal,,,,UNAVAILABLE,,undated,,,countries/SEN.json
+SGP,Singapore,31,31,2025,OFFICIAL_NATIONAL,official national statistics,recent,Singapore hospital series,https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/,countries/SGP.json
+SLB,Solomon Islands,,,,PARTIAL,,undated,,,countries/SLB.json
+SLE,Sierra Leone,,,,PARTIAL,,undated,,,countries/SLE.json
+SLV,El Salvador,,,,HISTORICAL,,undated,,,countries/SLV.json
+SMR,San Marino,1,1,2014,INTERNATIONAL_COMPILATION,international compilation,historical,WHO Europe HFA_471,https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/,countries/SMR.json
+SOM,Somalia,,61,2020,OFFICIAL_NATIONAL,official national statistics,legacy,Somalia National Economic Council,https://nec.gov.so/wp-content/uploads/2023/04/GROWTH-AND-ECONOMIC-TRANSFORMATION-STRATEGY-GETS-FOR-SOMALIA-SOCIAL-SECTOR-EDUCATION-AND-HEALTH-FOR-WOMEN-AND-YOUTH-EMPOWERMENT.pdf,countries/SOM.json
+SRB,Serbia,211,211,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/SRB.json
+SSD,South Sudan,,,,UNAVAILABLE,,undated,,,countries/SSD.json
+STP,Sao Tome and Principe,,2,2022,OFFICIAL_NATIONAL,official national statistics,recent,São Tomé and Príncipe MOH,https://minsaude.st/wp-content/uploads/2023/08/Anuario-de-SAUDE-STP-2022.pdf,countries/STP.json
+SUR,Suriname,,,,HISTORICAL,,undated,,,countries/SUR.json
+SVK,Slovakia,147,147,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/SVK.json
+SVN,Slovenia,29,29,2025,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/SVN.json
+SWE,Sweden,81,81,2003,INTERNATIONAL_COMPILATION,international compilation,historical,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/SWE.json
+SWZ,Eswatini,,,,UNAVAILABLE,,undated,,,countries/SWZ.json
+SYC,Seychelles,,,,UNAVAILABLE,,undated,,,countries/SYC.json
+SYR,Syrian Arab Republic,,520,2019,INTERNATIONAL_COMPILATION,international compilation,legacy,WHO EMRO Syria CCS,https://applications.emro.who.int/docs/9789292742003-eng.pdf,countries/SYR.json
+TCD,Chad,,,,UNAVAILABLE,,undated,,,countries/TCD.json
+TGO,Togo,,,,UNAVAILABLE,,undated,,,countries/TGO.json
+THA,Thailand,,,,PARTIAL,,undated,,,countries/THA.json
+TJK,Tajikistan,608,608,2024,INTERNATIONAL_COMPILATION,international compilation,recent,CIS-Stat,https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344,countries/TJK.json
+TKM,Turkmenistan,118,118,2014,INTERNATIONAL_COMPILATION,international compilation,historical,WHO Europe HFA_471,https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/,countries/TKM.json
+TLS,Timor-Leste,,,,UNAVAILABLE,,undated,,,countries/TLS.json
+TON,Tonga,,,,UNAVAILABLE,,undated,,,countries/TON.json
+TTO,Trinidad and Tobago,,,,HISTORICAL,,undated,,,countries/TTO.json
+TUN,Tunisia,,,,PARTIAL,,undated,,,countries/TUN.json
+TUR,Türkiye,1562,1562,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/TUR.json
+TUV,Tuvalu,1,1,,HISTORICAL,international compilation,undated,World Bank Tuvalu,https://www.worldbank.org/en/results/2025/05/19/transforming-health-care-access-in-the-pacific-islands-with-world-bank-support,countries/TUV.json
+TZA,"Tanzania, United Republic of",,676,2022,OFFICIAL_NATIONAL,official national statistics,recent,Tanzania NBS PHC,https://www.nbs.go.tz/uploads/statistics/documents/sw-1720088450-2022%20PHC%20Initial%20Results%20-%20English.pdf,countries/TZA.json
+UGA,Uganda,181,181,2018,OFFICIAL_NATIONAL,official national statistics,legacy,Uganda MOH inventory,https://library.health.go.ug/sites/default/files/resources/National%20Health%20Facility%20Master%20List%202018.pdf,countries/UGA.json
+UKR,Ukraine,1295,1295,2024,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/UKR.json
+URY,Uruguay,,,,HISTORICAL,,undated,,,countries/URY.json
+USA,United States,6120,6120,2022,INTERNATIONAL_COMPILATION,international compilation,recent,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",countries/USA.json
+UZB,Uzbekistan,1432,1432,2024,OFFICIAL_NATIONAL,official national statistics,recent,Uzbekistan Statistics Agency,https://stat.uz/img/eng_zdravookhraneniya_2024-ch_p65538.pdf,countries/UZB.json
+VAT,Holy See (Vatican City State),,,,UNAVAILABLE,,undated,,,countries/VAT.json
+VCT,Saint Vincent and the Grenadines,,,,HISTORICAL,,undated,,,countries/VCT.json
+VEN,"Venezuela, Bolivarian Republic of",,,,HISTORICAL,,undated,,,countries/VEN.json
+VNM,Viet Nam,1645,1645,2024,OFFICIAL_NATIONAL,official national statistics,recent,Lai Chau government,https://laichau.gov.vn/tin-tuc-su-kien/chuyen-de/tin-trong-nuoc/bo-y-te-trien-khai-cong-tac-y-te-nam-2025.html,countries/VNM.json
+VUT,Vanuatu,6,6,2016,INTERNATIONAL_COMPILATION,international compilation,legacy,World Bank Vanuatu,https://documents1.worldbank.org/curated/en/716131528786888780/pdf/Vanuatu-Health-financing-systems-assessment-spend-better.pdf,countries/VUT.json
+WSM,Samoa,,,,UNAVAILABLE,,undated,,,countries/WSM.json
+YEM,Yemen,,277,2024,INTERNATIONAL_COMPILATION,international compilation,recent,World Bank Yemen project,https://documents1.worldbank.org/curated/en/099112524175015864/pdf/BOSIB148e2ea8002719dfa10a07a55e303c.pdf,countries/YEM.json
+ZAF,South Africa,,,,PARTIAL,,undated,,,countries/ZAF.json
+ZMB,Zambia,,212,2021,OFFICIAL_DERIVED,official national statistics,recent,Zambia Ministry of Health NHSP,https://www.moh.gov.zm/wp-admin/admin-ajax.php?action=wpfd&juwpfisadmin=false&task=file.download&wpfd_category_id=51&wpfd_file_id=7149,countries/ZMB.json
+ZWE,Zimbabwe,223,223,2022,OFFICIAL_NATIONAL,official national statistics,recent,Zimbabwe MOHCC DHIS2,https://files.aho.afro.who.int/afahobckpcontainer/production/files/Zimbabwe_Comprehensive_HLMA_Report_2023_2023_v5.pdf,countries/ZWE.json

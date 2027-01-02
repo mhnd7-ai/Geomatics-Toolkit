@@ -1,0 +1,71 @@
+{
+  "iso3": "ARM",
+  "country": "Armenia",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:am Armenia ministry health annual statistics number hospitals public private total 2026",
+      "leads": [
+        "https://www.armstat.am/file/article/soc_sit_2025_en_9.pdf#page=1",
+        "https://www.armstat.am/file/article/armenia_2026_5.pdf#page=12",
+        "https://www.armstat.am/file/doc/99573928.pdf#page=68"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.armstat.am",
+      "utc": "2026-12-30T22:46:50.360387+00:00",
+      "http": 302
+    }
+  ],
+  "decision_note": "Health, number of hospitals, year end",
+  "review": {
+    "iso3": "ARM",
+    "country": "Armenia",
+    "previous": 117,
+    "current": 117,
+    "year": 2025,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Armstat",
+    "url": "https://www.armstat.am/file/article/armenia_2026_5.pdf",
+    "evidence": "countries/ARM.json"
+  },
+  "accepted_evidence": {
+    "iso3": "ARM",
+    "country": "Armenia",
+    "hospitals": 117,
+    "year": 2025,
+    "publisher": "Armstat",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://www.armstat.am/file/article/armenia_2026_5.pdf",
+    "evidence": "source validated",
+    "definition": "Health, number of hospitals, year end",
+    "office": "http://www.armstat.am",
+    "retrieved": "2026-12-30T22:54:16.057723+00:00",
+    "sha256": "72ef0fc889f81f64ced81053f25e0bca513a40d5912815bce8c60a21b9d4f959",
+    "missing_reason": "",
+    "alternative": "http://www.armstat.am",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

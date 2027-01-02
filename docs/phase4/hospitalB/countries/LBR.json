@@ -1,0 +1,96 @@
+{
+  "iso3": "LBR",
+  "country": "Liberia",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gov.lr Liberia ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://moh.gov.lr/wp-content/uploads/National-Operational-Plan-2024.pdf#page=9",
+        "https://moh.gov.lr/wp-content/uploads/Liberia-Stepswise-Survey-Report-2022.pdf#page=14",
+        "https://mfdp.gov.lr/edocman/development-plan/file_6787c11cf3629_AAID%20Book%20layout_compressed.pdf#page=177"
+      ]
+    },
+    {
+      "query": "Liberia \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Liberia annual report filetype:pdf",
+      "leads": [
+        "https://www.countdown2030.org/wp-content/uploads/2024/07/Liberia-Chartbook-2024.pdf#page=3",
+        "https://moh.gov.lr/wp-content/uploads/Revised-National-Care-Waste-Management-Plan_2021.pdf#page=34",
+        "https://pdf.usaid.gov/pdf_docs/PA00Z58H.pdf#page=10"
+      ]
+    },
+    {
+      "query": "site:gov.lr Liberia ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://moh.gov.lr/wp-content/uploads/National-Operational-Plan-2024.pdf#page=9",
+        "https://moh.gov.lr/wp-content/uploads/Liberia-Stepswise-Survey-Report-2022.pdf#page=14",
+        "https://moh.gov.lr/documents/"
+      ]
+    },
+    {
+      "query": "\"Liberia\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.com",
+      "leads": [
+        "https://www.afro.who.int/news/guarding-against-antimicrobial-resistance-liberia",
+        "https://www.afro.who.int/pt/node/16970?form=FUNKUKTZPCK"
+      ]
+    },
+    {
+      "query": "site:moh.gov.lr \"hospitals\" health facility census by ownership hospitals total private hospitals 2023",
+      "leads": [
+        "https://moh.gov.lr/press-release/2022/moh-partners-conclude-national-conference-on-newborn-health-nutrition/",
+        "https://moh.gov.lr/wp-content/uploads/Revised-National-Care-Waste-Management-Plan_2021.pdf#page=34",
+        "https://moh.gov.lr/wp-content/uploads/Liberia-Stepswise-Survey-Report-2022.pdf#page=14"
+      ]
+    }
+  ],
+  "index_checks": [],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "LBR",
+    "country": "Liberia",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/LBR.json"
+  },
+  "accepted_evidence": {
+    "iso3": "LBR",
+    "country": "Liberia",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.tlcafrica.com/lisgis/lisgis.htm",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.tlcafrica.com/lisgis/lisgis.htm",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

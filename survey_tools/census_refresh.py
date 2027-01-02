@@ -92,6 +92,9 @@ def _discover(scope,editions,stage,check):
         if iso == "EGY":
             result = catalogue(Path(folder), transfer, check, failure_info)
             result["requested"] = year
+            if result.get("status") == "temporary" and result.get("observed") is None:
+                from .capmas_catalog import calendar_fallback
+                return scope, calendar_fallback(Path(folder), result, year, transfer, check, failure_info)
             if result["latest"] != year:
                 result["latest"] = None
             return scope, result

@@ -2,6 +2,17 @@
 
 ## 1.10.1 experimental candidate — unpublished
 
+- Hospital E1: Autonomous hospital refresh, dashboard and audit improvements.
+  - Fix rediscover() to use current accepted data (Hospital D verified editions) instead of Hospital C baseline.
+  - Unify timing calculations and data age using UTC (datetime.now(timezone.utc)) across hospital_engine and hospital_dashboard.
+  - Support indexed reference arrays with protection of Hospital C and D fingerprints (SHA-256 checksums preserved).
+  - Move hardcoded classifications and exceptions to configurable, updatable, verifiable JSON files (classifications.json, national_records.json).
+  - Fix BOM issue in audit.csv (removed UTF-8 BOM, readers use utf-8-sig for backward compatibility).
+  - Add regression tests for 2027 year transition, especially Zambia OFFICIAL_DERIVED validation.
+  - Ensure no regression in 100 accepted countries coverage or loss of source evidence.
+  - Tested on Python 3.10 and 3.12, compatible with QGIS 3.40.6 and 3.44.16.
+  - Rebuilt plugin package (survey_tools-1.10.1.zip) verified reproducible.
+
 - Detach private canvas resources, invalidate cancelled jobs and guard shutdown. The historical native fault remains under investigation.
 - Compare boundary editions, filter spatial parents, search loaded levels, pin cache entries and stream grouped atlas exports.
 

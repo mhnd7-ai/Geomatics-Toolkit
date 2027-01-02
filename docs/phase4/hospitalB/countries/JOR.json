@@ -1,0 +1,71 @@
+{
+  "iso3": "JOR",
+  "country": "Jordan",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:jo Jordan عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي 2026",
+      "leads": [
+        "https://dosweb.dos.gov.jo/databank/yearbook/YearBook_2025.pdf#page=191",
+        "https://dosweb.dos.gov.jo/databank/JordanInFigures/Jorinfo_2025.pdf#page=46",
+        "https://dosweb.dos.gov.jo/databank/yearbook/YearBook_2024.pdf#page=192"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.dos.gov.jo",
+      "utc": "2026-12-30T22:47:32.617874+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "Table 14.11, governorates and sectors | SHA-256 of transcribed rows, not publisher file",
+  "review": {
+    "iso3": "JOR",
+    "country": "Jordan",
+    "previous": 121,
+    "current": 121,
+    "year": 2025,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Jordan DOS 2025",
+    "url": "https://dosweb.dos.gov.jo/databank/yearbook/YearBook_2025.pdf",
+    "evidence": "countries/JOR.json"
+  },
+  "accepted_evidence": {
+    "iso3": "JOR",
+    "country": "Jordan",
+    "hospitals": 121,
+    "year": 2025,
+    "publisher": "Jordan DOS 2025",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://dosweb.dos.gov.jo/databank/yearbook/YearBook_2025.pdf",
+    "evidence": "source validated | bundled_snapshot",
+    "definition": "Table 14.11, governorates and sectors | SHA-256 of transcribed rows, not publisher file",
+    "office": "http://www.dos.gov.jo",
+    "retrieved": "2026-12-30",
+    "sha256": "6617ebffd2348b71676e129d748a3e406aba370af78475c36a70d1c1d90d0527",
+    "missing_reason": "",
+    "alternative": "http://www.dos.gov.jo",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,101 @@
+{
+  "iso3": "DZA",
+  "country": "Algeria",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:dz Algeria annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://aapi.dz/infrastructure-de-soutien-a-linvestissement/",
+        "https://www.ccomptes.dz/wp-content/uploads/2023/11/Rapport-Annuel-2023.F.pdf#page=117",
+        "https://www.ons.dz/IMG/pdf/CH5_Sante1962_2020Fr.pdf#page=11"
+      ]
+    },
+    {
+      "query": "site:dz عدد المستشفيات الخاصة والعمومية في الجزائر الإجمالي",
+      "leads": [
+        "https://aapi.dz/infrastructure-de-soutien-a-linvestissement/",
+        "https://aapi.dz/ar/vivre-en-algerie-ar/",
+        "https://dspace.univ-alger3.dz/jspui/bitstream/123456789/10906/1/%D8%A3%D8%B7%D8%B1%D9%88%D8%AD%D8%A9%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D8%A7%D9%87%20%D8%A8%D9%88%D8%AD%D9%88%D8%A7%D9%84%D9%8A%20%D8%B3%D9%87%D8%A7%D9%85%20%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D9%85%D8%B5%D8%AD%D8%AD%D8%A9.pdf#page=176"
+      ]
+    },
+    {
+      "query": "site:dz Algeria annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://aapi.dz/infrastructure-de-soutien-a-linvestissement/",
+        "https://www.ons.dz/IMG/pdf/CH5_Sante1962_2020Fr.pdf#page=11",
+        "https://www.ons.dz/IMG/pdf/CH5_Sante1962_2020Fr.pdf#page=10"
+      ]
+    },
+    {
+      "query": "\"Algeria\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.dz",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    },
+    {
+      "query": "site:dz registre agrément hôpitaux privés assurance maladie hôpitaux publics",
+      "leads": [
+        "https://www.univ-bejaia.dz/xmlui/bitstream/handle/123456789/12264/Le%20financement%20de%20l%E2%80%99assurance%20maladie%20en%20Alg%C3%A9rie%20et%20perspectives%20de%20r%C3%A9formes%20%20r%C3%A9f%C3%A9rences%20%C3%A0%20des%20exp%C3%A9riences%20%C3%A9trang%C3%A8res.pdf?isAllowed=y&sequence=1#page=83",
+        "https://www.ummto.dz/dspace/bitstream/ummto/16199/1/Memoire%20DMI.pdf#page=12",
+        "https://esseha.dz/sante-en-algerie-plus-dautonomie-pour-les-hopitaux-et-cliniques-privees/"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ons.dz",
+      "utc": "2026-12-30T22:47:14.943589+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "Public health establishments and private facilities are not a common hospital-only series.",
+  "review": {
+    "iso3": "DZA",
+    "country": "Algeria",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/DZA.json"
+  },
+  "accepted_evidence": {
+    "iso3": "DZA",
+    "country": "Algeria",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.ons.dz",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.ons.dz",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

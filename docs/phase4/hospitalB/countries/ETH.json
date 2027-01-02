@@ -1,0 +1,102 @@
+{
+  "iso3": "ETH",
+  "country": "Ethiopia",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:et Ethiopia ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://mfrpublic.moh.gov.et/",
+        "https://ephi.gov.et/wp-content/uploads/2023/08/Ethiopia-SPA-2021%E2%80%9322-Final-Report-25Aug2023-for-web-2.pdf#page=47",
+        "https://ephi.gov.et/wp-content/uploads/2023/08/Ethiopia-SPA-for-web.pdf#page=23"
+      ]
+    },
+    {
+      "query": "site:moh.gov.et total hospitals public private Ethiopia hospitals total number private hospitals 2023",
+      "leads": [
+        "https://mfrpublic.moh.gov.et/",
+        "https://ict.moh.gov.et/en/elibrary/public_documents/f9fc7c65-4a5c-44a5-b62f-acddb832d6b1/download#page=21",
+        "https://ict.moh.gov.et/elibrary/public_documents/7e3b025c-3e42-4121-b3ae-143b061859c3/download#page=45"
+      ]
+    },
+    {
+      "query": "site:et Ethiopia ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://ephi.gov.et/wp-content/uploads/2023/08/Ethiopia-SPA-2021%E2%80%9322-Final-Report-25Aug2023-for-web-2.pdf#page=47",
+        "https://ephi.gov.et/wp-content/uploads/2023/08/Ethiopia-SPA-for-web.pdf#page=23",
+        "https://ephi.gov.et/wp-content/uploads/2023/08/Ethiopia-SPA-2021%E2%80%9322-Final-Report-25Aug2023-for-web-2.pdf#page=39"
+      ]
+    },
+    {
+      "query": "\"Ethiopia\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.et",
+      "leads": [
+        "https://ejts.aphi.gov.et/index.php/ejts/article/download/21/35",
+        "https://www.who.int/teams/digital-health-and-innovation/global-repository-on-national-digital-health-strategies",
+        "https://ejts.aphi.gov.et/index.php/ejts/article/download/21/35?inline=1"
+      ]
+    },
+    {
+      "query": "site:gov.et በኢትዮጵያ የሆስፒታሎች ብዛት ጤና",
+      "leads": [
+        "https://www.ofag.gov.et/ofag/?wpfb_dl=130#page=31",
+        "https://www.ofag.gov.et/ofag/?wpfb_dl=130#page=28"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.csa.gov.et/",
+      "utc": "2026-12-30T22:47:19.417936+00:00",
+      "error": "URLError"
+    }
+  ],
+  "decision_note": "Fiscal 2021/22 total of 400 and the survey sampling frame have different scopes. Do not assign a calendar year or count sampled hospitals.",
+  "review": {
+    "iso3": "ETH",
+    "country": "Ethiopia",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/ETH.json"
+  },
+  "accepted_evidence": {
+    "iso3": "ETH",
+    "country": "Ethiopia",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.csa.gov.et/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.csa.gov.et/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

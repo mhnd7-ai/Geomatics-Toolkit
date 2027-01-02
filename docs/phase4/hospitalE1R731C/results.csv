@@ -1,0 +1,6 @@
+cohort,tp,fp,fn,correct_with_year,unlabelled_same_page,other_pages,quarantine_cells,seconds,cpu_seconds,max_rss_kib,max_child_kib,worker_documents
+orig,44,0,0,42,71,721,0,658.178,636.192,41636,873964,2
+pix,44,0,0,27,69,0,1,210.724,205.226,36300,864096,9
+adpix,44,0,0,42,69,0,1,183.413,167.988,71828,834920,6
+light,23,0,1,23,8,0,2,34.246,26.674,65028,75796,0
+adhold,23,0,1,23,8,0,2,32.75,26.985,65152,75820,0

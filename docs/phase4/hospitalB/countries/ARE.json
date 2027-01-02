@@ -1,0 +1,71 @@
+{
+  "iso3": "ARE",
+  "country": "United Arab Emirates",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gov.ae United Arab Emirates عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي 2024",
+      "leads": [
+        "https://uaestat.fcsc.gov.ae/vis?df%5Bag%5D=FCSA&df%5Bds%5D=FCSC-RDS&df%5Bid%5D=DF_HEALTH_FACILITIES&df%5Bvs%5D=3.1.0&fc=FCSC+-+Statistical+Hierarchy&fs%5B0%5D=FCSC+-+Statistical+Hierarchy%2C0%7CHealth+Services%23HLH_HS%23&lc=en&pg=0&snb=5",
+        "https://mohap.gov.ae/documents/37849/874734/UAE%2BStatistical%2BAnnual%2BReport%2B2023.pdf/484bbd9a-a2ce-f8e5-cb90-c1023269766a?t=1747803829784#page=28",
+        "https://mohap.gov.ae/documents/20117/0/UAE%2BStatistical%2BAnnual%2BReport%2B2023.pdf/aa32bad8-53bc-3674-469f-18f24b14413a?t=1795795565146#page=28"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.fcsa.gov.ae/",
+      "utc": "2026-12-30T22:46:50.300911+00:00",
+      "error": "URLError"
+    }
+  ],
+  "decision_note": "Hospitals and Hospital Beds 2023",
+  "review": {
+    "iso3": "ARE",
+    "country": "United Arab Emirates",
+    "previous": 175,
+    "current": 175,
+    "year": 2023,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "FCSC",
+    "url": "https://fcsc.gov.ae/wp-content/uploads/2025/12/UAE-Unified-Numbers-En.pdf",
+    "evidence": "countries/ARE.json"
+  },
+  "accepted_evidence": {
+    "iso3": "ARE",
+    "country": "United Arab Emirates",
+    "hospitals": 175,
+    "year": 2023,
+    "publisher": "FCSC",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://fcsc.gov.ae/wp-content/uploads/2025/12/UAE-Unified-Numbers-En.pdf",
+    "evidence": "source validated",
+    "definition": "Hospitals and Hospital Beds 2023",
+    "office": "http://www.fcsa.gov.ae/",
+    "retrieved": "2026-12-30T22:53:29.324607+00:00",
+    "sha256": "a688b6908a9bbeda49a68b6ac50d5d57f1daf9afc97628682f025ccff029c7ea",
+    "missing_reason": "",
+    "alternative": "http://www.fcsa.gov.ae/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

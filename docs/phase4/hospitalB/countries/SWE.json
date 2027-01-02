@@ -1,0 +1,145 @@
+{
+  "iso3": "SWE",
+  "country": "Sweden",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:se Sweden antal sjukhus offentliga privata statistik Socialstyrelsen 2024",
+      "leads": [
+        "https://www.regeringen.se/contentassets/7abf3fc145824756be2588b59909b77b/ansvaret-for-halso--och-sjukvarden-volym-1-sou-202562.pdf#page=31",
+        "https://www.regelradet.se/download/18.2ea97252199c925f91812f/1760017666577/RR_2025_226f.pdf#page=40",
+        "https://www.tlv.se/download/18.3bcae8a5186316886891125/1676623049422/ppri_pharma_profile_sweden_2023.pdf#page=21"
+      ]
+    },
+    {
+      "query": "Sweden \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Sweden annual report filetype:pdf",
+      "leads": [
+        "https://www.trade.gov/healthcare-resource-guide-sweden",
+        "https://www.commonwealthfund.org/international-health-policy-center/countries/sweden",
+        "https://gateway.euro.who.int/en/indicators/hfa_470-5010-hospitals-per-100-000/"
+      ]
+    },
+    {
+      "query": "site:se Sweden antal sjukhus offentliga privata statistik Socialstyrelsen before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://slf.se/app/uploads/2022/03/gem20210264-socialstyrelsens-forslag-till-kriterier-for-bestammande-av-manniskans-dod.pdf#page=6",
+        "https://www.regeringen.se/contentassets/7abf3fc145824756be2588b59909b77b/ansvaret-for-halso--och-sjukvarden-volym-1-sou-202562.pdf#page=31",
+        "https://www.regelradet.se/download/18.2ea97252199c925f91812f/1760017666577/RR_2025_226f.pdf#page=40"
+      ]
+    },
+    {
+      "query": "\"Sweden\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.se",
+      "leads": [
+        "https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/hspm/sweden-2023/provision-of-services/specialized-care",
+        "https://eurohealthobservatory.who.int/docs/librariesprovider3/publicationsnew/hit-summaries-no-flags/hit-summary-spain-2024-2p.pdf?download=true#page=9",
+        "https://iris.who.int/bitstream/handle/10665/379922/9789289014342-eng.pdf?sequence=1#page=9"
+      ]
+    },
+    {
+      "query": "site:socialstyrelsen.se antal sjukhus i Sverige totalt sjukhus alla sjukhus akut privata",
+      "leads": [
+        "https://sdb.socialstyrelsen.se/if_drg/val.aspx",
+        "https://www.socialstyrelsen.se/statistik-och-data/statistik/alla-statistikamnen/sjukdomar-och-symtom/",
+        "https://www.socialstyrelsen.se/om-socialstyrelsen/pressrum/press/farre-besok-och-kortare-vantetider-pa-akuten/"
+      ]
+    },
+    {
+      "query": "site:scb.se antal sjukhus sjukhusstatistik 2025 offentlig privat vård antal sjukhus Sverige",
+      "leads": [
+        "https://www.scb.se/contentassets/beb2e8c431c542b89d17a7c3ee72a860/am0105_staf_2025.pdf#page=7",
+        "https://www.scb.se/NR0109-en",
+        "https://statistikdatabasen2.scb.se/en/table/TAB5068"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.scb.se/",
+      "utc": "2026-12-30T22:48:12.221543+00:00",
+      "http": 200,
+      "sha256": "b6fbb028f29ce54e7362a92e284ab8ae71ea0e5e29027f28f6d4becf74abbe9c",
+      "links": [
+        "https://www.scb.se/hitta-statistik/aktuellt/",
+        "https://www.scb.se/hitta-statistik/publiceringskalendern/",
+        "https://www.scb.se/hitta-statistik/statistik-efter-amne/finansmarknad/finansmarknadsstatistik/finansmarknadsstatistik/pong/statistiknyhet/finansmarknadsstatistik-november-2026/",
+        "https://www.scb.se/hitta-statistik/statistik-efter-amne/hushallens-ekonomi/hushallens-utgifter/hushallens-konsumtion/pong/statistiknyhet/hushallens-konsumtionsindikator-november-2026-veckoindikator-till-och-med-vecka-50-2026/",
+        "https://www.scb.se/hitta-statistik/statistik-efter-amne/naringsverksamhet-och-utrikeshandel/utrikeshandel/utrikeshandel-med-varor/pong/statistiknyhet/export-och-import-av-varor-oktober-2026-i-lopande-och-fasta-priser/",
+        "https://www.scb.se/hitta-statistik/statistik-efter-amne/naringsverksamhet-och-utrikeshandel/utrikeshandel/utrikeshandel-med-varor/pong/statistiknyhet/varuexport-varuimport-och-handelsnetto-november-2026-i-lopande-priser/",
+        "https://www.scb.se/hitta-statistik/statistik-efter-amne/priser-och-ekonomiska-tendenser/priser/prisindex-i-producent-och-importled-ppi/pong/statistiknyhet/prisindex-i-producent--och-importled-november-2026/",
+        "https://www.scb.se/hitta-statistik/statistiknyheter/",
+        "https://www.scb.se/hitta-statistik/sverige-i-siffror/lonesok/",
+        "https://www.scb.se/hitta-statistik/sverige-i-siffror/prisomraknaren/",
+        "https://www.scb.se/statistikdatabasen/"
+      ]
+    },
+    {
+      "url": "https://www.scb.se/sitemap.xml",
+      "utc": "2026-12-30T22:48:14.752182+00:00",
+      "http": 200,
+      "sha256": "6d10ce4340467981236e4b6009ffeffff50c370ea309253b57a45a9287d6e196",
+      "links": [
+        "https://www.scb.se/hitta-statistik/statistik-efter-amne/kultur-bibliotek-och-fritid/bibliotek/folk--larosates--och-sjukhusbibliotek/",
+        "https://www.scb.se/dokumentation/det-ekonomisk-statistiska-systemet/",
+        "https://www.scb.se/dokumentation/det-ekonomisk-statistiska-systemet/analyser-och-rapporter/",
+        "https://www.scb.se/dokumentation/det-ekonomisk-statistiska-systemet/institutionell-och-funktionell-statistik/",
+        "https://www.scb.se/dokumentation/det-ekonomisk-statistiska-systemet/statistiska-enheter/",
+        "https://www.scb.se/dokumentation/det-ekonomisk-statistiska-systemet/statistiska-enheterprofilering/",
+        "https://www.scb.se/dokumentation/statistikomraden-under-forandring/",
+        "https://www.scb.se/dokumentation/statistikomraden-under-forandring/oversyn-av-arbetsmarknadsstatistik/",
+        "https://www.scb.se/dokumentation/statistikomraden-under-forandring/utveckling-av-rojandeskyddet/",
+        "https://www.scb.se/dokumentation/statistikomraden-under-forandring/utveckling-av-rojandeskyddet/fragor-och-svar-om-rojandeskyddet-cell-key-method-ckm/",
+        "https://www.scb.se/dokumentation/statistikomraden-under-forandring/utveckling-av-rojandeskyddet/fragor-och-svar-om-rojandeskyddet-inom-demokratistatistiken/",
+        "https://www.scb.se/dokumentation/statistiska-metoder/"
+      ]
+    }
+  ],
+  "decision_note": "Service-specific hospital lists cannot replace OECD 2003 without harmonised country scope.",
+  "review": {
+    "iso3": "SWE",
+    "country": "Sweden",
+    "previous": 81,
+    "current": 81,
+    "year": 2003,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "historical",
+    "publisher": "OECD",
+    "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "countries/SWE.json"
+  },
+  "accepted_evidence": {
+    "iso3": "SWE",
+    "country": "Sweden",
+    "hospitals": 81,
+    "year": 2003,
+    "publisher": "OECD",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "source validated",
+    "definition": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+    "office": "http://www.scb.se/",
+    "retrieved": "2026-12-30T22:52:09.441973+00:00",
+    "sha256": "b22184d7185f88115d6f907bca4855f542d83b06a49abf22bdfce4d99f9ecabc",
+    "missing_reason": "",
+    "alternative": "http://www.scb.se/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,11 @@
+Warning: QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/work/tmp/runtime-root'
+E5 EGM96 roundtrip 82.83842086791992 ['us_nga_egm96_15.tif']
+E5 portable cache and 130 polygons passed
+E6 verified drawings, relink, changed inputs, interruption and one-group reuse
+Cancellation to event loop return (ms) 154.58
+F1 passed: rejection, reset, parent validation, evidence, resume, inactive input
+4C.3-F polygon markers, QML, cancellation and retry passed
+4C.1 vector, selection, output protection and cancellation passed
+4C.1 raster passed
+STYLE Point passed
+4C.3-C rendered point areas [250, 1042, 2418]

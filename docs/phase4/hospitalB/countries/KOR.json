@@ -1,0 +1,70 @@
+{
+  "iso3": "KOR",
+  "country": "Korea, Republic of",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:kr Korea, Republic of 병원 수 보건 통계 2025",
+      "leads": [
+        "https://kosis.kr/visual/nsportalStats/detailContents.do?listId=D&statJipyoId=3674&vStatJipyoId=4862",
+        "https://www.kostat.go.kr/boardDownload.es?bid=5188&list_no=442386&seq=5#page=57"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://kostat.go.kr",
+      "utc": "2026-12-30T22:47:36.235836+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+  "review": {
+    "iso3": "KOR",
+    "country": "Korea, Republic of",
+    "previous": 4220,
+    "current": 4220,
+    "year": 2024,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "recent",
+    "publisher": "OECD",
+    "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "countries/KOR.json"
+  },
+  "accepted_evidence": {
+    "iso3": "KOR",
+    "country": "Korea, Republic of",
+    "hospitals": 4220,
+    "year": 2024,
+    "publisher": "OECD",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "source validated",
+    "definition": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+    "office": "http://kostat.go.kr",
+    "retrieved": "2026-12-30T22:52:09.441973+00:00",
+    "sha256": "b22184d7185f88115d6f907bca4855f542d83b06a49abf22bdfce4d99f9ecabc",
+    "missing_reason": "",
+    "alternative": "http://kostat.go.kr",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

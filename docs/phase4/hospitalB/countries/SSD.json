@@ -1,0 +1,102 @@
+{
+  "iso3": "SSD",
+  "country": "South Sudan",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:org South Sudan ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.gtfcc.org/wp-content/uploads/2026/10/pami-report-southsudan.pdf#page=10",
+        "https://www.radiotamazuj.org/en/news/article/south-sudan-scales-down-health-services-in-over-100-facilities-after-funding-cuts",
+        "https://www.undp.org/sites/g/files/zskgke326/files/2023-12/undp-ss-healthbulletin-2023.pdf#page=12"
+      ]
+    },
+    {
+      "query": "South Sudan \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in South Sudan annual report filetype:pdf",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/099062423121021301/pdf/P17522707b8eef0490a6cc033f3f97890a8.pdf#page=71",
+        "https://documents1.worldbank.org/curated/en/548981468303271285/pdf/IPP6980P14641300Box382151B00PUBLIC0.pdf#page=29",
+        "https://extranet.who.int/countryplanningcycles/sites/default/files/country_docs/South%20Sudan/south_sudan_hsdp_-final_draft_january_2012.pdf#page=21"
+      ]
+    },
+    {
+      "query": "site:org South Sudan ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/099062423121021301/pdf/P17522707b8eef0490a6cc033f3f97890a8.pdf#page=71",
+        "https://www.gtfcc.org/wp-content/uploads/2026/10/pami-report-southsudan.pdf#page=10",
+        "https://www.radiotamazuj.org/en/news/article/south-sudan-scales-down-health-services-in-over-100-facilities-after-funding-cuts"
+      ]
+    },
+    {
+      "query": "\"South Sudan\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": [
+        "https://www.who.int/docs/default-source/malaria/world-malaria-reports/world-malaria-report-2024.pdf#page=80",
+        "https://cdn.who.int/media/docs/default-source/malaria/world-malaria-reports/world-malaria-report-2024-spreadview.pdf#page=41"
+      ]
+    },
+    {
+      "query": "site:gov.ss South Sudan ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://moh.gov.ss/South%20Sudan%202025%20Health%20Statistical%20Abstract.pdf#page=97",
+        "https://www.moh.gov.ss/South%20Sudan%202025%20Health%20Statistical%20Abstract.pdf#page=98",
+        "https://moh.gov.ss/about-us.php/department_of_primary_health_care_centers_%26_units.php"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://ssnbs.org/",
+      "utc": "2026-12-30T22:48:11.608241+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "SSD",
+    "country": "South Sudan",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/SSD.json"
+  },
+  "accepted_evidence": {
+    "iso3": "SSD",
+    "country": "South Sudan",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://ssnbs.org/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://ssnbs.org/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

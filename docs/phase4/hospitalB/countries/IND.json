@@ -1,0 +1,103 @@
+{
+  "iso3": "IND",
+  "country": "India",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gov.in India सरकारी निजी अस्पतालों की कुल संख्या स्वास्थ्य मंत्रालय",
+      "leads": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2257448&lang=2&reg=3",
+        "https://www.mohfw-dohfw.gov.in/static/uploads/2026/08/5b74935d0919e1ff43c1fb35bfc4bfc7.pdf#page=38",
+        "https://cbhidghs.mohfw.gov.in/sites/default/files/NHP/National-health-2021.pdf#page=25"
+      ]
+    },
+    {
+      "query": "site:gov.in state wise number of hospitals private hospitals government hospitals total hospitals data not maintained India",
+      "leads": [
+        "https://data.gov.in/resource/stateut-wise-number-government-hospitals-and-beds-rural-and-urban-areas-india-provisional",
+        "https://cbhidghs.mohfw.gov.in/sites/default/files/2024-09/national-health-profile-2022.pdf#page=430",
+        "https://nhm.tn.gov.in/wp-content/uploads/2026/Key_Statistics/RBI/RBI%20Statistics%20Handbook%202023-24.pdf#page=75"
+      ]
+    },
+    {
+      "query": "site:gov.in India सरकारी निजी अस्पतालों की कुल संख्या स्वास्थ्य मंत्रालय before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2257448&lang=2&reg=3",
+        "https://cbhidghs.mohfw.gov.in/sites/default/files/NHP/National-health-2021.pdf#page=25",
+        "https://www.mohfw-dohfw.gov.in/static/uploads/2026/08/5b74935d0919e1ff43c1fb35bfc4bfc7.pdf#page=38"
+      ]
+    },
+    {
+      "query": "\"India\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.in",
+      "leads": [
+        "https://saiindia.gov.in/webroot/uploads/download_audit_report/2024/Report-No-08-of-2024-English-067640dd5e65066.24454837.pdf#page=157",
+        "https://saiindia.gov.in/uploads/download_audit_report/2024/I-CHAPTER-V--Healthcare-Infrastructure-067640dd62a5453.38034004.pdf#page=3",
+        "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1934549&lang=2&reg=48"
+      ]
+    },
+    {
+      "query": "site:gov.in insurance accreditation register hospital licensing private hospitals government hospital list",
+      "leads": [
+        "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2025/1765775863248.pdf#page=206",
+        "https://ims.kerala.gov.in/node/283",
+        "https://htain.dhr.gov.in/images/pdf/outcome_reports/29.MHIS_Analysis_RRH_IIPHShillong_Report_to_DHR.pdf#page=29"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.mospi.gov.in",
+      "utc": "2026-12-30T22:47:27.529397+00:00",
+      "error": "URLError"
+    }
+  ],
+  "decision_note": "State schedules concern government hospitals and can include community health centres. Prior difference of 1,967 remains unresolved.",
+  "review": {
+    "iso3": "IND",
+    "country": "India",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "CONFLICT",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/IND.json"
+  },
+  "accepted_evidence": {
+    "iso3": "IND",
+    "country": "India",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.mospi.gov.in",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.mospi.gov.in",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,79 @@
+{
+  "iso3": "KEN",
+  "country": "Kenya",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ke Kenya ministry health annual statistics number hospitals public private total 2024",
+      "leads": [
+        "https://www.knbs.or.ke/wp-content/uploads/2025/05/2025-Economic-Survey.pdf#page=448",
+        "https://www.knbs.or.ke/wp-content/uploads/2026/04/2026-Economic-Survey.pdf#page=433",
+        "https://www.knbs.or.ke/wp-content/uploads/2026/04/2026-Economic-Survey-Popular-version.pdf#page=22"
+      ]
+    },
+    {
+      "query": "site:go.ke number hospitals list level 4 level 5 2025",
+      "leads": [
+        "https://www.mygov.go.ke/sites/default/files/2025-09/MyGov%20September%2016%2C%202025.pdf#page=28",
+        "https://www.oagkenya.go.ke/wp-content/uploads/2025/08/Auditor-Generals-Summary-Report-on-Level-456-Hospitals-In-Kenya-2023-2024.pdf#page=19",
+        "https://ict.go.ke/sites/default/files/2025-09/MyGov%2016th%20September%202025.pdf#page=28"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.knbs.or.ke/",
+      "utc": "2026-12-30T22:47:34.475589+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "Kenya HLMA Table 2, derived KEPH L4+L5+L6. Hospital rows reconcile by ownership and level. All-facility ownership footer inconsistent by five, excluded.",
+  "review": {
+    "iso3": "KEN",
+    "country": "Kenya",
+    "previous": 912,
+    "current": 912,
+    "year": 2022,
+    "classification": "OFFICIAL_DERIVED",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Kenya Master Facility List",
+    "url": "https://www.labourmarket.go.ke/media/resources/Final_Kenya_HLMA_Report_2023_v8.pdf",
+    "evidence": "countries/KEN.json"
+  },
+  "accepted_evidence": {
+    "iso3": "KEN",
+    "country": "Kenya",
+    "hospitals": 912,
+    "year": 2022,
+    "publisher": "Kenya Master Facility List",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://www.labourmarket.go.ke/media/resources/Final_Kenya_HLMA_Report_2023_v8.pdf",
+    "evidence": "source validated",
+    "definition": "Kenya HLMA Table 2, derived KEPH L4+L5+L6. Hospital rows reconcile by ownership and level. All-facility ownership footer inconsistent by five, excluded.",
+    "office": "http://www.knbs.or.ke/",
+    "retrieved": "2026-12-30T22:53:45.990184+00:00",
+    "sha256": "4b6b2666908b803681af9d1c82d6b6c3c7f56a1659b0ba7df1b07be8c1669343",
+    "missing_reason": "",
+    "alternative": "http://www.knbs.or.ke/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

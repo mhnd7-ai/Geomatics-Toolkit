@@ -1,0 +1,126 @@
+{
+  "iso3": "BDI",
+  "country": "Burundi",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:bi Burundi annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://minisante.gov.bi/wp-content/uploads/annuaires_statistiques/Annuaire%20Statistique%202023.pdf#page=26",
+        "https://www.insbu.bi/documents/Annuaires/Annuaire_Statistique_Burundi_Edition_2023.pdf#page=127",
+        "https://www.insbu.bi/wp-content/uploads/2023/04/Annuaire-Statistique-2023-version-officielle-a-diffuser.pdf#page=26"
+      ]
+    },
+    {
+      "query": "Burundi \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Burundi annual report filetype:pdf",
+      "leads": [
+        "https://ora.ox.ac.uk/objects/uuid%3Adaa54e57-98b3-4d24-bd6f-20a42bab8ed2/files/dx920fx68t#page=25",
+        "https://www.unicef.org/esa/media/3636/file/PER-Health-Burundi-2017.pdf#page=43",
+        "https://socialinnovationinhealth.org/wp-content/uploads/2025/02/Burundi_SIHI_Country_Profile.pdf#page=9"
+      ]
+    },
+    {
+      "query": "site:bi Burundi annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://minisante.gov.bi/wp-content/uploads/annuaires_statistiques/Annuaire%20Statistique%202023.pdf#page=26",
+        "https://www.insbu.bi/wp-content/uploads/2023/04/Annuaire-Statistique-2023-version-officielle-a-diffuser.pdf#page=26",
+        "https://www.insbu.bi/documents/Annuaires/Annuaire_Statistique_Burundi_Edition_2023.pdf#page=127"
+      ]
+    },
+    {
+      "query": "\"Burundi\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.bi",
+      "leads": [
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-acanu-media-briefing---11-december-2025",
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-158th-session-of-the-executive-board-2-february-2026",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    },
+    {
+      "query": "site:gov.bi Burundi total des hôpitaux Burundi annuaire statistique 2022 privés publics nombre hôpitaux",
+      "leads": [
+        "https://minisante.gov.bi/wp-content/uploads/annuaires_statistiques/Annuaire%20Statistique%202023.pdf#page=26",
+        "https://minisante.gov.bi/wp-content/uploads/annuaires_statistiques/Annuaire%20Statistique%202022.pdf#page=29",
+        "https://minisante.gov.bi/wp-content/uploads/annuaires_statistiques/Annuaire%20Statistique%202020.pdf#page=23"
+      ]
+    },
+    {
+      "query": "site:insbu.bi nombre total hôpitaux Burundi publics privés agréés hôpitaux 2022",
+      "leads": [
+        "https://www.insbu.bi/documents/Annuaires/Annuaire_Statistique_Burundi_Edition_2023.pdf#page=127",
+        "https://www.insbu.bi/wp-content/uploads/2023/04/Annuaire-Statistique-2023-version-officielle-a-diffuser.pdf#page=26",
+        "https://www.insbu.bi/documents/Annuaires/Annuaire-Statitistique-du-Burundi-Edition-2022.pdf#page=101"
+      ]
+    },
+    {
+      "query": "site:bi registre agrément hôpitaux privés assurance maladie hôpitaux publics",
+      "leads": [
+        "https://investburundi.bi/licences-prealables/",
+        "https://www.rpa.bi/index.php/component/k2/item/5362-la-ceni-dans-l-incapacite-de-payer-ses-prestataires-de-services",
+        "https://lerenouveau.bi/hopitaux-et-cds-le-nombre-a-sensiblement-augmente-depuis-2005/"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.isteebu.bi/",
+      "utc": "2026-12-30T22:46:55.955734+00:00",
+      "http": 200,
+      "sha256": "3f297533e716795ce3a91a52cb9ae9f6df8ac533c8a00ac8862f04fa4af8ddbc",
+      "links": []
+    },
+    {
+      "url": "https://www.isteebu.bi/sitemap.xml",
+      "utc": "2026-12-30T22:46:57.914475+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "National Tables 4.03/4.04 match aggregate across all 18 provinces in 2020 only within the audited window. Ownership breakdown differs. Later totals quarantined.",
+  "review": {
+    "iso3": "BDI",
+    "country": "Burundi",
+    "previous": "",
+    "current": 149,
+    "year": 2020,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "legacy",
+    "publisher": "Burundi INSBU",
+    "url": "https://www.insbu.bi/documents/Annuaires/Annuaire_Statistique_Burundi_Edition_2023.pdf",
+    "evidence": "countries/BDI.json"
+  },
+  "accepted_evidence": {
+    "iso3": "BDI",
+    "country": "Burundi",
+    "hospitals": 149,
+    "year": 2020,
+    "publisher": "Burundi INSBU",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://www.insbu.bi/documents/Annuaires/Annuaire_Statistique_Burundi_Edition_2023.pdf",
+    "evidence": "source validated | bundled_snapshot",
+    "definition": "OFFICIAL_NATIONAL | INSBU 2023 Tables 4.03 and 4.04, last reconciled aggregate across 18 health provinces. Ownership splits disagree. Later totals quarantined. | SHA-256 of transcribed rows, not publisher file",
+    "office": "http://www.isteebu.bi/",
+    "retrieved": "2026-12-30",
+    "sha256": "4f6a29c7d2b623ed74c5c4f444b03f076cf6466006811c492285643f3969dc05",
+    "missing_reason": "",
+    "alternative": "http://www.isteebu.bi/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": "60ab9924872a6da36833222d40f1c20ab237221e37747bd0d5bb0ffd1b1cdbda"
+}

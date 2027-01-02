@@ -1,0 +1,71 @@
+{
+  "iso3": "KAZ",
+  "country": "Kazakhstan",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:kz Kazakhstan ministry health annual statistics number hospitals public private total 2025",
+      "leads": [
+        "https://stat.gov.kz/upload/iblock/b04/4sue4c25cb98rufaisgr80z860rz13nd/%D0%95-03-%D0%93%20%28%D0%B0%D0%BD%D0%B3%29.pdf#page=80",
+        "https://stat.gov.kz/upload/iblock/74f/5lnvcljfixkpv2hh5sdd84aoffycnfmh/%D0%95-03-%D0%93%20%28%D0%B0%D0%BD%D0%B3%29.pdf#page=80",
+        "https://qazindustry.gov.kz/api/files/admin-files/marketing_press/f355c5b22e85419397dffc45ce7d3a75-Large-Scale-People-s-Construction-in-Kazakhstan.pdf#page=18"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.stat.gov.kz/",
+      "utc": "2026-12-30T22:47:34.163229+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "Yearbook table 3.16, year end",
+  "review": {
+    "iso3": "KAZ",
+    "country": "Kazakhstan",
+    "previous": 830,
+    "current": 830,
+    "year": 2024,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Kazakhstan BNS",
+    "url": "https://stat.gov.kz/upload/iblock/b04/4sue4c25cb98rufaisgr80z860rz13nd/%D0%95-03-%D0%93%20%28%D0%B0%D0%BD%D0%B3%29.pdf",
+    "evidence": "countries/KAZ.json"
+  },
+  "accepted_evidence": {
+    "iso3": "KAZ",
+    "country": "Kazakhstan",
+    "hospitals": 830,
+    "year": 2024,
+    "publisher": "Kazakhstan BNS",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://stat.gov.kz/upload/iblock/b04/4sue4c25cb98rufaisgr80z860rz13nd/%D0%95-03-%D0%93%20%28%D0%B0%D0%BD%D0%B3%29.pdf",
+    "evidence": "source validated",
+    "definition": "Yearbook table 3.16, year end",
+    "office": "http://www.stat.gov.kz/",
+    "retrieved": "2026-12-30T22:54:22.299477+00:00",
+    "sha256": "343bbab8ea81f25236dd28e0f1cc38f239b8dcd11a18e92ca9b3c3a749563bee",
+    "missing_reason": "",
+    "alternative": "http://www.stat.gov.kz/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

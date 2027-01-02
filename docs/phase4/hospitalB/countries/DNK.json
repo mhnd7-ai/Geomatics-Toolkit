@@ -1,0 +1,103 @@
+{
+  "iso3": "DNK",
+  "country": "Denmark",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:dk Denmark antal sygehuse hospitaler private offentlige statistik",
+      "leads": [
+        "https://www.estatistik.dk/branche/aktiviteter-inden-for-hospitalsvaesen/861000",
+        "https://www.dst.dk/da/Statistik/emner/borgere/sundhed/sygehusbenyttelse?tab=dok",
+        "https://cdn2.gopublic.dk/indenrigssundhedsmin/Media/638545635292256419/Hovedrapport-tilg%C3%A6ngelig-fil.pdf#page=157"
+      ]
+    },
+    {
+      "query": "site:sum.dk antal sygehuse i Danmark antal offentlige private hospitaler",
+      "leads": [
+        "https://www.sum.dk/Media/9/8/patienten-foerst-regerings-hovedpublikation.pdf#page=58",
+        "https://www.sum.dk/Media/0/4/Sundheds-og-aeldreoekonomisk-analyse-okt-2018.pdf#page=129",
+        "https://sum.dk/Media/638375378462230381/BCG-Notat-STRUK.pdf#page=16"
+      ]
+    },
+    {
+      "query": "site:dk Denmark antal sygehuse hospitaler private offentlige statistik before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.sundk.dk/media/km4hxhbr/2024_diabase_til-offentliggoerelse-24062025.pdf#page=107",
+        "https://www.dst.dk/da/Statistik/dokumentation/statistikdokumentation/sygehusbenyttelse",
+        "https://cdn2.gopublic.dk/indenrigssundhedsmin/Media/638545635292256419/Hovedrapport-tilg%C3%A6ngelig-fil.pdf#page=157"
+      ]
+    },
+    {
+      "query": "\"Denmark\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.dk",
+      "leads": [
+        "https://iris.who.int/bitstream/handle/10665/376116/9789289059558-eng.pdf#page=95",
+        "https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/hspm/denmark-2024/provision-of-services/specialized-care",
+        "https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/hspm/denmark-2012/physical-and-human-resources/physical-resources"
+      ]
+    },
+    {
+      "query": "site:dk sygehusregister privathospitaler autorisation",
+      "leads": [
+        "https://stps.dk/sundhedsfaglig/registrering/behandlingssted/hvilke-behandlingssteder-skal-registreres/privathospital",
+        "https://www.regioner.dk/sundhed/udrednings-og-behandlingsret/sygehusvalg/",
+        "https://www.skim.dk/sundhed/sundhedsvaesenet/sundhedspersonale/autorisation-og-selvstaendigt-virke"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.dst.dk/",
+      "utc": "2026-12-30T22:47:14.106028+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "Industry units include emergency services. Counting corporate providers would misstate sites.",
+  "review": {
+    "iso3": "DNK",
+    "country": "Denmark",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/DNK.json"
+  },
+  "accepted_evidence": {
+    "iso3": "DNK",
+    "country": "Denmark",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.dst.dk/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.dst.dk/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

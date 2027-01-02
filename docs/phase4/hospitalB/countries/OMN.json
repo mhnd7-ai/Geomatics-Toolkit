@@ -1,0 +1,71 @@
+{
+  "iso3": "OMN",
+  "country": "Oman",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:om Oman عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي 2025",
+      "leads": [
+        "https://www.moh.gov.om/media/xf4p0c2w/%D8%A8%D8%B5%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9_2025_.pdf#page=11",
+        "https://www.moh.gov.om/media/lnwjoogy/health-facts-2024.pdf#page=2",
+        "https://www.moh.gov.om/media/shrhbyfi/%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A-2025.pdf#page=64"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ncsi.gov.om/NCSI_website/NCSI_EN.aspx",
+      "utc": "2026-12-30T22:47:56.802115+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "Health Facts, National total, No. of Hospitals",
+  "review": {
+    "iso3": "OMN",
+    "country": "Oman",
+    "previous": 94,
+    "current": 94,
+    "year": 2024,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Oman MOH",
+    "url": "https://www.moh.gov.om/media/lnwjoogy/health-facts-2024.pdf",
+    "evidence": "countries/OMN.json"
+  },
+  "accepted_evidence": {
+    "iso3": "OMN",
+    "country": "Oman",
+    "hospitals": 94,
+    "year": 2024,
+    "publisher": "Oman MOH",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://www.moh.gov.om/media/lnwjoogy/health-facts-2024.pdf",
+    "evidence": "source validated",
+    "definition": "Health Facts, National total, No. of Hospitals",
+    "office": "http://www.ncsi.gov.om/NCSI_website/NCSI_EN.aspx",
+    "retrieved": "2026-12-30T22:54:33.457424+00:00",
+    "sha256": "e398dd06bc309c7b694002d96e4437d0ef4ae15c399301136b1f286375512c04",
+    "missing_reason": "",
+    "alternative": "http://www.ncsi.gov.om/NCSI_website/NCSI_EN.aspx",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

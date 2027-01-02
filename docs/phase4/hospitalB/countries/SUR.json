@@ -1,0 +1,103 @@
+{
+  "iso3": "SUR",
+  "country": "Suriname",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:org Suriname ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://statistics-suriname.org/wp-content/uploads/2025/01/Statistisch-Jaarboek-Statistical-Yearbook-2020-2021-2022-dec-2023-corr-jan-2025.pdf#page=171",
+        "https://statistics-suriname.org/wp-content/uploads/2025/01/Statistisch-Jaarboek-Statistical-Yearbook-2020-2021-2022-dec-2023-corr-jan-2025.pdf#page=163",
+        "https://statistics-suriname.org/wp-content/uploads/2021/08/Statistisch-Jaarboek_Statistical-Yearbook-2019-2020.pdf#page=31"
+      ]
+    },
+    {
+      "query": "Suriname \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Suriname annual report filetype:pdf",
+      "leads": [
+        "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/sur_suriname_digital-health-strategy_2022.pdf#page=10",
+        "https://extranet.who.int/countryplanningcycles/sites/default/files/country_docs/Suriname/nhsp_2011_2018.pdf#page=65",
+        "https://fase2.copolad.eu/files/2017-09/national-health-plan-11-18-suriname.pdf#page=65"
+      ]
+    },
+    {
+      "query": "site:org Suriname ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://statistics-suriname.org/wp-content/uploads/2025/01/Statistisch-Jaarboek-Statistical-Yearbook-2020-2021-2022-dec-2023-corr-jan-2025.pdf#page=171",
+        "https://statistics-suriname.org/wp-content/uploads/2021/08/Statistisch-Jaarboek_Statistical-Yearbook-2019-2020.pdf#page=31",
+        "https://statistics-suriname.org/wp-content/uploads/2020/06/Statistisch-Jaarboek-2018-2019v1.pdf#page=228"
+      ]
+    },
+    {
+      "query": "\"Suriname\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": [
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-acanu-media-briefing---11-december-2025",
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-158th-session-of-the-executive-board-2-february-2026",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures"
+      ]
+    },
+    {
+      "query": "site:gov.sr aantal ziekenhuizen particuliere algemene ziekenhuizen Suriname statistieken",
+      "leads": [
+        "https://gov.sr/thema/ziekenhuizen/",
+        "https://gov.sr/wp-content/uploads/2024/10/Financieel-Jaarplan-2025.pdf#page=120",
+        "https://gov.sr/wp-content/uploads/2025/07/IOM_GuideForImmigrants_A4_48p_v3_2025_03_P-web2.pdf#page=25"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.statistics-suriname.org",
+      "utc": "2026-12-30T22:48:11.766803+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+  "review": {
+    "iso3": "SUR",
+    "country": "Suriname",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/SUR.json"
+  },
+  "accepted_evidence": {
+    "iso3": "SUR",
+    "country": "Suriname",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.statistics-suriname.org",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.statistics-suriname.org",
+    "directory_count": 13,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

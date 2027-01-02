@@ -1,0 +1,1150 @@
+[
+  {
+    "iso3": "TZA",
+    "pages": [
+      29
+    ],
+    "language": "eng",
+    "sha256": "770a460d295b8377cc7f21c3e3ce906df5303554749ceb2c448da24bcce355d2",
+    "source": "https://www.nbs.go.tz/uploads/statistics/documents/sw-1720088450-2022%20PHC%20Initial%20Results%20-%20English.pdf",
+    "results": {
+      "pdf-text": {
+        "expected": 34,
+        "returned": 34,
+        "matches": 34,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missed": [],
+        "unexpected": []
+      },
+      "never_seconds": 0.08167765799953486,
+      "ocr-4": {
+        "expected": 34,
+        "returned": 0,
+        "matches": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "missed": [
+          [
+            "dodoma",
+            26
+          ],
+          [
+            "arusha",
+            43
+          ],
+          [
+            "kilimanjaro",
+            33
+          ],
+          [
+            "tanga",
+            22
+          ],
+          [
+            "morogoro",
+            44
+          ],
+          [
+            "pwani",
+            22
+          ],
+          [
+            "daressalaam",
+            76
+          ],
+          [
+            "lindi",
+            16
+          ],
+          [
+            "mtwara",
+            17
+          ],
+          [
+            "ruvuma",
+            25
+          ],
+          [
+            "iringa",
+            19
+          ],
+          [
+            "mbeya",
+            34
+          ],
+          [
+            "singida",
+            23
+          ],
+          [
+            "tabora",
+            24
+          ],
+          [
+            "rukwa",
+            11
+          ],
+          [
+            "kigoma",
+            20
+          ],
+          [
+            "shinyanga",
+            15
+          ],
+          [
+            "kagera",
+            21
+          ],
+          [
+            "mwanza",
+            41
+          ],
+          [
+            "mara",
+            33
+          ],
+          [
+            "manyara",
+            16
+          ],
+          [
+            "njombe",
+            22
+          ],
+          [
+            "katavi",
+            9
+          ],
+          [
+            "simiyu",
+            18
+          ],
+          [
+            "geita",
+            20
+          ],
+          [
+            "songwe",
+            12
+          ],
+          [
+            "kaskaziniunguja",
+            1
+          ],
+          [
+            "kusiniunguja",
+            1
+          ],
+          [
+            "mjinimagharibi",
+            7
+          ],
+          [
+            "kaskazinipemba",
+            2
+          ],
+          [
+            "kusinipemba",
+            3
+          ],
+          [
+            "tanzania",
+            676
+          ],
+          [
+            "tanzaniamainland",
+            662
+          ],
+          [
+            "tanzaniazanzibar",
+            14
+          ]
+        ],
+        "unexpected": []
+      },
+      "ocr-6": {
+        "expected": 34,
+        "returned": 0,
+        "matches": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "missed": [
+          [
+            "dodoma",
+            26
+          ],
+          [
+            "arusha",
+            43
+          ],
+          [
+            "kilimanjaro",
+            33
+          ],
+          [
+            "tanga",
+            22
+          ],
+          [
+            "morogoro",
+            44
+          ],
+          [
+            "pwani",
+            22
+          ],
+          [
+            "daressalaam",
+            76
+          ],
+          [
+            "lindi",
+            16
+          ],
+          [
+            "mtwara",
+            17
+          ],
+          [
+            "ruvuma",
+            25
+          ],
+          [
+            "iringa",
+            19
+          ],
+          [
+            "mbeya",
+            34
+          ],
+          [
+            "singida",
+            23
+          ],
+          [
+            "tabora",
+            24
+          ],
+          [
+            "rukwa",
+            11
+          ],
+          [
+            "kigoma",
+            20
+          ],
+          [
+            "shinyanga",
+            15
+          ],
+          [
+            "kagera",
+            21
+          ],
+          [
+            "mwanza",
+            41
+          ],
+          [
+            "mara",
+            33
+          ],
+          [
+            "manyara",
+            16
+          ],
+          [
+            "njombe",
+            22
+          ],
+          [
+            "katavi",
+            9
+          ],
+          [
+            "simiyu",
+            18
+          ],
+          [
+            "geita",
+            20
+          ],
+          [
+            "songwe",
+            12
+          ],
+          [
+            "kaskaziniunguja",
+            1
+          ],
+          [
+            "kusiniunguja",
+            1
+          ],
+          [
+            "mjinimagharibi",
+            7
+          ],
+          [
+            "kaskazinipemba",
+            2
+          ],
+          [
+            "kusinipemba",
+            3
+          ],
+          [
+            "tanzania",
+            676
+          ],
+          [
+            "tanzaniamainland",
+            662
+          ],
+          [
+            "tanzaniazanzibar",
+            14
+          ]
+        ],
+        "unexpected": []
+      },
+      "ocr-adaptive": {
+        "expected": 34,
+        "returned": 34,
+        "matches": 31,
+        "precision": 0.9117647058823529,
+        "recall": 0.9117647058823529,
+        "f1": 0.9117647058823529,
+        "missed": [
+          [
+            "mtwara",
+            17
+          ],
+          [
+            "iringa",
+            19
+          ],
+          [
+            "mwanza",
+            41
+          ]
+        ],
+        "unexpected": [
+          [
+            "mwara",
+            17
+          ],
+          [
+            "tringa",
+            19
+          ],
+          [
+            "mwanza",
+            4
+          ]
+        ]
+      },
+      "always_seconds": 5.305479738999566
+    }
+  },
+  {
+    "iso3": "EGY",
+    "pages": [
+      30,
+      96,
+      97
+    ],
+    "language": "eng+ara",
+    "sha256": "0cb5f690c7072273f54c5c5ffcce1a6b40a33b0e0a876110e16ef7b32183b3a9",
+    "source": "https://www.capmas.gov.eg:8080/Publication/Pdf/fe3d253e-f2bd-4333-ab12-c041bad1738c.pdf",
+    "results": {
+      "pdf-text": {
+        "expected": 56,
+        "returned": 56,
+        "matches": 56,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missed": [],
+        "unexpected": []
+      },
+      "never_seconds": 0.20036585699926945,
+      "ocr-4": {
+        "expected": 56,
+        "returned": 22,
+        "matches": 22,
+        "precision": 1.0,
+        "recall": 0.39285714285714285,
+        "f1": 0.5641025641025641,
+        "missed": [
+          [
+            "government",
+            "alexandria",
+            37
+          ],
+          [
+            "government",
+            "aswan",
+            13
+          ],
+          [
+            "government",
+            "asyut",
+            34
+          ],
+          [
+            "government",
+            "behera",
+            30
+          ],
+          [
+            "government",
+            "benisuef",
+            13
+          ],
+          [
+            "government",
+            "cairo",
+            105
+          ],
+          [
+            "government",
+            "dakahlia",
+            45
+          ],
+          [
+            "government",
+            "damietta",
+            23
+          ],
+          [
+            "government",
+            "elwadielgidid",
+            7
+          ],
+          [
+            "private",
+            "elwadielgidid",
+            8
+          ],
+          [
+            "government",
+            "fayoum",
+            13
+          ],
+          [
+            "government",
+            "gharbia",
+            37
+          ],
+          [
+            "government",
+            "giza",
+            38
+          ],
+          [
+            "government",
+            "ismailia",
+            14
+          ],
+          [
+            "government",
+            "kafrelsheikh",
+            30
+          ],
+          [
+            "government",
+            "kalyoubia",
+            29
+          ],
+          [
+            "government",
+            "luxor",
+            2
+          ],
+          [
+            "private",
+            "luxor",
+            5
+          ],
+          [
+            "government",
+            "matrouh",
+            15
+          ],
+          [
+            "private",
+            "matrouh",
+            4
+          ],
+          [
+            "government",
+            "menia",
+            40
+          ],
+          [
+            "government",
+            "menoufia",
+            32
+          ],
+          [
+            "government",
+            "northsinai",
+            5
+          ],
+          [
+            "private",
+            "northsinai",
+            8
+          ],
+          [
+            "government",
+            "portsaid",
+            6
+          ],
+          [
+            "government",
+            "qena",
+            19
+          ],
+          [
+            "government",
+            "redsea",
+            8
+          ],
+          [
+            "private",
+            "redsea",
+            15
+          ],
+          [
+            "government",
+            "sharkia",
+            40
+          ],
+          [
+            "government",
+            "sohag",
+            28
+          ],
+          [
+            "government",
+            "southsinai",
+            5
+          ],
+          [
+            "private",
+            "southsinai",
+            3
+          ],
+          [
+            "government",
+            "suez",
+            9
+          ],
+          [
+            "government",
+            "total",
+            677
+          ]
+        ],
+        "unexpected": []
+      },
+      "ocr-6": {
+        "expected": 56,
+        "returned": 27,
+        "matches": 27,
+        "precision": 1.0,
+        "recall": 0.48214285714285715,
+        "f1": 0.6506024096385542,
+        "missed": [
+          [
+            "government",
+            "alexandria",
+            37
+          ],
+          [
+            "government",
+            "aswan",
+            13
+          ],
+          [
+            "government",
+            "asyut",
+            34
+          ],
+          [
+            "government",
+            "behera",
+            30
+          ],
+          [
+            "government",
+            "benisuef",
+            13
+          ],
+          [
+            "government",
+            "cairo",
+            105
+          ],
+          [
+            "government",
+            "dakahlia",
+            45
+          ],
+          [
+            "government",
+            "damietta",
+            23
+          ],
+          [
+            "government",
+            "elwadielgidid",
+            7
+          ],
+          [
+            "government",
+            "fayoum",
+            13
+          ],
+          [
+            "government",
+            "gharbia",
+            37
+          ],
+          [
+            "government",
+            "giza",
+            38
+          ],
+          [
+            "government",
+            "ismailia",
+            14
+          ],
+          [
+            "government",
+            "kafrelsheikh",
+            30
+          ],
+          [
+            "government",
+            "kalyoubia",
+            29
+          ],
+          [
+            "government",
+            "luxor",
+            2
+          ],
+          [
+            "government",
+            "matrouh",
+            15
+          ],
+          [
+            "government",
+            "menia",
+            40
+          ],
+          [
+            "government",
+            "menoufia",
+            32
+          ],
+          [
+            "government",
+            "northsinai",
+            5
+          ],
+          [
+            "government",
+            "portsaid",
+            6
+          ],
+          [
+            "government",
+            "qena",
+            19
+          ],
+          [
+            "government",
+            "redsea",
+            8
+          ],
+          [
+            "government",
+            "sharkia",
+            40
+          ],
+          [
+            "government",
+            "sohag",
+            28
+          ],
+          [
+            "government",
+            "southsinai",
+            5
+          ],
+          [
+            "government",
+            "suez",
+            9
+          ],
+          [
+            "government",
+            "total",
+            677
+          ],
+          [
+            "private",
+            "total",
+            1153
+          ]
+        ],
+        "unexpected": []
+      },
+      "ocr-adaptive": {
+        "expected": 56,
+        "returned": 6,
+        "matches": 6,
+        "precision": 1.0,
+        "recall": 0.10714285714285714,
+        "f1": 0.1935483870967742,
+        "missed": [
+          [
+            "government",
+            "alexandria",
+            37
+          ],
+          [
+            "private",
+            "alexandria",
+            100
+          ],
+          [
+            "government",
+            "aswan",
+            13
+          ],
+          [
+            "private",
+            "aswan",
+            12
+          ],
+          [
+            "government",
+            "asyut",
+            34
+          ],
+          [
+            "private",
+            "asyut",
+            41
+          ],
+          [
+            "government",
+            "behera",
+            30
+          ],
+          [
+            "private",
+            "behera",
+            43
+          ],
+          [
+            "government",
+            "benisuef",
+            13
+          ],
+          [
+            "private",
+            "benisuef",
+            14
+          ],
+          [
+            "government",
+            "cairo",
+            105
+          ],
+          [
+            "private",
+            "cairo",
+            266
+          ],
+          [
+            "government",
+            "dakahlia",
+            45
+          ],
+          [
+            "private",
+            "dakahlia",
+            143
+          ],
+          [
+            "government",
+            "damietta",
+            23
+          ],
+          [
+            "private",
+            "damietta",
+            11
+          ],
+          [
+            "government",
+            "elwadielgidid",
+            7
+          ],
+          [
+            "government",
+            "fayoum",
+            13
+          ],
+          [
+            "private",
+            "fayoum",
+            11
+          ],
+          [
+            "government",
+            "gharbia",
+            37
+          ],
+          [
+            "private",
+            "gharbia",
+            75
+          ],
+          [
+            "government",
+            "giza",
+            38
+          ],
+          [
+            "private",
+            "giza",
+            128
+          ],
+          [
+            "government",
+            "ismailia",
+            14
+          ],
+          [
+            "private",
+            "ismailia",
+            33
+          ],
+          [
+            "government",
+            "kafrelsheikh",
+            30
+          ],
+          [
+            "private",
+            "kafrelsheikh",
+            24
+          ],
+          [
+            "government",
+            "kalyoubia",
+            29
+          ],
+          [
+            "private",
+            "kalyoubia",
+            43
+          ],
+          [
+            "government",
+            "luxor",
+            2
+          ],
+          [
+            "government",
+            "matrouh",
+            15
+          ],
+          [
+            "government",
+            "menia",
+            40
+          ],
+          [
+            "private",
+            "menia",
+            14
+          ],
+          [
+            "government",
+            "menoufia",
+            32
+          ],
+          [
+            "private",
+            "menoufia",
+            47
+          ],
+          [
+            "government",
+            "northsinai",
+            5
+          ],
+          [
+            "government",
+            "portsaid",
+            6
+          ],
+          [
+            "private",
+            "portsaid",
+            13
+          ],
+          [
+            "government",
+            "qena",
+            19
+          ],
+          [
+            "private",
+            "qena",
+            10
+          ],
+          [
+            "government",
+            "redsea",
+            8
+          ],
+          [
+            "government",
+            "sharkia",
+            40
+          ],
+          [
+            "private",
+            "sharkia",
+            43
+          ],
+          [
+            "government",
+            "sohag",
+            28
+          ],
+          [
+            "private",
+            "sohag",
+            27
+          ],
+          [
+            "government",
+            "southsinai",
+            5
+          ],
+          [
+            "government",
+            "suez",
+            9
+          ],
+          [
+            "private",
+            "suez",
+            12
+          ],
+          [
+            "government",
+            "total",
+            677
+          ],
+          [
+            "private",
+            "total",
+            1153
+          ]
+        ],
+        "unexpected": []
+      },
+      "always_seconds": 24.461569175000477
+    }
+  },
+  {
+    "iso3": "BDI",
+    "pages": [
+      127
+    ],
+    "language": "fra",
+    "sha256": "60ab9924872a6da36833222d40f1c20ab237221e37747bd0d5bb0ffd1b1cdbda",
+    "source": "https://www.insbu.bi/documents/Annuaires/Annuaire_Statistique_Burundi_Edition_2023.pdf",
+    "results": {
+      "pdf-text": {
+        "expected": 11,
+        "returned": 11,
+        "matches": 11,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missed": [],
+        "unexpected": []
+      },
+      "never_seconds": 0.13722082300228067,
+      "ocr-4": {
+        "expected": 11,
+        "returned": 11,
+        "matches": 11,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missed": [],
+        "unexpected": []
+      },
+      "ocr-6": {
+        "expected": 11,
+        "returned": 11,
+        "matches": 11,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missed": [],
+        "unexpected": []
+      },
+      "ocr-adaptive": {
+        "expected": 11,
+        "returned": 11,
+        "matches": 11,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missed": [],
+        "unexpected": []
+      },
+      "always_seconds": 12.56411666999702
+    }
+  },
+  {
+    "iso3": "STP",
+    "pages": [
+      38
+    ],
+    "language": "por",
+    "sha256": "75f216115da10be0a122e58cf222ee8386140c29111361bfcb54bbd1079b5119",
+    "source": "https://minsaude.st/wp-content/uploads/2023/08/Anuario-de-SAUDE-STP-2022.pdf",
+    "results": {
+      "pdf-text": {
+        "expected": 8,
+        "returned": 8,
+        "matches": 8,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missed": [],
+        "unexpected": []
+      },
+      "never_seconds": 0.08873516899984679,
+      "ocr-4": {
+        "expected": 8,
+        "returned": 8,
+        "matches": 8,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missed": [],
+        "unexpected": []
+      },
+      "ocr-6": {
+        "expected": 8,
+        "returned": 0,
+        "matches": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "missed": [
+          [
+            2015,
+            2
+          ],
+          [
+            2016,
+            2
+          ],
+          [
+            2017,
+            2
+          ],
+          [
+            2018,
+            2
+          ],
+          [
+            2019,
+            2
+          ],
+          [
+            2020,
+            2
+          ],
+          [
+            2021,
+            2
+          ],
+          [
+            2022,
+            2
+          ]
+        ],
+        "unexpected": []
+      },
+      "ocr-adaptive": {
+        "expected": 8,
+        "returned": 0,
+        "matches": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "missed": [
+          [
+            2015,
+            2
+          ],
+          [
+            2016,
+            2
+          ],
+          [
+            2017,
+            2
+          ],
+          [
+            2018,
+            2
+          ],
+          [
+            2019,
+            2
+          ],
+          [
+            2020,
+            2
+          ],
+          [
+            2021,
+            2
+          ],
+          [
+            2022,
+            2
+          ]
+        ],
+        "unexpected": []
+      },
+      "always_seconds": 6.186591974998009
+    }
+  }
+]

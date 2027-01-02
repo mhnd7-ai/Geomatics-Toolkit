@@ -1,0 +1,2459 @@
+{
+  "url": "https://dosweb.dos.gov.jo/databank/JordanInFigures/Jorinfo_2024.pdf",
+  "iso": "JOR",
+  "plan": "b51c3491b30b1a799eb7fc1dec08964f4cb1d447ab61303be6734343c1012111",
+  "sha": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+  "rows": [
+    {
+      "page": 54,
+      "row": 5,
+      "column": 4,
+      "table": "54.5",
+      "header": "No. of Hospitals",
+      "area": "",
+      "raw_year": "2022",
+      "raw": "120",
+      "original_token": "120",
+      "method": "pdf-native",
+      "ai": false,
+      "detected_calendar": "gregorian",
+      "observed_year": 2022,
+      "publication_date_label": "",
+      "calendar_explicit": true,
+      "aggregation": "forbidden until scope and duplicate review",
+      "ownership": [],
+      "unit": "hospitals",
+      "scope": "national",
+      "title": "No. of Hospitals 120 119 120 \u062a\u0627\u064a\u0641\u0634\u062a\u0633\u0645\u0644\u0627 \u062f\u062f\u0639",
+      "section": "",
+      "label_box": null,
+      "rule": "year strip",
+      "confidence": null,
+      "cell_box": [
+        3191.432,
+        1440.214,
+        3534.675,
+        1604.306
+      ],
+      "row_box": [
+        957.862,
+        1385.047,
+        9042.124,
+        1631.789
+      ],
+      "header_box": [
+        1479.591,
+        1385.047,
+        2264.092,
+        1631.789
+      ],
+      "orientation_ccw": 0,
+      "warnings": [
+        "Review definition, alignment, scope and dates before use"
+      ],
+      "table_box": [
+        957.862,
+        1385.047,
+        9042.124,
+        1631.789
+      ],
+      "template_match": {
+        "raw": "120",
+        "raw_year": "2022",
+        "cell_box": [
+          3191.432,
+          1440.214,
+          3534.675,
+          1604.306
+        ],
+        "header": "No. of Hospitals",
+        "page": 54,
+        "review": "required",
+        "template": "b04da865e51998edbeb3f4f35482234732cf9bfd7b845cda8f310fb5772c919f",
+        "header_box": [
+          957.862,
+          1385.047,
+          1230.931,
+          1631.789
+        ],
+        "row_box": [
+          957.862,
+          1385.047,
+          9042.124,
+          1631.789
+        ],
+        "table_box": [
+          957.862,
+          1146.174,
+          9042.124,
+          1631.789
+        ],
+        "definition": "No. of Hospitals",
+        "boundary": "national",
+        "changes": [
+          "relocated",
+          "page count",
+          "design",
+          "reordered"
+        ]
+      },
+      "box_space": "display top-left, 10000 units per axis",
+      "engine_version": "pdftotext version 25.03.0",
+      "normalized_text": "120",
+      "indicator": "hospital",
+      "statistical_definition": "No. of Hospitals",
+      "provider": "pdf-native",
+      "selection_reason": "Native layer first",
+      "iso3": "JOR",
+      "source": "https://dosweb.dos.gov.jo/databank/JordanInFigures/Jorinfo_2024.pdf",
+      "member": "9bead238cad0e3de14bf4baaaee860d8d537544a592f4e58241e29dcea1337c1.blob",
+      "sha256": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+      "container_sha256": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+      "extracted_utc": "2027-01-01T02:51:34.950472+00:00",
+      "calendar": "gregorian",
+      "reference_year": "2022",
+      "year": 2022,
+      "year_basis": "document",
+      "category": "unspecified",
+      "value": 120,
+      "review": "required",
+      "issues": []
+    },
+    {
+      "page": 54,
+      "row": 5,
+      "column": 5,
+      "table": "54.5",
+      "header": "No. of Hospitals",
+      "area": "",
+      "raw_year": "2023",
+      "raw": "119",
+      "original_token": "119",
+      "method": "pdf-native",
+      "ai": false,
+      "detected_calendar": "gregorian",
+      "observed_year": 2023,
+      "publication_date_label": "",
+      "calendar_explicit": true,
+      "aggregation": "forbidden until scope and duplicate review",
+      "ownership": [],
+      "unit": "hospitals",
+      "scope": "national",
+      "title": "No. of Hospitals 120 119 120 \u062a\u0627\u064a\u0641\u0634\u062a\u0633\u0645\u0644\u0627 \u062f\u062f\u0639",
+      "section": "",
+      "label_box": null,
+      "rule": "year strip",
+      "confidence": null,
+      "cell_box": [
+        4862.338,
+        1440.214,
+        5205.581,
+        1604.306
+      ],
+      "row_box": [
+        957.862,
+        1385.047,
+        9042.124,
+        1631.789
+      ],
+      "header_box": [
+        1479.591,
+        1385.047,
+        2264.092,
+        1631.789
+      ],
+      "orientation_ccw": 0,
+      "warnings": [
+        "Review definition, alignment, scope and dates before use"
+      ],
+      "table_box": [
+        957.862,
+        1385.047,
+        9042.124,
+        1631.789
+      ],
+      "template_match": {
+        "raw": "119",
+        "raw_year": "2023",
+        "cell_box": [
+          4862.338,
+          1440.214,
+          5205.581,
+          1604.306
+        ],
+        "header": "No. of Hospitals",
+        "page": 54,
+        "review": "required",
+        "template": "b04da865e51998edbeb3f4f35482234732cf9bfd7b845cda8f310fb5772c919f",
+        "header_box": [
+          957.862,
+          1385.047,
+          1230.931,
+          1631.789
+        ],
+        "row_box": [
+          957.862,
+          1385.047,
+          9042.124,
+          1631.789
+        ],
+        "table_box": [
+          957.862,
+          1146.174,
+          9042.124,
+          1631.789
+        ],
+        "definition": "No. of Hospitals",
+        "boundary": "national",
+        "changes": [
+          "relocated",
+          "page count",
+          "design",
+          "reordered"
+        ]
+      },
+      "box_space": "display top-left, 10000 units per axis",
+      "engine_version": "pdftotext version 25.03.0",
+      "normalized_text": "119",
+      "indicator": "hospital",
+      "statistical_definition": "No. of Hospitals",
+      "provider": "pdf-native",
+      "selection_reason": "Native layer first",
+      "iso3": "JOR",
+      "source": "https://dosweb.dos.gov.jo/databank/JordanInFigures/Jorinfo_2024.pdf",
+      "member": "9bead238cad0e3de14bf4baaaee860d8d537544a592f4e58241e29dcea1337c1.blob",
+      "sha256": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+      "container_sha256": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+      "extracted_utc": "2027-01-01T02:51:34.950472+00:00",
+      "calendar": "gregorian",
+      "reference_year": "2023",
+      "year": 2023,
+      "year_basis": "document",
+      "category": "unspecified",
+      "value": 119,
+      "review": "required",
+      "issues": []
+    },
+    {
+      "page": 54,
+      "row": 5,
+      "column": 6,
+      "table": "54.5",
+      "header": "No. of Hospitals",
+      "area": "",
+      "raw_year": "2024",
+      "raw": "120",
+      "original_token": "120",
+      "method": "pdf-native",
+      "ai": false,
+      "detected_calendar": "gregorian",
+      "observed_year": 2024,
+      "publication_date_label": "",
+      "calendar_explicit": true,
+      "aggregation": "forbidden until scope and duplicate review",
+      "ownership": [],
+      "unit": "hospitals",
+      "scope": "national",
+      "title": "No. of Hospitals 120 119 120 \u062a\u0627\u064a\u0641\u0634\u062a\u0633\u0645\u0644\u0627 \u062f\u062f\u0639",
+      "section": "",
+      "label_box": null,
+      "rule": "year strip",
+      "confidence": null,
+      "cell_box": [
+        6533.245,
+        1440.214,
+        6876.487,
+        1604.306
+      ],
+      "row_box": [
+        957.862,
+        1385.047,
+        9042.124,
+        1631.789
+      ],
+      "header_box": [
+        1479.591,
+        1385.047,
+        2264.092,
+        1631.789
+      ],
+      "orientation_ccw": 0,
+      "warnings": [
+        "Review definition, alignment, scope and dates before use"
+      ],
+      "table_box": [
+        957.862,
+        1385.047,
+        9042.124,
+        1631.789
+      ],
+      "template_match": {
+        "raw": "120",
+        "raw_year": "2024",
+        "cell_box": [
+          6533.245,
+          1440.214,
+          6876.487,
+          1604.306
+        ],
+        "header": "No. of Hospitals",
+        "page": 54,
+        "review": "required",
+        "template": "b04da865e51998edbeb3f4f35482234732cf9bfd7b845cda8f310fb5772c919f",
+        "header_box": [
+          957.862,
+          1385.047,
+          1230.931,
+          1631.789
+        ],
+        "row_box": [
+          957.862,
+          1385.047,
+          9042.124,
+          1631.789
+        ],
+        "table_box": [
+          957.862,
+          1146.174,
+          9042.124,
+          1631.789
+        ],
+        "definition": "No. of Hospitals",
+        "boundary": "national",
+        "changes": [
+          "relocated",
+          "page count",
+          "design",
+          "reordered"
+        ]
+      },
+      "box_space": "display top-left, 10000 units per axis",
+      "engine_version": "pdftotext version 25.03.0",
+      "normalized_text": "120",
+      "indicator": "hospital",
+      "statistical_definition": "No. of Hospitals",
+      "provider": "pdf-native",
+      "selection_reason": "Native layer first",
+      "iso3": "JOR",
+      "source": "https://dosweb.dos.gov.jo/databank/JordanInFigures/Jorinfo_2024.pdf",
+      "member": "9bead238cad0e3de14bf4baaaee860d8d537544a592f4e58241e29dcea1337c1.blob",
+      "sha256": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+      "container_sha256": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+      "extracted_utc": "2027-01-01T02:51:34.950472+00:00",
+      "calendar": "gregorian",
+      "reference_year": "2024",
+      "year": 2024,
+      "year_basis": "document",
+      "category": "unspecified",
+      "value": 120,
+      "review": "required",
+      "issues": []
+    },
+    {
+      "page": 55,
+      "row": 9,
+      "column": 5,
+      "table": "55.4",
+      "header": "by health \u062a\u0627\u064a\u0641\u0634\u062a\u0633\u0645\u0644\u0627",
+      "area": "Dentists",
+      "raw_year": "",
+      "raw": "0",
+      "original_token": "0",
+      "method": "pdf-native",
+      "ai": false,
+      "detected_calendar": "unknown",
+      "observed_year": null,
+      "publication_date_label": "",
+      "calendar_explicit": false,
+      "aggregation": "forbidden until scope and duplicate review",
+      "ownership": [],
+      "unit": "hospitals",
+      "scope": "local_or_unknown",
+      "title": "\u0639\u0627\u0637\u0642\u0644\u0627 \u0629\u0644\u0627\u0643\u0648 \u0629\u064a\u0639\u0645\u0627\u062c\u0644\u0627 \u062a\u0627\u064a\u0641\u0634\u062a\u0633\u0645\u0644\u0627",
+      "section": "",
+      "label_box": [
+        890.296,
+        3100.901,
+        1574.875,
+        3347.644
+      ],
+      "rule": "column",
+      "confidence": null,
+      "cell_box": [
+        5731.913,
+        3156.069,
+        5846.327,
+        3320.161
+      ],
+      "row_box": [
+        890.296,
+        3008.507,
+        9133.529,
+        3347.644
+      ],
+      "header_box": [
+        5061.483,
+        1255.797,
+        6074.622,
+        1503.615
+      ],
+      "orientation_ccw": 0,
+      "warnings": [
+        "Review definition, alignment, scope and dates before use",
+        "year unresolved"
+      ],
+      "table_box": [
+        890.296,
+        1255.797,
+        9133.529,
+        6177.303
+      ],
+      "quarantine": "outside verified template scope",
+      "box_space": "display top-left, 10000 units per axis",
+      "engine_version": "pdftotext version 25.03.0",
+      "normalized_text": "0",
+      "indicator": "hospital",
+      "statistical_definition": "by health \u062a\u0627\u064a\u0641\u0634\u062a\u0633\u0645\u0644\u0627",
+      "provider": "pdf-native",
+      "selection_reason": "Native layer first",
+      "iso3": "JOR",
+      "source": "https://dosweb.dos.gov.jo/databank/JordanInFigures/Jorinfo_2024.pdf",
+      "member": "9bead238cad0e3de14bf4baaaee860d8d537544a592f4e58241e29dcea1337c1.blob",
+      "sha256": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+      "container_sha256": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+      "extracted_utc": "2027-01-01T02:51:34.950472+00:00",
+      "calendar": "gregorian",
+      "reference_year": "",
+      "year": null,
+      "year_basis": "unknown",
+      "category": "unspecified",
+      "value": 0,
+      "review": "required",
+      "issues": [
+        "unresolved period",
+        "outside verified template scope",
+        "unresolved period"
+      ]
+    },
+    {
+      "page": 55,
+      "row": 13,
+      "column": 6,
+      "table": "55.4",
+      "header": "by health \u062a\u0627\u064a\u0641\u0634\u062a\u0633\u0645\u0644\u0627",
+      "area": "(Male &",
+      "raw_year": "",
+      "raw": "833",
+      "original_token": "833",
+      "method": "pdf-native",
+      "ai": false,
+      "detected_calendar": "unknown",
+      "observed_year": null,
+      "publication_date_label": "",
+      "calendar_explicit": false,
+      "aggregation": "forbidden until scope and duplicate review",
+      "ownership": [],
+      "unit": "hospitals",
+      "scope": "local_or_unknown",
+      "title": "\u0639\u0627\u0637\u0642\u0644\u0627 \u0629\u0644\u0627\u0643\u0648 \u0629\u064a\u0639\u0645\u0627\u062c\u0644\u0627 \u062a\u0627\u064a\u0641\u0634\u062a\u0633\u0645\u0644\u0627",
+      "section": "",
+      "label_box": [
+        890.296,
+        4243.758,
+        1513.091,
+        4490.5
+      ],
+      "rule": "column",
+      "confidence": null,
+      "cell_box": [
+        5617.499,
+        4298.925,
+        5960.742,
+        4463.017
+      ],
+      "row_box": [
+        890.296,
+        4243.758,
+        9133.529,
+        4490.5
+      ],
+      "header_box": [
+        5061.483,
+        1255.797,
+        6074.622,
+        1503.615
+      ],
+      "orientation_ccw": 0,
+      "warnings": [
+        "Review definition, alignment, scope and dates before use",
+        "year unresolved"
+      ],
+      "table_box": [
+        890.296,
+        1255.797,
+        9133.529,
+        6177.303
+      ],
+      "quarantine": "outside verified template scope",
+      "box_space": "display top-left, 10000 units per axis",
+      "engine_version": "pdftotext version 25.03.0",
+      "normalized_text": "833",
+      "indicator": "hospital",
+      "statistical_definition": "by health \u062a\u0627\u064a\u0641\u0634\u062a\u0633\u0645\u0644\u0627",
+      "provider": "pdf-native",
+      "selection_reason": "Native layer first",
+      "iso3": "JOR",
+      "source": "https://dosweb.dos.gov.jo/databank/JordanInFigures/Jorinfo_2024.pdf",
+      "member": "9bead238cad0e3de14bf4baaaee860d8d537544a592f4e58241e29dcea1337c1.blob",
+      "sha256": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+      "container_sha256": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+      "extracted_utc": "2027-01-01T02:51:34.950472+00:00",
+      "calendar": "gregorian",
+      "reference_year": "",
+      "year": null,
+      "year_basis": "unknown",
+      "category": "unspecified",
+      "value": 833,
+      "review": "required",
+      "issues": [
+        "unresolved period",
+        "outside verified template scope",
+        "unresolved period"
+      ]
+    },
+    {
+      "page": 55,
+      "row": 15,
+      "column": 5,
+      "table": "55.4",
+      "header": "by health \u062a\u0627\u064a\u0641\u0634\u062a\u0633\u0645\u0644\u0627",
+      "area": "Associate",
+      "raw_year": "",
+      "raw": "49",
+      "original_token": "49",
+      "method": "pdf-native",
+      "ai": false,
+      "detected_calendar": "unknown",
+      "observed_year": null,
+      "publication_date_label": "",
+      "calendar_explicit": false,
+      "aggregation": "forbidden until scope and duplicate review",
+      "ownership": [],
+      "unit": "hospitals",
+      "scope": "local_or_unknown",
+      "title": "\u0639\u0627\u0637\u0642\u0644\u0627 \u0629\u0644\u0627\u0643\u0648 \u0629\u064a\u0639\u0645\u0627\u062c\u0644\u0627 \u062a\u0627\u064a\u0641\u0634\u062a\u0633\u0645\u0644\u0627",
+      "section": "",
+      "label_box": [
+        890.296,
+        4722.792,
+        1697.679,
+        4969.535
+      ],
+      "rule": "column",
+      "confidence": null,
+      "cell_box": [
+        5674.706,
+        4870.354,
+        5903.534,
+        5034.446
+      ],
+      "row_box": [
+        890.296,
+        4722.792,
+        9133.529,
+        5034.446
+      ],
+      "header_box": [
+        5061.483,
+        1255.797,
+        6074.622,
+        1503.615
+      ],
+      "orientation_ccw": 0,
+      "warnings": [
+        "Review definition, alignment, scope and dates before use",
+        "year unresolved"
+      ],
+      "table_box": [
+        890.296,
+        1255.797,
+        9133.529,
+        6177.303
+      ],
+      "quarantine": "outside verified template scope",
+      "box_space": "display top-left, 10000 units per axis",
+      "engine_version": "pdftotext version 25.03.0",
+      "normalized_text": "49",
+      "indicator": "hospital",
+      "statistical_definition": "by health \u062a\u0627\u064a\u0641\u0634\u062a\u0633\u0645\u0644\u0627",
+      "provider": "pdf-native",
+      "selection_reason": "Native layer first",
+      "iso3": "JOR",
+      "source": "https://dosweb.dos.gov.jo/databank/JordanInFigures/Jorinfo_2024.pdf",
+      "member": "9bead238cad0e3de14bf4baaaee860d8d537544a592f4e58241e29dcea1337c1.blob",
+      "sha256": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+      "container_sha256": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+      "extracted_utc": "2027-01-01T02:51:34.950472+00:00",
+      "calendar": "gregorian",
+      "reference_year": "",
+      "year": null,
+      "year_basis": "unknown",
+      "category": "unspecified",
+      "value": 49,
+      "review": "required",
+      "issues": [
+        "unresolved period",
+        "outside verified template scope",
+        "unresolved period"
+      ]
+    },
+    {
+      "page": 55,
+      "row": 18,
+      "column": 5,
+      "table": "55.4",
+      "header": "by health \u062a\u0627\u064a\u0641\u0634\u062a\u0633\u0645\u0644\u0627",
+      "area": "Assistant",
+      "raw_year": "",
+      "raw": "18",
+      "original_token": "18",
+      "method": "pdf-native",
+      "ai": false,
+      "detected_calendar": "unknown",
+      "observed_year": null,
+      "publication_date_label": "",
+      "calendar_explicit": false,
+      "aggregation": "forbidden until scope and duplicate review",
+      "ownership": [],
+      "unit": "hospitals",
+      "scope": "local_or_unknown",
+      "title": "\u0639\u0627\u0637\u0642\u0644\u0627 \u0629\u0644\u0627\u0643\u0648 \u0629\u064a\u0639\u0645\u0627\u062c\u0644\u0627 \u062a\u0627\u064a\u0641\u0634\u062a\u0633\u0645\u0644\u0627",
+      "section": "",
+      "label_box": [
+        890.296,
+        5479.008,
+        1668.694,
+        5725.751
+      ],
+      "rule": "column",
+      "confidence": null,
+      "cell_box": [
+        5674.706,
+        5441.782,
+        5903.534,
+        5605.874
+      ],
+      "row_box": [
+        890.296,
+        5386.614,
+        9133.529,
+        5725.751
+      ],
+      "header_box": [
+        5061.483,
+        1255.797,
+        6074.622,
+        1503.615
+      ],
+      "orientation_ccw": 0,
+      "warnings": [
+        "Review definition, alignment, scope and dates before use",
+        "year unresolved"
+      ],
+      "table_box": [
+        890.296,
+        1255.797,
+        9133.529,
+        6177.303
+      ],
+      "quarantine": "outside verified template scope",
+      "box_space": "display top-left, 10000 units per axis",
+      "engine_version": "pdftotext version 25.03.0",
+      "normalized_text": "18",
+      "indicator": "hospital",
+      "statistical_definition": "by health \u062a\u0627\u064a\u0641\u0634\u062a\u0633\u0645\u0644\u0627",
+      "provider": "pdf-native",
+      "selection_reason": "Native layer first",
+      "iso3": "JOR",
+      "source": "https://dosweb.dos.gov.jo/databank/JordanInFigures/Jorinfo_2024.pdf",
+      "member": "9bead238cad0e3de14bf4baaaee860d8d537544a592f4e58241e29dcea1337c1.blob",
+      "sha256": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+      "container_sha256": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+      "extracted_utc": "2027-01-01T02:51:34.950472+00:00",
+      "calendar": "gregorian",
+      "reference_year": "",
+      "year": null,
+      "year_basis": "unknown",
+      "category": "unspecified",
+      "value": 18,
+      "review": "required",
+      "issues": [
+        "unresolved period",
+        "outside verified template scope",
+        "unresolved period"
+      ]
+    },
+    {
+      "page": 55,
+      "row": 20,
+      "column": 6,
+      "table": "55.4",
+      "header": "by health \u062a\u0627\u064a\u0641\u0634\u062a\u0633\u0645\u0644\u0627",
+      "area": "No. of",
+      "raw_year": "",
+      "raw": "16",
+      "original_token": "16",
+      "method": "pdf-native",
+      "ai": false,
+      "detected_calendar": "unknown",
+      "observed_year": null,
+      "publication_date_label": "",
+      "calendar_explicit": false,
+      "aggregation": "forbidden until scope and duplicate review",
+      "ownership": [],
+      "unit": "hospitals",
+      "scope": "local_or_unknown",
+      "title": "\u0639\u0627\u0637\u0642\u0644\u0627 \u0629\u0644\u0627\u0643\u0648 \u0629\u064a\u0639\u0645\u0627\u062c\u0644\u0627 \u062a\u0627\u064a\u0641\u0634\u062a\u0633\u0645\u0644\u0627",
+      "section": "",
+      "label_box": [
+        890.296,
+        5865.649,
+        1367.022,
+        6112.392
+      ],
+      "rule": "column",
+      "confidence": null,
+      "cell_box": [
+        5674.706,
+        6013.211,
+        5903.534,
+        6177.303
+      ],
+      "row_box": [
+        890.296,
+        5865.649,
+        9133.529,
+        6177.303
+      ],
+      "header_box": [
+        5061.483,
+        1255.797,
+        6074.622,
+        1503.615
+      ],
+      "orientation_ccw": 0,
+      "warnings": [
+        "Review definition, alignment, scope and dates before use",
+        "year unresolved"
+      ],
+      "table_box": [
+        890.296,
+        1255.797,
+        9133.529,
+        6177.303
+      ],
+      "quarantine": "outside verified template scope",
+      "box_space": "display top-left, 10000 units per axis",
+      "engine_version": "pdftotext version 25.03.0",
+      "normalized_text": "16",
+      "indicator": "hospital",
+      "statistical_definition": "by health \u062a\u0627\u064a\u0641\u0634\u062a\u0633\u0645\u0644\u0627",
+      "provider": "pdf-native",
+      "selection_reason": "Native layer first",
+      "iso3": "JOR",
+      "source": "https://dosweb.dos.gov.jo/databank/JordanInFigures/Jorinfo_2024.pdf",
+      "member": "9bead238cad0e3de14bf4baaaee860d8d537544a592f4e58241e29dcea1337c1.blob",
+      "sha256": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+      "container_sha256": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+      "extracted_utc": "2027-01-01T02:51:34.950472+00:00",
+      "calendar": "gregorian",
+      "reference_year": "",
+      "year": null,
+      "year_basis": "unknown",
+      "category": "unspecified",
+      "value": 16,
+      "review": "required",
+      "issues": [
+        "unresolved period",
+        "outside verified template scope",
+        "unresolved period"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "event": "cache_usage",
+      "entries": 0,
+      "compressed_bytes": 0,
+      "file_bytes": 12288
+    },
+    {
+      "event": "template_check",
+      "page": 54,
+      "result": "compatible",
+      "template": "b04da865e51998edbeb3f4f35482234732cf9bfd7b845cda8f310fb5772c919f"
+    },
+    {
+      "event": "template_check",
+      "page": 55,
+      "result": "title, columns or definition not matched",
+      "template": "b04da865e51998edbeb3f4f35482234732cf9bfd7b845cda8f310fb5772c919f"
+    },
+    {
+      "event": "page",
+      "page": 1,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 2,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 2,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 2,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 2,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 2,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 2,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 2,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 3,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 4,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 4,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 4,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 4,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 4,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 4,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 4,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 5,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 6,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 6,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 6,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 6,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 6,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 6,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 6,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 7,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 8,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 8,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 8,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 8,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 8,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 8,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 8,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 9,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 10,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 10,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 10,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 10,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 10,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 10,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 10,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 11,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 12,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 13,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 14,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 15,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 16,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 17,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 18,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 19,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 20,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 21,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 22,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 22,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 22,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 22,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 22,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 22,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 22,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 23,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 24,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 25,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 26,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 26,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 26,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 26,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 26,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 26,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 26,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 27,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 28,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 29,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 30,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 31,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 32,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 33,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 34,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 34,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 34,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 34,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 34,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 34,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 34,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 35,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 36,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 37,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 38,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 38,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 38,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 38,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 38,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 38,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 38,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 39,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 40,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 41,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 42,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 43,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 44,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 45,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 46,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 47,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 48,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 48,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 48,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 48,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 48,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 48,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 48,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 49,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 50,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 51,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 52,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 52,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 52,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 52,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 52,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 52,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 52,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 53,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 54,
+      "records": 3,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 55,
+      "records": 5,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 56,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 56,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 56,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 56,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 56,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 56,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 56,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 57,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 58,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 59,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 60,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 60,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 60,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 60,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 60,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 60,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 60,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 61,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 62,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 63,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 64,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 65,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 66,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 67,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 68,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 69,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 70,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 71,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 72,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 73,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 74,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 75,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 76,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 76,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 76,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 76,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 76,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 76,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 76,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 77,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 78,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 79,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 80,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 81,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 82,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 82,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 82,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 82,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 82,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 82,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 82,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 83,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 84,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 85,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 86,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 87,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 88,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 89,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 90,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 90,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 90,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 90,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 90,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 90,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 90,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 91,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 92,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 93,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 94,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 94,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 94,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 94,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 94,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 94,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 94,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 95,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 96,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 97,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 98,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 99,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 100,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 101,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 102,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 103,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 104,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 105,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 106,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 107,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "page",
+      "page": 108,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 109,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 109,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 109,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 109,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 109,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 109,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 109,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 110,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 111,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 111,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 111,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 111,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 111,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 111,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 111,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 112,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 113,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 113,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 113,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 113,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 113,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 113,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 113,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 114,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 115,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 115,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 115,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 115,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 115,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 115,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 115,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 116,
+      "records": 0,
+      "native": true
+    },
+    {
+      "event": "script",
+      "page": 117,
+      "script": "uncertain"
+    },
+    {
+      "event": "page",
+      "page": 117,
+      "source": "pixels",
+      "rotation": 0,
+      "records": 0,
+      "kind": "prose",
+      "panels": false,
+      "chart_signal": false,
+      "hospital_terms": 0
+    },
+    {
+      "event": "document",
+      "page": 117,
+      "inventory": {
+        "pixels": 1
+      },
+      "classification": "pixels"
+    },
+    {
+      "event": "primary",
+      "page": 117,
+      "count": 0
+    },
+    {
+      "event": "grid_and_prose",
+      "page": 117,
+      "records": 0
+    },
+    {
+      "event": "skip_model",
+      "page": 117,
+      "reason": "no signal"
+    },
+    {
+      "event": "stored",
+      "bytes": 10
+    },
+    {
+      "event": "page",
+      "page": 117,
+      "records": 0,
+      "native": false
+    },
+    {
+      "event": "page",
+      "page": 118,
+      "records": 0,
+      "native": true
+    }
+  ],
+  "degraded": false,
+  "prior_sha": null
+}

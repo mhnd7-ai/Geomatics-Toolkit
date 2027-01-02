@@ -1,0 +1,22 @@
+{
+  "iso3": "EGY",
+  "issues": [
+    "unverified publication leads"
+  ],
+  "probes": [
+    {
+      "http": 200,
+      "links": [],
+      "sha256": "a7a0993f5aa4a9af5b7f1f35cbea7ef90cc0d0056dc7118a68bee32a0e66417d",
+      "url": "https://www.capmas.gov.eg/",
+      "utc": "2026-12-31T01:07:34.949162+00:00"
+    },
+    {
+      "http": 200,
+      "links": [],
+      "sha256": "a7a0993f5aa4a9af5b7f1f35cbea7ef90cc0d0056dc7118a68bee32a0e66417d",
+      "url": "https://www.capmas.gov.eg/sitemap.xml",
+      "utc": "2026-12-31T01:07:39.539790+00:00"
+    }
+  ]
+}

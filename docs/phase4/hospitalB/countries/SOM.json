@@ -1,0 +1,116 @@
+{
+  "iso3": "SOM",
+  "country": "Somalia",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:so Somalia عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي",
+      "leads": [
+        "https://nih.gov.so/wp-content/uploads/2023/10/1st-Public-Health-Research-Conference.pdf#page=14",
+        "https://moh.gov.so/so/wp-content/uploads/2024/11/Somalia_HHFA_National.pdf#page=4",
+        "https://nec.gov.so/wp-content/uploads/2023/04/GROWTH-AND-ECONOMIC-TRANSFORMATION-STRATEGY-GETS-FOR-SOMALIA-SOCIAL-SECTOR-EDUCATION-AND-HEALTH-FOR-WOMEN-AND-YOUTH-EMPOWERMENT.pdf#page=58"
+      ]
+    },
+    {
+      "query": "Somalia \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Somalia annual report filetype:pdf",
+      "leads": [
+        "https://moh.gov.so/so/wp-content/uploads/2024/11/Somalia_HHFA_National.pdf#page=10",
+        "https://moh.gov.so/so/wp-content/uploads/2024/11/Somalia_HHFA_National.pdf#page=9",
+        "https://www.nyidanmark.dk/-/media/Files/US/Landenotater/COI_report_somalia_health_care_nov_2020.pdf?hash=3F6C5E28C30AF49C2A5183D32E1B68E3BA52E60C&la=en-GB#page=25"
+      ]
+    },
+    {
+      "query": "site:so Somalia عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://nih.gov.so/wp-content/uploads/2023/10/1st-Public-Health-Research-Conference.pdf#page=14",
+        "https://moh.gov.so/so/wp-content/uploads/2024/11/Somalia_HHFA_National.pdf#page=9",
+        "https://moh.gov.so/so/wp-content/uploads/2024/11/Somalia_HHFA_National.pdf#page=4"
+      ]
+    },
+    {
+      "query": "\"Somalia\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.so",
+      "leads": [
+        "https://nec.gov.so/wp-content/uploads/2023/04/GROWTH-AND-ECONOMIC-TRANSFORMATION-STRATEGY-GETS-FOR-SOMALIA-SOCIAL-SECTOR-EDUCATION-AND-HEALTH-FOR-WOMEN-AND-YOUTH-EMPOWERMENT.pdf#page=58",
+        "https://applications.emro.who.int/docs/9789290211280-eng.pdf#page=16"
+      ]
+    },
+    {
+      "query": "site:gov.so tirada isbitaalada guud iyo kuwa gaarka loo leeyahay Soomaaliya",
+      "leads": [
+        "https://ago.gov.so/wp-content/uploads/2025/02/Warbixinsandeedka-Xafiiska-AGO-annual-report-final-2022-.pdf#page=15",
+        "https://molsa.gov.so/wp-content/uploads/2024/08/SIYAASADDA-QARAN-EE-BADQABKA-CAAFIMAADKS-GOOBAHA-SHAQADA.pdf#page=16",
+        "https://moci.gov.so/ar/"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://nbs.gov.so/about-us/",
+      "utc": "2026-12-30T22:48:10.305182+00:00",
+      "http": 200,
+      "sha256": "6774cb079e8a805bccead31af4766f8b7a8fda62e17e988ad5c013d3590f196f",
+      "links": [
+        "https://nbs.gov.so/annual-performancenewsletter-2025/",
+        "https://nbs.gov.so/plans-strategeis/",
+        "https://nbs.gov.so/statistical-publications/",
+        "https://nbs.gov.so/terms-of-use-for-open-data-portals-and-datasets/"
+      ]
+    },
+    {
+      "url": "https://nbs.gov.so/sitemap.xml",
+      "utc": "2026-12-30T22:48:12.628418+00:00",
+      "http": 200,
+      "sha256": "9ebcf4ad5ee7da645b9f8f74dd9d57eab9954fdc5e550a1d941a4e14c748a5a7",
+      "links": []
+    }
+  ],
+  "decision_note": "OFFICIAL_NATIONAL | GETS social sector PDF p.58, March 2020. 11 public + 50 private. National scope as reported. | SHA-256 of transcribed rows, not publisher file",
+  "review": {
+    "iso3": "SOM",
+    "country": "Somalia",
+    "previous": "",
+    "current": 61,
+    "year": 2020,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "legacy",
+    "publisher": "Somalia National Economic Council",
+    "url": "https://nec.gov.so/wp-content/uploads/2023/04/GROWTH-AND-ECONOMIC-TRANSFORMATION-STRATEGY-GETS-FOR-SOMALIA-SOCIAL-SECTOR-EDUCATION-AND-HEALTH-FOR-WOMEN-AND-YOUTH-EMPOWERMENT.pdf",
+    "evidence": "countries/SOM.json"
+  },
+  "accepted_evidence": {
+    "iso3": "SOM",
+    "country": "Somalia",
+    "hospitals": 61,
+    "year": 2020,
+    "publisher": "Somalia National Economic Council",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://nec.gov.so/wp-content/uploads/2023/04/GROWTH-AND-ECONOMIC-TRANSFORMATION-STRATEGY-GETS-FOR-SOMALIA-SOCIAL-SECTOR-EDUCATION-AND-HEALTH-FOR-WOMEN-AND-YOUTH-EMPOWERMENT.pdf",
+    "evidence": "source validated | bundled_snapshot",
+    "definition": "OFFICIAL_NATIONAL | GETS social sector PDF p.58, March 2020. 11 public + 50 private. National scope as reported. | SHA-256 of transcribed rows, not publisher file",
+    "office": "https://nbs.gov.so/about-us/",
+    "retrieved": "2026-12-30",
+    "sha256": "a80b38af1c6e789ed6fe1741cf0f39f01395a58d3c69b8d6f306dd4a234b953a",
+    "missing_reason": "",
+    "alternative": "https://nbs.gov.so/about-us/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": "677add4e39be2de33401472b8d1304646a654111b1ad93b0a8619f36cbedd52f"
+}

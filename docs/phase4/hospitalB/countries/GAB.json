@@ -1,0 +1,109 @@
+{
+  "iso3": "GAB",
+  "country": "Gabon",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:org Gabon annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://faolex.fao.org/docs/pdf/gab246772.pdf#page=16",
+        "https://instatgabon.org/uploads/folder_1/autres_publications/ANNUAIRE-DU-GABON-2020.pdf#page=70",
+        "https://instatgabon.org/uploads/folder_1/autres_publications/ANNUAIRE-DU-GABON-2020.pdf#page=64"
+      ]
+    },
+    {
+      "query": "Gabon \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Gabon annual report filetype:pdf",
+      "leads": [
+        "https://openknowledge.worldbank.org/server/api/core/bitstreams/5a0929ff-65e8-5c27-91ef-408306ee6f4e/content#page=19",
+        "https://documents1.worldbank.org/curated/en/251791559674378804/pdf/Gabon-Public-Expenditure-Review-Improving-Spending-Quality-to-Foster-Inclusive-Growth.pdf#page=127",
+        "https://documents1.worldbank.org/curated/en/479021516173701542/pdf/Gabon-indigents-scheme-a-social-health-insurance-program-for-the-poor.pdf#page=19"
+      ]
+    },
+    {
+      "query": "site:org Gabon annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://faolex.fao.org/docs/pdf/gab246772.pdf#page=16",
+        "https://instatgabon.org/uploads/folder_1/autres_publications/ANNUAIRE-DU-GABON-2020.pdf#page=70",
+        "https://instatgabon.org/uploads/folder_1/autres_publications/ANNUAIRE-DU-GABON-2020.pdf#page=64"
+      ]
+    },
+    {
+      "query": "\"Gabon\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    },
+    {
+      "query": "site:org registre agrément hôpitaux privés assurance maladie hôpitaux publics",
+      "leads": [
+        "https://commerces-services.unsa.org/wp-content/uploads/2025/10/Book-Secu-2025.pdf#page=34",
+        "https://commerces-services.unsa.org/wp-content/uploads/2025/10/Book-Secu-2025.pdf#page=35",
+        "https://www.institutmontaigne.org/ressources/pdfs/publications/amicus_assur_maladie_6p%281%29.pdf#page=2"
+      ]
+    },
+    {
+      "query": "site:ga Gabon annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://www.environnement-gabon.ga/ressources/documents/ressources/etudes/NIES/2021/NIES_SAG_Projet%20de%20r%C3%A9am%C3%A9nagement%20et%20d%27exploitation%20de%20la%20Transgabonaise%20Pk%20708%20au%20Pk%20726%202021.pdf#page=127",
+        "https://www.investingabon.ga/uploads/YEARBOOK%20GABON.pdf#page=154",
+        "https://dgpro.ga/wp-content/uploads/2024/11/PAT-2021-23_-vf2.pdf#page=190"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.stat-gabon.org/",
+      "utc": "2026-12-30T22:47:20.734020+00:00",
+      "http": 403
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "GAB",
+    "country": "Gabon",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/GAB.json"
+  },
+  "accepted_evidence": {
+    "iso3": "GAB",
+    "country": "Gabon",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.stat-gabon.org/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.stat-gabon.org/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

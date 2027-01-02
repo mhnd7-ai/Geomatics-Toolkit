@@ -1,0 +1,47 @@
+{
+  "previous": {
+    "hospitals827/hospitals.csv": 84,
+    "hospitalA/matrix/hospital_matrix.csv": 88,
+    "hospitalB/matrix/hospital_matrix.csv": 98,
+    "hospitalC/matrix/hospital_matrix.csv": 100
+  },
+  "scope": 195,
+  "values": 100,
+  "decisions": {
+    "UNAVAILABLE": 40,
+    "PARTIAL": 28,
+    "INTERNATIONAL_COMPILATION": 63,
+    "OFFICIAL_NATIONAL": 31,
+    "HISTORICAL": 26,
+    "OFFICIAL_DERIVED": 4,
+    "CONFLICT": 3
+  },
+  "states": {
+    "annual series": 98,
+    "directory only": 22,
+    "legacy publication snapshot": 2,
+    "missing": 71,
+    "publication snapshot only": 2
+  },
+  "old": 15,
+  "live_matches": 70,
+  "checks": {
+    "live": 29,
+    "snapshot": 21,
+    "failed": 1
+  },
+  "live_with_national": 24,
+  "offices": 190,
+  "context": 5,
+  "regions": {
+    "BDI": 18,
+    "EGY": 27,
+    "IDN": 38,
+    "JOR": 12,
+    "PHL": 17,
+    "SAU": 2,
+    "TZA": 31,
+    "VUT": 6,
+    "ZWE": 10
+  }
+}

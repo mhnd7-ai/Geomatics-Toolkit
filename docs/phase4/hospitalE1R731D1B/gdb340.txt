@@ -1,0 +1,116 @@
+GDB follow-up  native result 0
+1.8.1 relocated C PASSED
+1.8.1 relocated D PASSED
+1.8.1 relocated preview PASSED
+1.8.1 relocated safe PASSED
+1.8.1 relocated inspect PASSED
+1.8.1 relocated invalid PASSED
+1.8.1 relocated diagnose PASSED
+1.8.1 project, references and batch resume PASSED
+Reloaded package and removed provider
+Unloaded plugin. PASSED
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+Warning: QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/dev/shm/runtime-agent'
+[Detaching after fork from child process 18325]
+[Detaching after fork from child process 18337]
+[Detaching after vfork from child process 18511]
+[Detaching after vfork from child process 18733]
+[Detaching after vfork from child process 18739]
+E5 EGM96 roundtrip 82.83842086791992 ['us_nga_egm96_15.tif']
+E5 portable cache and 130 polygons passed
+E6 verified drawings, relink, changed inputs, interruption and one-group reuse
+Cancellation to event loop return (ms) 176.88
+F1 passed: rejection, reset, parent validation, evidence, resume, inactive input
+4C.3-F polygon markers, QML, cancellation and retry passed
+4C.1 vector, selection, output protection and cancellation passed
+4C.1 raster passed
+STYLE Point passed
+4C.3-C rendered point areas [250, 1042, 2418]
+[Inferior 1 (process 18233) exited normally]
+GDB follow-up 1 native result 0
+1.8.1 relocated C PASSED
+1.8.1 relocated D PASSED
+1.8.1 relocated preview PASSED
+1.8.1 relocated safe PASSED
+1.8.1 relocated inspect PASSED
+1.8.1 relocated invalid PASSED
+1.8.1 relocated diagnose PASSED
+1.8.1 project, references and batch resume PASSED
+Reloaded package and removed provider
+Unloaded plugin. PASSED
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+Warning: QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/dev/shm/runtime-agent'
+[Detaching after fork from child process 19117]
+[Detaching after fork from child process 19127]
+[Detaching after vfork from child process 19336]
+[Detaching after vfork from child process 19584]
+[Detaching after vfork from child process 19591]
+E5 EGM96 roundtrip 82.83842086791992 ['us_nga_egm96_15.tif']
+E5 portable cache and 130 polygons passed
+E6 verified drawings, relink, changed inputs, interruption and one-group reuse
+Cancellation to event loop return (ms) 91.69
+F1 passed: rejection, reset, parent validation, evidence, resume, inactive input
+4C.3-F polygon markers, QML, cancellation and retry passed
+4C.1 vector, selection, output protection and cancellation passed
+4C.1 raster passed
+STYLE Point passed
+4C.3-C rendered point areas [250, 1042, 2418]
+[Inferior 1 (process 18960) exited normally]
+GDB follow-up 2 native result 0
+1.8.1 relocated C PASSED
+1.8.1 relocated D PASSED
+1.8.1 relocated preview PASSED
+1.8.1 relocated safe PASSED
+1.8.1 relocated inspect PASSED
+1.8.1 relocated invalid PASSED
+1.8.1 relocated diagnose PASSED
+1.8.1 project, references and batch resume PASSED
+Reloaded package and removed provider
+Unloaded plugin. PASSED
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+Warning: QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/dev/shm/runtime-agent'
+[Detaching after fork from child process 19077]
+[Detaching after fork from child process 19103]
+[Detaching after vfork from child process 19342]
+[Detaching after vfork from child process 19644]
+[Detaching after vfork from child process 19652]
+E5 EGM96 roundtrip 82.83842086791992 ['us_nga_egm96_15.tif']
+E5 portable cache and 130 polygons passed
+E6 verified drawings, relink, changed inputs, interruption and one-group reuse
+Cancellation to event loop return (ms) 54.45
+F1 passed: rejection, reset, parent validation, evidence, resume, inactive input
+4C.3-F polygon markers, QML, cancellation and retry passed
+4C.1 vector, selection, output protection and cancellation passed
+4C.1 raster passed
+STYLE Point passed
+4C.3-C rendered point areas [250, 1042, 2418]
+[Inferior 1 (process 18969) exited normally]
+Non-debug clean-profile repeat, exit 0
+Phase 3D relocated invalid expectations PASSED 0.053s
+1.8.1 relocated A PASSED
+1.8.1 relocated B PASSED
+1.8.1 relocated C PASSED
+1.8.1 relocated D PASSED
+1.8.1 relocated preview PASSED
+1.8.1 relocated safe PASSED
+1.8.1 relocated inspect PASSED
+1.8.1 relocated invalid PASSED
+1.8.1 relocated diagnose PASSED
+1.8.1 project, references and batch resume PASSED
+Reloaded package and removed provider
+Unloaded plugin. PASSED
+Warning: QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/dev/shm/runtime-agent'
+E5 EGM96 roundtrip 82.83842086791992 ['us_nga_egm96_15.tif']
+E5 portable cache and 130 polygons passed
+E6 verified drawings, relink, changed inputs, interruption and one-group reuse
+Cancellation to event loop return (ms) 127.85
+F1 passed: rejection, reset, parent validation, evidence, resume, inactive input
+4C.3-F polygon markers, QML, cancellation and retry passed
+4C.1 vector, selection, output protection and cancellation passed
+4C.1 raster passed
+STYLE Point passed
+4C.3-C rendered point areas [250, 1042, 2418]
+D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"

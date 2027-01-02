@@ -1,0 +1,488 @@
+{
+  "Bhutan NSB": {
+    "url": "https://nsb.gov.bt/wp-content/uploads/2026/09/Statistical-Yearbook-2025.pdf",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:34:00.935995+00:00",
+    "sha256": "0571c395dd5b3bb580de4d56c736b9e81a296623304496c1198eda1643a163cb",
+    "stale": false,
+    "locator": "Statistical Yearbook 2025, table 2.1 (2024 column, includes upgraded hospitals). Facts summary has a different year."
+  },
+  "Brunei DEPS": {
+    "url": "https://www.deps.gov.bn/wp-content/uploads/2025/10/BDSYB_2024.pdf",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:33:46.226382+00:00",
+    "sha256": "03d55be33c2bc2de14c4c019c5f699b794d75d99612fb32c2bde563a1c9538ce",
+    "stale": false,
+    "locator": "BDSYB 2024, table 15.1, excludes clinics"
+  },
+  "GASTAT": {
+    "url": "https://www.stats.gov.sa/documents/20117/2435273/Healthcare%2BEstablishments%2Band%2BWorkforce%2BStatistics%2BPublication%2B2024%2BEN%2B%281%29.pdf/a9775b6f-5333-c2d7-4f32-dcb5d8c549b0",
+    "sha256": "b173f8e82fccc8d26c53d929c06ea01bee737ab9a829751127f94d4c155207d3",
+    "retrieved": "2026-12-30T04:18:35.451594+00:00",
+    "cache": "bundled_snapshot",
+    "alternative": true,
+    "stale": false,
+    "locator": "Healthcare Establishments p.1"
+  },
+  "Rwanda MOH": {
+    "url": "https://www.moh.gov.rw/fileadmin/user_upload/Moh/Publications/Reports/new_annual_Report/Annual_Statistical_Booklet_Fiscal_Year_2023-2024_Final_10102025.pdf",
+    "retrieved": "2026-12-30T10:55:58+00:00",
+    "cache": "bundled_snapshot",
+    "alternative": true,
+    "stale": false,
+    "sha256": "4ae176ac84cf263b62d424e21c75c24603884e3b668f7cbd51017ffa9c2b056a",
+    "locator": "FY 2023/24 Figure 25. Sum of six hospital types, all 17 types reconcile with table 10."
+  },
+  "Palestine PCBS": {
+    "url": "https://www.pcbs.gov.ps/media/qyhjk3jc/book2758.pdf",
+    "sha256": "2a62ba4f9fc60a23840db03bb9f672b3b3f83d71b6abae0f4b65b1c43702d69f",
+    "retrieved": "2026-12-30",
+    "locator": "Yearbook 2026 section 1.3. National totals absent for 2023\u201325. Historical counts only. | SHA-256 of transcribed rows, not publisher file",
+    "cache": "bundled_snapshot",
+    "stale": false,
+    "alternative": true
+  },
+  "Jordan education": {
+    "url": "https://dosweb.dos.gov.jo/databank/yearbook/YearBook_2025.pdf",
+    "sha256": "73462810dbf05615e68d32768c28ccb84d03c80bed4f429c03ecc68f082f0bd2",
+    "retrieved": "2026-12-30",
+    "locator": "Tables 13.1.1 and 13.2.10, school year ending 2025 and university series | SHA-256 of transcribed rows, not publisher file",
+    "cache": "bundled_snapshot",
+    "stale": false,
+    "alternative": true
+  },
+  "TurkStat museums": {
+    "url": "https://veriportali.tuik.gov.tr/tr/press/58020",
+    "sha256": "19af52894f1d248164dfed8aeaf66933bf8ee50f1535dd77bb4e70e9dc07171a",
+    "retrieved": "2026-12-30",
+    "locator": "2025 ministry, private, national palaces | SHA-256 of transcribed rows, not publisher file",
+    "cache": "bundled_snapshot",
+    "stale": false,
+    "alternative": true
+  },
+  "Turkish culture ministry": {
+    "url": "https://kvmgm.ktb.gov.tr/Resim/498259%2C090226-stat-5jpg.png?0=",
+    "retrieved": "2026-12-30",
+    "cache": "bundled_snapshot",
+    "alternative": true,
+    "sha256": "90de80370726adc0fef0b798be58ee00ad757c61933c0020f8ef9413eac59f8b",
+    "locator": "2025 archaeological sites by grade including mixed and pending"
+  },
+  "wd_libraries": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ7075%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:30:09.308893+00:00",
+    "sha256": "72d865bec20844cbae199a41c768ad2695f47d0e8de00660ba348c8ecd130c05",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_cultural_centers": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ1329623%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:30:31.950478+00:00",
+    "sha256": "d49e8bb84ae9c67cf10f5d0bff08432bae95aec0da2894c58c99e992b6371677",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_sports_venues": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ1076486%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:30:52.682824+00:00",
+    "sha256": "2b92ed4b1abcfbe7b33f896506d0801336ba1eb70e92586ae47dba196e45e732",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_stadiums": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ483110%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:30:57.836637+00:00",
+    "sha256": "dab58eb16fb9696405b8d93444919f307b6fb6daafa9f7b66f7b8542f68dfeb9",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_ports": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ44782%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:31:02.394974+00:00",
+    "sha256": "3a1981d1d69e1ce34d5a65accba5627e121a968da63c9cfaa3053b5115731971",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_railway_stations": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ55488%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:31:16.585230+00:00",
+    "sha256": "0280bcc78c34902c8a91f435df5fc54116ea2467ddc7b4c29a2c2dc560caf2c7",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_banks": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ22687%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:31:20.179302+00:00",
+    "sha256": "ca64fe4f65e71abda30d5fbed37d0df2272d63e6f20e996526360b86d9cbd179",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_post_offices": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ35054%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:31:26.872276+00:00",
+    "sha256": "9602d20043fc0840e5349890602b739a5c5efe66b058bd205540723a7d3730df",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_fire_stations": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ1195942%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:31:32.260133+00:00",
+    "sha256": "2c1399116f7f1e1f9e8ec258c179ca1582610ae56ae8539c57c6e171495397cd",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_police_stations": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ861951%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:33:35.747663+00:00",
+    "sha256": "d990b8d489c2a2bd96defabf0c445329a442aa1d03cb23d2637ee78353b526d7",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_colleges": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ189004%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:32:22.153536+00:00",
+    "sha256": "16ff0a86d5a1032ad2fb8b9708a617c21eccebf5910835be47ba2196bbb9362f",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_research_universities": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ15936437%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:32:25.637582+00:00",
+    "sha256": "591585dde0079e067bc3f31acc13c16bacbe975873c21818336f47c5ceada614",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_art_museums": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ207694%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:32:32.030646+00:00",
+    "sha256": "09e1d97983c5e7bb4164b314891fa337073a1a971183618bd33c1cee90fa4185",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_mosques": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ32815%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:57:22.264915+00:00",
+    "sha256": "d2d6e8da4a2226eeccc9419b699a65224eb57ead4ad2cf15c08f3957881df931",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_church_buildings": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ16970%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:57:33.898641+00:00",
+    "sha256": "c108ff6d262e3727b3ed21220f43fcebc1f8aaded26aaab196620389f00e2593",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_hotels": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ27686%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:57:54.123289+00:00",
+    "sha256": "866c445f68ec69e6674d2f8dac708f61c4b4c41264b6c9bb410f58d80d3a1b2b",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_restaurants": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ11707%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:58:02.878922+00:00",
+    "sha256": "3dcf0fe83041caaf263501380a9d8674d1f6414b061ae5f70f62c48cd190c337",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_factories": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ83405%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:58:06.114857+00:00",
+    "sha256": "0e6d9f029e74a5ef6411712b0573ffafd1d7a4bd6a8229f5a2220417c4a79c5d",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_industrial_parks": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ1662100%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:58:10.298988+00:00",
+    "sha256": "e658de84cdadc7eccb61b86b1b60b8fb64a80da5ac25e6f1f134b22376dc7ea6",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_power_stations": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ159719%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:58:17.074834+00:00",
+    "sha256": "5c900566699a0b08659628f48b6826b23b59e3d448212c0299c4e48f6d1fe3ea",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_water_towers": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ274153%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:58:20.430343+00:00",
+    "sha256": "a765e5a28d797d5fbdab24529537fe81c4187482b1ef73ca9770b55bcd37dacc",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_wastewater_plants": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ15242449%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:58:24.988637+00:00",
+    "sha256": "a7440bdb8dc88b576ccd2ef1819d926f8ea5992432d215af681a71feafb957ac",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_roads": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ34442%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:58:37.408097+00:00",
+    "sha256": "5e585a5df81ff238887c0c5323025d54b8cf5f6dd494b6e806b9aee5199247ba",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_bus_stations": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ494829%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:58:45.398263+00:00",
+    "sha256": "f37837b1c65ecee2b4051d2176a5c96add93991cca0357f909fe65d9beab48e8",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_bus_stops": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ953806%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:58:48.195226+00:00",
+    "sha256": "d19dd0c86c5005b327f9821052478fa57b955b74e61394bdb85991e4d6c4f63d",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_tram_stops": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ2175765%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:58:54.102977+00:00",
+    "sha256": "1d7c87db96dbbf5926a12d136122c92166817a783c19f31551d89e83be002063",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "wd_bridges": {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%28COUNT%28DISTINCT%20%3Fitem%29%20AS%20%3Fcount%29%20WHERE%20%7B%20%3Fitem%20wdt%3AP31%20wd%3AQ12280%20%3B%20wdt%3AP17%20%3Fcountry%20.%20%7D%20GROUP%20BY%20%3Fcountry",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:58:59.903353+00:00",
+    "sha256": "c62b9389a3fe82b27a06421fbc0c2b06b3cd8d591402aadaafd42cdc7b07f591",
+    "stale": false,
+    "locator": "Wikidata direct P31/P17. Entity records, no active status guarantee."
+  },
+  "France education": {
+    "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/exports/json?select=identifiant_de_l_etablissement%2Ctype_etablissement%2Cstatut_public_prive%2Ccode_departement%2Ccode_region",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:32:39.051257+00:00",
+    "sha256": "977ea7558ebafb5f6e4bcfa08b398ff6c1e6f9e597a31656791cdd6b331cb4a9",
+    "stale": false,
+    "locator": "Unique UAI IDs in Ecole, Coll\u00e8ge, Lyc\u00e9e, excluding region 00"
+  },
+  "Egypt MOHESR": {
+    "url": "https://mohesr.gov.eg/allnews/%D9%81%D9%8A-%D8%B0%D9%83%D8%B1%D9%89-%D8%AB%D9%88%D8%B1%D8%A9-30-%D9%8A%D9%88%D9%86%D9%8A%D9%88-%D9%85%D9%86%D8%B8%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A-%D9%88%D8%A7%D9%84%D8%A8%D8%AD%D8%AB-%D8%A7%D9%84%D8%B9%D9%84%D9%85%D9%8A-%D8%AA%D8%B4%D9%87%D8%AF-%D8%AA%D8%B7%D9%88%D8%B1%D9%8B%D8%A7-%D8%BA%D9%8A%D8%B1-%D9%85%D8%B3%D8%A8%D9%88%D9%82-%D8%AE%D9%84%D8%A7%D9%84-13-%D8%B9%D8%A7%D9%85%D9%8B%D8%A7-2013%E2%80%932026",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:34:45.732558+00:00",
+    "sha256": "acd89ec7fcfe318b852a51e7056a8163798b32220fc104241ecae4f529210628",
+    "stale": false
+  },
+  "Brunei MOE": {
+    "url": "https://www.deps.gov.bn/wp-content/uploads/2025/10/BDSYB_2024.pdf",
+    "cache": "bundled_snapshot",
+    "alternative": true,
+    "stale": false,
+    "retrieved": "2026-12-30T10:30:31+00:00",
+    "sha256": "03d55be33c2bc2de14c4c019c5f699b794d75d99612fb32c2bde563a1c9538ce",
+    "locator": "DEPS 2024 tables 14.1\u20132. Includes vocational and tertiary institutions."
+  },
+  "Hong Kong EDB": {
+    "url": "https://internationalschools.edb.gov.hk/en/about/statistics.html",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:32:58.417732+00:00",
+    "sha256": "e6f5503d3ff479ca97a7bb22b7ab8e452c74f76788d0d45249afd0fdec7e3628",
+    "stale": false
+  },
+  "Bahrain historical-sites": {
+    "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/geographical-locations-of-historical-sites/exports/json",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:33:02.007404+00:00",
+    "sha256": "c4581944e6c0ec2b33f084be1277cc366563d2fa4890970df5b578cfea6ae4e7",
+    "stale": false
+  },
+  "Bahrain sports-facilities": {
+    "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/geographical-locations-of-sports-facilities/exports/json",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:33:04.746270+00:00",
+    "sha256": "7c3bf0a18e9554306407a67e935599c3dd2676553c4827048b6ebe39ff0943df",
+    "stale": false
+  },
+  "Bahrain training-institutes-and-centers": {
+    "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/geographical-locations-of-training-institutes-and-centers/exports/json",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:33:07.899054+00:00",
+    "sha256": "e68ea08c1d1a7d3fde9e9ec9b63a3957004d2c27961ce51e3b6a838dfef8a13f",
+    "stale": false
+  },
+  "Bahrain handicraft-centers": {
+    "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/geographical-locations-of-handicraft-centers/exports/json",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:33:11.598961+00:00",
+    "sha256": "cebfd7f6dfc891b71935c8ca826e61c679324db4923455d5f08d61ef73b42d5a",
+    "stale": false
+  },
+  "Bahrain cinemas": {
+    "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/geographical-locations-of-cinemas/exports/json",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:33:14.288258+00:00",
+    "sha256": "422bf568539d0c758cd975cd66caf1675f50faf6926ff0671db7c7acbcdc2467",
+    "stale": false
+  },
+  "Bahrain youth-centers": {
+    "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/geographical-locations-of-youth-centers/exports/json",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:33:17.373893+00:00",
+    "sha256": "774b0e68dcef888f5aca8412cc2979649f7a6a9dec89085e7710abb9c51f1931",
+    "stale": false
+  },
+  "OurAirports": {
+    "url": "https://davidmegginson.github.io/ourairports-data/airports.csv",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:34:49.935898+00:00",
+    "sha256": "23576b3d9fd9b5de36615d2e9f59ffeeeadf98846a4f3a6327134a654c9c391f",
+    "stale": false,
+    "locator": "Small, medium and large airport records only. City rows limited to scheduled service with a named municipality."
+  },
+  "PCBS education": {
+    "url": "https://www.pcbs.gov.ps/media/qyhjk3jc/book2758.pdf",
+    "sha256": "dfb2762051f3f794938d33bf29b6ed847219ecd01ab2f468e270dd78dbeb4d75",
+    "retrieved": "2026-12-30",
+    "locator": "Education and Culture. Basic and secondary schools, ending years. Excludes Israeli municipal and education authority schools. Missing national years after 2023. | SHA-256 of transcribed rows, not publisher file",
+    "cache": "bundled_snapshot",
+    "stale": false,
+    "alternative": true
+  },
+  "Bangladesh UGC public": {
+    "url": "https://www.ugc.gov.bd/universities/public-universities",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T10:59:58.387212+00:00",
+    "sha256": "836979e59fcf5b529126e08c9773a6429ef1f894b25c05bd660f710cc88a6a77",
+    "stale": false
+  },
+  "Bangladesh UGC private": {
+    "url": "https://www.ugc.gov.bd/universities/private-universities",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T11:00:03.228351+00:00",
+    "sha256": "ee8ad046174b3f7c5a9fad73cca5742562114c3bc167677ce701a7449465814c",
+    "stale": false
+  },
+  "Bahrain Religious Domain": {
+    "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/05a-religious-domain-5a/exports/json",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T11:00:06.357816+00:00",
+    "sha256": "f8223600c552f42ea44c4fbe4f8aff944560a21d570259b2b7ca5e6de14077c5",
+    "stale": false
+  },
+  "Bahrain hotels-apartments": {
+    "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/geographical-locations-of-hotels-apartments/exports/json",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T11:00:09.273265+00:00",
+    "sha256": "bbe72de535735ba8084fa5a5ee7f153bfd43cec71c941f3c6695ad2ab8d78f79",
+    "stale": false
+  },
+  "Bahrain restaurants-cafes": {
+    "url": "https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/geographical-locations-of-restaurants-cafes/exports/json",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T11:00:13.307833+00:00",
+    "sha256": "b40ddbcf71ed3eead05a354593bd69fbdf11ef9cb271d5da1e6675de0955e8ce",
+    "stale": false
+  },
+  "Qatar places of worship": {
+    "url": "https://www.data.gov.qa/api/explore/v2.1/catalog/datasets/number-and-types-of-mosques-according-to-municipality/exports/json",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T11:00:16.914173+00:00",
+    "sha256": "3d4ac155cab15252c80d564235d56700a6fdfbe8c554362c3d4233ba0c0af145",
+    "stale": false
+  },
+  "World Bank EG.ELC.ACCS.ZS": {
+    "url": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.ACCS.ZS?format=json&per_page=20000",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T11:00:19.683086+00:00",
+    "sha256": "80c28066953f809d57308ad920ed2a0cb646b9ba4aba370ac1ce026bad1826f3",
+    "stale": false
+  },
+  "World Bank SH.H2O.BASW.ZS": {
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SH.H2O.BASW.ZS?format=json&per_page=20000",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T11:00:22.797339+00:00",
+    "sha256": "be041ec0f51fb999ccbf5a6c2915b3e45e12a1e0c44d676932174064f3a69df5",
+    "stale": false
+  },
+  "World Bank SH.STA.BASS.ZS": {
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SH.STA.BASS.ZS?format=json&per_page=20000",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T11:00:25.552705+00:00",
+    "sha256": "3ae328f036d4e4374e518ac04327c99bf112b859d69dfab2b0aede0698c161fb",
+    "stale": false
+  }
+}

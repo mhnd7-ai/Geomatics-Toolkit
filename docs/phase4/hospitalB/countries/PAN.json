@@ -1,0 +1,71 @@
+{
+  "iso3": "PAN",
+  "country": "Panama",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:pa Panama ministry health annual statistics number hospitals public private total 2026",
+      "leads": [
+        "https://www.inec.gob.pa/publicaciones/Default2.aspx?ID_CATEGORIA=5&ID_SUBCATEGORIA=37",
+        "https://www.inec.gob.pa/archivos/P0705547520250106154441Comentario.pdf#page=1",
+        "https://www.minsa.gob.pa/sites/default/files/publicacion-general/listado_de_instalaciones_de_salud_ano_2024.pdf#page=6"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.contraloria.gob.pa/inec/",
+      "utc": "2026-12-30T22:47:58.246816+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "Cuadro 1, Hospitales. Hospital + centre + post counts checked against all facilities. | SHA-256 of transcribed rows, not publisher file",
+  "review": {
+    "iso3": "PAN",
+    "country": "Panama",
+    "previous": 62,
+    "current": 62,
+    "year": 2025,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Panama INEC",
+    "url": "https://www.inec.gob.pa/archivos/P070554752026082511184901.pdf",
+    "evidence": "countries/PAN.json"
+  },
+  "accepted_evidence": {
+    "iso3": "PAN",
+    "country": "Panama",
+    "hospitals": 62,
+    "year": 2025,
+    "publisher": "Panama INEC",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://www.inec.gob.pa/archivos/P070554752026082511184901.pdf",
+    "evidence": "source validated | bundled_snapshot",
+    "definition": "Cuadro 1, Hospitales. Hospital + centre + post counts checked against all facilities. | SHA-256 of transcribed rows, not publisher file",
+    "office": "http://www.contraloria.gob.pa/inec/",
+    "retrieved": "2026-12-30",
+    "sha256": "646b430b97f670bc54afc6dfa79a4d5fe77b08dbcb214d646496bb6cc18d96ae",
+    "missing_reason": "",
+    "alternative": "http://www.contraloria.gob.pa/inec/",
+    "directory_count": 55,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

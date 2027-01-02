@@ -1,0 +1,93 @@
+{
+  "iso3": "MWI",
+  "country": "Malawi",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:mw Malawi ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.health.gov.mw/downloads/file?path=resources%2FMalawi+Health+Sector+Strategic+Plan+2023_2030.pdf#page=17",
+        "https://www.health.gov.mw/storage/projects/INFECTION%20CONTROL%20WASTE%20MANAGEMENT%20PLAN%20HEPRR%20-%20PROJECT%20P505187%20APPROVED%2028.01.2025.pdf#page=16",
+        "https://dspace.unima.ac.mw/server/api/core/bitstreams/6321d576-9ab8-48e9-8c98-21cbd95aebf9/content#page=19"
+      ]
+    },
+    {
+      "query": "Malawi \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Malawi annual report filetype:pdf",
+      "leads": [
+        "https://dspace.unima.ac.mw/server/api/core/bitstreams/6321d576-9ab8-48e9-8c98-21cbd95aebf9/content#page=19",
+        "https://research.unima.ac.mw/research-theses/theses/Mvula%20P.R.%202024.pdf#page=19",
+        "https://www.unicef.org/esa/media/10521/file/UNICEF-Malawi-Immunization-Nutrition-Supplies-Budget-Process-Mapping-2021.pdf#page=16"
+      ]
+    },
+    {
+      "query": "site:mw Malawi ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.health.gov.mw/downloads/file?path=resources%2FMalawi+Health+Sector+Strategic+Plan+2023_2030.pdf#page=17",
+        "https://dspace.unima.ac.mw/server/api/core/bitstreams/6321d576-9ab8-48e9-8c98-21cbd95aebf9/content#page=19",
+        "https://www.health.gov.mw/storage/projects/INFECTION%20CONTROL%20WASTE%20MANAGEMENT%20PLAN%20HEPRR%20-%20PROJECT%20P505187%20APPROVED%2028.01.2025.pdf#page=16"
+      ]
+    },
+    {
+      "query": "\"Malawi\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.mw",
+      "leads": [
+        "https://cdn.who.int/media/docs/default-source/malaria/world-malaria-reports/world-malaria-report-2024-spreadview.pdf#page=41"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.nsomalawi.mw/",
+      "utc": "2026-12-30T22:47:51.462480+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "MWI",
+    "country": "Malawi",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/MWI.json"
+  },
+  "accepted_evidence": {
+    "iso3": "MWI",
+    "country": "Malawi",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.nsomalawi.mw/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.nsomalawi.mw/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

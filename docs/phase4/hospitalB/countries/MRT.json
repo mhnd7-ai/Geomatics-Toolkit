@@ -1,0 +1,95 @@
+{
+  "iso3": "MRT",
+  "country": "Mauritania",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:mr Mauritania annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://finances.gov.mr/sites/default/files/2026-11/RAPPORT%20SUR%20LES%20%C3%89TABLISSEMENTS%20ET%20SOCI%C3%89T%C3%89S%20PUBLICS%20-%20ANNEXE%2013.pdf#page=48",
+        "https://onmt.mr/wp-content/uploads/2026/01/PNSST-MRT-VERSION-DEFINITIVE-VALIDEE.pdf#page=52",
+        "https://www.economie.gov.mr/sites/default/files/2023-09/NASMO%202022%20Chantier%205%20VF%2027%20SEPT%202023.pdf#page=8"
+      ]
+    },
+    {
+      "query": "Mauritania \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Mauritania annual report filetype:pdf",
+      "leads": [
+        "https://cawtarclearinghouse.org/storage/6218/National-report-on-the-right-to-health-in-Mauritania%2C-towards-achieving-access-to-the-right-to-health.pdf#page=32",
+        "https://www.annd.org/uploads/publications/The_Arab_Watch_Report_2023_-_AWR2023_-_Right_to_Health_-_En.pdf#page=352",
+        "https://www.cawtarclearinghouse.org/storage/6218/National-report-on-the-right-to-health-in-Mauritania%2C-towards-achieving-access-to-the-right-to-health.pdf#page=32"
+      ]
+    },
+    {
+      "query": "site:mr Mauritania annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://finances.gov.mr/sites/default/files/2026-11/RAPPORT%20SUR%20LES%20%C3%89TABLISSEMENTS%20ET%20SOCI%C3%89T%C3%89S%20PUBLICS%20-%20ANNEXE%2013.pdf#page=48",
+        "https://onmt.mr/wp-content/uploads/2026/01/PNSST-MRT-VERSION-DEFINITIVE-VALIDEE.pdf#page=52",
+        "https://www.economie.gov.mr/sites/default/files/2023-09/NASMO%202022%20Chantier%205%20VF%2027%20SEPT%202023.pdf#page=8"
+      ]
+    },
+    {
+      "query": "\"Mauritania\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.mr",
+      "leads": [
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-158th-session-of-the-executive-board-2-february-2026",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ons.mr",
+      "utc": "2026-12-30T22:47:50.336396+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "MRT",
+    "country": "Mauritania",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/MRT.json"
+  },
+  "accepted_evidence": {
+    "iso3": "MRT",
+    "country": "Mauritania",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.ons.mr",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.ons.mr",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,102 @@
+{
+  "iso3": "GNQ",
+  "country": "Equatorial Guinea",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gq Equatorial Guinea ministerio de salud número total de hospitales públicos privados anuario estadístico",
+      "leads": [
+        "https://mpde.gq/wp-content/uploads/2024/05/1.5-Camino-Recorrido-2008-2017.pdf#page=98",
+        "https://mpde.gq/wp-content/uploads/2024/05/1.5-Camino-Recorrido-2008-2017.pdf#page=99",
+        "https://aacapital.gq/2024/10/30/inege-primera-edicion-del-informe-de-hechos-vitales-de-guinea-ecuatorial-2023/"
+      ]
+    },
+    {
+      "query": "Equatorial Guinea \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Equatorial Guinea annual report filetype:pdf",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/099022425125016157/pdf/P179634151ac02033181ed159d5a9ec7a1e.pdf#page=123",
+        "https://p4h.world/app/uploads/2024/10/CRC-1342-Social-Policy-Country-Briefs-33_EquatorialGuinea_pdfa1.x69485.pdf#page=9",
+        "https://documents1.worldbank.org/curated/en/099022425125016157/pdf/P179634151ac02033181ed159d5a9ec7a1e.pdf#page=122"
+      ]
+    },
+    {
+      "query": "site:gq Equatorial Guinea ministerio de salud número total de hospitales públicos privados anuario estadístico before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://mpde.gq/wp-content/uploads/2024/05/1.5-Camino-Recorrido-2008-2017.pdf#page=99",
+        "https://aacapital.gq/2023/12/27/inege-anuario-estadistico-de-guinea-ecuatorial-y-el-informe-de-comercio-exterior-correspondientes-al-ano-2023/",
+        "https://aacapital.gq/2023/12/27/inege-anuario-estadistico-de-guinea-ecuatorial-y-el-informe-de-comercio-exterior-correspondientes-al-ano-2023/amp/"
+      ]
+    },
+    {
+      "query": "\"Equatorial Guinea\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.gq",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures"
+      ]
+    },
+    {
+      "query": "site:inege.gq hospitales regionales numero establecimientos sanitarios hospitales 2023 hospitales provinciales",
+      "leads": [
+        "https://www.inege.gq/",
+        "https://www.inege.gq/products/parachute-coconut-oil-4",
+        "https://www.inege.gq/products/essence-i-love-extreme-crazy-volume-mascara"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.inege.gq/",
+      "utc": "2026-12-30T22:47:22.954679+00:00",
+      "error": "URLError"
+    }
+  ],
+  "decision_note": "Hospital split agrees. Nonhospital detail sums to 445 vs reported 442 and is excluded.",
+  "review": {
+    "iso3": "GNQ",
+    "country": "Equatorial Guinea",
+    "previous": "",
+    "current": 18,
+    "year": 2017,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "legacy",
+    "publisher": "Equatorial Guinea MPDE",
+    "url": "https://mpde.gq/wp-content/uploads/2024/05/1.5-Camino-Recorrido-2008-2017.pdf",
+    "evidence": "countries/GNQ.json"
+  },
+  "accepted_evidence": {
+    "iso3": "GNQ",
+    "country": "Equatorial Guinea",
+    "hospitals": 18,
+    "year": 2017,
+    "publisher": "Equatorial Guinea MPDE",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://mpde.gq/wp-content/uploads/2024/05/1.5-Camino-Recorrido-2008-2017.pdf",
+    "evidence": "source validated | bundled_snapshot",
+    "definition": "OFFICIAL_NATIONAL | Camino Recorrido PDF p.98, Ministry and INEGE 2017. 2 regional, 5 provincial, 11 district. Other nonhospital facilities do not reconcile, excluded. | SHA-256 of transcribed rows, not publisher file",
+    "office": "http://www.inege.gq/",
+    "retrieved": "2026-12-30",
+    "sha256": "6722fd98c8b88020a736671e401383f1c84ac51c6573d3a65cefc9819b294e95",
+    "missing_reason": "",
+    "alternative": "http://www.inege.gq/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

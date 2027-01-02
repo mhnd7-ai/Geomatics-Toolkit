@@ -1,0 +1,94 @@
+{
+  "iso3": "SMR",
+  "country": "San Marino",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:sm San Marino numero di ospedali pubblici privati statistiche 2024",
+      "leads": [
+        "https://gov.sm/pub2/GovSM/dam/jcr%3A112605bf-9a33-4e37-88ed-92c5f794c1bc/Rotary%2015%20gennaio%2024.pdf#page=19",
+        "https://www.sanita.sm/pub2/SanitaSM/dettaglio_notizia.html?idItem=5ddda496-4adf-4fa2-9e5e-81c277c9bc3e",
+        "https://www.gov.sm/pub2/GovSM/dam/jcr%3Ac389fe10-e5c2-4c2a-9287-18fbea506afd/Consulta%20sanitaria%2021%20Gennaio%202025_compressed.pdf#page=37"
+      ]
+    },
+    {
+      "query": "San Marino \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in San Marino annual report filetype:pdf",
+      "leads": [
+        "https://www.unav.edu/documents/30448903/167090281/San%2BMarino.pdf#page=4",
+        "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/total-density-per-100-000-population-hospitals",
+        "https://sam.lrv.lt/public/canonical/1754662493/28157/HEALTH_REAC_14_Hospitals.pdf#page=17"
+      ]
+    },
+    {
+      "query": "site:sm San Marino numero di ospedali pubblici privati statistiche before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://gov.sm/pub1/GovSM/Dipartimenti/Dipartimento-Funzione-Pubblica/Ufficio-Nazionale-di-Statistica.html",
+        "https://old.cdls.sm/sanita-strutture-private-in-crescita-a-san-marino/",
+        "https://www.statistica.sm/pub2/StatisticaSM/en/dam/jcr%3A154851d8-8152-4553-80de-3a19d029b212/Bollettino_202512.pdf#page=34"
+      ]
+    },
+    {
+      "query": "\"San Marino\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.sm",
+      "leads": [
+        "https://www.who.int/teams/digital-health-and-innovation/global-repository-on-national-digital-health-strategies",
+        "https://portal-uat.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/details-concerning-data-exposure-tobacco-smoke"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.upeceds.sm/",
+      "utc": "2026-12-30T22:48:10.303942+00:00",
+      "http": 302
+    }
+  ],
+  "decision_note": "HFA_471 number of hospitals, ALL series, country-specific definitions.",
+  "review": {
+    "iso3": "SMR",
+    "country": "San Marino",
+    "previous": 1,
+    "current": 1,
+    "year": 2014,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "historical",
+    "publisher": "WHO Europe HFA_471",
+    "url": "https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/",
+    "evidence": "countries/SMR.json"
+  },
+  "accepted_evidence": {
+    "iso3": "SMR",
+    "country": "San Marino",
+    "hospitals": 1,
+    "year": 2014,
+    "publisher": "WHO Europe HFA_471",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/",
+    "evidence": "source validated",
+    "definition": "HFA_471 number of hospitals, ALL series, country-specific definitions.",
+    "office": "http://www.upeceds.sm/",
+    "retrieved": "2026-12-30T22:52:11.304937+00:00",
+    "sha256": "fbb39446017cdd9108debc9e78b79c80c4d152239c069befc6767b751b381b03",
+    "missing_reason": "",
+    "alternative": "http://www.upeceds.sm/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

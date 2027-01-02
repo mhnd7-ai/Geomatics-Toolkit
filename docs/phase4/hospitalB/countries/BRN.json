@@ -1,0 +1,71 @@
+{
+  "iso3": "BRN",
+  "country": "Brunei Darussalam",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:bn Brunei Darussalam ministry health annual statistics number hospitals public private total 2025",
+      "leads": [
+        "https://www.deps.gov.bn/wp-content/uploads/2025/10/BDSYB_2024.pdf#page=135",
+        "https://deps.mofe.gov.bn/wp-content/uploads/2025/09/YearBook.pdf#page=135",
+        "https://deps.mofe.gov.bn/DEPD%20Documents%20Library/DOS/BDSYB/BDSYB.pdf#page=12"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.depd.gov.bn/dept_dos.html",
+      "utc": "2026-12-30T22:47:01.805025+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "BDSYB 2024, table 15.1, excludes clinics",
+  "review": {
+    "iso3": "BRN",
+    "country": "Brunei Darussalam",
+    "previous": 7,
+    "current": 7,
+    "year": 2024,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Brunei DEPS",
+    "url": "https://www.deps.gov.bn/wp-content/uploads/2025/10/BDSYB_2024.pdf",
+    "evidence": "countries/BRN.json"
+  },
+  "accepted_evidence": {
+    "iso3": "BRN",
+    "country": "Brunei Darussalam",
+    "hospitals": 7,
+    "year": 2024,
+    "publisher": "Brunei DEPS",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://www.deps.gov.bn/wp-content/uploads/2025/10/BDSYB_2024.pdf",
+    "evidence": "source validated",
+    "definition": "BDSYB 2024, table 15.1, excludes clinics",
+    "office": "http://www.depd.gov.bn/dept_dos.html",
+    "retrieved": "2026-12-30T22:53:04.951703+00:00",
+    "sha256": "03d55be33c2bc2de14c4c019c5f699b794d75d99612fb32c2bde563a1c9538ce",
+    "missing_reason": "",
+    "alternative": "http://www.depd.gov.bn/dept_dos.html",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,220 @@
+{
+  "exit": -15,
+  "resume": {
+    "seconds": 17.188197488998412,
+    "values": [
+      516,
+      516
+    ],
+    "events": [
+      "cache_usage",
+      "hit",
+      "page",
+      "script",
+      "page",
+      "document",
+      "primary",
+      "stored",
+      "page"
+    ],
+    "cache": {
+      "entries": 2,
+      "compressed_bytes": 1152,
+      "file_bytes": 12288
+    }
+  },
+  "corrupt": {
+    "seconds": 17.15437646400096,
+    "values": [
+      516,
+      516
+    ],
+    "events": [
+      "cache_usage",
+      "hit",
+      "page",
+      "corrupt",
+      "script",
+      "page",
+      "document",
+      "primary",
+      "stored",
+      "page"
+    ],
+    "cache": {
+      "entries": 2,
+      "compressed_bytes": 1152,
+      "file_bytes": 12288
+    }
+  },
+  "warm": {
+    "seconds": 0.3493586030017468,
+    "values": [
+      516,
+      516
+    ],
+    "events": [
+      "cache_usage",
+      "hit",
+      "page",
+      "hit",
+      "page"
+    ],
+    "cache": {
+      "entries": 2,
+      "compressed_bytes": 1152,
+      "file_bytes": 12288
+    }
+  },
+  "low_disk": {
+    "seconds": 35.65596845500113,
+    "values": [
+      516,
+      516
+    ],
+    "events": [
+      "cache_usage",
+      "fallback",
+      "script",
+      "page",
+      "document",
+      "primary",
+      "page",
+      "fallback",
+      "script",
+      "page",
+      "document",
+      "primary",
+      "page"
+    ],
+    "cache": {
+      "entries": 2,
+      "compressed_bytes": 1152,
+      "file_bytes": 12288
+    }
+  },
+  "timeout": {
+    "seconds": 29.15441101799661,
+    "values": [
+      121,
+      120
+    ],
+    "events": [
+      "cache_usage",
+      "script",
+      "page",
+      "document",
+      "primary",
+      "grid_and_prose",
+      "routing",
+      "model_unavailable",
+      "fallback",
+      "script",
+      "page",
+      "document",
+      "page"
+    ],
+    "cache": {
+      "entries": 2,
+      "compressed_bytes": 1152,
+      "file_bytes": 12288
+    }
+  },
+  "recovered": {
+    "seconds": 54.73166127199511,
+    "values": [
+      121,
+      120,
+      119
+    ],
+    "events": [
+      "cache_usage",
+      "script",
+      "page",
+      "document",
+      "primary",
+      "grid_and_prose",
+      "routing",
+      "models",
+      "stored",
+      "page"
+    ],
+    "cache": {
+      "entries": 3,
+      "compressed_bytes": 2943,
+      "file_bytes": 12288
+    }
+  },
+  "absent": {
+    "seconds": 18.766738179998356,
+    "values": [
+      121,
+      120
+    ],
+    "events": [
+      "cache_usage",
+      "script",
+      "page",
+      "document",
+      "primary",
+      "grid_and_prose",
+      "skip_model",
+      "stored",
+      "page"
+    ],
+    "cache": {
+      "entries": 4,
+      "compressed_bytes": 3572,
+      "file_bytes": 20480
+    }
+  },
+  "cold": {
+    "plan": "b51c3491b30b1a799eb7fc1dec08964f4cb1d447ab61303be6734343c1012111",
+    "state": "review required",
+    "etag": "\"860ef6-64715c5324c10\"",
+    "modified": "Mon, 29 Dec 2025 11:44:48 GMT",
+    "url": "https://dosweb.dos.gov.jo/databank/JordanInFigures/Jorinfo_2024.pdf",
+    "sha": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+    "online_success": 1798776042.2597141,
+    "cache": "download",
+    "errors": [],
+    "changed_source": false
+  },
+  "schedule": {
+    "state": "not due"
+  },
+  "validation": {
+    "plan": "b51c3491b30b1a799eb7fc1dec08964f4cb1d447ab61303be6734343c1012111",
+    "state": "unchanged",
+    "etag": "\"860ef6-64715c5324c10\"",
+    "modified": "Mon, 29 Dec 2025 11:44:48 GMT",
+    "url": "https://dosweb.dos.gov.jo/databank/JordanInFigures/Jorinfo_2024.pdf",
+    "sha": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+    "online_success": 1798776047.3452127,
+    "cache": "revalidated",
+    "errors": [],
+    "changed_source": false
+  },
+  "offline": {
+    "plan": "b51c3491b30b1a799eb7fc1dec08964f4cb1d447ab61303be6734343c1012111",
+    "state": "unchanged",
+    "etag": "\"860ef6-64715c5324c10\"",
+    "modified": "Mon, 29 Dec 2025 11:44:48 GMT",
+    "url": "https://dosweb.dos.gov.jo/databank/JordanInFigures/Jorinfo_2024.pdf",
+    "sha": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d",
+    "online_success": 0,
+    "cache": "hit",
+    "errors": [],
+    "changed_source": false
+  },
+  "interruption": {
+    "state": "failed",
+    "errors": [
+      {
+        "url": "https://dosweb.dos.gov.jo/databank/JordanInFigures/Jorinfo_2024.pdf",
+        "reason": "simulated disconnection"
+      }
+    ],
+    "retained": "c57b499c1fc0599c2b83fa8bd0663af4b19da81c146b5cd528aaf30f0d57d25d"
+  }
+}

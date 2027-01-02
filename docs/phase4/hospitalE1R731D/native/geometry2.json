@@ -1,0 +1,105 @@
+{
+  "mode": "geometry",
+  "iso": "OMN",
+  "file": "OMN.pdf",
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 3,
+  "unlabelled_same_page": 0,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 94,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "ءابطأ� No. of Hospitals",
+      "ownership": [],
+      "method": "pdf-image-text-layer",
+      "rule": "year strip",
+      "cell_box": [
+        7210.313,
+        1726.146,
+        7254.41,
+        1911.566
+      ],
+      "table_box": [
+        251.576,
+        1609.112,
+        9748.019,
+        1963.091
+      ],
+      "area": ""
+    },
+    {
+      "value": 92,
+      "year": 2023,
+      "calendar": "gregorian",
+      "raw_year": "2023",
+      "header": "ءابطأ� No. of Hospitals",
+      "ownership": [],
+      "method": "pdf-image-text-layer",
+      "rule": "year strip",
+      "cell_box": [
+        7388.863,
+        1726.146,
+        7432.96,
+        1911.566
+      ],
+      "table_box": [
+        251.576,
+        1609.112,
+        9748.019,
+        1963.091
+      ],
+      "area": ""
+    },
+    {
+      "value": 91,
+      "year": 2022,
+      "calendar": "gregorian",
+      "raw_year": "2022",
+      "header": "ءابطأ� No. of Hospitals",
+      "ownership": [],
+      "method": "pdf-image-text-layer",
+      "rule": "year strip",
+      "cell_box": [
+        7567.413,
+        1726.146,
+        7611.51,
+        1911.566
+      ],
+      "table_box": [
+        251.576,
+        1609.112,
+        9748.019,
+        1963.091
+      ],
+      "area": ""
+    }
+  ],
+  "seconds": 0.502,
+  "rss_kib": 27680,
+  "child_kib": 24148,
+  "pages_checked": 2,
+  "sources": {
+    "pdf-image-text-layer": 3
+  },
+  "pages_with_records": [
+    2
+  ],
+  "inventory": {
+    "event": "document",
+    "page": 2,
+    "inventory": {
+      "image-text-layer": 2
+    },
+    "classification": "image-text-layer"
+  },
+  "diagnostics": [],
+  "cpu_seconds": 0.242,
+  "quarantine_cells": [],
+  "structured_cells": 0,
+  "quarantine": 0
+}

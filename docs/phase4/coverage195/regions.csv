@@ -1,0 +1,171 @@
+﻿iso,area,indicator,year,value,source
+EGY,Alexandria,hospitals,2024,137,CAPMAS hospitals
+EGY,Aswan,hospitals,2024,25,CAPMAS hospitals
+EGY,Asyut,hospitals,2024,75,CAPMAS hospitals
+EGY,Behera,hospitals,2024,73,CAPMAS hospitals
+EGY,Beni Suef,hospitals,2024,27,CAPMAS hospitals
+EGY,Cairo,hospitals,2024,371,CAPMAS hospitals
+EGY,Dakahlia,hospitals,2024,188,CAPMAS hospitals
+EGY,Damietta,hospitals,2024,34,CAPMAS hospitals
+EGY,El Wadi El Gidid,hospitals,2024,15,CAPMAS hospitals
+EGY,Fayoum,hospitals,2024,24,CAPMAS hospitals
+EGY,Gharbia,hospitals,2024,112,CAPMAS hospitals
+EGY,Giza,hospitals,2024,166,CAPMAS hospitals
+EGY,Ismailia,hospitals,2024,47,CAPMAS hospitals
+EGY,Kafr El Sheikh,hospitals,2024,54,CAPMAS hospitals
+EGY,Kalyoubia,hospitals,2024,72,CAPMAS hospitals
+EGY,Luxor,hospitals,2024,7,CAPMAS hospitals
+EGY,Matrouh,hospitals,2024,19,CAPMAS hospitals
+EGY,Menia,hospitals,2024,54,CAPMAS hospitals
+EGY,Menoufia,hospitals,2024,79,CAPMAS hospitals
+EGY,North Sinai,hospitals,2024,13,CAPMAS hospitals
+EGY,Port Said,hospitals,2024,19,CAPMAS hospitals
+EGY,Qena,hospitals,2024,29,CAPMAS hospitals
+EGY,Red Sea,hospitals,2024,23,CAPMAS hospitals
+EGY,Sharkia,hospitals,2024,83,CAPMAS hospitals
+EGY,Sohag,hospitals,2024,55,CAPMAS hospitals
+EGY,South Sinai,hospitals,2024,8,CAPMAS hospitals
+EGY,Suez,hospitals,2024,21,CAPMAS hospitals
+USA,AK,medicare_ids_release_year,2026,25,CMS records
+USA,AL,medicare_ids_release_year,2026,99,CMS records
+USA,AR,medicare_ids_release_year,2026,90,CMS records
+USA,AS,medicare_ids_release_year,2026,1,CMS records
+USA,AZ,medicare_ids_release_year,2026,108,CMS records
+USA,CA,medicare_ids_release_year,2026,378,CMS records
+USA,CO,medicare_ids_release_year,2026,96,CMS records
+USA,CT,medicare_ids_release_year,2026,36,CMS records
+USA,DC,medicare_ids_release_year,2026,11,CMS records
+USA,DE,medicare_ids_release_year,2026,13,CMS records
+USA,FL,medicare_ids_release_year,2026,223,CMS records
+USA,GA,medicare_ids_release_year,2026,148,CMS records
+USA,GU,medicare_ids_release_year,2026,2,CMS records
+USA,HI,medicare_ids_release_year,2026,23,CMS records
+USA,IA,medicare_ids_release_year,2026,118,CMS records
+USA,ID,medicare_ids_release_year,2026,49,CMS records
+USA,IL,medicare_ids_release_year,2026,193,CMS records
+USA,IN,medicare_ids_release_year,2026,145,CMS records
+USA,KS,medicare_ids_release_year,2026,139,CMS records
+USA,KY,medicare_ids_release_year,2026,103,CMS records
+USA,LA,medicare_ids_release_year,2026,162,CMS records
+USA,MA,medicare_ids_release_year,2026,85,CMS records
+USA,MD,medicare_ids_release_year,2026,56,CMS records
+USA,ME,medicare_ids_release_year,2026,36,CMS records
+USA,MI,medicare_ids_release_year,2026,150,CMS records
+USA,MN,medicare_ids_release_year,2026,136,CMS records
+USA,MO,medicare_ids_release_year,2026,119,CMS records
+USA,MP,medicare_ids_release_year,2026,1,CMS records
+USA,MS,medicare_ids_release_year,2026,109,CMS records
+USA,MT,medicare_ids_release_year,2026,63,CMS records
+USA,NC,medicare_ids_release_year,2026,121,CMS records
+USA,ND,medicare_ids_release_year,2026,47,CMS records
+USA,NE,medicare_ids_release_year,2026,93,CMS records
+USA,NH,medicare_ids_release_year,2026,27,CMS records
+USA,NJ,medicare_ids_release_year,2026,79,CMS records
+USA,NM,medicare_ids_release_year,2026,45,CMS records
+USA,NV,medicare_ids_release_year,2026,46,CMS records
+USA,NY,medicare_ids_release_year,2026,193,CMS records
+USA,OH,medicare_ids_release_year,2026,193,CMS records
+USA,OK,medicare_ids_release_year,2026,135,CMS records
+USA,OR,medicare_ids_release_year,2026,62,CMS records
+USA,PA,medicare_ids_release_year,2026,188,CMS records
+USA,PR,medicare_ids_release_year,2026,59,CMS records
+USA,RI,medicare_ids_release_year,2026,13,CMS records
+USA,SC,medicare_ids_release_year,2026,66,CMS records
+USA,SD,medicare_ids_release_year,2026,61,CMS records
+USA,TN,medicare_ids_release_year,2026,121,CMS records
+USA,TX,medicare_ids_release_year,2026,470,CMS records
+USA,UT,medicare_ids_release_year,2026,52,CMS records
+USA,VA,medicare_ids_release_year,2026,98,CMS records
+USA,VI,medicare_ids_release_year,2026,2,CMS records
+USA,VT,medicare_ids_release_year,2026,17,CMS records
+USA,WA,medicare_ids_release_year,2026,101,CMS records
+USA,WI,medicare_ids_release_year,2026,143,CMS records
+USA,WV,medicare_ids_release_year,2026,55,CMS records
+USA,WY,medicare_ids_release_year,2026,31,CMS records
+BRA,Acre,population_estimate,2026,887794,IBGE 6579
+BRA,Alagoas,population_estimate,2026,3221128,IBGE 6579
+BRA,Amapá,population_estimate,2026,809953,IBGE 6579
+BRA,Amazonas,population_estimate,2026,4360926,IBGE 6579
+BRA,Bahia,population_estimate,2026,14889472,IBGE 6579
+BRA,Ceará,population_estimate,2026,9302211,IBGE 6579
+BRA,Distrito Federal,population_estimate,2026,3009996,IBGE 6579
+BRA,Espírito Santo,population_estimate,2026,4150692,IBGE 6579
+BRA,Goiás,population_estimate,2026,7495033,IBGE 6579
+BRA,Maranhão,population_estimate,2026,7024557,IBGE 6579
+BRA,Mato Grosso,population_estimate,2026,3950330,IBGE 6579
+BRA,Mato Grosso do Sul,population_estimate,2026,2946317,IBGE 6579
+BRA,Minas Gerais,population_estimate,2026,21460311,IBGE 6579
+BRA,Paraná,population_estimate,2026,11952456,IBGE 6579
+BRA,Paraíba,population_estimate,2026,4182828,IBGE 6579
+BRA,Pará,population_estimate,2026,8756324,IBGE 6579
+BRA,Pernambuco,population_estimate,2026,9583176,IBGE 6579
+BRA,Piauí,population_estimate,2026,3392617,IBGE 6579
+BRA,Rio Grande do Norte,population_estimate,2026,3463737,IBGE 6579
+BRA,Rio Grande do Sul,population_estimate,2026,11233317,IBGE 6579
+BRA,Rio de Janeiro,population_estimate,2026,17225410,IBGE 6579
+BRA,Rondônia,population_estimate,2026,1757338,IBGE 6579
+BRA,Roraima,population_estimate,2026,761012,IBGE 6579
+BRA,Santa Catarina,population_estimate,2026,8312759,IBGE 6579
+BRA,Sergipe,population_estimate,2026,2307255,IBGE 6579
+BRA,São Paulo,population_estimate,2026,46179008,IBGE 6579
+BRA,Tocantins,population_estimate,2026,1595994,IBGE 6579
+MYS,Johor,public_beds,2024,5448,MY MOH
+MYS,Kedah,public_beds,2024,2919,MY MOH
+MYS,Kelantan,public_beds,2024,2987,MY MOH
+MYS,Melaka,public_beds,2024,1349,MY MOH
+MYS,Negeri Sembilan,public_beds,2024,1977,MY MOH
+MYS,Pahang,public_beds,2024,2646,MY MOH
+MYS,Perak,public_beds,2024,6021,MY MOH
+MYS,Perlis,public_beds,2024,517,MY MOH
+MYS,Pulau Pinang,public_beds,2024,2129,MY MOH
+MYS,Sabah,public_beds,2024,5097,MY MOH
+MYS,Sarawak,public_beds,2024,4189,MY MOH
+MYS,Selangor,public_beds,2024,8334,MY MOH
+MYS,Terengganu,public_beds,2024,1971,MY MOH
+MYS,W.P. Kuala Lumpur,public_beds,2024,5498,MY MOH
+MYS,W.P. Labuan,public_beds,2024,122,MY MOH
+MYS,W.P. Putrajaya,public_beds,2024,844,MY MOH
+IND,Andaman & Nicobar Islands,government_hospitals_unreconciled,2022,30,RBI Table 24
+IND,Andhra Pradesh,government_hospitals_unreconciled,2022,1967,RBI Table 24
+IND,Arunachal Pradesh,government_hospitals_unreconciled,2022,184,RBI Table 24
+IND,Assam,government_hospitals_unreconciled,2022,1340,RBI Table 24
+IND,Bihar,government_hospitals_unreconciled,2022,1862,RBI Table 24
+IND,Chandigarh,government_hospitals_unreconciled,2022,54,RBI Table 24
+IND,Chhattisgarh,government_hospitals_unreconciled,2022,247,RBI Table 24
+IND,Dadra & Nagar Haveli & Daman & Diu,government_hospitals_unreconciled,2022,15,RBI Table 24
+IND,Delhi,government_hospitals_unreconciled,2022,114,RBI Table 24
+IND,Goa,government_hospitals_unreconciled,2022,46,RBI Table 24
+IND,Gujarat,government_hospitals_unreconciled,2022,2300,RBI Table 24
+IND,Haryana,government_hospitals_unreconciled,2022,655,RBI Table 24
+IND,Himachal Pradesh,government_hospitals_unreconciled,2022,803,RBI Table 24
+IND,Jammu & kashmir,government_hospitals_unreconciled,2022,1810,RBI Table 24
+IND,Jharkhand,government_hospitals_unreconciled,2022,4428,RBI Table 24
+IND,Karnataka,government_hospitals_unreconciled,2022,2986,RBI Table 24
+IND,Kerala,government_hospitals_unreconciled,2022,1287,RBI Table 24
+IND,Ladakh,government_hospitals_unreconciled,2022,44,RBI Table 24
+IND,Lakshadweep,government_hospitals_unreconciled,2022,10,RBI Table 24
+IND,Madhya Pradesh,government_hospitals_unreconciled,2022,465,RBI Table 24
+IND,Maharashtra,government_hospitals_unreconciled,2022,512,RBI Table 24
+IND,Manipur,government_hospitals_unreconciled,2022,11,RBI Table 24
+IND,Meghalaya,government_hospitals_unreconciled,2022,161,RBI Table 24
+IND,Mizoram,government_hospitals_unreconciled,2022,94,RBI Table 24
+IND,Nagaland,government_hospitals_unreconciled,2022,171,RBI Table 24
+IND,Odisha,government_hospitals_unreconciled,2022,1850,RBI Table 24
+IND,Puducherry,government_hospitals_unreconciled,2022,137,RBI Table 24
+IND,Punjab,government_hospitals_unreconciled,2022,675,RBI Table 24
+IND,Rajasthan,government_hospitals_unreconciled,2022,3236,RBI Table 24
+IND,Sikkim,government_hospitals_unreconciled,2022,36,RBI Table 24
+IND,Tamil Nadu,government_hospitals_unreconciled,2022,2644,RBI Table 24
+IND,Telangana,government_hospitals_unreconciled,2022,1101,RBI Table 24
+IND,Tripura,government_hospitals_unreconciled,2022,170,RBI Table 24
+IND,Uttar Pradesh,government_hospitals_unreconciled,2022,4942,RBI Table 24
+IND,Uttarakhand,government_hospitals_unreconciled,2022,696,RBI Table 24
+IND,West Bengal,government_hospitals_unreconciled,2022,1510,RBI Table 24
+AUS,AUSTRALIAN CAPITAL TERRITORY,operational_ambulance_station_records,,9,Geoscience Australia
+AUS,NEW SOUTH WALES,operational_ambulance_station_records,,232,Geoscience Australia
+AUS,NORTHERN TERRITORY,operational_ambulance_station_records,,5,Geoscience Australia
+AUS,QUEENSLAND,operational_ambulance_station_records,,290,Geoscience Australia
+AUS,SOUTH AUSTRALIA,operational_ambulance_station_records,,165,Geoscience Australia
+AUS,TASMANIA,operational_ambulance_station_records,,45,Geoscience Australia
+AUS,VICTORIA,operational_ambulance_station_records,,251,Geoscience Australia
+AUS,WESTERN AUSTRALIA,operational_ambulance_station_records,,173,Geoscience Australia

@@ -1,0 +1,71 @@
+{
+  "iso3": "UZB",
+  "country": "Uzbekistan",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:uz Uzbekistan ministry health annual statistics number hospitals public private total 2025",
+      "leads": [
+        "https://siat.stat.uz/data/2456/?lang=en",
+        "https://stat.uz/en/press-center/news-of-committee/65002-ajsi-viloyatda-shifokhonalar-soni-k-p-4",
+        "https://stat.uz/en/press-center/news-of-committee/63870-zbekistonda-khususij-shifokhonalar-soni-k-pajmo-da-4"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.stat.uz",
+      "utc": "2026-12-30T22:48:22.162847+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "Number of hospitals, January 1 (including unallocated)",
+  "review": {
+    "iso3": "UZB",
+    "country": "Uzbekistan",
+    "previous": 1432,
+    "current": 1432,
+    "year": 2024,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Uzbekistan Statistics Agency",
+    "url": "https://stat.uz/img/eng_zdravookhraneniya_2024-ch_p65538.pdf",
+    "evidence": "countries/UZB.json"
+  },
+  "accepted_evidence": {
+    "iso3": "UZB",
+    "country": "Uzbekistan",
+    "hospitals": 1432,
+    "year": 2024,
+    "publisher": "Uzbekistan Statistics Agency",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://stat.uz/img/eng_zdravookhraneniya_2024-ch_p65538.pdf",
+    "evidence": "source validated",
+    "definition": "Number of hospitals, January 1 (including unallocated)",
+    "office": "http://www.stat.uz",
+    "retrieved": "2026-12-30T22:54:26.626551+00:00",
+    "sha256": "c6ff0365a54fc28d3e38492001afa2ca1bb3b7d81abcbea9694b0b1d474d30a0",
+    "missing_reason": "",
+    "alternative": "http://www.stat.uz",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

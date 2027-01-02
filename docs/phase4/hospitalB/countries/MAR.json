@@ -1,0 +1,128 @@
+{
+  "iso3": "MAR",
+  "country": "Morocco",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:sante.gov.ma Morocco annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://www.sante.gov.ma/Documents/2026/06/Sante%20en%20chiffre%202024%20VF.pdf#page=21",
+        "https://www.sante.gov.ma/Documents/2026/06/Sante%20en%20chiffre%202024%20VF.pdf#page=52",
+        "https://www.sante.gov.ma/EtsSante/pages/default.aspx"
+      ]
+    },
+    {
+      "query": "site:ma عدد المستشفيات بالمغرب العمومية والخاصة المجموع مصحات",
+      "leads": [
+        "https://conseil-concurrence.ma/wp-content/uploads/2023/10/Avis-du-Conseil-de-la-Concurrence-Avis-A.4.22-AR.pdf#page=23",
+        "https://www.sante.gov.ma/Documents/2021/05/Enqu%C3%AAte%20Nationale%20sur%20la%20Population%20et%20la%20Sant%C3%A9%20Familiale%202018%20%28%C3%A9dition%20Mars%202020%29%28version%20Arabe%29.pdf#page=35",
+        "https://www.sante.gov.ma/Documents/2023/03/Sante%20en%20chiffre%202021%20VF%20%281%29.pdf#page=21"
+      ]
+    },
+    {
+      "query": "site:sante.gov.ma Morocco annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.sante.gov.ma/Documents/2026/06/Sante%20en%20chiffre%202024%20VF.pdf#page=52",
+        "https://www.sante.gov.ma/EtsSante/pages/default.aspx",
+        "https://www.sante.gov.ma/Documents/2023/03/Sante%20en%20chiffre%202021%20VF%20%281%29.pdf#page=21"
+      ]
+    },
+    {
+      "query": "\"Morocco\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.ma",
+      "leads": [
+        "https://www.cg.gov.ma/en/node/10965"
+      ]
+    },
+    {
+      "query": "site:sante.gov.ma nombre cliniques privées lits hôpitaux publics carte sanitaire Maroc 2023",
+      "leads": [
+        "https://www.sante.gov.ma/Documents/2025/02/Sante%20en%20chiffre%202023%20VF%20%281%29.pdf#page=23",
+        "https://www.sante.gov.ma/Publications/Etudes_enquete/Documents/2025/Comptes%20Nationaux%20de%20la%20Sant%C3%A9%20-2022.pdf#page=38",
+        "https://www.sante.gov.ma/documents/2025/01/sante%20en%20chiffre%202023%20Vf.pdf#page=23"
+      ]
+    },
+    {
+      "query": "site:sante.gov.ma registre agrément hôpitaux privés assurance maladie hôpitaux publics",
+      "leads": [
+        "https://www.sante.gov.ma/Reglementation/ramed/Documents/livre%20III.pdf#page=1",
+        "https://www.sante.gov.ma/Reglementation/Cov_Med/Documents/QU%20-%20RE%20-%20AMO.pdf#page=8",
+        "https://www.sante.gov.ma/Pages/Communiques.aspx?IDCom=230"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.hcp.ma/",
+      "utc": "2026-12-30T22:47:42.888130+00:00",
+      "http": 200,
+      "sha256": "3151b0d2c8526172e911b8c4817574753b0361c9c149c5cb9560c9bab31ada73",
+      "links": [
+        "https://www.hcp.ma/Revenu-conditions-de-vie_r443.html",
+        "https://www.hcp.ma/",
+        "https://www.hcp.ma/Bases-de-donnees_r631.html",
+        "https://www.hcp.ma/Calendrier-des-publications_r630.html",
+        "https://www.hcp.ma/Le-Haut-Commissariat-au-Plan-et-Statistics-Denmark-consolident-leur-partenariat-et-ouvrent-de-nouvelles-perspectives-de_a4372.html",
+        "https://www.hcp.ma/Micro-donnees-Open-data_r632.html",
+        "https://www.hcp.ma/Videos-Conference-a-l-occasion-de-la-journee-mondiale-de-la-statistique-2025_a4193.html",
+        "https://www.hcp.ma/downloads/?tag=Derni%C3%A8res+parutions",
+        "https://www.hcp.ma/downloads/?tag=Dernières+parutions",
+        "https://www.hcp.ma/downloads/?tag=Publications+g%C3%A9n%C3%A9rales",
+        "https://www.hcp.ma/downloads/?tag=Publications+th%C3%A9matiques"
+      ]
+    },
+    {
+      "url": "https://www.hcp.ma/sitemap.xml",
+      "utc": "2026-12-30T22:47:46.130669+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "Public hospital distribution and private clinics use different facility definitions.",
+  "review": {
+    "iso3": "MAR",
+    "country": "Morocco",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/MAR.json"
+  },
+  "accepted_evidence": {
+    "iso3": "MAR",
+    "country": "Morocco",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.hcp.ma/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.hcp.ma/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

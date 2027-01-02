@@ -1,0 +1,83 @@
+{
+  "MYS": {
+    "note": "Reviewed Health Facts 2024, p.2. Use named Hospital rows only.",
+    "query": "site:moh.gov.my Malaysia hospitals Health Facts 2023 total private hospitals non MOH hospitals number hospitals",
+    "leads": [
+      "https://www.moh.gov.my/images/04-penerbitan/health-facts/Health_Facts_2024_updt_23012025.pdf#page=2",
+      "https://myhdw.moh.gov.my/public/documents/20186/150089/Annual%2BReport%2B2025/602b4c61-baa9-4ff0-b841-94029f75881a?version=1.0#page=16",
+      "https://www.moh.gov.my/images/04-penerbitan/laporan-tahunan/MOH%20ANNUAL%20REPORT%202025%20PORTAL%20NEW.pdf#page=16"
+    ]
+  },
+  "BLZ": {
+    "note": "Dated ownership split in the indexed offering memorandum. Direct PDF unavailable.",
+    "query": "site:gov.bz seven public and eight private hospitals \"As of\" Belize medical doctors hospital beds Belize health statistical hospital 360",
+    "leads": [
+      "https://mof.gov.bz/wp-content/uploads/2023/09/belize-offering-memorandum-final.pdf#page=41",
+      "https://mof.gov.bz/wp-content/uploads/2024/04/APPROVED-ESTIMATES-OF-REVENUE-AND-EXPENDITURE-FOR-FISCAL-YEAR-2024-25.pdf#page=125",
+      "https://www.pressoffice.gov.bz/wp-content/uploads/2019/12/Jan-25-PR009-24-Cabinet-Brief.pdf#page=1"
+    ]
+  },
+  "LKA": {
+    "note": "Private registrations alone do not establish the total.",
+    "query": "site:health.gov.lk Sri Lanka \"private hospitals\" \"total number of hospitals\" public private 2022",
+    "leads": [
+      "https://www.health.gov.lk/wp-content/uploads/2022/10/English-Performence-Progress-Report-compressed.pdf#page=326",
+      "https://www.health.gov.lk/wp-content/uploads/2023/12/P-P-Report-2023-English_compressed.pdf#page=259",
+      "https://previousmoh.health.gov.lk/moh_final/english/public/elfinder/files/publications/2018/SARA%20Sri%20Lanka%202017%20REPORT.pdf#page=48"
+    ]
+  },
+  "JAM": {
+    "note": "Sector breakdown located, no single confirmed stock reference date in reviewed passages.",
+    "query": "site:gov.jm number of hospitals \"private hospitals\" \"public hospitals\" Jamaica public private 2021 hospital facilities",
+    "leads": [
+      "https://auditorgeneral.gov.jm/wp-content/uploads/2023/05/Performance-Audit-Report-MoHW.pdf#page=34",
+      "https://jis.gov.jm/jamaica-has-proud-track-record-in-healthcare-delivery/",
+      "https://www.nepa.gov.jm/sites/default/files/2019-12/ferry_proje.pdf#page=15"
+    ]
+  },
+  "GHA": {
+    "note": "Local figures and service percentages do not establish the total.",
+    "query": "site:gov.gh \"total number of hospitals\" Ghana government hospitals private 2022 facilities breakdown",
+    "leads": [
+      "https://mofep.gov.gh/sites/default/files/composite-budget/2026/UE/Builsa_North.pdf#page=11",
+      "https://www.moh.gov.gh/wp-content/uploads/2022/08/HSMTDP_2022-2025.docx14.pdf#page=62",
+      "https://ndpc.gov.gh/media/Results_Framework_of_MTNDPF_2026-2029__FINAL_v4.pdf#page=36"
+    ]
+  },
+  "DZA": {
+    "note": "Algiers wilaya scope only.",
+    "query": "site:gov.dz Algérie \"nombre total\" hôpitaux publics privés établissements hospitaliers statistiques hôpitaux 2023",
+    "leads": [
+      "https://alger.mta.gov.dz/wp-content/uploads/sites/6/2022/03/ANNUAIRE-STATISTIQUE-DE-LA-WILAYA-DALGER-2020.pdf#page=64",
+      "https://www.mf.gov.dz/images/pdf/Revue_de_presse/Aout23/revue_de_presse_du_15_aout_2023.pdf#page=2",
+      "https://www.industrie.gov.dz/wp-content/uploads/documents/bis/BIS-2023-04-42.pdf#page=8"
+    ]
+  },
+  "NPL": {
+    "note": "Insurance participation, not an exhaustive inventory.",
+    "query": "site:gov.np \"private hospitals\" \"total\" Nepal number hospitals national census all hospitals 2021",
+    "leads": [
+      "https://hmis.gov.np/media/40/Annual-Health-Report-208081_compressed.pdf#page=45",
+      "https://giwmscdnone.gov.np/media/app/public/306/posts/1714375785_63.pdf#page=8",
+      "https://mohp.gov.np/uploads/Resources/Nepal%20Health%20Facility%20Survey%202021.pdf#page=36"
+    ]
+  },
+  "MNG": {
+    "note": "Private hospital subset and international comparisons.",
+    "query": "site:gov.mn \"number of hospitals\" private Mongolia total hospitals 2022",
+    "leads": [
+      "https://hdc.gov.mn/media/files/buteeliin%20tovchoo%202023%20emezbsa.pdf#page=138",
+      "https://hdc.gov.mn/media/files/last_eruul%20mendiin%20uzuulelt%202023_english_laast-8.13_8lAJzIZ.pdf#page=89",
+      "https://hdc.gov.mn/media/files/ilovepdf_merged%20%281%29.pdf#page=138"
+    ]
+  },
+  "BRB": {
+    "note": "Infrastructure plan, not an inventory.",
+    "query": "site:gov.bb Barbados total number of hospitals \"private hospitals\" Barbados country health profile health system 2019",
+    "leads": [
+      "https://pmo.gov.bb/wp-content/uploads/2024/11/Barbados-Investment-Plan.pdf#page=20",
+      "https://pmo.gov.bb/wp-content/uploads/2024/11/Barbados-Investment-Plan.pdf#page=23",
+      "https://oag.gov.bb/attachments/Health%20Services%20%28Amendment%29%20Act%2C%202015-18.pdf#page=4"
+    ]
+  }
+}

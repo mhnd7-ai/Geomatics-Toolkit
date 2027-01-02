@@ -1,0 +1,89 @@
+{
+  "iso3": "KIR",
+  "country": "Kiribati",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:int Kiribati ministry health annual statistics number hospitals public private total 2026",
+      "leads": [
+        "https://extranet.who.int/fctcapps/sites/default/files/2024-04/391_KIR%20MHMS%20strategic%20plan%20FINAL%20%2814Oct2022%29.pdf#page=16",
+        "https://extranet.who.int/fctcapps/sites/default/files/2024-07/391_KIR%20MHMS%20strategic%20plan%20FINAL%20%2814Oct2022%29.pdf#page=16",
+        "https://prdrse4all.spc.int/sites/default/files/kiribati-census-atlas-2022.pdf#page=85"
+      ]
+    },
+    {
+      "query": "site:int Kiribati ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://extranet.who.int/fctcapps/sites/default/files/2024-04/391_KIR%20MHMS%20strategic%20plan%20FINAL%20%2814Oct2022%29.pdf#page=16",
+        "https://extranet.who.int/fctcapps/sites/default/files/2024-07/391_KIR%20MHMS%20strategic%20plan%20FINAL%20%2814Oct2022%29.pdf#page=16",
+        "https://prdrse4all.spc.int/sites/default/files/kiribati-census-atlas-2022.pdf#page=85"
+      ]
+    },
+    {
+      "query": "\"Kiribati\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.int",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/details-concerning-data-exposure-tobacco-smoke"
+      ]
+    },
+    {
+      "query": "site:gov.ki \"four hospitals\" health statistics hospitals in 2023",
+      "leads": [
+        "https://mfed.gov.ki/sites/default/files/2025-09/KDP%202024-2027_Launched_17.09.25_3.pdf#page=81",
+        "https://mfed.gov.ki/sites/default/files/2025-06/Microsoft%20Word%20-%20Kiribati%20health%20service%20delivery%20profile_V5.docx%20-%20Health%20Service%20Delivery%20Profile%202012.pdf#page=3",
+        "https://mict.gov.ki/sites/default/files/publications/Kiribati_Digital_ESMP_Appraisal.pdf#page=16"
+      ]
+    }
+  ],
+  "index_checks": [],
+  "decision_note": "KDP 2024–27 p.81. Tungaru Central, London Kiritimati, Betio and Southern Kiribati. 2025 publication snapshot. | SHA-256 of transcribed rows, not publisher file",
+  "review": {
+    "iso3": "KIR",
+    "country": "Kiribati",
+    "previous": 4,
+    "current": 4,
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "official national statistics",
+    "freshness": "undated",
+    "publisher": "Kiribati KDP",
+    "url": "https://mfed.gov.ki/sites/default/files/2025-09/KDP%202024-2027_Launched_17.09.25_3.pdf",
+    "evidence": "countries/KIR.json"
+  },
+  "accepted_evidence": {
+    "iso3": "KIR",
+    "country": "Kiribati",
+    "hospitals": 4,
+    "year": 2025,
+    "publisher": "Kiribati KDP",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://mfed.gov.ki/sites/default/files/2025-09/KDP%202024-2027_Launched_17.09.25_3.pdf",
+    "evidence": "source validated | bundled_snapshot",
+    "definition": "KDP 2024–27 p.81. Tungaru Central, London Kiritimati, Betio and Southern Kiribati. 2025 publication snapshot. | SHA-256 of transcribed rows, not publisher file",
+    "office": "http://www.spc.int/prism/Country/KI/Stats/",
+    "retrieved": "2026-12-30",
+    "sha256": "2121a7e9336baab0783ad4d513c4d66ec97ecd2b6f5621abbf961cd931e06219",
+    "missing_reason": "",
+    "alternative": "http://www.spc.int/prism/Country/KI/Stats/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "legacy publication snapshot"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,42 @@
+{
+  "Discovery schools": {
+    "url": "https://data.humdata.org/api/3/action/package_search?q=title%3Aschools&rows=1000",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T01:30:25.168938+00:00",
+    "sha256": "86b1ac36a4d6377a16f463d38fbd5753901e589736f029dec9bb1e61043ad060",
+    "stale": false
+  },
+  "Discovery education": {
+    "url": "https://data.humdata.org/api/3/action/package_search?q=title%3A%22Education%20Facilities%22&rows=1000",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T01:30:30.133401+00:00",
+    "sha256": "7f7a4ab84e75c421fbe4e685fa554f8308e74b25b05110003bfb33c0ad79c21a",
+    "stale": false
+  },
+  "Discovery hospitals": {
+    "url": "https://data.humdata.org/api/3/action/package_search?q=title%3Ahospitals&rows=1000",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T01:30:33.545932+00:00",
+    "sha256": "dfb054aba03d7dafdd22f78002007183f23bb25ddeeb4c35f2aede4920f51dee",
+    "stale": false
+  },
+  "Discovery health": {
+    "url": "https://data.humdata.org/api/3/action/package_search?q=title%3A%22Health%20Facilities%22&rows=1000",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T01:30:38.540683+00:00",
+    "sha256": "19620e39f8e7cdf1546aa60a7325e01d34ccc343d1349b4157110d0968d2d178",
+    "stale": false
+  },
+  "Malaysia MOE": {
+    "url": "https://storage.data.gov.my/education/schools_district.csv",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T01:30:42.374001+00:00",
+    "sha256": "9aba7949c32ed2cc09864b0d7f1650c179e2762e5ba06ec5e07cbe0aeb4b7f07",
+    "stale": false
+  }
+}

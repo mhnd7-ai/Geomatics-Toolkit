@@ -1,0 +1,143 @@
+{
+  "mode": "ai_pixels",
+  "iso": "JOR",
+  "file": "0.pdf",
+  "tp": 4,
+  "fp": 0,
+  "fn": 9,
+  "correct_with_year": 0,
+  "unlabelled_same_page": 7,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 60,
+      "year": 2010,
+      "calendar": "gregorian",
+      "raw_year": "2010",
+      "header": "المستشفيات No.of",
+      "ownership": [],
+      "method": "ocr-discovery",
+      "rule": "column",
+      "cell_box": [
+        2740.741,
+        2047.561,
+        2871.795,
+        2116.082
+      ],
+      "table_box": [
+        262.108,
+        1511.487,
+        9401.709,
+        4494.156
+      ],
+      "area": "Amman*"
+    },
+    {
+      "value": 3,
+      "year": null,
+      "calendar": "gregorian",
+      "raw_year": "",
+      "header": "المستشفيات No.of",
+      "ownership": [],
+      "method": "ocr-discovery",
+      "rule": "column",
+      "cell_box": [
+        2809.117,
+        2906.086,
+        2871.795,
+        2970.576
+      ],
+      "table_box": [
+        262.108,
+        1511.487,
+        9401.709,
+        4494.156
+      ],
+      "area": "'"
+    },
+    {
+      "value": 18,
+      "year": null,
+      "calendar": "gregorian",
+      "raw_year": "",
+      "header": "المستشفيات No.of",
+      "ownership": [],
+      "method": "ocr-discovery",
+      "rule": "column",
+      "cell_box": [
+        2740.741,
+        3188.231,
+        2871.795,
+        3256.751
+      ],
+      "table_box": [
+        262.108,
+        1511.487,
+        9401.709,
+        4494.156
+      ],
+      "area": "Irbid"
+    },
+    {
+      "value": 5,
+      "year": null,
+      "calendar": "gregorian",
+      "raw_year": "",
+      "header": "المستشفيات No.of",
+      "ownership": [],
+      "method": "ocr-discovery",
+      "rule": "column",
+      "cell_box": [
+        2814.815,
+        4328.9,
+        2871.795,
+        4397.42
+      ],
+      "table_box": [
+        262.108,
+        1511.487,
+        9401.709,
+        4494.156
+      ],
+      "area": "الكرك‎"
+    }
+  ],
+  "seconds": 42.683,
+  "rss_kib": 29332,
+  "child_kib": 660432,
+  "pages_checked": 1,
+  "sources": {
+    "ocr-discovery": 11
+  },
+  "pages_with_records": [
+    1
+  ],
+  "inventory": {
+    "worker": {
+      "versions": {
+        "rapid-table": "0.3.0",
+        "rapidocr-onnxruntime": "1.4.4",
+        "onnxruntime": "1.22.1"
+      },
+      "opencv": "5.1.0",
+      "models": {
+        "rapid_table/models/slanet-plus.onnx": "d57a942af6a2f57d6a4a0372573c696a2379bf5857c45e2ac69993f3b334514b",
+        "rapidocr_onnxruntime/models/ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+        "rapidocr_onnxruntime/models/ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+        "rapidocr_onnxruntime/models/ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9"
+      },
+      "model_bytes": 23947312,
+      "startup": 0.6782695719994081
+    },
+    "event": "models",
+    "page": 1,
+    "rotation_ccw": 0,
+    "script": "Latin",
+    "cells": 235,
+    "panels": 1,
+    "seconds": 27.36541866100015,
+    "records": 0
+  },
+  "cpu_seconds": 27.944,
+  "quarantine": 0
+}

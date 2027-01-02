@@ -1,0 +1,102 @@
+{
+  "iso3": "NAM",
+  "country": "Namibia",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:na Namibia ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://mhss.gov.na/documents/146502/1696610/Namibia%2BMoHSS_%2BNSOAP%2B2023.pdf/069bd96d-e022-b208-5a64-6ef5a6928421?download=true#page=21",
+        "https://ippr.org.na/wp-content/uploads/2026/04/Namibia-QER-2026-Q1-final.pdf#page=3",
+        "https://www.npc.gov.na/wp-content/uploads/2025/08/Vision-2030-review_compressed.pdf#page=160"
+      ]
+    },
+    {
+      "query": "Namibia \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Namibia annual report filetype:pdf",
+      "leads": [
+        "https://nrpa.gov.na/documents/146502/1696610/Namibia%2BMoHSS_%2BNSOAP%2B2023.pdf/069bd96d-e022-b208-5a64-6ef5a6928421?download=true&t=1712357113204#page=21",
+        "https://nsa.org.na/wp-content/uploads/2024/07/Causes-of-Death-Report.pdf#page=20",
+        "https://ippr.org.na/wp-content/uploads/2026/04/Namibia-QER-2026-Q1-final.pdf#page=3"
+      ]
+    },
+    {
+      "query": "site:na Namibia ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://nrpa.gov.na/documents/146502/1696610/Namibia%2BMoHSS_%2BNSOAP%2B2023.pdf/069bd96d-e022-b208-5a64-6ef5a6928421?download=true&t=1712357113204#page=21",
+        "https://www.npc.gov.na/wp-content/uploads/2025/08/Vision-2030-review_compressed.pdf#page=160",
+        "https://ippr.org.na/wp-content/uploads/2026/04/Namibia-QER-2026-Q1-final.pdf#page=3"
+      ]
+    },
+    {
+      "query": "\"Namibia\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.na",
+      "leads": [
+        "https://www.npc.gov.na/wp-content/uploads/2025/08/Vision-2030-review_compressed.pdf#page=160",
+        "https://www.who.int/teams/digital-health-and-innovation/global-repository-on-national-digital-health-strategies"
+      ]
+    },
+    {
+      "query": "Namibia \"hospitals\" \"private hospitals\" total hospitals in Namibia 2022 site:gov.na",
+      "leads": [
+        "https://nrpa.gov.na/web/mhss/services",
+        "https://eia.meft.gov.na/screening/3952_environmental_social_impact_assessment_windhoek_district_hospital.pdf#page=25",
+        "https://nrpa.gov.na/documents/146502/2741567/SITUATION%2BANALYSIS%2BON%2BHUMAN%2BRESOURCES%2BFOR%2BHEALTH%2BIN%2BNAMIBIA%2Bno%2Bcrop%2Bmarks%2B%281%29.pdf/6e2e9311-fb2b-44c5-1bdd-89316ce4e1ef?download=true&t=1729506304512#page=27"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.npc.gov.na/cbs/index.htm",
+      "utc": "2026-12-30T22:47:52.575439+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "49 hospitals in public services description cannot establish private coverage.",
+  "review": {
+    "iso3": "NAM",
+    "country": "Namibia",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/NAM.json"
+  },
+  "accepted_evidence": {
+    "iso3": "NAM",
+    "country": "Namibia",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.npc.gov.na/cbs/index.htm",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.npc.gov.na/cbs/index.htm",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,118 @@
+{
+  "iso3": "GBR",
+  "country": "United Kingdom",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gov.uk United Kingdom ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.ons.gov.uk/aboutus/transparencyandgovernance/freedomofinformationfoi/ukhospitalsbynumberofbedandpatients",
+        "https://www.ons.gov.uk/aboutus/transparencyandgovernance/freedomofinformationfoi/hospitalstatistics",
+        "https://www.ons.gov.uk/economy/economicoutputandproductivity/publicservicesproductivity/methodologies/sourcesandmethodsforpublicserviceproductivityestimates"
+      ]
+    },
+    {
+      "query": "site:parliament.uk number of hospitals in the UK exact number NHS private hospitals data",
+      "leads": [
+        "https://hansard.parliament.uk/Commons/2003-06-30/debates/7c1accbb-8bc5-478a-8d07-e4d10fa1319e/NhsPayBeds",
+        "https://questions-statements.parliament.uk/written-questions/detail/2025-04-03/44056/",
+        "https://publications.parliament.uk/pa/cm5901/cmselect/cmpubacc/1705/report.html"
+      ]
+    },
+    {
+      "query": "site:gov.uk United Kingdom ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.ons.gov.uk/aboutus/transparencyandgovernance/freedomofinformationfoi/ukhospitalsbynumberofbedandpatients",
+        "https://assets.publishing.service.gov.uk/media/6827325d010c5c28d1c7e728/HCAI-AMU-PPS-2023-report.pdf#page=23",
+        "https://www.ons.gov.uk/aboutus/transparencyandgovernance/freedomofinformationfoi/hospitalstatistics"
+      ]
+    },
+    {
+      "query": "\"United Kingdom\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.uk",
+      "leads": [
+        "https://www.gov.uk/government/publications/review-of-patient-safety-across-the-health-and-care-landscape/review-of-patient-safety-across-the-health-and-care-landscape?dm_i=6OI9%2C18ACM%2C5OVPZS%2C5OXH5%2C1",
+        "https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/section-detail/hspm-united-kingdom-2022/physical-and-human-resources/physical-resources/",
+        "https://iris.who.int/bitstream/handle/10665/376804/9789289059572-eng.pdf?sequence=1#page=8"
+      ]
+    },
+    {
+      "query": "site:gov.uk insurance accreditation register hospital licensing private hospitals government hospital list",
+      "leads": [
+        "https://www.gov.uk/government/publications/nigeria-list-of-medical-facilitiespractitioners/nigeria-list-of-medical-facilities",
+        "https://www.gov.uk/government/publications/turkey-list-of-medical-practitioners/list-of-medical-facilities-in-turkey",
+        "https://www.gov.uk/government/publications/oman-list-of-medical-facilities/list-of-medical-facilitiespractitioners-in-oman-updated-march-2021"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ons.gov.uk/",
+      "utc": "2026-12-30T22:47:20.970231+00:00",
+      "http": 200,
+      "sha256": "8e63de54e5eafce03fa3fe6ba80afde6e0fbe49b05c850ee6bebd548bf649663",
+      "links": [
+        "https://www.ons.gov.uk/peoplepopulationandcommunity/healthandsocialcare",
+        "https://www.ons.gov.uk/aboutus/ourstrategyandplans/onsimprovementplans/onssurveyimprovementandenhancement/onssurveysandeconomicstatisticsimprovementplanquarterlyprogressupdateoctober2026",
+        "https://www.ons.gov.uk/aboutus/usingpublicdatatoproducestatistics/aguidetodatastatisticsandtheons",
+        "https://www.ons.gov.uk/aboutus/usingpublicdatatoproducestatistics/learningaboutdata/navigatingnumberseducationprogramme",
+        "https://www.ons.gov.uk/aboutus/whatwedo/statistics/requestingstatistics/secureresearchservice",
+        "https://www.ons.gov.uk/explore-local-statistics/",
+        "https://www.ons.gov.uk/methodology/statisticsacrosstheuk"
+      ]
+    },
+    {
+      "url": "https://www.ons.gov.uk/sitemap.xml",
+      "utc": "2026-12-30T22:47:22.609747+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "England bed statistics and NHS organisations are not a site census for all four nations plus private hospitals.",
+  "review": {
+    "iso3": "GBR",
+    "country": "United Kingdom",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/GBR.json"
+  },
+  "accepted_evidence": {
+    "iso3": "GBR",
+    "country": "United Kingdom",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "https://www.ons.gov.uk/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "https://www.ons.gov.uk/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

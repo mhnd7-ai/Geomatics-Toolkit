@@ -158,10 +158,20 @@ class SurveyProvider(QgsProcessingProvider):
         self.addAlgorithm(HealthMap())
         from .facility_atlas import FacilityAtlas
         self.addAlgorithm(FacilityAtlas())
+        from .area_report import AreaReport
+        self.addAlgorithm(AreaReport())
         from .earth_engine import EarthEngineTask
         self.addAlgorithm(EarthEngineTask())
         from .earth_engine_cloud import EarthEngineCloud
         self.addAlgorithm(EarthEngineCloud())
+        from .facility_satellite import FacilitySatellite
+        self.addAlgorithm(FacilitySatellite())
+        from .facility_review import FacilityReview
+        self.addAlgorithm(FacilityReview())
+        from .hospital_algorithm import HospitalExtract, HospitalReview, HospitalDashboard
+        self.addAlgorithm(HospitalExtract())
+        self.addAlgorithm(HospitalReview())
+        self.addAlgorithm(HospitalDashboard())
         for name in TITLES:
             self.addAlgorithm(AtlasData(name))
         self.addAlgorithm(ServiceAnalysis())

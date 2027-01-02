@@ -1,0 +1,116 @@
+{
+  "iso3": "BOL",
+  "country": "Bolivia, Plurinational State of",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:bo Bolivia, Plurinational State of ministerio de salud número total de hospitales públicos privados anuario estadístico",
+      "leads": [
+        "https://cnda.org.bo/archivos/BOLIVIA%2C%20CIFRAS%20QUE%20CUENTAN.pdf#page=12",
+        "https://www.defensoria.gob.bo/uploads/files/informe-sobre-la-situacion-de-derechos-humanos-en-bolivia-gestion-2025.pdf?subject=Defensor%C3%ADa+del+Pueblo.+%282026%29.+Informe+sobre+la+situaci%C3%B3n+de+Derechos+Humanos+en+Bolivia+Gesti%C3%B3n+2025.+Defensor%C3%ADa+del+Pueblo.#page=62",
+        "https://www.minsalud.gob.bo/component/jdownloads/?Itemid=519&catid=47&id=789%3Aplan-sectorial-de-desarrollo-integral-para-vivir-bien-sector-salud-2021-2025-psdi-sector-salud-2021-2025&task=download.send#page=34"
+      ]
+    },
+    {
+      "query": "Bolivia, Plurinational State of \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Bolivia, Plurinational State of annual report filetype:pdf",
+      "leads": [
+        "https://www.scielo.org.bo/scielo.php?pid=S2074-47062023000100035&script=sci_arttext",
+        "https://www3.paho.org/hq/dmdocuments/2010/Health_in_the_Americas_2007-Bolivia.pdf#page=12",
+        "https://www3.paho.org/hq/dmdocuments/2010/Social_Protection_Health_Schemes_MNCP.pdf#page=72"
+      ]
+    },
+    {
+      "query": "site:bo Bolivia, Plurinational State of ministerio de salud número total de hospitales públicos privados anuario estadístico before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://cnda.org.bo/archivos/BOLIVIA%2C%20CIFRAS%20QUE%20CUENTAN.pdf#page=12",
+        "https://www.minsalud.gob.bo/component/jdownloads/?Itemid=519&catid=47&id=789%3Aplan-sectorial-de-desarrollo-integral-para-vivir-bien-sector-salud-2021-2025-psdi-sector-salud-2021-2025&task=download.send#page=34",
+        "https://mail.cnda.org.bo/archivos/BOLIVIA%2C%20CIFRAS%20QUE%20CUENTAN.pdf#page=12"
+      ]
+    },
+    {
+      "query": "\"Bolivia, Plurinational State of\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.bo",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    },
+    {
+      "query": "site:gob.bo hospitales de segundo tercer nivel sector privado total hospitales Bolivia número hospitales 2023",
+      "leads": [
+        "https://www.minsalud.gob.bo/component/jdownloads/?Itemid=1342&catid=69&id=980%3Aplan-plurinacional-de-salud-mental-2026-2030&task=download.send#page=36",
+        "https://www.defensoria.gob.bo/uploads/files/informe-sobre-la-situacion-de-derechos-humanos-en-bolivia-gestion-2024.pdf#page=54",
+        "https://www.minsalud.gob.bo/7489-gobierno-destina-del-sus-mas-de-bs-446-millones-para-el-2023-de-los-que-entrega-a-gobernaciones-mas-de-bs-246-millones-en-primer-cuatrimestre"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.ine.gob.bo/",
+      "utc": "2026-12-30T22:46:59.763319+00:00",
+      "http": 200,
+      "sha256": "432cb75dc0d5e396e2437b9efc66d4351008627c32c5250df77e7fa5164fe516",
+      "links": [
+        "https://www.ine.gob.bo/index.php/censos-salud/",
+        "https://www.ine.gob.bo/index.php/comunicacion/publicaciones/",
+        "https://www.ine.gob.bo/index.php/estadisticas-economicas/pib-y-cuentas-nacionales/cuentas-de-los-sectores-institucionales/cuentas-de-la-administracion-publica/",
+        "https://www.ine.gob.bo/index.php/estadisticas-economicas/pib-y-cuentas-nacionales/cuentas-de-los-sectores-institucionales/cuentas-de-las-empresas-publicas-no-financieras/",
+        "https://www.ine.gob.bo/index.php/transparencia/rendicion-publica-de-cuentas/"
+      ]
+    },
+    {
+      "url": "https://www.ine.gob.bo/sitemap.xml",
+      "utc": "2026-12-30T22:47:03.747322+00:00",
+      "http": 200,
+      "sha256": "60779c1621ea77bf3fbf03b1caa84c70e9a3ab2c62efe86f421b7b8f39eba72a",
+      "links": []
+    }
+  ],
+  "decision_note": "105 second and third level hospitals in a planning document. Sector universe uncertain.",
+  "review": {
+    "iso3": "BOL",
+    "country": "Bolivia, Plurinational State of",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/BOL.json"
+  },
+  "accepted_evidence": {
+    "iso3": "BOL",
+    "country": "Bolivia, Plurinational State of",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.ine.gob.bo/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.ine.gob.bo/",
+    "directory_count": 385,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

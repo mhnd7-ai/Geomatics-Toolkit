@@ -1,0 +1,102 @@
+{
+  "iso3": "SYC",
+  "country": "Seychelles",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:sc Seychelles ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.health.gov.sc/wp-content/uploads/Annual-Health-Sector-Performance-Report-2023.pdf#page=12",
+        "https://www.health.gov.sc/",
+        "https://www.health.gov.sc/wp-content/uploads/2024/05/MOH-Annual-Performance-Report-2022.pdf#page=4"
+      ]
+    },
+    {
+      "query": "Seychelles \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Seychelles annual report filetype:pdf",
+      "leads": [
+        "https://unfccc.int/sites/default/files/resource/TNC%20FEB%202024%20-FINAL.pdf#page=65",
+        "https://seychellesaquaculture.com/wp-content/uploads/2021/10/esia-emp.pdf#page=102",
+        "https://unfccc.int/sites/default/files/resource/Clean%2520Version_Seychelles%2520FBUR_19%2520Feb%25202024.pdf#page=58"
+      ]
+    },
+    {
+      "query": "site:sc Seychelles ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.health.gov.sc/",
+        "https://www.health.gov.sc/homepage/",
+        "https://www.health.gov.sc/wp-content/uploads/Annual-Health-Sector-Performance-Report-2023.pdf#page=12"
+      ]
+    },
+    {
+      "query": "\"Seychelles\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.sc",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/099012325231039462/pdf/P17745917b04fd0af197cd1ab3b1d9cec24.pdf#page=107",
+        "https://cdn.who.int/media/docs/default-source/integrated-health-services-%28ihs%29/ipc/ipc-global-report/who_ipc_global-report_web.pdf#page=75"
+      ]
+    },
+    {
+      "query": "site:gov.sc \"hospitals\" \"hospitals\" number of hospitals in Seychelles ministry public private number hospitals health statistics 2022",
+      "leads": [
+        "https://www.health.gov.sc/wp-content/uploads/Guidance-on-Donations-Policy-2023.pdf#page=10",
+        "https://www.health.gov.sc/wp-content/uploads/National-Health-Policy-2015.pdf#page=8",
+        "https://www.health.gov.sc/"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.nsb.gov.sc/",
+      "utc": "2026-12-30T22:48:13.108124+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "SYC",
+    "country": "Seychelles",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/SYC.json"
+  },
+  "accepted_evidence": {
+    "iso3": "SYC",
+    "country": "Seychelles",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.nsb.gov.sc/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.nsb.gov.sc/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

@@ -75,3 +75,50 @@ def catalogue(folder, transfer, check, failure_info):
             raise ValueError("Unexpected CAPMAS publication")
         return dict(latest=None, observed=year_of(row), catalog=DETAIL+"151",
                     pages=receipts, primary_failure=primary, status="alternative detail only")
+
+
+def calendar_fallback(folder, primary, year, transfer, check, failure_info):
+    """Check only the census vintage. Keep the original CAPMAS publication and failure."""
+    import re
+    from .census_global import CALENDAR
+
+    path = folder / "unsd-egypt.html"
+    try:
+        transfer(CALENDAR, path, check, lambda *_: check(), limit=2 * MB, retries=1)
+        rows = []
+        for row in path.read_text("utf-8-sig").split('<div class="row">'):
+            fields = [
+                re.sub("<[^>]*>", "", cell).strip()
+                for cell in re.findall(
+                    r'<div class="col-md-2"[^>]*>(.*?)</div>', row, re.S
+                )
+            ]
+            if fields and fields[0] == "Egypt":
+                rows.append(fields[1:])
+        if len(rows) != 1 or len(rows[0]) < 5:
+            raise ValueError("Incomplete Egypt calendar")
+        years = []
+        for cell in rows[0]:
+            if cell in ("", "-", "...") or re.fullmatch(r"\(.*\)|\[.*\]", cell):
+                continue
+            match = re.fullmatch(r"[A-Za-z0-9. –-]+ ((?:19|20)\d{2})", cell)
+            if not match or not re.search(r"[A-Za-z]", cell):
+                raise ValueError("Unrecognized census date")
+            years.append(int(match[1]))
+        observed = max(years)
+        return dict(
+            requested=year,
+            latest=year if observed == year else None,
+            observed=observed,
+            catalog=CALENDAR,
+            sha256=filehash(path, check),
+            primary=primary,
+            status="UNSD calendar match"
+            if observed == year
+            else "newer signal requires review"
+            if observed > year
+            else "calendar behind edition",
+        )
+    except (ValueError, UnicodeError) as exc:
+        check()
+        return dict(primary, calendar_failure=failure_info(exc))

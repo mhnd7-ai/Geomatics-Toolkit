@@ -1,0 +1,102 @@
+{
+  "iso3": "FSM",
+  "country": "Micronesia, Federated States of",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:org Micronesia, Federated States of ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.nbr.org/wp-content/uploads/pdfs/publications/sr104_chartinganewcourse_march2023.pdf#page=26",
+        "https://documents1.worldbank.org/curated/en/459201506345399463/pdf/107082-REVISED-FSM-PER-FINAL-19-11-17.pdf#page=82",
+        "https://pacific-data.sprep.org/system/files/e2f86c82-cf07-4251-978f-9ef0328d98f3/health%2520profiles.pdf#page=247"
+      ]
+    },
+    {
+      "query": "Micronesia, Federated States of \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Micronesia, Federated States of annual report filetype:pdf",
+      "leads": [
+        "https://pacific-data.sprep.org/system/files/e2f86c82-cf07-4251-978f-9ef0328d98f3/health%2520profiles.pdf#page=247",
+        "https://palau-data.sprep.org/system/files/health%20profiles.pdf#page=247",
+        "https://documents1.worldbank.org/curated/en/459201506345399463/pdf/107082-REVISED-FSM-PER-FINAL-19-11-17.pdf#page=82"
+      ]
+    },
+    {
+      "query": "site:org Micronesia, Federated States of ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://palau-data.sprep.org/system/files/health%20profiles.pdf#page=247",
+        "https://documents1.worldbank.org/curated/en/459201506345399463/pdf/107082-REVISED-FSM-PER-FINAL-19-11-17.pdf#page=82",
+        "https://pacific-data.sprep.org/system/files/e2f86c82-cf07-4251-978f-9ef0328d98f3/health%2520profiles.pdf#page=247"
+      ]
+    },
+    {
+      "query": "\"Micronesia, Federated States of\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures"
+      ]
+    },
+    {
+      "query": "site:gov.fm Micronesia, Federated States of ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.tci.gov.fm/documents/pmu/safeguardinstruments/prime-score-esmf-app-a-baseline-report.pdf#page=37",
+        "https://tci.gov.fm/documents/pmu/prime/safeguard/fsm-prime-esmf-final-161220.pdf#page=170",
+        "https://tci.gov.fm/documents/pmu/maritime-investment-project/FSMIP-ESMF-CERC-COVID-19-Final-20200728.pdf#page=4"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.fsmgov.org/info/people.html",
+      "utc": "2026-12-30T22:47:20.535800+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "INTERNATIONAL_COMPILATION | PER para 156, national hospital count in 2011. Do not use the 2013 public-only table or 2014 narrative as the year. | SHA-256 of transcribed rows, not publisher file",
+  "review": {
+    "iso3": "FSM",
+    "country": "Micronesia, Federated States of",
+    "previous": "",
+    "current": 5,
+    "year": 2011,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "historical",
+    "publisher": "World Bank FSM PER",
+    "url": "https://documents1.worldbank.org/curated/en/459201506345399463/pdf/107082-REVISED-FSM-PER-FINAL-19-11-17.pdf",
+    "evidence": "countries/FSM.json"
+  },
+  "accepted_evidence": {
+    "iso3": "FSM",
+    "country": "Micronesia, Federated States of",
+    "hospitals": 5,
+    "year": 2011,
+    "publisher": "World Bank FSM PER",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://documents1.worldbank.org/curated/en/459201506345399463/pdf/107082-REVISED-FSM-PER-FINAL-19-11-17.pdf",
+    "evidence": "source validated | bundled_snapshot",
+    "definition": "INTERNATIONAL_COMPILATION | PER para 156, national hospital count in 2011. Do not use the 2013 public-only table or 2014 narrative as the year. | SHA-256 of transcribed rows, not publisher file",
+    "office": "http://www.fsmgov.org/info/people.html",
+    "retrieved": "2026-12-30",
+    "sha256": "3e79bcb1de59d5c1f3c81ad55ce7750984a52aea9edf134ad21970e37b49b05a",
+    "missing_reason": "",
+    "alternative": "http://www.fsmgov.org/info/people.html",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": "98e3a68d164d9beb5f2e6452705a37244e1a0706e39df0f70b4c9c30a6dc285c"
+}

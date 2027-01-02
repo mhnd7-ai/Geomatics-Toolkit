@@ -1,0 +1,86 @@
+{
+  "mode": "intelligent",
+  "iso": "DZA",
+  "file": "A4.pdf",
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 1,
+  "unlabelled_same_page": 0,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 232,
+      "year": 2020,
+      "calendar": "gregorian",
+      "raw_year": "2020",
+      "header": "EPH",
+      "ownership": [],
+      "method": "pdf-native",
+      "rule": "facility acronym",
+      "cell_box": [
+        857.142,
+        5759.646,
+        1120.213,
+        5932.843
+      ],
+      "table_box": [
+        857.142,
+        5759.646,
+        6657.04,
+        5932.843
+      ],
+      "area": ""
+    },
+    {
+      "value": 299,
+      "year": null,
+      "calendar": "gregorian",
+      "raw_year": "",
+      "header": "établissements hospitaliers",
+      "ownership": [
+        "private"
+      ],
+      "method": "pdf-native",
+      "rule": "wrapped statement",
+      "cell_box": [
+        6394.002,
+        5994.831,
+        6657.073,
+        6168.028
+      ],
+      "table_box": [
+        857.142,
+        5994.831,
+        6657.073,
+        6168.028
+      ],
+      "area": ""
+    }
+  ],
+  "seconds": 4.484,
+  "rss_kib": 29772,
+  "child_kib": 60052,
+  "pages_checked": 64,
+  "sources": {
+    "pdf-native": 2
+  },
+  "pages_with_records": [
+    20
+  ],
+  "inventory": {
+    "event": "document",
+    "page": 64,
+    "inventory": {
+      "no-text": 4,
+      "native": 58,
+      "image-text-layer": 2
+    },
+    "classification": "mixed"
+  },
+  "diagnostics": [],
+  "cpu_seconds": 4.385,
+  "quarantine_cells": [],
+  "structured_cells": 0,
+  "quarantine": 0
+}

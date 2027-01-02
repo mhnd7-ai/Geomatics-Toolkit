@@ -1,0 +1,334 @@
+{
+  "mode": "adaptive",
+  "iso": "JOR",
+  "file": "0.pdf",
+  "tp": 13,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 13,
+  "unlabelled_same_page": 7,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 60,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "Total Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "paired bed and count headers",
+      "cell_box": [
+        2735.043,
+        2046.554,
+        2871.795,
+        2116.082
+      ],
+      "table_box": [
+        1901.709,
+        1901.451,
+        9393.162,
+        2185.611
+      ],
+      "area": "Amm an*"
+    },
+    {
+      "value": 6,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "Total Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "paired bed and count headers",
+      "cell_box": [
+        2807.692,
+        2330.713,
+        2867.521,
+        2400.242
+      ],
+      "table_box": [
+        1905.983,
+        1901.451,
+        8333.333,
+        2430.472
+      ],
+      "area": "Bala"
+    },
+    {
+      "value": 9,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "Total Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "paired bed and count headers",
+      "cell_box": [
+        2807.692,
+        2614.873,
+        2867.521,
+        2684.401
+      ],
+      "table_box": [
+        1905.983,
+        1901.451,
+        8329.06,
+        2699.516
+      ],
+      "area": "Zarqa"
+    },
+    {
+      "value": 3,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "Total Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "paired bed and count headers",
+      "cell_box": [
+        2807.692,
+        2902.056,
+        2867.521,
+        2971.584
+      ],
+      "table_box": [
+        2017.094,
+        1901.451,
+        9333.333,
+        3001.814
+      ],
+      "area": "M adaba"
+    },
+    {
+      "value": 18,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "Total Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "paired bed and count headers",
+      "cell_box": [
+        2739.316,
+        3186.215,
+        2867.521,
+        3255.744
+      ],
+      "table_box": [
+        282.051,
+        1901.451,
+        8333.333,
+        3364.571
+      ],
+      "area": "Irbid"
+    },
+    {
+      "value": 7,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "Total Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "paired bed and count headers",
+      "cell_box": [
+        2807.692,
+        3470.375,
+        2867.521,
+        3536.88
+      ],
+      "table_box": [
+        2012.821,
+        1901.451,
+        8337.607,
+        3539.903
+      ],
+      "area": "M afraq"
+    },
+    {
+      "value": 2,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "Total Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "paired bed and count headers",
+      "cell_box": [
+        2807.692,
+        3757.557,
+        2867.521,
+        3824.063
+      ],
+      "table_box": [
+        277.778,
+        1901.451,
+        9222.222,
+        3932.89
+      ],
+      "area": "Jarash"
+    },
+    {
+      "value": 2,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "Total Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "paired bed and count headers",
+      "cell_box": [
+        2807.692,
+        4041.717,
+        2867.521,
+        4108.222
+      ],
+      "table_box": [
+        2008.547,
+        1901.451,
+        8311.966,
+        4111.245
+      ],
+      "area": "A jloun"
+    },
+    {
+      "value": 5,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "Total Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "paired bed and count headers",
+      "cell_box": [
+        2811.966,
+        4325.877,
+        2871.795,
+        4395.405
+      ],
+      "table_box": [
+        2012.821,
+        1901.451,
+        9393.162,
+        4492.14
+      ],
+      "area": "K arak"
+    },
+    {
+      "value": 2,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "Total Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "paired bed and count headers",
+      "cell_box": [
+        2807.692,
+        4613.059,
+        2867.521,
+        4682.588
+      ],
+      "table_box": [
+        277.778,
+        1901.451,
+        9393.162,
+        4794.438
+      ],
+      "area": "Tafiela"
+    },
+    {
+      "value": 2,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "Total Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "paired bed and count headers",
+      "cell_box": [
+        2807.692,
+        4897.219,
+        2867.521,
+        4966.747
+      ],
+      "table_box": [
+        2012.821,
+        1901.451,
+        8329.06,
+        5000.0
+      ],
+      "area": "M a‘an"
+    },
+    {
+      "value": 4,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "Total Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "paired bed and count headers",
+      "cell_box": [
+        2807.692,
+        5181.378,
+        2871.795,
+        5250.907
+      ],
+      "table_box": [
+        2012.821,
+        1901.451,
+        8311.966,
+        5250.907
+      ],
+      "area": "Aqaba"
+    },
+    {
+      "value": 120,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "Total Hospitals",
+      "ownership": [],
+      "method": "ocr-repair",
+      "rule": "paired bed and count headers",
+      "cell_box": [
+        2662.393,
+        5471.584,
+        2871.795,
+        5541.112
+      ],
+      "table_box": [
+        273.504,
+        1901.451,
+        9145.299,
+        5665.054
+      ],
+      "area": "Total"
+    }
+  ],
+  "seconds": 10.528,
+  "rss_kib": 61812,
+  "child_kib": 74644,
+  "pages_checked": 2,
+  "sources": {
+    "ocr-discovery": 7,
+    "ocr-repair": 13
+  },
+  "pages_with_records": [
+    1
+  ],
+  "inventory": {
+    "event": "page",
+    "page": 1,
+    "records": 20,
+    "native": false
+  },
+  "diagnostics": [],
+  "cpu_seconds": 9.223,
+  "quarantine_cells": [],
+  "structured_cells": 0,
+  "quarantine": 0
+}

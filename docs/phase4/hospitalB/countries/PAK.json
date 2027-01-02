@@ -1,0 +1,123 @@
+{
+  "iso3": "PAK",
+  "country": "Pakistan",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gov.pk Pakistan سرکاری نجی ہسپتالوں کی تعداد وزارت صحت",
+      "leads": [
+        "https://na.gov.pk/uploads/documents/6b0670f9b3f6a_238.pdf#page=110",
+        "https://urdu.radio.gov.pk/18-08-2026/srkary-mlazmyn-k-ly-ypaays-sy-ky-lazmy-askrynng-ka-aghaz-kr-dya-gya",
+        "https://finance.gov.pk/survey/chapter_25/Highlights.pdf#page=33"
+      ]
+    },
+    {
+      "query": "site:gov.pk total number of private hospitals public hospitals Pakistan total hospitals health survey",
+      "leads": [
+        "https://www.pbs.gov.pk/docs/social-statistics/",
+        "https://ntp.gov.pk/wp-content/uploads/2020/04/TB%20NSP%20-2020-2023.pdf#page=27",
+        "https://finance.gov.pk/survey/chapter_25/Highlights.pdf#page=33"
+      ]
+    },
+    {
+      "query": "site:gov.pk Pakistan سرکاری نجی ہسپتالوں کی تعداد وزارت صحت before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://finance.gov.pk/survey/chapter_25/Highlights.pdf#page=33",
+        "https://www.finance.gov.pk/survey/chapters/12-Health.pdf#page=5",
+        "https://www.pbs.gov.pk/docs/social-statistics/"
+      ]
+    },
+    {
+      "query": "\"Pakistan\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.pk",
+      "leads": [
+        "https://www.finance.gov.pk/survey/chapter_22/Overview.pdf#page=12",
+        "https://www.finance.gov.pk/survey/chapter_22/Economic%20Survey%202021-22.pdf#page=253",
+        "https://bcsw.balochistan.gov.pk/wp-content/uploads/2025/06/Balochistan-Gender-Parity-Report-2024-Final-March-2025-1.pdf#page=76"
+      ]
+    },
+    {
+      "query": "site:gov.pk insurance accreditation register hospital licensing private hospitals government hospital list",
+      "leads": [
+        "https://hcc.kp.gov.pk/directorate-of-licensing/",
+        "https://ihra.gov.pk/reg_and_lic/",
+        "https://phimc.punjab.gov.pk/health-insurance-program"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.pbs.gov.pk/",
+      "utc": "2026-12-30T22:47:57.947306+00:00",
+      "http": 200,
+      "sha256": "543b2b296d2e87f200c1ade0a4d459b3b82652956fd7a15208a0f3ffe53907d0",
+      "links": [
+        "https://www.pbs.gov.pk/",
+        "https://www.pbs.gov.pk/?page_id=10824",
+        "https://www.pbs.gov.pk/?page_id=10975",
+        "https://www.pbs.gov.pk/?page_id=11339",
+        "https://www.pbs.gov.pk/?page_id=7291",
+        "https://www.pbs.gov.pk/agriculture-sector-of-pakistan-importance-role-key-statistics/",
+        "https://www.pbs.gov.pk/census/",
+        "https://www.pbs.gov.pk/censusarchive/",
+        "https://www.pbs.gov.pk/disability-statistics-2/",
+        "https://www.pbs.gov.pk/external-trade-statistics",
+        "https://www.pbs.gov.pk/external-trade-statistics/",
+        "https://www.pbs.gov.pk/labour-force-statistics/"
+      ]
+    },
+    {
+      "url": "https://www.pbs.gov.pk/sitemap.xml",
+      "utc": "2026-12-30T22:48:03.002785+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "Government series and Islamabad jurisdiction do not establish nationwide private coverage after devolution.",
+  "review": {
+    "iso3": "PAK",
+    "country": "Pakistan",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/PAK.json"
+  },
+  "accepted_evidence": {
+    "iso3": "PAK",
+    "country": "Pakistan",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.pbs.gov.pk/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.pbs.gov.pk/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

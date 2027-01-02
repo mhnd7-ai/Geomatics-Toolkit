@@ -1,0 +1,84 @@
+{
+  "iso3": "COL",
+  "country": "Colombia",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:co Colombia ministry health annual statistics number hospitals public private total 2026",
+      "leads": [
+        "https://www.minsalud.gov.co/Comunicaciones/noticias/2026/Paginas/gobierno-fortalece-red-publica-hospitalaria.aspx",
+        "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/ED/GCFI/indicadores-basicos-salud-2024.pdf#page=48",
+        "https://community.secop.gov.co/Public/Archive/RetrieveFile/Index?DocUniqueIdentifier=&DocumentId=900160879&InCommunity=False&InPaymentGateway=False#page=37"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.dane.gov.co/",
+      "utc": "2026-12-30T22:47:09.444229+00:00",
+      "http": 200,
+      "sha256": "a7be800d724ec297b7f3275dc8701982d285185850172af69c359e32b485d22b",
+      "links": [
+        "https://www.dane.gov.co/index.php/estadisticas-por-tema/salud",
+        "https://www.dane.gov.co/index.php/calendario/month.calendar/",
+        "https://www.dane.gov.co/index.php/servicios-al-ciudadano/tramites/transparencia-y-acceso-a-la-informacion-publica/informacion-de-interes/preguntas-y-respuestas-frecuentes"
+      ]
+    },
+    {
+      "url": "https://www.dane.gov.co/sitemap.xml",
+      "utc": "2026-12-30T22:47:12.586689+00:00",
+      "http": 200,
+      "sha256": "e833add282109205a1ffa3be705d817101bcc66d1b2ad972cf2ac9845fe4c9fa",
+      "links": []
+    }
+  ],
+  "decision_note": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+  "review": {
+    "iso3": "COL",
+    "country": "Colombia",
+    "previous": 10928,
+    "current": 10928,
+    "year": 2025,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "recent",
+    "publisher": "OECD",
+    "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "countries/COL.json"
+  },
+  "accepted_evidence": {
+    "iso3": "COL",
+    "country": "Colombia",
+    "hospitals": 10928,
+    "year": 2025,
+    "publisher": "OECD",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "source validated",
+    "definition": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+    "office": "http://www.dane.gov.co/",
+    "retrieved": "2026-12-30T22:52:09.441973+00:00",
+    "sha256": "b22184d7185f88115d6f907bca4855f542d83b06a49abf22bdfce4d99f9ecabc",
+    "missing_reason": "",
+    "alternative": "http://www.dane.gov.co/",
+    "directory_count": 1053,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

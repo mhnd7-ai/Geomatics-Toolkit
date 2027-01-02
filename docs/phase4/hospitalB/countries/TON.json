@@ -1,0 +1,104 @@
+{
+  "iso3": "TON",
+  "country": "Tonga",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gov.to Tonga ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.finance.gov.to/sites/default/files/2026-10/Budget%20Statement%202024-2025%20English.pdf#page=33",
+        "https://pmo.gov.to/wp-content/uploads/2026/01/MOH-Corporate-Plan-2025-2028-ENGLISH-FINAL.pdf#page=12",
+        "https://pmo.gov.to/wp-content/uploads/2026/01/MOH-Corporate-Plan-2025-2028-ENGLISH-FINAL.pdf#page=10"
+      ]
+    },
+    {
+      "query": "Tonga \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Tonga annual report filetype:pdf",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/099090324194028018/pdf/P1809651788ed9041846a1171ddd2ba269.pdf#page=4",
+        "https://www.aidsdatahub.org/sites/default/files/resource/tonga-global-aids-response-progress-report-2014.pdf#page=28",
+        "https://iris.who.int/bitstream/handle/10665/376339/9789290620334-eng.pdf?sequence=1#page=43"
+      ]
+    },
+    {
+      "query": "site:gov.to Tonga ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://tongastats.gov.to/health-statistics/",
+        "https://tongastats.gov.to/ivs-tonga-report/",
+        "https://tongastats.gov.to/general-statistics/"
+      ]
+    },
+    {
+      "query": "\"Tonga\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.int",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://www.who.int/about/accountability/results/who-results-report-2020-2021/outcome/2021/countries-prepared-for-health-emergencies"
+      ]
+    },
+    {
+      "query": "\"four hospitals\" Tonga 2022 Tonga \"hospitals\" private health sector site:gov.to OR site:worldbank.org",
+      "leads": [
+        "https://climatechange.gov.to/wp-content/uploads/2021/03/Third-National-Communication-1.pdf#page=177",
+        "https://documents1.worldbank.org/curated/en/099042224221514902/pdf/P18096511d84fc0c1ad7b174b5798abc8a.pdf#page=6",
+        "https://documents1.worldbank.org/curated/en/398521468778164804/pdf/multi0page.pdf#page=2"
+      ]
+    },
+    {
+      "query": "site:gov.to Tonga number of hospitals 2022 \"hospitals\" statistical yearbook",
+      "leads": [
+        "https://climatechange.gov.to/wp-content/uploads/2021/03/Third-National-Communication-1.pdf#page=177",
+        "https://www.finance.gov.to/sites/default/files/2020-09/CERC%20SEP.pdf#page=4",
+        "https://www.finance.gov.to/sites/default/files/2020-09/Tonga%20MDG.pdf#page=99"
+      ]
+    }
+  ],
+  "index_checks": [],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "TON",
+    "country": "Tonga",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/TON.json"
+  },
+  "accepted_evidence": {
+    "iso3": "TON",
+    "country": "Tonga",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.spc.int/prism/Country/TO/stats/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.spc.int/prism/Country/TO/stats/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

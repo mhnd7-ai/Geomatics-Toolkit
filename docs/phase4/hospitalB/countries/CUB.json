@@ -1,0 +1,71 @@
+{
+  "iso3": "CUB",
+  "country": "Cuba",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:cu Cuba ministry health annual statistics number hospitals public private total 2024",
+      "leads": [
+        "https://revzoilomarinello.sld.cu/index.php/zmv/article/view/444#page=3",
+        "https://books.google.com.cu/books?id=fBBOAAAAYAAJ",
+        "https://scielo.sld.cu/pdf/mgi/v30n4/mgi10414.pdf#page=9"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.one.cu/",
+      "utc": "2026-12-30T22:47:11.931172+00:00",
+      "error": "URLError"
+    }
+  ],
+  "decision_note": "Country cooperation strategy PDF p.20, hospitales only. Excludes polyclinics and beds.",
+  "review": {
+    "iso3": "CUB",
+    "country": "Cuba",
+    "previous": 150,
+    "current": 150,
+    "year": 2022,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "recent",
+    "publisher": "PAHO Cuba",
+    "url": "https://www.paho.org/sites/default/files/2025-01/ecp-cuba-2023-2027.pdf",
+    "evidence": "countries/CUB.json"
+  },
+  "accepted_evidence": {
+    "iso3": "CUB",
+    "country": "Cuba",
+    "hospitals": 150,
+    "year": 2022,
+    "publisher": "PAHO Cuba",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://www.paho.org/sites/default/files/2025-01/ecp-cuba-2023-2027.pdf",
+    "evidence": "source validated",
+    "definition": "Country cooperation strategy PDF p.20, hospitales only. Excludes polyclinics and beds.",
+    "office": "http://www.one.cu/",
+    "retrieved": "2026-12-30T22:53:51.781572+00:00",
+    "sha256": "e53a0355c157ec49a2d1d184a6b96e0c108b6e0204f26d8d0e20974634522c9a",
+    "missing_reason": "",
+    "alternative": "http://www.one.cu/",
+    "directory_count": 243,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

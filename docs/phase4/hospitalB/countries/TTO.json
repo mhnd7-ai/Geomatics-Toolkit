@@ -1,0 +1,103 @@
+{
+  "iso3": "TTO",
+  "country": "Trinidad and Tobago",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:tt Trinidad and Tobago ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://health.gov.tt/ministry-of-health-reaffirms-commitment-to-sustainable-healthcare-system-improvements",
+        "https://data.gov.tt/catalog/dataset/health-facilities",
+        "https://auditorgeneral.gov.tt/sites/default/files/Sustainable%20Development%20Goal%203%20Target%20D.PDF#page=13"
+      ]
+    },
+    {
+      "query": "Trinidad and Tobago \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Trinidad and Tobago annual report filetype:pdf",
+      "leads": [
+        "https://www.paho.org/sites/default/files/2020-02/ccs-2017-2021-tto.pdf#page=52",
+        "https://www.planning.gov.tt/sites/default/files/Final%20TAEP%20Vulnerability%20and%20Capacity%20Assessment%20Report%20Trinidad%20and%20Tobago%20Jan%202019.pdf#page=147",
+        "https://ncctt.org/wp-content/uploads/2025/02/Chapter-VIII-Health-and-Carnival.pdf#page=8"
+      ]
+    },
+    {
+      "query": "site:tt Trinidad and Tobago ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://health.gov.tt/ministry-of-health-reaffirms-commitment-to-sustainable-healthcare-system-improvements",
+        "https://auditorgeneral.gov.tt/sites/default/files/Sustainable%20Development%20Goal%203%20Target%20D.PDF#page=13",
+        "https://www.mpu.gov.tt/wp-content/uploads/2022/10/Additional-Study_Programmatic-Environmental-Social-Evaluation.pdf#page=108"
+      ]
+    },
+    {
+      "query": "\"Trinidad and Tobago\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.tt",
+      "leads": [
+        "https://www.who.int/teams/digital-health-and-innovation/global-repository-on-national-digital-health-strategies"
+      ]
+    },
+    {
+      "query": "site:gov.tt hospitals number \"private hospitals\" total hospitals Trinidad Tobago hospitals public number 2022",
+      "leads": [
+        "https://news.gov.tt/sites/default/files/E-Gazette/Gazette%202022/Debate%20of%20the%20House%20of%20Representatives/%28No.%2018%29%20Friday%208th%20December%2C%202017.pdf#page=105",
+        "https://www.mpu.gov.tt/wp-content/uploads/2022/10/ENVIRONMENTAL-AND-SOCIAL-ASSESSMENT.pdf#page=127",
+        "https://www.planning.gov.tt/sites/default/files/Final%20TAEP%20Vulnerability%20and%20Capacity%20Assessment%20Report%20Trinidad%20and%20Tobago%20Jan%202019.pdf#page=147"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.cso.gov.tt/",
+      "utc": "2026-12-30T22:48:17.686027+00:00",
+      "http": 202,
+      "sha256": "fdab8e0252f24be4b3e1c81dc8b08c9e02b4ff4b964b27061e7d08cdf98f5941",
+      "links": []
+    }
+  ],
+  "decision_note": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+  "review": {
+    "iso3": "TTO",
+    "country": "Trinidad and Tobago",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/TTO.json"
+  },
+  "accepted_evidence": {
+    "iso3": "TTO",
+    "country": "Trinidad and Tobago",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.cso.gov.tt/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.cso.gov.tt/",
+    "directory_count": 64,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

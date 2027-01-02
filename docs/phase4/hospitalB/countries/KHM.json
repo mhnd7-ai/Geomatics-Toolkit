@@ -1,0 +1,94 @@
+{
+  "iso3": "KHM",
+  "country": "Cambodia",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:kh Cambodia ចំនួនមន្ទីរពេទ្យ រដ្ឋ ឯកជន ក្រសួងសុខាភិបាល",
+      "leads": [
+        "https://www.nis.gov.kh/nis/Census2019/Final%20General%20Population%20Census%202019-English.pdf#page=19",
+        "https://btv.com.kh/article/48680",
+        "https://ams.com.kh/news/central/965309"
+      ]
+    },
+    {
+      "query": "site:gov.kh public private hospitals total hospitals Cambodia statistics",
+      "leads": [
+        "https://www.nis.gov.kh/nis/Agriculture%20Census/2-CAC2023-Main%20Report_EN.pdf#page=32",
+        "https://nmchc.moh.gov.kh/wp-content/uploads/2021/07/NIPSP_2016_2020-1.pdf#page=12",
+        "https://www.nchads.gov.kh/wp-content/uploads/2021/12/eMTCT_mock_review_Technical_report.pdf#page=20"
+      ]
+    },
+    {
+      "query": "site:kh Cambodia ចំនួនមន្ទីរពេទ្យ រដ្ឋ ឯកជន ក្រសួងសុខាភិបាល before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.nis.gov.kh/nis/Census2019/Final%20General%20Population%20Census%202019-English.pdf#page=19",
+        "https://nis.gov.kh/nis/sub/6.%20Final%20Report%20SNS%201%20Province_Sixth.pdf#page=67"
+      ]
+    },
+    {
+      "query": "\"Cambodia\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.kh",
+      "leads": [
+        "https://iris.who.int/bitstream/handle/10665/361648/9789290619642-eng.pdf?sequence=1#page=21",
+        "https://documents1.worldbank.org/curated/en/302881658506138067/pdf/Cambodia-Performance-and-Learning-Review-of-the-Country-Partnership-Framework-for-the-Period-FY19-FY24.pdf#page=7",
+        "https://iris.who.int/bitstream/handle/10665/380386/RS-2024-GE-55-PHL-eng.pdf?isAllowed=y&sequence=1#page=10"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.nis.gov.kh",
+      "utc": "2026-12-30T22:47:35.543693+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "Public referral hospitals cannot establish all-sector coverage.",
+  "review": {
+    "iso3": "KHM",
+    "country": "Cambodia",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/KHM.json"
+  },
+  "accepted_evidence": {
+    "iso3": "KHM",
+    "country": "Cambodia",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.nis.gov.kh",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.nis.gov.kh",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

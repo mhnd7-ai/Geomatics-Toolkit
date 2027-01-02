@@ -1,0 +1,114 @@
+{
+  "iso3": "GRD",
+  "country": "Grenada",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gd Grenada ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://grenadaparliament.gd/wp-content/uploads/2022/02/2020-HOR-BUDGET-DEBATE-Bookform-.pdf#page=166",
+        "https://climateresilience.gov.gd/wp-content/uploads/2025/04/Grenada_Second_National_Communication_Final-1.pdf#page=267",
+        "https://climateresilience.gov.gd/wp-content/uploads/2025/04/Grenadas-Gender-Equality-Policy-Action-Plan.pdf#page=90"
+      ]
+    },
+    {
+      "query": "Grenada \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Grenada annual report filetype:pdf",
+      "leads": [
+        "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/GRA_Grenada_Health_Sector_Strategic_Plan_2016-2025.pdf#page=38",
+        "https://documents1.worldbank.org/curated/en/099070623091033434/pdf/P170638-a201c318-aed7-42d1-b0b2-b8dc8974bb51.pdf#page=11",
+        "https://easterncaribbean.un.org/sites/default/files/2025-03/undp-bb-pdna-grenada-hurricane-beryl-2024.pdf#page=68"
+      ]
+    },
+    {
+      "query": "site:gd Grenada ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://climateresilience.gov.gd/wp-content/uploads/2025/04/Grenada_Second_National_Communication_Final-1.pdf#page=267",
+        "https://climateresilience.gov.gd/wp-content/uploads/2025/04/Grenadas-Gender-Equality-Policy-Action-Plan.pdf#page=90",
+        "https://grenadaparliament.gd/wp-content/uploads/2022/02/2020-HOR-BUDGET-DEBATE-Bookform-.pdf#page=166"
+      ]
+    },
+    {
+      "query": "\"Grenada\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.gd",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/099061024112026984/pdf/P1712561cb605f0bc1b414176b029286096.pdf#page=10",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    },
+    {
+      "query": "site:gov.gd \"hospitals\" \"private hospitals\" total Grenada \"hospitals\" hospitals number health 2022",
+      "leads": [
+        "https://climateresilience.gov.gd/wp-content/uploads/2025/04/Grenada_Second_National_Communication_Final-1.pdf#page=392",
+        "https://climateresilience.gov.gd/wp-content/uploads/2025/04/GoG_First-UNFCCC-Communication.pdf#page=84",
+        "https://www.laws.gov.gd/index.php/map-of-folders"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://stats.gov.gd/",
+      "utc": "2026-12-30T22:47:23.989005+00:00",
+      "http": 200,
+      "sha256": "73f52e66136b28585d592f0d816a5ae61e90ef7a9a281e02b3e4ce9104828f23",
+      "links": [
+        "https://stats.gov.gd/subjects/population-2/live-births-and-deaths-2000-to-2020/?classic-editor",
+        "https://stats.gov.gd/publications/",
+        "https://stats.gov.gd/subjects/economic-indicators/",
+        "https://stats.gov.gd/subjects/economic-statistics/"
+      ]
+    },
+    {
+      "url": "https://stats.gov.gd/sitemap.xml",
+      "utc": "2026-12-30T22:47:26.124271+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+  "review": {
+    "iso3": "GRD",
+    "country": "Grenada",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/GRD.json"
+  },
+  "accepted_evidence": {
+    "iso3": "GRD",
+    "country": "Grenada",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "https://stats.gov.gd/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "https://stats.gov.gd/",
+    "directory_count": 5,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

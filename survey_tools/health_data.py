@@ -8,6 +8,8 @@ import zipfile
 
 from .geo_store import GeoError, Throttled, NetworkError, filehash
 from .resilience import record
+from .geo_store import MY_CATALOGUE
+from .malaysia_edition import DIGEST, STATES, projection
 
 WHO = "https://ghoapi.azureedge.net/api/"
 BANK = "https://api.worldbank.org/v2/country/all/indicator/{}?format=json&per_page=20000"
@@ -19,6 +21,7 @@ SERIES = {
     "beds_rate": ("WHS6_102", "SH.MED.BEDS.ZS"),
 }
 MOH = "https://storage.data.gov.my/healthcare/hospital_beds.csv"
+MY_PARQUET = "https://storage.data.gov.my/healthcare/hospital_beds.parquet"
 MY_API = "https://api.data.gov.my/data-catalogue?id=hospital_beds"
 DOSM = "https://storage.dosm.gov.my/population/population_state.csv"
 CBP = {2010: "2fbe50784a554e6161e0b64d0266e6476afafe8762306f332a70b8ec2787aee7",
@@ -61,13 +64,20 @@ def retrieve(cache, routes, failures, check):
                         zipfile.BadZipFile, OverflowError, RecursionError) as exc:
                     raise GeoError("Unusable health series") from exc
 
-            with cache.fetch(url, kind, check, validate=validate) as (_, info):
+            read = getattr(cache, "read_series", cache.fetch)
+            with read(url, kind, check, validate=validate) as (_, info):
                 if index:
                     record("health", "recovered_alternative")
                 return parsed[-1], dict(url=url, alternative=bool(index),
                     **{k: info.get(k) for k in ("cache","retrieved","sha256","stale")})
         except GeoError as exc:
             cause = "throttled" if isinstance(exc, Throttled) else "network" if isinstance(exc, NetworkError) else "unavailable"
+            if "circuit" in str(exc).lower():
+                cause = "circuit_open"
+            elif "offline" in str(exc).lower():
+                cause = "offline"
+            elif isinstance(exc.__cause__, (ValueError, KeyError, TypeError)):
+                cause = "invalid_schema_or_edition"
             failures.append(dict(url=url, reason=cause))
     return None, None
 
@@ -190,7 +200,7 @@ def malaysia_beds(path, api, check):
                 raise ValueError("Duplicate state")
             values[area] = int(row["beds"])
     for values in result.values():
-        if len(values) != 17 or values.pop("Malaysia") != sum(values.values()):
+        if set(values) != {*STATES, "Malaysia"} or values.pop("Malaysia") != sum(values.values()):
             raise ValueError("Incomplete MOH totals")
     if not result:
         raise ValueError("Missing MOH data")
@@ -218,17 +228,47 @@ def malaysia_population(path, check):
     return result
 
 
+def catalogue_assets(path):
+    """Follow only known dataset formats on the reviewed government host."""
+    text = path.read_text(encoding="utf-8").replace(r"\/", "/")
+    links = {link for link in (MOH, MY_PARQUET) if re.search(re.escape(link) + r"(?=[\x22\x27<>\s])", text)}
+    if not links:
+        raise ValueError("Catalogue changed")
+    return sorted(links)
+
+
 def malaysia(cache, year, target, check):
     failures = []
-    def beds(path, api=False):
-        data = malaysia_beds(path, api, check)
+
+    def select(data):
         if year and year not in data:
             raise ValueError("Year not covered")
         return data
-    data, source = retrieve(cache, [(MOH, "health_csv", beds),
-        (MY_API, "json", lambda path: beds(path, True))], failures, check)
+
+    def verified_edition(path):
+        if filehash(path, check) != DIGEST:
+            raise ValueError("Unreviewed Parquet revision")
+        return select(projection())
+
+    data, source = retrieve(cache, [(MOH, "health_csv", lambda p: select(malaysia_beds(p, False, check)))], failures, check)
     if not data:
-        raise ValueError("No matching Malaysian state beds")
+        links, directory = retrieve(cache, [(MY_CATALOGUE, "my_beds_catalogue", catalogue_assets)], failures, check)
+        # The reviewed file may remain available during catalogue outages.
+        routes = [(MY_PARQUET, "my_beds_parquet", verified_edition),
+                  (MY_API, "json", lambda p: select(malaysia_beds(p, True, check)))]
+        data, source = retrieve(cache, routes, failures, check)
+        if source:
+            source.update(alternative=True, catalogue=directory,
+                          discovered=source["url"] in (links or []))
+            record("health", "recovered_alternative")
+    if not data:
+        raise GeoError("No matching Malaysian state beds: " + ", ".join(f["reason"] for f in failures))
+    source.update(
+        definition="Active public sector beds at 31 December, all types, all districts",
+        representation="digest-bound reviewed projection" if source["url"] == MY_PARQUET else "parsed records",
+        freshness="stale" if source["stale"] else {"hit":"cached", "download":"downloaded","revalidated":"revalidated"}.get(source["cache"],"unknown"),
+        observation_year=year or max(data),
+    )
     pops, denominator = retrieve(cache, [(DOSM, "health_csv", lambda p: malaysia_population(p,check))], failures, check)
     date = year or max(data)
     rows, missing = [], []

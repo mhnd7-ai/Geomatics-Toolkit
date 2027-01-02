@@ -55,10 +55,15 @@ def administrative(tmp, iso, folder, expected):
     assert len(report["areas"]) == expected and report["sites"] > 0
     assert report["national"]["iso"] == iso and report["national"]["national_only"]
     assert Path(result["PDF"]).read_bytes().rstrip().endswith(b"%%EOF")
+    review = processing.run("surveytools:facility_review",dict(POINTS=[result["POINTS"]],OUTPUT=str(tmp/(iso+"-admin-facility-827d"))))
+    evidence=json.loads(Path(review["JSON"]).read_text())
+    assert evidence["inputs"]==report["sites"]==evidence["retained"]
+    print("F8.2.7-D administrative",iso,expected,evidence["decisions"],flush=True)
     print("F8.2.1 administrative",iso,expected,report["sites"],flush=True)
 
 
 def acceptance(tmp):
+    live_satellite(tmp)
     world_coverage(tmp)
     for iso in WINDOWS:
         run(tmp,iso)
@@ -75,5 +80,36 @@ def world_coverage(tmp):
     if cap["year"] == 2024:
         assert cap["value"] == 1830 and len(cap["governorates"]) == 27
         assert cap["governorates"]["Alexandria"]["total"] == 137
-    print("F8.2.4 Egypt",cap["year"],cap.get("origin","parsed_pdf"),flush=True)
-    print("F8.2.4 live",report["coverage"],"HDX",sum("osm_extract" in r for r in report["countries"]),flush=True)
+    from collections import Counter
+    assert all(r["recent_of_6"]<=r["documented_of_6"]<=6 for r in report["countries"])
+    assert all(r["office_reference"] or r["alternative_reference"] for r in report["countries"])
+    print("F8.2.5 regions",dict(Counter(r["iso"] for r in report["regional"])),flush=True)
+    print("F8.2.5 Egypt",cap["year"],cap.get("origin","parsed_pdf"),flush=True)
+    print("F8.2.5 live",report["coverage"],"HDX",sum("osm_extract" in r for r in report["countries"]),flush=True)
+    from survey_tools.facility_indicators import FIELDS
+    print("F8.2.7-D coverage",{k:sum(k in row for row in report["countries"]) for k in FIELDS.values()},flush=True)
+    print("F8.2.7-E observed countries",sum(any(k in r for k in FIELDS.values()) for r in report["countries"]),flush=True)
+    print("F8.2.7-C official sources", {r["iso"]: [r.get("schools"),r.get("authorized_beds")] for r in report["countries"] if r["iso"] in ("SGP","PHL")},flush=True)
+    import check826
+    check826.verify(tmp/"world195", report)
+
+
+def live_satellite(tmp):
+    """Public city controls in Alexandria and Colombo, not facility identities."""
+    source = tmp / "screening-controls.geojson"
+    source.write_text(json.dumps({"type":"FeatureCollection","features":[
+        {"type":"Feature", "properties":{}, "geometry":{"type":"Point","coordinates":xy}}
+        for xy in [(29.92,31.20),(79.86,6.93)]]}))
+    previous = None
+    for i in range(2):
+        result = processing.run("surveytools:facility_satellite",dict(
+            POINTS=str(source),MODE=0 if not i else 2,OFFLINE=bool(i),TILE_LIMIT=2,
+            OUTPUT=str(tmp/("satellite-control-"+str(i)))))
+        report = json.loads(Path(result["JSON"]).read_text())
+        assert report["by_source"] == {"worldcover_2021":2}, report
+        values = [r["properties"]["esa_class"]
+                  for r in json.loads(Path(result["SITES"]).read_text())["features"]]
+        assert values[0] == 50 and all(v is not None for v in values)
+        assert previous is None or previous == values
+        previous = values
+    print("F8.2.7-C live ESA and offline fallback, Alexandria and Colombo",previous,flush=True)

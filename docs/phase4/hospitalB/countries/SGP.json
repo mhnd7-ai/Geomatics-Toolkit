@@ -1,0 +1,103 @@
+{
+  "iso3": "SGP",
+  "country": "Singapore",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:sg Singapore ministry health annual statistics number hospitals public private total 2026",
+      "leads": [
+        "https://data.gov.sg/datasets?resultId=d_0ed27481bde3ad8abac12be380a441bb&sort=updatedAt",
+        "https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/",
+        "https://www.singstat.gov.sg/find-data/explore-data-themes/society/health/our-data-explained"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.singstat.gov.sg/",
+      "utc": "2026-12-30T22:48:07.986610+00:00",
+      "http": 200,
+      "sha256": "5c7110a7bdf78f4b23a06358555bd328f3dfbceda671d41d42c31d618f2efc07",
+      "links": [
+        "https://www.singstat.gov.sg/find-data/explore-data-themes/society/health",
+        "https://www.singstat.gov.sg/find-data/experimental-statistics",
+        "https://www.singstat.gov.sg/find-data/international-statistics",
+        "https://www.singstat.gov.sg/publication-resources",
+        "https://www.singstat.gov.sg/publication-resources?resourceType=Videos%7C%7C%7CInfographics",
+        "https://www.singstat.gov.sg/sitemap",
+        "https://www.singstat.gov.sg/standard-classifications/national-classifications/singapore-statistical-standard-for-age",
+        "https://www.singstat.gov.sg/standard-classifications/standards/statistical-best-practice",
+        "https://www.singstat.gov.sg/who-we-are/contact-us-statistical-enquiries"
+      ]
+    },
+    {
+      "url": "https://www.singstat.gov.sg/sitemap.xml",
+      "utc": "2026-12-30T22:48:09.643982+00:00",
+      "http": 200,
+      "sha256": "127be6926e6793f52c96b95cd86eb60100b425df16759ee3073a6e9d20e63dbe",
+      "links": [
+        "https://www.singstat.gov.sg/publication-resources/common-health-defects-of-students",
+        "https://www.singstat.gov.sg/publication-resources/health-status-and-health-related-behaviours-in-adults-with-self-reported-diabetes",
+        "https://www.singstat.gov.sg/publication-resources/key-highlights-from-the-national-population-health-survey-2020",
+        "https://www.singstat.gov.sg/publication-resources/national-health-survey-2004",
+        "https://www.singstat.gov.sg/publication-resources/national-health-survey-2010",
+        "https://www.singstat.gov.sg/publication-resources/personal-health-practices-different-patterns-in-males-and-females",
+        "https://www.singstat.gov.sg/publication-resources/the-retirement-and-health-study-management-of-a-large-scale-longitudinal-study-in-singapore",
+        "https://www.singstat.gov.sg/find-data/explore-data-themes/society/health",
+        "https://www.singstat.gov.sg/find-data/explore-data-themes/society/health/interact-with-our-data",
+        "https://www.singstat.gov.sg/find-data/explore-data-themes/society/health/latest-news-data",
+        "https://www.singstat.gov.sg/find-data/explore-data-themes/society/health/our-data-explained",
+        "https://www.singstat.gov.sg/find-data/explore-data-themes/society/health/related-information"
+      ]
+    }
+  ],
+  "decision_note": "MOH Health Facilities. Acute + psychiatric + community hospitals. Derived count of facilities, not campuses.",
+  "review": {
+    "iso3": "SGP",
+    "country": "Singapore",
+    "previous": 31,
+    "current": 31,
+    "year": 2025,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Singapore hospital series",
+    "url": "https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/",
+    "evidence": "countries/SGP.json"
+  },
+  "accepted_evidence": {
+    "iso3": "SGP",
+    "country": "Singapore",
+    "hospitals": 31,
+    "year": 2025,
+    "publisher": "Singapore hospital series",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/",
+    "evidence": "source validated",
+    "definition": "MOH Health Facilities. Acute + psychiatric + community hospitals. Derived count of facilities, not campuses.",
+    "office": "http://www.singstat.gov.sg/",
+    "retrieved": "2026-12-30T22:53:36.576371+00:00",
+    "sha256": "e4624afa90c255514fe5cdb842721ba40c7577fb3b38bb840df20c302b261d3b",
+    "missing_reason": "",
+    "alternative": "http://www.singstat.gov.sg/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

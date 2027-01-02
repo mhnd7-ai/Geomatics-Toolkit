@@ -1,0 +1,67 @@
+{
+  "EGY": {
+    "failures": [],
+    "attempts": [
+      {
+        "scene": "S2A_36RTV_20261118_0_L2A",
+        "cloud_pct": 0.010299,
+        "epsg": 32636,
+        "date": "2026-11-18",
+        "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/R/TV/2026/11/S2A_36RTV_20261118_0_L2A/TCI.tif",
+        "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/R/TV/2026/11/S2A_36RTV_20261118_0_L2A/SCL.tif",
+        "mask_sha256": "68d65a69350f8eace2a24742969be2b054544c8b57bb95cade3b0ccf9c6b9a4e",
+        "eligible": 85,
+        "rgb_sha256": "62be02dc0b120dd6430c16307589ec6759b020e2d66aa9f8afa3c8406003a807"
+      }
+    ],
+    "credit": "Contains modified Copernicus Sentinel-2 data via Element 84 Earth Search",
+    "catalogue": {
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items?bbox=29.90,31.20,30.00,31.30&limit=30",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-30T03:46:00.477043+00:00",
+      "sha256": "a6268ca4aa37c6b9803d7f523f1ca436e0b05260a66ed1c44d1115861585d020",
+      "stale": false
+    },
+    "usable": 85,
+    "missing": 0
+  },
+  "LKA": {
+    "failures": [],
+    "attempts": [
+      {
+        "scene": "S2C_44NLN_20261120_0_L2A",
+        "cloud_pct": 1.561292,
+        "epsg": 32644,
+        "date": "2026-11-20",
+        "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/N/LN/2026/11/S2C_44NLN_20261120_0_L2A/TCI.tif",
+        "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/N/LN/2026/11/S2C_44NLN_20261120_0_L2A/SCL.tif",
+        "mask_sha256": "19977e914236b0aa2db932c7cd836b8034fc0e5a15033e982461cd906447f7d1",
+        "eligible": 336,
+        "rgb_sha256": "2babb3b673196f18b21f9ab22f720d9540ff10c52c6849610ecdff41537b3720"
+      },
+      {
+        "scene": "S2C_44NLN_20261130_0_L2A",
+        "cloud_pct": 4.629334,
+        "epsg": 32644,
+        "date": "2026-11-30",
+        "visual": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/N/LN/2026/11/S2C_44NLN_20261130_0_L2A/TCI.tif",
+        "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/N/LN/2026/11/S2C_44NLN_20261130_0_L2A/SCL.tif",
+        "mask_sha256": "bebb376215dfc6a33a65fb87ec1b80f143a17595956558f4c2efed55fe0d63bb",
+        "eligible": 45,
+        "rgb_sha256": "d4285b76ee4844cdfc680b697cc37e8579e682a8e2e53e50bd959cf1b6a3a404"
+      }
+    ],
+    "credit": "Contains modified Copernicus Sentinel-2 data via Element 84 Earth Search",
+    "catalogue": {
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items?bbox=79.80,6.90,79.90,7.00&limit=30",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-30T03:46:30.412981+00:00",
+      "sha256": "fbdb70afbee454c4a68685ab9e25b51405aacd755fd3300932fb2289e77e8ad2",
+      "stale": false
+    },
+    "usable": 381,
+    "missing": 0
+  }
+}

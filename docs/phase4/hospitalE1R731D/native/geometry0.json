@@ -1,0 +1,59 @@
+{
+  "mode": "geometry",
+  "iso": "SAU",
+  "file": "SAU.pdf",
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 1,
+  "unlabelled_same_page": 0,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 516,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "Total number of hospitals reaches",
+      "ownership": [],
+      "method": "pdf-native",
+      "rule": "statement",
+      "cell_box": [
+        3350.971,
+        1221.197,
+        3625.865,
+        1328.095
+      ],
+      "table_box": [
+        1048.579,
+        1221.197,
+        9023.55,
+        1328.095
+      ],
+      "area": ""
+    }
+  ],
+  "seconds": 0.548,
+  "rss_kib": 24224,
+  "child_kib": 23712,
+  "pages_checked": 1,
+  "sources": {
+    "pdf-native": 1
+  },
+  "pages_with_records": [
+    1
+  ],
+  "inventory": {
+    "event": "document",
+    "page": 1,
+    "inventory": {
+      "native": 1
+    },
+    "classification": "native"
+  },
+  "diagnostics": [],
+  "cpu_seconds": 0.235,
+  "quarantine_cells": [],
+  "structured_cells": 0,
+  "quarantine": 0
+}

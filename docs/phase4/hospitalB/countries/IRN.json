@@ -1,0 +1,108 @@
+{
+  "iso3": "IRN",
+  "country": "Iran, Islamic Republic of",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ir Iran, Islamic Republic of آمار تعداد کل بیمارستان های دولتی خصوصی وزارت بهداشت",
+      "leads": [
+        "https://www.pezeshkanoghanoon.ir/041125154043351/%D9%86%D8%B8%D8%A7%D9%85-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%D9%88-%DA%86%D8%A7%D9%84%D8%B4-%D9%87%D8%A7%DB%8C-%D8%A2%D9%86-%D8%A8%D9%87-%D8%B1%D9%88%D8%A7%DB%8C%D8%AA-%D8%A7%D8%B9%D8%AF%D8%A7%D8%AF-%D9%88-%D8%A7%D8%B1%D9%82%D8%A7%D9%85",
+        "https://www.pezeshkanoghanoon.ir/print/98060718516503",
+        "https://www.tasnimnews.ir/fa/news/1401/11/26/2853069/18%D8%AF%D8%B1%D8%B5%D8%AF-%D8%A8%DB%8C%D9%85%D8%A7%D8%B1%D8%B3%D8%AA%D8%A7%D9%86-%D9%87%D8%A7%DB%8C-%DA%A9%D8%B4%D9%88%D8%B1-%D8%AE%D8%B5%D9%88%D8%B5%DB%8C-%D8%A7%D8%B3%D8%AA"
+      ]
+    },
+    {
+      "query": "site:behdasht.gov.ir تعداد کل بیمارستان کشور ۱۴۰۲ بیمارستان دولتی خصوصی",
+      "leads": []
+    },
+    {
+      "query": "site:ir Iran, Islamic Republic of آمار تعداد کل بیمارستان های دولتی خصوصی وزارت بهداشت before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.pezeshkanoghanoon.ir/041125154043351/%D9%86%D8%B8%D8%A7%D9%85-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%D9%88-%DA%86%D8%A7%D9%84%D8%B4-%D9%87%D8%A7%DB%8C-%D8%A2%D9%86-%D8%A8%D9%87-%D8%B1%D9%88%D8%A7%DB%8C%D8%AA-%D8%A7%D8%B9%D8%AF%D8%A7%D8%AF-%D9%88-%D8%A7%D8%B1%D9%82%D8%A7%D9%85",
+        "https://www.pezeshkanoghanoon.ir/print/98060718516503",
+        "https://www.tasnimnews.ir/fa/news/1401/11/26/2853069/18%D8%AF%D8%B1%D8%B5%D8%AF-%D8%A8%DB%8C%D9%85%D8%A7%D8%B1%D8%B3%D8%AA%D8%A7%D9%86-%D9%87%D8%A7%DB%8C-%DA%A9%D8%B4%D9%88%D8%B1-%D8%AE%D8%B5%D9%88%D8%B5%DB%8C-%D8%A7%D8%B3%D8%AA"
+      ]
+    },
+    {
+      "query": "\"Iran, Islamic Republic of\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.ir",
+      "leads": [
+        "https://www.who.int/teams/digital-health-and-innovation/global-repository-on-national-digital-health-strategies",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    },
+    {
+      "query": "\"۱۰۶۶ بیمارستان\" وزارت ۱۴۰۲ موسسه ملی بیمارستان دانشگاه علوم پزشکی تهران گزارش site:ac.ir",
+      "leads": [
+        "https://jams.arakmu.ac.ir/files/site1/user_files_44b4b4/roshanaei-A-10-754-6-5e8d841.pdf#page=4"
+      ]
+    },
+    {
+      "query": "site:irna.ir تعداد کل بیمارستان های کشور هزار بیمارستان دولتی خصوصی تا پایان سال",
+      "leads": []
+    },
+    {
+      "query": "site:ir بیمه بیمارستان مجوز مراکز بیمارستان خصوصی اعتباربخشی",
+      "leads": [
+        "https://www.pezeshkanoghanoon.ir/020410104432066/%D9%85%D8%B1%D8%A7%DA%A9%D8%B2-%D8%AF%D8%B1%D9%85%D8%A7%D9%86%DB%8C-%D9%85%D9%84%D8%B2%D9%85-%D8%A8%D9%87-%D8%B9%D9%82%D8%AF-%D9%82%D8%B1%D8%A7%D8%B1%D8%AF%D8%A7%D8%AF-%D8%A8%D8%A7-%D8%A8%DB%8C%D9%85%D9%87-%D9%87%D8%A7%DB%8C-%D9%BE%D8%A7%DB%8C%D9%87-%D8%B4%D8%AF%D9%86%D8%AF",
+        "https://www.pezeshkanoghanoon.ir/020206085630989/%DA%86%D8%B1%D8%A7-%D8%A8%DB%8C%D9%85%D8%A7%D8%B1%D8%B3%D8%AA%D8%A7%D9%86-%D9%87%D8%A7%DB%8C-%D8%AE%D8%B5%D9%88%D8%B5%DB%8C-%D8%A8%D8%A7-%D8%A8%DB%8C%D9%85%D9%87-%D9%87%D8%A7%DB%8C-%D9%BE%D8%A7%DB%8C%D9%87-%D9%82%D8%B1%D8%A7%D8%B1%D8%AF%D8%A7%D8%AF-%D9%86%D9%85%DB%8C-%D8%A8%D9%86%D8%AF%D9%86%D8%AF",
+        "https://danainsurance8467.ir/project/medical-insurance/"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.amar.org.ir/",
+      "utc": "2026-12-30T22:47:28.123842+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "Secondary reports of 1,066 in Solar Hijri 1402 need primary table and calendar verification.",
+  "review": {
+    "iso3": "IRN",
+    "country": "Iran, Islamic Republic of",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/IRN.json"
+  },
+  "accepted_evidence": {
+    "iso3": "IRN",
+    "country": "Iran, Islamic Republic of",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.amar.org.ir/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.amar.org.ir/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "iso3": "EGY",
+    "date": "2026-12-02",
+    "source": "https://production-raw-data-api.s3.amazonaws.com/ISO3/EGY/health_facilities/hotosm_egy_health_facilities_osm_geojson.zip",
+    "sha256": "f73bb524b102cc309e49b0cef5dcc85f75b35e6701e89b3707b44c5cbe85f920",
+    "mapped_hospital_tags": 656,
+    "polygon_sites": 272,
+    "point_sites": 384,
+    "candidates_for_review": 12,
+    "nearby_pairs": 106,
+    "automatic_merges": 0,
+    "license": "\u00a9 OpenStreetMap contributors, ODbL 1.0"
+  },
+  {
+    "iso3": "BLZ",
+    "date": "2026-12-01",
+    "source": "https://production-raw-data-api.s3.amazonaws.com/ISO3/BLZ/health_facilities/hotosm_blz_health_facilities_osm_geojson.zip",
+    "sha256": "2dd08e108f50c635f36fbc58b9ae8bcf29b0ac668d8f94fb2df8a4d32ca89473",
+    "mapped_hospital_tags": 18,
+    "polygon_sites": 16,
+    "point_sites": 2,
+    "candidates_for_review": 0,
+    "nearby_pairs": 1,
+    "automatic_merges": 0,
+    "license": "\u00a9 OpenStreetMap contributors, ODbL 1.0"
+  },
+  {
+    "iso3": "MYS",
+    "date": "2026-12-01",
+    "source": "https://production-raw-data-api.s3.amazonaws.com/ISO3/MYS/health_facilities/hotosm_mys_health_facilities_osm_geojson.zip",
+    "sha256": "288eee14973a86d99ea548620a15cc1a189b699eb79771f9c622e00bd9b454a2",
+    "mapped_hospital_tags": 495,
+    "polygon_sites": 329,
+    "point_sites": 166,
+    "candidates_for_review": 6,
+    "nearby_pairs": 57,
+    "automatic_merges": 0,
+    "license": "\u00a9 OpenStreetMap contributors, ODbL 1.0"
+  }
+]

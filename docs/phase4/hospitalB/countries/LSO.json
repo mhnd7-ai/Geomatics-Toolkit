@@ -1,0 +1,118 @@
+{
+  "iso3": "LSO",
+  "country": "Lesotho",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ls Lesotho ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://lsinsights.co.ls/2024/01/30/lesotho-national-health-policy/",
+        "https://lsinsights.co.ls/wp-content/uploads/2026/07/Lesotho-Insights-Full-Book-2023-24-Electronic-low-res-version_compressed.pdf#page=97",
+        "https://ccm.org.ls/wp-content/uploads/2025/09/LS-TB-NTLP_NSP_13Feb2024-1.pdf#page=19"
+      ]
+    },
+    {
+      "query": "Lesotho \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Lesotho annual report filetype:pdf",
+      "leads": [
+        "https://iris.who.int/bitstream/handle/10665/382196/9789290315353-eng.pdf?sequence=1#page=26",
+        "https://cisp.cachefly.net/assets/articles/attachments/95296_9789290315353-eng.pdf#page=26",
+        "https://pub.sbc4d.com/2022/lesotho_full_final.pdf#page=82"
+      ]
+    },
+    {
+      "query": "site:ls Lesotho ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://lsinsights.co.ls/wp-content/uploads/2026/07/Lesotho-Insights-Full-Book-2023-24-Electronic-low-res-version_compressed.pdf#page=97",
+        "https://ccm.org.ls/wp-content/uploads/2025/09/LS-TB-NTLP_NSP_13Feb2024-1.pdf#page=19",
+        "https://lsinsights.co.ls/2024/01/30/lesotho-national-health-policy/"
+      ]
+    },
+    {
+      "query": "\"Lesotho\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.ls",
+      "leads": [
+        "https://www.who.int/teams/digital-health-and-innovation/global-repository-on-national-digital-health-strategies",
+        "https://www.who.int/publications/m/item/virtual-press-conference-on-global-health-issues-transcript---27-september-2023",
+        "https://portal-uat.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/details-concerning-data-exposure-tobacco-smoke"
+      ]
+    },
+    {
+      "query": "\"hospitals\" \"private\" Lesotho total number in 2022 hospitals  government CHAL facilities site:gov.ls",
+      "leads": [
+        "https://www.gov.ls/health/",
+        "https://www.lena.gov.ls/struggles-mount-as-rampai-clinic-closure-leaves-villagers-vulnerable/",
+        "https://www.gov.ls/development/lesotho-mcc-sign-compact-ii/"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.bos.gov.ls/",
+      "utc": "2026-12-30T22:47:40.489711+00:00",
+      "http": 200,
+      "sha256": "437045d28318351752b9704e699c5d5a221665c2bd91652b0a3d4f613a7376d9",
+      "links": [
+        "https://www.bos.gov.ls/BoS_reports/Copy%20of%20Economics/Foreign_Trade_Statistics_Report_2026_Q3",
+        "https://www.bos.gov.ls/BoS_reports/Copy%20of%20Economics/QGDP_Publication%20tables_1st_Quarter_2026.zip",
+        "https://www.bos.gov.ls/Lesotho%20NSDS%20II%20Final%20Report.pdf",
+        "https://www.bos.gov.ls/Statistics%20Act%202001.pdf",
+        "https://www.bos.gov.ls/publications.htm"
+      ]
+    },
+    {
+      "url": "https://www.bos.gov.ls/sitemap.xml",
+      "utc": "2026-12-30T22:47:43.730157+00:00",
+      "http": 200,
+      "sha256": "fd2ca89864d7622a63828b72a6188f4be14b6e2cf2e84052a6caf91edafd85c7",
+      "links": []
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "LSO",
+    "country": "Lesotho",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/LSO.json"
+  },
+  "accepted_evidence": {
+    "iso3": "LSO",
+    "country": "Lesotho",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.bos.gov.ls/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.bos.gov.ls/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

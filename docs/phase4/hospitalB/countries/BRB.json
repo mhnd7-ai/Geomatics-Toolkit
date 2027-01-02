@@ -1,0 +1,103 @@
+{
+  "iso3": "BRB",
+  "country": "Barbados",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:bb Barbados ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://health.gov.bb/About",
+        "https://barbadostoday.bb/2023/10/27/btcolumn-how-good-is-our-healthcare-how-do-we-really-know/",
+        "https://health.gov.bb/About/Health-Financing"
+      ]
+    },
+    {
+      "query": "Barbados \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Barbados annual report filetype:pdf",
+      "leads": [
+        "https://planipolis.iiep.unesco.org/sites/default/files/ressources/barbados_vnr_2023_eng.pdf#page=79",
+        "https://barbadostoday.bb/2023/10/27/btcolumn-how-good-is-our-healthcare-how-do-we-really-know/",
+        "https://www.paho.org/sites/default/files/2025-06/pharmaceutical-country-profile-barbados.pdf#page=17"
+      ]
+    },
+    {
+      "query": "site:bb Barbados ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://barbadostoday.bb/2023/10/27/btcolumn-how-good-is-our-healthcare-how-do-we-really-know/",
+        "https://health.gov.bb/About",
+        "https://www.health.gov.bb/Resources"
+      ]
+    },
+    {
+      "query": "\"Barbados\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.bb",
+      "leads": [
+        "https://www.worldbank.org/en/news/factsheet/2020/04/02/world-bank-response-to-covid-19-coronavirus-latin-america-and-caribbean",
+        "https://www.who.int/europe/news/item/25-10-2023-address-by-the-who-regional-director-for-europe-at-the-73rd-session-of-the-who-regional-committee-for-europe",
+        "https://www.who.int/europe/news-room/25-10-2023-address-by-the-who-regional-director-for-europe-at-the-73rd-session-of-the-who-regional-committee-for-europe"
+      ]
+    },
+    {
+      "query": "site:gov.bb Barbados total number of hospitals 2020 hospitals number public private statistical indicator hospitals",
+      "leads": [
+        "https://www.health.gov.bb/attachments/Barbados%20Health%20Report%202020%20-%20Draft%20-%20Version%204%20-%20Feb%2014.pdf#page=117",
+        "https://health.gov.bb/attachments/Barbados%20Health%20Report%202020%20-%20Draft%20-%20Version%204%20-%20Feb%2014.pdf#page=117",
+        "https://www.health.gov.bb/attachments/202401004_BNR%20CVD%20Annual%20report%202024.pdf#page=27"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.barstats.gov.bb/",
+      "utc": "2026-12-30T22:47:01.076545+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "Retain dated profile separately. Observation year unknown.",
+  "review": {
+    "iso3": "BRB",
+    "country": "Barbados",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/BRB.json"
+  },
+  "accepted_evidence": {
+    "iso3": "BRB",
+    "country": "Barbados",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.barstats.gov.bb/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.barstats.gov.bb/",
+    "directory_count": 8,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": 7,
+    "snapshot_period": "2011-09",
+    "snapshot_publisher": "Barbados MOH / PAHO",
+    "snapshot_definition": "Pharmaceutical Country Profile Table 3, hospitals including four geriatric hospitals. Observation year unspecified.",
+    "snapshot_source_url": "https://www.paho.org/sites/default/files/2025-06/pharmaceutical-country-profile-barbados.pdf",
+    "snapshot_retrieved": "2026-12-30T22:53:56.720724+00:00",
+    "snapshot_sha256": "15a68ecdb560d9a996cc83abb8ee7de77bd98ea69275bd7d617843cf93e296b4",
+    "snapshot_cache": "hit",
+    "status": "publication snapshot only"
+  },
+  "document_sha256": null
+}

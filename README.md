@@ -4,6 +4,14 @@
 
 **QGIS 3.44.16 is recommended.** QGIS 3.40.6 remains supported and monitored. See [multi-domain indicators](docs/phase4/indicators.md) and [health services](docs/phase4/health.md).
 
+[Hospital D · Offline dashboard, scheduled refresh and audit · لوحة المستشفيات والتحديث والتدقيق](docs/phase4/hospitalD/README.md)
+
+[Hospital C · استخراج ومراجعة بيانات المستشفيات](docs/phase4/hospitalC/README.md)
+
+[Hospital B · مراجعة المستشفيات لكل دولة](docs/phase4/hospitalB/README.md)
+
+[Hospital coverage and evidence · تغطية المستشفيات ومصادر البيانات](docs/phase4/hospitalA/README.md)
+
 Import field points, check repeat surveys and prepare GIS or CAD deliverables. The **Survey Tools** plugin puts nineteen workflows inside QGIS, with an Arabic or English interface. The toolkit also includes Python, ArcPy and AutoLISP tools for survey records and drawing layouts.
 
 [![Tests](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/mhnd7-ai/Geomatics-Toolkit/actions/workflows/tests.yml) · [MIT license](LICENSE) · [English and Arabic usage guide](USAGE.md)
@@ -187,3 +195,9 @@ See the [usage guide](USAGE.md) for application-specific examples and [contribut
 [Health facility discovery and access atlas](docs/phase4/health-access.md)
 
 [National indicators and validation for health atlases](docs/phase4/verification822.md)
+
+[Global coverage and regional data (F8.2.5)](docs/phase4/coverage825.md)
+
+[Global data coverage and gaps · التغطية العالمية والفجوات (F8.2.6-A)](docs/phase4/coverage826.md)
+
+[Statistical refresh and historical series · التحديث والسلاسل الزمنية (F8.2.6-B)](docs/phase4/refresh826b.md)

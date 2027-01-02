@@ -1,0 +1,71 @@
+{
+  "iso3": "SAU",
+  "country": "Saudi Arabia",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:sa Saudi Arabia عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي 2025",
+      "leads": [
+        "https://www.stats.gov.sa/documents/d/guest/healthcare-establishments-and-workforce-statistics-publication-2024-ar-1-pdf#page=1",
+        "https://lumora.sa/journals/MHJ/ar/article/view/711?articleLanguage=ar",
+        "https://lumora.sa/journals/MHJ/ar/article/view/711"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.stats.gov.sa/",
+      "utc": "2026-12-30T22:48:07.177555+00:00",
+      "http": 302
+    }
+  ],
+  "decision_note": "Healthcare Establishments p.1",
+  "review": {
+    "iso3": "SAU",
+    "country": "Saudi Arabia",
+    "previous": 516,
+    "current": 516,
+    "year": 2024,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "GASTAT",
+    "url": "https://www.stats.gov.sa/documents/20117/2435273/Healthcare%2BEstablishments%2Band%2BWorkforce%2BStatistics%2BPublication%2B2024%2BEN%2B%281%29.pdf/a9775b6f-5333-c2d7-4f32-dcb5d8c549b0",
+    "evidence": "countries/SAU.json"
+  },
+  "accepted_evidence": {
+    "iso3": "SAU",
+    "country": "Saudi Arabia",
+    "hospitals": 516,
+    "year": 2024,
+    "publisher": "GASTAT",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://www.stats.gov.sa/documents/20117/2435273/Healthcare%2BEstablishments%2Band%2BWorkforce%2BStatistics%2BPublication%2B2024%2BEN%2B%281%29.pdf/a9775b6f-5333-c2d7-4f32-dcb5d8c549b0",
+    "evidence": "source validated",
+    "definition": "Healthcare Establishments p.1",
+    "office": "https://www.stats.gov.sa/",
+    "retrieved": "2026-12-30T22:53:32.814454+00:00",
+    "sha256": "b173f8e82fccc8d26c53d929c06ea01bee737ab9a829751127f94d4c155207d3",
+    "missing_reason": "",
+    "alternative": "https://www.stats.gov.sa/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

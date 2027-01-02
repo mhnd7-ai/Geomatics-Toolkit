@@ -1,0 +1,28 @@
+{
+  "MYS": {
+    "sha256": "a008a7432c8d9210ebe5554c43b50f9a0ef224fbfdab11b4cab4589195dc2bcf",
+    "page": 2,
+    "year": 2023,
+    "number_column": {
+      "MOH": 138,
+      "Army": 5,
+      "University": 7,
+      "Licensed private": 212
+    }
+  },
+  "identity": {
+    "synthetic_pair_count": 8,
+    "automatic_merge": {
+      "expected": 3,
+      "returned": 2,
+      "matches": 2,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "missed": [
+        7
+      ],
+      "unexpected": []
+    }
+  }
+}

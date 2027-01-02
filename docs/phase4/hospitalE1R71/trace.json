@@ -1,0 +1,23 @@
+{
+  "sha256": "0cb5f690c7072273f54c5c5ffcce1a6b40a33b0e0a876110e16ef7b32183b3a9",
+  "opencv": false,
+  "elapsed_s": 32.44,
+  "calls": {
+    "pdfinfo": 1,
+    "pdftoppm": 6,
+    "tesseract": 12
+  },
+  "candidates": 55,
+  "pages": {
+    "30": 28,
+    "96": 21,
+    "97": 6
+  },
+  "outputs": 55,
+  "methods": {
+    "ocr-tesseract-psm6": 28,
+    "ocr-tesseract-psm4": 27
+  },
+  "missing_or_invalid_count": 1,
+  "same_order_and_identity": true
+}

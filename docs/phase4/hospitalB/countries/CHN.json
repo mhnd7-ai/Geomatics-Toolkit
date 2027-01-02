@@ -1,0 +1,80 @@
+{
+  "iso3": "CHN",
+  "country": "China",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:cn China 医院数量 公立 民营 卫生统计 2025",
+      "leads": [
+        "https://www.caoss.org.cn/upload/file/26083121124766.pdf#page=1",
+        "https://www.caoss.org.cn/upload/file/26083121124766.pdf#page=3",
+        "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.stats.gov.cn",
+      "utc": "2026-12-30T22:47:06.555316+00:00",
+      "http": 200,
+      "sha256": "36a510a26541c5626a3e3d97e014741370b46c0679f38959758d732cc9828e10",
+      "links": [
+        "https://www.stats.gov.cn/sj/ndsj/"
+      ]
+    },
+    {
+      "url": "https://www.stats.gov.cn/sitemap.xml",
+      "utc": "2026-12-30T22:47:13.221194+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "Table 1",
+  "review": {
+    "iso3": "CHN",
+    "country": "China",
+    "previous": 38710,
+    "current": 38710,
+    "year": 2024,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "NHC China",
+    "url": "https://www.nhc.gov.cn/guihuaxxs/c100133/202512/f1c3a3c617484a27a1a26a468afbaeee/files/2024%E5%B9%B4%E6%88%91%E5%9B%BD%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7%E4%BA%8B%E4%B8%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20251201161542231.pdf",
+    "evidence": "countries/CHN.json"
+  },
+  "accepted_evidence": {
+    "iso3": "CHN",
+    "country": "China",
+    "hospitals": 38710,
+    "year": 2024,
+    "publisher": "NHC China",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://www.nhc.gov.cn/guihuaxxs/c100133/202512/f1c3a3c617484a27a1a26a468afbaeee/files/2024%E5%B9%B4%E6%88%91%E5%9B%BD%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7%E4%BA%8B%E4%B8%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20251201161542231.pdf",
+    "evidence": "source validated",
+    "definition": "Table 1",
+    "office": "http://www.stats.gov.cn",
+    "retrieved": "2026-12-30T22:53:13.199413+00:00",
+    "sha256": "af6c3ff0c3b8954fd2a75164f0340051ac41b4f4bcd5476e5dbf4dc55fab36f6",
+    "missing_reason": "",
+    "alternative": "http://www.stats.gov.cn",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

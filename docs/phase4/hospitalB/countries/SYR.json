@@ -1,0 +1,142 @@
+{
+  "iso3": "SYR",
+  "country": "Syrian Arab Republic",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:org Syrian Arab Republic عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي",
+      "leads": [
+        "https://ccpsh.org/sites/default/files/uploaded_files/2025-10/PSE%2520in%2520Syria-eng.pdf#page=29",
+        "https://medbox.org/index.php/dl/666fc528fe3c1630a059f8b2#page=19",
+        "https://archive.unescwa.org/sites/www.unescwa.org/files/publications/files/social-protection-syrian-arab-republic-english_0.pdf#page=40"
+      ]
+    },
+    {
+      "query": "Syrian Arab Republic \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Syrian Arab Republic annual report filetype:pdf",
+      "leads": [
+        "https://www.syrianmedicare.com/img/uploads1/medicare_e_2025.pdf#page=5",
+        "https://www.syrianmedicare.com/img/uploads1/Medicare_English_Brochure_2025.pdf#page=5",
+        "https://app.insightsyria.com/atlas/tables/ch12_tab_4_12_5?lang=en"
+      ]
+    },
+    {
+      "query": "site:org Syrian Arab Republic عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://ccpsh.org/sites/default/files/uploaded_files/2025-10/PSE%2520in%2520Syria-eng.pdf#page=29",
+        "https://www.unescwa.org/sites/default/files/pubs/pdf/social-protection-syrian-arab-republic-arabic.pdf#page=42",
+        "https://archive.unescwa.org/sites/www.unescwa.org/files/publications/files/social-protection-syrian-arab-republic-english_0.pdf#page=40"
+      ]
+    },
+    {
+      "query": "\"Syrian Arab Republic\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": [
+        "https://applications.emro.who.int/docs/9789290228677-CH3-eng.pdf#page=25",
+        "https://applications.emro.who.int/docs/9789290228677-eng.pdf#page=134"
+      ]
+    },
+    {
+      "query": "\"2019\" \"hospitals\" Syria  public private hospitals  2019 Syrian hospitals 520 site:who.int",
+      "leads": [
+        "https://applications.emro.who.int/docs/9789292742003-eng.pdf#page=19",
+        "https://applications.emro.who.int/docs/WHOEMSYR039E-eng.pdf#page=8",
+        "https://applications.emro.who.int/docs/WHOEMSYR039E-eng.pdf#page=12"
+      ]
+    },
+    {
+      "query": "site:org دليل المستشفيات الخاصة المرخصة التأمين الصحي المستشفيات",
+      "leads": [
+        "https://mareb.org/article/accreditation-of-private-hospitals-and-family-me/",
+        "https://almaal.org/directory-of-arab-shield-insurance-hospitals",
+        "https://mhanational.org/wp-content/uploads/2025/02/How-Ins-works-Arab.pdf#page=12"
+      ]
+    },
+    {
+      "query": "site:who.int Syrian Arab Republic hospitals public private 2019 Syria 520",
+      "leads": [
+        "https://applications.emro.who.int/docs/9789292742003-eng.pdf#page=19",
+        "https://applications.emro.who.int/docs/9789292742348-eng.pdf#page=29",
+        "https://applications.emro.who.int/docs/syr/COPub_SYR_Key_Indicators_mar_2019.pdf#page=2"
+      ]
+    },
+    {
+      "query": "site:gov.sy Syrian Arab Republic عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي",
+      "leads": [
+        "https://jamahir.alwehda.gov.sy/?p=162545",
+        "https://syrbook.gov.sy/wp-content/uploads/2023/09/manage.pdf#page=88",
+        "https://fedaa.alwehda.gov.sy/?p=132759"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.cbssyr.org",
+      "utc": "2026-12-30T22:48:14.209258+00:00",
+      "http": 200,
+      "sha256": "f9f7808a8947515953b7ec27b534581cb815b4d96539c2ad796b204322212995",
+      "links": [
+        "https://www.cbssyr.org/everything-you-need-to-know-about-the-central-bureau-of-statistics/",
+        "https://www.cbssyr.org/statistics/",
+        "https://www.cbssyr.org/syria-employment-statistics-2011/",
+        "https://www.cbssyr.org/syria-foreign-trade-statistics/",
+        "https://www.cbssyr.org/syria-labour-force-statistics-2010/",
+        "https://www.cbssyr.org/syria-population-indicators-2009/",
+        "https://www.cbssyr.org/syria-statistical-yearbook-2010/",
+        "https://www.cbssyr.org/syrian-refugee-statistics/"
+      ]
+    },
+    {
+      "url": "https://www.cbssyr.org/sitemap.xml",
+      "utc": "2026-12-30T22:48:15.887878+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "INTERNATIONAL_COMPILATION | WHO CCS PDF p.19. All hospitals, 129 public across four ministries, remainder private. Reference year as reported, not today's capacity. | SHA-256 of transcribed rows, not publisher file",
+  "review": {
+    "iso3": "SYR",
+    "country": "Syrian Arab Republic",
+    "previous": "",
+    "current": 520,
+    "year": 2019,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "legacy",
+    "publisher": "WHO EMRO Syria CCS",
+    "url": "https://applications.emro.who.int/docs/9789292742003-eng.pdf",
+    "evidence": "countries/SYR.json"
+  },
+  "accepted_evidence": {
+    "iso3": "SYR",
+    "country": "Syrian Arab Republic",
+    "hospitals": 520,
+    "year": 2019,
+    "publisher": "WHO EMRO Syria CCS",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://applications.emro.who.int/docs/9789292742003-eng.pdf",
+    "evidence": "source validated | bundled_snapshot",
+    "definition": "INTERNATIONAL_COMPILATION | WHO CCS PDF p.19. All hospitals, 129 public across four ministries, remainder private. Reference year as reported, not today's capacity. | SHA-256 of transcribed rows, not publisher file",
+    "office": "http://www.cbssyr.org",
+    "retrieved": "2026-12-30",
+    "sha256": "f0d42e4c1a36c3a9208b5b25f63af0161dba319a689f6fce19951a353676d37b",
+    "missing_reason": "",
+    "alternative": "http://www.cbssyr.org",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

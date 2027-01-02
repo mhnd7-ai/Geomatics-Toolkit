@@ -1,0 +1,106 @@
+{
+  "iso3": "MKD",
+  "country": "North Macedonia",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:mk North Macedonia број на болници јавни приватни статистика 2024",
+      "leads": [
+        "https://www.stat.mk/media/4rajhcwf/sg-sy2026-web.pdf#page=136",
+        "https://www.iph.mk/Upload/Documents/Izvestaj%20zdravje%20na%20naselenie%20za%202023.pdf#page=175",
+        "https://www.ccc.org.mk/wp-content/uploads/2025/11/istrazhuvane-za-korupcziskite-riziczi-vo-javnite-nabavki-vo-zdravstveniot-sektor-vo-periodot-od-2015-do-2024-godina-1.pdf#page=16"
+      ]
+    },
+    {
+      "query": "North Macedonia \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in North Macedonia annual report filetype:pdf",
+      "leads": [
+        "https://www.mtsp.gov.mk/content/word/esrp_dokumenti/ESRP%20Macedonia%20-%20final%20%28ENG%29.pdf#page=58",
+        "https://www.iph.mk/Upload/Documents/1%20ZK%20EN%20I%20del%202022.pdf#page=24",
+        "https://monit.ly/statistics/data/26434-hospitals?geo=MKD"
+      ]
+    },
+    {
+      "query": "site:mk North Macedonia број на болници јавни приватни статистика before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://fzo.org.mk/sites/default/files/2024-05/godisen-izvestaj-2023.pdf#page=26",
+        "https://www.iph.mk/Upload/Documents/Izvestaj%20zdravje%20na%20naselenie%20za%202023.pdf#page=175",
+        "https://www.stat.mk/media/4rajhcwf/sg-sy2026-web.pdf#page=136"
+      ]
+    },
+    {
+      "query": "\"North Macedonia\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.mk",
+      "leads": [
+        "https://www.who.int/europe/news/item/25-10-2023-address-by-the-who-regional-director-for-europe-at-the-73rd-session-of-the-who-regional-committee-for-europe",
+        "https://iris.who.int/bitstream/handle/10665/378426/74wd12e-PB20222023-240447.pdf?isAllowed=y&sequence=13#page=4"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.stat.gov.mk",
+      "utc": "2026-12-30T22:47:47.364037+00:00",
+      "http": 200,
+      "sha256": "ed8d3cac5542a27b1b1e43b978cc722636dfe110ed335d5a9ba79c7e51b9cf66",
+      "links": [
+        "https://www.stat.gov.mk/InformaciiZaStatIstrazuvanja1.aspx",
+        "https://www.stat.gov.mk/StatistickiRecnik.aspx"
+      ]
+    },
+    {
+      "url": "https://www.stat.gov.mk/sitemap.xml",
+      "utc": "2026-12-30T22:47:50.421763+00:00",
+      "http": 200,
+      "sha256": "f7a0a0100efeac2ff0d3589e31e377095fc775e611ccbf7591c0c7190551d438",
+      "links": []
+    }
+  ],
+  "decision_note": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+  "review": {
+    "iso3": "MKD",
+    "country": "North Macedonia",
+    "previous": 68,
+    "current": 68,
+    "year": 2020,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "legacy",
+    "publisher": "OECD",
+    "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "countries/MKD.json"
+  },
+  "accepted_evidence": {
+    "iso3": "MKD",
+    "country": "North Macedonia",
+    "hospitals": 68,
+    "year": 2020,
+    "publisher": "OECD",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "source validated",
+    "definition": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+    "office": "http://www.stat.gov.mk",
+    "retrieved": "2026-12-30T22:52:09.441973+00:00",
+    "sha256": "b22184d7185f88115d6f907bca4855f542d83b06a49abf22bdfce4d99f9ecabc",
+    "missing_reason": "",
+    "alternative": "http://www.stat.gov.mk",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

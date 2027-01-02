@@ -1,0 +1,31 @@
+{
+  "mode": "geometry",
+  "iso": "DZA",
+  "file": "A3.pdf",
+  "tp": 0,
+  "fp": 0,
+  "fn": 1,
+  "correct_with_year": 0,
+  "unlabelled_same_page": 0,
+  "other_pages": 0,
+  "matches": [],
+  "seconds": 9.842,
+  "rss_kib": 25632,
+  "child_kib": 24152,
+  "pages_checked": 127,
+  "sources": {},
+  "pages_with_records": [],
+  "inventory": {
+    "event": "document",
+    "page": 127,
+    "inventory": {
+      "no-text": 127
+    },
+    "classification": "no-text"
+  },
+  "diagnostics": [],
+  "cpu_seconds": 4.413,
+  "quarantine_cells": [],
+  "structured_cells": 0,
+  "quarantine": 0
+}

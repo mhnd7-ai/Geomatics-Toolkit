@@ -1,0 +1,129 @@
+{
+  "LKA": {
+    "named": 14768,
+    "test": 2923,
+    "suggested": 1953,
+    "agree": 1921,
+    "reference_to_prediction": {
+      "college -> abstain": 23,
+      "college -> school": 26,
+      "kindergarten -> abstain": 36,
+      "kindergarten -> kindergarten": 4,
+      "kindergarten -> school": 3,
+      "school -> abstain": 890,
+      "school -> kindergarten": 1,
+      "school -> school": 1914,
+      "school -> university": 1,
+      "university -> abstain": 21,
+      "university -> school": 1,
+      "university -> university": 3
+    }
+  },
+  "EGY": {
+    "named": 1258,
+    "test": 252,
+    "suggested": 193,
+    "agree": 177,
+    "reference_to_prediction": {
+      "college -> abstain": 10,
+      "college -> college": 8,
+      "college -> school": 1,
+      "college -> university": 10,
+      "kindergarten -> abstain": 10,
+      "kindergarten -> kindergarten": 4,
+      "school -> abstain": 24,
+      "school -> college": 1,
+      "school -> school": 148,
+      "university -> abstain": 15,
+      "university -> college": 4,
+      "university -> university": 17
+    }
+  },
+  "ETH": {
+    "named": 35730,
+    "test": 7096,
+    "suggested": 6794,
+    "agree": 6754,
+    "reference_to_prediction": {
+      "clinic -> abstain": 82,
+      "clinic -> clinic": 1844,
+      "clinic -> dentist": 1,
+      "clinic -> health_post": 16,
+      "clinic -> laboratory": 1,
+      "clinic -> pharmacy": 2,
+      "dentist -> abstain": 2,
+      "dentist -> clinic": 3,
+      "dentist -> dentist": 2,
+      "doctors -> abstain": 3,
+      "doctors -> clinic": 1,
+      "health_post -> abstain": 7,
+      "health_post -> health_post": 3041,
+      "hospital -> abstain": 79,
+      "hospital -> clinic": 3,
+      "hospital -> health_post": 11,
+      "hospital -> hospital": 55,
+      "laboratory -> abstain": 12,
+      "laboratory -> health_post": 2,
+      "laboratory -> laboratory": 3,
+      "pharmacy -> abstain": 117,
+      "pharmacy -> pharmacy": 1809
+    }
+  },
+  "ET03": {
+    "named": 35730,
+    "test": 7224,
+    "suggested": 7024,
+    "agree": 7017,
+    "reference_to_prediction": {
+      "clinic -> abstain": 40,
+      "clinic -> clinic": 1870,
+      "clinic -> health_post": 2,
+      "health_post -> abstain": 25,
+      "health_post -> health_post": 3438,
+      "hospital -> abstain": 69,
+      "hospital -> clinic": 1,
+      "hospital -> hospital": 30,
+      "laboratory -> abstain": 18,
+      "laboratory -> health_post": 3,
+      "laboratory -> laboratory": 2,
+      "pharmacy -> abstain": 48,
+      "pharmacy -> clinic": 1,
+      "pharmacy -> pharmacy": 1677
+    }
+  },
+  "ZAF": {
+    "named": 33914,
+    "test": 6619,
+    "suggested": 5535,
+    "agree": 5415,
+    "reference_to_prediction": {
+      "college -> abstain": 16,
+      "college -> college": 33,
+      "college -> school": 10,
+      "college -> university": 1,
+      "kindergarten -> abstain": 31,
+      "kindergarten -> college": 1,
+      "kindergarten -> school": 37,
+      "school -> abstain": 1027,
+      "school -> college": 64,
+      "school -> school": 5375,
+      "school -> university": 1,
+      "university -> abstain": 10,
+      "university -> school": 6,
+      "university -> university": 7
+    }
+  },
+  "DJI": {
+    "named": 521,
+    "test": 112,
+    "suggested": 98,
+    "agree": 97,
+    "reference_to_prediction": {
+      "kindergarten -> abstain": 2,
+      "kindergarten -> school": 1,
+      "school -> abstain": 9,
+      "school -> school": 97,
+      "university -> abstain": 3
+    }
+  }
+}

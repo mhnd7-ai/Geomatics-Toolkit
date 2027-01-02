@@ -1,0 +1,90 @@
+{
+  "SCHBSP.1.WCOMPUT": {
+    "url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=SCHBSP.1.WCOMPUT&start=2008",
+    "alternative": false,
+    "cache": "download",
+    "retrieved": "2026-12-30T03:49:00.797470+00:00",
+    "sha256": "67d1845f18e0b319638a6ba602dcaf30f82f83b85a77f8a47f79f3eddc14cd17",
+    "stale": false
+  },
+  "SCHBSP.1.WWATA": {
+    "url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=SCHBSP.1.WWATA&start=2008",
+    "alternative": false,
+    "cache": "download",
+    "retrieved": "2026-12-30T03:49:04.090072+00:00",
+    "sha256": "5b74d1527086b4e1ac4099924d2e8de714155a320a52d1e3fc043771eccc2a1d",
+    "stale": false
+  },
+  "SCHBSP.1.WWASH": {
+    "url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=SCHBSP.1.WWASH&start=2008",
+    "alternative": false,
+    "cache": "download",
+    "retrieved": "2026-12-30T03:49:06.902105+00:00",
+    "sha256": "6e7d2174d4eaa95381f37897dd0dc154b038cf304b6978eea929d1de2a3d0e74",
+    "stale": false
+  },
+  "SCHBSP.1.WTOILA": {
+    "url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=SCHBSP.1.WTOILA&start=2008",
+    "alternative": false,
+    "cache": "download",
+    "retrieved": "2026-12-30T03:49:09.488576+00:00",
+    "sha256": "c606c5cb370948d0af0a13379c25c910d2ffd411dd0fe26ffda9780e9ae9c77e",
+    "stale": false
+  },
+  "SCHBSP.1.WINFSTUDIS": {
+    "url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=SCHBSP.1.WINFSTUDIS&start=2008",
+    "alternative": false,
+    "cache": "download",
+    "retrieved": "2026-12-30T03:49:12.802364+00:00",
+    "sha256": "9f72fbaf28bda05924e247ff96c6a01190d87661d4fc7f68b9c3ff6223c2cfa8",
+    "stale": false
+  },
+  "DEVICES00": {
+    "url": "https://ghoapi.azureedge.net/api/DEVICES00",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T03:16:09.466867+00:00",
+    "sha256": "cb94670963f1c90791f1e4606643f8b661bd01b9dbafcc4a52caf67993fefea5",
+    "stale": false
+  },
+  "SCHBSP.1.WELEC": {
+    "url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=SCHBSP.1.WELEC&start=2008",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T03:16:12.084411+00:00",
+    "sha256": "a8f36fa169e8ab5cf184b29976ca7699fabd143a2d8fd006aeede3ee685728fc",
+    "stale": false
+  },
+  "SCHBSP.1.WINTERN": {
+    "url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=SCHBSP.1.WINTERN&start=2008",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T03:16:15.143873+00:00",
+    "sha256": "744ee8bead2129bb20265e83c45194078c9d868b575ad4432def4680588775d9",
+    "stale": false
+  },
+  "UNSD directory": {
+    "url": "https://unstats.un.org/home/nso_sites/",
+    "alternative": false,
+    "cache": "download",
+    "retrieved": "2026-12-30T03:49:16.095248+00:00",
+    "sha256": "1234fbd160423a31686c22cc68226d275cbc219f512381ab84b2ad04a074c7f0",
+    "stale": false
+  },
+  "UIS definitions": {
+    "url": "https://api.uis.unesco.org/api/public/definitions/indicators",
+    "alternative": false,
+    "cache": "download",
+    "retrieved": "2026-12-30T03:49:18.785023+00:00",
+    "sha256": "c0b54d79493d51d267eb023179f0abd04b8be34cc03dc0e43fa858f0d2f7a8ec",
+    "stale": false
+  },
+  "WHO definitions": {
+    "url": "https://ghoapi.azureedge.net/api/Indicator",
+    "alternative": false,
+    "cache": "download",
+    "retrieved": "2026-12-30T03:49:21.249908+00:00",
+    "sha256": "89059e11c170c6b49d30bcfdba37cc41baed095787fa319daca686481d62fd8a",
+    "stale": false
+  }
+}

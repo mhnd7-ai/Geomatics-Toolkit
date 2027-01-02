@@ -1,0 +1,80 @@
+{
+  "iso3": "EGY",
+  "country": "Egypt",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:eg Egypt عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي 2025",
+      "leads": [
+        "https://censusinfo.capmas.gov.eg/Metadata-ar-v4.2/index.php/catalog/1944/download/7026#page=29",
+        "https://censusinfo.capmas.gov.eg/metadata-ar-v4.2/index.php/catalog/1943/download/7016#page=29",
+        "https://www.censusinfo.capmas.gov.eg/ar/index.php/catalog/1944"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.capmas.gov.eg/",
+      "utc": "2026-12-30T22:47:17.595285+00:00",
+      "http": 200,
+      "sha256": "a7a0993f5aa4a9af5b7f1f35cbea7ef90cc0d0056dc7118a68bee32a0e66417d",
+      "links": []
+    },
+    {
+      "url": "https://www.capmas.gov.eg/sitemap.xml",
+      "utc": "2026-12-30T22:47:20.432841+00:00",
+      "http": 200,
+      "sha256": "a7a0993f5aa4a9af5b7f1f35cbea7ef90cc0d0056dc7118a68bee32a0e66417d",
+      "links": []
+    }
+  ],
+  "decision_note": "CAPMAS hospital count, government and private, governorate aggregate.",
+  "review": {
+    "iso3": "EGY",
+    "country": "Egypt",
+    "previous": 1830,
+    "current": 1830,
+    "year": 2024,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "CAPMAS hospitals",
+    "url": "https://www.capmas.gov.eg:8080/Publication/Pdf/fe3d253e-f2bd-4333-ab12-c041bad1738c.pdf",
+    "evidence": "countries/EGY.json"
+  },
+  "accepted_evidence": {
+    "iso3": "EGY",
+    "country": "Egypt",
+    "hospitals": 1830,
+    "year": 2024,
+    "publisher": "CAPMAS hospitals",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://www.capmas.gov.eg:8080/Publication/Pdf/fe3d253e-f2bd-4333-ab12-c041bad1738c.pdf",
+    "evidence": "source validated",
+    "definition": "CAPMAS hospital count, government and private, governorate aggregate.",
+    "office": "https://www.capmas.gov.eg/",
+    "retrieved": "2026-12-30T22:52:43.756343+00:00",
+    "sha256": "0cb5f690c7072273f54c5c5ffcce1a6b40a33b0e0a876110e16ef7b32183b3a9",
+    "missing_reason": "",
+    "alternative": "https://www.capmas.gov.eg/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

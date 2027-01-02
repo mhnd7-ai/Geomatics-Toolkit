@@ -1,0 +1,182 @@
+﻿iso3,indicator,value,source,scope,year,area,level
+FRA,registry_schools,395,France education,government registry,,01,region
+FRA,registry_schools,370,France education,government registry,,02,region
+FRA,registry_schools,286,France education,government registry,,03,region
+FRA,registry_schools,749,France education,government registry,,04,region
+FRA,registry_schools,302,France education,government registry,,06,region
+FRA,registry_schools,9346,France education,government registry,,11,region
+FRA,registry_schools,2631,France education,government registry,,24,region
+FRA,registry_schools,3225,France education,government registry,,27,region
+FRA,registry_schools,3156,France education,government registry,,28,region
+FRA,registry_schools,6115,France education,government registry,,32,region
+FRA,registry_schools,5306,France education,government registry,,44,region
+FRA,registry_schools,3563,France education,government registry,,52,region
+FRA,registry_schools,3010,France education,government registry,,53,region
+FRA,registry_schools,6046,France education,government registry,,75,region
+FRA,registry_schools,5843,France education,government registry,,76,region
+FRA,registry_schools,7647,France education,government registry,,84,region
+FRA,registry_schools,4064,France education,government registry,,93,region
+FRA,registry_schools,321,France education,government registry,,94,region
+FRA,registry_public_ecole,244,France education,government registry,,01,region
+FRA,registry_public_ecole,214,France education,government registry,,02,region
+FRA,registry_public_ecole,183,France education,government registry,,03,region
+FRA,registry_public_ecole,496,France education,government registry,,04,region
+FRA,registry_public_ecole,222,France education,government registry,,06,region
+FRA,registry_public_ecole,6207,France education,government registry,,11,region
+FRA,registry_public_ecole,1893,France education,government registry,,24,region
+FRA,registry_public_ecole,2442,France education,government registry,,27,region
+FRA,registry_public_ecole,2189,France education,government registry,,28,region
+FRA,registry_public_ecole,4381,France education,government registry,,32,region
+FRA,registry_public_ecole,3879,France education,government registry,,44,region
+FRA,registry_public_ecole,1841,France education,government registry,,52,region
+FRA,registry_public_ecole,1416,France education,government registry,,53,region
+FRA,registry_public_ecole,4244,France education,government registry,,75,region
+FRA,registry_public_ecole,4040,France education,government registry,,76,region
+FRA,registry_public_ecole,5192,France education,government registry,,84,region
+FRA,registry_public_ecole,2803,France education,government registry,,93,region
+FRA,registry_public_ecole,238,France education,government registry,,94,region
+FRA,registry_private_ecole,32,France education,government registry,,01,region
+FRA,registry_private_ecole,32,France education,government registry,,02,region
+FRA,registry_private_ecole,10,France education,government registry,,03,region
+FRA,registry_private_ecole,49,France education,government registry,,04,region
+FRA,registry_private_ecole,24,France education,government registry,,06,region
+FRA,registry_private_ecole,671,France education,government registry,,11,region
+FRA,registry_private_ecole,157,France education,government registry,,24,region
+FRA,registry_private_ecole,141,France education,government registry,,27,region
+FRA,registry_private_ecole,204,France education,government registry,,28,region
+FRA,registry_private_ecole,433,France education,government registry,,32,region
+FRA,registry_private_ecole,213,France education,government registry,,44,region
+FRA,registry_private_ecole,871,France education,government registry,,52,region
+FRA,registry_private_ecole,855,France education,government registry,,53,region
+FRA,registry_private_ecole,463,France education,government registry,,75,region
+FRA,registry_private_ecole,467,France education,government registry,,76,region
+FRA,registry_private_ecole,787,France education,government registry,,84,region
+FRA,registry_private_ecole,283,France education,government registry,,93,region
+FRA,registry_private_ecole,13,France education,government registry,,94,region
+FRA,registry_unspecified_ecole,1,France education,government registry,,28,region
+FRA,registry_unspecified_ecole,1,France education,government registry,,44,region
+FRA,registry_unspecified_ecole,1,France education,government registry,,76,region
+FRA,registry_public_college,55,France education,government registry,,01,region
+FRA,registry_public_college,61,France education,government registry,,02,region
+FRA,registry_public_college,55,France education,government registry,,03,region
+FRA,registry_public_college,104,France education,government registry,,04,region
+FRA,registry_public_college,32,France education,government registry,,06,region
+FRA,registry_public_college,1112,France education,government registry,,11,region
+FRA,registry_public_college,294,France education,government registry,,24,region
+FRA,registry_public_college,328,France education,government registry,,27,region
+FRA,registry_public_college,383,France education,government registry,,28,region
+FRA,registry_public_college,684,France education,government registry,,32,region
+FRA,registry_public_college,632,France education,government registry,,44,region
+FRA,registry_public_college,315,France education,government registry,,52,region
+FRA,registry_public_college,259,France education,government registry,,53,region
+FRA,registry_public_college,615,France education,government registry,,75,region
+FRA,registry_public_college,571,France education,government registry,,76,region
+FRA,registry_public_college,742,France education,government registry,,84,region
+FRA,registry_public_college,436,France education,government registry,,93,region
+FRA,registry_public_college,42,France education,government registry,,94,region
+FRA,registry_private_college,15,France education,government registry,,01,region
+FRA,registry_private_college,16,France education,government registry,,02,region
+FRA,registry_private_college,6,France education,government registry,,03,region
+FRA,registry_private_college,18,France education,government registry,,04,region
+FRA,registry_private_college,3,France education,government registry,,06,region
+FRA,registry_private_college,376,France education,government registry,,11,region
+FRA,registry_private_college,73,France education,government registry,,24,region
+FRA,registry_private_college,85,France education,government registry,,27,region
+FRA,registry_private_college,91,France education,government registry,,28,region
+FRA,registry_private_college,185,France education,government registry,,32,region
+FRA,registry_private_college,124,France education,government registry,,44,region
+FRA,registry_private_college,209,France education,government registry,,52,region
+FRA,registry_private_college,204,France education,government registry,,53,region
+FRA,registry_private_college,229,France education,government registry,,75,region
+FRA,registry_private_college,207,France education,government registry,,76,region
+FRA,registry_private_college,290,France education,government registry,,84,region
+FRA,registry_private_college,153,France education,government registry,,93,region
+FRA,registry_private_college,3,France education,government registry,,94,region
+FRA,registry_public_lycee,33,France education,government registry,,01,region
+FRA,registry_public_lycee,32,France education,government registry,,02,region
+FRA,registry_public_lycee,27,France education,government registry,,03,region
+FRA,registry_public_lycee,68,France education,government registry,,04,region
+FRA,registry_public_lycee,21,France education,government registry,,06,region
+FRA,registry_public_lycee,634,France education,government registry,,11,region
+FRA,registry_public_lycee,143,France education,government registry,,24,region
+FRA,registry_public_lycee,149,France education,government registry,,27,region
+FRA,registry_public_lycee,185,France education,government registry,,28,region
+FRA,registry_public_lycee,274,France education,government registry,,32,region
+FRA,registry_public_lycee,306,France education,government registry,,44,region
+FRA,registry_public_lycee,152,France education,government registry,,52,region
+FRA,registry_public_lycee,135,France education,government registry,,53,region
+FRA,registry_public_lycee,332,France education,government registry,,75,region
+FRA,registry_public_lycee,323,France education,government registry,,76,region
+FRA,registry_public_lycee,346,France education,government registry,,84,region
+FRA,registry_public_lycee,217,France education,government registry,,93,region
+FRA,registry_public_lycee,22,France education,government registry,,94,region
+FRA,registry_private_lycee,15,France education,government registry,,01,region
+FRA,registry_private_lycee,15,France education,government registry,,02,region
+FRA,registry_private_lycee,5,France education,government registry,,03,region
+FRA,registry_private_lycee,14,France education,government registry,,04,region
+FRA,registry_private_lycee,345,France education,government registry,,11,region
+FRA,registry_private_lycee,70,France education,government registry,,24,region
+FRA,registry_private_lycee,80,France education,government registry,,27,region
+FRA,registry_private_lycee,101,France education,government registry,,28,region
+FRA,registry_private_lycee,158,France education,government registry,,32,region
+FRA,registry_private_lycee,150,France education,government registry,,44,region
+FRA,registry_private_lycee,174,France education,government registry,,52,region
+FRA,registry_private_lycee,139,France education,government registry,,53,region
+FRA,registry_private_lycee,162,France education,government registry,,75,region
+FRA,registry_private_lycee,233,France education,government registry,,76,region
+FRA,registry_private_lycee,289,France education,government registry,,84,region
+FRA,registry_private_lycee,171,France education,government registry,,93,region
+FRA,registry_private_lycee,3,France education,government registry,,94,region
+FRA,registry_public_mixed_stage,1,France education,government registry,,01,region
+FRA,registry_public_mixed_stage,1,France education,government registry,,11,region
+FRA,registry_public_mixed_stage,1,France education,government registry,,24,region
+FRA,registry_public_mixed_stage,1,France education,government registry,,28,region
+FRA,registry_public_mixed_stage,1,France education,government registry,,44,region
+FRA,registry_public_mixed_stage,1,France education,government registry,,76,region
+FRA,registry_public_mixed_stage,1,France education,government registry,,84,region
+FRA,registry_public_mixed_stage,1,France education,government registry,,93,region
+FRA,registry_private_mixed_stage,1,France education,government registry,,53,region
+FRA,registry_unspecified_lycee,1,France education,government registry,,28,region
+FRA,registry_unspecified_lycee,1,France education,government registry,,52,region
+FRA,registry_unspecified_lycee,1,France education,government registry,,53,region
+FRA,registry_unspecified_lycee,1,France education,government registry,,75,region
+BRN,schools,166,Brunei MOE,official administrative statistics,2024,Brunei Muara,district
+BRN,schools,37,Brunei MOE,official administrative statistics,2024,Belait,district
+BRN,schools,42,Brunei MOE,official administrative statistics,2024,Tutong,district
+BRN,schools,14,Brunei MOE,official administrative statistics,2024,Temburong,district
+BRN,public_schools,103,Brunei MOE,official administrative statistics,2024,Brunei Muara,district
+BRN,public_schools,24,Brunei MOE,official administrative statistics,2024,Belait,district
+BRN,public_schools,36,Brunei MOE,official administrative statistics,2024,Tutong,district
+BRN,public_schools,12,Brunei MOE,official administrative statistics,2024,Temburong,district
+BRN,private_schools,63,Brunei MOE,official administrative statistics,2024,Brunei Muara,district
+BRN,private_schools,13,Brunei MOE,official administrative statistics,2024,Belait,district
+BRN,private_schools,6,Brunei MOE,official administrative statistics,2024,Tutong,district
+BRN,private_schools,2,Brunei MOE,official administrative statistics,2024,Temburong,district
+CHN,international_schools,52,Hong Kong EDB,official administrative statistics,2026,Hong Kong,region
+CHN,international_primary_schools,16,Hong Kong EDB,official administrative statistics,2026,Hong Kong,region
+CHN,international_secondary_schools,7,Hong Kong EDB,official administrative statistics,2026,Hong Kong,region
+CHN,international_combined_schools,28,Hong Kong EDB,official administrative statistics,2026,Hong Kong,region
+CHN,international_special_schools,1,Hong Kong EDB,official administrative statistics,2026,Hong Kong,region
+BHR,registry_historical_sites,4,Bahrain historical-sites,government registry,,CAPITAL,governorate
+BHR,registry_historical_sites,30,Bahrain historical-sites,government registry,,MUHARRAQ,governorate
+BHR,registry_historical_sites,3,Bahrain historical-sites,government registry,,NORTHERN,governorate
+BHR,registry_historical_sites,1,Bahrain historical-sites,government registry,,SOUTHERN,governorate
+BHR,registry_sports_facilities,23,Bahrain sports-facilities,government registry,,CAPITAL,governorate
+BHR,registry_sports_facilities,9,Bahrain sports-facilities,government registry,,MUHARRAQ,governorate
+BHR,registry_sports_facilities,13,Bahrain sports-facilities,government registry,,NORTHERN,governorate
+BHR,registry_sports_facilities,10,Bahrain sports-facilities,government registry,,SOUTHERN,governorate
+BHR,registry_training_institutes_and_centers,49,Bahrain training-institutes-and-centers,government registry,,CAPITAL,governorate
+BHR,registry_training_institutes_and_centers,16,Bahrain training-institutes-and-centers,government registry,,MUHARRAQ,governorate
+BHR,registry_training_institutes_and_centers,19,Bahrain training-institutes-and-centers,government registry,,NORTHERN,governorate
+BHR,registry_training_institutes_and_centers,19,Bahrain training-institutes-and-centers,government registry,,SOUTHERN,governorate
+BHR,registry_handicraft_centers,3,Bahrain handicraft-centers,government registry,,CAPITAL,governorate
+BHR,registry_handicraft_centers,1,Bahrain handicraft-centers,government registry,,MUHARRAQ,governorate
+BHR,registry_handicraft_centers,10,Bahrain handicraft-centers,government registry,,NORTHERN,governorate
+BHR,registry_cinemas,6,Bahrain cinemas,government registry,,CAPITAL,governorate
+BHR,registry_cinemas,4,Bahrain cinemas,government registry,,MUHARRAQ,governorate
+BHR,registry_cinemas,1,Bahrain cinemas,government registry,,NORTHERN,governorate
+BHR,registry_cinemas,2,Bahrain cinemas,government registry,,SOUTHERN,governorate
+BHR,registry_youth_centers,12,Bahrain youth-centers,government registry,,CAPITAL,governorate
+BHR,registry_youth_centers,5,Bahrain youth-centers,government registry,,MUHARRAQ,governorate
+BHR,registry_youth_centers,16,Bahrain youth-centers,government registry,,NORTHERN,governorate
+BHR,registry_youth_centers,6,Bahrain youth-centers,government registry,,SOUTHERN,governorate

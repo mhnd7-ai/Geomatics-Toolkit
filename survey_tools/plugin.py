@@ -41,18 +41,26 @@ class SurveyTools:
         if not hasattr(self, "provider"):
             registry = QgsApplication.processingRegistry()
             existing = registry.providerById("surveytools")
-            if getattr(existing, "retiring", False):
-                # Reloaded while a cancelled workflow still holds it.
+            if existing is not None:
+                # Python classes may have been reimported during plugin reload.
+                if not (getattr(existing, "retiring", False)
+                        and isinstance(getattr(existing, "_survey_leases", None), set)):
+                    raise RuntimeError("Processing provider surveytools already registered")
                 existing.retiring = False
                 self.provider = existing
             else:
-                self.provider = SurveyProvider()
-                registry.addProvider(self.provider)
+                provider = SurveyProvider()
+                provider._survey_leases = set()
+                if not registry.addProvider(provider):
+                    raise RuntimeError("Could not register Processing provider surveytools")
+                self.provider = provider
 
     def initGui(self):
+        if hasattr(self, "action"):
+            return
+        self.initProcessing()
         from .health_panel import HealthPanel
         self.health = HealthPanel(self.iface.mainWindow())
-        self.initProcessing()
         self.action = QAction(self.menu, self.iface.mainWindow())
         self.action.triggered.connect(self.open)
         self.iface.addPluginToMenu(self.menu, self.action)
@@ -105,12 +113,16 @@ class SurveyTools:
         if hasattr(self, "studio"):
             self.studio.unload()
             del self.studio
-        if hasattr(self, "globe_action"):
-            self.iface.removePluginMenu(self.menu, self.globe_action)
-            if hasattr(self.iface, "removeToolBarIcon"):
-                self.iface.removeToolBarIcon(self.globe_action)
-            self.globe_action.deleteLater()
-            del self.globe_action
+        for name, callback in (("globe_action", self.global_atlas), ("action", self.open),
+                               ("navigator", self.home), ("automation", self.open_workflow)):
+            action = self.__dict__.pop(name, None)
+            if action is None:
+                continue
+            action.triggered.disconnect(callback)
+            self.iface.removePluginMenu(self.menu, action)
+            if name == "globe_action" and hasattr(self.iface, "removeToolBarIcon"):
+                self.iface.removeToolBarIcon(action)
+            action.deleteLater()
         if hasattr(self, "hub"):
             self.hub.hide()
             self.hub.deleteLater()
@@ -121,25 +133,24 @@ class SurveyTools:
             del self.editor
         else:
             release()
-        if hasattr(self, "action"):
-            self.iface.removePluginMenu(self.menu, self.action)
-            self.iface.removePluginMenu(self.menu, self.navigator)
-            self.navigator.deleteLater()
-            self.action.deleteLater()
-            self.iface.removePluginMenu(self.menu, self.automation)
-            self.automation.deleteLater()
 
     def _provider_release(self):
-        """Detach the provider and return the callback that removes it."""
+        """Keep the provider until every retiring editor has released its runner."""
         provider = self.__dict__.pop("provider", None)
+        lease = object()
         if provider is not None:
             provider.retiring = True
+            provider._survey_leases.add(lease)
 
         def release():
-            # A reload may have claimed the provider in the meantime.
-            if provider is not None and getattr(provider, "retiring", False):
+            if provider is None or lease not in provider._survey_leases:
+                return
+            provider._survey_leases.remove(lease)
+            if provider.retiring and not provider._survey_leases:
                 provider.retiring = False
-                QgsApplication.processingRegistry().removeProvider(provider)
+                registry = QgsApplication.processingRegistry()
+                if registry is not None and registry.providerById("surveytools") is provider:
+                    registry.removeProvider(provider)
 
         return release
 

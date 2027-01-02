@@ -1,0 +1,314 @@
+{
+  "qgis": "3.40.6-Bratislava",
+  "countries": {
+    "DJI": {
+      "inputs": 557,
+      "merged": 0,
+      "retained": 557,
+      "review_pairs": 8,
+      "offline_equal": true,
+      "sources": {
+        "OSM HOT Education": {
+          "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/DJI/education_facilities/hotosm_dji_education_facilities_osm_geojson.zip",
+          "alternative": false,
+          "cache": "hit",
+          "retrieved": "2026-12-30T03:18:31.656178+00:00",
+          "sha256": "71cc7b6bc3abb1efccdfd0a9b8f226b196155e800fc75cbf5f1b71a555709a8b",
+          "stale": false
+        },
+        "HDX metadata": {
+          "url": "https://data.humdata.org/api/3/action/package_show?id=506010a5-289a-4a25-8547-c034dc02eae6",
+          "alternative": false,
+          "cache": "hit",
+          "retrieved": "2026-12-30T02:02:30.960853+00:00",
+          "sha256": "dcad93517b5eb465f29f419ef9ff91a18735b8d85780f0759643a8472a86e0ee",
+          "stale": false
+        },
+        "HDX inventory": {
+          "url": "https://data.humdata.org/dataset/506010a5-289a-4a25-8547-c034dc02eae6/resource/a0a1147b-20be-4960-9748-e44de192a3a1/download/djibouti-school-geolocation-connectivity-data.csv",
+          "alternative": false,
+          "cache": "hit",
+          "retrieved": "2026-12-30T02:02:40.138212+00:00",
+          "sha256": "c641aa501c7b8bc9422f61a5670f309f4773a673607360170c8bfe25eedfebf6",
+          "stale": false,
+          "size": 22015,
+          "revision_date": "2026-06-24T15:59:53.349390",
+          "license": "Creative Commons Attribution International (CC BY)",
+          "period": "[2025-10-01T00:00:00 TO 2026-05-01T23:59:59]"
+        }
+      },
+      "failures": [],
+      "skipped_invalid_locations": 0,
+      "by_name": {
+        "named": 521,
+        "test": 112,
+        "suggested": 45,
+        "agree": 44,
+        "reference_to_prediction": {
+          "kindergarten -> abstain": 3,
+          "school -> abstain": 61,
+          "school -> college": 1,
+          "school -> school": 44,
+          "university -> abstain": 3
+        }
+      }
+    },
+    "LKA": {
+      "inputs": 15945,
+      "merged": 6,
+      "retained": 15939,
+      "review_pairs": 665,
+      "offline_equal": true,
+      "sources": {
+        "OSM HOT Education": {
+          "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/LKA/education_facilities/hotosm_lka_education_facilities_osm_geojson.zip",
+          "alternative": false,
+          "cache": "hit",
+          "retrieved": "2026-12-30T03:18:36.859661+00:00",
+          "sha256": "33386ddcd9612d4c4ccf4407a77d1e6b9b4bd4e7189d3dd8437eadf79578414f",
+          "stale": false
+        },
+        "HDX metadata": {
+          "url": "https://data.humdata.org/api/3/action/package_show?id=4f6bd828-21de-403d-80e5-0c18b2d1ac46",
+          "alternative": false,
+          "cache": "hit",
+          "retrieved": "2026-12-30T02:02:15.120959+00:00",
+          "sha256": "284fbf5e4595c5e59debd7a06142c1295f56e88a6bb19e6da6d47214affdfc1f",
+          "stale": false
+        },
+        "HDX inventory": {
+          "url": "https://data.humdata.org/dataset/4f6bd828-21de-403d-80e5-0c18b2d1ac46/resource/481d95c9-29fb-4432-bd02-a083fc527193/download/sri-lanka-school-geolocation-connectivity-data.csv",
+          "alternative": false,
+          "cache": "hit",
+          "retrieved": "2026-12-30T02:01:47.798583+00:00",
+          "sha256": "b706c8a7d39e9571631806ea8abad6fe4f12f2d246ecf400b0cc7f16b2cdbc32",
+          "stale": false,
+          "size": 783639,
+          "revision_date": "2026-08-06T10:19:19.893462",
+          "license": "Creative Commons Attribution International (CC BY)",
+          "period": "[2024-01-01T00:00:00 TO 2024-12-31T23:59:59]"
+        }
+      },
+      "failures": [],
+      "skipped_invalid_locations": 0,
+      "by_name": {
+        "named": 14768,
+        "test": 2923,
+        "suggested": 1338,
+        "agree": 923,
+        "reference_to_prediction": {
+          "college -> abstain": 21,
+          "college -> college": 23,
+          "college -> kindergarten": 2,
+          "college -> school": 2,
+          "college -> university": 1,
+          "kindergarten -> abstain": 18,
+          "kindergarten -> kindergarten": 25,
+          "school -> abstain": 1537,
+          "school -> college": 208,
+          "school -> kindergarten": 200,
+          "school -> school": 861,
+          "university -> abstain": 9,
+          "university -> college": 2,
+          "university -> university": 14
+        }
+      }
+    },
+    "ZAF": {
+      "inputs": 37646,
+      "merged": 788,
+      "retained": 36858,
+      "review_pairs": 3679,
+      "offline_equal": true,
+      "sources": {
+        "OSM HOT Education": {
+          "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/ZAF/education_facilities/hotosm_zaf_education_facilities_osm_geojson.zip",
+          "alternative": false,
+          "cache": "hit",
+          "retrieved": "2026-12-30T03:18:48.114330+00:00",
+          "sha256": "f4004c7c5db77fbe889f87d69f58e99690e12296dda4a249ceb79b6e42023804",
+          "stale": false
+        },
+        "HDX metadata": {
+          "url": "https://data.humdata.org/api/3/action/package_show?id=5ebc7891-fa40-4d0a-8210-30976436161b",
+          "alternative": false,
+          "cache": "hit",
+          "retrieved": "2026-12-30T02:02:21.408151+00:00",
+          "sha256": "5bb39110dda2495195772a3a8114a5f3be2dd09e397dc7b811175cc29e9d48f6",
+          "stale": false
+        },
+        "HDX inventory": {
+          "url": "https://data.humdata.org/dataset/5ebc7891-fa40-4d0a-8210-30976436161b/resource/a21139d3-fa52-44a1-9e39-a24b6055a7d3/download/south-africa-school-geolocation-connectivity-data.csv",
+          "alternative": false,
+          "cache": "hit",
+          "retrieved": "2026-12-30T02:02:06.192720+00:00",
+          "sha256": "732c12f78fd2c2705be386c2e4b540e3dbd7d72ed02709fa585b39e988deb5b6",
+          "stale": false,
+          "size": 1481117,
+          "revision_date": "2026-08-06T10:19:12.298342",
+          "license": "Creative Commons Attribution International (CC BY)",
+          "period": "[2025-01-01T00:00:00 TO 2026-12-31T23:59:59]"
+        }
+      },
+      "failures": [],
+      "skipped_invalid_locations": 0,
+      "by_name": {
+        "named": 33914,
+        "test": 6619,
+        "suggested": 4386,
+        "agree": 4274,
+        "reference_to_prediction": {
+          "college -> abstain": 14,
+          "college -> college": 41,
+          "college -> school": 3,
+          "college -> university": 2,
+          "kindergarten -> abstain": 60,
+          "kindergarten -> college": 1,
+          "kindergarten -> kindergarten": 8,
+          "school -> abstain": 2148,
+          "school -> college": 102,
+          "school -> kindergarten": 3,
+          "school -> school": 4213,
+          "school -> university": 1,
+          "university -> abstain": 11,
+          "university -> university": 12
+        }
+      }
+    },
+    "ETH": {
+      "inputs": 35898,
+      "merged": 29,
+      "retained": 35869,
+      "review_pairs": 128,
+      "offline_equal": true,
+      "sources": {
+        "OSM HOT catalogue": {
+          "url": "https://data.humdata.org/api/3/action/package_show?id=hotosm_eth_health_facilities",
+          "alternative": false,
+          "cache": "hit",
+          "retrieved": "2026-12-30T03:19:03.405399+00:00",
+          "sha256": "91c6f711699cf159f9d07cf31d1e6c8d182e3c9db0b08a306a633ded493107fe",
+          "stale": false
+        },
+        "OSM HOT": {
+          "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/ETH/health_facilities/hotosm_eth_health_facilities_osm_geojson.zip",
+          "alternative": false,
+          "cache": "hit",
+          "retrieved": "2026-12-30T03:19:07.064280+00:00",
+          "sha256": "572480a52e0aa82d437fc6cfee833b012e1e2c7e6d666fb77560577a4d53ab85",
+          "stale": false
+        },
+        "HDX metadata": {
+          "url": "https://data.humdata.org/api/3/action/package_show?id=0eddd032-1b41-4620-8c37-c6ae5e2fee8e",
+          "alternative": false,
+          "cache": "hit",
+          "retrieved": "2026-12-30T02:02:34.364874+00:00",
+          "sha256": "fc12f15a6fe6ad51cf6c27d0241d7f6e9137dbec328b33e916db733b83160856",
+          "stale": false
+        },
+        "HDX inventory": {
+          "url": "https://data.humdata.org/dataset/0eddd032-1b41-4620-8c37-c6ae5e2fee8e/resource/99f6a92f-b850-4b31-9cd5-2e7fa5b8bfd2/download/ethiopian-health-facilities.csv",
+          "alternative": false,
+          "cache": "hit",
+          "retrieved": "2026-12-30T02:02:50.659915+00:00",
+          "sha256": "4e7c00e6cb4634e32563333ac5ae3f02f31b33f967e1d42d7ae7e71a05640a90",
+          "stale": false,
+          "size": 7651810,
+          "revision_date": "2025-03-04T13:02:50.644424",
+          "license": "Creative Commons Attribution International (CC BY)",
+          "period": "[2025-02-20T00:00:00 TO 2025-02-20T23:59:59]"
+        }
+      },
+      "failures": [],
+      "skipped_invalid_locations": 0,
+      "by_name": {
+        "named": 35730,
+        "test": 7096,
+        "suggested": 6124,
+        "agree": 6093,
+        "reference_to_prediction": {
+          "clinic -> abstain": 305,
+          "clinic -> clinic": 1628,
+          "clinic -> dentist": 4,
+          "clinic -> doctors": 2,
+          "clinic -> health_post": 5,
+          "clinic -> hospital": 1,
+          "clinic -> pharmacy": 1,
+          "dentist -> abstain": 4,
+          "dentist -> dentist": 3,
+          "doctors -> abstain": 4,
+          "health_post -> abstain": 13,
+          "health_post -> health_post": 3035,
+          "hospital -> abstain": 31,
+          "hospital -> health_post": 1,
+          "hospital -> hospital": 116,
+          "laboratory -> abstain": 2,
+          "laboratory -> laboratory": 15,
+          "pharmacy -> abstain": 613,
+          "pharmacy -> hospital": 17,
+          "pharmacy -> pharmacy": 1296
+        }
+      },
+      "held_out_region_ET03": {
+        "named": 35730,
+        "test": 7224,
+        "suggested": 6397,
+        "agree": 6392,
+        "reference_to_prediction": {
+          "clinic -> abstain": 515,
+          "clinic -> clinic": 1394,
+          "clinic -> dentist": 3,
+          "health_post -> abstain": 19,
+          "health_post -> health_post": 3444,
+          "hospital -> abstain": 1,
+          "hospital -> hospital": 99,
+          "laboratory -> abstain": 1,
+          "laboratory -> laboratory": 22,
+          "pharmacy -> abstain": 291,
+          "pharmacy -> hospital": 2,
+          "pharmacy -> pharmacy": 1433
+        }
+      }
+    },
+    "EGY": {
+      "inputs": 1643,
+      "merged": 0,
+      "retained": 1643,
+      "review_pairs": 29,
+      "offline_equal": true,
+      "sources": {
+        "OSM HOT Education": {
+          "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/EGY/education_facilities/hotosm_egy_education_facilities_osm_geojson.zip",
+          "alternative": false,
+          "cache": "hit",
+          "retrieved": "2026-12-30T03:19:19.508434+00:00",
+          "sha256": "87e79e38e0985d2b3183a26f395208349756fcedd1253875eabb06f7a4c79ec7",
+          "stale": false
+        }
+      },
+      "failures": [],
+      "skipped_invalid_locations": 0,
+      "by_name": {
+        "named": 1258,
+        "test": 252,
+        "suggested": 118,
+        "agree": 109,
+        "reference_to_prediction": {
+          "college -> abstain": 17,
+          "college -> college": 10,
+          "college -> school": 1,
+          "college -> university": 1,
+          "kindergarten -> abstain": 12,
+          "kindergarten -> kindergarten": 1,
+          "kindergarten -> school": 1,
+          "school -> abstain": 83,
+          "school -> college": 1,
+          "school -> school": 89,
+          "university -> abstain": 22,
+          "university -> college": 5,
+          "university -> university": 9
+        }
+      }
+    }
+  }
+}

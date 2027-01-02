@@ -26,8 +26,14 @@ from urllib.error import HTTPError, URLError
 
 
 HOSTS = set(
-    "data.cms.gov ec.europa.eu population.un.org api.uis.unesco.org sdmx.oecd.org www.mohp.gov.eg health.data.ny.gov www150.statcan.gc.ca www.opendata.nhs.scot production-raw-data-api.s3.amazonaws.com ghoapi.azureedge.net api.worldbank.org storage.data.gov.my api.data.gov.my storage.dosm.gov.my www.scotlandscensus.gov.uk www.nisra.gov.uk services-eu1.arcgis.com unstats.un.org www.capmas.gov.eg:8080 api.census.gov services1.arcgis.com services5.arcgis.com ws.cso.ie servicodados.ibge.gov.br sis.gov.eg www.sis.gov.eg www.nomisweb.co.uk geoftp.ibge.gov.br www2.census.gov www.inegi.org.mx apisidra.ibge.gov.br gis.earthdata.nasa.gov data.source.coop data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de hub.worldpop.org data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
+    "services.ga.gov.au gateway.euro.who.int nhm.tn.gov.in data.cms.gov ec.europa.eu population.un.org api.uis.unesco.org sdmx.oecd.org www.mohp.gov.eg health.data.ny.gov www150.statcan.gc.ca www.opendata.nhs.scot production-raw-data-api.s3.amazonaws.com ghoapi.azureedge.net api.worldbank.org storage.data.gov.my api.data.gov.my storage.dosm.gov.my www.scotlandscensus.gov.uk www.nisra.gov.uk services-eu1.arcgis.com unstats.un.org www.capmas.gov.eg:8080 api.census.gov services1.arcgis.com services5.arcgis.com ws.cso.ie servicodados.ibge.gov.br sis.gov.eg www.sis.gov.eg www.nomisweb.co.uk geoftp.ibge.gov.br www2.census.gov www.inegi.org.mx apisidra.ibge.gov.br gis.earthdata.nasa.gov data.source.coop data.humdata.org www.geoboundaries.org geoboundaries.org naturalearth.s3.amazonaws.com download.geofabrik.de overpass-api.de hub.worldpop.org data.worldpop.org esa-worldcover.s3.eu-central-1.amazonaws.com copernicus-dem-30m.s3.amazonaws.com data.hydrosheds.org".split()
 )
+PUBLICATIONS = frozenset(
+    "www.deps.gov.bn nsb.gov.bt www.education.gov.za new.cisstat.org www.geostat.ge stat.uz www.armstat.am stat.gov.kz www.moh.gov.om "
+    "hdc.gov.mn www.ecuadorencifras.gob.ec dosweb.dos.gov.jo www.nhc.gov.cn www.kemkes.go.id "
+    "fcsc.gov.ae www.stats.gov.sa www.dosm.gov.my www.pbs.gov.pk".split()
+)
+HOSTS.update(PUBLICATIONS, {"data.gov.sg", "openstat.psa.gov.ph", "www.data.gov.qa","www.data.gov.bh","sdmx.data.unicef.org", "opendata.paho.org", "www.moh.gov.sg"})
 AGENT = "Geomatics-Toolkit/1.10.1 (+https://github.com/mhnd7-ai/Geomatics-Toolkit)"
 MB = 1024**2
 
@@ -47,7 +53,40 @@ def managed():
     return None
 
 
+MY_CATALOGUE = "https://data.gov.my/data-catalogue/hospital_beds"
+
 def safe_url(url):
+    if url == MY_CATALOGUE:
+        return "data.gov.my"
+    from .hospital_sources import URLS as hospital_urls
+    from .hospital_evidence import DIGEST, ZURL
+    from .hospital_national import URLS as national_urls
+    if url in national_urls.values():
+        return urlsplit(url).hostname
+    if url in hospital_urls or url in DIGEST or url == ZURL:
+        return urlsplit(url).hostname
+    if url.startswith(("https://www.ugc.gov.bd/","https://www.moh.gov.rw/","https://www.pcbs.gov.ps/")):
+        from .infrastructure_data import UGC,PCBS,RWA
+        if url in (*UGC.values(),PCBS,RWA):
+            return urlsplit(url).hostname
+    if url.startswith(("https://davidmegginson.github.io/","https://mohesr.gov.eg/","https://internationalschools.edb.gov.hk/")):
+        from .civic_services import AIR, EGY, HK
+        if url in (AIR, EGY, HK):
+            return urlsplit(url).hostname
+    if url.startswith("https://laichau.gov.vn/"):
+        from .hospital_updates import VIETNAM
+        if url == VIETNAM:
+            return urlsplit(url).hostname
+    if url.startswith(("https://nces.ed.gov/","https://veriportali.tuik.gov.tr/","https://kvmgm.ktb.gov.tr/")):
+        from .service_publications import NCES,TURL,ARCH
+        if url in (NCES,TURL,ARCH):
+            return urlsplit(url).hostname
+    if url.startswith(("https://query.wikidata.org/","https://data.unesco.org/","https://data.education.gouv.fr/","https://www.ugc.gov.in/","https://www.pib.gov.in/")):
+        from .service_feeds import feeds
+        if any(url==link for _,_,routes in feeds() for link,_,_ in routes):
+            return urlsplit(url).hostname
+    if re.fullmatch(r"https://earth-search\.aws\.element84\.com/v1/collections/sentinel-2-l2a/items\?bbox=-?[0-9.]+,-?[0-9.]+,-?[0-9.]+,-?[0-9.]+\&limit=30", url) or re.fullmatch(r"https://sentinel-cogs\.s3\.us-west-2\.amazonaws\.com/sentinel-s2-l2a-cogs/[0-9]{1,2}/[A-Z]/[A-Z]{2}/20[0-9]{2}/[0-9]{1,2}/S2[ABC]_[0-9]{2}[A-Z]{3}_[0-9]{8}_[0-9]+_L2A/(TCI|SCL)\.tif",url):
+        return urlsplit(url).hostname
     p = urlsplit(url)
     if (
         p.scheme != "https"
@@ -102,6 +141,17 @@ class Redirect(HTTPRedirectHandler):
                 newurl.split("?", 1)[0] == "https://s3.us-east-1.amazonaws.com/hdx-production-filestore/resources/"
                 + resource[1] + "/" + resource[2]):
             hdx = True
+        if target.path.endswith(".csv") and safe_url(req.full_url) == "data.humdata.org":
+            from .facility_counts import FILES
+            if req.full_url in FILES.values():
+                resource_id, _, filename = req.full_url.rsplit("/", 3)[1:]
+                hdx = (target.scheme == "https" and target.netloc == "s3.us-east-1.amazonaws.com"
+                       and target.path == f"/hdx-production-filestore/resources/{resource_id}/{filename}")
+        if target.path.endswith("/nigeriahealthfacilities.csv"):
+            from .coverage_series import NIGERIA
+            hdx = (req.full_url == NIGERIA and target.scheme == "https"
+                   and target.netloc == "s3.us-east-1.amazonaws.com"
+                   and target.path == "/hdx-production-filestore/resources/4658aa59-0554-4fac-8473-377da4b7a0e9/nigeriahealthfacilities.csv")
         if not hdx and safe_url(req.full_url) != safe_url(newurl):
             raise GeoError("Cross-provider redirect")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
@@ -152,7 +202,7 @@ def delay(value):
 
 
 def transfer(
-    url, path, check, progress, *, limit, connect=12, read=40, retries=2, opener=None
+    url, path, check, progress, *, limit, connect=12, read=40, retries=2, opener=None, validators=None, psa_table=False
 ):
     host = safe_url(url)
     opener = opener or build_opener(Redirect(), Transport(read), *proxy_handlers(host))
@@ -168,12 +218,23 @@ def transfer(
         headers = {"User-Agent": AGENT, "Accept-Encoding": "identity"}
         if offset:
             headers.update({"Range": f"bytes={offset}-", "If-Range": etag})
+        elif validators:
+            for field, header in (("etag", "If-None-Match"), ("modified", "If-Modified-Since")):
+                value = validators.get(field)
+                if isinstance(value, str) and value.isascii() and value.isprintable() and len(value) <= 1024:
+                    headers[header] = value
         pause = 2**attempt + secrets.randbelow(500) / 1000
         try:
             request = (
                 Request(endpoint, data=form.encode("ascii"), headers=headers)
                 if recovery else Request(url, headers=headers)
             )
+            if psa_table:
+                from .psa_facilities import BEDS, HOSPITALS, SCHOOLS
+                if url not in (BEDS, HOSPITALS, SCHOOLS):
+                    raise GeoError("Unapproved PSA table")
+                request = Request(url, data=b'{"query":[],"response":{"format":"json"}}',
+                                  headers={**headers, "Content-Type": "application/json"})
             with opener.open(request, timeout=connect) as response:
                 h = response.headers
                 if response.status == 206:
@@ -205,9 +266,11 @@ def transfer(
                     raise GeoError("Download limit exceeded")
                 mime = h.get("Content-Type", "").split(";")[0].strip().lower()
                 from .publisher_routes import PAGES
-                hot_report = re.fullmatch(r"https://production-raw-data-api\.s3\.amazonaws\.com/ISO3/[A-Z]{3}/health_facilities/hotosm_[a-z]{3}_health_facilities_report\.html",url)
-                calendar = mime=="text/html" and (hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
-                pdf = mime=="application/pdf" and host in {"www.capmas.gov.eg","sis.gov.eg","www.sis.gov.eg"}
+                hot_report = re.fullmatch(r"https://production-raw-data-api\.s3\.amazonaws\.com/ISO3/[A-Z]{3}/(health|education)_facilities/hotosm_[a-z]{3}_\1_facilities_report\.html",url)
+                from .coverage_expansion import EURO, INDIA
+                calendar = mime=="text/html" and (host in {"dadosabertos.ans.gov.br","www.ugc.gov.bd","mohesr.gov.eg","internationalschools.edb.gov.hk","laichau.gov.vn","www.ugc.gov.in","www.pib.gov.in"} or url in {"https://unstats.un.org/home/nso_sites/","https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/","https://opendata.paho.org/en/core-indicators/download-dataset"} or url==MY_CATALOGUE or url==EURO or hot_report or url in PAGES or url=="https://www.mohp.gov.eg/QuickServiceDetails.aspx?subject_id=2115" or url=="https://unstats.un.org/unsd/demographic-social/census/censusdates/")
+                from .hospital_evidence import DIGEST
+                pdf = mime=="application/pdf" and (url in DIGEST or url==INDIA or host in PUBLICATIONS or host in {"www.capmas.gov.eg","sis.gov.eg","www.sis.gov.eg"})
                 if not calendar and not pdf and mime not in {
                     "application/json",
                     "application/xml",
@@ -215,6 +278,7 @@ def transfer(
                     "application/osm3s+xml",
                     "application/osm+xml",
                     "application/geo+json",
+                    "application/sparql-results+json",
                     "application/octet-stream",
                     "application/gzip", "application/x-gzip", "application/vnd.sdmx.data+csv",
                     "application/zip",
@@ -276,6 +340,8 @@ def transfer(
                 )
         except HTTPError as exc:
             exc.close()
+            if exc.code == 304 and not offset and ("If-None-Match" in headers or "If-Modified-Since" in headers):
+                return {"unchanged": True}
             # A gateway may reject the encoded query string. Retry the same
             # read-only query once as form data, preserving cache identity.
             if (public_query and exc.code == 502 and not attempt and retries
@@ -325,7 +391,7 @@ def validate_file(path, kind):
     if kind == "zip":
         if not zipfile.is_zipfile(path):
             raise GeoError("Invalid archive")
-    elif kind == "moh_directory":
+    elif kind in ("moh_directory","who_euro","un_offices","official_page"):
         if b"<" not in head:
             raise GeoError("Missing directory")
     elif kind == "hot_summary":
@@ -334,19 +400,40 @@ def validate_file(path, kind):
     elif kind == "cms_hospitals":
         if not head.startswith(b'"Facility ID","Facility Name",'):
             raise GeoError("Unexpected CMS CSV")
-    elif kind == "capmas_health":
+    elif kind in ("capmas_health","india_pdf","health_pdf"):
         if not head.startswith(b"%PDF-"):
-            raise GeoError("Expected CAPMAS PDF")
+            raise GeoError("Expected health PDF")
     elif kind == "wpp":
         if not head.startswith(b"\x1f\x8b"):
             raise GeoError("Expected compressed population table")
     elif kind == "hospitals":
         if not head.startswith(b"DATAFLOW,REF_AREA,MEASURE,UNIT_MEASURE,"):
             raise GeoError("Unexpected hospital columns")
+    elif kind == "unicef":
+        if not head.startswith(b"REF_AREA,INDICATOR,SEX,AGE,"):
+            raise GeoError("Unexpected UNICEF CSV")
+    elif kind == "nga_facilities":
+        if not head.startswith(b"id,name,global_id,"):
+            raise GeoError("Unexpected facility CSV")
+    elif kind == "airports_csv":
+        if not head.decode("utf-8-sig", errors="ignore").startswith('"id","ident","type","name",'):
+            raise GeoError("Unexpected airport directory")
+    elif kind == "inventory_csv":
+        if not head.decode("utf-8-sig", errors="replace").startswith(("school_name,", "Id,Name,Latitude,Longitude,")):
+            raise GeoError("Unexpected inventory header")
+    elif kind == "schools_csv":
+        if not head.startswith(b"state,district,stage,type,date,schools"):
+            raise GeoError("Unexpected school dataset columns")
+    elif kind == "my_beds_catalogue":
+        if path.stat().st_size > 2 * MB or b"<html" not in head.lower():
+            raise GeoError("Unexpected catalogue")
+    elif kind == "my_beds_parquet":
+        if not head.startswith(b"PAR1"):
+            raise GeoError("Unexpected MOH format")
     elif kind == "health_csv":
         if not head.startswith((b"HospitalCode,HospitalName,", b"date,state,district,type,beds", b"state,date,sex,age,ethnicity,population")):
             raise GeoError("Unexpected health dataset columns")
-    elif kind == "json":
+    elif kind in ("json", "psa_table"):
         with path.open(encoding="utf-8-sig") as stream:
             obj = json.load(stream)
             if (
@@ -376,6 +463,9 @@ def validate_file(path, kind):
     elif kind == "tif":
         if head[:4] not in (b"II*\0", b"MM\0*", b"II+\0", b"MM\0+"):
             raise GeoError("Invalid TIFF")
+    elif kind.startswith("hospital_table_"):
+        if not head or path.stat().st_size > 8 * MB or b"<html" in head.lower():
+            raise GeoError("Invalid hospital table")
     elif kind != "pbf" or b"OSMHeader" not in head:
         raise GeoError("Invalid dataset")
 
@@ -438,6 +528,43 @@ class Cache:
             retries=retries,
         )
         self.offline, self.refresh = offline, refresh
+
+    @contextmanager
+    def read_series(self, url, kind, check, *, validate):
+        """Pin one already committed immutable file without holding the writer lock.
+
+        No metadata or pin is trusted across generations. A racing replacement
+        either matches the inspected digest or falls back to serialized fetch.
+        The snapshot lives outside the writer's staging/eviction namespace.
+        """
+        safe_url(url)
+        key = hashlib.sha256((kind + " " + url).encode()).hexdigest()
+        # A custom fetch can restrict routes even for warm cache hits.
+        # Preserve that public policy hook before any direct disk access.
+        if getattr(self.fetch, "__func__", None) is Cache.fetch and (self.offline or not self.refresh):
+            blob = self.root / (key + ".blob")
+            if blob.exists() and not blob.is_symlink():
+                with TemporaryDirectory(prefix="read-", dir=self.root.parent) as folder:
+                    snap = Path(folder) / blob.name
+                    try:
+                        os.link(blob, snap)
+                    except OSError:
+                        # FAT / remote profiles may not support hard links.
+                        try:
+                            if blob.stat().st_size <= self.request["limit"]:
+                                shutil.copyfile(blob, snap)
+                        except OSError:
+                            snap.unlink(missing_ok=True)
+                    if snap.is_file() and not snap.is_symlink():
+                        item = self.inspect(key, check, snapshot=snap)
+                        if (not item.get("corrupt") and not item["expired"]
+                                and item["bytes"] <= self.request["limit"]
+                                and (self.offline or not item["stale"] or item.get("collection"))):
+                            validate(snap)
+                            yield snap, dict(item, cache="hit")
+                            return
+        with self.fetch(url, kind, check, validate=validate) as result:
+            yield result
 
     @contextmanager
     def locked(self, check):
@@ -520,11 +647,11 @@ class Cache:
             recovery_event("atlas_cache","recovered_circuit")
             return 0
 
-    def inspect(self, key, check):
+    def inspect(self, key, check, *, snapshot=None):
         if not re.fullmatch("[a-f0-9]{64}", key):
             raise GeoError("Invalid cache key")
         meta = self.root / (key + ".json")
-        path = meta.with_suffix(".blob")
+        path = snapshot or meta.with_suffix(".blob")
         try:
             if meta.is_symlink() or path.is_symlink() or meta.stat().st_size > 65536:
                 raise ValueError
@@ -680,7 +807,14 @@ class Cache:
                     wait(max(0,min(interval,stamp.stat().st_mtime+interval-time.time())),check)
                 stamp.touch()
                 try:
-                    info = transfer(url,p,check,progress,**self.request)
+                    options = self.request
+                    if (not item.get("corrupt") and item["bytes"]<=self.request["limit"]
+                            and item.get("version") == version
+                            and (item.get("etag") or item.get("modified"))):
+                        options = dict(options, validators=item)
+                    if kind == "psa_table":
+                        options = dict(options, psa_table=True)
+                    info = transfer(url,p,check,progress,**options)
                 except Throttled as exc:
                     until = time.time()+min(exc.seconds,315360000)
                     os.utime(stamp,(until,until))
@@ -688,13 +822,25 @@ class Cache:
                 except NetworkError:
                     atomic(circuit,dict(time=time.time(),count=abs(failures)+1))
                     raise
-                try:
-                    validate_file(p,kind)
+                if info.get("unchanged"):
+                    if "validators" not in options:
+                        raise GeoError("Unexpected not modified response")
+                    validate_file(path, kind)
                     if validate:
-                        validate(p)
-                except Exception:
-                    Partial(p).clear()
-                    raise
+                        validate(path)
+                    check()
+                    renewed = {k:v for k,v in item.items() if k not in
+                               ("collection", "collections", "expired", "age_days", "stale")}
+                    renewed.update(created=time.time(), checked=datetime.now(timezone.utc).isoformat())
+                    atomic(path.with_suffix(".json"), renewed)
+                else:
+                    try:
+                        validate_file(p,kind)
+                        if validate:
+                            validate(p)
+                    except Exception:
+                        Partial(p).clear()
+                        raise
             except (GeoError,json.JSONDecodeError,UnicodeError) as exc:
                 # Do not mask explicit refresh, user cancellation, unsafe paths
                 # or route selection handled by the OSM provider.
@@ -713,6 +859,9 @@ class Cache:
             if failures < 0:
                 recovery_event("atlas_cache","recovered_probe")
             circuit.unlink(missing_ok=True)
+            if info.get("unchanged"):
+                yield path, dict(renewed, cache="revalidated", stale=False)
+                return
             with TemporaryDirectory(prefix="stage-",dir=self.root) as tmp:
                 item = dict(
                     info,
@@ -745,7 +894,7 @@ class Cache:
             yield path, dict(item, cache="download")
 
 
-def extract(path, folder, check, max_bytes=512 * MB):
+def extract(path, folder, check, max_bytes=512 * MB, *, hospital_documents=False):
     """Extract only geodata and sidecars into an empty private directory."""
     if folder.is_symlink() or not folder.is_dir() or any(folder.iterdir()):
         raise GeoError("Use an empty private extraction folder")
@@ -784,7 +933,7 @@ def extract(path, folder, check, max_bytes=512 * MB):
             if (
                 e.is_dir()
                 or target.suffix.lower()
-                not in ".shp .dbf .prj .shx .cpg .geojson .json .gpkg .fgb .kml .csv .xlsx .tif .tiff .pbf".split()
+                not in (".shp .dbf .prj .shx .cpg .geojson .json .gpkg .fgb .kml .csv .xlsx .tif .tiff .pbf" + (" .pdf .html .htm .xml .sdmx .xls" if hospital_documents else "")).split()
             ):
                 continue
             target.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,196 @@
+﻿iso3,country,reference,directory_candidates,status,observed_codes,available
+AFG,Afghanistan,https://afg.gov.af/ministry/nsia,,static office,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC,7
+AGO,Angola,https://www.ine.gov.ao/,https://www.ine.gov.ao/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WELEC SCHBSP.1.WINTERN,4
+ALB,Albania,http://www.instat.gov.al/,http://www.instat.gov.al/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+AND,Andorra,http://www.estadistica.ad,http://www.estadistica.ad,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+ARE,United Arab Emirates,http://www.fcsa.gov.ae/,http://www.fcsa.gov.ae/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+ARG,Argentina,https://www.indec.gob.ar/,https://www.indec.gob.ar/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+ARM,Armenia,http://www.armstat.am,http://www.armstat.am,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+ATG,Antigua and Barbuda,https://statistics.gov.ag/about-us/,,static office,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+AUS,Australia,http://www.abs.gov.au/,http://www.abs.gov.au/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+AUT,Austria,http://www.statistik.at,http://www.statistik.at,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+AZE,Azerbaijan,https://www.stat.gov.az/?lang=en,https://www.stat.gov.az/?lang=en,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+BDI,Burundi,http://www.isteebu.bi/,http://www.isteebu.bi/,directory match,SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC,5
+BEL,Belgium,http://www.statbel.fgov.be/,http://www.statbel.fgov.be/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+BEN,Benin,http://www.insae-bj.org/,http://www.insae-bj.org/,directory match,SCHBSP.1.WWATA SCHBSP.1.WWASH DEVICES00 SCHBSP.1.WELEC,4
+BFA,Burkina Faso,http://www.insd.bf/n/,http://www.insd.bf/n/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+BGD,Bangladesh,http://www.bbs.gov.bd/,http://www.bbs.gov.bd/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+BGR,Bulgaria,http://www.nsi.bg/,http://www.nsi.bg/,directory match,SCHBSP.1.WCOMPUT,1
+BHR,Bahrain,http://www.cio.gov.bh/,http://www.cio.gov.bh/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+BHS,Bahamas,http://statistics.bahamas.gov.bs/,http://statistics.bahamas.gov.bs/,directory match,DEVICES00 SCHBSP.1.WELEC,2
+BIH,Bosnia and Herzegovina,http://www.bhas.ba,,static office,SCHBSP.1.WCOMPUT DEVICES00,2
+BLR,Belarus,http://belstat.gov.by,http://belstat.gov.by,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+BLZ,Belize,http://sib.org.bz/,http://sib.org.bz/,directory match,DEVICES00 SCHBSP.1.WELEC,2
+BOL,"Bolivia, Plurinational State of",http://www.ine.gob.bo/,http://www.ine.gob.bo/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWASH DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,5
+BRA,Brazil,https://www.ibge.gov.br/,http://www.ibge.gov.br/,directory change for review,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,5
+BRB,Barbados,http://www.barstats.gov.bb/,http://www.barstats.gov.bb/,directory match,SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC,5
+BRN,Brunei Darussalam,http://www.depd.gov.bn/dept_dos.html,http://www.depd.gov.bn/dept_dos.html,directory match,SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC,4
+BTN,Bhutan,http://www.nsb.gov.bt,http://www.nsb.gov.bt,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+BWA,Botswana,http://www.cso.gov.bw/,http://www.cso.gov.bw/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+CAF,Central African Republic,http://www.stat-centrafrique.com/,http://www.stat-centrafrique.com/,directory match,SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC,3
+CAN,Canada,https://www.statcan.gc.ca/,http://www.statcan.gc.ca/,directory change for review,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+CHE,Switzerland,http://www.bfs.admin.ch,http://www.bfs.admin.ch,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+CHL,Chile,http://www.ine.cl/,http://www.ine.cl/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+CHN,China,http://www.stats.gov.cn,http://www.stats.gov.cn,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+CIV,Côte d'Ivoire,http://www.ins.ci/,http://www.ins.ci/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+CMR,Cameroon,http://www.statistics-cameroon.org/,http://www.statistics-cameroon.org/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+COD,"Congo, The Democratic Republic of the",https://www.ins.gouv.cd/,,static office,SCHBSP.1.WWATA SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC,4
+COG,Congo,http://www.cnsee.org/,http://www.cnsee.org/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WTOILA SCHBSP.1.WELEC,4
+COL,Colombia,http://www.dane.gov.co/,http://www.dane.gov.co/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WELEC SCHBSP.1.WINTERN,4
+COM,Comoros,https://www.oicstatcom.org/databases-nso-detail.php?c_code=14,,context only,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+CPV,Cabo Verde,http://www.ine.cv,http://www.ine.cv,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+CRI,Costa Rica,http://www.inec.go.cr/,http://www.inec.go.cr/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+CUB,Cuba,http://www.one.cu/,http://www.one.cu/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+CYP,Cyprus,http://www.mof.gov.cy/mof/cystat/statistics.nsf,http://www.mof.gov.cy/mof/cystat/statistics.nsf,directory match,SCHBSP.1.WCOMPUT DEVICES00,2
+CZE,Czechia,http://www.czso.cz,http://www.czso.cz,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+DEU,Germany,https://www.destatis.de/,http://www.destatis.de,directory change for review,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WELEC,5
+DJI,Djibouti,http://www.ministere-finances.dj/,http://www.ministere-finances.dj/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+DMA,Dominica,https://stats.gov.dm/welcome/,,static office,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+DNK,Denmark,http://www.dst.dk/,http://www.dst.dk/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+DOM,Dominican Republic,http://www.one.gob.do/,http://www.one.gob.do/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+DZA,Algeria,http://www.ons.dz,http://www.ons.dz,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+ECU,Ecuador,http://www.ecuadorencifras.gob.ec/,http://www.ecuadorencifras.gob.ec/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+EGY,Egypt,https://www.capmas.gov.eg/,http://www.capmas.gov.eg/,directory change for review,SCHBSP.1.WCOMPUT SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+ERI,Eritrea,https://www.undp.org/eritrea/news/driving-data-digital-technology-eritrea-strengthens-data-systems-landmark-survey,,context only,SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC,4
+ESP,Spain,http://www.ine.es/,http://www.ine.es/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+EST,Estonia,http://www.stat.ee/,http://www.stat.ee/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+ETH,Ethiopia,http://www.csa.gov.et/,http://www.csa.gov.et/,directory match,SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC,5
+FIN,Finland,http://www.stat.fi/,http://www.stat.fi/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+FJI,Fiji,http://www.statsfiji.gov.fj,http://www.statsfiji.gov.fj,directory match,SCHBSP.1.WWATA SCHBSP.1.WWASH DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,5
+FRA,France,https://www.insee.fr/,,static office,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WELEC,5
+FSM,"Micronesia, Federated States of",http://www.fsmgov.org/info/people.html,http://www.fsmgov.org/info/people.html,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+GAB,Gabon,http://www.stat-gabon.org/,http://www.stat-gabon.org/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+GBR,United Kingdom,https://www.ons.gov.uk/,,static office,,0
+GEO,Georgia,http://www.geostat.ge/index.php?lang=eng,http://www.geostat.ge/index.php?lang=eng,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+GHA,Ghana,http://www.statsghana.gov.gh/,http://www.statsghana.gov.gh/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+GIN,Guinea,http://www.stat-guinee.org/,http://www.stat-guinee.org/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC,6
+GMB,Gambia,http://www.gbos.gm/,http://www.gbos.gm/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+GNB,Guinea-Bissau,http://www.stat-guinebissau.com/,http://www.stat-guinebissau.com/,directory match,DEVICES00,1
+GNQ,Equatorial Guinea,http://www.inege.gq/,http://www.inege.gq/,directory match,SCHBSP.1.WWATA SCHBSP.1.WTOILA SCHBSP.1.WELEC,3
+GRC,Greece,http://www.statistics.gr/,http://www.statistics.gr/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+GRD,Grenada,https://stats.gov.gd/,,static office,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+GTM,Guatemala,http://www.ine.gob.gt/,http://www.ine.gob.gt/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+GUY,Guyana,http://www.statisticsguyana.gov.gy/,http://www.statisticsguyana.gov.gy/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+HND,Honduras,https://www.ine.gob.hn/V3/,https://www.ine.gob.hn/V3/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+HRV,Croatia,http://www.dzs.hr/,http://www.dzs.hr/,directory match,SCHBSP.1.WCOMPUT DEVICES00,2
+HTI,Haiti,http://www.ihsi.ht/,http://www.ihsi.ht/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+HUN,Hungary,http://www.ksh.hu/?lang=en,http://www.ksh.hu/?lang=en,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+IDN,Indonesia,http://www.bps.go.id,http://www.bps.go.id,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+IND,India,http://www.mospi.gov.in,http://www.mospi.gov.in,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+IRL,Ireland,http://www.cso.ie,http://www.cso.ie,directory match,SCHBSP.1.WCOMPUT,1
+IRN,"Iran, Islamic Republic of",http://www.amar.org.ir/,http://www.amar.org.ir/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+IRQ,Iraq,http://cosit.gov.iq/english/index.php,http://cosit.gov.iq/english/index.php,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,5
+ISL,Iceland,http://www.hagstofa.is/,http://www.hagstofa.is/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+ISR,Israel,http://www.cbs.gov.il,http://www.cbs.gov.il,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+ITA,Italy,https://www.istat.it/,http://www.istat.it/,directory change for review,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC,6
+JAM,Jamaica,http://www.statinja.gov.jm/,http://www.statinja.gov.jm/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+JOR,Jordan,http://www.dos.gov.jo,http://www.dos.gov.jo,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,5
+JPN,Japan,http://www.soumu.go.jp/english/dgpp_ss/seido/guide/2011ver/07.htm,,static office,SCHBSP.1.WCOMPUT,1
+KAZ,Kazakhstan,http://www.stat.gov.kz/,http://www.stat.gov.kz/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+KEN,Kenya,http://www.knbs.or.ke/,http://www.knbs.or.ke/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,5
+KGZ,Kyrgyzstan,http://www.stat.kg,http://www.stat.kg,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWASH DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,5
+KHM,Cambodia,http://www.nis.gov.kh,http://www.nis.gov.kh,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+KIR,Kiribati,http://www.spc.int/prism/Country/KI/Stats/,http://www.spc.int/prism/Country/KI/Stats/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+KNA,Saint Kitts and Nevis,https://www.stats.gov.kn/,,static office,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+KOR,"Korea, Republic of",http://kostat.go.kr,http://kostat.go.kr,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+KWT,Kuwait,http://www.csb.gov.kw/Default_EN.aspx,http://www.csb.gov.kw/Default_EN.aspx,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+LAO,Lao People's Democratic Republic,http://www.lsb.gov.la/,http://www.lsb.gov.la/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+LBN,Lebanon,http://www.cas.gov.lb/,http://www.cas.gov.lb/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+LBR,Liberia,http://www.tlcafrica.com/lisgis/lisgis.htm,http://www.tlcafrica.com/lisgis/lisgis.htm,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC,6
+LBY,Libya,http://www.bsc.ly/,http://www.bsc.ly/,directory match,DEVICES00,1
+LCA,Saint Lucia,http://www.stats.gov.lc/,http://www.stats.gov.lc/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+LIE,Liechtenstein,http://www.as.llv.li/,http://www.as.llv.li/,directory match,,0
+LKA,Sri Lanka,http://www.statistics.gov.lk/,http://www.statistics.gov.lk/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+LSO,Lesotho,http://www.bos.gov.ls/,http://www.bos.gov.ls/,directory match,SCHBSP.1.WELEC,1
+LTU,Lithuania,http://www.stat.gov.lt,http://www.stat.gov.lt,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+LUX,Luxembourg,http://www.statec.lu/,http://www.statec.lu/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+LVA,Latvia,http://www.csb.lv/,http://www.csb.lv/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+MAR,Morocco,http://www.hcp.ma/,http://www.hcp.ma/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+MCO,Monaco,http://www.gouv.mc,http://www.gouv.mc,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+MDA,"Moldova, Republic of",http://www.statistica.md/?lang=en,http://www.statistica.md/?lang=en,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+MDG,Madagascar,http://www.instat.mg/,http://www.instat.mg/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+MDV,Maldives,http://www.planning.gov.mv/,http://www.planning.gov.mv/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+MEX,Mexico,http://www.inegi.org.mx/,http://www.inegi.org.mx/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+MHL,Marshall Islands,http://www.rmiembassyus.org/,,static office,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+MKD,North Macedonia,http://www.stat.gov.mk,http://www.stat.gov.mk,directory match,SCHBSP.1.WCOMPUT DEVICES00,2
+MLI,Mali,http://www.instat-mali.org/,http://www.instat-mali.org/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+MLT,Malta,http://www.nso.gov.mt,http://www.nso.gov.mt,directory match,SCHBSP.1.WCOMPUT DEVICES00,2
+MMR,Myanmar,http://www.csostat.gov.mm/,http://www.csostat.gov.mm/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+MNE,Montenegro,http://www.monstat.org/,http://www.monstat.org/,directory match,SCHBSP.1.WCOMPUT DEVICES00,2
+MNG,Mongolia,http://www.nso.mn,http://www.nso.mn,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+MOZ,Mozambique,http://www.ine.gov.mz/,http://www.ine.gov.mz/,directory match,SCHBSP.1.WWASH SCHBSP.1.WTOILA,2
+MRT,Mauritania,http://www.ons.mr,http://www.ons.mr,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC,5
+MUS,Mauritius,http://statsmauritius.govmu.org/English/Pages/default.aspx,http://statsmauritius.govmu.org/English/Pages/default.aspx,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+MWI,Malawi,http://www.nsomalawi.mw/,http://www.nsomalawi.mw/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+MYS,Malaysia,https://www.dosm.gov.my/v1/,https://www.dosm.gov.my/v1/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+NAM,Namibia,http://www.npc.gov.na/cbs/index.htm,http://www.npc.gov.na/cbs/index.htm,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+NER,Niger,http://www.stat-niger.org/,http://www.stat-niger.org/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+NGA,Nigeria,http://www.nigerianstat.gov.ng,http://www.nigerianstat.gov.ng,directory match,,0
+NIC,Nicaragua,http://www.inide.gob.ni/,http://www.inide.gob.ni/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,5
+NLD,Netherlands,http://www.cbs.nl/,,static office,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+NOR,Norway,http://www.ssb.no,http://www.ssb.no,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+NPL,Nepal,http://www.cbs.gov.np/,http://www.cbs.gov.np/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+NRU,Nauru,http://www.spc.int/prism/country/nr/stats/,http://www.spc.int/prism/country/nr/stats/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC,7
+NZL,New Zealand,http://www.stats.govt.nz/,http://www.stats.govt.nz/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+OMN,Oman,http://www.ncsi.gov.om/NCSI_website/NCSI_EN.aspx,http://www.ncsi.gov.om/NCSI_website/NCSI_EN.aspx,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+PAK,Pakistan,http://www.pbs.gov.pk/,,static office,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+PAN,Panama,http://www.contraloria.gob.pa/inec/,http://www.contraloria.gob.pa/inec/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+PER,Peru,http://www.inei.gob.pe/,http://www.inei.gob.pe/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+PHL,Philippines,http://www.psa.gov.ph/,http://www.psa.gov.ph/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+PLW,Palau,http://www.palaugov.net/stats/,http://www.palaugov.net/stats/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+PNG,Papua New Guinea,http://www.nso.gov.pg/,http://www.nso.gov.pg/,directory match,DEVICES00,1
+POL,Poland,http://www.stat.gov.pl/,http://www.stat.gov.pl/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+PRK,"Korea, Democratic People's Republic of",https://dprk.un.org/en/315092-rc-address-dprk-delegation-visiting-central-bureau-statistics-pyongyang,,context only,DEVICES00,1
+PRT,Portugal,http://www.ine.pt/,http://www.ine.pt/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+PRY,Paraguay,http://www.dgeec.gov.py/,http://www.dgeec.gov.py/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+PSE,"Palestine, State of",http://www.pcbs.gov.ps,http://www.pcbs.gov.ps,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+QAT,Qatar,http://www.qsa.gov.qa/eng/index.htm,http://www.qsa.gov.qa/eng/index.htm,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+ROU,Romania,http://www.insse.ro/,http://www.insse.ro/,directory match,SCHBSP.1.WCOMPUT DEVICES00,2
+RUS,Russian Federation,http://www.gks.ru,http://www.gks.ru,directory match,SCHBSP.1.WCOMPUT,1
+RWA,Rwanda,http://www.statistics.gov.rw/,http://www.statistics.gov.rw/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+SAU,Saudi Arabia,https://www.stats.gov.sa/,https://www.stats.gov.sa/en,directory change for review,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+SDN,Sudan,http://www.cbs.gov.sd,http://www.cbs.gov.sd,directory match,SCHBSP.1.WWATA SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC,4
+SEN,Senegal,http://www.ansd.sn/,http://www.ansd.sn/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+SGP,Singapore,http://www.singstat.gov.sg/,http://www.singstat.gov.sg/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+SLB,Solomon Islands,http://www.spc.int/prism/country/sb/stats/,http://www.spc.int/prism/country/sb/stats/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+SLE,Sierra Leone,http://www.statistics.sl/,http://www.statistics.sl/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+SLV,El Salvador,http://www.digestyc.gob.sv/,http://www.digestyc.gob.sv/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+SMR,San Marino,http://www.upeceds.sm/,http://www.upeceds.sm/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+SOM,Somalia,https://nbs.gov.so/about-us/,,static office,,0
+SRB,Serbia,http://webrzs.stat.gov.rs/WebSite/,http://webrzs.stat.gov.rs/WebSite/,directory match,SCHBSP.1.WCOMPUT DEVICES00,2
+SSD,South Sudan,http://ssnbs.org/,http://ssnbs.org/,directory match,,0
+STP,Sao Tome and Principe,http://www.ine.st/,http://www.ine.st/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WELEC,5
+SUR,Suriname,http://www.statistics-suriname.org,http://www.statistics-suriname.org,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+SVK,Slovakia,http://www.statistics.sk,http://www.statistics.sk,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+SVN,Slovenia,http://www.stat.si,http://www.stat.si,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+SWE,Sweden,http://www.scb.se/,http://www.scb.se/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WELEC SCHBSP.1.WINTERN,5
+SWZ,Eswatini,http://www.swazistats.org.sz/,http://www.swazistats.org.sz/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+SYC,Seychelles,http://www.nsb.gov.sc/,http://www.nsb.gov.sc/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+SYR,Syrian Arab Republic,http://www.cbssyr.org,http://www.cbssyr.org,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+TCD,Chad,http://www.inseed-tchad.org/,http://www.inseed-tchad.org/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+TGO,Togo,http://www.stat-togo.org/,http://www.stat-togo.org/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+THA,Thailand,http://www.nso.go.th,http://www.nso.go.th,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+TJK,Tajikistan,http://www.stat.tj/,http://www.stat.tj/,directory match,DEVICES00,1
+TKM,Turkmenistan,https://stat.gov.tm/en/about-us,,static office,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+TLS,Timor-Leste,http://dne.mof.gov.tl/index.htm,http://dne.mof.gov.tl/index.htm,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+TON,Tonga,http://www.spc.int/prism/Country/TO/stats/,http://www.spc.int/prism/Country/TO/stats/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+TTO,Trinidad and Tobago,http://www.cso.gov.tt/,http://www.cso.gov.tt/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+TUN,Tunisia,http://www.ins.nat.tn,http://www.ins.nat.tn,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+TUR,Türkiye,http://www.turkstat.gov.tr/,http://www.turkstat.gov.tr/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+TUV,Tuvalu,http://www.spc.int/prism/country/tv/stats/,http://www.spc.int/prism/country/tv/stats/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+TZA,"Tanzania, United Republic of",http://www.nbs.go.tz/,http://www.nbs.go.tz/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWASH SCHBSP.1.WELEC,3
+UGA,Uganda,http://www.ubos.org/,http://www.ubos.org/,directory match,SCHBSP.1.WWASH DEVICES00 SCHBSP.1.WELEC,3
+UKR,Ukraine,http://www.ukrstat.gov.ua/,http://www.ukrstat.gov.ua/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWASH SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,5
+URY,Uruguay,http://www.ine.gub.uy/,http://www.ine.gub.uy/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+USA,United States,https://www.census.gov/,https://fedstats.sites.usa.gov/,directory change for review,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WELEC SCHBSP.1.WINTERN,6
+UZB,Uzbekistan,http://www.stat.uz,http://www.stat.uz,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+VAT,Holy See (Vatican City State),https://www.vaticanstate.va/en/state-and-government/general-informations/population.html,,context only,,0
+VCT,Saint Vincent and the Grenadines,https://stats.gov.vc/about-us/,,static office,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+VEN,"Venezuela, Bolivarian Republic of",http://www.ine.gov.ve/,http://www.ine.gov.ve/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+VNM,Viet Nam,http://www.gso.gov.vn,http://www.gso.gov.vn,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+VUT,Vanuatu,http://www.spc.int/prism/Country/VU/stats/,http://www.spc.int/prism/Country/VU/stats/,directory match,DEVICES00,1
+WSM,Samoa,http://www.sbs.gov.ws/,http://www.sbs.gov.ws/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8
+YEM,Yemen,https://oicnso.sesric.org/heads-of-nsos/58,,context only,DEVICES00,1
+ZAF,South Africa,http://www.statssa.gov.za,http://www.statssa.gov.za,directory match,SCHBSP.1.WCOMPUT DEVICES00,2
+ZMB,Zambia,http://www.zamstats.gov.zm/,http://www.zamstats.gov.zm/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,7
+ZWE,Zimbabwe,http://www.zimstat.co.zw/,http://www.zimstat.co.zw/,directory match,SCHBSP.1.WCOMPUT SCHBSP.1.WWATA SCHBSP.1.WWASH SCHBSP.1.WTOILA SCHBSP.1.WINFSTUDIS DEVICES00 SCHBSP.1.WELEC SCHBSP.1.WINTERN,8

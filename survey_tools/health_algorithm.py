@@ -182,12 +182,16 @@ class WorldCoverage(HealthTables):
         return label("Audit indicators for 195 countries", "تغطية المؤشرات في 195 دولة")
 
     def shortHelpString(self):
-        return label("Latest available year per indicator. Missing is not zero. See coverage.json for receipts.",
-                     "أحدث سنة متاحة لكل مؤشر. القيم المفقودة ليست صفراً. راجع تقرير المصادر.")
+        return label("Compare years and sources in matrix.csv. See gaps.csv for leads. Mapped features are not official totals. Missing is not zero.",
+                     "راجع السنوات والمصادر في matrix.csv والفجوات في gaps.csv. عناصر الخريطة ليست إحصاءات رسمية. المفقود ليس صفراً.")
 
     def initAlgorithm(self, config=None):
-        self.addParameter(QgsProcessingParameterBoolean("REPORTS",label("Read up to 195 HOT summaries","قراءة تقارير الخرائط حتى 195 دولة"),False))
+        self.addParameter(QgsProcessingParameterBoolean("REPORTS",label("Read HOT reports for 195 countries per sector","قراءة تقارير الخرائط حتى 195 دولة"),False))
+        self.addParameter(QgsProcessingParameterBoolean("DISCOVERY",label(
+            "Add schools, health, culture, transport and civic directories (extra downloads)",
+            "حصر خدمات الصحة والتعليم والثقافة والآثار والنقل والخدمات العامة (تنزيلات إضافية)"),False))
         self.common(("CSV","JSON"))
+        self.addOutput(QgsProcessingOutputFile("CARDS",label("Offline place search","البحث الجغرافي وبطاقات الأماكن")))
 
     @monitored
     def processAlgorithm(self, parameters, context, feedback):
@@ -198,9 +202,22 @@ class WorldCoverage(HealthTables):
         if dest.exists():
             raise QgsProcessingException("Use a new output folder")
         cache = Cache(offline=self.parameterAsBool(parameters,"OFFLINE",context),download_mb=50,retries=1)
-        report = collect(cache,check,self.parameterAsBool(parameters,"REPORTS",context))
+        reports = self.parameterAsBool(parameters,"REPORTS",context)
+        report = collect(cache,check,reports)
+        if self.parameterAsBool(parameters,"DISCOVERY",context):
+            from .facility_discovery import discover
+            from .facility_counts import integrate
+            discover(cache,report,check,reports)
+            integrate(cache,report,check)
+            from .service_inventory import collect_services
+            collect_services(cache,report,check)
         if report["failures"]:
             feedback.pushWarning(label("Some providers unavailable","بعض المصادر غير متاحة"))
         with collection(dest,check) as stage:
             write_report(stage,report)
-        return dict(OUTPUT=str(dest),CSV=str(dest/"countries.csv"),JSON=str(dest/"coverage.json"))
+            from .place_cards import write_cards
+            from .coverage_matrix import observations
+            check()
+            write_cards(stage/"places.html", observations(report), report["as_of"])
+            check()
+        return dict(OUTPUT=str(dest),CSV=str(dest/"countries.csv"),JSON=str(dest/"coverage.json"),CARDS=str(dest/"places.html"))

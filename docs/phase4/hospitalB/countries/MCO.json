@@ -1,0 +1,117 @@
+{
+  "iso3": "MCO",
+  "country": "Monaco",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:mc Monaco annuaire statistique ministère santé nombre hôpitaux publics privés total 2024",
+      "leads": [
+        "https://www.chpg.mc/centre-hospitalier-bis/",
+        "https://www.gouv.mc/content/download/525248/6019189/file/Monaco%20en%20Chiffres%202024%20-%203.%20Emploi.pdf#page=3",
+        "https://journaldemonaco.gouv.mc/Journaux/2025/Journal-8743/Arrete-Ministeriel-n-2025-190-du-11-avril-2025-relatif-a-la-publication-du-chiffre-officiel-de-la-population-de-la-Principaute-de-Monaco"
+      ]
+    },
+    {
+      "query": "Monaco \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Monaco annual report filetype:pdf",
+      "leads": [
+        "https://www.uehp.eu/wp-content/uploads/2026/01/UEHP30yearsCommitmentToHealthInEurope.pdf#page=98",
+        "https://www.uehp.eu/newsletter/202107/index.html?ts=20210722104015",
+        "https://eurohealthobservatory.who.int/countries/monaco"
+      ]
+    },
+    {
+      "query": "site:mc Monaco annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.chpg.mc/centre-hospitalier-bis/",
+        "https://www.monacostatistics.mc/content/download/519465/5942601/file/Monaco%20en%20Chiffres%202023%20-%204.%20Economie.pdf#page=35",
+        "https://www.gouv.mc/content/download/525248/6019189/file/Monaco%20en%20Chiffres%202024%20-%203.%20Emploi.pdf#page=6"
+      ]
+    },
+    {
+      "query": "\"Monaco\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.mc",
+      "leads": []
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.gouv.mc",
+      "utc": "2026-12-30T22:47:43.223906+00:00",
+      "http": 200,
+      "sha256": "2dbf2945a76f7dbb7262989fd5f482a904115e7d78f7e85cb40a3bd31c752e13",
+      "links": [
+        "https://www.gouv.mc/action-gouvernementale/adapter-la-politique-economique-et-budgetaire-aux-enjeux-a-venir/publications/budget-primitif-2027-l-essentiel-en-chiffres",
+        "https://www.gouv.mc/action-gouvernementale/adapter-la-politique-economique-et-budgetaire-aux-enjeux-a-venir/publications/programme-gouvernemental-d-action-2027",
+        "https://www.gouv.mc/action-gouvernementale/poursuivre-la-transition-energetique-et-renaturer-la-ville/publications/l-environnement-en-chiffres-edition-2026",
+        "https://www.gouv.mc/action-gouvernementale/poursuivre-la-transition-energetique-et-renaturer-la-ville/publications/les-petites-betes-des-espaces-verts",
+        "https://www.gouv.mc/action-gouvernementale/poursuivre-la-transition-energetique-et-renaturer-la-ville/publications/megot-de-cigarette-le-charge-de-mission-pollution",
+        "https://www.gouv.mc/action-gouvernementale/poursuivre-la-transition-energetique-et-renaturer-la-ville/publications/semaine-europeenne-de-la-reduction-des-dechets",
+        "https://www.gouv.mc/donnees-personnelles",
+        "https://www.gouv.mc/publications"
+      ]
+    },
+    {
+      "url": "https://www.gouv.mc/sitemap.xml",
+      "utc": "2026-12-30T22:47:46.722683+00:00",
+      "http": 200,
+      "sha256": "0cbbbbb6cbdc752dbb66e6e38653a5ea763b0e8325cbdb237b3ee8c6b7b3c164",
+      "links": [
+        "https://www.gouv.mc/sitemap-1.xml",
+        "https://www.gouv.mc/sitemap-2.xml",
+        "https://www.gouv.mc/sitemap-3.xml",
+        "https://www.gouv.mc/sitemap-4.xml",
+        "https://www.gouv.mc/sitemap-5.xml",
+        "https://www.gouv.mc/sitemap-6.xml",
+        "https://www.gouv.mc/sitemap-7.xml"
+      ]
+    }
+  ],
+  "decision_note": "HFA_471 number of hospitals, ALL series, country-specific definitions.",
+  "review": {
+    "iso3": "MCO",
+    "country": "Monaco",
+    "previous": 3,
+    "current": 3,
+    "year": 2014,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "historical",
+    "publisher": "WHO Europe HFA_471",
+    "url": "https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/",
+    "evidence": "countries/MCO.json"
+  },
+  "accepted_evidence": {
+    "iso3": "MCO",
+    "country": "Monaco",
+    "hospitals": 3,
+    "year": 2014,
+    "publisher": "WHO Europe HFA_471",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/",
+    "evidence": "source validated",
+    "definition": "HFA_471 number of hospitals, ALL series, country-specific definitions.",
+    "office": "http://www.gouv.mc",
+    "retrieved": "2026-12-30T22:52:11.304937+00:00",
+    "sha256": "fbb39446017cdd9108debc9e78b79c80c4d152239c069befc6767b751b381b03",
+    "missing_reason": "",
+    "alternative": "http://www.gouv.mc",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

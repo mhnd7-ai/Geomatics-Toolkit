@@ -1,0 +1,102 @@
+{
+  "iso3": "USA",
+  "country": "United States",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gov United States ministry health annual statistics number hospitals public private total 2024",
+      "leads": [
+        "https://data.census.gov/table/AIESMISCSECTOR2024.AIES62TYPEPAYER",
+        "https://www.bls.gov/iag/Tgs/iag622.htm",
+        "https://www.whitehouse.senate.gov/wp-content/uploads/2024/05/National-Hospital-Week-Resolution-2024.pdf#page=2"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.census.gov/",
+      "utc": "2026-12-30T22:48:21.012263+00:00",
+      "http": 200,
+      "sha256": "d46e0c15168d3b4f94f10ff63aa9438bea2870701511db3a9a95ae8499977192",
+      "links": [
+        "https://www.census.gov/programs-surveys/sahie.html",
+        "https://www.census.gov/topics/health.html",
+        "https://www.census.gov/library/publications.html",
+        "https://www.census.gov/newsroom/press-releases/2026/business-formation-statistics-dec11.html",
+        "https://www.census.gov/programs-surveys/abs.html",
+        "https://www.census.gov/programs-surveys/aies.html",
+        "https://www.census.gov/programs-surveys/popest.html",
+        "https://www.census.gov/programs-surveys/saipe.html",
+        "https://www.census.gov/programs-surveys/sipp.html",
+        "https://www.census.gov/programs-surveys/susb.html"
+      ]
+    },
+    {
+      "url": "https://www.census.gov/sitemap.xml",
+      "utc": "2026-12-30T22:48:22.355861+00:00",
+      "http": 200,
+      "sha256": "8bd66bcb062fc2ccb29615d4ee0decdcaa4837ed58e042194e27fdb568955cfc",
+      "links": [
+        "https://www.census.gov/help/topics/faq.do-the-elderly-disabled-or-those-in-poor-health-have-to-respond.html",
+        "https://www.census.gov/help/topics/faq.does-the-census-bureau-provide-data-on-health-insurance.html",
+        "https://www.census.gov/help/topics/faq.do-you-have-statistics-on-serious-diseases.html",
+        "https://www.census.gov/help/topics/faq.does-census-provide-statistics-on-mothers-and-fathers.html",
+        "https://www.census.gov/help/topics/faq.how-are-hispanic-origin-statistics-used.html",
+        "https://www.census.gov/help/topics/faq.how-are-race-statistics-used.html",
+        "https://www.census.gov/help/topics/faq.what-boundaries-do-you-use-for-legal-areas-and-statistical-areas.html",
+        "https://www.census.gov/help/topics/faq.which-annual-census-bureau-surveys-are-integrated-into-aies.html",
+        "https://www.census.gov/help/topics/faq.which-statistical-weight-should-i-apply-in-the-mdat.html",
+        "https://www.census.gov/help/topics/faq.why-do-we-use-our-annual-surveys-and-censuses-as-benchmarks.html"
+      ]
+    }
+  ],
+  "decision_note": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+  "review": {
+    "iso3": "USA",
+    "country": "United States",
+    "previous": 6120,
+    "current": 6120,
+    "year": 2022,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "recent",
+    "publisher": "OECD",
+    "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "countries/USA.json"
+  },
+  "accepted_evidence": {
+    "iso3": "USA",
+    "country": "United States",
+    "hospitals": 6120,
+    "year": 2022,
+    "publisher": "OECD",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "source validated",
+    "definition": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+    "office": "https://www.census.gov/",
+    "retrieved": "2026-12-30T22:52:09.441973+00:00",
+    "sha256": "b22184d7185f88115d6f907bca4855f542d83b06a49abf22bdfce4d99f9ecabc",
+    "missing_reason": "",
+    "alternative": "https://www.census.gov/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

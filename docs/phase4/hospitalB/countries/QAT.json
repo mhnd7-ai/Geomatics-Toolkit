@@ -1,0 +1,71 @@
+{
+  "iso3": "QAT",
+  "country": "Qatar",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:qa Qatar عدد المستشفيات الحكومية والخاصة وزارة الصحة التقرير الإحصائي 2025",
+      "leads": [
+        "https://www.npc.qa/en/statistics/Statistical%20Releases/Social/Health/Health_6_2025_AE.pdf#page=3",
+        "https://beta.npc.qa/EN/statistics/Publications/Health_6_2024_AE.pdf#page=4",
+        "https://beta.npc.qa/EN/statistics/Publications/Health_6_2024_AE.pdf#page=7"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.qsa.gov.qa/eng/index.htm",
+      "utc": "2026-12-30T22:48:02.082645+00:00",
+      "error": "URLError"
+    }
+  ],
+  "decision_note": "Derived total: government + private hospitals only",
+  "review": {
+    "iso3": "QAT",
+    "country": "Qatar",
+    "previous": 27,
+    "current": 27,
+    "year": 2024,
+    "classification": "OFFICIAL_NATIONAL",
+    "source_type": "official national statistics",
+    "freshness": "recent",
+    "publisher": "Qatar Open Data",
+    "url": "https://www.data.gov.qa/api/explore/v2.1/catalog/datasets/health-care-facility-classification-by-type-2024/records?limit=100",
+    "evidence": "countries/QAT.json"
+  },
+  "accepted_evidence": {
+    "iso3": "QAT",
+    "country": "Qatar",
+    "hospitals": 27,
+    "year": 2024,
+    "publisher": "Qatar Open Data",
+    "scope": "official national statistics",
+    "origin": "accepted ledger",
+    "source_url": "https://www.data.gov.qa/api/explore/v2.1/catalog/datasets/health-care-facility-classification-by-type-2024/records?limit=100",
+    "evidence": "source validated",
+    "definition": "Derived total: government + private hospitals only",
+    "office": "http://www.qsa.gov.qa/eng/index.htm",
+    "retrieved": "2026-12-30T22:54:37.660282+00:00",
+    "sha256": "beb25e28a6838931e77346ea9cca873b425710911ba27b4dd468c6611edec7ef",
+    "missing_reason": "",
+    "alternative": "http://www.qsa.gov.qa/eng/index.htm",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

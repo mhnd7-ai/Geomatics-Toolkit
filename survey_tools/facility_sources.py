@@ -2,9 +2,7 @@
 import csv
 import io
 import json
-import math
 import re
-import unicodedata
 from html.parser import HTMLParser
 from urllib.parse import quote
 from zipfile import ZipFile
@@ -19,7 +17,8 @@ NY = "https://health.data.ny.gov/"
 CA = "https://www150.statcan.gc.ca/n1/en/pub/13-26-0001/2020001/ODHF_v1.1.zip"
 NHS = "https://www.opendata.nhs.scot/"
 HDX = "https://data.humdata.org/api/3/action/"
-TYPES = {"hospital", "clinic", "pharmacy", "doctors", "dentist", "health_post",
+EDUCATION = {"school", "college", "university", "kindergarten"}
+TYPES = {"laboratory", "ambulance_station", "hospital", "clinic", "pharmacy", "doctors", "dentist", "health_post",
          "ambulatory", "residential", "treatment_center"}
 
 
@@ -78,7 +77,7 @@ def ministry(path):
 
 def site(uid, name, kind, x, y, provider, method="point"):
     x, y = float(x), float(y)
-    if not (-180<=x<=180 and -90<=y<=90) or (x==0 and y==0) or kind not in TYPES:
+    if not (-180<=x<=180 and -90<=y<=90) or (x==0 and y==0) or kind not in TYPES | EDUCATION | {"unknown","museum","archaeological_site"}:
         raise ValueError("Invalid location or type")
     if not uid or not isinstance(name,str):
         raise ValueError("Missing site identity")
@@ -107,8 +106,12 @@ def government(path, iso, check):
         category = classes.get(str(row.get(field)).lower())
         if not category or not row.get("longitude") or not row.get("latitude"):
             continue
-        data.append(site(iso+":"+row[ident],row["facility_name"],category,row["longitude"],
-                         row["latitude"],"StatCan ODHF 1.1" if iso=="CAN" else "NYS DOH"))
+        entry = site(iso+":"+row[ident],row["facility_name"],category,row["longitude"],
+                         row["latitude"],"StatCan ODHF 1.1" if iso=="CAN" else "NYS DOH")
+        entry["address"] = (row.get("address1") or row.get("source_format_str_address")
+                            or " ".join(filter(None,[row.get("street_no"),row.get("street_name")]))).strip()[:250]
+        entry["postcode"] = (row.get("postal_code") or row.get("fac_zip") or "").strip()[:12]
+        data.append(entry)
     if not data:
         raise ValueError("No facilities")
     return data
@@ -142,24 +145,26 @@ def inactive(tags):
             or str(tags.get("opening_hours","")).lower()=="closed")
 
 
-def osm_sites(path, iso, second, check, closed=None):
+def osm_sites(path, iso, second, check, closed=None, *, education=False):
+    member = "education_facilities.geojson" if education else "health_facilities.geojson"
+    types = EDUCATION if education else TYPES
     from qgis.core import QgsGeometry
     if second:
         obj = json_data(path)
     else:
         with ZipFile(path) as z:
-            if z.getinfo("README.txt").file_size>65536 or z.getinfo("health_facilities.geojson").file_size>128*MB:
+            if z.getinfo("README.txt").file_size>65536 or z.getinfo(member).file_size>128*MB:
                 raise ValueError("Oversize extract")
             if not re.search(r"Country \(ISO3\):\s*"+iso+r"\b",z.read("README.txt").decode()):
                 raise ValueError("Wrong OSM country")
-            obj = json.loads(z.read("health_facilities.geojson"))
+            obj = json.loads(z.read(member))
     if obj["type"]!="FeatureCollection":
         raise ValueError("Invalid collection")
     result = []
     for f in obj["features"]:
         check()
         tags = f["properties"]
-        kind = next((tags.get(k) for k in ("amenity","healthcare") if tags.get(k) in TYPES), None)
+        kind = next((tags.get(k) for k in ("amenity","healthcare","emergency") if tags.get(k) in types), None)
         geom = f.get("geometry")
         if not kind or not geom:
             continue
@@ -187,8 +192,14 @@ def osm_sites(path, iso, second, check, closed=None):
             method = "polygon interior"
         else:
             continue
-        result.append(site("osm:"+uid,tags.get("name") or tags.get("name_en") or "",kind,x,y,
-                           "OSM Healthsites" if second else "OSM HOT",method))
+        entry = site("osm:"+uid,tags.get("name") or tags.get("name_en") or "",kind,x,y,
+                     "OSM Healthsites" if second else "OSM HOT",method)
+        entry["aliases"] = sorted({v[:250] for k,v in tags.items() if isinstance(v,str) and v and
+                                   (k.startswith(("name:","name_")) or k in ("alt_name","official_name"))})[:12]
+        entry["address"] = " ".join(str(tags.get(k) or tags.get(k.replace(":","_")) or "")
+                                    for k in ("addr:housenumber","addr:street")).strip()[:250]
+        entry["postcode"] = str(tags.get("addr:postcode") or tags.get("addr_postcode") or "")[:12]
+        result.append(entry)
     if not result:
         raise ValueError("No OSM facilities")
     return result
@@ -277,33 +288,5 @@ def discover(cache, iso, supplemental, check):
 
 
 def deduplicate(sites, check):
-    """Keep provider order. Only join same-type named cross-source records within 20 m."""
-    from itertools import product
-    kept, merged, seen, grid = [], [], {}, {}
-    for s in sites:
-        check()
-        name = " ".join(unicodedata.normalize("NFKC",s["name"]).casefold().split())
-        lon, lat = math.radians(s["lon"]),math.radians(s["lat"])
-        xyz = (math.cos(lat)*math.cos(lon), math.cos(lat)*math.sin(lon), math.sin(lat))
-        cell = tuple(math.floor(x*6371008.8/20) for x in xyz)
-        other = seen.get(s["uid"])
-        reason = "source id"
-        if other and (other["category"]!=s["category"] or (other["lon"],other["lat"])!=(s["lon"],s["lat"])):
-            raise ValueError("Conflicting facility identifier")
-        if not other and name:
-            reason = "same normalized name and type within 20 m"
-            for key in product(*(range(v-1,v+2) for v in cell)):
-                for v,old in grid.get((name,s["category"],key),()):
-                    if old["provider"]!=s["provider"] and math.dist(v,xyz)*6371008.8<=20:
-                        other = old
-                        break
-                if other:
-                    break
-        seen[s["uid"]] = s
-        if other:
-            merged.append(dict(kept=other["uid"], removed=s,reason=reason))
-        else:
-            kept.append(s)
-            if name:
-                grid.setdefault((name,s["category"],cell),[]).append((xyz,s))
-    return kept,merged
+    from .facility_ai import reconcile
+    return reconcile(sites, check)

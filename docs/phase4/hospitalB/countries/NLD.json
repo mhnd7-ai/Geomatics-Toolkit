@@ -1,0 +1,99 @@
+{
+  "iso3": "NLD",
+  "country": "Netherlands",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:nl Netherlands ministry health annual statistics number hospitals public private total 2025",
+      "leads": [
+        "https://www.rivm.nl/sites/default/files/2025-12/Referentiecijfers-POWI-tm-2024.pdf#page=6",
+        "https://www.cbs.nl/nl-nl/cijfers/detail/83652NED",
+        "https://www.rivm.nl/sites/default/files/2025-12/Referentiecijfers-POWI-tm-2024.pdf#page=5"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.cbs.nl/",
+      "utc": "2026-12-30T22:47:55.303458+00:00",
+      "http": 200,
+      "sha256": "e1a3b3cd305f7d1bc9a18e9212f4fa8ba9f4d2f385b631b25198d458119ccdf0",
+      "links": [
+        "https://www.cbs.nl/nl-nl/cbs-publicatie-abonnementen",
+        "https://www.cbs.nl/nl-nl/corporate/2026/52/bundeling-van-statistieken-geeft-goed-inzicht-op-de-arbeidsmarkt",
+        "https://www.cbs.nl/nl-nl/onze-diensten/maatwerk-en-microdata/aanvullend-statistisch-onderzoek",
+        "https://www.cbs.nl/nl-nl/onze-diensten/maatwerk-en-microdata/publicaties/recent",
+        "https://www.cbs.nl/nl-nl/onze-diensten/open-data",
+        "https://www.cbs.nl/nl-nl/onze-diensten/open-data/statline-als-open-data",
+        "https://www.cbs.nl/nl-nl/onze-diensten/overzicht-publicaties",
+        "https://www.cbs.nl/nl-nl/publicatie/2026/51/impactmonitor-aanpak-huiselijk-geweld-en-kindermishandeling",
+        "https://www.cbs.nl/nl-nl/publicatieplanning"
+      ]
+    },
+    {
+      "url": "https://www.cbs.nl/sitemap.xml",
+      "utc": "2026-12-30T22:47:57.202735+00:00",
+      "http": 200,
+      "sha256": "754a28f05b71a837c3ab25b8a8e2f2ff137aee07e51939dac3b54c86502afa3d",
+      "links": [
+        "https://www.cbs.nl/en-gb/sitemaps/newssitemap",
+        "https://www.cbs.nl/en-gb/sitemaps/sitemap",
+        "https://www.cbs.nl/en-gb/sitemaps/tablesitemap",
+        "https://www.cbs.nl/en-gb/sitemaps/videositemap",
+        "https://www.cbs.nl/nl-nl/sitemaps/newssitemap",
+        "https://www.cbs.nl/nl-nl/sitemaps/sitemap",
+        "https://www.cbs.nl/nl-nl/sitemaps/tablesitemap",
+        "https://www.cbs.nl/nl-nl/sitemaps/videositemap"
+      ]
+    }
+  ],
+  "decision_note": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+  "review": {
+    "iso3": "NLD",
+    "country": "Netherlands",
+    "previous": 724,
+    "current": 724,
+    "year": 2024,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "recent",
+    "publisher": "OECD",
+    "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "countries/NLD.json"
+  },
+  "accepted_evidence": {
+    "iso3": "NLD",
+    "country": "Netherlands",
+    "hospitals": 724,
+    "year": 2024,
+    "publisher": "OECD",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "source validated",
+    "definition": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+    "office": "http://www.cbs.nl/",
+    "retrieved": "2026-12-30T22:52:09.441973+00:00",
+    "sha256": "b22184d7185f88115d6f907bca4855f542d83b06a49abf22bdfce4d99f9ecabc",
+    "missing_reason": "",
+    "alternative": "http://www.cbs.nl/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

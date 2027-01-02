@@ -1,0 +1,94 @@
+{
+  "iso3": "TLS",
+  "country": "Timor-Leste",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:tl Timor-Leste número hospitais ministério saúde estatística",
+      "leads": [
+        "https://timor-leste.gov.tl/wp-content/uploads/2026/10/Relat%C3%B3rio-final-vers%C3%A3o-portugu%C3%AAs-PED-2011-2030_compressed-12.pdf#page=40",
+        "https://inetl-ip.gov.tl/wp-content/uploads/2025/09/Timor-Leste-In-Number-2023-Revisi-New.pdf#page=51",
+        "https://inetl-ip.gov.tl/wp-content/uploads/2025/09/Timor-Leste-In-Number-2023-Revisi-New.pdf#page=52"
+      ]
+    },
+    {
+      "query": "Timor-Leste \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Timor-Leste annual report filetype:pdf",
+      "leads": [
+        "https://www.laohamutuk.org/DVD/DGS/2506Timor-Leste-In-Number-2023.pdf#page=51",
+        "https://timor-leste.gov.tl/wp-content/uploads/2012/02/Strategic-Development-Plan_EN.pdf#page=36",
+        "https://timor-leste.gov.tl/wp-content/uploads/2011/07/Timor-Leste-Strategic-Plan-2011-20303.pdf#page=34"
+      ]
+    },
+    {
+      "query": "site:tl Timor-Leste número hospitais ministério saúde estatística before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://inetl-ip.gov.tl/wp-content/uploads/2025/09/Timor-Leste-In-Number-2023-Revisi-New.pdf#page=52",
+        "https://inetl-ip.gov.tl/wp-content/uploads/2025/09/Timor-Leste-In-Number-2023-Revisi-New.pdf#page=51",
+        "https://inetl-ip.gov.tl/wp-content/uploads/2024/07/Timor-Leste-in-Figure-2022.pdf#page=50"
+      ]
+    },
+    {
+      "query": "\"Timor-Leste\" \"hospitals\" \"in 2021\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.tl",
+      "leads": [
+        "https://cdn.who.int/media/docs/default-source/2021-dha-docs/5_national-clinical-guideline-of-dengue-timor-leste_clean_final-12-dec-2022.pdf#page=18",
+        "https://cdn-test-cms.who.int/media-tes/docs/default-source/2021-dha-docs/5_national-clinical-guideline-of-dengue-timor-leste_clean_final-12-dec-2022.pdf?download=true#page=18"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://dne.mof.gov.tl/index.htm",
+      "utc": "2026-12-30T22:48:17.217477+00:00",
+      "error": "URLError"
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "TLS",
+    "country": "Timor-Leste",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/TLS.json"
+  },
+  "accepted_evidence": {
+    "iso3": "TLS",
+    "country": "Timor-Leste",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://dne.mof.gov.tl/index.htm",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://dne.mof.gov.tl/index.htm",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

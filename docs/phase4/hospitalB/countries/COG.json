@@ -1,0 +1,108 @@
+{
+  "iso3": "COG",
+  "country": "Congo",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:org Congo annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://www.unicef.org/congo/media/2776/file/PLAN%20D%E2%80%99AMELIORATION%20DES%20PERFORMANCES%20DU%20PEV%202024-2025.pdf#page=11",
+        "https://www.unicef.org/congo/media/2771/file/Enqu%C3%AAte%20Nationale%20de%20Couverture%20Vaccinale%20au%20Congo%20en%202023.pdf#page=23",
+        "https://www.unicef.org/congo/media/2756/file/Revue%20externe%20du%20Programme%20Elargi%20de%20Vaccination%20au%20Congo%20en%202023.pdf#page=18"
+      ]
+    },
+    {
+      "query": "Congo \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Congo annual report filetype:pdf",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/520981467024672691/pdf/AUS5649-REVISED-PUBLIC-Congo-PER-English-Final.pdf#page=91",
+        "https://www.veligraph.com/dr-congo",
+        "https://documents.worldbank.org/curated/en/696911496916361336/pdf/115780-WP-P156800-PUBLIC-Congo-Economic-Update-3rd-Edition-English-final-email-version.pdf#page=55"
+      ]
+    },
+    {
+      "query": "site:org Congo annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.unicef.org/congo/media/2776/file/PLAN%20D%E2%80%99AMELIORATION%20DES%20PERFORMANCES%20DU%20PEV%202024-2025.pdf#page=11",
+        "https://www.unicef.org/congo/media/2756/file/Revue%20externe%20du%20Programme%20Elargi%20de%20Vaccination%20au%20Congo%20en%202023.pdf#page=18"
+      ]
+    },
+    {
+      "query": "\"Congo\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": [
+        "https://cdn.who.int/media/docs/default-source/malaria/world-malaria-reports/world-malaria-report-2024-spreadview.pdf#page=41",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures"
+      ]
+    },
+    {
+      "query": "site:cg Congo annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://sante.gouv.cg/annuaire-statistique/",
+        "https://sante.gouv.cg/annuaire-statistique-sanitaire/",
+        "https://plan.gouv.cg/yrmn_admin/assets/img/documents/ProClimat%20Congo%20CGES%20Final%20for%20disclosure.pdf#page=69"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.cnsee.org/",
+      "utc": "2026-12-30T22:47:08.719969+00:00",
+      "http": 200,
+      "sha256": "d9ec3b2e20ee5cb8503c714399ff462f62906e340c7d8f36ea31248ba9abf612",
+      "links": []
+    },
+    {
+      "url": "https://www.cnsee.org/sitemap.xml",
+      "utc": "2026-12-30T22:47:10.568009+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "COG",
+    "country": "Congo",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/COG.json"
+  },
+  "accepted_evidence": {
+    "iso3": "COG",
+    "country": "Congo",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.cnsee.org/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.cnsee.org/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,102 @@
+{
+  "iso3": "MUS",
+  "country": "Mauritius",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:govmu.org Mauritius ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://health.govmu.org/health/wp-content/uploads/2026/01/Health-statistics-report-2024.pdf#page=23",
+        "https://health.govmu.org/health/?page_id=5699",
+        "https://health.govmu.org/health/wp-content/uploads/2024/10/Health-Statistics-Report-2023.pdf#page=21"
+      ]
+    },
+    {
+      "query": "Mauritius \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Mauritius annual report filetype:pdf",
+      "leads": [
+        "https://health.govmu.org/health/wp-content/uploads/2026/01/Health-statistics-report-2024.pdf#page=23",
+        "https://health.govmu.org/health/wp-content/uploads/2024/10/Health-Statistics-Report-2023.pdf#page=21",
+        "https://health.govmu.org/health/wp-content/uploads/2024/06/National-Integrated-NCD-Action-Plan-2023-2028.pdf#page=16"
+      ]
+    },
+    {
+      "query": "site:govmu.org Mauritius ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://health.govmu.org/health/?page_id=5699",
+        "https://health.govmu.org/health/wp-content/uploads/2026/01/Health-statistics-report-2024.pdf#page=23",
+        "https://health.govmu.org/health/wp-content/uploads/2024/10/Health-Statistics-Report-2023.pdf#page=21"
+      ]
+    },
+    {
+      "query": "\"Mauritius\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": [
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-158th-session-of-the-executive-board-2-february-2026",
+        "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-156th-session-of-the-executive-board-3-february-2025"
+      ]
+    },
+    {
+      "query": "site:govmu.org \"Number of hospitals\" hospitals Mauritius total 2023 \"hospitals\" private hospitals excluding clinics",
+      "leads": [
+        "https://health.govmu.org/health/?page_id=5509",
+        "https://mauritiusassembly.govmu.org/mauritiusassembly/index.php/download/472/2025/23646/debate-no-16-of-2025-unrevised-tuesday-17-june-2025.pdf#page=44",
+        "https://health.govmu.org/health/wp-content/uploads/2025/10/Final-MOHW-Annual-Report-on-Performance-FY-2024-2025.pdf#page=98"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://statsmauritius.govmu.org/English/Pages/default.aspx",
+      "utc": "2026-12-30T22:47:51.011275+00:00",
+      "http": 404
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "MUS",
+    "country": "Mauritius",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/MUS.json"
+  },
+  "accepted_evidence": {
+    "iso3": "MUS",
+    "country": "Mauritius",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://statsmauritius.govmu.org/English/Pages/default.aspx",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://statsmauritius.govmu.org/English/Pages/default.aspx",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,33 @@
+pdftotext version 25.03.0
+Copyright 2005-2025 The Poppler Developers - http://poppler.freedesktop.org
+Copyright 1996-2011, 2022 Glyph & Cog, LLC
+pdftoppm version 26.05.0
+Copyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org
+Copyright 1996-2011, 2022 Glyph & Cog, LLC
+tesseract 5.5.0
+ leptonica-1.84.1
+  libgif 5.2.2 : libjpeg 6b (libjpeg-turbo 2.1.5) : libpng 1.6.48 : libtiff 4.7.0 : zlib 1.3.1 : libwebp 1.5.0 : libopenjp2 2.5.3
+ Found AVX512BW
+ Found AVX512F
+ Found AVX512VNNI
+ Found AVX2
+ Found AVX
+e3206d3dc87fd50c24a0fb9f01838615911d25168f4e64415244b67d2bb3e729  r73/q/work/tess/ara.traineddata
+7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2  r73/q/work/tess/eng.traineddata
+ced037562e8c80c13122dece28dd477d399af80911a28791a66a63ac1e3445ca  r73/q/work/tess/fra.traineddata
+9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff  r73/q/work/tess/osd.traineddata
+c4932b937207a9514b7514d518b931a99938c02a28a5a5a553f8599ed58b7deb  r73/q/work/tess/por.traineddata
+3.40.6-Bratislava 3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+pdftotext version 25.03.0
+Copyright 2005-2025 The Poppler Developers - http://poppler.freedesktop.org
+Copyright 1996-2011, 2022 Glyph & Cog, LLC
+pdftoppm version 26.05.0
+Copyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org
+Copyright 1996-2011, 2022 Glyph & Cog, LLC
+tesseract 5.5.0
+ leptonica-1.84.1
+  libgif 5.2.2 : libjpeg 6b (libjpeg-turbo 2.1.5) : libpng 1.6.48 : libtiff 4.7.0 : zlib 1.3.1 : libwebp 1.5.0 : libopenjp2 2.5.3
+ Found AVX512BW
+OpenAISans-Regular.woff2: "OpenAI Sans" "Regular"
+3.44.16-Solothurn 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+DejaVuSans.ttf: "DejaVu Sans" "Book"

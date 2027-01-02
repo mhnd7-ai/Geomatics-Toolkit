@@ -56,12 +56,13 @@ def egypt(cache, audit, check):
     from copy import deepcopy
     from .capmas_health_2024 import OBSERVATIONS, SOURCE
     _latest_egypt(cache,audit,check)
-    if "capmas_hospitals" in audit["national"]:
-        return
-    archived = deepcopy(OBSERVATIONS)
-    archived["origin"] = "bundled_snapshot"
-    audit["national"]["capmas_hospitals"] = archived
-    audit["receipts"]["CAPMAS hospitals"] = dict(SOURCE)
+    cap = audit["national"].get("capmas_hospitals")
+    # Use bundled snapshot if no data, or if governorates parsing failed
+    if not cap or not cap.get("governorates"):
+        archived = deepcopy(OBSERVATIONS)
+        archived["origin"] = "bundled_snapshot"
+        audit["national"]["capmas_hospitals"] = archived
+        audit["receipts"]["CAPMAS hospitals"] = dict(SOURCE)
 
 
 def _latest_egypt(cache, audit, check):
@@ -132,7 +133,7 @@ def coverage(path, country, areas, check):
                 scope="User-supplied hospital roster only. Completeness of roster not established.")
 
 
-def satellite(cache, points, check, limit=3):
+def satellite(cache, points, check, limit=3, *, samples=None):
     """Sample a bounded number of ESA tiles. Class 50 means built up."""
     from osgeo import gdal
     if not 1 <= limit <= 100:
@@ -156,12 +157,18 @@ def satellite(cache, points, check, limit=3):
                             or not ds.GetSpatialRef() or ds.GetSpatialRef().GetAuthorityCode(None)!="4326"
                             or any(abs(a-b)>1e-9 for a,b in zip(ds.GetGeoTransform(),(x,1/12000,0,y+3,0,-1/12000)))):
                         raise GeoError("Unexpected WorldCover grid")
+                    tile_samples = {}
                     for lon,lat in grouped[x,y]:
                         check()
                         pixel = ds.ReadRaster(min(35999,int((lon-x)*12000)),35999-min(35999,int((lat-y)*12000)),1,1)
                         if pixel and pixel[0] in (10,20,30,40,50,60,70,80,90,95,100):
+                            tile_samples[lon,lat] = pixel[0]
+                    if samples is not None:
+                        samples.update(tile_samples)
+                    for point in grouped[x,y]:
+                        if point in tile_samples:
                             valid += 1
-                            built += int(pixel[0]==50)
+                            built += int(tile_samples[point]==50)
                     receipts.append(dict(url=url,sha256=info["sha256"],retrieved=info.get("retrieved")))
                 finally:
                     ds = None
@@ -275,9 +282,14 @@ def match_sites(rows, check):
     from collections import defaultdict
     import unicodedata
 
-    def key(r):
-        text = unicodedata.normalize("NFKC",r["name"]).casefold()
-        return r["category"],"".join(c for c in text if c.isalnum())
+    def normalize(value):
+        text = unicodedata.normalize("NFKD",value).casefold()
+        text = text.translate(str.maketrans("ى٠١٢٣٤٥٦٧٨٩","ي0123456789"))
+        return "".join(c for c in text if c.isalnum() and c!="ـ")
+
+    def keys(r):
+        names = [r["name"],*r.get("aliases",[])]
+        return {(r["category"],n) for n in map(normalize,names) if n}
 
     def distance(a,b):
         lat1,lat2 = map(math.radians,(a["lat"],b["lat"]))
@@ -287,21 +299,27 @@ def match_sites(rows, check):
     by_name, officials = defaultdict(list), {}
     for r in rows:
         if r["provider"].startswith("OSM"):
-            if key(r)[1]:
-                by_name[key(r)].append(r)
+            for key in keys(r):
+                by_name[key].append(r)
         else:
             officials[r["uid"]] = r
+    conflicts = []
     hits, reverse = {},defaultdict(list)
     for uid,r in officials.items():
         check()
         hits[uid] = []
-        for candidate in by_name.get(key(r),()):
+        candidates = {c["uid"]:c for k in keys(r) for c in by_name.get(k,())}
+        for candidate in candidates.values():
             d = distance(r,candidate)
             if d <= 100:
+                if any(r.get(k) and candidate.get(k) and normalize(r[k])!=normalize(candidate[k])
+                       for k in ("address","postcode")):
+                    conflicts.append([uid,candidate["uid"]])
+                    continue
                 hits[uid].append((candidate["uid"],round(d,2)))
                 reverse[candidate["uid"]].append(uid)
     pairs = {uid:v[0] for uid,v in hits.items() if len(v)==1 and len(reverse[v[0][0]])==1}
-    return dict(official_records=len(officials),suggested=pairs,
+    return dict(official_records=len(officials),suggested=pairs,address_conflicts=conflicts,
                 ambiguous=[k for k,v in hits.items() if v and k not in pairs],
                 unmatched=[k for k,v in hits.items() if not v] if by_name else None,
-                scope="Same category, normalized name and within 100 m. Review before use. Not national coverage.")
+                scope="Same category, normalized names or local aliases within 100 m. Conflicting addresses held back. Review before use. Not national coverage.")

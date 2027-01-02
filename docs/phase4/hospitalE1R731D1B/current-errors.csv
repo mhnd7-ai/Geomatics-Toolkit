@@ -1,0 +1,13 @@
+document,page,area,value,period,definition,issue,bounds
+IND,4,Rajasthan,2170,2022,Government hospitals rural,partition disagreement,"[3372.642, 7863.333, 3646.226, 7930.0]"
+IND,4,Rajasthan,867,2022,Government hospitals urban,partition disagreement,"[4995.283, 7870.0, 5193.396, 7936.667]"
+IND,4,Rajasthan,3036,2022,Government hospitals total,partition disagreement,"[6551.887, 7876.667, 6825.472, 7943.333]"
+IND,4,rajasthan,2170,2022,Government hospitals rural,FN,
+IND,4,rajasthan,867,2022,Government hospitals urban,FN,
+IND,4,rajasthan,3036,2022,Government hospitals total,FN,
+scanIND,4,Rajasthan,2170,2022,Government hospitals rural,partition disagreement,"[3373.409, 7862.5, 3642.15, 7927.5]"
+scanIND,4,Rajasthan,867,2022,Government hospitals urban,partition disagreement,"[4992.928, 7870.0, 5194.484, 7935.0]"
+scanIND,4,Rajasthan,3036,2022,Government hospitals total,partition disagreement,"[6552.334, 7875.0, 6824.611, 7940.0]"
+scanIND,4,rajasthan,2170,2022,Government hospitals rural,FN,
+scanIND,4,rajasthan,867,2022,Government hospitals urban,FN,
+scanIND,4,rajasthan,3036,2022,Government hospitals total,FN,

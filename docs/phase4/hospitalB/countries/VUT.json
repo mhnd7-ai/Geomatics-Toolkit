@@ -1,0 +1,96 @@
+{
+  "iso3": "VUT",
+  "country": "Vanuatu",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:int Vanuatu ministry health annual statistics number hospitals public private total 2024",
+      "leads": [
+        "https://ojs.wpro.who.int/ojs/index.php/wpsar/article/download/1312/1287#page=2",
+        "https://phd.spc.int/sites/default/files/p-related-files/2024-08/DCS15%20Technical%20Paper%206.2%20Vanuatu%20Hospital%20Redevelopment%20Program_0.pdf#page=4",
+        "https://cdn.who.int/media/docs/default-source/results-reports/2025-flexible-funding-report.pdf#page=39"
+      ]
+    },
+    {
+      "query": "Vanuatu \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Vanuatu annual report filetype:pdf",
+      "leads": [
+        "https://www.developmentaid.org/api/frontend/cms/file/2022/04/Dealing-with-Disasters-Analyzing-Vanuatu-s-Economy-and-Public-Finances-Through-the-Lens-of-Disaster-Resilience.pdf#page=118",
+        "https://www.washinhcf.org/wp-content/uploads/2025/04/hfrsa_assessment_vanuatu_011221.pdf#page=13",
+        "https://www.dfat.gov.au/sites/default/files/post-disaster-needs-assessment-cyclone-pam.pdf#page=57"
+      ]
+    },
+    {
+      "query": "site:int Vanuatu ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/VUT_Vanuatu_MoH-Workforce-Development-Plan_2019-2025.pdf#page=15",
+        "https://roasiapacific.iom.int/sites/g/files/tmzbdl671/files/documents/2024-10/vanuatu-reintegration-report_fa_web.pdf#page=60",
+        "https://iris.who.int/bitstream/handle/10665/254640/9789290617495-eng.pdf#page=44"
+      ]
+    },
+    {
+      "query": "\"Vanuatu\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.int",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    },
+    {
+      "query": "site:gov.vu nombre hôpitaux Vanuatu rapport santé hôpitaux 2024",
+      "leads": [
+        "https://moh.gov.vu/images/Reports/MOH%20Corporate%20Plan%202026%20-2030.pdf#page=15",
+        "https://moh.gov.vu/images/health_policies/plans/Workforce_Development_Plan_MoH_2019-2025-_Final.pdf#page=15",
+        "https://moh.gov.vu/index.php/curative-services/curative-directorate-office"
+      ]
+    }
+  ],
+  "index_checks": [],
+  "decision_note": "Retain 2016 provincial evidence, including Torba mini-hospital.",
+  "review": {
+    "iso3": "VUT",
+    "country": "Vanuatu",
+    "previous": 6,
+    "current": 6,
+    "year": 2016,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "legacy",
+    "publisher": "World Bank Vanuatu",
+    "url": "https://documents1.worldbank.org/curated/en/716131528786888780/pdf/Vanuatu-Health-financing-systems-assessment-spend-better.pdf",
+    "evidence": "countries/VUT.json"
+  },
+  "accepted_evidence": {
+    "iso3": "VUT",
+    "country": "Vanuatu",
+    "hospitals": 6,
+    "year": 2016,
+    "publisher": "World Bank Vanuatu",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://documents1.worldbank.org/curated/en/716131528786888780/pdf/Vanuatu-Health-financing-systems-assessment-spend-better.pdf",
+    "evidence": "source validated",
+    "definition": "Health Financing System Assessment Fig 4-2, MOH facility database. Six provincial rows of one each, including Torba mini-hospital.",
+    "office": "http://www.spc.int/prism/Country/VU/stats/",
+    "retrieved": "2026-12-30T22:53:52.134774+00:00",
+    "sha256": "f3a56d806dea84d8441d58f79867ad5eb727b0d5f3fb07fe1300c25358b0e2f0",
+    "missing_reason": "",
+    "alternative": "http://www.spc.int/prism/Country/VU/stats/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

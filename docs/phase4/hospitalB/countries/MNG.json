@@ -1,0 +1,102 @@
+{
+  "iso3": "MNG",
+  "country": "Mongolia",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:mn Mongolia нийт эмнэлгийн тоо хувийн улсын статистик",
+      "leads": [
+        "https://www.emd.gov.mn/news/696",
+        "https://data.mn/mn/data/health-facilities-by-type",
+        "https://www.nso.mn/uploads/1763950654113-Mongolian%20Statistical%20Yearbook%202024.pdf#page=229"
+      ]
+    },
+    {
+      "query": "site:gov.mn number of hospitals Mongolia 2023 public and private hospitals in total hospitals",
+      "leads": [
+        "https://hdc.gov.mn/media/files/last_eruul%20mendiin%20uzuulelt%202023_english_laast-8.13.pdf#page=87",
+        "https://hdc.gov.mn/media/files/last_eruul%20mendiin%20uzuulelt%202023_english_laast-8.13.pdf#page=65",
+        "https://hdc.gov.mn/media/files/last_eruul%20mendiin%20uzuulelt%202023_english_laast-8.13_8lAJzIZ.pdf#page=65"
+      ]
+    },
+    {
+      "query": "site:mn Mongolia нийт эмнэлгийн тоо хувийн улсын статистик before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://data.mn/mn/data/hospital-beds-national",
+        "https://www.nso.mn/uploads/1763950654113-Mongolian%20Statistical%20Yearbook%202024.pdf#page=229",
+        "https://data.mn/mn/data/health-facilities-by-type"
+      ]
+    },
+    {
+      "query": "\"Mongolia\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.mn",
+      "leads": [
+        "https://mfa.gov.mn/wp-content/uploads/2022/09/3-3.-Report-of-the-UPR-Working-Group-on-the-review-of-Mongolias-third-national-report.pdf#page=3",
+        "https://documents1.worldbank.org/curated/en/099040825165532444/pdf/P506878-10848be5-98bd-4723-9f5e-4d2ed73d31aa.pdf#page=15"
+      ]
+    },
+    {
+      "query": "site:hdc.gov.mn hospitals \"Number of hospitals\" Mongolia total public private hospitals by type total 2023 general hospitals",
+      "leads": [
+        "https://hdc.gov.mn/media/files/last_eruul%20mendiin%20uzuulelt%202023_english_laast-8.13_8lAJzIZ.pdf#page=89",
+        "https://hdc.gov.mn/media/files/ilovepdf_merged%20%281%29.pdf#page=138",
+        "https://hdc.gov.mn/media/files/health%20indicator-2024___2025-10-13%20edited%20by.pdf#page=101"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.nso.mn",
+      "utc": "2026-12-30T22:47:49.535054+00:00",
+      "http": 307
+    }
+  ],
+  "decision_note": "Private bed-size bands alone are insufficient.",
+  "review": {
+    "iso3": "MNG",
+    "country": "Mongolia",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/MNG.json"
+  },
+  "accepted_evidence": {
+    "iso3": "MNG",
+    "country": "Mongolia",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.nso.mn",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.nso.mn",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,108 @@
+{
+  "iso3": "BHS",
+  "country": "Bahamas",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:bs Bahamas ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://cdn.bahamas.gov.bs/tenant/tenantministryofhealth/documents/All%20Documents/HIRUBrochureNov2014Final-20240517184238.pdf#page=2",
+        "https://cdn.bahamas.gov.bs/tenant/tenantministryofhealth/documents/All%20Documents/ChiefMedicalOfficersReport2001-2003-20240517182929.pdf#page=67",
+        "https://cdn.bahamas.gov.bs/tenant/tenantministryofhealth/documents/All%20Documents/Request-for-Information-Healthcare-Information-System-and-Electronic-Medical-Record-System-20240430032513.pdf#page=49"
+      ]
+    },
+    {
+      "query": "Bahamas \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Bahamas annual report filetype:pdf",
+      "leads": [
+        "https://cdn.bahamas.gov.bs/tenant/tenantministryofhealth/documents/All%20Documents/HIRUBrochureNov2014Final-20240517184238.pdf#page=2",
+        "https://www.yunbaogao.cn/index/partFile/5/who/2022-04/5_26462.pdf#page=1",
+        "https://cdn.bahamas.gov.bs/tenant/tenantministryofhealth/documents/All%20Documents/ChiefMedicalOfficersReport2001-2003-20240517182929.pdf#page=67"
+      ]
+    },
+    {
+      "query": "site:bs Bahamas ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://cdn.bahamas.gov.bs/tenant/tenantministryofhealth/documents/All%20Documents/HIRUBrochureNov2014Final-20240517184238.pdf#page=2",
+        "https://cdn.bahamas.gov.bs/tenant/tenantministryofhealth/documents/All%20Documents/ChiefMedicalOfficersReport2001-2003-20240517182929.pdf#page=67",
+        "https://cdn.bahamas.gov.bs/tenant/tenantministryofhealth/documents/All%20Documents/Request-for-Information-Healthcare-Information-System-and-Electronic-Medical-Record-System-20240430032513.pdf#page=49"
+      ]
+    },
+    {
+      "query": "\"Bahamas\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.bs",
+      "leads": [
+        "https://iris.who.int/bitstream/handle/10665/366632/9789240070189-eng.pdf#page=25",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    },
+    {
+      "query": "site:gov.bs \"five hospitals\" Bahamas 2023 number hospitals national total private hospitals",
+      "leads": [
+        "https://www.bahamastradeinfo.gov.bs/rss-posts-news/advancing-policy-reforms-in-peru-to-reduce-risk-from-natural-hazards/"
+      ]
+    },
+    {
+      "query": "site:bahamas.gov.bs \"private hospitals\" public hospitals total Bahamas  hospitals government private sector hospitals",
+      "leads": [
+        "https://cdn.bahamas.gov.bs/tenant/tenantministryofhealth/documents/All%20Documents/ChiefMedicalOfficersReport2001-2003-20240517182929.pdf#page=67",
+        "https://cdn.bahamas.gov.bs/tenant/tenantbnsi/documents/All%20Documents/Socio-EconomicReport2008-2012-20240606015633.pdf#page=58",
+        "https://cdn.bahamas.gov.bs/tenant/tenantministryofhealth/documents/All%20Documents/ChiefMedicalOfficersReport20042008-20240517182820.pdf#page=25"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://statistics.bahamas.gov.bs/",
+      "utc": "2026-12-30T22:46:59.030962+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "Public hospital network excludes private hospitals.",
+  "review": {
+    "iso3": "BHS",
+    "country": "Bahamas",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/BHS.json"
+  },
+  "accepted_evidence": {
+    "iso3": "BHS",
+    "country": "Bahamas",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://statistics.bahamas.gov.bs/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://statistics.bahamas.gov.bs/",
+    "directory_count": 5,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

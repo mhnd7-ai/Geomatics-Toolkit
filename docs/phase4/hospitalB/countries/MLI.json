@@ -1,0 +1,101 @@
+{
+  "iso3": "MLI",
+  "country": "Mali",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:org Mali annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://www.instat-mali.org/storage/333/machif23_pub.pdf#page=16",
+        "https://instat-mali.org/laravel-filemanager/files/shares/pub/anuair22_pub.pdf#page=19",
+        "https://instat-mali.org/laravel-filemanager/files/shares/pub/anuair23_pub.pdf#page=36"
+      ]
+    },
+    {
+      "query": "Mali \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Mali annual report filetype:pdf",
+      "leads": [
+        "https://cisp.cachefly.net/assets/articles/attachments/95449_irena_par_electrification_re_healthcare_mali_2025.pdf#page=15",
+        "https://documents1.worldbank.org/curated/en/099121423052019605/pdf/P1728230412efb0d7099550cce6cbeee2a6.pdf#page=68",
+        "https://mesamalaria.org/wp-content/uploads/2025/04/MALI-Malaria-Profile-PMI-FY-2024.pdf#page=6"
+      ]
+    },
+    {
+      "query": "site:org Mali annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.instat-mali.org/storage/333/machif23_pub.pdf#page=16",
+        "https://www.instat-mali.org/fr/publications/annuaire-statistique-du-mali",
+        "https://instat-mali.org/laravel-filemanager/files/shares/pub/anuair22_pub.pdf#page=19"
+      ]
+    },
+    {
+      "query": "\"Mali\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": [
+        "https://cdn.who.int/media/docs/default-source/malaria/world-malaria-reports/world-malaria-report-2024-spreadview.pdf#page=41"
+      ]
+    },
+    {
+      "query": "site:ml Mali annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://finances.ml/sites/default/files/2026-10/PPCIGDB_PAUSEM_08092026.pdf#page=28",
+        "https://www.sante.gov.ml/index.php?Itemid=107&id=68&option=com_content&view=article",
+        "https://bibliostat.instat.ml/greenstone3/library/sites/localsite/collect/sant/index/assoc/HASH0191.dir/ANNUAIRE_%20SNISS%202023_17_06_2025.pdf%3Bjsessionid%3D128489CCA6C1977EA48204C22B116DEC#page=19"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.instat-mali.org/",
+      "utc": "2026-12-30T22:47:47.854635+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "MLI",
+    "country": "Mali",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/MLI.json"
+  },
+  "accepted_evidence": {
+    "iso3": "MLI",
+    "country": "Mali",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.instat-mali.org/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.instat-mali.org/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

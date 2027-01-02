@@ -1,0 +1,121 @@
+{
+  "iso3": "WSM",
+  "country": "Samoa",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:ws Samoa ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://health.gov.ws/wp-content/uploads/2023/01/National-Sexual-Reproductive-Health-Policy-2018-2023-April-2019.pdf#page=9",
+        "https://www.health.gov.ws/wp-content/uploads/2023/02/Human-Resources-for-Health-Workforce-Situational-Analysis-Report.pdf#page=22",
+        "https://www.health.gov.ws/acts-regulations/"
+      ]
+    },
+    {
+      "query": "Samoa \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Samoa annual report filetype:pdf",
+      "leads": [
+        "https://health.gov.ws/wp-content/uploads/2023/01/National-Sexual-Reproductive-Health-Policy-2018-2023-April-2019.pdf#page=9",
+        "https://www.health.gov.ws/wp-content/uploads/2023/02/Samoa-eHealth-Policy-Strategy-2017-2022.pdf#page=11",
+        "https://www.sbs.gov.ws/digi/Samoa%20DHS%202014.pdf#page=26"
+      ]
+    },
+    {
+      "query": "site:ws Samoa ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.health.gov.ws/acts-regulations/",
+        "https://health.gov.ws/wp-content/uploads/2023/01/National-Sexual-Reproductive-Health-Policy-2018-2023-April-2019.pdf#page=9",
+        "https://www.sbs.gov.ws/digi/Samoa%20DHS%202014.pdf#page=26"
+      ]
+    },
+    {
+      "query": "\"Samoa\" \"hospitals\" \"in 2023\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.ws",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    },
+    {
+      "query": "site:sbs.gov.ws Samoa number of hospitals hospitals district hospitals statistics table number hospitals year",
+      "leads": [
+        "https://www.sbs.gov.ws/documents/economics/hies2023/Samoa_2023_HIES_Report_Final.pdf#page=42",
+        "https://www.sbs.gov.ws/digi/Samoa%20DHS%202014.pdf#page=400",
+        "https://www.sbs.gov.ws/digi/Samoa%20DHS%202014.pdf#page=26"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.sbs.gov.ws/",
+      "utc": "2026-12-30T22:48:24.849942+00:00",
+      "http": 200,
+      "sha256": "c484c2aa5f0fcf204a788488eba03a731400f7417c893812a9974d37d56ee7a2",
+      "links": [
+        "https://www.sbs.gov.ws/annual-statistical-abstract/",
+        "https://www.sbs.gov.ws/documents/Employment_Report/2026/Employment_Report-Sept_Quarter_2026.pdf",
+        "https://www.sbs.gov.ws/documents/Governmen_Finance_Statistics/2026/GFS_September_2026-Quarter.pdf",
+        "https://www.sbs.gov.ws/documents/Governmen_Finance_Statistics/2026/GFS_Tables_Sept-2026.xlsx",
+        "https://www.sbs.gov.ws/documents/social/International_Arrival_Statistics/2026/Nov_2026-Final.pdf",
+        "https://www.sbs.gov.ws/documents/social/International_Arrival_Statistics/2026/Oct_26.pdf",
+        "https://www.sbs.gov.ws/documents/social/International_Arrival_Statistics/2026/Q3_26.pdf",
+        "https://www.sbs.gov.ws/documents/social/International_Arrival_Statistics/2026/Sept_26.pdf",
+        "https://www.sbs.gov.ws/labour-force-survey/",
+        "https://www.sbs.gov.ws/library/",
+        "https://www.sbs.gov.ws/samoa-gfs/",
+        "https://www.sbs.gov.ws/strategy/"
+      ]
+    },
+    {
+      "url": "https://www.sbs.gov.ws/sitemap.xml",
+      "utc": "2026-12-30T22:48:29.534327+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "WSM",
+    "country": "Samoa",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/WSM.json"
+  },
+  "accepted_evidence": {
+    "iso3": "WSM",
+    "country": "Samoa",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.sbs.gov.ws/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.sbs.gov.ws/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

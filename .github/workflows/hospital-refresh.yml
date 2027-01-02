@@ -1,0 +1,54 @@
+name: Hospital evidence refresh
+on:
+  schedule:
+    - cron: '37 4 * * *'
+  workflow_dispatch:
+    inputs:
+      country:
+        description: Optional ISO3
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: hospital-evidence-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.event_name == 'workflow_dispatch' || vars.HOSPITAL_SCHEDULE == 'enabled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          python -m pip install --require-hashes -r requirements-runtime.lock
+      - uses: actions/cache@v4
+        with:
+          path: .hospital-state
+          key: hospital-d-${{ github.ref }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            hospital-d-${{ github.ref }}-
+      - name: Check approved sources without committing data
+        env:
+          COUNTRY: ${{ inputs.country }}
+          MODE: ${{ github.event_name }}
+        run: |
+          args=()
+          if [ "$MODE" = schedule ]; then args+=(--due); fi
+          python scripts/hospital_refresh.py .hospital-state --online --resume "${args[@]}" --country "$COUNTRY" --policy docs/phase4/hospitalD/policy.json --output hospital-report
+      - name: Job summary only
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d=json.load(open('hospital-report/hospital.json'))
+          print(d['summary'])
+          print('Review items',len(d['review']))
+          print('Source failures',sum(x['state']=='failed' for x in d['sources']))
+          PY

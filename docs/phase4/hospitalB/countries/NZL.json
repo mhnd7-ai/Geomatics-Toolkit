@@ -1,0 +1,93 @@
+{
+  "iso3": "NZL",
+  "country": "New Zealand",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:nz New Zealand ministry health annual statistics number hospitals public private total 2026",
+      "leads": [
+        "https://www.health.govt.nz/system/files/2026-08/health-and-independence-report-2025.pdf#page=90",
+        "https://www.healthnz.govt.nz/news-and-updates/building-blocks-for-modern-healthcare",
+        "https://static.info.content.health.nz/docs/publications/Annual-Report-2024-25-Health-New-Zealand-Te-Whatu-Ora.pdf#page=140"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.stats.govt.nz/",
+      "utc": "2026-12-30T22:47:56.020750+00:00",
+      "http": 200,
+      "sha256": "52017c8dde14e7b921cf4640c481a8cc58d5874046351d5b8e21c4be77a76d8b",
+      "links": []
+    },
+    {
+      "url": "https://www.stats.govt.nz/sitemap.xml",
+      "utc": "2026-12-30T22:47:58.817865+00:00",
+      "http": 200,
+      "sha256": "55d80201fa963a9d924eb659c6cbf711e61907e99d16f0b66b002c64b17fe0fb",
+      "links": [
+        "https://www.stats.govt.nz/sitemap.xml/sitemap/SilverStripe-CMS-Model-SiteTree/1",
+        "https://www.stats.govt.nz/sitemap.xml/sitemap/SilverStripe-CMS-Model-SiteTree/2",
+        "https://www.stats.govt.nz/sitemap.xml/sitemap/SilverStripe-CMS-Model-SiteTree/3",
+        "https://www.stats.govt.nz/sitemap.xml/sitemap/SilverStripe-CMS-Model-SiteTree/4",
+        "https://www.stats.govt.nz/sitemap.xml/sitemap/SilverStripe-CMS-Model-SiteTree/5",
+        "https://www.stats.govt.nz/sitemap.xml/sitemap/SilverStripe-CMS-Model-SiteTree/6",
+        "https://www.stats.govt.nz/sitemap.xml/sitemap/SilverStripe-CMS-Model-SiteTree/7",
+        "https://www.stats.govt.nz/sitemap.xml/sitemap/Stats-CensusEthnicity/1",
+        "https://www.stats.govt.nz/sitemap.xml/sitemap/Stats-CensusPlace/1",
+        "https://www.stats.govt.nz/sitemap.xml/sitemap/Stats-CensusPlace/2",
+        "https://www.stats.govt.nz/sitemap.xml/sitemap/Stats-CensusPlace/3",
+        "https://www.stats.govt.nz/sitemap.xml/sitemap/Stats-CensusPlace/4"
+      ]
+    }
+  ],
+  "decision_note": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+  "review": {
+    "iso3": "NZL",
+    "country": "New Zealand",
+    "previous": 171,
+    "current": 171,
+    "year": 2025,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "recent",
+    "publisher": "OECD",
+    "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "countries/NZL.json"
+  },
+  "accepted_evidence": {
+    "iso3": "NZL",
+    "country": "New Zealand",
+    "hospitals": 171,
+    "year": 2025,
+    "publisher": "OECD",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "source validated",
+    "definition": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+    "office": "http://www.stats.govt.nz/",
+    "retrieved": "2026-12-30T22:52:09.441973+00:00",
+    "sha256": "b22184d7185f88115d6f907bca4855f542d83b06a49abf22bdfce4d99f9ecabc",
+    "missing_reason": "",
+    "alternative": "http://www.stats.govt.nz/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

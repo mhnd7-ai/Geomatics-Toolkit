@@ -1,0 +1,119 @@
+{
+  "iso3": "AFG",
+  "country": "Afghanistan",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gov.af Afghanistan آمار تعداد کل بیمارستان های دولتی خصوصی وزارت بهداشت",
+      "leads": [
+        "https://dhismfl.moph.gov.af/",
+        "https://moph.gov.af/sites/default/files/2025-11/%DA%85%D9%84%D9%88%D8%B1%D9%85%D9%87%20%DA%AB%DA%BC%D9%87_compressed_0.pdf#page=17",
+        "https://dhismfl.moph.gov.af/?page=%2FPrivacy"
+      ]
+    },
+    {
+      "query": "Afghanistan \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Afghanistan annual report filetype:pdf",
+      "leads": [
+        "https://cawater-info.net/afghanistan/pdf/afg-stat-yearbook-2021-e.pdf#page=181",
+        "https://www.cawater-info.net/afghanistan/pdf/afg-stat-yearbook-2021-e.pdf#page=181",
+        "https://cawater-info.net/afghanistan/pdf/afg-stat-yearbook-2021-e.pdf#page=182"
+      ]
+    },
+    {
+      "query": "site:gov.af Afghanistan آمار تعداد کل بیمارستان های دولتی خصوصی وزارت بهداشت before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://dhismfl.moph.gov.af/",
+        "https://moph.gov.af/sites/default/files/2026-04/%DA%86%D8%A7%D9%BE%20%DA%A9%D8%AA%D8%A7%D8%A8%20%D9%BE%D8%A7%D9%84%DB%8C%D8%B3%DB%8C%20%D9%85%D9%84%DB%8C%20%D8%B5%D8%AD%D8%AA%201446-1451.pdf#page=11",
+        "https://dhismfl.moph.gov.af/?page=%2FPrivacy"
+      ]
+    },
+    {
+      "query": "\"Afghanistan\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.af",
+      "leads": [
+        "https://moph.gov.af/sites/default/files/2020-12/Fiscal%20Space%20Analysis%20for%20Health%20in%20Afghanistan%20-%20July%202020.pdf#page=25",
+        "https://applications.emro.who.int/docs/9789290228677-eng.pdf#page=134",
+        "https://applications.emro.who.int/docs/9789290228677-CH3-eng.pdf#page=25"
+      ]
+    },
+    {
+      "query": "site:gov.af بیمه بیمارستان مجوز مراکز بیمارستان خصوصی اعتباربخشی",
+      "leads": [
+        "https://moph.gov.af/sites/default/files/2026-10/%D8%AF%20%D8%B1%D9%88%D8%BA%D8%AA%D9%88%D9%86%D9%88%D9%86%D9%88%20%D8%AF%D8%B1%D8%AC%D9%87%20%D8%A8%D9%86%D8%AF%D9%8A.pdf#page=41",
+        "https://moph.gov.af/sites/default/files/2026-10/%D8%AF%20%D8%B1%D9%88%D8%BA%D8%AA%D9%88%D9%86%D9%88%D9%86%D9%88%20%D8%AF%D8%B1%D8%AC%D9%87%20%D8%A8%D9%86%D8%AF%D9%8A.pdf#page=42",
+        "https://moph.gov.af/sites/default/files/2026-10/%D8%AF%20%D8%B1%D9%88%D8%BA%D8%AA%D9%88%D9%86%D9%88%D9%86%D9%88%20%D8%AF%D8%B1%D8%AC%D9%87%20%D8%A8%D9%86%D8%AF%D9%8A.pdf#page=16"
+      ]
+    },
+    {
+      "query": "site:gov.af \"private hospitals\" total public hospitals Afghanistan number hospitals 2023 health statistics Afghanistan private hospitals hospitals hospitals",
+      "leads": [
+        "https://www.gmic.gov.af/storage/document/arg_pana/79__dr.pdf#page=4",
+        "https://moph.gov.af/sites/default/files/2020-05/7.%20Policy%20Brief%20Private%20Sector%20to%20fight%20COVID-19.pdf#page=4",
+        "https://www.gmic.gov.af/storage/document/arg_pana/87__dr.pdf#page=4"
+      ]
+    },
+    {
+      "query": "site:moph.gov.af د دولتي او خصوصي روغتونونو شمیر افغانستان",
+      "leads": [
+        "https://moph.gov.af/sites/default/files/2025-07/%D8%AF%20%DB%8C%D9%88%20%DA%A9%D9%84%D9%86%D9%88%20%D9%84%D8%A7%D8%B3%D8%AA%D9%87%20%D8%B1%D8%A7%D9%88%DA%93%D9%86%D9%88%20%DA%A9%D8%A7%D8%B1%D9%8A%20%D8%B1%D8%A7%D9%BE%D9%88%D8%B1.pdf#page=4",
+        "https://moph.gov.af/sites/default/files/2025-11/%DA%85%D9%84%D9%88%D8%B1%D9%85%D9%87%20%DA%AB%DA%BC%D9%87_compressed_0.pdf#page=17",
+        "https://www.moph.gov.af/ps/%D8%AF-%D8%AE%D8%B5%D9%88%D8%B5%D9%8A-%D8%B1%D9%88%D8%BA%D8%AA%D9%88%D9%86%D9%88%D9%86%D9%88-%D8%AF-%D8%B1%D9%88%D8%BA%D8%AA%DB%8C%D8%A7%D9%8A%D9%8A-%D8%AE%D8%AF%D9%85%D8%AA%D9%88%D9%86%D9%88-%D8%AF-%D8%A8%DB%8C%D9%88-%D8%A7%D9%88-%D9%84%D8%A7%DB%8C%D8%AD%DB%90-%D8%AF-%D9%86%D9%87%D8%A7%D9%8A%D9%8A-%DA%A9%DB%90%D8%AF%D9%88-%D9%BE%D9%87-%D9%85%D9%88%D8%AE%D9%87-%D9%86%D8%A7%D8%B3%D8%AA%D9%87-%D8%AA%D8%B1%D8%B3%D8%B1%D9%87-%D8%B4%D9%88%D9%87"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://afg.gov.af/ministry/nsia",
+      "utc": "2026-12-30T22:46:50.297418+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "AFG",
+    "country": "Afghanistan",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/AFG.json"
+  },
+  "accepted_evidence": {
+    "iso3": "AFG",
+    "country": "Afghanistan",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "https://afg.gov.af/ministry/nsia",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "https://afg.gov.af/ministry/nsia",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

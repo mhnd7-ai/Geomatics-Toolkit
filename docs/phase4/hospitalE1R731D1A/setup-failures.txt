@@ -1,0 +1,49 @@
+344 first unmounted /proc run (139), before plugin registration
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/work/tmp/runtime-root'
+Fatal Python error: Segmentation fault
+
+Current thread 0x00007ff826ded080 (most recent call first):
+  File "/work/measure_r72.py", line 35 in processing
+  File "/work/run_r731d.py", line 31 in <module>
+
+344 Desktop before random-device handles (139)
+Warning: QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/work/tmp/runtime-root'
+1   0x7f7bd21184e9 /lib/x86_64-linux-gnu/libQt5WebKit.so.5(+0xe424e9) [0x7f7bd21184e9]
+2   0x7f7bd2118585 /lib/x86_64-linux-gnu/libQt5WebKit.so.5(+0xe42585) [0x7f7bd2118585]
+3   0x7f7bd21101ef /lib/x86_64-linux-gnu/libQt5WebKit.so.5(+0xe3a1ef) [0x7f7bd21101ef]
+4   0x7f7bd21103e0 /lib/x86_64-linux-gnu/libQt5WebKit.so.5(+0xe3a3e0) [0x7f7bd21103e0]
+5   0x7f7bd2118b5a /lib/x86_64-linux-gnu/libQt5WebKit.so.5(+0xe42b5a) [0x7f7bd2118b5a]
+6   0x7f7bd181bfb2 /lib/x86_64-linux-gnu/libQt5WebKit.so.5(+0x545fb2) [0x7f7bd181bfb2]
+7   0x7f7bd50e0f93 /lib/x86_64-linux-gnu/libc.so.6(+0xa1f93) [0x7f7bd50e0f93]
+8   0x7f7bd181c051 /lib/x86_64-linux-gnu/libQt5WebKit.so.5(+0x546051) [0x7f7bd181c051]
+9   0x7f7bd1811f27 /lib/x86_64-linux-gnu/libQt5WebKit.so.5(+0x53bf27) [0x7f7bd1811f27]
+10  0x7f7bd197d605 /lib/x86_64-linux-gnu/libQt5WebKit.so.5(+0x6a7605) [0x7f7bd197d605]
+11  0x7f7bd1981121 /lib/x86_64-linux-gnu/libQt5WebKit.so.5(+0x6ab121) [0x7f7bd1981121]
+12  0x7f7bd26d1ff3 /lib/x86_64-linux-gnu/libQt5WebKit.so.5(+0x13fbff3) [0x7f7bd26d1ff3]
+13  0x7f7bd23735ad /lib/x86_64-linux-gnu/libQt5WebKit.so.5(+0x109d5ad) [0x7f7bd23735ad]
+14  0x7f7bd294c6db /lib/x86_64-linux-gnu/libQt5WebKit.so.5(+0x16766db) [0x7f7bd294c6db]
+15  0x7f7bd17e8042 /lib/x86_64-linux-gnu/libQt5WebKit.so.5(_ZN15QWebPageAdapter21initializeWebCorePageEv+0x282) [0x7f7bd17e8042]
+16  0x7f7bd3fe0965 /lib/x86_64-linux-gnu/libQt5WebKitWidgets.so.5(+0x28965) [0x7f7bd3fe0965]
+17  0x7f7bd3fe3d31 /lib/x86_64-linux-gnu/libQt5WebKitWidgets.so.5(_ZN8QWebPageC2EP7QObject+0x51) [0x7f7bd3fe3d31]
+18  0x7f7bd3feb9fa /lib/x86_64-linux-gnu/libQt5WebKitWidgets.so.5(_ZNK8QWebView4pageEv+0x3a) [0x7f7bd3feb9fa]
+19  0x7f7bd3febbe5 /lib/x86_64-linux-gnu/libQt5WebKitWidgets.so.5(_ZN8QWebView6setUrlERK4QUrl+0x15) [0x7f7bd3febbe5]
+20  0x7f7bd3fecbb2 /lib/x86_64-linux-gnu/libQt5WebKitWidgets.so.5(_ZN8QWebView11qt_metacallEN11QMetaObject4CallEiPPv+0x62) [0x7f7bd3fecbb2]
+21  0x7f7bd7e04c29 /lib/x86_64-linux-gnu/libQt5Core.so.5(_ZNK13QMetaProperty5writeEP7QObjectRK8QVariant+0x209) [0x7f7bd7e04c29]
+22  0x7f7bd7e2f267 /lib/x86_64-linux-gnu/libQt5Core.so.5(_ZN7QObject11setPropertyEPKcRK8QVariant+0x1b7) [0x7f7bd7e2f267]
+23  0x7f7bdb0a4a9b /lib/libqgis_app.so.3.44.16(+0x88ca9b) [0x7f7bdb0a4a9b]
+24  0x7f7bdb09de78 /lib/libqgis_app.so.3.44.16(+0x885e78) [0x7f7bdb09de78]
+25  0x7f7bdaba8a9b /lib/libqgis_app.so.3.44.16(_ZN7QgisAppC1EP13QSplashScreen6QFlagsINS_9AppOptionEERK7QStringS7_P7QWidgetS2_IN2Qt10WindowTypeEE+0x2a2b) [0x7f7bdaba8a9b]
+26  0x55adf39df4b2 /usr/bin/qgis.bin(+0xf4b2) [0x55adf39df4b2]
+27  0x7f7bd50691ca /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7f7bd50691ca]
+28  0x7f7bd506928b /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7f7bd506928b]
+29  0x55adf39e2be5 /usr/bin/qgis.bin(+0x12be5) [0x55adf39e2be5]
+QGIS died on signal 11
+Incomplete Desktop harness attempts (exit 1 each)
+FileNotFoundError: [Errno 2] No such file or directory: '/work/qgis/import_survey_points.py'
+ModuleNotFoundError: No module named 'layout_pdfs'
+340 initial no-display, offscreen and missing path attempts (1, 134, 124)
+QGIS starting in non-interactive mode not supported.
+You are seeing this message most likely because you have no DISPLAY environment variable set.
+Warning: QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/dev/shm/r7/runtime-agent'
+QGIS died on signal 11
+ModuleNotFoundError: No module named 'qgis'

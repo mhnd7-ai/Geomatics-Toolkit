@@ -1,0 +1,107 @@
+{
+  "mode": "intelligent",
+  "iso": "JOR",
+  "file": "JOR.pdf",
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 3,
+  "unlabelled_same_page": 0,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 121,
+      "year": 2025,
+      "calendar": "gregorian",
+      "raw_year": "2025",
+      "header": "No. of Hospitals",
+      "ownership": [],
+      "method": "pdf-native",
+      "rule": "year strip",
+      "cell_box": [
+        4149.877,
+        1689.357,
+        4414.109,
+        1863.499
+      ],
+      "table_box": [
+        1412.058,
+        1676.465,
+        8798.835,
+        1935.689
+      ],
+      "area": ""
+    },
+    {
+      "value": 120,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "No. of Hospitals",
+      "ownership": [],
+      "method": "pdf-native",
+      "rule": "year strip",
+      "cell_box": [
+        4978.331,
+        1684.828,
+        5242.563,
+        1858.969
+      ],
+      "table_box": [
+        1412.058,
+        1676.465,
+        8798.835,
+        1935.689
+      ],
+      "area": ""
+    },
+    {
+      "value": 119,
+      "year": 2023,
+      "calendar": "gregorian",
+      "raw_year": "2023",
+      "header": "No. of Hospitals",
+      "ownership": [],
+      "method": "pdf-native",
+      "rule": "year strip",
+      "cell_box": [
+        5946.653,
+        1684.828,
+        6201.196,
+        1858.969
+      ],
+      "table_box": [
+        1412.058,
+        1676.465,
+        8798.835,
+        1935.689
+      ],
+      "area": ""
+    }
+  ],
+  "seconds": 18.86,
+  "rss_kib": 27396,
+  "child_kib": 54932,
+  "pages_checked": 102,
+  "sources": {
+    "pdf-native": 3
+  },
+  "pages_with_records": [
+    46
+  ],
+  "inventory": {
+    "event": "document",
+    "page": 102,
+    "inventory": {
+      "native": 88,
+      "no-text": 12,
+      "image-text-layer": 2
+    },
+    "classification": "mixed"
+  },
+  "diagnostics": [],
+  "cpu_seconds": 17.238,
+  "quarantine_cells": [],
+  "structured_cells": 0,
+  "quarantine": 0
+}

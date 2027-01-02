@@ -1,0 +1,35 @@
+{
+  "PSA beds dimensions": {
+    "url": "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/3S/C9/0193E2BABC0.px",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:45:19.484745+00:00",
+    "sha256": "0d733b622fa5c032d614f25cfa1e148fe95c4c6474d648987ade7443337c33b0",
+    "stale": false
+  },
+  "PSA beds": {
+    "url": "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/3S/C9/0193E2BABC0.px",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:45:23.089508+00:00",
+    "sha256": "773e5cf744aef240a0984aba8d0a64e94af45c0a9bfca222eaa7632d37484627",
+    "stale": false,
+    "locator": "TABLE 9.17 Number of Authorized Bed Capacity by Type and by Region: 2020 to 2024"
+  },
+  "SingStat MOE": {
+    "url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_d8b56a22a5c4d3c6de405155da27601f&limit=100",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:45:13.403502+00:00",
+    "sha256": "04f07e5496b14e106cc4874e5551b3673765452191d452009b6c885938909776",
+    "stale": false
+  },
+  "SingStat MOE regions": {
+    "url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_bdf12c8b14453f3ce847fac94cce4a3c&limit=500",
+    "alternative": false,
+    "cache": "hit",
+    "retrieved": "2026-12-30T02:45:16.146296+00:00",
+    "sha256": "99b5ed6136c9643bc497b934b1c3f0e1f5f2f92f7994c714359fab86f69810e2",
+    "stale": false
+  }
+}

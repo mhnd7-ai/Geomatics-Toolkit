@@ -1,0 +1,196 @@
+iso3,country,decision,status,value,year,older_than_five,publication_only,checked,publisher,url,gap_evidence,directory
+AFG,Afghanistan,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,https://afg.gov.af/ministry/nsia
+AGO,Angola,PARTIAL,missing,,,False,,False,,,2021 Table 4.2 hospital columns sum to 230 across 18 provinces. Table 4.3 lists private clinics without comparable hospital coverage.,https://www.ine.gov.ao/
+ALB,Albania,INTERNATIONAL_COMPILATION,annual series,65,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.instat.gov.al/
+AND,Andorra,INTERNATIONAL_COMPILATION,annual series,2,2009,True,,False,WHO Europe HFA_471,https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/,,http://www.estadistica.ad
+ARE,United Arab Emirates,OFFICIAL_NATIONAL,annual series,175,2023,False,,True,FCSC,https://fcsc.gov.ae/wp-content/uploads/2025/12/UAE-Unified-Numbers-En.pdf,,http://www.fcsa.gov.ae/
+ARG,Argentina,INTERNATIONAL_COMPILATION,annual series,3619,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,https://www.indec.gob.ar/
+ARM,Armenia,OFFICIAL_NATIONAL,annual series,117,2025,False,,True,Armstat,https://www.armstat.am/file/article/armenia_2026_5.pdf,,http://www.armstat.am
+ATG,Antigua and Barbuda,HISTORICAL,directory only,,,False,,False,,,Public hospitals only. Private practices cannot be counted as hospitals.,https://statistics.gov.ag/about-us/
+AUS,Australia,INTERNATIONAL_COMPILATION,annual series,1337,2025,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.abs.gov.au/
+AUT,Austria,INTERNATIONAL_COMPILATION,annual series,256,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.statistik.at
+AZE,Azerbaijan,INTERNATIONAL_COMPILATION,annual series,350,2024,False,,True,CIS-Stat,https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344,,https://www.stat.gov.az/?lang=en
+BDI,Burundi,OFFICIAL_NATIONAL,annual series,149,2020,True,,False,Burundi INSBU,https://www.insbu.bi/documents/Annuaires/Annuaire_Statistique_Burundi_Edition_2023.pdf,,http://www.isteebu.bi/
+BEL,Belgium,INTERNATIONAL_COMPILATION,annual series,162,2025,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.statbel.fgov.be/
+BEN,Benin,PARTIAL,missing,,,False,,False,,,Zone referral hospitals alone do not cover all facilities.,http://www.insae-bj.org/
+BFA,Burkina Faso,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.insd.bf/n/
+BGD,Bangladesh,PARTIAL,missing,,,False,,False,,,Bed tables and combined private hospitals and clinics lack a comparable national hospital-only denominator.,http://www.bbs.gov.bd/
+BGR,Bulgaria,INTERNATIONAL_COMPILATION,annual series,341,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.nsi.bg/
+BHR,Bahrain,OFFICIAL_NATIONAL,annual series,34,2025,False,,True,Bahrain NHRA,https://www.data.gov.bh/api/explore/v2.1/catalog/datasets/31-nhra-number-of-hospitals-by-sectors-health-units/records?limit=100,,http://www.cio.gov.bh/
+BHS,Bahamas,HISTORICAL,directory only,,,False,,False,,,Public hospital network excludes private hospitals.,http://statistics.bahamas.gov.bs/
+BIH,Bosnia and Herzegovina,INTERNATIONAL_COMPILATION,annual series,39,2013,True,,False,WHO Europe HFA_471,https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/,,http://www.bhas.ba
+BLR,Belarus,INTERNATIONAL_COMPILATION,annual series,564,2024,False,,True,CIS-Stat,https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344,,http://belstat.gov.by
+BLZ,Belize,OFFICIAL_DERIVED,annual series,15,2010,True,,False,Belize Ministry of Finance,https://mof.gov.bz/wp-content/uploads/2023/09/belize-offering-memorandum-final.pdf#page=41,,http://sib.org.bz/
+BOL,"Bolivia, Plurinational State of",HISTORICAL,directory only,,,False,,False,,,105 second and third level hospitals in a planning document. Sector universe uncertain.,http://www.ine.gob.bo/
+BRA,Brazil,OFFICIAL_NATIONAL,annual series,6610,2026,False,,True,Brazil ANS CNES,https://dadosabertos.ans.gov.br/FTP/PDA/caderno_de_informacao/2026/caderno_set26.html,,https://www.ibge.gov.br/
+BRB,Barbados,HISTORICAL,publication snapshot only,,,False,,False,,,Retain dated profile separately. Observation year unknown.,http://www.barstats.gov.bb/
+BRN,Brunei Darussalam,OFFICIAL_NATIONAL,annual series,7,2024,False,,True,Brunei DEPS,https://www.deps.gov.bn/wp-content/uploads/2025/10/BDSYB_2024.pdf,,http://www.depd.gov.bn/dept_dos.html
+BTN,Bhutan,OFFICIAL_NATIONAL,annual series,59,2024,False,,True,Bhutan NSB,https://nsb.gov.bt/wp-content/uploads/2026/09/Statistical-Yearbook-2025.pdf,,http://www.nsb.gov.bt
+BWA,Botswana,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.cso.gov.bw/
+CAF,Central African Republic,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.stat-centrafrique.com/
+CAN,Canada,INTERNATIONAL_COMPILATION,annual series,705,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,https://www.statcan.gc.ca/
+CHE,Switzerland,INTERNATIONAL_COMPILATION,annual series,270,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.bfs.admin.ch
+CHL,Chile,INTERNATIONAL_COMPILATION,annual series,336,2025,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.ine.cl/
+CHN,China,OFFICIAL_NATIONAL,annual series,38710,2024,False,,True,NHC China,https://www.nhc.gov.cn/guihuaxxs/c100133/202512/f1c3a3c617484a27a1a26a468afbaeee/files/2024%E5%B9%B4%E6%88%91%E5%9B%BD%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7%E4%BA%8B%E4%B8%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5-20251201161542231.pdf,,http://www.stats.gov.cn
+CIV,Côte d'Ivoire,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.ins.ci/
+CMR,Cameroon,PARTIAL,missing,,,False,,False,,,"Family planning cost study refers to 1,351 hospitals. Primary census definition not confirmed.",http://www.statistics-cameroon.org/
+COD,"Congo, The Democratic Republic of the",UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,https://www.ins.gouv.cd/
+COG,Congo,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.cnsee.org/
+COL,Colombia,INTERNATIONAL_COMPILATION,annual series,10928,2025,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.dane.gov.co/
+COM,Comoros,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,https://www.oicstatcom.org/databases-nso-detail.php?c_code=14
+CPV,Cabo Verde,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.ine.cv
+CRI,Costa Rica,INTERNATIONAL_COMPILATION,annual series,42,2025,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.inec.go.cr/
+CUB,Cuba,INTERNATIONAL_COMPILATION,annual series,150,2022,False,,True,PAHO Cuba,https://www.paho.org/sites/default/files/2025-01/ecp-cuba-2023-2027.pdf,,http://www.one.cu/
+CYP,Cyprus,INTERNATIONAL_COMPILATION,annual series,58,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.mof.gov.cy/mof/cystat/statistics.nsf
+CZE,Czechia,INTERNATIONAL_COMPILATION,annual series,272,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.czso.cz
+DEU,Germany,INTERNATIONAL_COMPILATION,annual series,2908,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,https://www.destatis.de/
+DJI,Djibouti,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.ministere-finances.dj/
+DMA,Dominica,HISTORICAL,directory only,,,False,,False,,,"PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",https://stats.gov.dm/welcome/
+DNK,Denmark,PARTIAL,missing,,,False,,False,,,Industry units include emergency services. Counting corporate providers would misstate sites.,http://www.dst.dk/
+DOM,Dominican Republic,HISTORICAL,directory only,,,False,,False,,,"PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",http://www.one.gob.do/
+DZA,Algeria,PARTIAL,missing,,,False,,False,,,Public health establishments and private facilities are not a common hospital-only series.,http://www.ons.dz
+ECU,Ecuador,HISTORICAL,directory only,,,False,,False,,,"PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",http://www.ecuadorencifras.gob.ec/
+EGY,Egypt,OFFICIAL_NATIONAL,annual series,1830,2024,False,,True,CAPMAS hospitals,https://www.capmas.gov.eg:8080/Publication/Pdf/fe3d253e-f2bd-4333-ab12-c041bad1738c.pdf,,https://www.capmas.gov.eg/
+ERI,Eritrea,OFFICIAL_NATIONAL,annual series,30,2023,False,,False,Eritrea national report to UN,https://documents.un.org/doc/undoc/gen/g24/030/88/pdf/g2403088.pdf,,https://www.undp.org/eritrea/news/driving-data-digital-technology-eritrea-strengthens-data-systems-landmark-survey
+ESP,Spain,INTERNATIONAL_COMPILATION,annual series,750,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.ine.es/
+EST,Estonia,INTERNATIONAL_COMPILATION,annual series,28,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.stat.ee/
+ETH,Ethiopia,PARTIAL,missing,,,False,,False,,,Fiscal 2021/22 total of 400 and the survey sampling frame have different scopes. Do not assign a calendar year or count sampled hospitals.,http://www.csa.gov.et/
+FIN,Finland,INTERNATIONAL_COMPILATION,annual series,207,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.stat.fi/
+FJI,Fiji,PARTIAL,missing,,,False,,False,,,25 public hospitals exclude private sector.,http://www.statsfiji.gov.fj
+FRA,France,INTERNATIONAL_COMPILATION,annual series,2962,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,https://www.insee.fr/
+FSM,"Micronesia, Federated States of",INTERNATIONAL_COMPILATION,annual series,5,2011,True,,False,World Bank FSM PER,https://documents1.worldbank.org/curated/en/459201506345399463/pdf/107082-REVISED-FSM-PER-FINAL-19-11-17.pdf,,http://www.fsmgov.org/info/people.html
+GAB,Gabon,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.stat-gabon.org/
+GBR,United Kingdom,PARTIAL,missing,,,False,,False,,,England bed statistics and NHS organisations are not a site census for all four nations plus private hospitals.,https://www.ons.gov.uk/
+GEO,Georgia,OFFICIAL_NATIONAL,annual series,239,2024,False,,True,Geostat,https://www.geostat.ge/media/72306/INDICATORS-OF-HEALTH-CARE---%282024%29.pdf,,http://www.geostat.ge/index.php?lang=eng
+GHA,Ghana,PARTIAL,missing,,,False,,False,,,Teaching and psychiatric hospital overlap with ordinary hospital rows not resolved.,http://www.statsghana.gov.gh/
+GIN,Guinea,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.stat-guinee.org/
+GMB,Gambia,CONFLICT,missing,,,False,,False,,,2023 text reports 8 operating hospitals but separately refers to four district hospitals. Inclusion is unclear.,http://www.gbos.gm/
+GNB,Guinea-Bissau,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.stat-guinebissau.com/
+GNQ,Equatorial Guinea,OFFICIAL_NATIONAL,annual series,18,2017,True,,False,Equatorial Guinea MPDE,https://mpde.gq/wp-content/uploads/2024/05/1.5-Camino-Recorrido-2008-2017.pdf,,http://www.inege.gq/
+GRC,Greece,INTERNATIONAL_COMPILATION,annual series,266,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.statistics.gr/
+GRD,Grenada,HISTORICAL,directory only,,,False,,False,,,"PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",https://stats.gov.gd/
+GTM,Guatemala,HISTORICAL,directory only,,,False,,False,,,State hospital network excludes separately described private providers.,http://www.ine.gob.gt/
+GUY,Guyana,HISTORICAL,directory only,,,False,,False,,,"PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",http://www.statisticsguyana.gov.gy/
+HND,Honduras,HISTORICAL,directory only,,,False,,False,,,"PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",https://www.ine.gob.hn/V3/
+HRV,Croatia,INTERNATIONAL_COMPILATION,annual series,68,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.dzs.hr/
+HTI,Haiti,HISTORICAL,directory only,,,False,,False,,,"PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",http://www.ihsi.ht/
+HUN,Hungary,INTERNATIONAL_COMPILATION,annual series,155,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.ksh.hu/?lang=en
+IDN,Indonesia,OFFICIAL_NATIONAL,annual series,3155,2023,False,,True,Kemenkes,https://www.kemkes.go.id/app_asset/file_content_download/172231123666a86244b83fd8.51637104.pdf,,http://www.bps.go.id
+IND,India,CONFLICT,missing,,,False,,False,,,"State schedules concern government hospitals and can include community health centres. Prior difference of 1,967 remains unresolved.",http://www.mospi.gov.in
+IRL,Ireland,INTERNATIONAL_COMPILATION,annual series,85,2025,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.cso.ie
+IRN,"Iran, Islamic Republic of",PARTIAL,missing,,,False,,False,,,"Secondary reports of 1,066 in Solar Hijri 1402 need primary table and calendar verification.",http://www.amar.org.ir/
+IRQ,Iraq,PARTIAL,missing,,,False,,False,,,339 public units include specialist centres with beds in Ministry table. Adding 207 private hospitals is not defensible.,http://cosit.gov.iq/english/index.php
+ISL,Iceland,INTERNATIONAL_COMPILATION,annual series,8,2025,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.hagstofa.is/
+ISR,Israel,INTERNATIONAL_COMPILATION,annual series,87,2025,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.cbs.gov.il
+ITA,Italy,INTERNATIONAL_COMPILATION,annual series,1055,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,https://www.istat.it/
+JAM,Jamaica,HISTORICAL,directory only,,,False,,False,,,23 public and 10 private facilities from separate accounts lack aligned dates.,http://www.statinja.gov.jm/
+JOR,Jordan,OFFICIAL_NATIONAL,annual series,121,2025,False,,False,Jordan DOS 2025,https://dosweb.dos.gov.jo/databank/yearbook/YearBook_2025.pdf,,http://www.dos.gov.jo
+JPN,Japan,INTERNATIONAL_COMPILATION,annual series,8060,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.soumu.go.jp/english/dgpp_ss/seido/guide/2011ver/07.htm
+KAZ,Kazakhstan,OFFICIAL_NATIONAL,annual series,830,2024,False,,True,Kazakhstan BNS,https://stat.gov.kz/upload/iblock/b04/4sue4c25cb98rufaisgr80z860rz13nd/%D0%95-03-%D0%93%20%28%D0%B0%D0%BD%D0%B3%29.pdf,,http://www.stat.gov.kz/
+KEN,Kenya,OFFICIAL_DERIVED,annual series,912,2022,False,,True,Kenya Master Facility List,https://www.labourmarket.go.ke/media/resources/Final_Kenya_HLMA_Report_2023_v8.pdf,,http://www.knbs.or.ke/
+KGZ,Kyrgyzstan,INTERNATIONAL_COMPILATION,annual series,186,2024,False,,True,CIS-Stat,https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344,,http://www.stat.kg
+KHM,Cambodia,PARTIAL,missing,,,False,,False,,,Public referral hospitals cannot establish all-sector coverage.,http://www.nis.gov.kh
+KIR,Kiribati,HISTORICAL,legacy publication snapshot,4,,False,2025,False,Kiribati KDP,https://mfed.gov.ki/sites/default/files/2025-09/KDP%202024-2027_Launched_17.09.25_3.pdf,,http://www.spc.int/prism/Country/KI/Stats/
+KNA,Saint Kitts and Nevis,HISTORICAL,directory only,,,False,,False,,,Four hospitals mentioned in digitisation coverage. No independently dated national table.,https://www.stats.gov.kn/
+KOR,"Korea, Republic of",INTERNATIONAL_COMPILATION,annual series,4220,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://kostat.go.kr
+KWT,Kuwait,PARTIAL,missing,,,False,,False,,,"Ministry, oil and private sector tables do not establish full inclusion of military and other operators.",http://www.csb.gov.kw/Default_EN.aspx
+LAO,Lao People's Democratic Republic,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.lsb.gov.la/
+LBN,Lebanon,PARTIAL,missing,,,False,,False,,,153 hospitals in GIS inventory. Reference date and register currency unresolved.,http://www.cas.gov.lb/
+LBR,Liberia,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.tlcafrica.com/lisgis/lisgis.htm
+LBY,Libya,PARTIAL,missing,,,False,,False,,,Ministry workforce and sector tables do not certify complete coverage of facilities.,http://www.bsc.ly/
+LCA,Saint Lucia,HISTORICAL,directory only,,,False,,False,,,"PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",http://www.stats.gov.lc/
+LIE,Liechtenstein,OFFICIAL_NATIONAL,annual series,3,2024,False,,False,Liechtenstein AS,https://www.statistikportal.li/statistikportal/publications/101-statistisches-jahrbuch/2026/01/1/101.2026.01.1_01_statistisches-jahrbuch-2026.pdf,,http://www.as.llv.li/
+LKA,Sri Lanka,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.statistics.gov.lk/
+LSO,Lesotho,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.bos.gov.ls/
+LTU,Lithuania,INTERNATIONAL_COMPILATION,annual series,69,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.stat.gov.lt
+LUX,Luxembourg,INTERNATIONAL_COMPILATION,annual series,10,2025,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.statec.lu/
+LVA,Latvia,INTERNATIONAL_COMPILATION,annual series,55,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.csb.lv/
+MAR,Morocco,PARTIAL,missing,,,False,,False,,,Public hospital distribution and private clinics use different facility definitions.,http://www.hcp.ma/
+MCO,Monaco,INTERNATIONAL_COMPILATION,annual series,3,2014,True,,False,WHO Europe HFA_471,https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/,,http://www.gouv.mc
+MDA,"Moldova, Republic of",INTERNATIONAL_COMPILATION,annual series,89,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.statistica.md/?lang=en
+MDG,Madagascar,CONFLICT,missing,,,False,,False,,,2024 text states 276 district hospitals but lists 101 public and 159 private. No defensible complete national sum.,http://www.instat.mg/
+MDV,Maldives,PARTIAL,missing,,,False,,False,,,Government tiers do not establish private coverage.,http://www.planning.gov.mv/
+MEX,Mexico,INTERNATIONAL_COMPILATION,annual series,5131,2025,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.inegi.org.mx/
+MHL,Marshall Islands,HISTORICAL,publication snapshot only,,,False,,False,,,"Two named hospitals repeated in national baseline, no verified observation year.",http://www.rmiembassyus.org/
+MKD,North Macedonia,INTERNATIONAL_COMPILATION,annual series,68,2020,True,,False,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.stat.gov.mk
+MLI,Mali,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.instat-mali.org/
+MLT,Malta,INTERNATIONAL_COMPILATION,annual series,11,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.nso.gov.mt
+MMR,Myanmar,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.csostat.gov.mm/
+MNE,Montenegro,INTERNATIONAL_COMPILATION,annual series,11,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.monstat.org/
+MNG,Mongolia,PARTIAL,missing,,,False,,False,,,Private bed-size bands alone are insufficient.,http://www.nso.mn
+MOZ,Mozambique,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.ine.gov.mz/
+MRT,Mauritania,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.ons.mr
+MUS,Mauritius,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://statsmauritius.govmu.org/English/Pages/default.aspx
+MWI,Malawi,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.nsomalawi.mw/
+MYS,Malaysia,OFFICIAL_DERIVED,annual series,362,2023,False,,False,Malaysia Ministry of Health,https://www.moh.gov.my/images/04-penerbitan/health-facts/Health_Facts_2024_updt_23012025.pdf,,https://www.dosm.gov.my/v1/
+NAM,Namibia,PARTIAL,missing,,,False,,False,,,49 hospitals in public services description cannot establish private coverage.,http://www.npc.gov.na/cbs/index.htm
+NER,Niger,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.stat-niger.org/
+NGA,Nigeria,PARTIAL,missing,,,False,,False,,,Facility registry and general hospital lists need verified type coverage and duplicate-site resolution.,http://www.nigerianstat.gov.ng
+NIC,Nicaragua,HISTORICAL,directory only,,,False,,False,,,"PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",http://www.inide.gob.ni/
+NLD,Netherlands,INTERNATIONAL_COMPILATION,annual series,724,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.cbs.nl/
+NOR,Norway,PARTIAL,missing,,,False,,False,,,Emergency or maternity service subsets and enterprise counts cannot identify all sites.,http://www.ssb.no
+NPL,Nepal,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.cbs.gov.np/
+NRU,Nauru,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.spc.int/prism/country/nr/stats/
+NZL,New Zealand,INTERNATIONAL_COMPILATION,annual series,171,2025,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.stats.govt.nz/
+OMN,Oman,OFFICIAL_NATIONAL,annual series,94,2024,False,,True,Oman MOH,https://www.moh.gov.om/media/lnwjoogy/health-facts-2024.pdf,,http://www.ncsi.gov.om/NCSI_website/NCSI_EN.aspx
+PAK,Pakistan,PARTIAL,missing,,,False,,False,,,Government series and Islamabad jurisdiction do not establish nationwide private coverage after devolution.,http://www.pbs.gov.pk/
+PAN,Panama,OFFICIAL_NATIONAL,annual series,62,2025,False,,False,Panama INEC,https://www.inec.gob.pa/archivos/P070554752026082511184901.pdf,,http://www.contraloria.gob.pa/inec/
+PER,Peru,INTERNATIONAL_COMPILATION,annual series,621,2025,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.inei.gob.pe/
+PHL,Philippines,OFFICIAL_NATIONAL,annual series,1312,2024,False,,True,PSA hospitals,https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/3S/C9/0203E2BNRH0.px,,http://www.psa.gov.ph/
+PLW,Palau,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.palaugov.net/stats/
+PNG,Papua New Guinea,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.nso.gov.pg/
+POL,Poland,INTERNATIONAL_COMPILATION,annual series,1246,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.stat.gov.pl/
+PRK,"Korea, Democratic People's Republic of",UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,https://dprk.un.org/en/315092-rc-address-dprk-delegation-visiting-central-bureau-statistics-pyongyang
+PRT,Portugal,INTERNATIONAL_COMPILATION,annual series,242,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.ine.pt/
+PRY,Paraguay,HISTORICAL,directory only,,,False,,False,,,"PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",http://www.dgeec.gov.py/
+PSE,"Palestine, State of",OFFICIAL_NATIONAL,annual series,93,2022,False,,False,Palestine PCBS,https://www.pcbs.gov.ps/media/qyhjk3jc/book2758.pdf,,http://www.pcbs.gov.ps
+QAT,Qatar,OFFICIAL_NATIONAL,annual series,27,2024,False,,True,Qatar Open Data,https://www.data.gov.qa/api/explore/v2.1/catalog/datasets/health-care-facility-classification-by-type-2024/records?limit=100,,http://www.qsa.gov.qa/eng/index.htm
+ROU,Romania,INTERNATIONAL_COMPILATION,annual series,573,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.insse.ro/
+RUS,Russian Federation,INTERNATIONAL_COMPILATION,annual series,5044,2024,False,,True,CIS-Stat,https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344,,http://www.gks.ru
+RWA,Rwanda,OFFICIAL_NATIONAL,annual series,70,2024,False,,False,Rwanda MOH,https://www.moh.gov.rw/fileadmin/user_upload/Moh/Publications/Reports/new_annual_Report/Annual_Statistical_Booklet_Fiscal_Year_2023-2024_Final_10102025.pdf,,http://www.statistics.gov.rw/
+SAU,Saudi Arabia,OFFICIAL_NATIONAL,annual series,516,2024,False,,False,GASTAT,https://www.stats.gov.sa/documents/20117/2435273/Healthcare%2BEstablishments%2Band%2BWorkforce%2BStatistics%2BPublication%2B2024%2BEN%2B%281%29.pdf/a9775b6f-5333-c2d7-4f32-dcb5d8c549b0,,https://www.stats.gov.sa/
+SDN,Sudan,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.cbs.gov.sd
+SEN,Senegal,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.ansd.sn/
+SGP,Singapore,OFFICIAL_NATIONAL,annual series,31,2025,False,,True,Singapore hospital series,https://www.moh.gov.sg/others/resources-and-statistics/health-facilities/,,http://www.singstat.gov.sg/
+SLB,Solomon Islands,PARTIAL,missing,,,False,,False,,,Statement mentions ten hospitals. Speech date is not a verified reference year.,http://www.spc.int/prism/country/sb/stats/
+SLE,Sierra Leone,PARTIAL,missing,,,False,,False,,,Approximate 54 in health accounts and other survey frames are not interchangeable.,http://www.statistics.sl/
+SLV,El Salvador,HISTORICAL,directory only,,,False,,False,,,"PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",http://www.digestyc.gob.sv/
+SMR,San Marino,INTERNATIONAL_COMPILATION,annual series,1,2014,True,,False,WHO Europe HFA_471,https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/,,http://www.upeceds.sm/
+SOM,Somalia,OFFICIAL_NATIONAL,annual series,61,2020,True,,False,Somalia National Economic Council,https://nec.gov.so/wp-content/uploads/2023/04/GROWTH-AND-ECONOMIC-TRANSFORMATION-STRATEGY-GETS-FOR-SOMALIA-SOCIAL-SECTOR-EDUCATION-AND-HEALTH-FOR-WOMEN-AND-YOUTH-EMPOWERMENT.pdf,,https://nbs.gov.so/about-us/
+SRB,Serbia,INTERNATIONAL_COMPILATION,annual series,211,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://webrzs.stat.gov.rs/WebSite/
+SSD,South Sudan,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://ssnbs.org/
+STP,Sao Tome and Principe,OFFICIAL_NATIONAL,annual series,2,2022,False,,False,São Tomé and Príncipe MOH,https://minsaude.st/wp-content/uploads/2023/08/Anuario-de-SAUDE-STP-2022.pdf,,http://www.ine.st/
+SUR,Suriname,HISTORICAL,directory only,,,False,,False,,,"PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",http://www.statistics-suriname.org
+SVK,Slovakia,INTERNATIONAL_COMPILATION,annual series,147,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.statistics.sk
+SVN,Slovenia,INTERNATIONAL_COMPILATION,annual series,29,2025,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.stat.si
+SWE,Sweden,INTERNATIONAL_COMPILATION,annual series,81,2003,True,,False,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.scb.se/
+SWZ,Eswatini,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.swazistats.org.sz/
+SYC,Seychelles,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.nsb.gov.sc/
+SYR,Syrian Arab Republic,INTERNATIONAL_COMPILATION,annual series,520,2019,True,,False,WHO EMRO Syria CCS,https://applications.emro.who.int/docs/9789292742003-eng.pdf,,http://www.cbssyr.org
+TCD,Chad,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.inseed-tchad.org/
+TGO,Togo,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.stat-togo.org/
+THA,Thailand,PARTIAL,missing,,,False,,False,,,"1,385 includes other medical establishments with beds. Do not add 1,047 public and 338 private establishments as hospitals.",http://www.nso.go.th
+TJK,Tajikistan,INTERNATIONAL_COMPILATION,annual series,608,2024,False,,True,CIS-Stat,https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344,,http://www.stat.tj/
+TKM,Turkmenistan,INTERNATIONAL_COMPILATION,annual series,118,2014,True,,False,WHO Europe HFA_471,https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/,,https://stat.gov.tm/en/about-us
+TLS,Timor-Leste,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://dne.mof.gov.tl/index.htm
+TON,Tonga,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.spc.int/prism/Country/TO/stats/
+TTO,Trinidad and Tobago,HISTORICAL,directory only,,,False,,False,,,"PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",http://www.cso.gov.tt/
+TUN,Tunisia,PARTIAL,missing,,,False,,False,,,Public hospital levels and private clinics cannot be pooled without aligned definitions.,http://www.ins.nat.tn
+TUR,Türkiye,INTERNATIONAL_COMPILATION,annual series,1562,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.turkstat.gov.tr/
+TUV,Tuvalu,HISTORICAL,legacy publication snapshot,1,,False,2025,False,World Bank Tuvalu,https://www.worldbank.org/en/results/2025/05/19/transforming-health-care-access-in-the-pacific-islands-with-world-bank-support,,http://www.spc.int/prism/country/tv/stats/
+TZA,"Tanzania, United Republic of",OFFICIAL_NATIONAL,annual series,676,2022,False,,False,Tanzania NBS PHC,https://www.nbs.go.tz/uploads/statistics/documents/sw-1720088450-2022%20PHC%20Initial%20Results%20-%20English.pdf,,http://www.nbs.go.tz/
+UGA,Uganda,OFFICIAL_NATIONAL,annual series,181,2018,True,,False,Uganda MOH inventory,https://library.health.go.ug/sites/default/files/resources/National%20Health%20Facility%20Master%20List%202018.pdf,,http://www.ubos.org/
+UKR,Ukraine,INTERNATIONAL_COMPILATION,annual series,1295,2024,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,http://www.ukrstat.gov.ua/
+URY,Uruguay,HISTORICAL,directory only,,,False,,False,,,104 in a ministry-hosted response without verified observation year.,http://www.ine.gub.uy/
+USA,United States,INTERNATIONAL_COMPILATION,annual series,6120,2022,False,,True,OECD,"https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",,https://www.census.gov/
+UZB,Uzbekistan,OFFICIAL_NATIONAL,annual series,1432,2024,False,,True,Uzbekistan Statistics Agency,https://stat.uz/img/eng_zdravookhraneniya_2024-ch_p65538.pdf,,http://www.stat.uz
+VAT,Holy See (Vatican City State),UNAVAILABLE,missing,,,False,,False,,,Catholic institutions worldwide do not describe facilities within Vatican territory.,https://www.vaticanstate.va/en/state-and-government/general-informations/population.html
+VCT,Saint Vincent and the Grenadines,HISTORICAL,directory only,,,False,,False,,,Public network description does not establish private sites.,https://stats.gov.vc/about-us/
+VEN,"Venezuela, Bolivarian Republic of",HISTORICAL,directory only,,,False,,False,,,"PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",http://www.ine.gov.ve/
+VNM,Viet Nam,OFFICIAL_NATIONAL,annual series,1645,2024,False,,True,Lai Chau government,https://laichau.gov.vn/tin-tuc-su-kien/chuyen-de/tin-trong-nuoc/bo-y-te-trien-khai-cong-tac-y-te-nam-2025.html,,http://www.gso.gov.vn
+VUT,Vanuatu,INTERNATIONAL_COMPILATION,annual series,6,2016,True,,False,World Bank Vanuatu,https://documents1.worldbank.org/curated/en/716131528786888780/pdf/Vanuatu-Health-financing-systems-assessment-spend-better.pdf,,http://www.spc.int/prism/Country/VU/stats/
+WSM,Samoa,UNAVAILABLE,missing,,,False,,False,,,No accepted annual total in checked sources,http://www.sbs.gov.ws/
+YEM,Yemen,INTERNATIONAL_COMPILATION,annual series,277,2024,False,,False,World Bank Yemen project,https://documents1.worldbank.org/curated/en/099112524175015864/pdf/BOSIB148e2ea8002719dfa10a07a55e303c.pdf,,https://oicnso.sesric.org/heads-of-nsos/58
+ZAF,South Africa,PARTIAL,missing,,,False,,False,,,404 public hospitals in infrastructure plan. No matching complete private universe verified.,http://www.statssa.gov.za
+ZMB,Zambia,OFFICIAL_DERIVED,annual series,212,2021,False,,False,Zambia Ministry of Health NHSP,https://www.moh.gov.zm/wp-admin/admin-ajax.php?action=wpfd&juwpfisadmin=false&task=file.download&wpfd_category_id=51&wpfd_file_id=7149,,http://www.zamstats.gov.zm/
+ZWE,Zimbabwe,OFFICIAL_NATIONAL,annual series,223,2022,False,,False,Zimbabwe MOHCC DHIS2,https://files.aho.afro.who.int/afahobckpcontainer/production/files/Zimbabwe_Comprehensive_HLMA_Report_2023_2023_v5.pdf,,http://www.zimstat.co.zw/

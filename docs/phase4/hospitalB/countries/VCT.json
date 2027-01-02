@@ -1,0 +1,110 @@
+{
+  "iso3": "VCT",
+  "country": "Saint Vincent and the Grenadines",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:vc Saint Vincent and the Grenadines ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.gov.vc/images/RequestForExpressionsofInterest/SVG_SHSRP_HSC_ToR_FINAL_Apr-20_2023_1.pdf#page=3",
+        "https://www.health.gov.vc/health/index.php/medical-health-care",
+        "https://finance.gov.vc/finance/images/PDF/budgetaddress/SVG_Budget2024_updated.pdf#page=49"
+      ]
+    },
+    {
+      "query": "Saint Vincent and the Grenadines \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Saint Vincent and the Grenadines annual report filetype:pdf",
+      "leads": [
+        "https://www.gov.vc/images/RequestForExpressionsofInterest/SVG_SHSRP_HSC_ToR_FINAL_Apr-20_2023_1.pdf#page=3",
+        "https://documents1.worldbank.org/curated/en/099140106212215114/pdf/P17655901143dc090a9fa04149d298cff4.pdf#page=7",
+        "https://cdn1.get-qr.com/files/67320c9254644f55b6604e4e/1731333267597-e7ee4bc2b81b6c5b644fc57ad52b132f.pdf#page=7"
+      ]
+    },
+    {
+      "query": "site:vc Saint Vincent and the Grenadines ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.gov.vc/images/RequestForExpressionsofInterest/SVG_SHSRP_HSC_ToR_FINAL_Apr-20_2023_1.pdf#page=3",
+        "https://health.gov.vc/health/index.php/medical-health-care",
+        "https://finance.gov.vc/finance/images/PDF/budgetaddress/SVG_Budget2024_updated.pdf#page=49"
+      ]
+    },
+    {
+      "query": "\"Saint Vincent and the Grenadines\" \"hospitals\" \"in 2020\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.vc",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/099061024112026984/pdf/P1712561cb605f0bc1b414176b029286096.pdf#page=10",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    },
+    {
+      "query": "site:gov.vc \"hospitals\" statistics number hospitals private district hospitals St Vincent 2022",
+      "leads": [
+        "https://www.gov.vc/images/RequestForExpressionsofInterest/SVG_SHSRP_HSC_ToR_FINAL_Apr-20_2023_1.pdf#page=3",
+        "https://www.assembly.gov.vc/assembly/images/PDF/budget/SVG_Budget2024_updated.pdf#page=49",
+        "https://www.health.gov.vc/health/index.php/medical-health-care"
+      ]
+    },
+    {
+      "query": "site:gov.vc number of hospitals statistical digest hospitals by type hospital private 2019",
+      "leads": [
+        "https://www.assembly.gov.vc/assembly/images/PDF/budget/SVG_Budget2024_updated.pdf#page=49",
+        "https://www.education.gov.vc/education/index.php/publications/241-educational-statistical-digest",
+        "https://www.health.gov.vc/health/index.php/medical-health-care"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://stats.gov.vc/about-us/",
+      "utc": "2026-12-30T22:48:24.141344+00:00",
+      "http": 503
+    }
+  ],
+  "decision_note": "Public network description does not establish private sites.",
+  "review": {
+    "iso3": "VCT",
+    "country": "Saint Vincent and the Grenadines",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/VCT.json"
+  },
+  "accepted_evidence": {
+    "iso3": "VCT",
+    "country": "Saint Vincent and the Grenadines",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "https://stats.gov.vc/about-us/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "https://stats.gov.vc/about-us/",
+    "directory_count": 1,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

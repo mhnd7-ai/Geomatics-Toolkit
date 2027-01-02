@@ -1,0 +1,97 @@
+{
+  "iso3": "AUT",
+  "country": "Austria",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:at Austria ministry health annual statistics number hospitals public private total 2025",
+      "leads": [
+        "https://www.statistik.at/en/statistics/population-and-society/health/health-care-and-expenditure/health-care-facilities-and-staff",
+        "https://www.statistik.at/statistiken/bevoelkerung-und-soziales/gesundheit/gesundheitsversorgung-und-ausgaben/einrichtungen-und-personal-im-gesundheitswesen",
+        "https://www.sozialversicherung.at/cdscontent/load?contentid=10008.805508&version=1776162825#page=15"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.statistik.at",
+      "utc": "2026-12-30T22:46:55.159341+00:00",
+      "http": 200,
+      "sha256": "bb4325c6e231f2c590ac4240f6c6cef5b9934643b0eced8e6b60226a1b537748",
+      "links": [
+        "https://www.statistik.at",
+        "https://www.statistik.at/",
+        "https://www.statistik.at/datenbanken/statcube-statistische-datenbank",
+        "https://www.statistik.at/services/tools/datenzugang/opendata",
+        "https://www.statistik.at/services/tools/regionale-internationale-daten/european-statistical-monitor",
+        "https://www.statistik.at/services/tools/serviceangebote/publikationen/detail/2515",
+        "https://www.statistik.at/services/tools/serviceangebote/statistik-austria-portal",
+        "https://www.statistik.at/sitemap",
+        "https://www.statistik.at/statistiken/arbeitsmarkt",
+        "https://www.statistik.at/statistiken/arbeitsmarkt/erwerbsstatus",
+        "https://www.statistik.at/statistiken/bevoelkerung-und-soziales",
+        "https://www.statistik.at/statistiken/bevoelkerung-und-soziales/bevoelkerung/bevoelkerungsstand/bevoelkerung-zu-jahres-/-quartalsanfang"
+      ]
+    },
+    {
+      "url": "https://www.statistik.at/sitemap.xml",
+      "utc": "2026-12-30T22:46:58.047642+00:00",
+      "http": 200,
+      "sha256": "7fb0335339359d1c3f3df541e4c291f4b15e42d26988511e4cf8d0dd56de0685",
+      "links": [
+        "https://www.statistik.at/sitemap.xml?page=1&amp;sitemap=publications&amp;cHash=279ea2644835b09253c5b4d6855edfc2",
+        "https://www.statistik.at/sitemap.xml?sitemap=pages&amp;cHash=4490c6119fd3753d1cd897765eb4cefb",
+        "https://www.statistik.at/sitemap.xml?sitemap=publications&amp;cHash=3d6d79e0c76c57247432f52435605d06"
+      ]
+    }
+  ],
+  "decision_note": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+  "review": {
+    "iso3": "AUT",
+    "country": "Austria",
+    "previous": 256,
+    "current": 256,
+    "year": 2024,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "recent",
+    "publisher": "OECD",
+    "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "countries/AUT.json"
+  },
+  "accepted_evidence": {
+    "iso3": "AUT",
+    "country": "Austria",
+    "hospitals": 256,
+    "year": 2024,
+    "publisher": "OECD",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.ELS.HD,DSD_HEALTH_REAC_HOSP@DF_HOSP,1.1/.H.HSPTL.._T....?format=csvfile",
+    "evidence": "source validated",
+    "definition": "OECD DF_HOSP, H / HSPTL, all ownership, unscaled, no subgroups.",
+    "office": "http://www.statistik.at",
+    "retrieved": "2026-12-30T22:52:09.441973+00:00",
+    "sha256": "b22184d7185f88115d6f907bca4855f542d83b06a49abf22bdfce4d99f9ecabc",
+    "missing_reason": "",
+    "alternative": "http://www.statistik.at",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

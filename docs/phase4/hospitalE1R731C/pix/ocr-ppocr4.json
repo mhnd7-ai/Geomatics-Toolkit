@@ -1,0 +1,157 @@
+{
+  "mode": "ocr-ppocr",
+  "iso": "TUN",
+  "file": "4.pdf",
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 0,
+  "unlabelled_same_page": 52,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 110,
+      "year": null,
+      "calendar": "unknown",
+      "raw_year": "",
+      "header": "Hopit. De circonscription",
+      "ownership": [
+        "government"
+      ],
+      "method": "ocr-ppocr",
+      "rule": "column",
+      "cell_box": [
+        3522.873,
+        6523.579,
+        3749.466,
+        6647.521
+      ],
+      "table_box": [
+        752.458,
+        1269.649,
+        9025.224,
+        6665.659
+      ],
+      "area": "Total 2 101"
+    },
+    {
+      "value": 35,
+      "year": null,
+      "calendar": "unknown",
+      "raw_year": "",
+      "header": "régionaux Hopitaux",
+      "ownership": [
+        "government"
+      ],
+      "method": "ocr-ppocr",
+      "rule": "column",
+      "cell_box": [
+        4390.765,
+        6523.579,
+        4600.257,
+        6653.567
+      ],
+      "table_box": [
+        752.458,
+        1381.499,
+        9025.224,
+        6665.659
+      ],
+      "area": "Total 2 101"
+    },
+    {
+      "value": 24,
+      "year": null,
+      "calendar": "unknown",
+      "raw_year": "",
+      "header": "dole Hopitaux generaux",
+      "ownership": [
+        "government"
+      ],
+      "method": "ocr-ppocr",
+      "rule": "column",
+      "cell_box": [
+        6237.708,
+        6523.579,
+        6464.301,
+        6647.521
+      ],
+      "table_box": [
+        752.458,
+        1269.649,
+        9025.224,
+        6665.659
+      ],
+      "area": "Total 2 101"
+    }
+  ],
+  "seconds": 17.529,
+  "rss_kib": 32712,
+  "child_kib": 692452,
+  "pages_checked": 1,
+  "sources": {
+    "ocr-ppocr": 55
+  },
+  "pages_with_records": [
+    1
+  ],
+  "inventory": {
+    "worker": {
+      "versions": {
+        "rapid-table": "0.3.0",
+        "rapidocr-onnxruntime": "1.4.4",
+        "onnxruntime": "1.22.1"
+      },
+      "opencv": "5.1.0",
+      "models": {
+        "rapid_table/models/slanet-plus.onnx": "d57a942af6a2f57d6a4a0372573c696a2379bf5857c45e2ac69993f3b334514b",
+        "rapidocr_onnxruntime/models/ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+        "rapidocr_onnxruntime/models/ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+        "rapidocr_onnxruntime/models/ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9"
+      },
+      "model_bytes": 23947312,
+      "startup": 0.5887341320012638
+    },
+    "event": "models",
+    "page": 1,
+    "rotation_ccw": 0,
+    "script": "Latin",
+    "cells": 225,
+    "panels": 1,
+    "seconds": 11.470804186999885,
+    "records": 55
+  },
+  "diagnostics": [
+    {
+      "worker": {
+        "versions": {
+          "rapid-table": "0.3.0",
+          "rapidocr-onnxruntime": "1.4.4",
+          "onnxruntime": "1.22.1"
+        },
+        "opencv": "5.1.0",
+        "models": {
+          "rapid_table/models/slanet-plus.onnx": "d57a942af6a2f57d6a4a0372573c696a2379bf5857c45e2ac69993f3b334514b",
+          "rapidocr_onnxruntime/models/ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+          "rapidocr_onnxruntime/models/ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+          "rapidocr_onnxruntime/models/ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9"
+        },
+        "model_bytes": 23947312,
+        "startup": 0.5887341320012638
+      },
+      "event": "models",
+      "page": 1,
+      "rotation_ccw": 0,
+      "script": "Latin",
+      "cells": 225,
+      "panels": 1,
+      "seconds": 11.470804186999885,
+      "records": 55
+    }
+  ],
+  "cpu_seconds": 17.447,
+  "quarantine_cells": [],
+  "structured_cells": 55,
+  "quarantine": 0,
+  "timing_note": "Shared hybrid run, not standalone. Includes header assistance."
+}

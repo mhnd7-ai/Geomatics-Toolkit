@@ -1,0 +1,137 @@
+[
+  {
+    "iso": "SAU",
+    "file": "SAU.pdf",
+    "page": 1,
+    "fault": "synthetic first timeout",
+    "recovered_identical_first_strip": true,
+    "events": [
+      {
+        "event": "retry",
+        "reason": "TimeoutExpired",
+        "attempt": 1
+      }
+    ],
+    "real_passes": 3
+  },
+  {
+    "iso": "JOR",
+    "file": "JOR.pdf",
+    "page": 46,
+    "fault": "synthetic first timeout",
+    "recovered_identical_first_strip": true,
+    "events": [
+      {
+        "event": "retry",
+        "reason": "TimeoutExpired",
+        "attempt": 1
+      }
+    ],
+    "real_passes": 2
+  },
+  {
+    "iso": "OMN",
+    "file": "OMN.pdf",
+    "page": 2,
+    "fault": "synthetic first timeout",
+    "recovered_identical_first_strip": true,
+    "events": [
+      {
+        "event": "retry",
+        "reason": "TimeoutExpired",
+        "attempt": 1
+      }
+    ],
+    "real_passes": 3
+  },
+  {
+    "iso": "MAR",
+    "file": "MAR-3.pdf",
+    "page": 171,
+    "fault": "synthetic first timeout",
+    "recovered_identical_first_strip": true,
+    "events": [
+      {
+        "event": "retry",
+        "reason": "TimeoutExpired",
+        "attempt": 1
+      }
+    ],
+    "real_passes": 1
+  },
+  {
+    "iso": "TUN",
+    "file": "TUN.pdf",
+    "page": 89,
+    "fault": "synthetic first timeout",
+    "recovered_identical_first_strip": true,
+    "events": [
+      {
+        "event": "retry",
+        "reason": "TimeoutExpired",
+        "attempt": 1
+      }
+    ],
+    "real_passes": 1
+  },
+  {
+    "iso": "DZA",
+    "file": "A4.pdf",
+    "page": 20,
+    "fault": "synthetic first timeout",
+    "recovered_identical_first_strip": true,
+    "events": [
+      {
+        "event": "retry",
+        "reason": "TimeoutExpired",
+        "attempt": 1
+      }
+    ],
+    "real_passes": 1
+  },
+  {
+    "iso": "DZA",
+    "file": "A3.pdf",
+    "page": 10,
+    "fault": "synthetic first timeout",
+    "recovered_identical_first_strip": true,
+    "events": [
+      {
+        "event": "retry",
+        "reason": "TimeoutExpired",
+        "attempt": 1
+      }
+    ],
+    "real_passes": 3
+  },
+  {
+    "iso": "JOR",
+    "file": "205040.pdf",
+    "page": 185,
+    "fault": "synthetic first timeout",
+    "recovered_identical_first_strip": true,
+    "events": [
+      {
+        "event": "retry",
+        "reason": "TimeoutExpired",
+        "attempt": 1
+      }
+    ],
+    "real_passes": 1
+  },
+  {
+    "iso": "SAU",
+    "file": "health-history.pdf",
+    "page": 118,
+    "fault": "synthetic first timeout",
+    "recovered_identical_first_strip": true,
+    "events": [
+      {
+        "event": "retry",
+        "reason": "TimeoutExpired",
+        "attempt": 1
+      }
+    ],
+    "real_passes": 3
+  }
+]

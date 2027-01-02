@@ -1,0 +1,128 @@
+{
+  "iso3": "CMR",
+  "country": "Cameroon",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:org Cameroon annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://africanstandards.org/docs/3935-cameroon-combined-7th-9th-periodic-report-2019-2024/",
+        "https://track20.org/download/pdf/FPSA/2022/Cameroon_FPSA2022_rev.pdf#page=4",
+        "https://documents1.worldbank.org/curated/en/412641543396425023/pdf/124725-REVISED-FRENCH-Cameroun-revue-depenses-publiques-2018-FINAL.pdf#page=125"
+      ]
+    },
+    {
+      "query": "Cameroon \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Cameroon annual report filetype:pdf",
+      "leads": [
+        "https://onsp.minsante.cm/publications/national-laboratory-policy-2022/telecharger#page=13",
+        "https://iompwesagerrfg001.blob.core.windows.net/rfg/CFS_Cameroon_2024_ENG.pdf#page=3",
+        "https://www.africanstandards.org/docs/3935-cameroon-combined-7th-9th-periodic-report-2019-2024/"
+      ]
+    },
+    {
+      "query": "site:org Cameroon annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://track20.org/download/pdf/FPSA/2022/Cameroon_FPSA2022_rev.pdf#page=4",
+        "https://africanstandards.org/docs/3935-cameroon-combined-7th-9th-periodic-report-2019-2024/",
+        "https://www.childrenandaids.org/sites/default/files/2017-11/PSN_2014_2017_CAMEROUN.pdf#page=13"
+      ]
+    },
+    {
+      "query": "\"Cameroon\" \"hospitals\" \"in 2019\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/099061224152015712/pdf/P178982-1056460b-fd05-4158-bbe6-114370399c6d.pdf#page=169",
+        "https://www.who.int/docs/default-source/malaria/world-malaria-reports/world-malaria-report-2024.pdf#page=80"
+      ]
+    },
+    {
+      "query": "\"1351 hôpitaux\" Cameroun 2022 formations sanitaires",
+      "leads": [
+        "https://track20.org/download/pdf/FPSA/2022/Cameroon_FPSA2022_rev.pdf#page=4"
+      ]
+    },
+    {
+      "query": "\"1351 hôpitaux\" Cameroun 2022 541 810 privés",
+      "leads": [
+        "https://track20.org/download/pdf/FPSA/2022/Cameroon_FPSA2022_rev.pdf#page=4"
+      ]
+    },
+    {
+      "query": "site:org registre agrément hôpitaux privés assurance maladie hôpitaux publics",
+      "leads": [
+        "https://commerces-services.unsa.org/wp-content/uploads/2025/10/Book-Secu-2025.pdf#page=34",
+        "https://commerces-services.unsa.org/wp-content/uploads/2025/10/Book-Secu-2025.pdf#page=35",
+        "https://www.institutmontaigne.org/ressources/pdfs/publications/amicus_assur_maladie_6p%281%29.pdf#page=2"
+      ]
+    },
+    {
+      "query": "site:track20.org Cameroun 2022 \"1351\" formations sanitaires 7109 ministère santé publique Cameroun toutes catégories",
+      "leads": [
+        "https://track20.org/download/pdf/FPSA/2022/Cameroon_FPSA2022_rev.pdf#page=4"
+      ]
+    },
+    {
+      "query": "site:cm Cameroon annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://biblio-minsante.cm/items/6904625d-0660-4825-9bef-1d76f58b0b7a",
+        "https://biblio-minsante.cm/items/27ea2618-fde8-4e83-a326-3d0ca8eac068",
+        "https://cdnss-minsante.cm/doc/558562/annuaire-statistique-de-sante-2024#page=77"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.statistics-cameroon.org/",
+      "utc": "2026-12-30T22:47:07.640552+00:00",
+      "http": 401
+    }
+  ],
+  "decision_note": "Family planning cost study refers to 1,351 hospitals. Primary census definition not confirmed.",
+  "review": {
+    "iso3": "CMR",
+    "country": "Cameroon",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/CMR.json"
+  },
+  "accepted_evidence": {
+    "iso3": "CMR",
+    "country": "Cameroon",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.statistics-cameroon.org/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.statistics-cameroon.org/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,299 @@
+{
+  "mode": "ai_pixels",
+  "iso": "MAR",
+  "file": "3.pdf",
+  "tp": 9,
+  "fp": 0,
+  "fn": 0,
+  "correct_with_year": 9,
+  "unlabelled_same_page": 0,
+  "other_pages": 0,
+  "matches": [
+    {
+      "value": 128,
+      "year": 2005,
+      "calendar": "gregorian",
+      "raw_year": "2005",
+      "header": "Etablissements hospitaliers",
+      "ownership": [
+        "government"
+      ],
+      "method": "ocr-discovery",
+      "rule": "year strip",
+      "cell_box": [
+        3868.946,
+        3147.924,
+        4039.886,
+        3204.353
+      ],
+      "table_box": [
+        2153.846,
+        3147.924,
+        7732.194,
+        3224.506
+      ],
+      "area": ""
+    },
+    {
+      "value": 141,
+      "year": 2010,
+      "calendar": "gregorian",
+      "raw_year": "2010",
+      "header": "Etablissements hospitaliers",
+      "ownership": [
+        "government"
+      ],
+      "method": "ocr-discovery",
+      "rule": "year strip",
+      "cell_box": [
+        4296.296,
+        3147.924,
+        4472.934,
+        3204.353
+      ],
+      "table_box": [
+        2153.846,
+        3147.924,
+        7732.194,
+        3224.506
+      ],
+      "area": ""
+    },
+    {
+      "value": 155,
+      "year": 2015,
+      "calendar": "gregorian",
+      "raw_year": "2015",
+      "header": "Etablissements hospitaliers",
+      "ownership": [],
+      "method": "ocr-ppocr",
+      "rule": "year strip",
+      "cell_box": [
+        4694.314,
+        3119.71,
+        4942.283,
+        3234.583
+      ],
+      "table_box": [
+        2137.666,
+        3119.71,
+        7768.277,
+        3234.583
+      ],
+      "area": ""
+    },
+    {
+      "value": 159,
+      "year": 2019,
+      "calendar": "gregorian",
+      "raw_year": "2019",
+      "header": "Etablissements hospitaliers",
+      "ownership": [],
+      "method": "ocr-ppocr",
+      "rule": "year strip",
+      "cell_box": [
+        5185.977,
+        3128.779,
+        5404.019,
+        3231.56
+      ],
+      "table_box": [
+        2137.666,
+        3119.71,
+        7768.277,
+        3234.583
+      ],
+      "area": ""
+    },
+    {
+      "value": 162,
+      "year": 2020,
+      "calendar": "gregorian",
+      "raw_year": "2020",
+      "header": "Etablissements hospitaliers",
+      "ownership": [],
+      "method": "ocr-ppocr",
+      "rule": "year strip",
+      "cell_box": [
+        5651.988,
+        3128.779,
+        5874.305,
+        3231.56
+      ],
+      "table_box": [
+        2137.666,
+        3119.71,
+        7768.277,
+        3234.583
+      ],
+      "area": ""
+    },
+    {
+      "value": 165,
+      "year": 2021,
+      "calendar": "gregorian",
+      "raw_year": "2021",
+      "header": "Etablissements hospitaliers",
+      "ownership": [
+        "government"
+      ],
+      "method": "ocr-discovery",
+      "rule": "year strip",
+      "cell_box": [
+        6142.45,
+        3147.924,
+        6319.088,
+        3204.353
+      ],
+      "table_box": [
+        2153.846,
+        3147.924,
+        7732.194,
+        3224.506
+      ],
+      "area": ""
+    },
+    {
+      "value": 170,
+      "year": 2022,
+      "calendar": "gregorian",
+      "raw_year": "2022",
+      "header": "Etablissements hospitaliers",
+      "ownership": [
+        "government"
+      ],
+      "method": "ocr-discovery",
+      "rule": "year strip",
+      "cell_box": [
+        6615.385,
+        3147.924,
+        6792.023,
+        3204.353
+      ],
+      "table_box": [
+        2153.846,
+        3147.924,
+        7732.194,
+        3224.506
+      ],
+      "area": ""
+    },
+    {
+      "value": 170,
+      "year": 2023,
+      "calendar": "gregorian",
+      "raw_year": "2023",
+      "header": "Etablissements hospitaliers",
+      "ownership": [
+        "government"
+      ],
+      "method": "ocr-discovery",
+      "rule": "year strip",
+      "cell_box": [
+        7088.319,
+        3147.924,
+        7259.259,
+        3204.353
+      ],
+      "table_box": [
+        2153.846,
+        3147.924,
+        7732.194,
+        3224.506
+      ],
+      "area": ""
+    },
+    {
+      "value": 177,
+      "year": 2024,
+      "calendar": "gregorian",
+      "raw_year": "2024",
+      "header": "Etablissements hospitaliers",
+      "ownership": [],
+      "method": "ocr-ppocr",
+      "rule": "year strip",
+      "cell_box": [
+        7537.409,
+        3128.779,
+        7768.277,
+        3234.583
+      ],
+      "table_box": [
+        2137.666,
+        3119.71,
+        7768.277,
+        3234.583
+      ],
+      "area": ""
+    }
+  ],
+  "seconds": 17.614,
+  "rss_kib": 32736,
+  "child_kib": 663552,
+  "pages_checked": 1,
+  "sources": {
+    "ocr-discovery": 5,
+    "ocr-ppocr": 4
+  },
+  "pages_with_records": [
+    1
+  ],
+  "inventory": {
+    "worker": {
+      "versions": {
+        "rapid-table": "0.3.0",
+        "rapidocr-onnxruntime": "1.4.4",
+        "onnxruntime": "1.22.1"
+      },
+      "opencv": "5.1.0",
+      "models": {
+        "rapid_table/models/slanet-plus.onnx": "d57a942af6a2f57d6a4a0372573c696a2379bf5857c45e2ac69993f3b334514b",
+        "rapidocr_onnxruntime/models/ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+        "rapidocr_onnxruntime/models/ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+        "rapidocr_onnxruntime/models/ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9"
+      },
+      "model_bytes": 23947312,
+      "startup": 0.6165951850016427
+    },
+    "event": "models",
+    "page": 1,
+    "rotation_ccw": 0,
+    "script": "Latin",
+    "cells": 1,
+    "panels": 1,
+    "seconds": 11.213640822999878,
+    "records": 8
+  },
+  "diagnostics": [
+    {
+      "worker": {
+        "versions": {
+          "rapid-table": "0.3.0",
+          "rapidocr-onnxruntime": "1.4.4",
+          "onnxruntime": "1.22.1"
+        },
+        "opencv": "5.1.0",
+        "models": {
+          "rapid_table/models/slanet-plus.onnx": "d57a942af6a2f57d6a4a0372573c696a2379bf5857c45e2ac69993f3b334514b",
+          "rapidocr_onnxruntime/models/ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+          "rapidocr_onnxruntime/models/ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+          "rapidocr_onnxruntime/models/ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9"
+        },
+        "model_bytes": 23947312,
+        "startup": 0.6165951850016427
+      },
+      "event": "models",
+      "page": 1,
+      "rotation_ccw": 0,
+      "script": "Latin",
+      "cells": 1,
+      "panels": 1,
+      "seconds": 11.213640822999878,
+      "records": 8
+    }
+  ],
+  "cpu_seconds": 17.536,
+  "quarantine_cells": [],
+  "structured_cells": 0,
+  "quarantine": 0
+}

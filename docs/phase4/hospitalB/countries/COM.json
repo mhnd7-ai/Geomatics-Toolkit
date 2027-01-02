@@ -1,0 +1,89 @@
+{
+  "iso3": "COM",
+  "country": "Comoros",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:km Comoros annuaire statistique ministère santé nombre hôpitaux publics privés total",
+      "leads": [
+        "https://beit-salam.km/projetscpad/2019/12/02/el-maarouf-un-nouveau-centre-hospitalier%2C-universitaire-et-moderne-pour-les-comores/",
+        "https://www.coursupremecomores.km/wp-content/uploads/2025/09/Rapport-definitif-CHN-El-Maarouf.pdf#page=5",
+        "https://www.coursupremecomores.km/wp-content/uploads/2025/09/Rapport-definitif-CHN-El-Maarouf.pdf#page=9"
+      ]
+    },
+    {
+      "query": "Comoros \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Comoros annual report filetype:pdf",
+      "leads": [
+        "https://documents1.worldbank.org/curated/en/988861560788593578/pdf/Comoros-Comprehensive-Approach-to-Health-System-Strengthening-Project.pdf#page=20",
+        "https://documents1.worldbank.org/curated/en/099080223070536329/pdf/P177619-11a9704c-3af6-4cbf-8b3d-92580a2a7b88.pdf#page=121",
+        "https://minsaude.st/wp-content/uploads/2023/08/SIDS-PRICING-SURVEY-FINAL-AUGUST-2019.pdf#page=21"
+      ]
+    },
+    {
+      "query": "site:km Comoros annuaire statistique ministère santé nombre hôpitaux publics privés total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.coursupremecomores.km/wp-content/uploads/2025/09/Rapport-definitif-CHN-El-Maarouf.pdf#page=8",
+        "https://www.coursupremecomores.km/wp-content/uploads/2025/09/Rapport-definitif-CHN-El-Maarouf.pdf#page=9",
+        "https://www.coursupremecomores.km/wp-content/uploads/2025/09/Rapport-definitif-CHN-El-Maarouf.pdf#page=5"
+      ]
+    },
+    {
+      "query": "\"Comoros\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.org",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures",
+        "https://portal-uat.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/details-concerning-data-exposure-tobacco-smoke",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8"
+      ]
+    }
+  ],
+  "index_checks": [],
+  "decision_note": "No accepted annual total in checked sources",
+  "review": {
+    "iso3": "COM",
+    "country": "Comoros",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "UNAVAILABLE",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/COM.json"
+  },
+  "accepted_evidence": {
+    "iso3": "COM",
+    "country": "Comoros",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "https://www.oicstatcom.org/databases-nso-detail.php?c_code=14",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "https://www.oicstatcom.org/databases-nso-detail.php?c_code=14",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

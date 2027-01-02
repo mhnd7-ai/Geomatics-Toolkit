@@ -1,0 +1,123 @@
+{
+  "iso3": "KNA",
+  "country": "Saint Kitts and Nevis",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:kn Saint Kitts and Nevis ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.gov.kn/wp-content/uploads/2024/05/St-Kitts-Nevis-Goals-VNR-Report-2023-Final-1.pdf#page=25",
+        "https://www.mof.gov.kn/wp-content/uploads/2025/01/VOLUME-2-WEBSITE-2.pdf#page=252",
+        "https://www.gov.kn/institution-health-services-about-us/"
+      ]
+    },
+    {
+      "query": "Saint Kitts and Nevis \"hospitals\" \"private\" total number all hospitals national health sector census Ministry statistics government hospitals in Saint Kitts and Nevis annual report filetype:pdf",
+      "leads": [
+        "https://rcc.cimh.edu.bb/files/2021/08/LW-SAINT-KITTS-AND-NEVIS_V3.pdf#page=11",
+        "https://statistics.caricom.org/wp-content/uploads/2026/01/Kitts.pdf#page=155",
+        "https://iris.who.int/bitstream/handle/10665/272544/ccsbrief-kna-eng.pdf?sequence=1#page=1"
+      ]
+    },
+    {
+      "query": "site:kn Saint Kitts and Nevis ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.gov.kn/wp-content/uploads/2024/05/St-Kitts-Nevis-Goals-VNR-Report-2023-Final-1.pdf#page=25",
+        "https://www.mof.gov.kn/wp-content/uploads/2025/01/VOLUME-2-WEBSITE-2.pdf#page=252",
+        "https://nia.gov.kn/wp-content/uploads/2022/11/Supplemental-ESIA-Nevis-Drilling-Campaign-28-10-2022.pdf#page=159"
+      ]
+    },
+    {
+      "query": "\"Saint Kitts and Nevis\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.kn",
+      "leads": [
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/progress-made-implementing-article-8",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/details-concerning-data-exposure-tobacco-smoke",
+        "https://extranet.who.int/fctcapps/fctcapps/fctc/implementation-database/indicators/explanation-typenature-and-content-measures"
+      ]
+    },
+    {
+      "query": "site:gov.kn \"four hospitals\" health system St Kitts Nevis 2023 hospitals number hospitals",
+      "leads": [
+        "https://www.sknis.gov.kn/2019/05/23/st-kitts-nevis-rises-to-great-heights-in-the-digital-landscape-under-prime-minister-harris-strong-steady-leadership/",
+        "https://www.sknis.gov.kn/2018/09/03/official-address-in-recognition-of-breastfeeding-week-2018-by-hon-wendy-c-phipps-minister-with-responsibility-for-health-social-services-community-development-and-gender-affairs-monday-sept/",
+        "https://sknis.gov.kn/2019/08/20/official-address-in-recognition-of-breastfeeding-week-2019/"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.stats.gov.kn/",
+      "utc": "2026-12-30T22:47:36.207935+00:00",
+      "http": 200,
+      "sha256": "eafc2a4372d9cada71198cc1b273594dd384c3e2f08758f9e29ee39b9fa60e0d",
+      "links": [
+        "https://www.stats.gov.kn/topics/demographic-social-statistics/health/",
+        "https://www.stats.gov.kn/",
+        "https://www.stats.gov.kn/publications/infographics/",
+        "https://www.stats.gov.kn/publications/reports/",
+        "https://www.stats.gov.kn/topics/demographic-social-statistics/births-and-deaths/",
+        "https://www.stats.gov.kn/topics/demographic-social-statistics/crime/",
+        "https://www.stats.gov.kn/topics/demographic-social-statistics/education/",
+        "https://www.stats.gov.kn/topics/demographic-social-statistics/employment/",
+        "https://www.stats.gov.kn/topics/demographic-social-statistics/housing-stock/",
+        "https://www.stats.gov.kn/topics/demographic-social-statistics/labour-force/",
+        "https://www.stats.gov.kn/topics/demographic-social-statistics/population/",
+        "https://www.stats.gov.kn/topics/demographic-social-statistics/traffic/"
+      ]
+    },
+    {
+      "url": "https://www.stats.gov.kn/sitemap.xml",
+      "utc": "2026-12-30T22:47:39.210700+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "Four hospitals mentioned in digitisation coverage. No independently dated national table.",
+  "review": {
+    "iso3": "KNA",
+    "country": "Saint Kitts and Nevis",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "HISTORICAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/KNA.json"
+  },
+  "accepted_evidence": {
+    "iso3": "KNA",
+    "country": "Saint Kitts and Nevis",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "https://www.stats.gov.kn/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "https://www.stats.gov.kn/",
+    "directory_count": 3,
+    "directory_period": "1996-1997",
+    "directory_publisher": "PAHO hospital directory",
+    "directory_definition": "PAHO Table 10 p.58, hospitals registered by country in the 1996-97 directory. Completeness unknown.",
+    "directory_source_url": "https://www.paho.org/sites/default/files/InformationSystemsandInformationTechnologyinHealth.pdf",
+    "directory_retrieved": "2026-12-30T22:53:46.480790+00:00",
+    "directory_sha256": "c189400927902e8181a80d7231330f2e6a5e8ed185eb928d790edaa999646f82",
+    "directory_cache": "hit",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "directory only"
+  },
+  "document_sha256": null
+}

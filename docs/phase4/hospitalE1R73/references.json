@@ -1,0 +1,399 @@
+[
+  {
+    "iso": "SAU",
+    "file": "SAU.pdf",
+    "publisher": "GASTAT",
+    "publication": null,
+    "url": "https://www.stats.gov.sa/documents/20117/2435273/Healthcare%2BEstablishments%2Band%2BWorkforce%2BStatistics%2BPublication%2B2024%2BEN%2B%281%29.pdf/a9775b6f-5333-c2d7-4f32-dcb5d8c549b0",
+    "page": 1,
+    "lang": "eng",
+    "sha256": "b173f8e82fccc8d26c53d929c06ea01bee737ab9a829751127f94d4c155207d3",
+    "indicator": "Hospitals, national heading",
+    "years": [
+      2024
+    ],
+    "reference": [
+      516
+    ],
+    "windows": [
+      [
+        3230,
+        1190,
+        3700,
+        1370
+      ]
+    ],
+    "note": "PDF creation 2025, release year unconfirmed"
+  },
+  {
+    "iso": "JOR",
+    "file": "JOR.pdf",
+    "publisher": "Department of Statistics",
+    "publication": null,
+    "url": "https://dosweb.dos.gov.jo/databank/JordanInFigures/Jorinfo_2025.pdf",
+    "page": 46,
+    "lang": "eng+ara",
+    "sha256": "8a28d1fb4d4fea6fe637dcc3fde1533211042f350bf6b038cf48a4fa4f4995f7",
+    "indicator": "Table 1 hospitals",
+    "years": [
+      2025,
+      2024,
+      2023
+    ],
+    "reference": [
+      121,
+      120,
+      119
+    ],
+    "windows": [
+      [
+        3800,
+        1660,
+        6500,
+        1940
+      ]
+    ],
+    "note": "2025 edition, PDF created 2026"
+  },
+  {
+    "iso": "OMN",
+    "file": "OMN.pdf",
+    "publisher": "Ministry of Health",
+    "publication": null,
+    "url": "https://www.moh.gov.om/media/lnwjoogy/health-facts-2024.pdf",
+    "page": 2,
+    "lang": "eng+ara",
+    "sha256": "e398dd06bc309c7b694002d96e4437d0ef4ae15c399301136b1f286375512c04",
+    "indicator": "Health Facts, No. of Hospitals",
+    "years": [
+      2024,
+      2023,
+      2022
+    ],
+    "reference": [
+      94,
+      92,
+      91
+    ],
+    "windows": [
+      [
+        7150,
+        1700,
+        7670,
+        1940
+      ]
+    ],
+    "note": "2024 edition, PDF created 2025"
+  },
+  {
+    "iso": "MAR",
+    "file": "MAR-3.pdf",
+    "publisher": "Haut-Commissariat au Plan",
+    "publication": 2026,
+    "url": "https://www.hcp.ma/file/248623/",
+    "page": 171,
+    "lang": "fra",
+    "sha256": "5274142b6336d35064f34ff4316dcd939d7dabe9c64d55ec01b843b76175f10e",
+    "indicator": "Table 4.1 public établissements hospitaliers",
+    "years": [
+      2005,
+      2010,
+      2015,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "reference": [
+      128,
+      141,
+      155,
+      159,
+      162,
+      165,
+      170,
+      170,
+      177
+    ],
+    "windows": [
+      [
+        3740,
+        3100,
+        7820,
+        3230
+      ]
+    ],
+    "note": ""
+  },
+  {
+    "iso": "TUN",
+    "file": "TUN.pdf",
+    "publisher": "Institut National de la Statistique",
+    "publication": null,
+    "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/annuaire-2023avec%20lien.pdf",
+    "page": 89,
+    "lang": "fra+ara",
+    "sha256": "45ee5d23797e9cae1de2181c9c6def84b998dc136939689dcb5cd8fe79e77012",
+    "indicator": [
+      "public circonscription",
+      "public régionaux",
+      "public généraux"
+    ],
+    "years": [
+      2023,
+      2023,
+      2023
+    ],
+    "reference": [
+      110,
+      35,
+      24
+    ],
+    "windows": [
+      [
+        3450,
+        6480,
+        3800,
+        6650
+      ],
+      [
+        4300,
+        6480,
+        4700,
+        6650
+      ],
+      [
+        6150,
+        6480,
+        6550,
+        6650
+      ]
+    ],
+    "note": "Annuaire 2019–2023, mixed specialized institutions excluded"
+  },
+  {
+    "iso": "DZA",
+    "file": "A4.pdf",
+    "publisher": "WHO Algeria",
+    "publication": 2023,
+    "url": "https://www.afro.who.int/sites/default/files/2023-05/RAPPORT%20BIENNAL%20V.Finale%2029.03.2023.pdf",
+    "page": 20,
+    "lang": "fra",
+    "sha256": "ba811459db5e850f75913e12bb5a131ae325ace2a4599f6789210a27786be84b",
+    "indicator": [
+      "EPH",
+      "private établissements hospitaliers"
+    ],
+    "years": [
+      2020,
+      2020
+    ],
+    "reference": [
+      232,
+      299
+    ],
+    "windows": [
+      [
+        780,
+        5710,
+        1180,
+        5970
+      ],
+      [
+        6325,
+        5960,
+        6730,
+        6190
+      ]
+    ],
+    "note": ""
+  },
+  {
+    "iso": "DZA",
+    "file": "A3.pdf",
+    "publisher": "Ministère de la Santé via UNICEF",
+    "publication": null,
+    "url": "https://www.unicef.org/algeria/media/2406/file/Standards_2022.pdf.pdf",
+    "page": 10,
+    "lang": "fra",
+    "sha256": "4c27b06804176017594d5410a5ed615a1c1e2c5b76fa53f241f246e4d4aa0dc8",
+    "indicator": "Specialized Mother and Child EHS",
+    "years": [
+      null
+    ],
+    "reference": [
+      36
+    ],
+    "windows": [
+      [
+        3990,
+        2280,
+        4340,
+        2510
+      ]
+    ],
+    "note": "As of foreword, edition 2021. No extractable page text. Outlined glyphs, no proof of scanning."
+  },
+  {
+    "iso": "JOR",
+    "file": "205040.pdf",
+    "publisher": "United Nations ESCWA",
+    "publication": 1994,
+    "url": "https://digitallibrary.un.org/record/205040/files/E_ESCWA_STAT_1994_15-EN.pdf",
+    "page": 185,
+    "lang": "eng+ara",
+    "sha256": "fb275fd3fc1882e57711dbee2a8dcff52a480fa81fd20950bc905800bf8e7e69",
+    "indicator": "II-8 Government hospitals",
+    "years": [
+      1984,
+      1985,
+      1986,
+      1987,
+      1988,
+      1989,
+      1990,
+      1991,
+      1992,
+      1993
+    ],
+    "reference": [
+      16,
+      24,
+      24,
+      25,
+      26,
+      25,
+      28,
+      19,
+      19,
+      19
+    ],
+    "windows": [
+      [
+        6520,
+        1950,
+        6770,
+        7480
+      ]
+    ],
+    "note": "Genuine CCITT 200 dpi scan + OCR layer. Government row. 1991–92 national totals blank. Document E/ESCWA/STAT/1994/15.",
+    "rotate_ccw": true
+  },
+  {
+    "iso": "SAU",
+    "file": "health-history.pdf",
+    "publisher": "Ministry of Health",
+    "publication": null,
+    "url": "https://www.moh.gov.sa/Documents/health-history.pdf",
+    "page": 118,
+    "lang": "ara",
+    "sha256": "96d43af49719b74dcb996a67d0aa47de55f28ee528935f3c4dee53cb7c124602",
+    "indicator": "Table 6 private hospitals",
+    "years": [
+      1402,
+      1403,
+      1404,
+      1405,
+      1406,
+      1407,
+      1408,
+      1409,
+      1410,
+      1411,
+      1412,
+      1413
+    ],
+    "reference": [
+      31,
+      32,
+      31,
+      40,
+      41,
+      43,
+      55,
+      61,
+      64,
+      66,
+      72,
+      75
+    ],
+    "windows": [
+      [
+        4800,
+        4456,
+        5300,
+        4693
+      ],
+      [
+        4800,
+        4779,
+        5300,
+        5015
+      ],
+      [
+        4800,
+        5102,
+        5300,
+        5338
+      ],
+      [
+        4800,
+        5424,
+        5300,
+        5661
+      ],
+      [
+        4800,
+        5747,
+        5300,
+        5983
+      ],
+      [
+        4800,
+        6070,
+        5300,
+        6306
+      ],
+      [
+        4800,
+        6392,
+        5300,
+        6629
+      ],
+      [
+        4800,
+        6715,
+        5300,
+        6952
+      ],
+      [
+        4800,
+        7038,
+        5300,
+        7274
+      ],
+      [
+        4800,
+        7361,
+        5300,
+        7597
+      ],
+      [
+        4800,
+        7683,
+        5300,
+        7920
+      ],
+      [
+        4800,
+        8006,
+        5300,
+        8242
+      ]
+    ],
+    "note": "Hijri years. PDF creation date 2021.",
+    "calendar": "hijri"
+  }
+]

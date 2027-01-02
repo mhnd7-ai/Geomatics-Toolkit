@@ -30,6 +30,20 @@ LABELS = dict(
         ).split(),
     )
 )
+LABELS.update(
+    mosques="مباني المساجد", churches="مباني الكنائس", restaurants="مطاعم",
+    cafes="مقاهٍ", attractions="معالم سياحية", factories="مصانع",
+    power_plants="محطات توليد الكهرباء", substations="محطات تحويل الكهرباء",
+    water_works="محطات مياه", wastewater="محطات معالجة الصرف الصحي",
+    water_towers="أبراج مياه", bus_stops="مواقف حافلات",
+    railway_stations="محطات قطارات", tram_stops="محطات ترام",
+)
+GROUPS.extend([
+    ("Worship & leisure", "العبادة والترفيه", "mosques churches restaurants cafes attractions"),
+    ("Industry & utilities", "الصناعة والمرافق",
+     "factories power_plants substations water_works wastewater water_towers"),
+    ("Transit stops", "محطات النقل", "bus_stops railway_stations tram_stops"),
+])
 REFERENCE = {
     k: "https://naturalearth.s3.amazonaws.com/10m_"
     + ("physical" if k in ("lakes", "rivers") else "cultural")

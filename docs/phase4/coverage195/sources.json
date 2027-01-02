@@ -56,6 +56,14 @@
       "sha256": "b22184d7185f88115d6f907bca4855f542d83b06a49abf22bdfce4d99f9ecabc",
       "stale": false
     },
+    "WHO Europe HFA_471": {
+      "url": "https://gateway.euro.who.int/en/indicators/hfa_471-5011-number-of-hospitals/",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-29T19:26:12.069016+00:00",
+      "sha256": "e120aeb9d254797c403d6b70b2100e04c89fee68649e6a14dacc1f052644479b",
+      "stale": false
+    },
     "CAPMAS": {
       "url": "https://www.capmas.gov.eg:8080/api/Publication/Search?keyWord=%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9&PageSize=50&CurrentPage=1",
       "alternative": false,
@@ -88,10 +96,42 @@
       "sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559",
       "stale": false
     },
+    "IBGE 6579": {
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/6579/periodos/-1/variaveis/9324?localidades=N3%5Ball%5D",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-29T19:26:16.510558+00:00",
+      "sha256": "e0919e8c939e01b8a0a297686131120d6807e2105c69bd13502adac7ec4ad8db",
+      "stale": false
+    },
+    "MY MOH": {
+      "url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-29T19:26:20.133644+00:00",
+      "sha256": "97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862",
+      "stale": false
+    },
+    "RBI Table 24": {
+      "url": "https://nhm.tn.gov.in/wp-content/uploads/2026/Key_Statistics/RBI/RBI%20Statistics%20Handbook%202023-24.pdf",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-29T19:26:25.077735+00:00",
+      "sha256": "a9b034e27ea1974a6197cb6cc6dc3588e2e5e822b3c980a1a2f09b35c0932f52",
+      "stale": false
+    },
+    "Geoscience Australia": {
+      "url": "https://services.ga.gov.au/gis/rest/services/Emergency_Management_Facilities/MapServer/0/query?where=1%3D1&outFields=objectid%2Cfacility_state%2Cfacility_operationalstatus%2Cfacility_date&returnGeometry=false&f=json",
+      "alternative": false,
+      "cache": "hit",
+      "retrieved": "2026-12-29T19:28:13.738256+00:00",
+      "sha256": "5ab486a9c0d0dcde8d4c02a0d18483659f307a3e546333164ed3e47d714abe23",
+      "stale": false
+    },
     "HDX": {
       "url": "https://data.humdata.org/api/3/action/package_search?q=title%3A%22Health%20Facilities%22&rows=1000",
       "alternative": false,
-      "cache": "download",
+      "cache": "hit",
       "retrieved": "2026-12-29T18:52:42.866074+00:00",
       "sha256": "19620e39f8e7cdf1546aa60a7325e01d34ccc343d1349b4157110d0968d2d178",
       "stale": false
@@ -322,8 +362,1377 @@
         "MP": 1
       },
       "scope": "Medicare registered hospital IDs only"
-    }
+    },
+    "australia_ambulance_records": 1170
   },
+  "replacements": [],
+  "india_check": {
+    "state_sum_minus_published": 1967,
+    "reported": 36626,
+    "excluded_from_national": true
+  },
+  "regional": [
+    {
+      "iso": "EGY",
+      "area": "Alexandria",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 137,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Aswan",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 25,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Asyut",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 75,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Behera",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 73,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Beni Suef",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 27,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Cairo",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 371,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Dakahlia",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 188,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Damietta",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 34,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "El Wadi El Gidid",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 15,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Fayoum",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 24,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Gharbia",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 112,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Giza",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 166,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Ismailia",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 47,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Kafr El Sheikh",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 54,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Kalyoubia",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 72,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Luxor",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 7,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Matrouh",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 19,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Menia",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 54,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Menoufia",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 79,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "North Sinai",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 13,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Port Said",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 19,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Qena",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 29,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Red Sea",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 23,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Sharkia",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 83,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Sohag",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 55,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "South Sinai",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 8,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "EGY",
+      "area": "Suez",
+      "indicator": "hospitals",
+      "year": 2024,
+      "value": 21,
+      "source": "CAPMAS hospitals"
+    },
+    {
+      "iso": "USA",
+      "area": "AK",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 25,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "AL",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 99,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "AR",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 90,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "AS",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 1,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "AZ",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 108,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "CA",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 378,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "CO",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 96,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "CT",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 36,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "DC",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 11,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "DE",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 13,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "FL",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 223,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "GA",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 148,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "GU",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 2,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "HI",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 23,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "IA",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 118,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "ID",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 49,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "IL",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 193,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "IN",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 145,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "KS",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 139,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "KY",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 103,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "LA",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 162,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "MA",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 85,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "MD",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 56,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "ME",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 36,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "MI",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 150,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "MN",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 136,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "MO",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 119,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "MP",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 1,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "MS",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 109,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "MT",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 63,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "NC",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 121,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "ND",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 47,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "NE",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 93,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "NH",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 27,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "NJ",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 79,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "NM",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 45,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "NV",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 46,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "NY",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 193,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "OH",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 193,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "OK",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 135,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "OR",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 62,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "PA",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 188,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "PR",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 59,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "RI",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 13,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "SC",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 66,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "SD",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 61,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "TN",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 121,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "TX",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 470,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "UT",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 52,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "VA",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 98,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "VI",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 2,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "VT",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 17,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "WA",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 101,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "WI",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 143,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "WV",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 55,
+      "source": "CMS records"
+    },
+    {
+      "iso": "USA",
+      "area": "WY",
+      "indicator": "medicare_ids_release_year",
+      "year": 2026,
+      "value": 31,
+      "source": "CMS records"
+    },
+    {
+      "iso": "BRA",
+      "area": "Acre",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 887794,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Alagoas",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 3221128,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Amapá",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 809953,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Amazonas",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 4360926,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Bahia",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 14889472,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Ceará",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 9302211,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Distrito Federal",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 3009996,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Espírito Santo",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 4150692,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Goiás",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 7495033,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Maranhão",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 7024557,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Mato Grosso",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 3950330,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Mato Grosso do Sul",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 2946317,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Minas Gerais",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 21460311,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Paraná",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 11952456,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Paraíba",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 4182828,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Pará",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 8756324,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Pernambuco",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 9583176,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Piauí",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 3392617,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Rio Grande do Norte",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 3463737,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Rio Grande do Sul",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 11233317,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Rio de Janeiro",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 17225410,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Rondônia",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 1757338,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Roraima",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 761012,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Santa Catarina",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 8312759,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Sergipe",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 2307255,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "São Paulo",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 46179008,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "BRA",
+      "area": "Tocantins",
+      "indicator": "population_estimate",
+      "year": 2026,
+      "value": 1595994,
+      "source": "IBGE 6579"
+    },
+    {
+      "iso": "MYS",
+      "area": "Johor",
+      "indicator": "public_beds",
+      "year": 2024,
+      "value": 5448,
+      "source": "MY MOH"
+    },
+    {
+      "iso": "MYS",
+      "area": "Kedah",
+      "indicator": "public_beds",
+      "year": 2024,
+      "value": 2919,
+      "source": "MY MOH"
+    },
+    {
+      "iso": "MYS",
+      "area": "Kelantan",
+      "indicator": "public_beds",
+      "year": 2024,
+      "value": 2987,
+      "source": "MY MOH"
+    },
+    {
+      "iso": "MYS",
+      "area": "Melaka",
+      "indicator": "public_beds",
+      "year": 2024,
+      "value": 1349,
+      "source": "MY MOH"
+    },
+    {
+      "iso": "MYS",
+      "area": "Negeri Sembilan",
+      "indicator": "public_beds",
+      "year": 2024,
+      "value": 1977,
+      "source": "MY MOH"
+    },
+    {
+      "iso": "MYS",
+      "area": "Pahang",
+      "indicator": "public_beds",
+      "year": 2024,
+      "value": 2646,
+      "source": "MY MOH"
+    },
+    {
+      "iso": "MYS",
+      "area": "Perak",
+      "indicator": "public_beds",
+      "year": 2024,
+      "value": 6021,
+      "source": "MY MOH"
+    },
+    {
+      "iso": "MYS",
+      "area": "Perlis",
+      "indicator": "public_beds",
+      "year": 2024,
+      "value": 517,
+      "source": "MY MOH"
+    },
+    {
+      "iso": "MYS",
+      "area": "Pulau Pinang",
+      "indicator": "public_beds",
+      "year": 2024,
+      "value": 2129,
+      "source": "MY MOH"
+    },
+    {
+      "iso": "MYS",
+      "area": "Sabah",
+      "indicator": "public_beds",
+      "year": 2024,
+      "value": 5097,
+      "source": "MY MOH"
+    },
+    {
+      "iso": "MYS",
+      "area": "Sarawak",
+      "indicator": "public_beds",
+      "year": 2024,
+      "value": 4189,
+      "source": "MY MOH"
+    },
+    {
+      "iso": "MYS",
+      "area": "Selangor",
+      "indicator": "public_beds",
+      "year": 2024,
+      "value": 8334,
+      "source": "MY MOH"
+    },
+    {
+      "iso": "MYS",
+      "area": "Terengganu",
+      "indicator": "public_beds",
+      "year": 2024,
+      "value": 1971,
+      "source": "MY MOH"
+    },
+    {
+      "iso": "MYS",
+      "area": "W.P. Kuala Lumpur",
+      "indicator": "public_beds",
+      "year": 2024,
+      "value": 5498,
+      "source": "MY MOH"
+    },
+    {
+      "iso": "MYS",
+      "area": "W.P. Labuan",
+      "indicator": "public_beds",
+      "year": 2024,
+      "value": 122,
+      "source": "MY MOH"
+    },
+    {
+      "iso": "MYS",
+      "area": "W.P. Putrajaya",
+      "indicator": "public_beds",
+      "year": 2024,
+      "value": 844,
+      "source": "MY MOH"
+    },
+    {
+      "iso": "IND",
+      "area": "Andaman & Nicobar Islands",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 30,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Andhra Pradesh",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 1967,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Arunachal Pradesh",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 184,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Assam",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 1340,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Bihar",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 1862,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Chandigarh",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 54,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Chhattisgarh",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 247,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Dadra & Nagar Haveli & Daman & Diu",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 15,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Delhi",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 114,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Goa",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 46,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Gujarat",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 2300,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Haryana",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 655,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Himachal Pradesh",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 803,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Jammu & kashmir",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 1810,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Jharkhand",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 4428,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Karnataka",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 2986,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Kerala",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 1287,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Ladakh",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 44,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Lakshadweep",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 10,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Madhya Pradesh",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 465,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Maharashtra",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 512,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Manipur",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 11,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Meghalaya",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 161,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Mizoram",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 94,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Nagaland",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 171,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Odisha",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 1850,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Puducherry",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 137,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Punjab",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 675,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Rajasthan",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 3236,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Sikkim",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 36,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Tamil Nadu",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 2644,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Telangana",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 1101,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Tripura",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 170,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Uttar Pradesh",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 4942,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "Uttarakhand",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 696,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "IND",
+      "area": "West Bengal",
+      "indicator": "government_hospitals_unreconciled",
+      "year": 2022,
+      "value": 1510,
+      "source": "RBI Table 24"
+    },
+    {
+      "iso": "AUS",
+      "area": "AUSTRALIAN CAPITAL TERRITORY",
+      "indicator": "operational_ambulance_station_records",
+      "year": null,
+      "value": 9,
+      "source": "Geoscience Australia"
+    },
+    {
+      "iso": "AUS",
+      "area": "NEW SOUTH WALES",
+      "indicator": "operational_ambulance_station_records",
+      "year": null,
+      "value": 232,
+      "source": "Geoscience Australia"
+    },
+    {
+      "iso": "AUS",
+      "area": "NORTHERN TERRITORY",
+      "indicator": "operational_ambulance_station_records",
+      "year": null,
+      "value": 5,
+      "source": "Geoscience Australia"
+    },
+    {
+      "iso": "AUS",
+      "area": "QUEENSLAND",
+      "indicator": "operational_ambulance_station_records",
+      "year": null,
+      "value": 290,
+      "source": "Geoscience Australia"
+    },
+    {
+      "iso": "AUS",
+      "area": "SOUTH AUSTRALIA",
+      "indicator": "operational_ambulance_station_records",
+      "year": null,
+      "value": 165,
+      "source": "Geoscience Australia"
+    },
+    {
+      "iso": "AUS",
+      "area": "TASMANIA",
+      "indicator": "operational_ambulance_station_records",
+      "year": null,
+      "value": 45,
+      "source": "Geoscience Australia"
+    },
+    {
+      "iso": "AUS",
+      "area": "VICTORIA",
+      "indicator": "operational_ambulance_station_records",
+      "year": null,
+      "value": 251,
+      "source": "Geoscience Australia"
+    },
+    {
+      "iso": "AUS",
+      "area": "WESTERN AUSTRALIA",
+      "indicator": "operational_ambulance_station_records",
+      "year": null,
+      "value": 173,
+      "source": "Geoscience Australia"
+    }
+  ],
   "mapped_scope": "© OpenStreetMap contributors, HOT, ODbL. Feature counts include non-hospitals. Absent top tags unknown.",
   "coverage": {
     "population": 195,
@@ -331,7 +1740,7 @@
     "doctors": 192,
     "nurses_midwives": 192,
     "primary_ger_pct": 185,
-    "hospitals": 49
+    "hospitals": 63
   },
   "as_of": "2026-12-29",
   "scope": "Availability, not accuracy. Years vary. Medicare excluded from national totals."

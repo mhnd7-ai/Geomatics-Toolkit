@@ -1,0 +1,133 @@
+{
+  "iso3": "GHA",
+  "country": "Ghana",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:gh Ghana ministry health annual statistics number hospitals public private total",
+      "leads": [
+        "https://www.ndpc.gov.gh/media/Ministry_of_Health__2026-2029_MTDP.pdf#page=15",
+        "https://www.ndpc.gov.gh/media/Ministry_of_Health__2026-2029_MTDP.pdf#page=39",
+        "https://www.moh.gov.gh/wp-content/uploads/2023/10/Strategic-Action-Plam_National-Medical-Oxygen-Policy.pdf#page=18"
+      ]
+    },
+    {
+      "query": "site:gov.gh total number of hospitals Ghana 2022 private public hospital count",
+      "leads": [
+        "https://ghs.gov.gh/wp-content/uploads/2023/12/National%20Harmonised%20Health%20Facility%20Assessment%20Report%20GHHFA%20Signed.pdf#page=27",
+        "https://www.ndpc.gov.gh/media/Ministry_of_Health__2026-2029_MTDP.pdf#page=15",
+        "https://www.moh.gov.gh/wp-content/uploads/2023/10/Strategic-Action-Plam_National-Medical-Oxygen-Policy.pdf#page=18"
+      ]
+    },
+    {
+      "query": "site:gh Ghana ministry health annual statistics number hospitals public private total before:2021-01-01 filetype:pdf",
+      "leads": [
+        "https://www.ndpc.gov.gh/media/Ministry_of_Health__2026-2029_MTDP.pdf#page=15",
+        "https://www.ndpc.gov.gh/media/Ministry_of_Health__2026-2029_MTDP.pdf#page=39",
+        "https://www.moh.gov.gh/wp-content/uploads/2023/10/Strategic-Action-Plam_National-Medical-Oxygen-Policy.pdf#page=18"
+      ]
+    },
+    {
+      "query": "\"Ghana\" \"hospitals\" \"in 2022\" \"number of hospitals\" site:who.int OR site:worldbank.org OR site:gov.gh",
+      "leads": [
+        "https://mofep.gov.gh/sites/default/files/composite-budget/2026/UE/Builsa_North.pdf#page=11",
+        "https://live.worldbank.org/en/event/2026/global-ai-digital-summit-artificial-intelligence-developing-economies",
+        "https://iris.who.int/bitstream/handle/10665/379310/WHO-AFRO-ULC-2024-02-eng.pdf?isAllowed=y&sequence=1#page=23"
+      ]
+    },
+    {
+      "query": "\"total number of hospitals\" Ghana all hospitals total number site:gov.gh",
+      "leads": [
+        "https://www.ndpc.gov.gh/media/5._Framework_-_SocialCivic_and_Commercial_Infrastucture_IiRPEVW.pdf#page=13",
+        "https://mofep.gov.gh/sites/default/files/composite-budget/2026/UE/Builsa_North.pdf#page=11",
+        "https://www.moh.gov.gh/wp-content/uploads/2024/10/FINAL-NSOAP-for-press-2.pdf#page=46"
+      ]
+    },
+    {
+      "query": "site:gov.gh ghana health service total number of hospitals health facilities private district teaching hospitals hospitals ownership total 2023",
+      "leads": [
+        "https://www.ndpc.gov.gh/media/Ministry_of_Health__2026-2029_MTDP.pdf#page=39",
+        "https://www.ndpc.gov.gh/media/Ministry_of_Health__2026-2029_MTDP.pdf#page=15",
+        "https://www.ndpc.gov.gh/media/Ministry_of_Health__2026-2029_MTDP.pdf#page=37"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.statsghana.gov.gh/",
+      "utc": "2026-12-30T22:47:21.198897+00:00",
+      "http": 200,
+      "sha256": "947625add002ad2945fcebb71f191c07edd66ffed375c1ce874db952b8f0021e",
+      "links": [
+        "https://www.statsghana.gov.gh/",
+        "https://www.statsghana.gov.gh/about/national-statistical-system",
+        "https://www.statsghana.gov.gh/about/statistical-service-act",
+        "https://www.statsghana.gov.gh/data-statistics",
+        "https://www.statsghana.gov.gh/data-statistics/business-industry-and-trade-statistics",
+        "https://www.statsghana.gov.gh/data-statistics/economic-statistics",
+        "https://www.statsghana.gov.gh/data-statistics/economic-statistics?tab=national-accounts",
+        "https://www.statsghana.gov.gh/data-statistics/economic-statistics?tab=price-index",
+        "https://www.statsghana.gov.gh/publications",
+        "https://www.statsghana.gov.gh/publications/5-minutes-statistical-series",
+        "https://www.statsghana.gov.gh/publications/administrative-data-reports",
+        "https://www.statsghana.gov.gh/publications/census-reports"
+      ]
+    },
+    {
+      "url": "https://www.statsghana.gov.gh/sitemap.xml",
+      "utc": "2026-12-30T22:47:24.154531+00:00",
+      "http": 200,
+      "sha256": "25d1cbf41c5bb914a7083d2f318c6991743ae706b787113f28c61a5f961209b3",
+      "links": []
+    }
+  ],
+  "decision_note": "Teaching and psychiatric hospital overlap with ordinary hospital rows not resolved.",
+  "review": {
+    "iso3": "GHA",
+    "country": "Ghana",
+    "previous": "",
+    "current": "",
+    "year": null,
+    "classification": "PARTIAL",
+    "source_type": "",
+    "freshness": "undated",
+    "publisher": "",
+    "url": "",
+    "evidence": "countries/GHA.json"
+  },
+  "accepted_evidence": {
+    "iso3": "GHA",
+    "country": "Ghana",
+    "hospitals": "",
+    "year": "",
+    "publisher": "",
+    "scope": "",
+    "origin": "missing",
+    "source_url": "",
+    "evidence": "",
+    "definition": "",
+    "office": "http://www.statsghana.gov.gh/",
+    "retrieved": "",
+    "sha256": "",
+    "missing_reason": "No accepted annual total in checked sources",
+    "alternative": "http://www.statsghana.gov.gh/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "missing"
+  },
+  "document_sha256": null
+}

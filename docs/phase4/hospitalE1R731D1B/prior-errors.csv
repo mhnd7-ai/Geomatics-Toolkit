@@ -1,0 +1,74 @@
+document,page,area,value,period,definition,issue,bounds
+IND,4,Rajasthan,2170,,Government hospitals rural,partition disagreement,"[3375.0, 7862.639, 3645.161, 7928.185]"
+IND,4,Rajasthan,867,,Government hospitals urban,partition disagreement,"[4995.968, 7871.188, 5193.548, 7936.734]"
+IND,4,Rajasthan,3036,,Government hospitals total,partition disagreement,"[6552.419, 7876.888, 6822.581, 7942.434]"
+IND,5,Uttarakhand,538,,Government hospitals rural,uncertain row period,"[3419.355, 2382.445, 3616.935, 2450.841]"
+IND,5,Uttarakhand,120,,Government hospitals urban,uncertain row period,"[5028.226, 2379.595, 5221.774, 2445.141]"
+IND,5,Uttarakhand,658,,Government hospitals total,uncertain row period,"[6620.968, 2373.896, 6826.613, 2445.141]"
+IND,5,ABN Island,27,2021,Government hospitals rural,geographic OCR mismatch,"[3459.677, 2866.914, 3584.677, 2932.459]"
+IND,5,ABN Island,3,2021,Government hospitals urban,geographic OCR mismatch,"[5096.774, 2866.914, 5149.194, 2929.61]"
+IND,5,ABN Island,30,2021,Government hospitals total,geographic OCR mismatch,"[6669.355, 2858.364, 6794.355, 2926.76]"
+IND,5,Chandigarh,50,,Government hospitals urban,uncertain row period,"[5064.516, 3109.148, 5189.516, 3174.694]"
+IND,5,Chandigarh,50,,Government hospitals total,uncertain row period,"[6665.323, 3106.298, 6798.387, 3171.844]"
+IND,5,Dethi,121,2021,Government hospitals urban,geographic OCR mismatch,"[5040.323, 3830.151, 5217.742, 3895.697]"
+IND,5,Dethi,171,2021,Government hospitals total,geographic OCR mismatch,"[6645.161, 3827.301, 6822.581, 3892.847]"
+IND,4,rajasthan,2170,2022,Government hospitals rural,FN,
+IND,4,rajasthan,867,2022,Government hospitals urban,FN,
+IND,4,rajasthan,3036,2022,Government hospitals total,FN,
+IND,5,telangana,791,2021,Government hospitals rural,FN,
+IND,5,uttarakhand,538,2021,Government hospitals rural,FN,
+IND,5,uttarakhand,120,2021,Government hospitals urban,FN,
+IND,5,uttarakhand,658,2021,Government hospitals total,FN,
+IND,5,a&nisland,27,2021,Government hospitals rural,FN,
+IND,5,a&nisland,3,2021,Government hospitals urban,FN,
+IND,5,a&nisland,30,2021,Government hospitals total,FN,
+IND,5,chandigarh,50,2021,Government hospitals urban,FN,
+IND,5,chandigarh,50,2021,Government hospitals total,FN,
+IND,5,d&nhaveli,11,2020,Government hospitals total,FN,
+IND,5,delhi,121,2021,Government hospitals urban,FN,
+IND,5,delhi,121,2021,Government hospitals total,FN,
+IND,5,puducherry,84,2021,Government hospitals rural,FN,
+JPN,3,,8122,2023,病院,repeated annual series without a second area,"[3435.045, 3324.331, 3737.654, 3410.172]"
+JPN,3,,8156,2022,病院,repeated annual series without a second area,"[4352.267, 3324.331, 4654.875, 3410.172]"
+JPN,3,,8122,2023,病院,repeated annual series without a second area,"[3354.41, 7494.537, 3706.977, 7594.13]"
+JPN,3,,8156,2022,病院,repeated annual series without a second area,"[4229.299, 7494.537, 4581.866, 7594.13]"
+AUS,3,,657,2016-17,private hospitals,missing place in neighbouring statement,"[3924.632, 6824.347, 4134.79, 6903.682]"
+AUS,3,australia,657,2016-17,private hospitals,FN,
+scanIND,4,Rajasthan,2170,2022,Government hospitals rural,partition disagreement,"[3373.64, 7865.489, 3643.692, 7931.034]"
+scanIND,4,Rajasthan,867,2022,Government hospitals urban,partition disagreement,"[4993.954, 7871.188, 5195.486, 7936.734]"
+scanIND,4,Rajasthan,3036,2022,Government hospitals total,partition disagreement,"[6549.778, 7876.888, 6823.861, 7942.434]"
+scanIND,5,Uttar Pradesh,4545,2021-22,Government hospitals rural,partition disagreement,"[3373.64, 2137.361, 3647.723, 2202.907]"
+scanIND,5,Uttar Pradesh,358,2021-22,Government hospitals urban,partition disagreement,"[5022.168, 2137.361, 5215.639, 2202.907]"
+scanIND,5,Uttar Pradesh,41903,2021-22,Government hospitals total,partition disagreement,"[6582.023, 2131.661, 6856.106, 2197.207]"
+scanIND,5,ARN Island,27,2021,Government hospitals rural,geographic OCR mismatch,"[3458.283, 2866.914, 3583.233, 2932.459]"
+scanIND,5,ARN Island,3,2021,Government hospitals urban,geographic OCR mismatch,"[5094.72, 2864.064, 5147.118, 2929.61]"
+scanIND,5,ARN Island,30,2021,Government hospitals total,geographic OCR mismatch,"[6666.667, 2858.364, 6791.616, 2926.76]"
+scanIND,5,Chandigarh,50,,Government hospitals urban,uncertain row period,"[5062.475, 3109.148, 5187.424, 3174.694]"
+scanIND,5,Chandigarh,50,,Government hospitals total,uncertain row period,"[6666.667, 3106.298, 6795.647, 3171.844]"
+scanIND,5,OS&N Haveli,10,2020,Government hospitals rural,geographic OCR mismatch,"[3474.405, 3354.232, 3587.263, 3419.778]"
+scanIND,5,OS&N Haveli,1,2020,Government hospitals urban,geographic OCR mismatch,"[5106.812, 3351.382, 5143.087, 3416.928]"
+scanIND,5,OS&N Haveli,11,2020,Government hospitals total,geographic OCR mismatch,"[6678.759, 3348.532, 6787.586, 3414.078]"
+scanIND,4,india,33662,2021,Government hospitals rural,FN,
+scanIND,4,india,26959,2021,Government hospitals urban,FN,
+scanIND,4,india,60621,2021,Government hospitals total,FN,
+scanIND,4,rajasthan,2170,2022,Government hospitals rural,FN,
+scanIND,4,rajasthan,867,2022,Government hospitals urban,FN,
+scanIND,4,rajasthan,3036,2022,Government hospitals total,FN,
+scanIND,5,uttarpradesh,4545,2021-22,Government hospitals rural,FN,
+scanIND,5,uttarpradesh,358,2021-22,Government hospitals urban,FN,
+scanIND,5,uttarpradesh,4903,2021-22,Government hospitals total,FN,
+scanIND,5,a&nisland,27,2021,Government hospitals rural,FN,
+scanIND,5,a&nisland,3,2021,Government hospitals urban,FN,
+scanIND,5,a&nisland,30,2021,Government hospitals total,FN,
+scanIND,5,chandigarh,50,2021,Government hospitals urban,FN,
+scanIND,5,chandigarh,50,2021,Government hospitals total,FN,
+scanIND,5,d&nhaveli,10,2020,Government hospitals rural,FN,
+scanIND,5,d&nhaveli,1,2020,Government hospitals urban,FN,
+scanIND,5,d&nhaveli,11,2020,Government hospitals total,FN,
+scanIND,5,delhi,121,2021,Government hospitals urban,FN,
+scanIND,5,delhi,121,2021,Government hospitals total,FN,
+scanAUS,3,,657,2016-17,private hospitals,missing place in neighbouring statement,"[3930.71, 6816.808, 4131.737, 6889.359]"
+scanAUS,7,2.2 million | |,8,,hospitals,chart axis or publication label,"[7001.14, 5401.048, 7194.983, 5646.917]"
+scanAUS,14,1-lowest|,3,,accessibility hospital,chart axis or publication label,"[4977.195, 3139.863, 5011.403, 3188.231]"
+scanAUS,26,Web report |,6,2023,hospitals,chart axis or publication label,"[1755.986, 1656.59, 1852.908, 1708.988]"
+scanAUS,3,australia,657,2016-17,private hospitals,FN,

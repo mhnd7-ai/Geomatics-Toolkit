@@ -1,0 +1,39 @@
+{
+  "iso3": "EGY",
+  "level": "governorate",
+  "areas": [
+    {
+      "area": "Alexandria",
+      "km2": 2304.378159,
+      "layers": [
+        {
+          "layer": "ne_10m_roads",
+          "records": 13,
+          "km": 139.457719
+        },
+        {
+          "layer": "ne_10m_railroads",
+          "records": 7,
+          "km": 89.990889
+        },
+        {
+          "layer": "OurAirports",
+          "records": 1
+        }
+      ],
+      "observations": [
+        {
+          "indicator": "hospitals",
+          "value": "137",
+          "unit": "count",
+          "publisher": "CAPMAS hospitals",
+          "source_url": "https://www.capmas.gov.eg:8080/Publication/Pdf/fe3d253e-f2bd-4333-ab12-c041bad1738c.pdf",
+          "observation_year": "2024",
+          "source_category": "official administrative statistics",
+          "validation_status": "source validated"
+        }
+      ]
+    }
+  ],
+  "scope": "Intersections within each area. Never sum across shared boundaries."
+}

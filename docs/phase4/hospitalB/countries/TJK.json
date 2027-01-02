@@ -1,0 +1,82 @@
+{
+  "iso3": "TJK",
+  "country": "Tajikistan",
+  "searched": "2026-12-30",
+  "queries": [
+    {
+      "query": "site:tj Tajikistan ministry health annual statistics number hospitals public private total 2025",
+      "leads": [
+        "https://www.stat.tj/wp-content/uploads/2026/10/tandurusti-35-dar-shakli-nav-chambasti-2026.pdf#page=8",
+        "https://www.stat.tj/wp-content/uploads/2026/10/maket-regiony-solona-2026-.pdf#page=93",
+        "https://president.tj/event/news/54694"
+      ]
+    }
+  ],
+  "index_checks": [
+    {
+      "url": "https://www.stat.tj/",
+      "utc": "2026-12-30T22:48:15.702481+00:00",
+      "http": 200,
+      "sha256": "cee22aea8106d24bb8774ac27bbdf0a4016ab12b262b39616e3035945bd9b1f7",
+      "links": [
+        "https://www.stat.tj/category/publications/",
+        "https://www.stat.tj/site-statistics/",
+        "https://www.stat.tj/sitemap/"
+      ]
+    },
+    {
+      "url": "https://www.stat.tj/sitemap.xml",
+      "utc": "2026-12-30T22:48:20.766064+00:00",
+      "http": 301
+    }
+  ],
+  "decision_note": "Table 3.1, pp.73–74, end-year inpatient institutions",
+  "review": {
+    "iso3": "TJK",
+    "country": "Tajikistan",
+    "previous": 608,
+    "current": 608,
+    "year": 2024,
+    "classification": "INTERNATIONAL_COMPILATION",
+    "source_type": "international compilation",
+    "freshness": "recent",
+    "publisher": "CIS-Stat",
+    "url": "https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344",
+    "evidence": "countries/TJK.json"
+  },
+  "accepted_evidence": {
+    "iso3": "TJK",
+    "country": "Tajikistan",
+    "hospitals": 608,
+    "year": 2024,
+    "publisher": "CIS-Stat",
+    "scope": "international compilation",
+    "origin": "accepted ledger",
+    "source_url": "https://new.cisstat.org/documents/124986/1181486/sb_population2024.pdf/fd1f5bbc-1346-3824-9e8f-4b13ff551642?t=1770115831344",
+    "evidence": "source validated",
+    "definition": "Table 3.1, pp.73–74, end-year inpatient institutions",
+    "office": "http://www.stat.tj/",
+    "retrieved": "2026-12-30T22:54:09.537541+00:00",
+    "sha256": "8680c0285ddf809ff3a2292d8565c85487841e9e47cb8ac2855d919f0f20c3ba",
+    "missing_reason": "",
+    "alternative": "http://www.stat.tj/",
+    "directory_count": "",
+    "directory_period": "",
+    "directory_publisher": "",
+    "directory_definition": "",
+    "directory_source_url": "",
+    "directory_retrieved": "",
+    "directory_sha256": "",
+    "directory_cache": "",
+    "snapshot_count": "",
+    "snapshot_period": "",
+    "snapshot_publisher": "",
+    "snapshot_definition": "",
+    "snapshot_source_url": "",
+    "snapshot_retrieved": "",
+    "snapshot_sha256": "",
+    "snapshot_cache": "",
+    "status": "annual series"
+  },
+  "document_sha256": null
+}

@@ -1,0 +1,66 @@
+Code and ZIP 5a8cacb, v1.10.1 Experimental
+dist/survey_tools-1.10.1.zip
+/dev/shm/tmp.Q2TbWTwuWh/survey_tools-1.10.1.zip
+No errors detected in compressed data of /dev/shm/tmp.Q2TbWTwuWh/survey_tools-1.10.1.zip.
+7f98ecb3e4a52a2aed6abefa532e1f4f013f841cbd7dfa026d10f6fdcf6bcbc4  dist/survey_tools-1.10.1.zip
+Linux Python 3.12 unittest discover
+----------------------------------------------------------------------
+Ran 387 tests in 40.249s
+
+OK
+New D1-B cases
+----------------------------------------------------------------------
+Ran 10 tests in 0.259s
+
+OK
+PyQGIS 3.40.6, packaged
+OK
+STYLE LineString passed
+STYLE Polygon passed
+F8.2.7-H atlas passed 10 Alexandria [{'layer': 'stations', 'records': 1}, {'layer': 'roads', 'records': 1, 'km': 16.418733}]
+F8.2.7-A discovery option and offline execution passed
+4C.4-F census totals, gap, zero and rejection cases passed
+4C.4-D gap, threshold equality, surplus, NULL, QML passed
+4C.4-A1 passed: mixed polygons, five metrics, points, 14 ID refusals, legacy, input integrity
+4C.4-C exact, untrusted, shared building, Arabic, order, distance, conflicts and NULL passed
+4C.4-E1 fractional cell, strict field, cap and real gaps passed
+4C.4-B synthetic grid: fractional edges, zero, NoData, QML passed
+US state census passed ef26812e8611a00685147431bbc319ab606bb2704b17f23fb2f0f47bc402fd88
+GPW fraction, NoData, zero and rejection cases passed
+GHSL fraction, NoData, zero and rejection cases passed
+F6 INEGI and CAPMAS passed
+F6 partial-count exclusion passed
+Earth Engine local task and simulated return passed
+CAPMAS, seam, overlap, alignment and gap passed
+F4.1 sign-in, pause, resume, failure, cancellation and uncertain submission passed
+F4.2 simulated Drive load, duplicates, checksum and bounds passed
+4C.4 passed: five metrics, rates, NULL, zeros, thresholds, spatial assignment and protections
+exitQgis returned
+PyQGIS 3.44.16, packaged
+----------------------------------------------------------------------
+Ran 99 tests in 59.839s
+
+OK
+STYLE LineString passed
+STYLE Polygon passed
+Bandit -r survey_tools scripts -ll -ii
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 40
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 1
+		High: 39
+Files skipped (0):
+pip-audit --strict --require-hashes -r requirements-runtime.lock
+No known vulnerabilities found
+Desktop native exits (separate from Python suite outcomes)
+340 139
+344 0
