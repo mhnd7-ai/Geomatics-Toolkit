@@ -17,6 +17,11 @@ def main():
     parser.add_argument("inputs", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--worker", type=Path)
+    parser.add_argument(
+        "--trace-d1b",
+        action="store_true",
+        help="Collect model calls and structural recovery events",
+    )
     parser.add_argument("--version", choices=("340", "344"), required=True)
     args = parser.parse_args()
     env = dict(os.environ)
@@ -88,7 +93,13 @@ def main():
                 "scanAUS",
             ]:
                 subprocess.run(
-                    [sys.executable, HERE / "run_r731d.py", work, name, dest],
+                    [
+                        sys.executable,
+                        HERE / ("run_d1b.py" if args.trace_d1b else "run_r731d.py"),
+                        work,
+                        name,
+                        dest,
+                    ],
                     check=True,
                     env=env,
                 )

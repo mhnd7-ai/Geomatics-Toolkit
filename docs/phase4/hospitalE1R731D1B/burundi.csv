@@ -1,0 +1,33 @@
+page,header,year,ocr,native,match
+127,dont : Hôpitaux publics,2013,44,44,True
+127,dont : Hôpitaux publics,2014,44,44,True
+127,dont : Hôpitaux publics,2015,45,45,True
+127,dont : Hôpitaux publics,2016,44,44,True
+127,dont : Hôpitaux publics,2017,44,44,True
+127,dont : Hôpitaux publics,2018,,51,False
+127,dont : Hôpitaux publics,2019,57,57,True
+127,dont : Hôpitaux publics,2020,57,57,True
+127,dont : Hôpitaux publics,2021,57,57,True
+127,dont : Hôpitaux publics,2022,99,99,True
+127,dont : Hôpitaux publics,2023,113,113,True
+127,Hôpitaux privés,2013,25,25,True
+127,Hôpitaux privés,2014,20,20,True
+127,Hôpitaux privés,2015,18,18,True
+127,Hôpitaux privés,2016,31,31,True
+127,Hôpitaux privés,2017,31,31,True
+127,Hôpitaux privés,2018,42,42,True
+127,Hôpitaux privés,2019,58,58,True
+127,Hôpitaux privés,2020,69,69,True
+127,Hôpitaux privés,2021,92,92,True
+127,Hôpitaux privés,2022,113,113,True
+127,Hôpitaux privés,2023,127,127,True
+127,Hôpitaux confessionnels et associatifs,2014,9,9,True
+127,Hôpitaux confessionnels et associatifs,2015,10,10,True
+127,Hôpitaux confessionnels et associatifs,2016,15,15,True
+127,Hôpitaux confessionnels et associatifs,2017,18,18,True
+127,Hôpitaux confessionnels et associatifs,2018,17,17,True
+127,Hôpitaux confessionnels et associatifs,2019,25,25,True
+127,Hôpitaux confessionnels et associatifs,2020,23,23,True
+127,Hôpitaux confessionnels et associatifs,2021,26,26,True
+127,Hôpitaux confessionnels et associatifs,2022,34,34,True
+127,Hôpitaux confessionnels et associatifs,2023,38,38,True

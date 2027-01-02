@@ -1,0 +1,5 @@
+{"url": "https://apisidra.ibge.gov.br/values/t/4714/n3/all/v/93/p/2022", "status": 200, "size": 7448, "sha256": "3bffd8eef8d0ca97edf33d3d46b55a672a019ec9a3b287ec73ad6da61d037a0a"}
+{"url": "https://servicodados.ibge.gov.br/api/v3/agregados/4714/periodos", "status": 200, "size": 62, "sha256": "5898bf878122923a311be4c7fdda4990b93cac17853d398a31305d1b4cd6e754"}
+{"url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2022/Brasil/BR/BR_UF_2022.zip", "status": 200, "size": 13717460, "sha256": "282ec7f0f0beeeead45e6609f4ffffce161bda04cb8ee0afcad2316d1c841bcb"}
+{"url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2022/Brasil/BR/", "status": 200, "size": 21311, "sha256": "fcbea4e10db99b9a84f8b4cae8e9f786f6d15a90d4fd9596b06a260e2d75e701"}
+{"url": "https://api.data.gov.my/data-catalogue?id=hospital_beds", "status": 200, "size": 735226, "sha256": "fed565386780ab5a6a4a5f48906c829f8ad173da530564ef1c21da059c01177f"}

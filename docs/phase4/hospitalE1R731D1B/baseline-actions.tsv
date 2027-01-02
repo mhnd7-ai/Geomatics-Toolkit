@@ -1,0 +1,7 @@
+53162844605	Python tests	pull_request	success
+53162844737	Release automation	pull_request	success
+53162844630	Security checks	pull_request	success
+53162844652	Hospital optional worker	pull_request	success
+53162844619	Thematic acceptance	pull_request	failure
+53162839173	Thematic acceptance	push	failure
+53162839155	Python tests	push	success

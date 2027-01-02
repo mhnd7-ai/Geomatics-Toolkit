@@ -1,0 +1,2 @@
+Application path not initialized
+F8.2 simulated outages, live alternative APIs 16 8
