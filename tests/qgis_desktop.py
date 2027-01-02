@@ -139,6 +139,8 @@ def probe():
             runpy.run_path(str(root / "tests/qgis_kit.py"))["verify"](root, log)
             runpy.run_path(str(root / "tests/qgis_kit.py"))["verify_3d"](root,log)
             runpy.run_path(str(root / "tests/qgis_kit.py"))["verify_181"](root,log)
+            if os.environ.get("QA_SHARED_CONTROL"):
+                runpy.run_path(str(root / "tests/desktop_control.py"), run_name="shared_workload")["exercise"](log)
             assert utils.unloadPlugin("survey_tools")
             assert not registry.algorithmById(algorithm_id)
             assert not registry.algorithmById("surveytools:workflow")

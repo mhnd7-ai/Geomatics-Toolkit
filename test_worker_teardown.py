@@ -1,4 +1,5 @@
 """Native worker lifecycle tests without downloading models."""
+
 import subprocess
 import sys
 import unittest
