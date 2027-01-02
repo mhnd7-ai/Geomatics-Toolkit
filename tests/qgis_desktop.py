@@ -16,8 +16,18 @@ def probe():
     evidence = Path(os.environ["QA_EVIDENCE"])
     sys.path.append(str(root))
     sys.path.append(str(root / "tests"))
-    with (evidence / "desktop.txt").open("w", encoding="utf-8") as log:
+    from qgis.PyQt.QtCore import QThreadPool
+    from qgis.core import Qgis
+    import threading
+    project = QgsProject.instance()
+    def quitting():
+        with (evidence / "desktop.txt").open("a", encoding="utf-8") as stream:
+            print("QGIS_ABOUT_TO_QUIT", file=stream)
+    QgsApplication.instance().aboutToQuit.connect(quitting)
+    with (evidence / "desktop.txt").open("x", encoding="utf-8") as log:
         try:
+            assert __debug__, "Desktop assertions disabled"
+            print(Qgis.QGIS_VERSION, sys.version, os.getpid(), file=log, flush=True)
             utils.updateAvailablePlugins()
             assert utils.loadPlugin("survey_tools") and utils.startPlugin("survey_tools")
             registry = QgsApplication.processingRegistry()
@@ -123,7 +133,9 @@ def probe():
             result = unittest.TextTestRunner(stream=log, verbosity=2).run(
                 unittest.defaultTestLoader.loadTestsFromTestCase(suite_class)
             )
-            assert result.wasSuccessful()
+            assert result.testsRun and result.wasSuccessful()
+            if os.environ.get("QA_EXTRACTION"):
+                runpy.run_path(str(root / "tests/desktop_extraction.py"))["exercise"](root, registry, log)
             runpy.run_path(str(root / "tests/qgis_kit.py"))["verify"](root, log)
             runpy.run_path(str(root / "tests/qgis_kit.py"))["verify_3d"](root,log)
             runpy.run_path(str(root / "tests/qgis_kit.py"))["verify_181"](root,log)
@@ -135,14 +147,21 @@ def probe():
             assert utils.loadPlugin("survey_tools") and utils.startPlugin("survey_tools")
             assert registry.algorithmById("surveytools:atlas")
             assert utils.unloadPlugin("survey_tools")
-            print("Reloaded package and removed provider",file=log)
-            print("Unloaded plugin. PASSED", file=log)
+            assert registry.providerById("surveytools") is None
+            print("Reloaded package and removed provider", file=log, flush=True)
+            project.clear()
+            project.setDirty(False)
+            assert not project.mapLayers()
+            print("Global active tasks", QgsApplication.taskManager().countActiveTasks(),
+                  [(type(t).__name__, t.description(), int(t.status())) for t in QgsApplication.taskManager().activeTasks()],
+                  "pool", QThreadPool.globalInstance().activeThreadCount(),
+                  "Python threads", [t.name for t in threading.enumerate()], file=log)
+            print("DESKTOP_ASSERTIONS_DONE", file=log, flush=True)
         except BaseException:
             traceback.print_exc(file=log)
             log.flush()
-            os._exit(1)
-    project.clear()
-    project.setDirty(False)
+            project.clear()
+            project.setDirty(False)
     QTimer.singleShot(0, utils.iface.mainWindow().close)
 
 QTimer.singleShot(300, probe)

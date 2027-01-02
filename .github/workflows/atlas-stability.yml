@@ -110,7 +110,8 @@ jobs:
           if (Test-Path -LiteralPath $env:QA_WINDOWS_TEMP) { throw "Residual test data" }
           Write-Host "Windows test workspace removed after Desktop exit"
           if ($p.ExitCode -ne 0) { throw "Desktop exit $($p.ExitCode)" }
-          if ($log -notcontains 'Unloaded plugin. PASSED') { throw "Incomplete Desktop verification" }
+          python tests/desktop_process.py --exit-code $p.ExitCode
+          if ($LASTEXITCODE -ne 0) { throw "Incomplete Desktop verification" }
 
   live-acceptance:
     if: contains(github.event.head_commit.message, '[atlas-live]')
