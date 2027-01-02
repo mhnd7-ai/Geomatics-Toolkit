@@ -224,3 +224,45 @@ class Recovery(unittest.TestCase):
                 f.write_text(json.dumps(invalid))
                 with self.assertRaises(ValueError):
                     health.malaysia_beds(f, True, lambda: None)
+
+
+class IsolatedLabels(unittest.TestCase):
+    def test_disputed_name_requires_two_supported_reads(self):
+        from survey_tools.hospital_columns import refine_labels
+
+        def result(first, second):
+            options = [
+                {
+                    "area": name,
+                    "area_box": [2000, 3400, 3100, 3500],
+                    "grid_profile": [1000, i],
+                }
+                for i, name in enumerate(("Blue", "Glue"))
+            ]
+            rows = [
+                {
+                    "row_evidence": options,
+                    "area": "Glue",
+                    "page": 3,
+                    "name_confidence": 0.4,
+                    "selection_reason": "grid",
+                }
+            ]
+            with (
+                TemporaryDirectory() as folder,
+                patch(
+                    "survey_tools.hospital_intelligence.tess",
+                    side_effect=[row((0, first)), row((0, second))],
+                ),
+            ):
+                return refine_labels(
+                    rows,
+                    (bytes(1000000), 1000, 1000),
+                    Path(folder) / "test",
+                    lambda: None,
+                    lambda _: None,
+                )[0]
+
+        self.assertEqual(result("Blue", "Glue")["area"], "Glue")
+        self.assertEqual(result("New", "New")["area"], "Glue")
+        self.assertEqual(result("Blue", "Blue")["area"], "Blue")

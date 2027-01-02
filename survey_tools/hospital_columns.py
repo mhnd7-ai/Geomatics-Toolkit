@@ -417,6 +417,7 @@ def paired(words, p):
                 "ocr-count-grid",
             )
             item.update(
+                area_box=box(names),
                 name_confidence=min(
                     (
                         w.confidence or 0
@@ -446,6 +447,7 @@ def grid_retry(path, p, image, words, poll, emit):
     ):
         return []
     candidates = []
+    original = None
     try:
         out = image.with_name("grid.pgm")
         for scale, thresholds in (
@@ -474,6 +476,8 @@ def grid_retry(path, p, image, words, poll, emit):
             if prefix != b"P5" or depth != b"255":
                 break
             size = tuple(map(int, dims.split()))
+            if original is None and len(data) == size[0] * size[1]:
+                original = (data, *size)
             for cutoff in thresholds:
                 poll()
                 mask = data.translate(bytes([0] * cutoff + [255] * (256 - cutoff)))
@@ -498,13 +502,15 @@ def grid_retry(path, p, image, words, poll, emit):
                     and len(candidates) >= 2
                     and all(r["name_confidence"] >= 0.75 for r in rows)
                 ):
-                    return choose_grid(candidates, emit)
+                    return refine_labels(
+                        choose_grid(candidates, emit), original, image, poll, emit
+                    )
             if not any(candidates):
                 break
     except (ValueError, OSError, ProviderError) as exc:
         poll()
         emit({"event": "grid_failed", "page": p, "reason": str(exc)})
-    return choose_grid(candidates, emit)
+    return refine_labels(choose_grid(candidates, emit), original, image, poll, emit)
 
 
 def choose_grid(candidates, emit):
@@ -538,7 +544,13 @@ def choose_grid(candidates, emit):
         r["row_evidence"] = [
             {
                 k: s.get(k)
-                for k in ("area", "period_text", "grid_profile", "name_confidence")
+                for k in (
+                    "area",
+                    "period_text",
+                    "grid_profile",
+                    "name_confidence",
+                    "area_box",
+                )
             }
             for s in aligned
         ]
@@ -719,3 +731,87 @@ def validated_rows(rows, national, emit):
             emit({"event": "excluded", "reason": reason, "evidence": r})
         else:
             yield r
+
+
+def refine_labels(rows, original, image, poll, emit):
+    """Re-read disputed labels from the original grayscale, never from reference lists."""
+    from .document_provider import ProviderError
+    from .hospital_intelligence import tess
+
+    if not original:
+        return rows
+    data, width, height = original
+    target = image.with_name("label.pgm")
+    attempts = {}
+    for r in rows:
+        options = r["row_evidence"]
+        names = {s["area"] for s in options}
+        if len(names) < 2 or r["name_confidence"] >= 0.8:
+            continue
+        bounds = next(
+            (
+                s["area_box"]
+                for s in options
+                if s["grid_profile"][0] == max(width, height)
+            ),
+            None,
+        )
+        if not bounds:
+            continue
+        key = tuple(bounds)
+        if key not in attempts:
+            if len(attempts) >= 8:
+                continue
+            x, y, a, b = bounds
+            pad = (b - y) * 0.65
+            x0 = max(0, int((x * width - pad * height) / 10000))
+            x1 = min(width, int((a * width + pad * height) / 10000))
+            y0 = max(0, int((y - pad) * height / 10000))
+            y1 = min(height, int((b + pad) * height / 10000))
+            if x1 <= x0 or y1 <= y0 or (x1 - x0) * (y1 - y0) > width * height * 0.03:
+                continue
+            region = b"".join(
+                data[j * width + x0 : j * width + x1] for j in range(y0, y1)
+            )
+            size = x1 - x0, y1 - y0
+            readings = attempts[key] = []
+            try:
+                for buf in (region, region.translate(bytes([0] * 175 + [255] * 81))):
+                    poll()
+                    target.write_bytes(b"P5\n%d %d\n255\n" % size + buf)
+                    words = tess(target, "eng", size, poll, psm=7)
+                    readings.append(
+                        (
+                            phrase(words),
+                            min((w.confidence or 0 for w in words), default=0),
+                        )
+                    )
+            except (ProviderError, OSError, ValueError) as exc:
+                poll()
+                emit(
+                    {
+                        "event": "label_retry_failed",
+                        "page": r["page"],
+                        "reason": str(exc),
+                    }
+                )
+            emit(
+                {
+                    "event": "label_retry",
+                    "page": r["page"],
+                    "box": bounds,
+                    "reads": readings,
+                }
+            )
+        reads = attempts[key]
+        r["label_retry"] = reads
+        if (
+            len(reads) == 2
+            and reads[0][0] == reads[1][0]
+            and reads[0][0] in names
+            and min(x[1] for x in reads) >= 0.75
+        ):
+            r["area"] = reads[0][0]
+            r["name_confidence"] = min(x[1] for x in reads)
+            r["selection_reason"] += "; matched both isolated label reads"
+    return rows

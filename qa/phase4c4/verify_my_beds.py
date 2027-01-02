@@ -23,12 +23,12 @@ def project(csv_path, parquet_path):
         tuple(map(str, row.values())) for row in table.to_pylist()
     )
     series = malaysia_beds(csv_path, False, lambda: None)
-    return dict(
-        rows=table.num_rows,
-        csv=hashlib.sha256(csv_path.read_bytes()).hexdigest(),
-        parquet=hashlib.sha256(parquet_path.read_bytes()).hexdigest(),
-        series=series,
-    )
+    return {
+        "rows": table.num_rows,
+        "csv": hashlib.sha256(csv_path.read_bytes()).hexdigest(),
+        "parquet": hashlib.sha256(parquet_path.read_bytes()).hexdigest(),
+        "series": series,
+    }
 
 
 if __name__ == "__main__":

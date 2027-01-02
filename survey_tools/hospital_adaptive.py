@@ -222,7 +222,7 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
     key = digest(
         [
             sha,
-            "adaptive-6",
+            "adaptive-7",
             env,
             stamp,
             WEIGHTS,

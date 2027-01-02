@@ -72,6 +72,8 @@ def processing(path, iso, url, pages, lang, mode="processing", events=None):
                         if item["event"] in {
                             "excluded",
                             "grid_retry",
+                            "label_retry",
+                            "label_retry_failed",
                             "grid_failed",
                             "routing",
                             "model_unavailable",
