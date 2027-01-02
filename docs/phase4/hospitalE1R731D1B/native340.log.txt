@@ -1,0 +1,14 @@
+Warning: QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/dev/shm/runtime-agent'
+E5 EGM96 roundtrip 82.83842086791992 ['us_nga_egm96_15.tif']
+E5 portable cache and 130 polygons passed
+E6 verified drawings, relink, changed inputs, interruption and one-group reuse
+Cancellation to event loop return (ms) 140.86
+F1 passed: rejection, reset, parent validation, evidence, resume, inactive input
+4C.3-F polygon markers, QML, cancellation and retry passed
+4C.1 vector, selection, output protection and cancellation passed
+4C.1 raster passed
+STYLE Point passed
+4C.3-C rendered point areas [250, 1042, 2418]
+D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"
+D-Bus Error: "The name org.freedesktop.Notifications was not provided by any .service files"
+QGIS died on signal 11/dev/shm/res/fdesktop: line 19: 15107 Segmentation fault      timeout 500 qgis --nologo --noversioncheck --profiles-path $z/fprofile --code "$PWD/tests/qgis_desktop.py"
