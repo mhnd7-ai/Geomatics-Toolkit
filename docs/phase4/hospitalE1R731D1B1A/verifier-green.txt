@@ -1,0 +1,22 @@
+test_after_marker_failure_and_timeout (test_desktop_process.DesktopVerdict.test_after_marker_failure_and_timeout) ... {'exit_code': 139, 'native_fault': None, 'timeout': False, 'cases': 99, 'cleanup': True, 'passed': False, 'seconds': 0.116, 'maxrss_kib': 13792, 'cpu_seconds': 0.068971}
+{'exit_code': -15, 'native_fault': None, 'timeout': True, 'cases': 99, 'cleanup': True, 'passed': False, 'seconds': 2.013, 'maxrss_kib': 13792, 'cpu_seconds': 0.109963}
+ok
+test_native_crash_report_with_zero_launcher_status (test_desktop_process.DesktopVerdict.test_native_crash_report_with_zero_launcher_status) ... {'exit_code': 0, 'native_fault': 'QGIS died on signal 11', 'timeout': False, 'cases': 99, 'cleanup': True, 'passed': False}
+ok
+test_real_signal_after_complete_markers (test_desktop_process.DesktopVerdict.test_real_signal_after_complete_markers) ... {'exit_code': -11, 'native_fault': None, 'timeout': False, 'cases': 99, 'cleanup': True, 'passed': False, 'seconds': 0.036, 'maxrss_kib': 13792, 'cpu_seconds': 0.143456}
+ok
+test_shutdown_contract (test_desktop_process.DesktopVerdict.test_shutdown_contract) ... {'exit_code': 0, 'native_fault': None, 'timeout': False, 'cases': 99, 'cleanup': True, 'passed': True}
+{'exit_code': -11, 'native_fault': None, 'timeout': False, 'cases': 99, 'cleanup': True, 'passed': False}
+{'exit_code': 139, 'native_fault': None, 'timeout': False, 'cases': 99, 'cleanup': True, 'passed': False}
+{'exit_code': 3221225477, 'native_fault': None, 'timeout': False, 'cases': 99, 'cleanup': True, 'passed': False}
+{'exit_code': 0, 'native_fault': None, 'timeout': False, 'cases': 0, 'cleanup': False, 'passed': False}
+{'exit_code': 0, 'native_fault': None, 'timeout': False, 'cases': 99, 'cleanup': False, 'passed': False}
+{'exit_code': 0, 'native_fault': None, 'timeout': False, 'cases': 0, 'cleanup': True, 'passed': False}
+{'exit_code': 0, 'native_fault': None, 'timeout': False, 'cases': 99, 'cleanup': True, 'passed': False}
+{'exit_code': 0, 'native_fault': None, 'timeout': False, 'cases': 99, 'cleanup': False, 'passed': False}
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.176s
+
+OK

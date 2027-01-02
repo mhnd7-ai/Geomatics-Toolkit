@@ -1,0 +1,14 @@
+{'exit_code': 0, 'timeout': False, 'cases': 99, 'cleanup': True, 'passed': True}
+F
+======================================================================
+FAIL: test_native_crash_report_with_zero_launcher_status (test_desktop_process.DesktopVerdict.test_native_crash_report_with_zero_launcher_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/qa49new/test_desktop_process.py", line 63, in test_native_crash_report_with_zero_launcher_status
+    self.assertFalse(probe.verify(root, 0))
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

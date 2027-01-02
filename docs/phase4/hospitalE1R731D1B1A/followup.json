@@ -1,0 +1,60 @@
+[
+  {
+    "name": "pointerB",
+    "exit_code": 0,
+    "timeout": false,
+    "cases": 99,
+    "cleanup": true,
+    "passed": true,
+    "seconds": 56.035,
+    "maxrss_kib": 799828,
+    "cpu_seconds": 56.811537
+  },
+  {
+    "name": "pointerC",
+    "exit_code": 0,
+    "timeout": false,
+    "cases": 101,
+    "cleanup": true,
+    "passed": true,
+    "seconds": 55.952,
+    "maxrss_kib": 803856,
+    "cpu_seconds": 57.345479
+  },
+  {
+    "name": "follow340",
+    "exit_code": 0,
+    "native_fault": null,
+    "timeout": false,
+    "cases": 101,
+    "cleanup": true,
+    "passed": true,
+    "seconds": 59.787,
+    "maxrss_kib": 802980,
+    "cpu_seconds": 58.326739
+  },
+  {
+    "name": "follow344",
+    "exit_code": 0,
+    "native_fault": null,
+    "timeout": false,
+    "cases": 101,
+    "cleanup": true,
+    "passed": true,
+    "seconds": 57.831,
+    "maxrss_kib": 965464,
+    "cpu_seconds": 54.20375
+  },
+  {
+    "name": "deletion",
+    "exit_code": 0,
+    "native_fault": null,
+    "timeout": false,
+    "cases": 101,
+    "cleanup": true,
+    "passed": true,
+    "seconds": 51.105,
+    "maxrss_kib": 803080,
+    "cpu_seconds": 53.361496
+  }
+]

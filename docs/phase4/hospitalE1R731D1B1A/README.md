@@ -1,5 +1,6 @@
 # Hospital E1-R7.3.1-D1-B.1-A | Native shutdown handoff
 
+See the [follow-up task identity and deletion trace](followup.md) for five additional full runs and the stricter external verifier.
 **UNRESOLVED.** The [original D1-B native exit](../hospitalE1R731D1B/native340.log.txt) followed [99 successful checks](../hospitalE1R731D1B/desktop340.txt). No faulting stack accompanies that exit. We did not reproduce SIGSEGV in this targeted comparison. No root cause or safe version exemption has been established. Keep merge blocked.
 
 Baseline 1699f58fab54bff6b0ce05896d652fb784ea2468. Instrumentation 65143b4, production and ZIP 5aa7a39f3db7dea5c44c76ab002ce90699e6f29b, shared workload and GDB 811d69b. For the evidence revision use `git log -1 --format=%H -- docs/phase4/hospitalE1R731D1B1A/README.md` on the PR branch. PR #49 carries the delivery SHA.
