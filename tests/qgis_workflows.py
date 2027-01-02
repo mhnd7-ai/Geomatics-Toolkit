@@ -1374,6 +1374,57 @@ class DialogTests(unittest.TestCase):
         b.zoom(1.2)
         b.fit()
 
+    def test_repeat_menu_unload_after_deferred_delete(self):
+        from unittest.mock import Mock
+        from qgis.PyQt.QtCore import QEvent
+        from survey_tools.plugin import SurveyTools
+        plugin = SurveyTools(self.iface)
+        plugin.initProcessing = Mock()
+        self.iface.addPluginToMenu = Mock()
+        self.iface.removePluginMenu = Mock()
+        plugin.initGui()
+        actions = [plugin.action, plugin.navigator, plugin.automation, plugin.globe_action]
+        plugin.unload()
+        for action in actions:
+            QApplication.sendPostedEvents(action, QEvent.DeferredDelete)
+        plugin.unload()
+        self.assertEqual(self.iface.removePluginMenu.call_count, 4)
+        plugin.initGui()
+        plugin.initGui()
+        self.assertEqual(self.iface.addPluginToMenu.call_count, 8)
+        plugin.unload()
+
+    def test_overlapping_provider_releases(self):
+        from unittest.mock import Mock
+        from survey_tools.plugin import SurveyTools
+        # Private registry so a failing test cannot remove Desktop's provider.
+        with patch("survey_tools.plugin.QgsApplication") as app:
+            reg = app.processingRegistry.return_value
+            reg.providerById.return_value = None
+            first, second = SurveyTools(self.iface), SurveyTools(self.iface)
+            first.initProcessing()
+            reg.providerById.return_value = first.provider
+            a = first._provider_release()
+            second.initProcessing()
+            b = second._provider_release()
+            a()
+            a()
+            reg.removeProvider.assert_not_called()
+            b()
+            b()
+            reg.removeProvider.assert_called_once_with(reg.providerById.return_value)
+            reg.reset_mock()
+            reg.providerById.return_value = Mock(retiring=False)
+            with self.assertRaises(RuntimeError):
+                first.initProcessing()
+            reg.addProvider.assert_not_called()
+            reg.providerById.return_value = None
+            reg.addProvider.return_value = False
+            with self.assertRaises(RuntimeError):
+                first.initProcessing()
+            first.unload()
+            reg.removeProvider.assert_not_called()
+
     def test_menu_lifecycle(self):
         from survey_tools import classFactory
         from unittest.mock import Mock

@@ -88,10 +88,19 @@ class LocalModels:
 
     def stop(self):
         if self.proc:
-            self.proc.stdin.close()
-            if self.proc.poll() is None:
-                self.proc.kill()
-            self.proc.wait()
+            # document_worker exits its request loop at EOF. Allow normal
+            # native session teardown before escalating a stuck child.
+            proc = self.proc
+            try:
+                proc.stdin.close()
+            except BrokenPipeError:
+                # An already failed worker can close the pipe first.
+                pass
+            try:
+                proc.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait(timeout=5)
             self.proc = None
         for name in ("reader", "writer", "errors"):
             stream = getattr(self, name, None)
