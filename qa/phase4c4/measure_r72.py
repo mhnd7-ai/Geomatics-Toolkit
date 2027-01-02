@@ -23,7 +23,7 @@ CASES = {
 }
 
 
-def processing(path, iso, url, pages, lang, mode="processing"):
+def processing(path, iso, url, pages, lang, mode="processing", events=None):
     from qgis.core import (
         Qgis,
         QgsApplication,
@@ -49,7 +49,15 @@ def processing(path, iso, url, pages, lang, mode="processing"):
                     "INPUT": str(path),
                     "ISO3": iso,
                     "SOURCE": url,
-                    "OCR": {"processing": 3, "discover": 6, "geometry": 7, "intelligent": 9, "ai_pixels": 10, "local_pixels": 11, "adaptive":12}.get(mode, 5),
+                    "OCR": {
+                        "processing": 3,
+                        "discover": 6,
+                        "geometry": 7,
+                        "intelligent": 9,
+                        "ai_pixels": 10,
+                        "local_pixels": 11,
+                        "adaptive": 12,
+                    }.get(mode, 5),
                     "LANG": lang,
                     "PAGES": ",".join(map(str, pages)),
                     "OUTPUT": str(output),
@@ -57,6 +65,20 @@ def processing(path, iso, url, pages, lang, mode="processing"):
                 QgsProcessingContext(),
                 feedback,
             )
+            if events is not None:
+                for line in feedback.textLog().splitlines():
+                    if line.startswith('{"event":'):
+                        item = json.loads(line)
+                        if item["event"] in {
+                            "excluded",
+                            "grid_retry",
+                            "grid_failed",
+                            "routing",
+                            "model_unavailable",
+                            "fallback",
+                            "grid_selection",
+                        }:
+                            events.append(item)
             assert ok, feedback.textLog()
             return Qgis.QGIS_VERSION, [
                 json.loads(line)
