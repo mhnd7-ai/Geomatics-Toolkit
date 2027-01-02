@@ -16,7 +16,13 @@ from .document_provider import (
     version,
 )
 from .document_worker import WEIGHTS
-from .hospital_columns import grid_retry, narrative, supplement
+from .hospital_columns import (
+    grid_retry,
+    hierarchy,
+    narrative,
+    supplement,
+    validated_rows,
+)
 from .hospital_discovery import discover, inventory
 from .hospital_fusion import annotate, reconcile, totals
 from .hospital_intelligence import infer, tess
@@ -34,6 +40,23 @@ from .hospital_state import checkpoint, history, trim
 from .hospital_templates import VERIFIED
 from .ocr_automation import environment
 from .ocr_engine import pdf_length
+
+
+def merge_bands(rows, bands, emit):
+    for b in bands:
+        prior = [a for a in rows if a["cell_box"] == b["cell_box"]]
+        if prior:
+            b["prior_readings"] = prior
+            if any(
+                a["raw"] != b["raw"]
+                or (a.get("raw_year") and a["raw_year"] != b["raw_year"])
+                for a in prior
+            ):
+                b["quarantine"] = "Conflicting header interpretation"
+            rows = [a for a in rows if a not in prior]
+            emit({"event": "header_reconstruction", "page": b["page"], "prior": prior})
+        rows.append(b)
+    return rows
 
 
 def budget(options):
@@ -199,7 +222,7 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
     key = digest(
         [
             sha,
-            "adaptive-5",
+            "adaptive-6",
             env,
             stamp,
             WEIGHTS,
@@ -294,6 +317,9 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
                         return specialized
                 repair.extend(narrative(lines(words), p, "ocr-statement"))
                 repair.extend(partition(words, p))
+                repair = merge_bands(
+                    repair, hierarchy(lines(words), p, "ocr-repair")[0], report
+                )
                 repair.extend(strip(words, p, size, pixels, local.directory, poll))
                 if (
                     "there were" in phrase(words).lower()
@@ -321,8 +347,19 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
             reason = (
                 "rotation"
                 if rotated
-                else "table or hospital evidence"
+                else "unresolved hospital table"
                 if signal
+                and (
+                    rows
+                    or any(e.get("hospital_terms") for e in events)
+                    or (
+                        "eng" in env["packs"]
+                        and re.search(
+                            r"hosp|hopit|kranken|مستشف|病院", terms(phrase(words))
+                        )
+                        and sum(any(c.isdecimal() for c in w.text) for w in words) >= 3
+                    )
+                )
                 else ""
             )
             if reason and allowed and calls < limits["max_model_pages"]:
@@ -345,6 +382,8 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
                     report(
                         {"event": "model_unavailable", "reason": str(exc), "page": p}
                     )
+                    if rows:
+                        return rows
                     raise
                 for r in extra:
                     r["models"] = local.info
@@ -364,6 +403,8 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
             return rows
 
         previous = None
+        prior_band = None
+        national = {}
         last = 0
         for i in range(0, len(selected), 16):
             batch = selected[i : i + 16]
@@ -384,6 +425,7 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
                     while page < p:
                         page, rotation, words, scan = next(cursor)
                 rows = []
+                inherited, prior_band = prior_band, None
                 if words:
                     turns = (
                         rotation // 90
@@ -402,6 +444,10 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
                         rows = list(prose(words, p, "pdf-narrative"))
                     if not turns:
                         rows = supplement(words, p, "pdf-structure", rows, emit)
+                        bands, prior_band = hierarchy(
+                            lines(words), p, "pdf-structure", inherited
+                        )
+                        rows = merge_bands(rows, bands, emit)
                 if not words or (
                     scan
                     and not rows
@@ -468,6 +514,7 @@ def adaptive(path, pages, sha, iso, source, cache, options, check, emit):
                                 warnings=["Review template-only cell"],
                             )
                         )
+                rows = list(validated_rows(rows, national, emit))
                 emit(
                     {
                         "event": "page",

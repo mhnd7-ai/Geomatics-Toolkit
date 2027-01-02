@@ -2,12 +2,24 @@
 
 import itertools
 import re
+from collections import Counter
 from dataclasses import replace
 from datetime import datetime
 from statistics import median
 
 from .hospital_repair import record
-from .hospital_semantics import box, lines, norm, phrase, terms
+from .hospital_semantics import (
+    box,
+    date_info,
+    indicator,
+    lines,
+    metadata_line,
+    norm,
+    owners,
+    phrase,
+    terms,
+    year_cells,
+)
 
 
 def count(w):
@@ -186,6 +198,7 @@ def institutions(rows, p, method):
 
 def narrative(rows, p, method):
     """Direct predicates only. Keep fiscal periods intact and preserve panel names."""
+    last_place = None
     for i, row in enumerate(rows):
         text = phrase(row)
         if not re.search(r"\d", text):
@@ -218,7 +231,29 @@ def narrative(rows, p, method):
         if m and not re.search(
             r"^\s*(?:per|beds|admissions|workers)\b", text[m.end() :], re.IGNORECASE
         ):
-            yield from make(m[2], m[3], m[1], m[4] or "", "country context")
+            place = m[4] or ""
+            evidence = ""
+            if place:
+                last_place = i, place, text
+            elif (
+                last_place
+                and i - last_place[0] <= 5
+                and re.match(r"^(?:The most recent data|In |From )", text)
+            ):
+                between = " ".join(phrase(r) for r in rows[last_place[0] + 1 : i + 1])
+                if not re.search(
+                    r"\b(?:in|for|across|within) [A-Z]|\b(?:region|district|province|state|table|figure|country)\b",
+                    between,
+                ):
+                    place = last_place[1]
+                    evidence = last_place[2]
+            for item in make(m[2], m[3], m[1], place, "country context"):
+                if evidence:
+                    item["area_evidence"] = evidence
+                    item["warnings"].append(
+                        "Inferred place from nearby dated statement, verify"
+                    )
+                yield item
         m = re.search(
             r"\b([0-9]+) (public acute hospitals) in ([A-Z][a-z]+), all of which participated in the ([A-Z-]+) scheme in ((?:19|20)\d\d)\b",
             context,
@@ -271,8 +306,10 @@ def supplement(words, p, method, existing, emit):
 
 def period(raw):
     text = norm(raw).strip(" =.")
-    if re.fullmatch(r"(?:19|20)\d{2}[-–]\d{2}", text):
+    cal, _ = date_info(text)
+    if cal and cal != "ambiguous":
         return text
+    text = re.sub(r"^(\d{2}\.\d{2})\s+(\d{4})$", r"\1.\2", text)
     try:
         dt = datetime.strptime(text, "%d.%m.%Y")
     except ValueError:
@@ -347,13 +384,10 @@ def paired(words, p):
         clusters[-1].append(w)
     for cluster in clusters:
         cells = sorted(cluster, key=lambda w: w.cx)
-        area = phrase(
-            [
-                w
-                for w in cells
-                if columns[0] - 2.13 * gap < w.cx < columns[0] - 0.52 * gap
-            ]
-        ).strip("- .,*’‘'®|")
+        names = [
+            w for w in cells if columns[0] - 2.13 * gap < w.cx < columns[0] - 0.52 * gap
+        ]
+        area = phrase(names).strip("=~«- .,*’‘'®|")
         if not area or not any(x.isalpha() for x in area):
             continue
         raw_date = phrase([w for w in cells if w.cx > columns[-1] + gap * 1.48])
@@ -382,7 +416,18 @@ def paired(words, p):
                 text,
                 "ocr-count-grid",
             )
-            item.update(period_text=raw_date, scope="reported area")
+            item.update(
+                name_confidence=min(
+                    (
+                        w.confidence or 0
+                        for w in names
+                        if any(c.isalpha() for c in w.text)
+                    ),
+                    default=0,
+                ),
+                period_text=raw_date,
+                scope="reported area",
+            )
             if conflict or not date:
                 item["quarantine"] = (
                     "partition disagreement" if conflict else "uncertain row period"
@@ -400,54 +445,277 @@ def grid_retry(path, p, image, words, poll, emit):
         ("rural" in text or "urban" in text) and ("beds" in text or "govt" in text)
     ):
         return []
-    # Normalize the resolution without allocating a potentially enormous custom page.
+    candidates = []
     try:
         out = image.with_name("grid.pgm")
-        run(
-            [
-                "pdftoppm",
-                "-singlefile",
-                "-gray",
-                "-f",
-                str(p),
-                "-l",
-                str(p),
-                "-scale-to",
-                "3509",
-                str(path),
-                str(out.with_suffix("")),
-            ],
-            poll,
-        )
-        prefix, dims, depth, data = out.read_bytes().split(b"\n", 3)
-        if prefix != b"P5" or depth != b"255":
-            return []
-        size = tuple(map(int, dims.split()))
-        candidates = []
-        for cutoff in (145, 155, 135):
+        for scale, thresholds in (
+            (3509, (145, 155, 135)),
+            (3000, (165, 175)),
+            (4000, (155,)),
+        ):
             poll()
-            mask = data.translate(bytes([0] * cutoff + [255] * (256 - cutoff)))
-            out.write_bytes(b"\n".join((prefix, dims, depth, mask)))
-            rows = paired(tess(out, "eng", size, poll), p)
-            emit(
-                {
-                    "event": "grid_retry",
-                    "page": p,
-                    "threshold": cutoff,
-                    "records": len(rows),
-                }
+            run(
+                [
+                    "pdftoppm",
+                    "-singlefile",
+                    "-gray",
+                    "-f",
+                    str(p),
+                    "-l",
+                    str(p),
+                    "-scale-to",
+                    str(scale),
+                    str(path),
+                    str(out.with_suffix("")),
+                ],
+                poll,
             )
-            candidates.append(rows)
-            if (
-                len(rows) % 3 == 0
-                and rows
-                and sum("quarantine" not in r for r in rows) >= 0.9 * len(rows)
-            ):
+            prefix, dims, depth, data = out.read_bytes().split(b"\n", 3)
+            if prefix != b"P5" or depth != b"255":
                 break
-        return max(
-            candidates, key=lambda batch: sum("quarantine" not in r for r in batch)
-        )
+            size = tuple(map(int, dims.split()))
+            for cutoff in thresholds:
+                poll()
+                mask = data.translate(bytes([0] * cutoff + [255] * (256 - cutoff)))
+                out.write_bytes(b"\n".join((prefix, dims, depth, mask)))
+                rows = paired(tess(out, "eng", size, poll), p)
+                for r in rows:
+                    r["grid_profile"] = [scale, cutoff]
+                emit(
+                    {
+                        "event": "grid_retry",
+                        "page": p,
+                        "scale": scale,
+                        "threshold": cutoff,
+                        "records": len(rows),
+                    }
+                )
+                candidates.append(rows)
+                if (
+                    rows
+                    and len(rows) % 3 == 0
+                    and not any("quarantine" in r for r in rows)
+                    and len(candidates) >= 2
+                    and all(r["name_confidence"] >= 0.75 for r in rows)
+                ):
+                    return choose_grid(candidates, emit)
+            if not any(candidates):
+                break
     except (ValueError, OSError, ProviderError) as exc:
         poll()
         emit({"event": "grid_failed", "page": p, "reason": str(exc)})
-        return []
+    return choose_grid(candidates, emit)
+
+
+def choose_grid(candidates, emit):
+    """Align normalized page geometry. One vote per profile and physical row."""
+
+    def rank(batch):
+        return (
+            sum(not r.get("quarantine") for r in batch),
+            len(batch),
+            sum(r.get("confidence") or 0 for r in batch),
+        )
+
+    best = max(candidates, key=rank, default=[])
+    result = []
+    for cell in best:
+        r = dict(cell)
+        group = {s["header"]: s for s in best if abs(s["row"] - r["row"]) < 55}
+        aligned = []
+        for batch in candidates:
+            peers = [
+                s
+                for s in batch
+                if abs(s["row"] - r["row"]) < 55
+                and s["header"] in group
+                and abs(s["column"] - group[s["header"]]["column"]) < 90
+            ]
+            if len({(s["area"], s["period_text"]) for s in peers}) == 1 and any(
+                s["raw"] == group[s["header"]]["raw"] for s in peers
+            ):
+                aligned.append(peers[0])
+        r["row_evidence"] = [
+            {
+                k: s.get(k)
+                for k in ("area", "period_text", "grid_profile", "name_confidence")
+            }
+            for s in aligned
+        ]
+        votes = Counter(
+            s["raw_year"] for s in aligned if s["raw_year"] and s["area"] == r["area"]
+        )
+        if len(votes) > 1:
+            winner, n = votes.most_common(1)[0]
+            r["warnings"].append("Disputed row period. Check aligned readings")
+            if 2 * n <= sum(votes.values()):
+                r["quarantine"] = "unresolved competing periods"
+            elif winner != r["raw_year"]:
+                source = next(
+                    s
+                    for s in aligned
+                    if s["raw_year"] == winner and s["area"] == r["area"]
+                )
+                for field in (
+                    "period_text",
+                    "raw_year",
+                    "observed_year",
+                    "detected_calendar",
+                    "calendar_explicit",
+                ):
+                    r[field] = source[field]
+        compatible = [s for s in aligned if s["raw_year"] == r["raw_year"]]
+        labels = Counter(s["area"] for s in compatible)
+        if len(labels) > 1:
+
+            def quality(s, labels=labels):
+                return s["name_confidence"] + min(labels[s["area"]] - 1, 2) * 0.12
+
+            first = max(compatible, key=quality)
+            other = max(quality(s) for s in compatible if s["area"] != first["area"])
+            if quality(first) - other > 0.10 and first["name_confidence"] >= 0.5:
+                r["area"] = first["area"]
+                r["name_confidence"] = first["name_confidence"]
+            r["warnings"].append("Conflicting geographic labels, verify original")
+        r["selection_reason"] = (
+            "Count/bed alignment, partition checks, row date agreement and OCR confidence"
+        )
+        result.append(r)
+    emit(
+        {
+            "event": "grid_selection",
+            "selected": len(result),
+            "readings": sum(map(len, candidates)),
+        }
+    )
+    return result
+
+
+def hierarchy(rows, p, method, prior=None):
+    """Use unambiguous ownership headings over an aligned year band."""
+    schema = None
+    result = []
+    if (
+        prior
+        and prior[0] == p - 1
+        and re.search(
+            r"continued|suite du tableau|continuacion|تابع",
+            norm(" ".join(phrase(row) for row in rows[:3])),
+        )
+    ):
+        schema = prior[1]
+    for i, row in enumerate(rows):
+        text = phrase(row)
+        dates = year_cells(row)
+        if len(dates) >= 2 and len(dates) == sum(
+            bool(count(w)) or any(w == a for a, _ in dates) for w in row
+        ):
+            schema = None
+            dates.sort(key=lambda a: a[0].cx)
+            gap = min(b.cx - a.cx for (a, _), (b, _) in itertools.pairwise(dates))
+            if gap <= 0 or len({norm(y) for _, y in dates}) < 2:
+                continue
+            parents = rows[max(0, i - 2) : i]
+            context = " ".join(phrase(a) for a in parents)
+            if indicator(context, structured=True) != "hospital" or metadata_line(
+                context
+            ):
+                continue
+            labels = [w for a in parents for w in a if owners(w.text)]
+            if len(labels) < 2:
+                continue
+            columns = []
+            for w, y in dates:
+                ranked = sorted(labels, key=lambda a, w=w: abs(a.cx - w.cx))
+                if (
+                    abs(ranked[0].cx - w.cx) > gap
+                    or abs(ranked[1].cx - w.cx) - abs(ranked[0].cx - w.cx) < gap * 0.2
+                ):
+                    break
+                own = owners(ranked[0].text)
+                if len(own) != 1:
+                    break
+                columns.append((w.cx, y, ranked[0].text, own[0]))
+            if (
+                len(columns) == len(dates)
+                and len({(c[3], norm(c[1])) for c in columns}) == len(columns)
+                and len({c[3] for c in columns}) >= 2
+            ):
+                schema = (columns, gap, context)
+            continue
+        if not schema:
+            continue
+        if metadata_line(text) or indicator(text, structured=True) != "unknown":
+            schema = None
+            continue
+        columns, gap, context = schema
+        left = [w for w in row if w.cx < columns[0][0] - 0.5 * gap and not count(w)]
+        right = [w for w in row if w.cx > columns[-1][0] + 0.5 * gap and not count(w)]
+        if bool(left) == bool(right):
+            continue
+        area = phrase(left or right)
+        if not any(c.isalpha() for c in area) or "%" in text:
+            continue
+        for center, y, label, _ in columns:
+            hits = [a for a in row if abs(a.cx - center) < gap * 0.4]
+            if len(hits) == 1 and count(hits[0]):
+                result.append(
+                    record(
+                        p,
+                        hits[0],
+                        row,
+                        "Hospitals " + label,
+                        area,
+                        y,
+                        "ownership over years",
+                        row[0],
+                        context,
+                        method,
+                    )
+                )
+    return result, (p, schema) if schema and result else None
+
+
+def validated_rows(rows, national, emit):
+    """Deduplicate only corroborated, unqualified multi-year repeats."""
+
+    def key(r):
+        return (terms(r["header"]), r["unit"], tuple(r.get("ownership", [])))
+
+    repeats = {}
+    for r in rows:
+        if r.get("rule") != "facility type by year":
+            continue
+        if r["scope"] == "national" and r.get("raw_year") and not r.get("quarantine"):
+            national.setdefault(key(r), {}).setdefault(
+                (r["raw_year"], r["raw"]), r["page"]
+            )
+        if r["scope"] == "unknown" and not r.get("area"):
+            repeats.setdefault(key(r), []).append(r)
+    confirmed = {
+        k
+        for k, group in repeats.items()
+        if len({r["raw_year"] for r in group}) >= 2
+        and all(
+            national.get(k, {}).get((r["raw_year"], r["raw"]), r["page"]) < r["page"]
+            for r in group
+        )
+    }
+    for r in rows:
+        reason = ""
+        if (
+            r.get("rule") == "facility type by year"
+            and r["scope"] == "unknown"
+            and not r.get("area")
+            and key(r) in confirmed
+        ):
+            reason = "Repeated national series without independent geographic label"
+        elif r.get("rule") == "column" and re.search(
+            r"^(?:web report\b|\d+[- ](?:lowest|highest)\b|\d+(?:[.,]\d+)?\s+(?:million|billion)\b)",
+            terms(r.get("area", "")).strip(),
+        ):
+            reason = "Chart axis or publication metadata in geographic field"
+        if reason:
+            emit({"event": "excluded", "reason": reason, "evidence": r})
+        else:
+            yield r

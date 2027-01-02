@@ -51,23 +51,23 @@ HOSP = re.compile(
 )
 EXCLUDE = {
     "beds": r"\b(?:betten|camas?|beds?|bods|lits?|leitos?|icu)\b|اسر[ةه]|سرير|病床|ベッド",
-    "clinics": r"clinic|clinique|polyclinique|عياد",
+    "clinics": r"診療所|مستوصف|clinic|clinique|polyclinique|عياد",
     "centres": r"cent(?:er|re|ro)s?\b|مركز|مراكز",
     "laboratories": r"labora|مختبر|معامل",
     "pharmacies": r"pharmac|farmac|صيدل",
-    "facilities": r"medical establishments?|health facilities|منشات",
+    "facilities": r"medical facilit|etablissements? de sante|establecimientos? sanitarios?|estabelecimentos? de saude|مرافق صحي|医療施設|medical establishments?|health facilities|منشات",
     "emergency": r"emergenc|urgenc|طوارئ",
-    "workers": r"physician|doctor|nurs|staff|personnel|worker|medicin|medecin|medico|اطباء|تمريض",
-    "rate": r"\b(?:rate|ratio|density|per|pour|par|por|taux)\b|%|٪|لكل|معدل|نسب",
-    "activity": r"deaths?|mortality|deces|obitos|وفيات|admission|discharge|patient|sejour|consultation|visits?|hospitalisation|hospitalization|مرضي",
+    "workers": r"physician|healthcare personnel|personal sanitario|profissionais|arzte|医師|العاملين|طبيب|doctor|nurs|staff|personnel|worker|medicin|medecin|medico|اطباء|تمريض",
+    "rate": r"\b(?:rate|ratio|percentages?|percent|porcentaje|prozent|pourcentage|taxa|tasa|割合|density|per|pour|par|por|taux)\b|%|٪|لكل|معدل|نسب",
+    "activity": r"deaths?|mortality|outpatient|ambulatory|ingresos|internacoes|consultas|aufnahmen|入院|外来|زيارات|تردد|دخول|خروج|deces|obitos|وفيات|admission|discharge|patient|sejour|consultation|visits?|hospitalisation|hospitalization|مرضي",
 }
 OWNERS = {
     "government": r"\b(?:government|govt|public[ao]?s?|publiques?|estatal)\b|حكوم|العام",
     "private": r"\b(?:private|prive\w*|privad\w*)\b|خاص",
-    "university": r"univers|\b(?:chu|ehu)\b|جامع",
-    "military": r"militar|عسكر",
+    "university": r"大学|univers|\b(?:chu|ehu)\b|جامع",
+    "military": r"militar|軍|عسكر",
     "charitable": r"charit|beneficen|خيري",
-    "specialized": r"specialis|especializ|تخصص",
+    "specialized": r"speciali[sz]|especializ|تخصص",
 }
 FOOT = re.compile(r"^(?:source|note|fonte|المصدر|ملاحظ|\*|\(\d+\)\s)", re.IGNORECASE)
 DATE = re.compile(
@@ -104,6 +104,18 @@ def date_info(raw):
     if not hijri and not t.startswith(("19", "20", "fy")):
         return "ambiguous", None
     if fiscal or span:
+        parts = re.findall(r"[0-9]+", t)
+        start = int(parts[0])
+        if not ((1300 <= start < 1500) if hijri else (1900 <= start < 2100)):
+            return "ambiguous", None
+        if len(parts) == 2:
+            end = int(parts[1])
+            if len(parts[1]) == 2:
+                end += start // 100 * 100
+                if end < start:
+                    end += 100
+            if end < start or (fiscal and end - start > 1) or (hijri and end >= 1500):
+                return "ambiguous", None
         return ("hijri-" if hijri else "") + ("fiscal" if fiscal else "range"), None
     n = int(t[:4])
     if hijri and not 1300 <= n < 1500:
@@ -166,10 +178,12 @@ def number(w):
 
 def scope(text):
     t = terms(text)
-    if re.search(r"sub[- ]?total|sous.total|جزئي", t):
+    if re.search(r"sub[- ]?total|sous.total|zwischensumme|小計|جزئي", t):
         return "subtotal"
     if re.search(r"national|countrywide|kingdom|الجمهوري|المملكه", t):
         return "national"
+    if re.search(r"region(al)? total|province total|اجمالي المحافظة", t):
+        return "regional total"
     if TOTAL.search(t):
         return "total"
     return "local_or_unknown"
@@ -194,6 +208,15 @@ def year_cells(row):
     return found
 
 
+def metadata_line(text):
+    return bool(
+        re.match(
+            r"^(?:page|pagina|seite|table|tableau|tabla|tabela|figure|figura|chart|graphique|code|isbn|issn|web report|جدول|صفحة|شكل|رمز)\s*(?:no\.?|nº|رقم)?\s*[:.#-]?\s*\d+|^(?:copyright|©|source:|المصدر:|footnote|nota:)",
+            terms(text).strip(),
+        )
+    )
+
+
 def interpret(words, page, method, turns=0, previous=None):
     """Align counts with header anchors. Never sum columns or fill a missing slot."""
     if not words:
@@ -207,6 +230,8 @@ def interpret(words, page, method, turns=0, previous=None):
 
     def add(w, idx, header, area, year, token, reason, origin, context=""):
         raw = w.text.rstrip(",،.;")
+        if metadata_line(area):
+            return
         if w in evidence or not re.fullmatch(
             r"(?:\d+|\d{1,3}(?:[,٬]\d{3})+)", norm(raw)
         ):

@@ -62,7 +62,7 @@ def tess(path, lang, size, check, dy=0, psm=6):
         out.append(
             mapped(
                 token.text,
-                token.confidence / 100,
+                token.confidence,
                 (b.x, b.y + dy, b.x + b.width, b.y + b.height + dy),
                 *size,
             )
